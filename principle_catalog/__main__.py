@@ -148,6 +148,7 @@ def _parser() -> argparse.ArgumentParser:
 
     build = subcommands.add_parser("build", help="build the static GitHub Pages site")
     build.add_argument("--output", type=Path, default=Path("_site"))
+    build.add_argument("--include-history-transfer", action="store_true", help="include the local-data transfer page")
     build.add_argument(
         "--base-url",
         default="https://8pockets.github.io/first-class-architect/",
@@ -258,7 +259,7 @@ def main() -> int:
     if args.command == "study-brief":
         print(study_brief(args.item_id, reveal=args.reveal), end="")
         return 0
-    published, planned = build_site(args.output, args.base_url)
+    published, planned = build_site(args.output, args.base_url, include_history_transfer=args.include_history_transfer)
     print(f"built {args.output} published={published} planned={planned}")
     return 0
 

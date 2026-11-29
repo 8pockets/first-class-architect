@@ -55,6 +55,7 @@ from principle_catalog.research_questions import (
 _OUTPUT_MARKER = ".principle-catalog-output"
 _OUTPUT_MARKER_CONTENT = "first-class-architect-principle-catalog:v1\n"
 _BASE_URL = re.compile(r"^https://[A-Za-z0-9.-]+/(?:[A-Za-z0-9._~-]+/)*$")
+_TRANSFER_ASSETS = ("history-transfer.js", "history-transfer-ui.js")
 _TYPE_LABELS = {
     "principle": "原理",
     "rule": "規定",
@@ -1440,7 +1441,7 @@ def _prepare_output(output: Path) -> None:
     shutil.rmtree(output)
 
 
-def build_site(output: Path, base_url: str) -> tuple[int, int]:
+def build_site(output: Path, base_url: str, *, include_history_transfer: bool = False) -> tuple[int, int]:
     if not _BASE_URL.fullmatch(base_url):
         raise ValueError("base URL must be an HTTPS directory URL ending in /")
     catalog = load_catalog()
@@ -1488,6 +1489,12 @@ def build_site(output: Path, base_url: str) -> tuple[int, int]:
             shutil.copy2(og_source, assets / "og.png")
         else:
             raise ValueError("social preview asset is missing")
+        if include_history_transfer:
+            transfer = temp / "history-transfer"
+            transfer.mkdir()
+            (transfer / "index.html").write_text(_asset_text("history-transfer.html"), encoding="utf-8")
+            for asset in _TRANSFER_ASSETS:
+                (assets / asset).write_text(_asset_text(asset), encoding="utf-8")
         _prepare_output(output)
         shutil.move(str(temp), str(output))
     return published_count, len(catalog.principles)

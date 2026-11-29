@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>学習データの引き継ぎ — 鉄骨構造 原理台帳</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="module" src="../assets/history-transfer-ui.js"></script>
+</head>
+<body class="study-page">
+  <header class="site-header">
+    <p><a href="../">鉄骨構造 原理台帳</a></p>
+    <h1>学習データの引き継ぎ</h1>
+  </header>
+  <main>
+    <section class="study-history-controls">
+      <h2>移行元で保存</h2>
+      <p>このブラウザの回答履歴、理解メモ、お気に入り、途中の学習セットを JSON ファイルに保存します。</p>
+      <div class="history-backup-actions"><button type="button" id="transfer-export">移行用ファイルを保存</button></div>
+    </section>
+    <section class="study-history-controls">
+      <h2>移行先で取り込む</h2>
+      <p>移行用ファイルまたは従来の回答履歴バックアップを選び、追加される件数を確認してください。</p>
+      <label>学習データのファイル <input type="file" id="transfer-file" accept="application/json,.json"></label>
+      <p id="transfer-preview" hidden></p>
+      <div id="transfer-conflicts"></div>
+      <div class="history-backup-actions"><button type="button" id="transfer-apply" hidden>この内容で取り込む</button></div>
+      <p id="transfer-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>
