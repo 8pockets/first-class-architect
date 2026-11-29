@@ -398,6 +398,7 @@ def _card(
       <h4>{escape(item.principle)}</h4>
       <p class="answer-key"><span>正解</span><strong>{escape(item.question.correct)}</strong></p>
       <dl class="three-point">{_facet_list(facets)}</dl>
+      <div data-understanding-note="{escape(item.id)}"></div>
       <p class="card-id">{escape(item.code)}</p>
       {_authoritative_sources(item)}
       {_explanation_search_action(item, research_queries, neutral=question_reference)}
@@ -1411,8 +1412,19 @@ def _page(
 
   <footer class="site-footer">
     <p>2択問題は台帳の内容から作成した自作です。原典の問題文・図版・PDFは掲載していません。</p>
-    <p>回答履歴は端末内のみ / Cookie・外部解析なし / 導入層版：{escape(catalog.coverage.current)}</p>
+    <p>回答履歴・理解メモは端末内のみ / Cookie・外部解析なし / 導入層版：{escape(catalog.coverage.current)}</p>
   </footer>
+  <template id="understanding-note-editor">
+    <form class="understanding-note">
+      <label>理解メモ
+        <textarea rows="3" autocomplete="off" placeholder="なぜそうなるかを、自分の言葉で"></textarea>
+      </label>
+      <div class="understanding-note-actions">
+        <button type="submit">メモを保存</button>
+        <span role="status"></span>
+      </div>
+    </form>
+  </template>
   <script type="application/json" id="catalog-stats">{stats}</script>
 </body>
 </html>

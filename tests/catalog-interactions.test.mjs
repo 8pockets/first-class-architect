@@ -60,7 +60,7 @@ class FakeElement extends EventTarget {
   }
 }
 
-const bootCatalog = ({ catalogCards, withHistory = false, storage, clipboard } = {}) => {
+const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, storage, clipboard } = {}) => {
   const defaultCards = [
     new FakeElement({
       dataset: {
@@ -134,6 +134,12 @@ const bootCatalog = ({ catalogCards, withHistory = false, storage, clipboard } =
     disclosure.card = cards[index];
     disclosure.summary = new FakeElement();
   });
+  const noteSlots = withNotes ? disclosures.map((disclosure, index) => {
+    const slot = new FakeElement({ dataset: { understandingNote: cards[index].dataset.studyId } });
+    slot.closest = () => disclosure;
+    slot.replaceWith = (editor) => { slot.editor = editor; };
+    return slot;
+  }) : [];
   cards.forEach((card, index) => {
     card.printNumber = `Q${String(index + 1).padStart(3, "0")}`;
   });
@@ -170,6 +176,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, storage, clipboard } =
       if (selector === "[data-catalog-section]") return sections;
       if (selector === "[data-catalog-group]") return groups;
       if (selector === "[data-answer-disclosure]") return disclosures;
+      if (selector === "[data-understanding-note]") return noteSlots;
       if (selector === "[data-answer-choice]") return answerChoices;
       if (selector === "[data-principle-link]") return principleLinks;
       return [];
@@ -222,6 +229,15 @@ const bootCatalog = ({ catalogCards, withHistory = false, storage, clipboard } =
     ["structure.steel.compression-member-slenderness", canonicalCard],
     ...disclosures.map((disclosure) => [disclosure.id, disclosure]),
   ]);
+  if (withNotes) {
+    const cloneNode = () => {
+      const editor = new FakeElement();
+      editor.elements.set("textarea", new FakeElement());
+      editor.elements.set('[role="status"]', new FakeElement());
+      return editor;
+    };
+    elementsById.set("understanding-note-editor", { content: { firstElementChild: { cloneNode } } });
+  }
   const document = {
     querySelector: (selector) => elements.get(selector) ?? null,
     querySelectorAll: (selector) =>
@@ -243,6 +259,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, storage, clipboard } =
     key: (index) => [...values.keys()][index] ?? null,
     getItem: (key) => values.get(key) ?? null,
     setItem: (key, value) => values.set(key, value),
+    removeItem: (key) => values.delete(key),
   };
   const serial = ++bootSerial;
   let id = 0;
@@ -259,6 +276,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, storage, clipboard } =
     cards,
     copiedPrompts,
     disclosures,
+    noteSlots,
     groups,
     canonicalCard,
     coverage,
@@ -293,6 +311,38 @@ const openAnswer = (disclosure) => {
   disclosure.open = true;
   disclosure.dispatchEvent(new Event("toggle"));
 };
+
+test("understanding notes persist per problem and retain the draft when saving fails", () => {
+  const app = bootCatalog({ withHistory: true, withNotes: true });
+  assert.equal(app.noteSlots[0].editor, undefined);
+  openAnswer(app.disclosures[0]);
+  const editor = app.noteSlots[0].editor;
+  const field = editor.querySelector("textarea");
+  const status = editor.querySelector('[role="status"]');
+  const note = "自分の言葉で説明する。\n条件も確認する。";
+  field.value = note;
+  field.dispatchEvent(new Event("input"));
+  assert.match(status.textContent, /未保存/);
+  const storage = app.window.localStorage;
+  const setItem = storage.setItem;
+  storage.setItem = () => { throw new Error("QuotaExceededError"); };
+  assert.equal(editor.dispatchEvent(new Event("submit", { cancelable: true })), false);
+  assert.equal(status.dataset.error, "true");
+  assert.equal(field.value, note);
+  storage.setItem = setItem;
+  editor.dispatchEvent(new Event("submit"));
+  assert.match(status.textContent, /保存しました/);
+  assert.equal(app.storedEvents().some(event => event.type === "answer"), false);
+
+  const reloaded = bootCatalog({ withNotes: true, storage });
+  for (const disclosure of reloaded.disclosures) openAnswer(disclosure);
+  const [first, second] = reloaded.noteSlots.map(slot => slot.editor);
+  assert.equal(first.querySelector("textarea").value, note);
+  assert.equal(second.querySelector("textarea").value, "");
+  first.querySelector("textarea").value = "  ";
+  first.dispatchEvent(new Event("submit"));
+  assert.equal(storage.getItem("architect-steel-notes:v1:item:steel.test-0"), null);
+});
 
 const pressChoice = (choice, key) => {
   const event = new Event("keydown", { cancelable: true });

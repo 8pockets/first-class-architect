@@ -173,6 +173,7 @@ def render_practice(variant: PracticeVariant) -> str:
       <summary>追加確認の答え・解説</summary>
       <p><strong>正解：{escape(variant.correct)}</strong></p>
       <p>{escape(variant.explanation)}</p>
+      <div data-understanding-note="{escape(variant.item_id)}"></div>
       <p class="practice-source">根拠：教材{escape(pages)}。{escape(variant.source_note)}</p>
     </details>
   </div>

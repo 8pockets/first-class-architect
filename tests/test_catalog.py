@@ -623,11 +623,13 @@ def test_build_is_public_read_only_and_privacy_bounded(tmp_path: Path) -> None:
     assert "2026_構造_文章問題.pdf" not in html
     assert "consecutive_failures" not in html
     assert "recorded_at" not in html
-    assert "<form" not in html
+    # The note form lives in an inert template and is mounted with a local-only handler.
+    assert re.findall(r"<form\b[^>]*>", html) == ['<form class="understanding-note">']
+    assert re.search(r'<template id="understanding-note-editor">\s*<form', html)
     assert 'type="radio"' not in html
     assert re.search(r"\sdata-answer=", html) is None
     assert "fetch(" not in script
-    assert "localStorage" in script  # Private browser history is now explicitly supported.
+    assert "localStorage" in script  # History and notes stay in the browser.
     assert "sessionStorage" not in script
     assert "document.cookie" not in script
     assert "http://" not in html + script + css

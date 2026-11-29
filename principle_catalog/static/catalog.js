@@ -401,6 +401,65 @@
     });
   }
 
+  const noteTemplate = document.getElementById("understanding-note-editor");
+  if (noteTemplate) {
+    const noteReaders = new Map();
+    for (const slot of root.querySelectorAll("[data-understanding-note]")) {
+      const disclosure = slot.closest("details");
+      const mountEditor = () => {
+        if (!disclosure.open) return;
+        disclosure.removeEventListener("toggle", mountEditor);
+        const key = `architect-steel-notes:v1:item:${slot.dataset.understandingNote}`;
+        const editor = noteTemplate.content.firstElementChild.cloneNode(true);
+        const field = editor.querySelector("textarea");
+        const status = editor.querySelector('[role="status"]');
+        let saved = "";
+        const report = (message, error = false) => {
+          status.dataset.error = String(error);
+          status.textContent = message;
+        };
+        const read = () => {
+          if (field.value !== saved) return;
+          try {
+            saved = window.localStorage.getItem(key) ?? "";
+            field.value = saved;
+            report(saved ? "このブラウザに保存済みです。" : "このブラウザに保存します。");
+          } catch {
+            report("メモを読み込めませんでした。", true);
+          }
+        };
+        field.addEventListener("input", () => {
+          if (field.value === saved) read();
+          else report("未保存の変更があります。");
+        });
+        editor.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const value = field.value.trim() ? field.value : "";
+          try {
+            if (value) window.localStorage.setItem(key, value);
+            else window.localStorage.removeItem(key);
+            saved = value;
+            field.value = saved;
+            report(saved ? "このブラウザに保存しました。" : "メモを削除しました。");
+          } catch {
+            report("メモを保存できませんでした。入力内容は残っています。", true);
+          }
+        });
+        slot.replaceWith(editor);
+        read();
+        noteReaders.set(key, read);
+      };
+      disclosure.addEventListener("toggle", mountEditor);
+    }
+    window.addEventListener("storage", (event) => {
+      if (event.key === null) {
+        for (const read of noteReaders.values()) read();
+      } else {
+        noteReaders.get(event.key)?.();
+      }
+    });
+  }
+
   for (const choice of answerChoices) {
     choice.addEventListener("click", () => openAnswerForChoice(choice));
     // Native buttons synthesize click for Enter/Space. A keydown handler double-counts.

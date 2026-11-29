@@ -870,6 +870,66 @@ a:focus-visible {
   margin-top: 5px;
 }
 
+.understanding-note {
+  margin: 8px 0 16px;
+  padding: 12px;
+  background: #f8f5ee;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.understanding-note label {
+  display: grid;
+  gap: 6px;
+  color: var(--blue-dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.understanding-note textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  resize: vertical;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #aba294;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.understanding-note textarea:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.understanding-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.understanding-note-actions button {
+  padding: 6px 12px;
+  color: var(--blue-dark);
+  background: white;
+  border: 1px solid var(--blue);
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.understanding-note-actions [data-error="true"] {
+  color: #a32f2f;
+}
+
 .explanation-search-action {
   padding: 14px 24px 16px 28px;
   background: #f8f5ee;
