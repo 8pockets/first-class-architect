@@ -1,0 +1,180 @@
+import { importPKCS8, SignJWT } from "jose";
+import { parseCatalog, publishedCatalog, type Catalog, type CatalogRows } from "./catalog.ts";
+import { CATALOG_HEADERS } from "./sheet-schema.ts";
+
+const TOKEN_URL = "https://oauth2.googleapis.com/token";
+const SHEETS_URL = "https://sheets.googleapis.com/v4/spreadsheets";
+const READ_SCOPE = "https://www.googleapis.com/auth/spreadsheets.readonly";
+const WRITE_SCOPE = "https://www.googleapis.com/auth/spreadsheets";
+const TAB_NAMES = Object.keys(CATALOG_HEADERS) as (keyof CatalogRows)[];
+const MAX_SHEET_BYTES = 8 * 1024 * 1024;
+type SheetCell = string | number | boolean;
+
+export class SheetsError extends Error {
+  readonly status: 502 | 503;
+  readonly retryAfter?: string;
+
+  constructor(status: 502 | 503, retryAfter?: string) {
+    super("Sheets request failed");
+    this.status = status;
+    this.retryAfter = retryAfter;
+  }
+}
+
+async function readJson(response: Response, limit: number): Promise<unknown> {
+  if (!response.body) throw new SheetsError(502);
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: false });
+  let size = 0;
+  const parts: string[] = [];
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > limit) {
+        await reader.cancel();
+        throw new SheetsError(502);
+      }
+      parts.push(decoder.decode(value, { stream: true }));
+    }
+    parts.push(decoder.decode());
+    return JSON.parse(parts.join(""));
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+function object(value: unknown): Record<string, unknown> {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) throw new SheetsError(502);
+  return value as Record<string, unknown>;
+}
+
+export function createSheetsClient(fetcher: typeof fetch) {
+  // Cache settled values only. Worker I/O belongs to the request that initiated it.
+  const tokens = new Map<string, { accountJson: string; value: string; expireAt: number }>();
+
+  async function request(url: string | URL, init: RequestInit): Promise<Response> {
+    try {
+      return await fetcher(url, { ...init, redirect: "manual", signal: AbortSignal.timeout(8000) });
+    } catch {
+      throw new SheetsError(503);
+    }
+  }
+
+  async function requireOk(response: Response) {
+    if (response.ok) return;
+    await response.body?.cancel();
+    const retryable = response.status === 429 || response.status >= 500;
+    const retry = response.headers.get("Retry-After");
+    const retryAfter = retry && (/^\d{1,9}$/.test(retry) || (retry.length < 40 && Number.isFinite(Date.parse(retry)))) ? retry : undefined;
+    throw new SheetsError(retryable ? 503 : 502, retryable ? retryAfter : undefined);
+  }
+
+  async function accessToken(accountJson: string, scope: string): Promise<string> {
+    const cached = tokens.get(scope);
+    if (cached?.accountJson === accountJson && Date.now() < cached.expireAt) return cached.value;
+    const account = object(JSON.parse(accountJson));
+    if (account.type !== "service_account" || typeof account.client_email !== "string"
+        || typeof account.private_key !== "string") throw new SheetsError(502);
+
+    const key = await importPKCS8(account.private_key, "RS256");
+    const assertion = await new SignJWT({ scope })
+      .setProtectedHeader({ alg: "RS256" })
+      .setIssuer(account.client_email)
+      .setAudience(TOKEN_URL)
+      .setIssuedAt()
+      .setExpirationTime("1h")
+      .sign(key);
+    const response = await request(TOKEN_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion }),
+    });
+    await requireOk(response);
+    const result = object(await readJson(response, 32 * 1024));
+    if (typeof result.access_token !== "string" || !result.access_token
+        || typeof result.expires_in !== "number" || !Number.isFinite(result.expires_in) || result.expires_in <= 0) {
+      throw new SheetsError(502);
+    }
+    const value = result.access_token;
+    tokens.set(scope, { accountJson, value, expireAt: Date.now() + Math.max(0, result.expires_in - 60) * 1000 });
+    return value;
+  }
+
+  async function call(accountJson: string, url: URL, init: RequestInit, scope: string, limit: number) {
+    const send = (token: string) => {
+      const headers = new Headers(init.headers);
+      headers.set("Authorization", `Bearer ${token}`);
+      return request(url, { ...init, headers });
+    };
+    try {
+      const token = await accessToken(accountJson, scope);
+      let response = await send(token);
+      if (response.status === 401) {
+        await response.body?.cancel();
+        if (tokens.get(scope)?.value === token) tokens.delete(scope);
+        response = await send(await accessToken(accountJson, scope));
+      }
+      await requireOk(response);
+      return object(await readJson(response, limit));
+    } catch (error) {
+      if (error instanceof SheetsError) throw error;
+      throw new SheetsError(502);
+    }
+  }
+
+  return {
+    async batchGet(accountJson: string, sheetId: string, tabs: readonly string[]) {
+      const url = new URL(`${SHEETS_URL}/${encodeURIComponent(sheetId)}/values:batchGet`);
+      for (const tab of tabs) url.searchParams.append("ranges", `'${tab}'`);
+      url.searchParams.set("valueRenderOption", "UNFORMATTED_VALUE");
+      const { valueRanges } = await call(accountJson, url, {}, READ_SCOPE, MAX_SHEET_BYTES);
+      if (!Array.isArray(valueRanges) || valueRanges.length !== tabs.length) throw new SheetsError(502);
+      return Object.fromEntries(tabs.map((tab, index) => [tab, object(valueRanges[index]).values]));
+    },
+    async write(accountJson: string, sheetId: string, range: string, rows: SheetCell[][], method: "append" | "update") {
+      const url = new URL(`${SHEETS_URL}/${encodeURIComponent(sheetId)}/values/${encodeURIComponent(range)}${method === "append" ? ":append" : ""}`);
+      url.searchParams.set("valueInputOption", "RAW");
+      if (method === "append") url.searchParams.set("insertDataOption", "INSERT_ROWS");
+      const response = await call(accountJson, url, {
+        method: method === "append" ? "POST" : "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ majorDimension: "ROWS", values: rows }),
+      }, WRITE_SCOPE, 32 * 1024);
+      const updated = method === "append" ? object(response.updates) : response;
+      if (updated.updatedRows !== rows.length) throw new SheetsError(502);
+    },
+  };
+}
+
+export type SheetsClient = ReturnType<typeof createSheetsClient>;
+
+export function createCatalogReader(client: SheetsClient) {
+  let cache: { accountJson: string; sheetId: string; value: Catalog; expireAt: number } | undefined;
+
+  async function definition(accountJson?: string, sheetId?: string, fresh = false): Promise<Catalog> {
+    if (!accountJson || !sheetId) throw new SheetsError(503);
+    if (fresh || cache?.accountJson !== accountJson || cache.sheetId !== sheetId || Date.now() >= cache.expireAt) {
+      try {
+        const rows = await client.batchGet(accountJson, sheetId, TAB_NAMES);
+        cache = { accountJson, sheetId, value: parseCatalog(rows as CatalogRows), expireAt: Date.now() + 60_000 };
+      } catch (error) {
+        if (error instanceof SheetsError) throw error;
+        throw new SheetsError(502);
+      }
+    }
+    return cache.value;
+  }
+
+  return {
+    definition,
+    async published(accountJson?: string, sheetId?: string) {
+      return publishedCatalog(await definition(accountJson, sheetId), new Date());
+    },
+  };
+}
+
+export function createSheetsReader(fetcher: typeof fetch) {
+  return createCatalogReader(createSheetsClient(fetcher)).published;
+}

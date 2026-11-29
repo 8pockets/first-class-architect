@@ -146,18 +146,17 @@ def _parser() -> argparse.ArgumentParser:
         help="deprecated compatibility flag; full content is always visible",
     )
 
-    build = subcommands.add_parser("build", help="build the static GitHub Pages site")
-    build.add_argument("--output", type=Path, default=Path("_site"))
-    build.add_argument("--include-history-transfer", action="store_true", help="include the local-data transfer page")
-    build.add_argument(
-        "--base-url",
-        default="https://8pockets.github.io/first-class-architect/",
-    )
+    build = subcommands.add_parser("build", help="build the static study site")
+    build.add_argument("--target", choices=("pages", "workers"), default="pages")
+    build.add_argument("--output", type=Path)
+    build.add_argument("--base-url")
+    build.add_argument("--include-history-transfer", action="store_true", help="include the local-data transfer page in a Pages build")
     return parser
 
 
 def main() -> int:
-    args = _parser().parse_args()
+    parser = _parser()
+    args = parser.parse_args()
     if args.command == "validate":
         catalog = load_catalog()
         exam_audit = load_exam_coverage(catalog)
@@ -259,8 +258,13 @@ def main() -> int:
     if args.command == "study-brief":
         print(study_brief(args.item_id, reveal=args.reveal), end="")
         return 0
-    published, planned = build_site(args.output, args.base_url, include_history_transfer=args.include_history_transfer)
-    print(f"built {args.output} published={published} planned={planned}")
+    worker = args.target == "workers"
+    if worker and not args.base_url:
+        parser.error("--target workers requires --base-url")
+    output = args.output or Path("_site-worker" if worker else "_site")
+    base_url = args.base_url or "https://8pockets.github.io/first-class-architect/"
+    published, planned = build_site(output, base_url, worker=worker, include_history_transfer=args.include_history_transfer)
+    print(f"built {output} published={published} planned={planned}")
     return 0
 
 

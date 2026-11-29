@@ -8,3 +8,11 @@ materials/
 __pycache__/
 .pytest_cache/
 _site/
+_site-worker/
+node_modules/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+.env*
+*.service-account.json
+worker-configuration.d.ts

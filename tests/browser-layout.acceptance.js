@@ -1,5 +1,5 @@
 // Run through Playwright MCP browser_run_code_unsafe({ filename: "tests/browser-layout.acceptance.js" }).
-// Prerequisite: build _site, then python -m http.server 8765 --bind 127.0.0.1 --directory _site.
+// Run at 127.0.0.1:8765 against Wrangler local dev or a local server serving _site.
 // Fresh isolated contexts keep bulk answer-view records out of the user's browser profile.
 async (page) => {
   const browser = page.context().browser();
@@ -41,6 +41,7 @@ async (page) => {
       };
       await noDocumentOverflow("initially");
 
+      await view.locator(".catalog-about > summary").click();
       const scope = view.locator(".exam-scope");
       check(await scope.count() === 1, `${width}px: exam coverage panel missing`);
       check(!(await scope.evaluate((element) => element.open)), `${width}px: coverage panel should start closed`);
@@ -67,6 +68,9 @@ async (page) => {
       await scope.locator("summary").click();
       check(!(await scope.evaluate((element) => element.open)), `${width}px: coverage panel did not close`);
 
+      await view.locator(".study-history-controls summary").click();
+      await view.locator("#catalog-browser > summary").click();
+      await view.locator(".advanced-filters > summary").click();
       await view.locator("#toggle-visible-answers").click();
       check(await view.locator("[data-answer-disclosure][open]").count() === inventory,
         `${width}px: bulk open did not expose all answer content`);

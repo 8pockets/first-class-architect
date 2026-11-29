@@ -1,5 +1,5 @@
 // Run through Playwright MCP browser_run_code_unsafe({ filename: "tests/browser-history.acceptance.js" }).
-// Prerequisite: build _site, then python -m http.server 8765 --bind 127.0.0.1 --directory _site.
+// Run at 127.0.0.1:8765 against Wrangler local dev or a local server serving _site.
 // All history is written inside fresh isolated browser contexts, never the user's browser profile.
 async (page) => {
   const browser = page.context().browser();
@@ -74,6 +74,7 @@ async (page) => {
         await cardFor(item, tab).locator(`[data-answer-choice="${choice}"]`).click();
       };
       const wrong = first.correct === "A" ? "B" : "A";
+      await cardFor(first).locator(".card-tools > summary").click();
       await cardFor(first).locator("[data-answer-history] summary").click();
       check((await answers(first)).length === 0, "An empty history panel counted as an answer");
       await cardFor(first).locator(`[data-answer-choice="${wrong}"]`).focus();
@@ -105,6 +106,7 @@ async (page) => {
 
       const second = inventory.find((item) => item.tier === "2" && item.id !== first.id);
       await choose(second, false);
+      await view.locator("#catalog-browser > summary").click();
       await view.locator("#review-filter").selectOption("review");
       await view.locator("#coverage-filter").selectOption("core-only");
       check(await view.locator(".principle-card:not([hidden])").count() === 0, "Coverage/review filters must intersect");
@@ -112,6 +114,7 @@ async (page) => {
       await view.locator("#catalog-search").fill(second.id);
       check(await view.locator(".principle-card:not([hidden])").count() === 1, "Search/review/coverage intersection lost its card");
       const otherType = ["principle", "rule", "identification"].find((type) => type !== second.type);
+      await view.locator(".advanced-filters > summary").click();
       await view.locator(`[data-filter-type="${otherType}"]`).click();
       check(await view.locator(".principle-card:not([hidden])").count() === 0, "Type filtering must intersect history filtering");
       await view.locator("#reset-filters").click();
@@ -145,6 +148,7 @@ async (page) => {
       check(Math.abs(beforeY - afterY) <= 2, `Answer choice moved viewport: ${beforeY} -> ${afterY}`);
       check(await view.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Horizontal overflow after answering");
 
+      await view.locator(".study-history-controls summary").click();
       const [download] = await Promise.all([view.waitForEvent("download"), view.locator("#history-export").click()]);
       const stream = await download.createReadStream();
       let backup = "";

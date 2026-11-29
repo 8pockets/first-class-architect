@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>本人向け学習 — 鉄骨構造 原理台帳</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/learning.css">
+  <script type="module" src="/assets/learning.js"></script>
+</head>
+<body class="study-page">
+  <header class="site-header">
+    <p><a href="/">鉄骨構造 原理台帳</a></p>
+    <h1>本人向け学習</h1>
+  </header>
+  <main>
+    <p id="learning-status" role="status">ログイン設定を読み込んでいます。</p>
+    <div id="google-sign-in"></div>
+    <div id="learning-catalog" hidden>
+      <section class="study-history-controls" aria-labelledby="learning-sync-title">
+        <h2 id="learning-sync-title">同期の状況</h2>
+        <p id="learning-sync-status" role="status"></p>
+        <p id="learning-sync-message" role="status"></p>
+        <div class="study-actions">
+          <button type="button" id="learning-retry">同期を再試行</button>
+          <button type="button" id="learning-sign-out">ログアウト</button>
+        </div>
+      </section>
+      <section id="learning-dashboard" class="study-history-controls" aria-labelledby="learning-plan-title">
+        <h2 id="learning-plan-title">今日の学習</h2>
+        <div class="learning-plan-controls">
+          <label for="learning-plan-minutes">今日使える時間</label>
+          <select id="learning-plan-minutes">
+            <option value="5">5分</option><option value="15">15分</option>
+            <option value="30">30分</option><option value="60">60分</option>
+          </select>
+        </div>
+        <p id="learning-plan-status" role="status"></p>
+        <ol id="learning-plan-items" class="learning-items"></ol>
+        <div class="study-actions">
+          <button type="button" id="learning-start-diagnostic">診断を始める</button>
+          <button type="button" id="learning-start-review">期限到来の復習を始める</button>
+        </div>
+        <details>
+          <summary>復習予定</summary>
+          <ul id="learning-review-items" class="learning-items"></ul>
+        </details>
+      </section>
+      <section class="study-history-controls" aria-labelledby="learning-practice-title">
+        <h2 id="learning-practice-title" tabindex="-1">演習</h2>
+        <p id="learning-run-status" role="status" hidden></p>
+        <div class="study-actions">
+          <button type="button" id="learning-regular" hidden>通常の演習へ</button>
+        </div>
+        <p id="learning-empty" hidden>出題できる問題がありません。</p>
+        <form id="learning-practice" class="learning-form">
+          <fieldset id="learning-choice-fields">
+            <legend id="learning-question"></legend>
+            <div id="learning-choices"></div>
+          </fieldset>
+          <label for="learning-confidence">自信度</label>
+          <select id="learning-confidence" required>
+            <option value="">選択してください</option>
+            <option value="certain">自信あり</option>
+            <option value="unsure">不安</option>
+            <option value="guess">勘</option>
+          </select>
+          <div class="study-actions">
+            <button type="submit" id="learning-answer" class="study-primary">回答を保存</button>
+            <button type="button" id="learning-next" hidden>次の問題へ</button>
+          </div>
+          <p id="learning-feedback" role="status"></p>
+          <p id="learning-explanation" class="learning-text" hidden></p>
+          <div id="learning-related" class="study-actions" hidden></div>
+        </form>
+        <div id="learning-run-result" hidden></div>
+      </section>
+      <section class="study-history-controls" aria-labelledby="learning-topics-title">
+        <h2 id="learning-topics-title">学習トピック</h2>
+        <p id="learning-count"></p>
+        <ul id="learning-topics"></ul>
+        <div id="learning-lessons"></div>
+      </section>
+      <section id="learning-progress-panel" class="study-history-controls" aria-labelledby="learning-progress-title">
+        <h2 id="learning-progress-title">理解度と弱点</h2>
+        <p>理解度は最新の問題版での学習の目安です。正答率と出題範囲のカバー率も確認できます。</p>
+        <ul id="learning-progress-items" class="learning-items"></ul>
+        <details>
+          <summary>問題に回答した時間（直近14日）</summary>
+          <ul id="learning-activity" class="learning-items"></ul>
+        </details>
+      </section>
+      <section id="learning-history-panel" class="study-history-controls" aria-labelledby="learning-history-title">
+        <h2 id="learning-history-title">回答履歴</h2>
+        <p id="learning-history-count"></p>
+        <ul id="learning-history"></ul>
+        <div class="study-actions">
+          <button type="button" id="learning-export">学習記録を JSON で保存</button>
+          <button type="button" id="learning-export-csv">回答履歴を CSV で保存</button>
+        </div>
+      </section>
+      <section class="study-history-controls" aria-labelledby="learning-settings-title">
+        <h2 id="learning-settings-title">学習設定</h2>
+        <form id="learning-settings" class="learning-form">
+          <label for="learning-minutes">1日の学習時間</label>
+          <select id="learning-minutes">
+            <option value="5">5分</option><option value="15">15分</option>
+            <option value="30">30分</option><option value="60">60分</option>
+          </select>
+          <label for="learning-exam">受験予定日</label>
+          <input type="date" id="learning-exam">
+          <div class="study-actions"><button type="submit" id="learning-save-settings">設定を保存</button></div>
+          <p id="learning-settings-status" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "first-class-architect-worker",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "typecheck": "wrangler types --env-file .dev.vars.example && tsc --noEmit",
+    "test:worker": "node --experimental-strip-types --test worker/test/*.test.mjs",
+    "test:worker-runtime": "node --experimental-strip-types worker/test/runtime.mjs",
+    "dev:mock": "node --experimental-strip-types worker/test/mock-preview.mjs",
+    "google:owner-sub": "node --experimental-strip-types scripts/google-owner-sub.mjs",
+    "sheets:plan": "node --experimental-strip-types scripts/init-sheets.mjs"
+  },
+  "dependencies": {
+    "jose": "6.2.18"
+  },
+  "devDependencies": {
+    "miniflare": "5.20261127.0-beta",
+    "typescript": "6.0.3",
+    "wrangler": "4.169.0"
+  }
+}

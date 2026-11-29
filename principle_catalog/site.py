@@ -10,7 +10,7 @@ import tempfile
 from collections import Counter
 from html import escape
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 import principle_catalog.catalog as catalog_module
 from principle_catalog.figures import question_figure
@@ -55,6 +55,13 @@ from principle_catalog.research_questions import (
 _OUTPUT_MARKER = ".principle-catalog-output"
 _OUTPUT_MARKER_CONTENT = "first-class-architect-principle-catalog:v1\n"
 _BASE_URL = re.compile(r"^https://[A-Za-z0-9.-]+/(?:[A-Za-z0-9._~-]+/)*$")
+_PUBLIC_ASSETS = (
+    "styles.css", "catalog.js", "answer-history.js", "study-session.js",
+    "study-ui.js", "practice-ui.js", "research.js", "og.png",
+)
+_LEARNING_ASSETS = (
+    "learning.js", "learning-store.js", "learning-sync.js", "adaptive-learning.js", "learning-dashboard.js", "learning.css",
+)
 _TRANSFER_ASSETS = ("history-transfer.js", "history-transfer-ui.js")
 _TYPE_LABELS = {
     "principle": "原理",
@@ -1024,14 +1031,19 @@ def _research_page(
     queries: ResearchQueryRegistry,
     questions: ResearchQuestionRegistry,
     candidate_coverage: ResearchCoverageRegistry,
+    *,
+    worker: bool = False,
 ) -> str:
+    link_base = "/" if worker else base_url
     nav, sections, visible = _research_sections(
         catalog,
         queries,
         questions,
         candidate_coverage,
-        base_url,
+        link_base,
     )
+    if worker and visible:
+        raise ValueError("Workers assets cannot include provisional research cards")
     visible_count = len(visible)
     answerable_count = sum(
         questions.items[item.id].current.state == "provisional_answer"
@@ -1042,9 +1054,9 @@ def _research_page(
         candidate_coverage.items[item.id].current.tier for item in visible
     )
     canonical_url = urljoin(base_url, "research/")
-    stylesheet_url = _stylesheet_url(base_url)
-    script_url = urljoin(base_url, "assets/research.js")
-    home_url = urljoin(base_url, "./")
+    stylesheet_url = _stylesheet_url(link_base)
+    script_url = urljoin(link_base, "assets/research.js")
+    home_url = urljoin(link_base, "./")
     if not visible:
         return f'''<!doctype html>
 <html lang="ja" class="research-document">
@@ -1147,6 +1159,8 @@ def _page(
     catalog: Catalog,
     research_queries: ResearchQueryRegistry,
     exam_audit: ExamCoverageAudit | None = None,
+    *,
+    worker: bool = False,
 ) -> str:
     projection = load_public_progress()
     validate_public_progress(catalog, projection)
@@ -1168,13 +1182,19 @@ def _page(
     subtopic_count = sum(len(group.subtopics) for group in catalog.taxonomy.groups)
     canonical_url = urljoin(base_url, "./")
     og_url = urljoin(base_url, "assets/og.png")
-    stylesheet_url = _stylesheet_url(base_url)
-    script_url = _versioned_asset_url(base_url, "catalog.js")
-    research_url = urljoin(base_url, "research/")
-    history_script_url = urljoin(base_url, "assets/answer-history.js")
-    session_script_url = urljoin(base_url, "assets/study-session.js")
-    study_script_url = urljoin(base_url, "assets/study-ui.js")
-    practice_script_url = _versioned_asset_url(base_url, "practice-ui.js")
+    link_base = "/" if worker else base_url
+    stylesheet_url = _stylesheet_url(link_base)
+    script_url = _versioned_asset_url(link_base, "catalog.js")
+    research_url = urljoin(link_base, "research/")
+    history_script_url = urljoin(link_base, "assets/answer-history.js")
+    session_script_url = urljoin(link_base, "assets/study-session.js")
+    study_script_url = urljoin(link_base, "assets/study-ui.js")
+    practice_script_url = _versioned_asset_url(link_base, "practice-ui.js")
+    learning_link = (
+        '\n    <p><a href="/learning/">ログインして学習する</a></p>'
+        '\n    <p><a href="/history-transfer/">旧サイトの学習データを引き継ぐ</a></p>'
+        if worker else ""
+    )
     practice_variants = load_practice(catalog)
     current_edition = catalog.question_editions.editions[
         catalog.question_editions.current
@@ -1413,7 +1433,7 @@ def _page(
 
   <footer class="site-footer">
     <p>2択問題は台帳の内容から作成した自作です。原典の問題文・図版・PDFは掲載していません。</p>
-    <p>回答履歴・理解メモは端末内のみ / Cookie・外部解析なし / 導入層版：{escape(catalog.coverage.current)}</p>
+    <p>回答履歴・理解メモは端末内のみ / Cookie・外部解析なし / 導入層版：{escape(catalog.coverage.current)}</p>{learning_link}
   </footer>
   <template id="understanding-note-editor">
     <form class="understanding-note">
@@ -1441,9 +1461,12 @@ def _prepare_output(output: Path) -> None:
     shutil.rmtree(output)
 
 
-def build_site(output: Path, base_url: str, *, include_history_transfer: bool = False) -> tuple[int, int]:
+def build_site(output: Path, base_url: str, *, worker: bool = False,
+               include_history_transfer: bool = False) -> tuple[int, int]:
     if not _BASE_URL.fullmatch(base_url):
         raise ValueError("base URL must be an HTTPS directory URL ending in /")
+    if worker and urlsplit(base_url).path != "/":
+        raise ValueError("Workers base URL must be an HTTPS origin followed by /")
     catalog = load_catalog()
     exam_audit = load_exam_coverage(catalog)
     research_queries = load_research_queries(catalog)
@@ -1460,7 +1483,7 @@ def build_site(output: Path, base_url: str, *, include_history_transfer: bool = 
         research = temp / "research"
         assets.mkdir(parents=True)
         research.mkdir(parents=True)
-        root_page = _page(base_url, catalog, research_queries, exam_audit)
+        root_page = _page(base_url, catalog, research_queries, exam_audit, worker=worker)
         (temp / "index.html").write_text(root_page, encoding="utf-8")
         (temp / "404.html").write_text(root_page, encoding="utf-8")
         (research / "index.html").write_text(
@@ -1470,31 +1493,41 @@ def build_site(output: Path, base_url: str, *, include_history_transfer: bool = 
                 research_queries,
                 research_questions,
                 research_coverage,
+                worker=worker,
             ),
             encoding="utf-8",
         )
-        (temp / ".nojekyll").write_text("", encoding="utf-8")
         (temp / _OUTPUT_MARKER).write_text(_OUTPUT_MARKER_CONTENT, encoding="utf-8")
-        (assets / "styles.css").write_text(_asset_text("styles.css"), encoding="utf-8")
-        (assets / "catalog.js").write_text(_asset_text("catalog.js"), encoding="utf-8")
-        (assets / "answer-history.js").write_text(_asset_text("answer-history.js"), encoding="utf-8")
-        for asset in ("study-session.js", "study-ui.js", "practice-ui.js"):
-            (assets / asset).write_text(_asset_text(asset), encoding="utf-8")
-        (assets / "research.js").write_text(
-            _asset_text("research.js"),
-            encoding="utf-8",
-        )
-        og_source = Path(__file__).with_name("static") / "og.png"
-        if og_source.exists():
-            shutil.copy2(og_source, assets / "og.png")
-        else:
-            raise ValueError("social preview asset is missing")
-        if include_history_transfer:
+        for asset in _PUBLIC_ASSETS:
+            if asset == "og.png":
+                og_source = Path(__file__).with_name("static") / asset
+                if not og_source.exists():
+                    raise ValueError("social preview asset is missing")
+                shutil.copy2(og_source, assets / asset)
+            else:
+                (assets / asset).write_text(_asset_text(asset), encoding="utf-8")
+        if worker or include_history_transfer:
             transfer = temp / "history-transfer"
             transfer.mkdir()
             (transfer / "index.html").write_text(_asset_text("history-transfer.html"), encoding="utf-8")
             for asset in _TRANSFER_ASSETS:
                 (assets / asset).write_text(_asset_text(asset), encoding="utf-8")
+        if worker:
+            (temp / "learning").mkdir()
+            (temp / "learning/index.html").write_text(_asset_text("learning.html"), encoding="utf-8")
+            for asset in _LEARNING_ASSETS:
+                (assets / asset).write_text(_asset_text(asset), encoding="utf-8")
+            (temp / ".assetsignore").write_text(f"/{_OUTPUT_MARKER}\n", encoding="utf-8")
+            allowed = {
+                "index.html", "404.html", "research/index.html", "learning/index.html",
+                "history-transfer/index.html", ".assetsignore", _OUTPUT_MARKER,
+                *(f"assets/{asset}" for asset in (*_PUBLIC_ASSETS, *_LEARNING_ASSETS, *_TRANSFER_ASSETS)),
+            }
+            files = {path.relative_to(temp).as_posix() for path in temp.rglob("*") if path.is_file()}
+            if files != allowed:
+                raise ValueError("Workers assets differ from the public file allowlist")
+        else:
+            (temp / ".nojekyll").write_text("", encoding="utf-8")
         _prepare_output(output)
         shutil.move(str(temp), str(output))
     return published_count, len(catalog.principles)

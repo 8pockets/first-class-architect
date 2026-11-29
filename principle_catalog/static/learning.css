@@ -1,0 +1,58 @@
+.learning-form {
+  display: grid;
+  max-width: 42rem;
+  gap: 0.6rem;
+}
+
+.learning-form fieldset {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.learning-form label, #learning-choices label {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+#learning-choices label {
+  padding: 0.65rem 0;
+}
+
+.learning-form select, .learning-form input[type="date"] {
+  min-height: 44px;
+  width: min(100%, 16rem);
+  font: inherit;
+}
+
+.learning-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.learning-plan-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.learning-plan-controls select {
+  min-height: 44px;
+  max-width: 100%;
+  font: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.learning-items {
+  padding-inline-start: 1.4rem;
+}
+
+.learning-items > li {
+  margin-block: 0.55rem;
+  overflow-wrap: anywhere;
+}
+
+#learning-lessons details:target, #learning-lessons details:focus-within {
+  scroll-margin-block-start: 1rem;
+}
