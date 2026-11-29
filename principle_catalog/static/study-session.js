@@ -113,11 +113,11 @@
     return { ...state, items, done: [...state.done] };
   }
 
-  function createSession({ items, tier = 1, mode = "mixed", now = () => new Date() }) {
+  function createSession({ items, tier = 1, mode = "mixed", now = () => new Date(), day = historyApi().localDay }) {
     const date = new Date(typeof now === "function" ? now() : now);
     if (!Number.isFinite(date.getTime())) throw new Error("学習セットの作成日時が不正です。");
     return validateSession({ version: 1, tier, mode, createdAt: date.toISOString(),
-      day: historyApi().localDay(date), items, index: 0, done: [] });
+      day: day(date), items, index: 0, done: [] });
   }
 
   function setIndex(state, index) {

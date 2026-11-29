@@ -2832,3 +2832,71 @@ a:focus-visible {
     line-height: 1.3;
   }
 }
+
+.steel-account {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+  min-width: 0;
+}
+.steel-cloud .site-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.steel-cloud .site-header .catalog-about { grid-column: 1 / -1; }
+.steel-account [role="status"]:not(:empty) {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-end: 0;
+  z-index: 20;
+  width: max-content;
+  max-width: min(88vw, 22rem);
+  padding: 6px 9px;
+  border: 1px solid var(--line, #cbd5e1);
+  border-radius: 6px;
+  background: var(--paper, #fff);
+  color: var(--ink, #182230);
+  font-size: .8rem;
+}
+.steel-account:has(#steel-logout:not([hidden])) [role="status"] {
+  position: static;
+  max-width: 12rem;
+  margin-inline-start: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.steel-cloud.is-studying .site-header:has(.steel-account) { display: grid; }
+.steel-cloud.is-studying .site-header .catalog-about,
+.steel-cloud.is-studying #steel-transfer,
+.steel-cloud:not(.steel-signed-in) [data-favorite-toggle],
+.steel-cloud:not(.steel-signed-in) [data-answer-history],
+.steel-cloud:not(.steel-signed-in) label:has(#review-filter, #favorite-filter),
+.steel-cloud:not(.steel-signed-in) .understanding-note { display: none; }
+.steel-sync:not(:has(#steel-sync-status:not(:empty))) { display: none; }
+.steel-sync { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .8rem; }
+.is-studying .steel-sync:not(:has(#steel-retry:not([hidden]))) { display: none; }
+.steel-conflicts:not([hidden]), #steel-transfer:not([hidden]) {
+  margin-block: 10px;
+  padding: 10px;
+  border: 1px solid var(--line, #cbd5e1);
+  border-radius: 8px;
+  background: var(--paper, #fff);
+  overflow-wrap: anywhere;
+}
+.steel-conflicts h2 { font-size: .95rem; }
+.is-studying .steel-conflicts { max-height: 45vh; overflow: auto; pointer-events: auto; }
+.is-studying .steel-sync button { pointer-events: auto; }
+.steel-conflicts fieldset { min-width: 0; }
+.steel-conflicts fieldset p { white-space: pre-wrap; }
+#steel-transfer > summary { cursor: pointer; }
+#steel-import-preview select { max-width: 100%; }
+@media (max-width: 450px) {
+  .steel-account:has(#steel-logout:not([hidden])) [role="status"] { position: absolute; margin: 0; }
+  .steel-cloud .site-header { padding-inline: 10px; column-gap: 6px; }
+}
+@media print {
+  .steel-cloud .site-header, .steel-account, .steel-sync, .steel-conflicts, #steel-transfer { display: none !important; }
+}

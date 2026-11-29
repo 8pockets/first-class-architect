@@ -121,7 +121,7 @@
     return filter === "all";
   }
 
-  function createStore({ storage, now = () => new Date(), uuid, sessionId }) {
+  function createStore({ storage, now = () => new Date(), uuid, sessionId, offset = (date) => date.getTimezoneOffset() }) {
     const makeId = uuid;
     if (typeof makeId !== "function" || !validToken(sessionId)) throw new Error("回答履歴を初期化できません。");
     function read() {
@@ -153,8 +153,9 @@
     }
     function base(type, itemId, revision) {
       const date = now();
+      const offsetMinutes = offset(date);
       return { version: 1, type, id: makeId(), itemId, revision, at: date.toISOString(),
-        day: localDay(date), offsetMinutes: date.getTimezoneOffset(), sessionId };
+        day: new Date(date.getTime() - offsetMinutes * 60_000).toISOString().slice(0, 10), offsetMinutes, sessionId };
     }
     function view(itemId, revision) {
       const event = base("view", itemId, revision);

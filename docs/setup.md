@@ -18,7 +18,15 @@ npm run test:worker-runtime
 npm exec -- wrangler dev --local --ip 127.0.0.1 --port 8765
 ```
 
-`http://127.0.0.1:8765/` と `/research/` を開き、既存の機能と固定リンクを確認する。`/learning/` にはログイン未設定の案内が表示される。`/api/v1/health` は JSON `200`、`/api/v1/catalog` は `401`、未知の `/api` 以下は JSON `404`、存在しないページは HTML `404`。ローカルの `--base-url` はメタデータ用で、CSS・JS やサイト内リンクは同じ origin を参照する。既存の `tests/browser-layout.acceptance.js` と `tests/browser-history.acceptance.js` もこのポートで実行できる。
+`http://127.0.0.1:8765/` と `/research/` を開き、既存の機能と固定リンクを確認する。`/learning/` はトップにリダイレクトする。`/api/v1/health` は JSON `200`、未ログインの `/api/v1/steel/state` は `401`、未知の `/api` 以下は JSON `404`、存在しないページは HTML `404`。ローカルの `--base-url` はメタデータ用で、CSS・JS やサイト内リンクは同じ origin を参照する。
+
+### 統合した台帳学習のモック検証
+
+Workers用ビルドとバンドルのdry-run後に `npm run dev:mock` を起動し、[統合台帳のブラウザ受け入れ](../tests/browser-steel.acceptance.js) を Playwright で実行する。認証・シート・旧履歴は合成データを使う。試験ごとにモックを再起動すると記録が初期化される。
+
+実シート接続の承認後、対象環境の非公開Learningスプレッドシートに `SteelJournal` タブを追加し、`npm run sheets:plan` が出力する `SteelJournal` のヘッダーだけを1行目に入れる。旧タブは参照用として保管する。実データを取り込む前に、現行Chromeの記録をJSONへ書き出して保管し、サイトのプレビューで項目別件数と競合を確認する。
+
+以下のPhase 2・3のブラウザ手順は、統合前の版で使った検証記録。
 
 ### Phase 2 のブラウザ検証
 

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { CATALOG_HEADERS, LEARNING_HEADERS } from "../worker/src/sheet-schema.ts";
+import { CATALOG_HEADERS, LEARNING_HEADERS, STEEL_HEADERS } from "../worker/src/sheet-schema.ts";
 
 export function planTabs(schema, snapshot = {}) {
   if (typeof snapshot !== "object" || snapshot === null || Array.isArray(snapshot)) {
@@ -28,7 +28,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     } });
     const read = (path) => path === undefined ? undefined : JSON.parse(readFileSync(path, "utf8"));
     const catalog = planTabs(CATALOG_HEADERS, read(values["catalog-snapshot"]));
-    const learning = planTabs(LEARNING_HEADERS, read(values["learning-snapshot"]));
+    const learning = planTabs({ ...LEARNING_HEADERS, ...STEEL_HEADERS }, read(values["learning-snapshot"]));
     console.log(JSON.stringify({ mode: "dry-run", catalog, learning }, null, 2));
     if ([...catalog, ...learning].some((tab) => tab.action === "conflict")) process.exitCode = 1;
   } catch {

@@ -132,7 +132,7 @@ def load_practice(
     return result
 
 
-def render_practice(variant: PracticeVariant) -> str:
+def render_practice(variant: PracticeVariant, *, reference_only: bool = False) -> str:
     """Render safe, progressively enhanced markup for optional separate practice."""
 
     dom_id = f"practice-{variant.id}"
@@ -158,6 +158,20 @@ def render_practice(variant: PracticeVariant) -> str:
         for label, text in (("A", variant.choice_a), ("B", variant.choice_b))
     )
     pages = "・".join(f"P{page}" for page in variant.source_pages)
+    if reference_only:
+        return f"""
+<details class="practice-panel">
+  <summary>追加資料：{escape(variant.title)}</summary>
+  <div class="practice-body">
+    <p class="practice-prompt">{escape(variant.prompt)}</p>
+    {figure_html}
+    <p>A {escape(variant.choice_a)}</p>
+    <p>B {escape(variant.choice_b)}</p>
+    <p><strong>正解：{escape(variant.correct)}</strong></p>
+    <p>{escape(variant.explanation)}</p>
+    <p class="practice-source">根拠：教材{escape(pages)}。{escape(variant.source_note)}</p>
+  </div>
+</details>"""
     return f"""
 <details class="practice-panel" data-practice-panel
   data-practice-id="{escape(variant.item_id)}" data-practice-parent-id="{escape(variant.parent_id)}"

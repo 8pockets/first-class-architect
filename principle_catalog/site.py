@@ -59,9 +59,7 @@ _PUBLIC_ASSETS = (
     "styles.css", "catalog.js", "answer-history.js", "study-session.js",
     "study-ui.js", "practice-ui.js", "research.js", "og.png",
 )
-_LEARNING_ASSETS = (
-    "learning.js", "learning-store.js", "learning-sync.js", "adaptive-learning.js", "learning-dashboard.js", "learning.css",
-)
+_STEEL_ASSETS = ("steel-app.js", "steel-store.js", "steel-journal.js")
 _TRANSFER_ASSETS = ("history-transfer.js", "history-transfer-ui.js")
 _TYPE_LABELS = {
     "principle": "原理",
@@ -470,6 +468,8 @@ def _taxonomy_sections(
     legacy_search_aliases: dict[str, tuple[str, ...]],
     research_queries: ResearchQueryRegistry,
     practice_variants: dict | None = None,
+    *,
+    practice_reference_only: bool = False,
 ) -> str:
     by_subtopic: dict[str, list[Principle]] = {}
     for item in items:
@@ -499,7 +499,10 @@ def _taxonomy_sections(
                         if item.id in research_queries.items
                         else None
                     ),
-                    "".join(render_practice(variant) for variant in (practice_variants or {}).get(item.id, ())),
+                    "".join(
+                        render_practice(variant, reference_only=practice_reference_only)
+                        for variant in (practice_variants or {}).get(item.id, ())
+                    ),
                 )
                 for item in subtopic_items
             )
@@ -1190,11 +1193,53 @@ def _page(
     session_script_url = urljoin(link_base, "assets/study-session.js")
     study_script_url = urljoin(link_base, "assets/study-ui.js")
     practice_script_url = _versioned_asset_url(link_base, "practice-ui.js")
-    learning_link = (
-        '\n    <p><a href="/learning/">ログインして学習する</a></p>'
-        '\n    <p><a href="/history-transfer/">旧サイトの学習データを引き継ぐ</a></p>'
-        if worker else ""
+    scripts = '<script type="module" src="/assets/steel-app.js"></script>' if worker else "\n  ".join(
+        f'<script defer src="{escape(url)}"></script>' for url in (
+            history_script_url, session_script_url, script_url, study_script_url, practice_script_url,
+        )
     )
+    account = """
+    <div class="steel-account">
+      <div id="steel-login"></div>
+      <button type="button" id="steel-logout" hidden>ログアウト</button>
+      <span id="steel-account-status" role="status" aria-live="polite"></span>
+    </div>""" if worker else ""
+    transfer_controls = """
+      <details id="steel-transfer" hidden>
+        <summary>学習データの引き継ぎ・バックアップ</summary>
+        <div class="history-backup-actions">
+          <button type="button" id="steel-import-device">この端末の記録を引き継ぐ</button>
+          <label>バックアップJSONを選択<input id="steel-import-file" type="file" accept="application/json,.json"></label>
+          <button type="button" id="steel-backup">学習記録をバックアップ</button>
+        </div>
+        <div id="steel-import-preview" aria-live="polite"></div>
+        <button type="button" id="steel-import-apply" hidden>この内容で取り込む</button>
+        <p id="steel-import-status" role="status"></p>
+      </details>""" if worker else ""
+    sync_controls = """
+      <div class="steel-sync">
+        <span id="steel-sync-status" role="status" aria-live="polite"></span>
+        <button type="button" id="steel-retry" hidden>同期を再試行</button>
+      </div>
+      <section id="steel-conflicts" class="steel-conflicts" hidden></section>""" if worker else ""
+    history_about = "Googleログイン後、学習記録を非公開のGoogle Sheetsと同期します。" if worker else (
+        "履歴はこの端末のブラウザ内だけに保存します。端末間の自動同期はありません。"
+        "ブラウザのデータ削除に備えてバックアップしてください。"
+    )
+    favorite_about = "お気に入りも同期されます。" if worker else (
+        "お気に入りもこのブラウザ内だけに保存され、履歴のバックアップには含まれません。"
+    )
+    history_controls = "" if worker else """
+      <div class="history-backup-actions">
+        <button type="button" id="history-export">履歴をバックアップ</button>
+        <label>履歴を復元・統合<input id="history-import" type="file" accept="application/json,.json"></label>
+      </div>"""
+    history_storage = (
+        "学習記録はログイン後にGoogle Sheetsと同期"
+        if worker else "回答履歴・理解メモは端末内のみ / Cookie・外部解析なし"
+    )
+    status_text = "" if worker else "履歴はこのブラウザに保存します。"
+    metrics_label = "学習アカウントの回答状況" if worker else "この端末の回答状況"
     practice_variants = load_practice(catalog)
     current_edition = catalog.question_editions.editions[
         catalog.question_editions.current
@@ -1237,16 +1282,12 @@ def _page(
   <meta property="og:image" content="{escape(og_url)}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="{escape(stylesheet_url)}">
-  <script defer src="{escape(history_script_url)}"></script>
-  <script defer src="{escape(session_script_url)}"></script>
-  <script defer src="{escape(script_url)}"></script>
-  <script defer src="{escape(study_script_url)}"></script>
-  <script defer src="{escape(practice_script_url)}"></script>
+  {scripts}
 </head>
-<body class="study-page">
+<body class="study-page{' steel-cloud' if worker else ''}">
   <a class="skip-link" href="#catalog">原理一覧へ移動</a>
   <header class="site-header">
-    <h1>鉄骨構造 <span>原理台帳</span></h1>
+    <h1>鉄骨構造 <span>原理台帳</span></h1>{account}
     <details class="catalog-about">
       <summary>台帳について</summary>
     <p class="lead">2択から結論を選び、<strong>理由・条件</strong>までつなげて理解する。</p>
@@ -1286,7 +1327,7 @@ def _page(
       <details class="study-progress-summary">
         <summary>成績・小項目の現在地</summary>
         <p class="study-guide">復習は最大5問、残りは未回答から。足りない日は10問未満で終わります。</p>
-        <div id="study-metrics" class="study-metrics" aria-label="この端末の回答状況"></div>
+        <div id="study-metrics" class="study-metrics" aria-label="{metrics_label}"></div>
         <details id="study-map" class="study-map">
           <summary>小項目ごとの現在地を見る</summary>
           <p>回答の記録です。正解数だけで習得や合格を判定するものではありません。</p>
@@ -1306,20 +1347,18 @@ def _page(
     <section class="study-history-controls" aria-labelledby="study-history-title">
       <details>
       <summary id="study-history-title">使い方・履歴の管理</summary>
-      <p>履歴はこの端末のブラウザ内だけに保存します。端末間の自動同期はありません。ブラウザのデータ削除に備えてバックアップしてください。</p>
-      <p>各問題の☆でお気に入りを登録・解除できます。「一覧・検索」の「お気に入りのみ」で絞り込めます。お気に入りもこのブラウザ内だけに保存され、履歴のバックアップには含まれません。</p>
+      <p>{history_about}</p>
+      <p>各問題の☆でお気に入りを登録・解除できます。「一覧・検索」の「お気に入りのみ」で絞り込めます。{favorite_about}</p>
       <p>A/Bを選ぶと初回回答を採点・保存します。解説を見るだけでは回答になりません。答えを見た日の解き直しは練習として記録し、独力の成績には含めません。</p>
       <p>カード下部の目アイコンで正解・解説、iアイコンで補助情報、回転矢印でもう一度解けます。コピーアイコンはChatGPTへの解説依頼文をコピーします。ChatGPTに貼り付けて送信してください。正解・解説を含むため、コピー後の回答は答え確認後として扱います。各アイコンには操作名のツールチップがあります。</p>
       <p>誤答は要復習、独力で2回連続誤答すると重点復習。日を分けた初回回答で2回連続正解すると復習対象から外れます。合格や習得を保証する判定ではありません。</p>
       <p>今日の復習には、まだ答えを見ていない日の問題を選びます。一覧の「要復習」からは同じ日の練習もできます。</p>
       <p class="search-disclosure">「Googleで解説を探す」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
-      <div class="history-backup-actions">
-        <button type="button" id="history-export">履歴をバックアップ</button>
-        <label>履歴を復元・統合<input id="history-import" type="file" accept="application/json,.json"></label>
-      </div>
+      {history_controls}
       </details>
       <noscript><p>回答の採点・保存・絞込みにはJavaScriptが必要です。正解と解説は各カードで開けます。</p></noscript>
     </section>
+    {transfer_controls}
 
     <details id="catalog-browser" class="catalog-browser">
       <summary>一覧・検索</summary>
@@ -1332,7 +1371,7 @@ def _page(
         <input type="search" id="catalog-search" placeholder="例：座屈、アンカーボルト、溶接" autocomplete="off">
       </label>
       <label class="select-field">
-        <span>この端末の回答・復習</span>
+        <span>{'回答・復習' if worker else 'この端末の回答・復習'}</span>
         <select id="review-filter">
           <option value="all">すべて</option>
           <option value="unanswered">未回答</option>
@@ -1391,8 +1430,8 @@ def _page(
 
     <div class="study-notices">
       <p id="study-status" role="status" aria-live="polite"></p>
-      <p id="history-status" role="status" aria-live="polite">履歴はこのブラウザに保存します。</p>
-      <p id="favorite-status" role="status" aria-live="polite"></p>
+      <p id="history-status" role="status" aria-live="polite">{status_text}</p>
+      <p id="favorite-status" role="status" aria-live="polite"></p>{sync_controls}
     </div>
 
     {legacy_section_routes}
@@ -1426,6 +1465,7 @@ def _page(
           legacy_search_aliases,
           research_queries,
           practice_variants,
+          practice_reference_only=worker,
       )}
       <p class="empty-state" id="empty-state" hidden>条件に一致する原理がありません。</p>
     </div>
@@ -1433,7 +1473,7 @@ def _page(
 
   <footer class="site-footer">
     <p>2択問題は台帳の内容から作成した自作です。原典の問題文・図版・PDFは掲載していません。</p>
-    <p>回答履歴・理解メモは端末内のみ / Cookie・外部解析なし / 導入層版：{escape(catalog.coverage.current)}</p>{learning_link}
+    <p>{history_storage} / 導入層版：{escape(catalog.coverage.current)}</p>
   </footer>
   <template id="understanding-note-editor">
     <form class="understanding-note">
@@ -1513,15 +1553,13 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
             for asset in _TRANSFER_ASSETS:
                 (assets / asset).write_text(_asset_text(asset), encoding="utf-8")
         if worker:
-            (temp / "learning").mkdir()
-            (temp / "learning/index.html").write_text(_asset_text("learning.html"), encoding="utf-8")
-            for asset in _LEARNING_ASSETS:
+            for asset in _STEEL_ASSETS:
                 (assets / asset).write_text(_asset_text(asset), encoding="utf-8")
             (temp / ".assetsignore").write_text(f"/{_OUTPUT_MARKER}\n", encoding="utf-8")
             allowed = {
-                "index.html", "404.html", "research/index.html", "learning/index.html",
+                "index.html", "404.html", "research/index.html",
                 "history-transfer/index.html", ".assetsignore", _OUTPUT_MARKER,
-                *(f"assets/{asset}" for asset in (*_PUBLIC_ASSETS, *_LEARNING_ASSETS, *_TRANSFER_ASSETS)),
+                *(f"assets/{asset}" for asset in (*_PUBLIC_ASSETS, *_STEEL_ASSETS, *_TRANSFER_ASSETS)),
             }
             files = {path.relative_to(temp).as_posix() for path in temp.rglob("*") if path.is_file()}
             if files != allowed:

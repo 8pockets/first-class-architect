@@ -2,12 +2,14 @@ import { AuthError, createOwnerVerifier } from "./google-auth.ts";
 import { InputError, OWNER_ID } from "./learning-data.ts";
 import { createLearningService, PayloadTooLarge } from "./learning.ts";
 import { createCatalogReader, createSheetsClient, SheetsError } from "./sheets.ts";
+import { createSteelService } from "./steel.ts";
 
 const API_BASE = "/api/v1";
 const METHODS = new Map([
   ["/health", "GET"], ["/auth-config", "GET"], ["/me", "GET"], ["/catalog", "GET"], ["/state", "GET"],
   ["/daily-plan", "GET"],
   ["/attempts:sync", "POST"], ["/lesson-events:sync", "POST"], ["/settings", "PUT"],
+  ["/steel/state", "GET"], ["/steel/sync", "POST"],
 ]);
 const API_ERRORS = {
   400: ["invalid_request", "Invalid JSON or learning request."],
@@ -36,10 +38,14 @@ export function createWorker(fetcher: typeof fetch = fetch) {
   const sheets = createSheetsClient(fetcher);
   const catalog = createCatalogReader(sheets);
   const learning = createLearningService(sheets, catalog);
+  const steel = createSteelService(sheets);
 
   return {
     async fetch(request: Request, env: Env): Promise<Response> {
       const { pathname, origin } = new URL(request.url);
+      if (pathname === "/learning" || pathname === "/learning/") {
+        return new Response(null, { status: 302, headers: { Location: "/", "Cache-Control": "no-store" } });
+      }
       if (pathname !== "/api" && !pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
       const endpoint = pathname.startsWith(API_BASE + "/") ? pathname.slice(API_BASE.length) : "";
       const method = METHODS.get(endpoint);
@@ -55,8 +61,15 @@ export function createWorker(fetcher: typeof fetch = fetch) {
           && (suppliedOrigin !== origin || (configured?.length && !configured.includes(suppliedOrigin)))) return failure(403);
 
       try {
-        await verifyOwner(request, env.GOOGLE_OAUTH_CLIENT_ID, env.ALLOWED_GOOGLE_SUB);
+        const sub = await verifyOwner(request, env.GOOGLE_OAUTH_CLIENT_ID, env.ALLOWED_GOOGLE_SUB);
         if (endpoint === "/me") return json({ userId: OWNER_ID });
+        if (endpoint.startsWith("/steel/")) {
+          const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sub));
+          const owner = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+          const response = json({ owner, ...await steel(endpoint, request, env, owner) });
+          response.headers.set("Cache-Control", "private, no-store");
+          return response;
+        }
         if (endpoint === "/catalog") return json(await catalog.published(env.GOOGLE_SERVICE_ACCOUNT_JSON, env.CATALOG_SPREADSHEET_ID));
         const response = json(await learning(endpoint, request, env));
         response.headers.set("Cache-Control", "private, no-store");

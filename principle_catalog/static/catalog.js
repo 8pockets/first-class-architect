@@ -2,6 +2,9 @@
   "use strict";
 
   const root = document.querySelector("[data-catalog-root]");
+  const cloud = globalThis.ArchitectSteel;
+  const storage = cloud ? () => cloud.storage : () => window.localStorage;
+  const studyDay = (date = new Date()) => (cloud?.day ?? globalThis.ArchitectAnswerHistory.localDay)(date);
   const search = document.querySelector("#catalog-search");
   const progress = document.querySelector("#progress-filter");
   const sourceKind = document.querySelector("#source-kind-filter");
@@ -71,7 +74,7 @@
       for (const card of cards) {
         if (card.dataset.studyId && card.querySelector("[data-favorite-toggle]")) {
           next.set(card.dataset.studyId,
-            window.localStorage.getItem(FAVORITE_PREFIX + card.dataset.studyId) === "true");
+            storage().getItem(FAVORITE_PREFIX + card.dataset.studyId) === "true");
         }
       }
       favorites.clear();
@@ -114,10 +117,10 @@
     correctChoice: card.dataset.correctChoice,
   });
   const canRecord = (card) =>
-    Boolean(historyStore && card?.dataset.studyId && card.dataset.questionRevision &&
+    Boolean(historyStore && (!cloud || cloud.signedIn) && card?.dataset.studyId && card.dataset.questionRevision &&
       ["A", "B"].includes(card.dataset.correctChoice));
   const eventTime = (event) =>
-    `${new Date(Date.parse(event.at) - event.offsetMinutes * 60000).toISOString().slice(0, 16).replace("T", " ")}（回答時の現地日時）`;
+    `${new Date(Date.parse(event.at) - event.offsetMinutes * 60000).toISOString().slice(0, 16).replace("T", " ")}（${cloud && event.offsetMinutes === cloud.offset ? "日本時間" : "回答時の現地日時"}）`;
 
   const renderChoiceFeedback = (card, selected) => {
     for (const choice of choicesByCard.get(card) ?? []) {
@@ -181,7 +184,7 @@
 
   const resetStaleAttempts = () => {
     if (!historyAPI) return;
-    const today = historyAPI.localDay(new Date());
+    const today = studyDay();
     for (const [card, attempt] of attempts) {
       if (attempt.day !== today) attempts.delete(card);
     }
@@ -200,7 +203,7 @@
 
   if (historyAPI) {
     try {
-      historyStore = historyAPI.createStore({ storage: window.localStorage, uuid, sessionId: uuid() });
+      historyStore = historyAPI.createStore({ storage: storage(), uuid, sessionId: uuid(), offset: cloud ? () => cloud.offset : undefined });
       refreshHistory();
     } catch (error) { reportHistory(`回答履歴を利用できません。${error.message}`, true); }
   } else if (reviewFilter) {
@@ -212,7 +215,7 @@
     // A failed persistence write must not turn already-seen material into an
     // independent answer later in this page session when storage recovers.
     const days = viewedDays.get(card) ?? new Set();
-    days.add(historyAPI.localDay(new Date()));
+    days.add(studyDay());
     viewedDays.set(card, days);
     const { itemId, revision } = metadata(card);
     try { historyStore.view(itemId, revision); }
@@ -260,9 +263,9 @@
     const card = choice.closest(".principle-card");
     if (!canRecord(card)) return;
     if ((card.querySelector("[data-answer-history]")?.open && summaries.get(card)?.hasHistory) ||
-        viewedDays.get(card)?.has(historyAPI.localDay(new Date()))) markViewed(card);
+        viewedDays.get(card)?.has(studyDay())) markViewed(card);
     let attempt = attempts.get(card);
-    const day = historyAPI.localDay(new Date());
+    const day = studyDay();
     if (!attempt || attempt.day !== day) { attempt = { id: uuid(), answered: false, day }; attempts.set(card, attempt); }
     if (attempt.answered) return;
     // Lock before saving: repeated clicks never create another answer, even if storage fails.
@@ -276,7 +279,7 @@
         choice: choice.dataset.answerChoice });
       refreshHistory();
       publish("architect:answer", { ...metadata(card), answer: attempt.answer });
-      if (!historyFailure) reportHistory("回答をこのブラウザに保存しました。表示中のカードは、絞込みを操作するまで移動・非表示にしません。");
+      if (!historyFailure) reportHistory(cloud ? "" : "回答をこのブラウザに保存しました。表示中のカードは、絞込みを操作するまで移動・非表示にしません。");
     } catch (error) {
       reportHistory(error.message, true);
       const result = card.querySelector("[data-answer-result]");
@@ -410,20 +413,27 @@
         if (!disclosure.open) return;
         disclosure.removeEventListener("toggle", mountEditor);
         const key = `architect-steel-notes:v1:item:${slot.dataset.understandingNote}`;
+        const revision = slot.closest(".principle-card")?.dataset.questionRevision;
         const editor = noteTemplate.content.firstElementChild.cloneNode(true);
         const field = editor.querySelector("textarea");
         const status = editor.querySelector('[role="status"]');
         let saved = "";
+        let parents;
         const report = (message, error = false) => {
           status.dataset.error = String(error);
           status.textContent = message;
         };
-        const read = () => {
+        const read = (reset = false) => {
+          if (cloud) {
+            editor.hidden = !cloud.signedIn;
+            if (reset) { saved = ""; field.value = ""; }
+          }
           if (field.value !== saved) return;
           try {
-            saved = window.localStorage.getItem(key) ?? "";
+            saved = storage().getItem(key) ?? "";
             field.value = saved;
-            report(saved ? "このブラウザに保存済みです。" : "このブラウザに保存します。");
+            parents = cloud?.parents(key);
+            report(cloud ? "" : saved ? "このブラウザに保存済みです。" : "このブラウザに保存します。");
           } catch {
             report("メモを読み込めませんでした。", true);
           }
@@ -436,11 +446,13 @@
           event.preventDefault();
           const value = field.value.trim() ? field.value : "";
           try {
-            if (value) window.localStorage.setItem(key, value);
-            else window.localStorage.removeItem(key);
+            if (cloud) cloud.saveNote(key, value || null, parents, revision);
+            else if (value) storage().setItem(key, value);
+            else storage().removeItem(key);
+            parents = cloud?.parents(key);
             saved = value;
             field.value = saved;
-            report(saved ? "このブラウザに保存しました。" : "メモを削除しました。");
+            report(saved ? (cloud ? "メモを更新しました。" : "このブラウザに保存しました。") : "メモを削除しました。");
           } catch {
             report("メモを保存できませんでした。入力内容は残っています。", true);
           }
@@ -451,6 +463,9 @@
       };
       disclosure.addEventListener("toggle", mountEditor);
     }
+    if (cloud) document.addEventListener("architect:steel-state", (event) => {
+      for (const read of noteReaders.values()) read(event.detail.reason === "logout");
+    });
     window.addEventListener("storage", (event) => {
       if (event.key === null) {
         for (const read of noteReaders.values()) read();
@@ -507,7 +522,7 @@
           setAnswerOpen(disclosure, false);
         }
       }
-      if (historyStore) attempts.set(card, { id: uuid(), answered: false, day: historyAPI.localDay(new Date()) });
+      if (historyStore) attempts.set(card, { id: uuid(), answered: false, day: studyDay() });
       refreshHistory();
       syncBulkAnswerButton();
       if (!historyFailure) reportHistory("新しい試行を開始しました。今日すでに答えを確認した問題は、答え確認後の回答として記録します。");
@@ -628,17 +643,43 @@
     refreshFavorites();
   });
 
-  refreshFavorites();
+  function refreshPrivateControls(event) {
+    if (!cloud) return;
+    const signedIn = cloud.signedIn;
+    document.body.classList.toggle("steel-signed-in", signedIn);
+    if (!signedIn && event) {
+      attempts.clear();
+      viewedDays.clear();
+      if (reviewFilter) reviewFilter.value = "all";
+      if (favoriteFilter) favoriteFilter.checked = false;
+      closeAnswers();
+      for (const card of cards) {
+        const panel = card.querySelector("[data-answer-history]");
+        if (panel) panel.open = false;
+        renderChoiceFeedback(card, null);
+      }
+    }
+    refreshHistory();
+    refreshFavorites();
+    if (event?.detail.reason === "logout" && catalogProjection) applyFilters();
+  }
+
+  if (cloud) {
+    document.addEventListener("architect:steel-state", refreshPrivateControls);
+    refreshPrivateControls();
+  }
+  else refreshFavorites();
   for (const card of cards) {
     const button = card.querySelector("[data-favorite-toggle]");
     if (!button || !card.dataset.studyId) continue;
     button.addEventListener("click", () => {
+      if (cloud && !cloud.signedIn) return;
       // Read before toggling so another tab's most recent value is respected.
       if (!refreshFavorites()) return;
       const id = card.dataset.studyId;
       const selected = favorites.get(id) !== true;
       try {
-        window.localStorage.setItem(FAVORITE_PREFIX + id, String(selected));
+        storage().setItem(FAVORITE_PREFIX + id, String(selected));
         favorites.set(id, selected);
         renderFavorite(card);
         reportFavorite(selected ? "お気に入りに追加しました。" : "お気に入りを解除しました。");
@@ -660,7 +701,7 @@
       url = URL.createObjectURL(new Blob([historyStore.exportBackup()], { type: "application/json" }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = `steel-answer-history-${historyAPI.localDay(new Date())}.json`;
+      link.download = `steel-answer-history-${studyDay()}.json`;
       link.click();
       reportHistory("回答履歴のバックアップをダウンロードしました。個人の学習記録として安全に保管してください。", false, true);
     } catch (error) { reportHistory(`バックアップできません。${error.message}`, true); }

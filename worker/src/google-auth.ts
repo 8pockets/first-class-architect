@@ -54,5 +54,6 @@ export function createOwnerVerifier(fetcher: typeof fetch) {
     if (!clientId || !allowedSub) throw new AuthError(503);
     const { sub } = await verify(token, clientId);
     if (sub !== allowedSub) throw new AuthError(403);
+    return sub;
   };
 }

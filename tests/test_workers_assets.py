@@ -14,22 +14,23 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     html = (worker / "index.html").read_text()
     assert '<link rel="canonical" href="https://worker.example.invalid/">' in html
     assert '<meta property="og:image" content="https://worker.example.invalid/assets/og.png">' in html
-    assert 'src="/assets/catalog.js?' in html
-    assert 'href="/learning/"' in html
-    assert 'href="/history-transfer/"' in html
+    assert 'src="/assets/steel-app.js"' in html
+    assert 'id="steel-login"' in html
+    assert 'id="steel-import-file"' in html
+    assert html.count("追加資料：") == 6
+    assert "data-practice-choice" not in html
     assert (worker / "404.html").read_text() == html
     assert 'href="/#structure.steel.fire-strength-fireproofing"' in (worker / "research/index.html").read_text()
 
     pattern = r'data-study-id="([^"]+)"\s+data-question-revision="([^"]+)"'
     assert re.findall(pattern, html) == re.findall(pattern, (pages / "index.html").read_text())
     assert {file.relative_to(worker).as_posix() for file in worker.rglob("*") if file.is_file()} == {
-        "index.html", "404.html", "research/index.html", "learning/index.html", ".assetsignore",
-        ".principle-catalog-output", "assets/learning.js", "assets/answer-history.js", "assets/catalog.js",
+        "index.html", "404.html", "research/index.html", ".assetsignore",
+        ".principle-catalog-output", "assets/answer-history.js", "assets/catalog.js",
         "assets/study-session.js", "assets/study-ui.js", "assets/practice-ui.js", "assets/research.js",
         "assets/styles.css", "assets/og.png",
         "history-transfer/index.html", "assets/history-transfer.js", "assets/history-transfer-ui.js",
-        "assets/learning-store.js", "assets/learning-sync.js", "assets/adaptive-learning.js", "assets/learning-dashboard.js",
-        "assets/learning.css",
+        "assets/steel-app.js", "assets/steel-journal.js", "assets/steel-store.js",
     }
     assert (worker / ".assetsignore").read_text() == "/.principle-catalog-output\n"
     assert not (pages / "learning").exists()

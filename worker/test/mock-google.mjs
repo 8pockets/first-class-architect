@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { exportJWK, exportPKCS8, generateKeyPair, jwtVerify, SignJWT } from "jose";
 import { catalogRows, learningRows } from "./fixture.mjs";
+import { STEEL_HEADERS } from "../src/sheet-schema.ts";
 
 const clientId = "fixture.apps.googleusercontent.com";
 const member = "123456789012345678901";
@@ -14,7 +15,7 @@ const keys = Promise.all([
 ]);
 
 export async function googleMock({ rows = catalogRows(), sheetStatuses = [], failedJwks = false,
-  learning = learningRows(), appendOutcomes = [], beforeAppend } = {}) {
+  learning = learningRows(), steel = [[...STEEL_HEADERS.SteelJournal]], appendOutcomes = [], beforeAppend } = {}) {
   const [googleKey, serviceKey] = await keys;
   const jwk = { ...await exportJWK(googleKey.publicKey), alg: "RS256", kid: keyId, use: "sig" };
   const counters = { jwks: 0, token: 0, sheets: 0 };
@@ -74,6 +75,9 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
       assert.equal(scopes.get(request.headers.get("Authorization")), readScope);
       assert.equal(url.searchParams.get("valueRenderOption"), "UNFORMATTED_VALUE");
       const tabs = url.searchParams.getAll("ranges").map((value) => value.slice(1, -1));
+      if (tabs.length === 1 && tabs[0] === "SteelJournal") {
+        return Response.json({ valueRanges: [{ values: steel }] });
+      }
       assert.deepEqual(tabs, Object.keys(learning));
       return Response.json({ valueRanges: tabs.map((tab) => ({ values: learning[tab] })) });
     }
@@ -91,18 +95,18 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
         return Response.json({ updatedRows: 1 });
       }
       assert.equal(request.method, "POST");
-      assert.ok(["Attempts!A:M:append", "LessonEvents!A:G:append"].includes(range));
+      assert.ok(["Attempts!A:M:append", "LessonEvents!A:G:append", "SteelJournal!A:O:append"].includes(range));
       assert.equal(url.searchParams.get("insertDataOption"), "INSERT_ROWS");
       const [tab] = range.split("!");
       const outcome = appendOutcomes.shift();
       if (outcome === "throttled") return new Response("private upstream error", { status: 429, headers: { "Retry-After": "2" } });
       await beforeAppend?.();
-      learning[tab].push(...values);
+      (tab === "SteelJournal" ? steel : learning[tab]).push(...values);
       if (outcome === "timeout") throw new TypeError("mock connection dropped after commit");
       return Response.json({ updates: { updatedRows: values.length } });
     }
     assert.fail(`Unexpected outbound request: ${request.method} ${url.origin}${url.pathname}`);
   }
 
-  return { env, sign, counters, writes, learning, upstream, fetch: (input, init) => upstream(new Request(input, init)) };
+  return { env, sign, counters, writes, learning, steel, upstream, fetch: (input, init) => upstream(new Request(input, init)) };
 }

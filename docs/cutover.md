@@ -33,6 +33,34 @@
 | Google ログイン | Chrome で実 Google ログインし、本人確認が完了した。`/api/v1/health` と `/api/v1/auth-config` は `200`、未認証の `/api/v1/me`・`/api/v1/catalog`・`/api/v1/state` は `401`。 |
 | 学習機能 | 本番 Catalog の3トピック・3教材・6問を表示し、教材本文の展開、演習の選択肢、回答履歴と同期状況の読み取りを確認した。 |
 
+## 台帳学習の統合と SteelJournal への移行
+
+2026年11月30日（日本時間）、本番公開と実データ移行をそれぞれ承認後に実施した。鉄骨構造の公開台帳311問を出題元とし、トップに「今日の10問」「今日の復習」と右上の Google ログインを集約した。未ログインでも台帳と解説を閲覧でき、本人のログイン後に回答や進捗を保存できる。追加確認6問は図と解説の参照資料として掲載した。旧 `/learning/` はトップに `302` で転送する。 [本番台帳](https://architect-study.8pockets.workers.dev/)
+
+学習記録の正本は既存の非公開 Learning スプレッドシートの `SteelJournal`。回答・閲覧、理解メモ、お気に入り、セットの進捗、出題範囲を保存する。通信断中に開いているセットを続けた場合は、記録を端末に一時保存し、再接続後に同期する。同じ Google アカウントで保存済みセットを別ブラウザからも再開できる。旧「本人向け学習」のタブは参照用として保管した。 [シート設定手順](./setup.md#統合した台帳学習のモック検証)
+
+### 公開後の確認
+
+| 環境 | バージョンと確認結果 |
+| --- | --- |
+| ステージング | `916b1200-ab4f-491c-a2bc-5d6ed6cbc5fa`。実 Google ログインで10問を開始し、テスト用 `SteelJournal` に合成データ7行を保存。別ブラウザで同じアカウントにログインし、10問中1問完了で第2問（K6-R3 Q042）から再開した。 |
+| 本番 | `8a61e19e-15ef-4a41-99dd-ce19feb345dd` を100%配信。公開台帳311問、`/research/`・`/history-transfer/`・`/api/v1/health` の `200`、未ログイン時の `/api/v1/steel/state` の `401` を確認。本人アカウントで Google ログインし、骨格の10問を表示して第1問から開始した。検証用セット1行の同期を照合し、その行を取り除いてから実データを移行した。 |
+
+### 本番 Chrome の学習記録58件の移行
+
+本番 Chrome の現行データを `/history-transfer/` から JSON に書き出し、リポジトリ外に保管した。本番トップの **学習データの引き継ぎ・バックアップ → この端末の記録を引き継ぐ** で、バックアップと同じ追加58件・競合0件を確認した。承認後に **この内容で取り込む** を実行し、`SteelJournal!A2:O59` の58件すべてがバックアップと一致し、重複が0件であることを照合した。
+
+| 項目 | 照合件数 |
+| --- | ---: |
+| 回答履歴 | 28件 |
+| 閲覧履歴 | 27件 |
+| 理解メモ | 1件 |
+| お気に入り（解除済み） | 1件 |
+| 途中セット | 1件 |
+| **合計** | **58件** |
+
+本番 Chrome で **続きから** を押し、10問中0問完了の状態で第1問（K6-R3 Q299）にフォーカスが移り、「Sheetsと同期済み」と表示されることを確認した。
+
 ## 本番運用
 
 ### デプロイと確認
@@ -51,26 +79,26 @@
    ```
 
 2. ステージングで変更箇所の表示と動作を確認し、本番公開の承認後に `npm exec -- wrangler deploy --env production --keep-vars` を実行する。`--keep-vars` でダッシュボードの OAuth などの変数を維持する。`deployments status --env production` で公開された version と配信割合を記録する。 [Wrangler のデプロイコマンド](https://developers.cloudflare.com/workers/wrangler/commands/workers/#deploy)
-3. `/`・`/research/`・`/learning/`・`/history-transfer/` と `/api/v1/health` が `200`、未認証の保護 API が `401` であることを確認する。本番 Chrome で本人の Google ログイン、Catalog の件数、教材・演習の表示、履歴と同期の状況を確認する。実回答の保存を確認する場合は、本人の回答1件と Learning の `Attempts` の1行を `eventId` で照合する。
-4. 障害調査には Cloudflare の **Workers & Pages → architect-study** のログまたは `npm exec -- wrangler tail --env production` を使う。発生時刻、HTTP 状態、request ID、version を控え、`5xx`、CPU 制限、Sheets エラーを確認する。ヘルス確認に加えて、ログイン後に Catalog と学習状態を読み取れることを確認する。 [Wrangler のログ](https://developers.cloudflare.com/workers/wrangler/commands/workers/#tail)・[Workers の制限](https://developers.cloudflare.com/workers/platform/limits/#cpu-time)・[Sheets の制限](https://developers.google.com/workspace/sheets/api/limits)
+3. `/`・`/research/`・`/history-transfer/` と `/api/v1/health` が `200`、`/learning/` がトップへ `302`、未ログインの `/api/v1/steel/state` が `401` であることを確認する。本番 Chrome で本人の Google ログイン、公開台帳の件数、「今日の10問」と「続きから」、同期状態を確認する。保存を検証する場合は対象の操作を `SteelJournal` の行と照合する。
+4. 障害調査には Cloudflare の **Workers & Pages → architect-study** のログまたは `npm exec -- wrangler tail --env production` を使う。発生時刻、HTTP 状態、request ID、version を控え、`5xx`、CPU 制限、Sheets エラーを確認する。ヘルス確認に加えて、ログイン後に `/api/v1/steel/state` から学習状態を読み取れることを確認する。 [Wrangler のログ](https://developers.cloudflare.com/workers/wrangler/commands/workers/#tail)・[Workers の制限](https://developers.cloudflare.com/workers/platform/limits/#cpu-time)・[Sheets の制限](https://developers.google.com/workspace/sheets/api/limits)
 
 ### 教材・シート・認証設定
 
-- 公開台帳の311問と追加確認6問は既存のカタログデータからビルドする。本人向け学習の教材は Catalog Sheet で作成し、設問・解説・出典・前提を確認してから公開対象を `published` にする。`catalog_version` を更新して公開件数を控え、既存問題を転用するときは台帳の固定 ID・改訂ハッシュと Sheet の ID・整数 revision の対応を記録する。 [教材と採点の方針](./implementation-plan.md#設計との違いと実装方針)
-- Catalog または Learning を手動で変更する前に Google Sheets の変更履歴で変更前の版を記録し、更新対象とヘッダーを照合する。変更後に本人向け学習を開き直し、件数と読み取り結果を確認する。 [シート構成の照合](./setup.md#3-サービスアカウントと非公開シート)・[Google Sheets の変更履歴](https://support.google.com/docs/answer/190843)
+- 公開台帳の311問と追加資料6件は既存のカタログデータからビルドする。問題の改訂時は固定 ID と改訂ハッシュを照合する。Learning の `SteelJournal` の固定ヘッダーは `npm run sheets:plan` で確認する。 [教材と採点の方針](./implementation-plan.md#設計との違いと実装方針)
+- Learning を手動で変更する前に Google Sheets の変更履歴で変更前の版を記録し、更新対象とヘッダーを照合する。変更後に本番トップを開き直し、Google ログイン後に件数と同期状態を確認する。 [シート構成の照合](./setup.md#統合した台帳学習のモック検証)・[Google Sheets の変更履歴](https://support.google.com/docs/answer/190843)
 - 本番 OAuth の JavaScript 生成元は `https://architect-study.8pockets.workers.dev`。シート ID・鍵・本人識別子は本番 Worker の Secret で管理する。鍵を更新する場合は、新しい鍵で本人ログインとシート接続を確認してから古い鍵を無効化する。 [認証・鍵の設定](./setup.md)
 
 ## 切り戻し
 
 ### Worker または静的ファイルの障害
 
-1. `npm exec -- wrangler deployments status --env production` で現行 version を控え、`npm exec -- wrangler versions list --env production` で動作確認済みの version が選べることを確認する。今回の切替完了時点で、Google ログイン・Catalog・学習画面まで確認済みの version は `8390b7bd-22ef-40f1-abb8-6ae8f48461ac`。それより前の初回版は認証設定が揃う前の記録として [本番公開記録](#本番公開記録) に残す。
+1. `npm exec -- wrangler deployments status --env production` で現行 version を控え、`npm exec -- wrangler versions list --env production` で動作確認済みの version が選べることを確認する。台帳の統合版は `8a61e19e-15ef-4a41-99dd-ce19feb345dd`、統合前の版は `8390b7bd-22ef-40f1-abb8-6ae8f48461ac`。統合前の版に戻した場合は旧 `/learning/` と従来のタブを使う。`SteelJournal` の行を保管し、統合版の復旧後に学習状態を照合する。
 2. 対象 version と現在のシート構成・権限・サービスアカウント鍵が適合することを確認する。承認後、`npm exec -- wrangler rollback <VERSION_ID> --env production` の `<VERSION_ID>` を対象の ID に置き換えて実行する。または Cloudflare の **Workers & Pages → architect-study → Deployments** で対象 version の **Rollback** を選ぶ。 [Cloudflare の切り戻し手順](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
-3. 対象 version が100%になったことを確認し、本番の台帳・公開ページ、API の `200/401`、Google ログイン後の教材・学習状態と旧履歴の再開を開き直して確認する。選択した version が利用できない場合は、検証済みのソースと配信物からステージングで再検証し、同じ本番デプロイ手順で復旧する。
+3. 対象 version が100%になったことを確認し、本番の台帳・公開ページ、API の `200/401`、Google ログイン後に対象版の学習状態を読み取れることを確認する。統合版では「今日の10問」と途中セットの再開を確認する。選択した version が利用できない場合は、検証済みのソースと配信物からステージングで再検証し、同じ本番デプロイ手順で復旧する。
 
 ### Google Sheets の障害
 
-Worker の切り戻し後もシートの行は現在の状態で残る。Catalog は版と対象行、Learning の回答・教材完了は `eventId` を基準に現在のシートと変更前の版を照合する。変更前の版はまずコピーで確認し、復旧対象・件数と保持する更新を確認してから、承認された行または版を復元する。復元後は本番の教材件数、履歴、同期の状況を照合する。 [Google Sheets の変更履歴](https://support.google.com/docs/answer/190843)
+Worker の切り戻し後もシートの行は現在の状態で残る。`SteelJournal` は `operation_id` と `record_key` を基準に現在のシートと変更前の版を照合する。変更前の版はまずコピーで確認し、復旧対象・件数と保持する更新を確認してから、承認された行または版を復元する。復元後は本番の履歴、セットの再開位置、同期状態を照合する。 [Google Sheets の変更履歴](https://support.google.com/docs/answer/190843)
 
 ### 旧 GitHub Pages を一時復旧する場合
 
@@ -111,7 +139,7 @@ Worker の切り戻し後もシートの行は現在の状態で残る。Catalog
 
 ## 旧履歴の移行手順
 
-旧 Pages の公開中に手順1・2を実施した。停止後も、保存済みの JSON は手順3・4で取り込める。
+この節は初回切替時の手順。旧 Pages の公開中に手順1・2を実施した。現在の取り込みは [本番 Chrome の学習記録58件の移行](#本番-chrome-の学習記録58件の移行) を参照する。
 
 1. 回答・閲覧履歴だけなら、旧台帳の **使い方・履歴の管理 → 履歴をバックアップ** で書き出せる。理解メモ・お気に入り・途中セットも必要な場合は、旧 GitHub Pages のビルド手順を `uv run --locked python -m principle_catalog build --output _site --include-history-transfer` にして公開する。既定ビルドとの差分が引き継ぎ用の3ファイルだけであることを確認する。 [最終配信時の Pages ワークフロー](https://github.com/8pockets/first-class-architect/blob/0a828ba43ea4f631610517646be4894b48c50691/.github/workflows/pages.yml)
 2. 使ってきた端末・ブラウザプロファイルごとに、旧ホストの `/first-class-architect/history-transfer/` で **移行用ファイルを保存**。JSON を手元に保管し、元のブラウザデータも残す。

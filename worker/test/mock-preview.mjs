@@ -6,7 +6,7 @@ const google = await googleMock();
 const runtime = startMockRuntime(google, {
   port: 8765,
   assets: {
-    directory: "_site-worker", binding: "ASSETS", run_worker_first: ["/api", "/api/*"],
+    directory: "_site-worker", binding: "ASSETS", run_worker_first: ["/api", "/api/*", "/learning", "/learning/"],
     routerConfig: { has_user_worker: true },
     assetConfig: { html_handling: "auto-trailing-slash", not_found_handling: "404-page" },
   },

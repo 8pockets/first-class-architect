@@ -4,6 +4,7 @@
   const catalog = globalThis.ArchitectCatalog;
   const engine = globalThis.ArchitectStudySession;
   const history = globalThis.ArchitectAnswerHistory;
+  const cloud = globalThis.ArchitectSteel;
   const dashboard = document.getElementById("study-dashboard");
   if (!catalog || !engine || !history || !dashboard) return;
   const $ = (id) => document.getElementById(id);
@@ -41,7 +42,7 @@
     try { action(...args); }
     catch (error) { message(error.message, true); }
   };
-  const localDay = () => history.localDay(new Date());
+  const localDay = () => (cloud?.day ?? history.localDay)(new Date());
   const persist = () => {
     try { store.write(state); unsaved = false; }
     catch (error) {
@@ -183,7 +184,8 @@
       suggestion.id = "study-next-tier"; suggestion.type = "button";
       suggestion.addEventListener("click", protect(() => {
         tier.value = String(Number(tier.value) + 1);
-        start("mixed");
+        if (cloud?.signedIn) cloud.storage.setItem(cloud.tierKey, tier.value);
+        requestStart("mixed");
       }));
       dashboard.append(suggestion);
     }
@@ -209,39 +211,73 @@
       refreshDashboard();
       return;
     }
-    state = engine.createSession({ items: chosen, tier: Number(tier.value), mode });
+    state = engine.createSession({ items: chosen, tier: Number(tier.value), mode, day: cloud?.day });
     persist();
     if (!unsaved) message(`${chosen.length}問を1ページにまとめました。上下にスクロールして、自分のペースで回答できます。途中で離れても、同じセットの未回答から再開できます。`);
     showSet();
   }
-  dashboard.hidden = false;
-  try {
-    store = engine.createStore({ storage: window.localStorage });
+  function loadSession() {
     const stored = store.read();
+    if (cloud) tier.value = cloud.storage.getItem(cloud.tierKey) ?? String(stored?.tier ?? 1);
     if (stored) {
-      const reconciled = engine.reconcileSession(stored, items);
+      let reconciled = engine.reconcileSession(stored, items);
+      if (cloud) {
+        // A persisted answer still counts when its companion progress write was interrupted.
+        const completed = new Set(catalog.readEvents().filter((event) =>
+          event.type === "answer" && event.at >= reconciled.createdAt)
+          .map((event) => `${event.itemId}/${event.revision}`));
+        for (const { itemId, revision } of reconciled.items) {
+          if (!reconciled.done.includes(itemId) && completed.has(`${itemId}/${revision}`)) {
+            reconciled = engine.markDone(reconciled, itemId);
+          }
+        }
+      }
       state = normalizePosition(reconciled);
-      tier.value = String(state.tier);
-      if (JSON.stringify(state) !== JSON.stringify(stored)) {
+      if (!cloud) tier.value = String(state.tier);
+      if (!cloud?.hasSessionConflict && JSON.stringify(state) !== JSON.stringify(stored)) {
         persist();
         if (!unsaved) message(JSON.stringify(reconciled) !== JSON.stringify(stored)
           ? "問題の更新を反映しました。過去の回答は保持し、変更された問題を再確認します。"
           : "保存済みの問題と回答を保持し、未回答の先頭から再開できるようにしました。");
       }
-    }
+    } else state = null;
     refreshDashboard(); syncResume();
+  }
+  function resumeSession() {
+    if (!canResume()) return;
+    state = normalizePosition(engine.reconcileSession(state, items));
+    showSet();
+  }
+  function requestStart(mode) {
+    if (!cloud) return start(mode);
+    void cloud.start(() => {
+      loadSession();
+      if (canResume()) resumeSession();
+      else start(mode);
+    }).catch((error) => message(error.message, true));
+  }
+  dashboard.hidden = false;
+  try {
+    store = engine.createStore({ storage: cloud?.storage ?? window.localStorage });
+    loadSession();
   } catch (error) {
     blocked = true;
     $("study-start").disabled = true; $("study-review").disabled = true; resume.disabled = true;
     message(`${error.message} 保存済みデータは削除していません。一覧での閲覧は続けられます。`, true);
   }
-  $("study-start").addEventListener("click", protect(() => start("mixed")));
-  $("study-review").addEventListener("click", protect(() => start("review")));
+  $("study-start").addEventListener("click", protect(() => requestStart("mixed")));
+  $("study-review").addEventListener("click", protect(() => requestStart("review")));
   resume.addEventListener("click", protect(() => {
-    if (!state) return;
-    state = normalizePosition(engine.reconcileSession(state, items));
-    tier.value = String(state.tier);
-    showSet();
+    if (cloud) {
+      if (cloud.hasSessionConflict) throw new Error("先に途中セットの競合を選んでください。");
+      void cloud.start(() => { loadSession(); resumeSession(); }).catch((error) => {
+        if (!cloud.hasSessionConflict && canResume()) resumeSession();
+        message(error.message, true);
+      });
+    } else {
+      if (state) tier.value = String(state.tier);
+      resumeSession();
+    }
   }));
   $("study-finish").addEventListener("click", protect(() => {
     if (!state) return;
@@ -264,7 +300,19 @@
   document.addEventListener("click", (event) => {
     if (menu?.open && !event.target.closest?.("#study-session-menu")) menu.open = false;
   });
-  tier.addEventListener("change", protect(refreshDashboard));
+  tier.addEventListener("change", protect(() => {
+    if (cloud?.signedIn) cloud.storage.setItem(cloud.tierKey, tier.value);
+    refreshDashboard();
+  }));
+  document.addEventListener("architect:steel-state", protect((event) => {
+    if (!cloud) return;
+    const previous = state;
+    loadSession();
+    if (!active) return;
+    if (!state || event.detail.reason === "logout" ||
+        state.createdAt !== previous?.createdAt || state.mode !== previous?.mode) leaveSession();
+    else updateSessionText();
+  }));
   document.addEventListener("architect:history", protect(() => { refreshDashboard(); if (active) updateSessionText(); }));
   document.addEventListener("architect:answer", protect((event) => {
     if (!state) return;

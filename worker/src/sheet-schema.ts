@@ -12,3 +12,9 @@ export const LEARNING_HEADERS = {
   Attempts: ["event_id", "user_id", "question_id", "question_revision", "topic_id", "mode", "selected_choice_id", "correct_choice_id", "is_correct", "confidence", "elapsed_ms", "answered_at", "received_at"],
   LessonEvents: ["event_id", "user_id", "lesson_id", "lesson_revision", "event_type", "occurred_at", "received_at"],
 } as const;
+
+export const STEEL_HEADERS = {
+  SteelJournal: ["owner_key", "operation_id", "kind", "question_id", "question_revision",
+    "occurred_at", "study_day", "answer", "correct", "independent", "record_key",
+    "value", "deleted", "modified_at", "parent_ids_json"],
+} as const;
