@@ -8,6 +8,7 @@ async (page) => {
   const results = [];
   const prefix = "architect-steel-history:v1:event:";
   let credential;
+  let blockLogout = false;
   let dropResponse = false;
   let didDropResponse = false;
 
@@ -21,7 +22,9 @@ async (page) => {
         await route.fulfill({ response: await route.fetch({ url: "http://127.0.0.1:8767/gsi/client" }) });
       } else if (url.startsWith(base)) {
         if (req.headers().authorization) credential = req.headers().authorization;
-        if (loseResponse && dropResponse && url.endsWith("/steel/sync")) {
+        if (loseResponse && blockLogout && req.method() === "DELETE" && url.endsWith("/auth/session")) {
+          await route.abort();
+        } else if (loseResponse && dropResponse && url.endsWith("/steel/sync")) {
           dropResponse = false;
           const response = await route.fetch();
           check(response.ok(), "Mock write failed before the response was dropped");
@@ -110,6 +113,11 @@ async (page) => {
     check(await pc.locator("#study-session").isHidden(), "Header login unexpectedly started a set");
     check(await pc.locator("#study-tier").inputValue() === "1", "Default wasn't core");
     check((await state()).length === 0, "Initial sheet wasn't empty");
+    await pc.reload();
+    await pc.getByText("Google ログイン済み", { exact: true }).waitFor({ timeout: 5000 });
+    check(await pc.locator("#steel-login").isHidden(), "A refresh asked for Google login again");
+    check(!(await pc.evaluate(() => document.cookie)).includes("__Host-architect-session"), "JavaScript could read the session cookie");
+    results.push("Googleログインを再読み込み後も維持・CookieはJavaScriptからアクセス不可");
 
     const sample = await pc.evaluate(() => {
       const cards = [...document.querySelectorAll('.principle-card[data-coverage-tier="1"]')]
@@ -168,6 +176,7 @@ async (page) => {
     await saveNote(activeCard(phone, 0), "スマホで編集した理解メモ");
     await activeCard(pc, 0).locator("[data-favorite-toggle]").click();
     await pc.getByText(/^未同期 /).waitFor();
+    blockLogout = true;
     await pc.locator("#steel-logout").click();
     await pc.getByText(/未同期の記録は再ログイン後に送信/).waitFor();
     check(await pc.locator("#study-resume").isHidden(), "Logged-out page displayed a private set");
@@ -177,6 +186,12 @@ async (page) => {
     await synced(phone);
     dropResponse = true;
     await a.setOffline(false);
+    const retryLogout = pc.waitForRequest((req) => req.method() === "DELETE" && req.url().endsWith("/auth/session"));
+    await pc.reload();
+    await retryLogout;
+    await pc.getByRole("button", { name: "モックでログイン" }).waitFor();
+    check(await pc.locator("#study-resume").isHidden(), "Reload restored a signed-out set before the cookie could be cleared");
+    blockLogout = false;
     await login(pc);
     await synced(pc);
     check(didDropResponse, "The lost response fixture did not run");
@@ -212,11 +227,12 @@ async (page) => {
     await pc.locator("#study-tier").selectOption("3");
     await synced(pc);
     await phone.reload();
-    await login(phone);
+    await phone.getByText("Google ログイン済み", { exact: true }).waitFor({ timeout: 5000 });
     check(await phone.locator("#study-tier").inputValue() === "3", "Second device didn't restore the scope");
     await phone.locator("#study-resume").click();
     await waitProgress(phone, 3);
     const oldBackup = { name: "legacy.json", mimeType: "application/json", buffer: Buffer.from(captured) };
+    await pc.locator("#steel-transfer > summary").click();
     await pc.locator("#steel-import-file").setInputFiles(oldBackup);
     await pc.getByText(/追加 0件 · 競合 2件/).waitFor();
     await pc.locator("#steel-import-apply").click();
@@ -300,9 +316,15 @@ async (page) => {
     await guest.locator(`[id="${anchor}"]`).waitFor();
     await guest.goto(base + "research/");
     check((await guest.locator("h1").innerText()).length > 0, "Research page didn't render");
+    const loggedOut = phone.waitForResponse((res) => res.request().method() === "DELETE" && res.url().endsWith("/auth/session"));
+    await phone.locator("#steel-logout").click();
+    check((await loggedOut).ok(), "Logout did not clear the browser session");
+    await phone.reload();
+    await phone.getByRole("button", { name: "モックでログイン" }).waitFor();
+    check(await phone.evaluate(async () => (await fetch("/api/v1/steel/state")).status) === 401, "Logged-out browser still had access after reload");
     check(external.length === 0, `Unexpected external requests: ${external.join(", ")}`);
     check(errors.length === 0, `Browser errors: ${errors.join(", ")}`);
-    results.push("出題範囲の再ログイン復元・320/390/1280px・検索・印刷・調査");
+    results.push("出題範囲の再読み込み復元・ログアウト後の再読み込み・320/390/1280px・検索・印刷・調査");
     return results;
   } finally {
     await Promise.all([a.close(), b.close(), c.close()]);

@@ -26,6 +26,7 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
   const env = {
     GOOGLE_OAUTH_CLIENT_ID: clientId,
     ALLOWED_GOOGLE_SUB: member,
+    SESSION_SIGNING_KEY: "a1".repeat(32),
     GOOGLE_SERVICE_ACCOUNT_JSON: JSON.stringify({
       type: "service_account", client_email: email, private_key: await exportPKCS8(serviceKey.privateKey),
     }),
