@@ -1,19 +1,21 @@
 import { AuthError, createOwnerVerifier } from "./google-auth.ts";
 import { InputError, OWNER_ID } from "./learning-data.ts";
 import { createLearningService, PayloadTooLarge } from "./learning.ts";
+import { sessionCookie, signInHeaders, signOutHeaders, verifySession } from "./session.ts";
 import { createCatalogReader, createSheetsClient, SheetsError } from "./sheets.ts";
 import { createSteelService } from "./steel.ts";
 
 const API_BASE = "/api/v1";
 const METHODS = new Map([
   ["/health", "GET"], ["/auth-config", "GET"], ["/me", "GET"], ["/catalog", "GET"], ["/state", "GET"],
+  ["/auth/session", "POST, DELETE"],
   ["/daily-plan", "GET"],
   ["/attempts:sync", "POST"], ["/lesson-events:sync", "POST"], ["/settings", "PUT"],
   ["/steel/state", "GET"], ["/steel/sync", "POST"],
 ]);
 const API_ERRORS = {
   400: ["invalid_request", "Invalid JSON or learning request."],
-  401: ["unauthorized", "A valid Google ID token is required."],
+  401: ["unauthorized", "Sign-in is required."],
   403: ["forbidden", "This account is not allowed."],
   404: ["not_found", "API route not found."],
   405: ["method_not_allowed", "This method is not supported."],
@@ -48,26 +50,39 @@ export function createWorker(fetcher: typeof fetch = fetch) {
       }
       if (pathname !== "/api" && !pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
       const endpoint = pathname.startsWith(API_BASE + "/") ? pathname.slice(API_BASE.length) : "";
-      const method = METHODS.get(endpoint);
-      if (!method) return failure(404);
-      if (request.method !== method) return failure(405, { Allow: method });
+      const allowed = METHODS.get(endpoint);
+      const method = request.method;
+      if (!allowed) return failure(404);
+      if (!allowed.split(", ").includes(method)) return failure(405, { Allow: allowed });
 
       if (endpoint === "/health") return json({ status: "ok", apiVersion: "v1" });
       if (endpoint === "/auth-config") return json({ googleClientId: env.GOOGLE_OAUTH_CLIENT_ID || null });
 
       const suppliedOrigin = request.headers.get("Origin");
       const configured = env.ALLOWED_ORIGINS?.split(",").map((entry) => entry.trim()).filter(Boolean);
+      const sessionEndpoint = endpoint === "/auth/session";
+      const steelEndpoint = endpoint.startsWith("/steel/");
+      const cookieAuth = (steelEndpoint || endpoint === "/me") && !request.headers.has("Authorization");
+      if (method !== "GET" && (sessionEndpoint || cookieAuth) && suppliedOrigin !== origin) return failure(403);
       if (method !== "GET" && suppliedOrigin !== null
           && (suppliedOrigin !== origin || (configured?.length && !configured.includes(suppliedOrigin)))) return failure(403);
 
       try {
-        const sub = await verifyOwner(request, env.GOOGLE_OAUTH_CLIENT_ID, env.ALLOWED_GOOGLE_SUB);
+        if (sessionEndpoint && method === "DELETE") {
+          return json({}, 200, signOutHeaders());
+        }
+        const session = cookieAuth ? await verifySession(request, env) : undefined;
+        const sub = session?.sub ?? await verifyOwner(request, env.GOOGLE_OAUTH_CLIENT_ID, env.ALLOWED_GOOGLE_SUB);
+        if (sessionEndpoint) return json({}, 200, await signInHeaders(request, env, sub));
         if (endpoint === "/me") return json({ userId: OWNER_ID });
-        if (endpoint.startsWith("/steel/")) {
+        if (steelEndpoint) {
           const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sub));
           const owner = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
           const response = json({ owner, ...await steel(endpoint, request, env, owner) });
           response.headers.set("Cache-Control", "private, no-store");
+          if (endpoint === "/steel/state" && session?.renewable && request.headers.get("Sec-Fetch-Site") === "same-origin") {
+            response.headers.set("Set-Cookie", await sessionCookie(request, env, sub));
+          }
           return response;
         }
         if (endpoint === "/catalog") return json(await catalog.published(env.GOOGLE_SERVICE_ACCOUNT_JSON, env.CATALOG_SPREADSHEET_ID));

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { SignJWT } from "jose";
 import { createWorker } from "../src/index.ts";
 import { parseCatalog, publishedCatalog } from "../src/catalog.ts";
 import { CATALOG_HEADERS } from "../src/sheet-schema.ts";
@@ -58,6 +59,95 @@ test("signed Google ID tokens are checked for issuer, audience, expiration, sign
   }
   assert.equal(google.counters.token, 0);
   assert.equal(google.counters.sheets, 0);
+});
+
+test("browser sessions require Google sign-in, expire and allow only same-origin writes", async () => {
+  const google = await googleMock();
+  const worker = createWorker(google.fetch);
+  const host = "https://local.example.invalid";
+  const credential = await google.sign();
+  const session = "/api/v1/auth/session";
+  const me = "/api/v1/me";
+  const sync = "/api/v1/steel/sync";
+  const request = (path, headers = {}, method = "GET", env = google.env, origin = host) =>
+    worker.fetch(new Request(origin + path, { method, headers }), env);
+  const login = { Origin: host, Authorization: `Bearer ${credential}` };
+  assert.equal((await request(session, { Authorization: login.Authorization }, "POST")).status, 403);
+  assert.equal((await request(session, { ...login, Origin: "https://different.example.invalid" }, "POST")).status, 403);
+  assert.equal((await request(session, login, "POST", { ...google.env, SESSION_SIGNING_KEY: "" })).status, 503);
+  assert.equal((await request(session, { Origin: host }, "POST")).status, 401);
+  const created = await request(session, login, "POST");
+  assert.equal(created.status, 200);
+  assert.equal(created.headers.get("Cache-Control"), "no-store");
+  const [issued] = created.headers.getSetCookie();
+  assert.match(issued, /^__Host-architect-session=[\w.-]+; Path=\/; Max-Age=2592000; HttpOnly; Secure; SameSite=Strict$/);
+  assert.ok(!issued.includes(credential));
+  const cookie = { Cookie: issued.split(";")[0] };
+  assert.deepEqual(await (await request(me, cookie)).json(), { userId: "owner" });
+  assert.equal((await request(me, cookie, "GET", { ...google.env, ALLOWED_GOOGLE_SUB: "someone-else" })).status, 401);
+  assert.equal((await request(me, cookie, "GET", google.env, "https://different.example.invalid")).status, 401);
+  assert.equal((await request(me, { ...cookie, Authorization: "Bearer invalid" })).status, 401);
+  assert.equal((await request(me, { Cookie: `${cookie.Cookie}invalid` })).status, 401);
+  const expired = await new SignJWT({})
+    .setProtectedHeader({ alg: "HS256", typ: "architect-session+jwt" })
+    .setIssuer(host).setAudience(google.env.GOOGLE_OAUTH_CLIENT_ID).setSubject(google.env.ALLOWED_GOOGLE_SUB)
+    .setIssuedAt().setExpirationTime("-1s").sign(new TextEncoder().encode(google.env.SESSION_SIGNING_KEY));
+  assert.equal((await request(me, { Cookie: `__Host-architect-session=${expired}` })).status, 401);
+  assert.equal((await request(session, { Origin: host, ...cookie }, "POST")).status, 401);
+  assert.equal((await request(sync, cookie, "POST")).status, 403);
+  assert.equal((await request(sync, { ...cookie, Origin: "https://different.example.invalid" }, "POST")).status, 403);
+  assert.equal(google.counters.sheets, 0);
+  assert.equal((await request(session, cookie, "DELETE")).status, 403);
+  const cleared = await request(session, { ...cookie, Origin: host }, "DELETE");
+  assert.equal(cleared.status, 200);
+  assert.match(cleared.headers.getSetCookie()[0], /^__Host-architect-session=; Path=\/; Max-Age=0; HttpOnly; Secure; SameSite=Strict$/);
+  assert.equal((await request(me)).status, 401);
+});
+
+test("active study sessions renew past the original expiry, but logged-out or expired sessions do not", async (t) => {
+  const google = await googleMock();
+  const worker = createWorker(google.fetch);
+  const host = "https://local.example.invalid";
+  const auth = "/api/v1/auth/session";
+  const state = "/api/v1/steel/state";
+  const day = 86_400_000;
+  const start = Date.now();
+  t.mock.timers.enable({ apis: ["Date"], now: start });
+  const request = (path, headers, method = "GET") =>
+    worker.fetch(new Request(host + path, { method, headers }), google.env);
+  const legacyToken = await new SignJWT({})
+    .setProtectedHeader({ alg: "HS256", typ: "architect-session+jwt" })
+    .setIssuer(host).setAudience(google.env.GOOGLE_OAUTH_CLIENT_ID).setSubject(google.env.ALLOWED_GOOGLE_SUB)
+    .setIssuedAt().setExpirationTime("7d").sign(new TextEncoder().encode(google.env.SESSION_SIGNING_KEY));
+  const legacy = { Cookie: `__Host-architect-session=${legacyToken}`, "Sec-Fetch-Site": "same-origin" };
+  t.mock.timers.setTime(start + 6 * day);
+  const renewed = await request(state, legacy);
+  assert.equal(renewed.status, 200);
+  const renewedCookie = renewed.headers.get("Set-Cookie");
+  assert.match(renewedCookie, /Max-Age=2592000/);
+  const active = { ...legacy, Cookie: renewedCookie.split(";")[0] };
+  assert.equal((await request(state, active)).headers.has("Set-Cookie"), false);
+  assert.equal((await request(state, { ...legacy, "Sec-Fetch-Site": "same-site" })).headers.has("Set-Cookie"), false);
+  t.mock.timers.setTime(start + 8 * day);
+  assert.equal((await request(state, active)).status, 200);
+  const expired = await request(state, legacy);
+  assert.equal(expired.status, 401);
+  assert.equal(expired.headers.has("Set-Cookie"), false);
+
+  const cleared = await request(auth, { ...active, Origin: host }, "DELETE");
+  const logout = cleared.headers.getSetCookie().find((cookie) => cookie.startsWith("__Host-architect-signed-out="));
+  assert.ok(logout);
+  const signedOut = { ...active, Cookie: `${active.Cookie}; ${logout.split(";")[0]}` };
+  const lateRenewal = await request(state, signedOut);
+  assert.equal(lateRenewal.status, 401);
+  assert.equal(lateRenewal.headers.has("Set-Cookie"), false);
+  const relogin = await request(auth, { Origin: host, Cookie: signedOut.Cookie,
+    Authorization: `Bearer ${await google.sign()}` }, "POST");
+  assert.equal(relogin.status, 200);
+  assert.ok(relogin.headers.getSetCookie().some((cookie) => /^__Host-architect-signed-out=; .*Max-Age=0/.test(cookie)));
+  t.mock.timers.setTime(start + 37 * day);
+  assert.equal((await request(state, active)).status, 401);
+  assert.equal(google.writes.length, 0);
 });
 
 test("missing configuration and a JWKS outage fail closed", async () => {

@@ -10,17 +10,19 @@ const syncStatus = $("steel-sync-status");
 const conflictPanel = $("steel-conflicts");
 const transfer = $("steel-transfer");
 const retry = $("steel-retry");
+const LOGOUT_PENDING = "architect-steel-logout-pending";
 let auth;
+let clearingSession;
 let afterLogin;
 let preview;
 let pendingCount = 0;
 
-async function request(path, { method = "GET", body, signal } = {}) {
+async function request(path, { method = "GET", body, signal, credential, keepalive } = {}) {
   const headers = {};
-  if (auth?.credential) headers.Authorization = `Bearer ${auth.credential}`;
+  if (credential) headers.Authorization = `Bearer ${credential}`;
   if (body !== undefined) headers["Content-Type"] = "application/json";
   const response = await fetch(`/api/v1/${path}`, {
-    method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store", redirect: "error", signal,
+    method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store", redirect: "error", signal, keepalive,
   });
   if (!response.ok) {
     const error = new Error(response.status === 401 ? "Googleで再ログインしてください。" :
@@ -71,7 +73,7 @@ function showConflictOptions(conflicts) {
   }
 }
 
-function signOut(message = "ログアウトしました。") {
+function disconnect(message) {
   auth?.controller.abort();
   auth = undefined;
   afterLogin = undefined;
@@ -80,11 +82,19 @@ function signOut(message = "ログアウトしました。") {
   accountStatus.textContent = message;
 }
 
+function clearSession() {
+  clearingSession ??= request("auth/session", { method: "DELETE", keepalive: true })
+    .then(() => localStorage.removeItem(LOGOUT_PENDING))
+    .catch(() => {})
+    .finally(() => { clearingSession = undefined; });
+  return clearingSession;
+}
+
 const store = createSteelStore({
   request,
   notify({ reason, valuesChanged, pending, conflicts, connected }) {
     if (reason === "auth") {
-      signOut("ログインを確認できません。再ログインしてください。");
+      disconnect("ログインを確認できません。再ログインしてください。");
       return;
     }
     pendingCount = pending;
@@ -111,6 +121,7 @@ globalThis.ArchitectSteel = {
   async start(action) {
     if (!store.signedIn) {
       afterLogin = action;
+      if (auth) return;
       accountStatus.textContent = "学習を始めるにはGoogleでログインしてください。";
       login.scrollIntoView({ block: "nearest" });
       login.querySelector("button, [role=button], iframe")?.focus();
@@ -122,13 +133,25 @@ globalThis.ArchitectSteel = {
   },
 };
 
-async function onCredential({ credential }) {
-  if (auth || typeof credential !== "string") return;
-  const session = { credential, controller: new AbortController() };
+async function connect(credential) {
+  if (auth && (!credential || store.signedIn || auth.interactive)) return;
+  auth?.controller.abort();
+  const controller = new AbortController();
+  const { signal } = controller;
+  const session = { controller, interactive: !!credential };
   auth = session;
-  accountStatus.textContent = "本人確認と学習記録の読み込み中";
+  if (credential) accountStatus.textContent = "本人確認と学習記録の読み込み中";
   try {
-    const data = await request("steel/state", { signal: session.controller.signal });
+    if (credential) {
+      await clearingSession;
+      await request("auth/session", { method: "POST", credential, signal });
+      localStorage.removeItem(LOGOUT_PENDING);
+    } else if (localStorage.getItem(LOGOUT_PENDING)) {
+      auth = undefined;
+      void clearSession();
+      return;
+    }
+    const data = await request("steel/state", { signal });
     if (auth !== session) return;
     store.connect(data, session.controller.signal);
     accountStatus.textContent = "Google ログイン済み";
@@ -138,8 +161,13 @@ async function onCredential({ credential }) {
   } catch (error) {
     if (auth !== session) return;
     if (!store.signedIn) auth = undefined;
-    accountStatus.textContent = error.message;
+    if (credential || error.status !== 401) accountStatus.textContent = error.message;
+    else if (afterLogin) void globalThis.ArchitectSteel.start(afterLogin);
   }
+}
+
+function onCredential({ credential }) {
+  if (typeof credential === "string" && credential) void connect(credential);
 }
 
 function clearPreview() {
@@ -230,10 +258,17 @@ $("steel-backup").addEventListener("click", () => {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   } catch (error) { $("steel-import-status").textContent = error.message; }
 });
-logout.addEventListener("click", () => signOut(pendingCount ?
-  "ログアウトしました。未同期の記録は再ログイン後に送信します。" : undefined));
+logout.addEventListener("click", () => {
+  // An offline logout must survive a reload until the browser can clear the cookie.
+  localStorage.setItem(LOGOUT_PENDING, "true");
+  disconnect(pendingCount ? "ログアウトしました。未同期の記録は再ログイン後に送信します。" : "ログアウトしました。");
+  void clearSession();
+});
 retry.addEventListener("click", () => void store.refresh().catch(() => {}));
-window.addEventListener("online", store.online);
+window.addEventListener("online", () => {
+  store.online();
+  if (localStorage.getItem(LOGOUT_PENDING)) void clearSession();
+});
 window.addEventListener("offline", store.online);
 window.addEventListener("focus", () => { if (store.signedIn) void store.refresh().catch(() => {}); });
 window.addEventListener("storage", store.storageChanged);
@@ -241,6 +276,7 @@ window.addEventListener("storage", store.storageChanged);
 await import("./catalog.js");
 await import("./study-ui.js");
 
+void connect();
 try {
   const { googleClientId } = await request("auth-config");
   if (!googleClientId) throw new Error("Googleログインを設定してください。");
@@ -250,6 +286,10 @@ try {
     globalThis.google.accounts.id.initialize({ client_id: googleClientId, callback: onCredential, auto_select: false });
     globalThis.google.accounts.id.renderButton(login, { theme: "outline", size: "medium", locale: "ja" });
   });
-  script.addEventListener("error", () => { accountStatus.textContent = "Googleログインを読み込めませんでした。"; });
+  script.addEventListener("error", () => {
+    if (!store.signedIn) accountStatus.textContent = "Googleログインを読み込めませんでした。";
+  });
   document.head.append(script);
-} catch (error) { accountStatus.textContent = error.message; }
+} catch (error) {
+  if (!store.signedIn) accountStatus.textContent = error.message;
+}

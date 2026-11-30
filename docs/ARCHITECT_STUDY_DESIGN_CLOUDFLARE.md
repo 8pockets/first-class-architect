@@ -7,6 +7,8 @@
 - 改訂: Cloudflare統合ホスティング版。GitHubはソース管理・CIのみ。
 - 目標: 2027年の一級建築士学科試験に向け、理解・演習・復習・弱点分析を一体化する。
 
+ステージングを使う記述は移行時の計画にあたる。現在のローカル検証と `main` からの本番配信は [セットアップ手順](./setup.md) を参照。
+
 ## 0. Codexへの実行指示
 
 この文書を仕様の基準とする。既存リポジトリの構成、言語、UI、デプロイ設定、データ形式を最初に調査し、既存機能を維持した最小差分で実装すること。React/Viteなどへの全面移行は要求しない。既存実装と仕様が衝突する場合は `docs/implementation-plan.md` に差異と選択肢を記録する。
@@ -238,6 +240,10 @@ Sheetsはユニーク制約を持たない。履歴を読み既存IDを確認し
 同一originでGoogle Identity ServicesのJS callbackモードを利用。Google OAuth Web Client IDを作成し、実際のWorker origin（workers.devまたは独自ドメイン、パスなし）をAuthorized JavaScript originsへ登録。ステージングは別クライアントを推奨。localhostは開発用のみ。Google ID tokenをブラウザメモリに保持し、WorkerにBearer送信する。P0では独自session/refresh tokenを作らない。期限切れ・リロード時は再ログイン（UX改善は後続）。ID tokenをLocalStorage、IndexedDB、URL、ログへ保存しない。
 
 WorkerはGoogleの公開鍵で署名・alg・iss・aud・exp・subを検証（jose等を利用）、必要に応じiat/azpを検証。Googleのtokeninfoを本番認証に使用しない。許可されたGoogle subと完全一致する利用者だけアクセス許可。許可設定未設定時はfail closed。初期subは管理者がローカルの検証済みログイン手順で取得し、他ユーザーのtokenやsubを公開しない。同一originやOrigin検証は認証の代替ではない。
+
+統合台帳では、`POST /api/v1/auth/session` が Google ID token を検証し、Worker Secret で署名した30日間有効のサイト専用セッションを `HttpOnly; Secure; SameSite=Strict` のホスト専用 Cookie に設定する。`/api/v1/me` と `/api/v1/steel/*` はこの Cookie も受け付け、署名・発行元・対象 OAuth Client・期限・現在の許可 `sub` を検証する。台帳は同一 origin の `/api/v1/steel/state` で学習状態を取得するたびに期限を確認し、残り29日以下なら有効期限を30日先に更新する。利用中はこの更新を繰り返す。有効な旧7日版の Cookie も同じ手順で更新できる。
+
+Cookie を使う更新系とセッションの発行・解除は同一 origin に限る。ログアウト時は `DELETE /api/v1/auth/session` でセッション Cookie を解除し、遅れて返った更新応答でログインが復元されないようにログアウトを示す Cookie を設定する。次に Google でログインしたときにその Cookie を解除する。
 
 サービスアカウントと利用者認証は分離。Google Sheets用のアクセストークンはサービスアカウントのOAuth2 JWT bearer flowで取得し、期限前に更新。Worker isolateのメモリでbest effortキャッシュ（永続キャッシュを前提としない）。期限切れや401の場合は再取得を一度だけ試行。GCP側で可能なら鍵なしのWorkload Identity Federationを将来評価する。P0で鍵を使う場合、鍵をローテーション可能にする。
 
