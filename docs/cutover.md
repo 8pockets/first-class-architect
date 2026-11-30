@@ -2,6 +2,8 @@
 
 2026年11月29日に本番公開、旧学習データの移行、GitHub Pages の公開停止を順に承認・実施した。Cloudflare Workers + Static Assets で台帳と API を同じ origin から配信し、ログイン後の学習データは Google Sheets に保存する。
 
+2026年11月30日にステージング Worker の公開ルートを無効化した。旧 URL のトップとヘルス API は `404` を返す。現在の開発・配布手順には、ローカルのモックと本番の GitHub Actions を使用する。以下のステージングの記録は移行時のもの。
+
 ## 対象環境と確認済みの状態
 
 | 対象 | 切替完了時の状態 |
@@ -65,22 +67,10 @@
 
 ### デプロイと確認
 
-1. [セットアップ手順](./setup.md)に従って依存関係を揃え、対象のソースと変更前の本番 version・Catalog 版を記録する。次のコマンドで対象 Worker を確認し、配信物と API を検証する。
+1. [ローカルのモック](./setup.md#0-ローカルでモック検証する)で機能を確認し、PR の `validate` を通過してから `main` にマージする。`main` への push で CI が再度検証し、その実行で生成した静的ファイルと同じコミットの Worker を配信する。配信は同時に1件ずつ実行し、配信開始時点で `main` の先頭と一致するコミットを対象とする。
+2. [GitHub Actions](https://github.com/8pockets/first-class-architect/actions) で `validate` と `deploy-production` の結果を確認する。後者のログに Worker の version が出る。`--keep-vars` で本番の Cloudflare 側の変数を維持し、配信後に公開ページ、ヘルス API と未ログインの学習状態 API を確認する。[CI 用の初回設定](./setup.md#6-github-actions-から本番へ配信する)
+3. 本番 Chrome で Google ログイン、「今日の10問」と「続きから」、同期状態を確認する。アプリのログ調査には Cloudflare の **Workers & Pages → architect-study**、または `npm exec -- wrangler tail --env production` を使い、発生時刻、HTTP 状態、request ID、version を照合する。[Wrangler のログ](https://developers.cloudflare.com/workers/wrangler/commands/workers/#tail)
 
-   ```sh
-   npm exec -- wrangler whoami
-   npm exec -- wrangler deployments status --env production
-   uv run --locked python -m principle_catalog validate
-   npm run typecheck
-   npm run test:worker
-   uv run --locked python -m principle_catalog build --target workers --base-url https://architect-study.8pockets.workers.dev/
-   npm exec -- wrangler deploy --env production --dry-run --outdir tmp/worker-bundle
-   npm run test:worker-runtime
-   ```
-
-2. ステージングで変更箇所の表示と動作を確認し、本番公開の承認後に `npm exec -- wrangler deploy --env production --keep-vars` を実行する。`--keep-vars` でダッシュボードの OAuth などの変数を維持する。`deployments status --env production` で公開された version と配信割合を記録する。 [Wrangler のデプロイコマンド](https://developers.cloudflare.com/workers/wrangler/commands/workers/#deploy)
-3. `/`・`/research/`・`/history-transfer/` と `/api/v1/health` が `200`、`/learning/` がトップへ `302`、未ログインの `/api/v1/steel/state` が `401` であることを確認する。本番 Chrome で本人の Google ログイン、公開台帳の件数、「今日の10問」と「続きから」、同期状態を確認する。保存を検証する場合は対象の操作を `SteelJournal` の行と照合する。
-4. 障害調査には Cloudflare の **Workers & Pages → architect-study** のログまたは `npm exec -- wrangler tail --env production` を使う。発生時刻、HTTP 状態、request ID、version を控え、`5xx`、CPU 制限、Sheets エラーを確認する。ヘルス確認に加えて、ログイン後に `/api/v1/steel/state` から学習状態を読み取れることを確認する。 [Wrangler のログ](https://developers.cloudflare.com/workers/wrangler/commands/workers/#tail)・[Workers の制限](https://developers.cloudflare.com/workers/platform/limits/#cpu-time)・[Sheets の制限](https://developers.google.com/workspace/sheets/api/limits)
 
 ### 教材・シート・認証設定
 
@@ -94,7 +84,7 @@
 
 1. `npm exec -- wrangler deployments status --env production` で現行 version を控え、`npm exec -- wrangler versions list --env production` で動作確認済みの version が選べることを確認する。台帳の統合版は `8a61e19e-15ef-4a41-99dd-ce19feb345dd`、統合前の版は `8390b7bd-22ef-40f1-abb8-6ae8f48461ac`。統合前の版に戻した場合は旧 `/learning/` と従来のタブを使う。`SteelJournal` の行を保管し、統合版の復旧後に学習状態を照合する。
 2. 対象 version と現在のシート構成・権限・サービスアカウント鍵が適合することを確認する。承認後、`npm exec -- wrangler rollback <VERSION_ID> --env production` の `<VERSION_ID>` を対象の ID に置き換えて実行する。または Cloudflare の **Workers & Pages → architect-study → Deployments** で対象 version の **Rollback** を選ぶ。 [Cloudflare の切り戻し手順](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
-3. 対象 version が100%になったことを確認し、本番の台帳・公開ページ、API の `200/401`、Google ログイン後に対象版の学習状態を読み取れることを確認する。統合版では「今日の10問」と途中セットの再開を確認する。選択した version が利用できない場合は、検証済みのソースと配信物からステージングで再検証し、同じ本番デプロイ手順で復旧する。
+3. 対象 version の配信割合、公開ページ、API の `200/401`、Google ログイン後の学習状態と途中セットの再開を確認する。次に `main` の原因コミットを revert し、CI で検証・配信する。既存 version が使えない場合も、修正または revert をローカルで検証してから `main` で配信する。
 
 ### Google Sheets の障害
 

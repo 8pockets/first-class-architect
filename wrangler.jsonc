@@ -14,11 +14,6 @@
     "run_worker_first": ["/api", "/api/*", "/learning", "/learning/"]
   },
   "env": {
-    "staging": {
-      "name": "architect-study-staging",
-      "workers_dev": true,
-      "preview_urls": false
-    },
     "production": {
       "name": "architect-study",
       "workers_dev": true,
