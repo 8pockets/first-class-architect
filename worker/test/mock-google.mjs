@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { exportJWK, exportPKCS8, generateKeyPair, jwtVerify, SignJWT } from "jose";
 import { catalogRows, learningRows } from "./fixture.mjs";
-import { STEEL_HEADERS } from "../src/sheet-schema.ts";
+import { STEEL_HEADERS, japaneseSheetTitle } from "../src/sheet-schema.ts";
 
 const clientId = "fixture.apps.googleusercontent.com";
 const member = "123456789012345678901";
@@ -16,7 +16,7 @@ const keys = Promise.all([
 
 export async function googleMock({ rows = catalogRows(), sheetStatuses = [], failedJwks = false,
   learning = learningRows(), steel = [[...STEEL_HEADERS.SteelJournal]], appendOutcomes = [], beforeAppend,
-  sharedSpreadsheet = false } = {}) {
+  sharedSpreadsheet = false, japaneseTabs = [] } = {}) {
   if (sharedSpreadsheet) learning = { ...learning, Meta: rows.Meta };
   const [googleKey, serviceKey] = await keys;
   const jwk = { ...await exportJWK(googleKey.publicKey), alg: "RS256", kid: keyId, use: "sig" };
@@ -35,6 +35,10 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
     CATALOG_SPREADSHEET_ID: sharedSpreadsheet ? "fixture-learning" : "fixture-catalog",
     LEARNING_SPREADSHEET_ID: "fixture-learning",
   };
+  const tabNames = new Set([...Object.keys(rows), ...Object.keys(learning), "SteelJournal"]);
+  const title = (tab) => japaneseTabs.includes(tab) ? japaneseSheetTitle(tab) : tab;
+  const logicalTab = new Map([...tabNames].map((tab) => [title(tab), tab]));
+  const unavailableRange = () => new Response("Unknown sheet title", { status: 400 });
 
   async function sign({ invalidSignature = false, claims = {}, expiration = "5m", issuedAt } = {}) {
     const jwt = new SignJWT({ iss: issuer, aud: clientId, sub: member, ...claims })
@@ -63,9 +67,22 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
       scopes.set(`Bearer ${access_token}`, payload.scope);
       return Response.json({ access_token, expires_in: 3600 });
     }
-    const tabs = url.searchParams.getAll("ranges").map((value) => value.slice(1, -1));
+    const catalogUrl = `/v4/spreadsheets/${env.CATALOG_SPREADSHEET_ID}`;
+    const learningUrl = `/v4/spreadsheets/${env.LEARNING_SPREADSHEET_ID}`;
     if (request.method === "GET" && url.origin === "https://sheets.googleapis.com"
-        && url.pathname === `/v4/spreadsheets/${env.CATALOG_SPREADSHEET_ID}/values:batchGet` && tabs.includes("Topics")) {
+        && [catalogUrl, learningUrl].includes(url.pathname)) {
+      assert.equal(scopes.get(request.headers.get("Authorization")), readScope);
+      assert.equal(url.searchParams.get("fields"), "sheets(properties(title))");
+      const names = new Set([
+        ...(url.pathname === catalogUrl ? Object.keys(rows) : []),
+        ...(url.pathname === learningUrl ? [...Object.keys(learning), "SteelJournal"] : []),
+      ]);
+      return Response.json({ sheets: [...names].map((tab) => ({ properties: { title: title(tab) } })) });
+    }
+    const tabs = url.searchParams.getAll("ranges").map((value) => logicalTab.get(value.slice(1, -1)));
+    if (tabs.includes(undefined)) return unavailableRange();
+    if (request.method === "GET" && url.origin === "https://sheets.googleapis.com"
+        && url.pathname === `${catalogUrl}/values:batchGet` && tabs.includes("Topics")) {
       const status = sheetStatuses[counters.sheets++] ?? 200;
       assert.equal(scopes.get(request.headers.get("Authorization")), readScope);
       assert.equal(url.searchParams.get("valueRenderOption"), "UNFORMATTED_VALUE");
@@ -74,7 +91,7 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
       return Response.json({ valueRanges: tabs.map((tab) => ({ values: rows[tab] })) });
     }
     if (request.method === "GET" && url.origin === "https://sheets.googleapis.com"
-        && url.pathname === "/v4/spreadsheets/fixture-learning/values:batchGet") {
+        && url.pathname === `${learningUrl}/values:batchGet`) {
       assert.equal(scopes.get(request.headers.get("Authorization")), readScope);
       assert.equal(url.searchParams.get("valueRenderOption"), "UNFORMATTED_VALUE");
       if (tabs.length === 1 && tabs[0] === "SteelJournal") {
@@ -83,11 +100,14 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
       assert.deepEqual(tabs, Object.keys(learning));
       return Response.json({ valueRanges: tabs.map((tab) => ({ values: learning[tab] })) });
     }
-    const writePrefix = "/v4/spreadsheets/fixture-learning/values/";
+    const writePrefix = `${learningUrl}/values/`;
     if (url.origin === "https://sheets.googleapis.com" && url.pathname.startsWith(writePrefix)) {
       assert.equal(scopes.get(request.headers.get("Authorization")), writeScope);
       assert.equal(url.searchParams.get("valueInputOption"), "RAW");
-      const range = decodeURIComponent(url.pathname.slice(writePrefix.length));
+      const [quotedTitle, cells] = decodeURIComponent(url.pathname.slice(writePrefix.length)).split("!");
+      const tab = logicalTab.get(quotedTitle.slice(1, -1));
+      if (!tab) return unavailableRange();
+      const range = `${tab}!${cells}`;
       const { majorDimension, values } = await request.json();
       assert.equal(majorDimension, "ROWS");
       writes.push({ method: request.method, range, values });
@@ -99,7 +119,6 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
       assert.equal(request.method, "POST");
       assert.ok(["Attempts!A:M:append", "LessonEvents!A:G:append", "SteelJournal!A:O:append"].includes(range));
       assert.equal(url.searchParams.get("insertDataOption"), "INSERT_ROWS");
-      const [tab] = range.split("!");
       const outcome = appendOutcomes.shift();
       if (outcome === "throttled") return new Response("private upstream error", { status: 429, headers: { "Retry-After": "2" } });
       await beforeAppend?.();

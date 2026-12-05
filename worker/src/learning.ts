@@ -189,7 +189,7 @@ export function createLearningService(sheets: SheetsClient, catalogs: ReturnType
       const settings = parseSettings(body);
       await read(); // Check the schema and the single settings row before changing any cells.
       const updatedAt = new Date().toISOString();
-      await sheets.write(account, learning, "Settings!A2:E2", [settingsRow(settings, updatedAt)], "update");
+      await sheets.write(account, learning, "Settings", "A2:E2", [settingsRow(settings, updatedAt)], "update");
       return materializeState(await read());
     }
 
@@ -200,13 +200,13 @@ export function createLearningService(sheets: SheetsClient, catalogs: ReturnType
       return syncBatch({
         events, parse: parseAttempt, read: async () => (await read()).attempts,
         materialize: async (event, now) => gradeAttempt(event, await freshCatalog(), now),
-        append: (rows) => sheets.write(account, learning, "Attempts!A:M", rows.map(attemptRow), "append"),
+        append: (rows) => sheets.write(account, learning, "Attempts", "A:M", rows.map(attemptRow), "append"),
       });
     }
     return syncBatch({
       events, parse: parseLessonEvent, read: async () => (await read()).lessonEvents,
       materialize: async (event, now) => confirmLesson(event, await freshCatalog(), now),
-      append: (rows) => sheets.write(account, learning, "LessonEvents!A:G", rows.map(lessonRow), "append"),
+      append: (rows) => sheets.write(account, learning, "LessonEvents", "A:G", rows.map(lessonRow), "append"),
     });
   };
 }

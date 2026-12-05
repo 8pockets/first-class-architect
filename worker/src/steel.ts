@@ -82,7 +82,7 @@ export function createSteelService(sheets: SheetsClient) {
       }
       acknowledged.push(record.id);
     }
-    if (added.length) await sheets.write(account, sheet, `${TAB}!A:O`, added.map((record) => rowFor(owner, record)), "append");
+    if (added.length) await sheets.write(account, sheet, TAB, "A:O", added.map((record) => rowFor(owner, record)), "append");
     return { acknowledged, operations: [...operations.values()] };
   };
 }

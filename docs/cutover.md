@@ -74,7 +74,7 @@
 
 ### 教材・シート・認証設定
 
-- 公開台帳の311問と追加資料6件は既存のカタログデータからビルドする。問題の改訂時は固定 ID と改訂ハッシュを照合する。Learning の `SteelJournal` の固定ヘッダーは `npm run sheets:plan` で確認する。 [教材と採点の方針](./implementation-plan.md#設計との違いと実装方針)
+- 公開台帳の311問と追加資料6件は既存のカタログデータからビルドする。問題の改訂時は固定 ID と改訂ハッシュを照合する。Learning の「学習記録」の固定ヘッダーは `npm run sheets:plan` で確認する。 [教材と採点の方針](./implementation-plan.md#設計との違いと実装方針)
 - Learning を手動で変更する前に Google Sheets の変更履歴で変更前の版を記録し、更新対象とヘッダーを照合する。変更後に本番トップを開き直し、Google ログイン後に件数と同期状態を確認する。 [シート構成の照合](./setup.md#統合した台帳学習のモック検証)・[Google Sheets の変更履歴](https://support.google.com/docs/answer/190843)
 - 本番 OAuth の JavaScript 生成元は `https://architect-study.8pockets.workers.dev`。シート ID・鍵・本人識別子は本番 Worker の Secret で管理する。鍵を更新する場合は、新しい鍵で本人ログインとシート接続を確認してから古い鍵を無効化する。 [認証・鍵の設定](./setup.md)
 
@@ -85,6 +85,25 @@
 1. 同一ブックに対応した Worker を `main` から配信し、Actions の成功を確認する。
 2. 本番 Worker の `CATALOG_SPREADSHEET_ID` を既存の `LEARNING_SPREADSHEET_ID` と同じ値に更新する。Learning は引き続き制限付き共有とし、サービスアカウントは現行の編集権限を使う。旧 Catalog は切り戻し用に保管する。 [Worker のシークレット](https://developers.cloudflare.com/workers/configuration/secrets/)
 3. 本人ログインで旧 API の `/api/v1/catalog` と `/api/v1/state`、トップの「今日の10問」の再開と `SteelJournal` の同期を確認する。旧 API にだけ問題が出る場合は `CATALOG_SPREADSHEET_ID` を旧 Catalog の ID に戻す。
+
+### 本番ブックのタブ名
+
+普段使うタブは「鉄骨構造の問題一覧」「学習記録」「過去問診断」。旧教材と旧学習履歴のタブを確認する場合は以下を参照する。
+
+| 現在の名前 | 旧名 |
+| --- | --- |
+| 鉄骨構造の問題一覧 | `SteelQuestions` |
+| 学習記録 | `SteelJournal` |
+| システム情報 | `Meta` |
+| 旧学習の設定 | `Settings` |
+| 旧学習の回答履歴 | `Attempts` |
+| 旧教材の学習履歴 | `LessonEvents` |
+| 旧教材の論点 | `Topics` |
+| 旧教材 | `Lessons` |
+| 旧学習の問題 | `Questions` |
+| 旧教材の出典 | `Sources` |
+
+日本語名と旧名の両方に対応した Worker を本番に配信してから、統合先でタブの名前を変更する。タブ名対応より前の Worker に切り戻す場合は、先に統合先のタブを旧名へ戻し、デプロイ後に学習の再開と同期を確認する。切り戻し用に保管している旧 Catalog ブックは元のタブ名を使う。
 
 ## 切り戻し
 

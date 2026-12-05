@@ -1,3 +1,20 @@
+const JAPANESE_SHEET_TITLES: Readonly<Record<string, string>> = {
+  Meta: "システム情報",
+  Topics: "旧教材の論点",
+  Lessons: "旧教材",
+  Questions: "旧学習の問題",
+  Sources: "旧教材の出典",
+  Settings: "旧学習の設定",
+  Attempts: "旧学習の回答履歴",
+  LessonEvents: "旧教材の学習履歴",
+  SteelJournal: "学習記録",
+  SteelQuestions: "鉄骨構造の問題一覧",
+};
+
+export function japaneseSheetTitle(tab: string) {
+  return Object.hasOwn(JAPANESE_SHEET_TITLES, tab) ? JAPANESE_SHEET_TITLES[tab] : tab;
+}
+
 export const CATALOG_HEADERS = {
   Meta: ["key", "value"],
   Topics: ["topic_id", "subject", "parent_id", "title", "summary", "prerequisite_ids_json", "exam_weight", "status", "sort_order"],

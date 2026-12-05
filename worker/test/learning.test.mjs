@@ -95,8 +95,8 @@ test("Sheets rate limit preserves Retry-After and never writes before retry", as
   assert.equal((await (await send([attempt()])).json()).results[0].status, "accepted");
 });
 
-test("lesson completion and settings use separate Learning tabs", async () => {
-  const { google, request } = await setup();
+test("lesson completion and settings use separate Learning tabs with mixed titles", async () => {
+  const { google, request } = await setup({ japaneseTabs: ["Settings"] });
   const event = { eventId: thirdId, lessonId: "lesson-sample", lessonRevision: 1, eventType: "completed", occurredAt: "2021-01-02T03:00:00Z" };
   const send = () => request("lesson-events:sync", { method: "POST", body: { events: [event] } });
   assert.equal((await (await send()).json()).results[0].status, "accepted");
@@ -111,8 +111,9 @@ test("lesson completion and settings use separate Learning tabs", async () => {
   assert.deepEqual(google.writes.map(({ range }) => range), ["LessonEvents!A:G:append", "Settings!A2:E2"]);
 });
 
-test("a shared spreadsheet serves the catalog and persists answers in the learning tab", async () => {
-  const { google, request, send } = await setup({ sharedSpreadsheet: true });
+test("a shared spreadsheet with Japanese tab titles serves the catalog and persists answers", async () => {
+  const japaneseTabs = ["Meta", "Topics", "Lessons", "Questions", "Sources", "Settings", "Attempts", "LessonEvents", "SteelJournal"];
+  const { google, request, send } = await setup({ sharedSpreadsheet: true, japaneseTabs });
   assert.equal(google.env.CATALOG_SPREADSHEET_ID, google.env.LEARNING_SPREADSHEET_ID);
   const catalog = await request("catalog");
   assert.equal(catalog.status, 200);
