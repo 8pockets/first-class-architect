@@ -111,6 +111,23 @@ test("lesson completion and settings use separate Learning tabs", async () => {
   assert.deepEqual(google.writes.map(({ range }) => range), ["LessonEvents!A:G:append", "Settings!A2:E2"]);
 });
 
+test("a shared spreadsheet serves the catalog and persists answers in the learning tab", async () => {
+  const { google, request, send } = await setup({ sharedSpreadsheet: true });
+  assert.equal(google.env.CATALOG_SPREADSHEET_ID, google.env.LEARNING_SPREADSHEET_ID);
+  const catalog = await request("catalog");
+  assert.equal(catalog.status, 200);
+  assert.equal((await catalog.json()).catalogVersion, "fixture-1");
+  const synced = await send([attempt()]);
+  assert.equal(synced.status, 200);
+  assert.equal((await synced.json()).results[0].status, "accepted");
+  const state = await request("state");
+  assert.equal(state.status, 200);
+  assert.deepEqual((await state.json()).attempts.map(({ eventId }) => eventId), [firstId]);
+  assert.equal((await request("daily-plan")).status, 200);
+  assert.equal((await request("steel/state")).status, 200);
+  assert.deepEqual(google.writes.map(({ range }) => range), ["Attempts!A:M:append"]);
+});
+
 test("refuses cross-origin, unauthenticated, oversized and misconfigured writes", async () => {
   const { google, send, request } = await setup();
   assert.equal((await send([attempt()], { auth: "" })).status, 401);
@@ -118,6 +135,6 @@ test("refuses cross-origin, unauthenticated, oversized and misconfigured writes"
   assert.equal((await send([attempt()], { env: { ...google.env, ALLOWED_ORIGINS: "https://elsewhere.example.invalid" } })).status, 403);
   assert.equal((await send(new Array(51).fill(attempt()))).status, 400);
   assert.equal((await request("attempts:sync", { method: "POST", body: " ".repeat(262145) })).status, 413);
-  assert.equal((await send([attempt()], { env: { ...google.env, LEARNING_SPREADSHEET_ID: google.env.CATALOG_SPREADSHEET_ID } })).status, 503);
+  assert.equal((await send([attempt()], { env: { ...google.env, LEARNING_SPREADSHEET_ID: "" } })).status, 503);
   assert.equal(google.writes.length, 0);
 });
