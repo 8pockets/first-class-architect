@@ -226,5 +226,7 @@ test("initialization plans new and empty tabs and detects headers that cannot be
   const before = structuredClone(snapshot);
   const plan = planTabs(CATALOG_HEADERS, snapshot);
   assert.deepEqual(plan.map(({ action }) => action), ["keep", "initialize", "conflict", "create", "create"]);
+  assert.deepEqual(planTabs(CATALOG_HEADERS, { システム情報: snapshot.Meta })[0],
+    { tab: "システム情報", action: "keep", headers: CATALOG_HEADERS.Meta });
   assert.deepEqual(snapshot, before);
 });

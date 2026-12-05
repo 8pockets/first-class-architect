@@ -48,7 +48,7 @@ test("steel state is private, verifies the owner and redirects the retired learn
 });
 
 test("lost append acknowledgement is retryable and preserves legacy date, revision and worksheet values", async () => {
-  const { google, state, sync } = await fixture({ appendOutcomes: ["timeout"] });
+  const { google, state, sync } = await fixture({ appendOutcomes: ["timeout"], japaneseTabs: ["SteelJournal"] });
   const old = { version: 1, type: "answer", itemId: "Q1", revision: "old-revision", at,
     day: "2026-11-29", offsetMinutes: 0, sessionId: "legacy-session", id: "legacy-answer", attemptId: "legacy-attempt",
     choice: "A", correctChoice: "B", correct: false, independent: true };

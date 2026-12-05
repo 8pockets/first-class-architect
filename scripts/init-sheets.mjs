@@ -1,13 +1,15 @@
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { CATALOG_HEADERS, LEARNING_HEADERS, STEEL_HEADERS } from "../worker/src/sheet-schema.ts";
+import { CATALOG_HEADERS, LEARNING_HEADERS, STEEL_HEADERS, japaneseSheetTitle } from "../worker/src/sheet-schema.ts";
 
 export function planTabs(schema, snapshot = {}) {
   if (typeof snapshot !== "object" || snapshot === null || Array.isArray(snapshot)) {
     throw new Error("Snapshot must map each tab name to its rows");
   }
-  return Object.entries(schema).map(([tab, headers]) => {
+  return Object.entries(schema).map(([name, headers]) => {
+    const localized = japaneseSheetTitle(name);
+    const tab = Object.hasOwn(snapshot, localized) ? localized : name;
     if (!Object.hasOwn(snapshot, tab)) return { tab, action: "create", headers };
     const rows = snapshot[tab];
     if (!Array.isArray(rows) || rows.some((row) => !Array.isArray(row))) {

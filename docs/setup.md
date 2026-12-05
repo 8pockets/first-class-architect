@@ -76,7 +76,7 @@ npm exec -- wrangler deployments status --env production
 2. 作成したサービスアカウントの **キー → 鍵を追加 → 新しい鍵を作成 → JSON** で作成し、ダウンロード先からリポジトリ外の本人だけが読める場所へ保管する。組織ポリシーで発行できない場合は、実接続を保留してモック検証を続け、管理者と承認済みの認証方式を決める。[サービスアカウント鍵の作成と制約](https://docs.cloud.google.com/iam/docs/keys-create-delete)
 3. 本番 Catalog と Learning の **共有 → 一般的なアクセス → 制限付き** を確認する。本番サービスアカウントを Catalog の **閲覧者**、Learning の **編集者** として個別に追加する。[Drive の共有設定](https://support.google.com/docs/answer/2494822)
 4. 各ブラウザ URL の `/spreadsheets/d/` と次の `/` の間を ID として控え、本番の2ファイルを照合する。
-5. `npm run sheets:plan` で固定ヘッダーを確認する。既存ファイルを確認するときは `npm run sheets:plan -- --catalog-snapshot /ローカルのファイル.json --learning-snapshot /ローカルのファイル.json` にタブ名から行配列への JSON を渡す。ヘッダーの競合があれば終了コード 1 を返す。本番の学習記録は `SteelJournal` に保存する。
+5. `npm run sheets:plan` で固定ヘッダーを確認する。既存ファイルを確認するときは `npm run sheets:plan -- --catalog-snapshot /ローカルのファイル.json --learning-snapshot /ローカルのファイル.json` にタブ名から行配列への JSON を渡す。ヘッダーの競合があれば終了コード 1 を返す。本番の保存先は「学習記録」（旧名 `SteelJournal`）。日本語名と旧名の両方を確認に使える。 [本番のタブ名](./cutover.md#本番ブックのタブ名)
 
 ## 4. 本人ログイン用の Google OAuth Web Client
 

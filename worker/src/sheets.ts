@@ -1,6 +1,6 @@
 import { importPKCS8, SignJWT } from "jose";
 import { parseCatalog, publishedCatalog, type Catalog, type CatalogRows } from "./catalog.ts";
-import { CATALOG_HEADERS } from "./sheet-schema.ts";
+import { CATALOG_HEADERS, japaneseSheetTitle } from "./sheet-schema.ts";
 
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const SHEETS_URL = "https://sheets.googleapis.com/v4/spreadsheets";
@@ -9,15 +9,18 @@ const WRITE_SCOPE = "https://www.googleapis.com/auth/spreadsheets";
 const TAB_NAMES = Object.keys(CATALOG_HEADERS) as (keyof CatalogRows)[];
 const MAX_SHEET_BYTES = 8 * 1024 * 1024;
 type SheetCell = string | number | boolean;
+const quotedTab = (title: string) => `'${title.replaceAll("'", "''")}'`;
 
 export class SheetsError extends Error {
   readonly status: 502 | 503;
   readonly retryAfter?: string;
+  readonly upstreamStatus?: number;
 
-  constructor(status: 502 | 503, retryAfter?: string) {
+  constructor(status: 502 | 503, retryAfter?: string, upstreamStatus?: number) {
     super("Sheets request failed");
     this.status = status;
     this.retryAfter = retryAfter;
+    this.upstreamStatus = upstreamStatus;
   }
 }
 
@@ -68,7 +71,7 @@ export function createSheetsClient(fetcher: typeof fetch) {
     const retryable = response.status === 429 || response.status >= 500;
     const retry = response.headers.get("Retry-After");
     const retryAfter = retry && (/^\d{1,9}$/.test(retry) || (retry.length < 40 && Number.isFinite(Date.parse(retry)))) ? retry : undefined;
-    throw new SheetsError(retryable ? 503 : 502, retryable ? retryAfter : undefined);
+    throw new SheetsError(retryable ? 503 : 502, retryable ? retryAfter : undefined, response.status);
   }
 
   async function accessToken(accountJson: string, scope: string): Promise<string> {
@@ -124,26 +127,52 @@ export function createSheetsClient(fetcher: typeof fetch) {
     }
   }
 
+  async function withSheetTitles<T>(accountJson: string, spreadsheet: string, tabs: readonly string[],
+    run: (titles: string[]) => Promise<T>): Promise<T> {
+    const localized = tabs.map(japaneseSheetTitle);
+    try {
+      return await run(localized);
+    } catch (error) {
+      // An invalid A1 range is rejected before a write. Never retry an ambiguous append failure here.
+      if (!(error instanceof SheetsError) || error.upstreamStatus !== 400) throw error;
+      const url = new URL(spreadsheet);
+      url.searchParams.set("fields", "sheets(properties(title))");
+      const { sheets } = await call(accountJson, url, {}, READ_SCOPE, 64 * 1024);
+      if (!Array.isArray(sheets)) throw new SheetsError(502);
+      const available = new Set(sheets.map((sheet) => object(object(sheet).properties).title));
+      const resolved = tabs.map((tab, index) => available.has(localized[index]) ? localized[index] : tab);
+      if (resolved.every((title, index) => title === localized[index]) || resolved.some((title) => !available.has(title))) throw error;
+      return run(resolved);
+    }
+  }
+
   return {
     async batchGet(accountJson: string, sheetId: string, tabs: readonly string[]) {
-      const url = new URL(`${SHEETS_URL}/${encodeURIComponent(sheetId)}/values:batchGet`);
-      for (const tab of tabs) url.searchParams.append("ranges", `'${tab}'`);
-      url.searchParams.set("valueRenderOption", "UNFORMATTED_VALUE");
-      const { valueRanges } = await call(accountJson, url, {}, READ_SCOPE, MAX_SHEET_BYTES);
-      if (!Array.isArray(valueRanges) || valueRanges.length !== tabs.length) throw new SheetsError(502);
-      return Object.fromEntries(tabs.map((tab, index) => [tab, object(valueRanges[index]).values]));
+      const spreadsheet = `${SHEETS_URL}/${encodeURIComponent(sheetId)}`;
+      return withSheetTitles(accountJson, spreadsheet, tabs, async (titles) => {
+        const url = new URL(`${spreadsheet}/values:batchGet`);
+        for (const title of titles) url.searchParams.append("ranges", quotedTab(title));
+        url.searchParams.set("valueRenderOption", "UNFORMATTED_VALUE");
+        const { valueRanges } = await call(accountJson, url, {}, READ_SCOPE, MAX_SHEET_BYTES);
+        if (!Array.isArray(valueRanges) || valueRanges.length !== tabs.length) throw new SheetsError(502);
+        return Object.fromEntries(tabs.map((tab, index) => [tab, object(valueRanges[index]).values]));
+      });
     },
-    async write(accountJson: string, sheetId: string, range: string, rows: SheetCell[][], method: "append" | "update") {
-      const url = new URL(`${SHEETS_URL}/${encodeURIComponent(sheetId)}/values/${encodeURIComponent(range)}${method === "append" ? ":append" : ""}`);
-      url.searchParams.set("valueInputOption", "RAW");
-      if (method === "append") url.searchParams.set("insertDataOption", "INSERT_ROWS");
-      const response = await call(accountJson, url, {
-        method: method === "append" ? "POST" : "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ majorDimension: "ROWS", values: rows }),
-      }, WRITE_SCOPE, 32 * 1024);
-      const updated = method === "append" ? object(response.updates) : response;
-      if (updated.updatedRows !== rows.length) throw new SheetsError(502);
+    async write(accountJson: string, sheetId: string, tab: string, cells: string, rows: SheetCell[][], method: "append" | "update") {
+      const spreadsheet = `${SHEETS_URL}/${encodeURIComponent(sheetId)}`;
+      await withSheetTitles(accountJson, spreadsheet, [tab], async ([title]) => {
+        const range = `${quotedTab(title)}!${cells}`;
+        const url = new URL(`${spreadsheet}/values/${encodeURIComponent(range)}${method === "append" ? ":append" : ""}`);
+        url.searchParams.set("valueInputOption", "RAW");
+        if (method === "append") url.searchParams.set("insertDataOption", "INSERT_ROWS");
+        const response = await call(accountJson, url, {
+          method: method === "append" ? "POST" : "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ majorDimension: "ROWS", values: rows }),
+        }, WRITE_SCOPE, 32 * 1024);
+        const updated = method === "append" ? object(response.updates) : response;
+        if (updated.updatedRows !== rows.length) throw new SheetsError(502);
+      });
     },
   };
 }
