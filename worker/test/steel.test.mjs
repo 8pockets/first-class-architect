@@ -52,8 +52,12 @@ test("lost append acknowledgement is retryable and preserves legacy date, revisi
   const old = { version: 1, type: "answer", itemId: "Q1", revision: "old-revision", at,
     day: "2026-11-29", offsetMinutes: 0, sessionId: "legacy-session", id: "legacy-answer", attemptId: "legacy-attempt",
     choice: "A", correctChoice: "B", correct: false, independent: true };
+  const skipped = { ...old, id: "skipped-answer", itemId: "Q2", revision: "v1", attemptId: "skipped-attempt",
+    day: "2026-11-30", offsetMinutes: -540, choice: "unknown", correct: null };
+  const skippedKey = historyKey.replace(old.id, skipped.id);
   const batch = [operation("import-answer", historyKey, JSON.stringify(old)), { ...operation("note-a", note, "=memo"), revision: "v1" },
-    operation("favorite-a", favorite, "false"), operation("tier-a", TIER_KEY, "3"), operation("set-a", SESSION_KEY, session(["Q1"]))];
+    operation("favorite-a", favorite, "false"), operation("tier-a", TIER_KEY, "3"), operation("set-a", SESSION_KEY, session(["Q1"])),
+    operation("import-skipped", skippedKey, JSON.stringify(skipped))];
   assert.equal((await sync(batch)).status, 503);
   const replay = await sync(batch);
   assert.equal(replay.status, 200);
@@ -63,12 +67,14 @@ test("lost append acknowledgement is retryable and preserves legacy date, revisi
   assert.equal(google.writes.length, 1);
   const projection = projectJournal(operations);
   assert.deepEqual(JSON.parse(projection.values.get(historyKey)), old);
+  assert.deepEqual(JSON.parse(projection.values.get(skippedKey)), skipped);
   assert.equal(projection.values.get(note), "=memo");
   assert.equal(projection.values.get(favorite), "false");
   assert.equal(projection.values.get(TIER_KEY), "3");
   assert.deepEqual(JSON.parse(projection.values.get(SESSION_KEY)).done, ["Q1"]);
   assert.deepEqual(google.steel[1].slice(2, 10), ["answer", "Q1", "old-revision", at, "2026-11-29", "A", false, true]);
   assert.deepEqual(google.steel[2].slice(2, 5), ["note", "Q1", "v1"]);
+  assert.deepEqual(google.steel.at(-1).slice(2, 10), ["answer", "Q2", "v1", at, "2026-11-30", "unknown", "", true]);
   assert.equal((await sync([operation("delete-note", note, null, ["note-a"])])).status, 200);
   assert.equal(projectJournal((await (await state()).json()).operations).values.has(note), false);
   assert.equal((await sync([operation("invalid", favorite, "true", ["tier-a"])])).status, 400);

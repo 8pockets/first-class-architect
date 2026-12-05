@@ -6,10 +6,16 @@
   const FORMAT = "architect-steel-answer-history";
   const MAX_EVENTS = 100000;
   const MAX_IMPORT_BYTES = 20 * 1024 * 1024;
+  const UNKNOWN_CHOICE = "unknown";
+  const REVIEW_INTERVAL_DAYS = [3, 7, 14, 30, 60];
+  const DAY_MS = 86_400_000;
   const validToken = (value) =>
     typeof value === "string" && /^[a-zA-Z0-9._:-]{1,200}$/.test(value);
   const localDay = (date) =>
     `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  const grade = (choice, correctChoice) => choice === UNKNOWN_CHOICE ? null : choice === correctChoice;
+  const daysAfter = (day, days) =>
+    new Date(Date.parse(`${day}T00:00:00.000Z`) + days * DAY_MS).toISOString().slice(0, 10);
   // Clock precision is one millisecond: a rapid assisted retry must not sort ahead
   // of the independent first answer simply because its random UUID is smaller.
   const order = (a, b) => a.at.localeCompare(b.at) ||
@@ -39,9 +45,9 @@
       throw new Error("回答履歴の識別子・日時・形式が不正です。");
     }
     if (value.type === "answer" &&
-        (!validToken(value.attemptId) || !["A", "B"].includes(value.choice) ||
+        (!validToken(value.attemptId) || !["A", "B", UNKNOWN_CHOICE].includes(value.choice) ||
          !["A", "B"].includes(value.correctChoice) || typeof value.independent !== "boolean" ||
-         value.correct !== (value.choice === value.correctChoice))) {
+         value.correct !== grade(value.choice, value.correctChoice))) {
       throw new Error("回答履歴の採点データが不正です。");
     }
     return { ...value };
@@ -91,25 +97,37 @@
     }
     let review = false;
     let wrongStreak = 0;
-    let recoveryDays = [];
+    let recoveryDays = 0;
+    let correctStreak = 0;
+    let nextReviewDay = null;
     for (const answer of independentAnswers) {
-      if (!answer.correct) {
+      if (answer.correct !== true) {
         review = true;
-        wrongStreak += 1;
-        recoveryDays = [];
+        wrongStreak = answer.correct === false ? wrongStreak + 1 : 0;
+        recoveryDays = 0;
+        correctStreak = 0;
+        nextReviewDay = daysAfter(answer.day, 1);
       } else {
         wrongStreak = 0;
-        if (review && !recoveryDays.includes(answer.day)) recoveryDays.push(answer.day);
-        if (recoveryDays.length >= 2) review = false;
+        if (review) {
+          recoveryDays++;
+          if (recoveryDays >= 2) review = false;
+        }
+        // A correct answer before the scheduled day does not lengthen the interval.
+        if (nextReviewDay && answer.day < nextReviewDay) continue;
+        correctStreak = Math.min(correctStreak + 1, REVIEW_INTERVAL_DAYS.length);
+        nextReviewDay = daysAfter(answer.day, REVIEW_INTERVAL_DAYS[correctStreak - 1]);
       }
     }
     return {
       answers, oldAnswers, independentAnswers,
       latest: answers.at(-1) ?? null,
+      latestIndependent: independentAnswers.at(-1) ?? null,
+      nextReviewDay,
       unanswered: answers.length === 0,
       hasHistory: answers.length + oldAnswers.length > 0,
       review, priority: review && wrongStreak >= 2, wrongStreak,
-      recoveryDays: review ? recoveryDays.length : 0,
+      recoveryDays: review ? recoveryDays : 0,
     };
   }
 
@@ -171,7 +189,7 @@
         return existing;
       }
       const independent = !events.some((entry) => entry.itemId === itemId && entry.revision === revision && entry.day === event.day);
-      return save({ ...event, attemptId, choice, correctChoice, correct: choice === correctChoice, independent });
+      return save({ ...event, attemptId, choice, correctChoice, correct: grade(choice, correctChoice), independent });
     }
     function importBackup(json) {
       const incoming = parseBackup(json);
@@ -202,6 +220,6 @@
     };
   }
 
-  scope.ArchitectAnswerHistory = Object.freeze({ PREFIX, MAX_IMPORT_BYTES, createStore, validateEvent,
+  scope.ArchitectAnswerHistory = Object.freeze({ PREFIX, MAX_IMPORT_BYTES, UNKNOWN_CHOICE, createStore, validateEvent,
     parseBackup, mergeEvents, summarize, matchesFilter, localDay, compareEvents: order });
 })(globalThis);

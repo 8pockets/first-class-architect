@@ -86,7 +86,8 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
   document.getElementById = (id) => document.body.descendants().find((node) => node.id === id) ?? null;
   const add = (tag, options, parent = document.body) => { const node = new Element(tag, options); parent.append(node); return node; };
   const ids = ["study-dashboard", "study-tier", "study-status", "study-session", "study-session-title", "study-session-progress",
-    "study-session-result", "study-resume", "catalog-controls", "study-return", "study-finish", "study-toggle-answers", "study-metrics",
+    "study-session-result", "study-session-summary", "study-review-skipped", "study-open-result", "study-resume",
+    "catalog-controls", "study-return", "study-finish", "study-toggle-answers", "study-metrics",
     "study-map-content", "study-start", "study-review", "study-pause", "study-browse", "catalog-search", "progress-filter",
     "source-kind-filter", "coverage-filter", "review-filter", "history-status", "history-export", "history-import",
     "toggle-visible-answers", "reset-filters", "visible-count", "empty-state", "catalog-browser", "study-session-menu", "favorite-filter", "favorite-status"];
@@ -115,6 +116,7 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
       const button = add("button", { dataset: { answerChoice: choice } }, card);
       button.setAttribute("aria-controls", `answer-${i}`);
     }
+    add("button", { dataset: { answerSkip: "" } }, card).hidden = true;
     const disclosure = add("details", { id: `answer-${i}`, dataset: { answerDisclosure: "" } }, card);
     add("summary", {}, disclosure);
     add("p", { dataset: { answerResult: "" } }, card);
@@ -151,7 +153,7 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
   const store = history.createStore({ storage, uuid: () => `fixture-${serial}-${++uuid}`, sessionId: `fixture-${serial}`, now: () => now });
   const app = { $, cards, prerequisite, practice, context, history, engine, storage, window, document,
     day: (day) => { now = new Date(2026, 9, day, 12); },
-    answer: (index, choice = "A") => cards[index].querySelector(`[data-answer-choice="${choice}"]`).click(),
+    answer: (index, choice = "A") => cards[index].querySelector(choice === "unknown" ? "[data-answer-skip]" : `[data-answer-choice="${choice}"]`).click(),
     fixtureAnswer: (index, choice = "B") => store.answer({ itemId: cards[index].dataset.studyId, revision,
       choice, correctChoice: "A", attemptId: `fixture-attempt-${serial}-${++uuid}` }),
     fixtureView: (index) => store.view(cards[index].dataset.studyId, revision),
@@ -186,7 +188,7 @@ test("today's ten questions show the saved set together without moving cards whe
   assert.equal(app.state().index, 1);
   assert.deepEqual(app.shown(), selected);
   assert.equal(app.$("study-session-progress").textContent, "2 / 10問");
-  assert.match(app.$("study-session-progress").getAttribute("aria-label"), /回答 2 \/ 10問 · 残り 8問/);
+  assert.match(app.$("study-session-progress").getAttribute("aria-label"), /完了 2 \/ 10問 · 残り 8問/);
   assert.equal(app.document.querySelector(".study-card-next"), null);
   assert.match(app.cards[3].querySelector(".study-set-position").textContent, /第4問 · 新規 · 架構/);
 });
@@ -225,7 +227,7 @@ test("finishing with skipped questions persists the terminal position and does n
   assert.equal(app.state().index, 2);
   assert.equal(app.state().done.length, 1);
   assert.equal(app.$("empty-state").hidden, true);
-  assert.match(app.$("study-session-result").textContent, /今回の回答 1 \/ 2問/);
+  assert.match(app.$("study-session-summary").textContent, /今回の回答 1 \/ 2問/);
   assert.equal(app.$("study-session-progress").textContent, "終了 1/2");
   assert.equal(app.$("study-finish").disabled, true);
   assert.deepEqual(app.shown(), ["steel.item-0", "steel.item-1"]);
@@ -291,6 +293,69 @@ test("copying a prompt never completes, moves, or hides a question in the active
   assert.equal(app.state().done.length, 1);
 });
 
+test("unknown advances without revealing the answer, survives a reload and counts separately in the result", () => {
+  const app = boot({ count: 3 });
+  app.$("study-start").click();
+  app.answer(1, "unknown");
+  assert.equal(app.cards[2].focusCalls, 1);
+  assert.equal(app.cards[1].querySelector("[data-answer-disclosure]").open, false);
+  assert.equal(app.cards[1].querySelector('[data-answer-choice="A"]').dataset.answerFeedback, "");
+  assert.equal(app.cards[1].querySelector("[data-answer-result]").textContent, "分からない · 要復習");
+  assert.deepEqual(Array.from(app.events(), ({ type, choice, correct }) => [type, choice, correct]), [["answer", "unknown", null]]);
+
+  const reloaded = boot({ count: 3, storage: app.storage });
+  reloaded.$("study-resume").click();
+  assert.equal(reloaded.cards[0].focusCalls, 1);
+  assert.equal(reloaded.$("study-session-progress").textContent, "1 / 3問");
+  reloaded.answer(0, "A");
+  reloaded.answer(2, "unknown");
+  assert.equal(reloaded.state().index, 3);
+  assert.equal(reloaded.$("study-session-result").focusCalls, 1);
+  assert.match(reloaded.$("study-session-summary").textContent, /今回の回答 1 \/ 3問。分からない 2問。要復習 2問。/);
+  reloaded.$("study-review-skipped").click();
+  assert.deepEqual(reloaded.shown(), ["steel.item-1", "steel.item-2"]);
+  assert.equal(reloaded.cards[1].querySelector("[data-answer-disclosure]").open, true);
+  assert.equal(reloaded.cards[2].querySelector("[data-answer-disclosure]").open, true);
+  assert.equal(reloaded.state().done.length, 3);
+  reloaded.$("study-review-skipped").click();
+  assert.deepEqual(reloaded.shown(), ["steel.item-0", "steel.item-1", "steel.item-2"]);
+});
+
+test("an unknown answer that fails to save leaves the current question available for retry", () => {
+  const app = boot({ count: 2 });
+  app.$("study-start").click();
+  const write = app.storage.setItem.bind(app.storage);
+  app.storage.setItem = (key, value) => {
+    if (key.startsWith(app.history.PREFIX)) throw new Error("quota");
+    write(key, value);
+  };
+  app.answer(0, "unknown");
+  assert.equal(app.state().done.length, 0);
+  assert.equal(app.cards[1].focusCalls, undefined);
+  assert.equal(app.cards[0].querySelector("[data-answer-disclosure]").open, false);
+  app.storage.setItem = write;
+  app.answer(0, "unknown");
+  assert.equal(app.state().done.length, 1);
+  assert.equal(app.cards[1].focusCalls, 1);
+});
+
+test("reload resumes after a saved skip even when the separate progress write failed", () => {
+  const app = boot({ count: 2 });
+  app.$("study-start").click();
+  const write = app.storage.setItem.bind(app.storage);
+  app.storage.setItem = (key, value) => {
+    if (key === app.engine.STORAGE_KEY) throw new Error("quota");
+    write(key, value);
+  };
+  app.answer(0, "unknown");
+  assert.equal(app.state().done.length, 0);
+  app.storage.setItem = write;
+  const reloaded = boot({ count: 2, storage: app.storage });
+  reloaded.$("study-resume").click();
+  assert.equal(reloaded.state().done.length, 1);
+  assert.equal(reloaded.cards[1].focusCalls, 1);
+});
+
 test("optional practice has separate events and cannot mark a main question done or clear its review", () => {
   const app = boot({ withPractice: true, beforeUI(app) { app.day(14); app.fixtureAnswer(0); app.day(15); } });
   app.$("study-start").click();
@@ -347,7 +412,7 @@ test("compact review status retains priority and separate-day recovery details",
   assert.match(card.querySelector("[data-answer-status-details]").textContent, /連続誤答：2回/);
   app.answer(0, "A");
   assert.equal(card.querySelector("[data-answer-result]").textContent, "正解 · 要復習");
-  assert.match(card.querySelector("[data-answer-status-details]").textContent, /別日の独力正解：1\/2日/);
+  assert.match(card.querySelector("[data-answer-status-details]").textContent, /独力正解：1\/2回/);
 });
 
 test("next-day review in the same tab records a fresh independent answer", () => {
@@ -371,7 +436,7 @@ test("answering a selected prerequisite during a detour counts as answered in th
   app.$("study-return").click();
   assert.deepEqual(Array.from(app.state().done), ["steel.item-1"]);
   app.answer(0);
-  assert.match(app.$("study-session-result").textContent, /今回の回答 2 \/ 2問/);
+  assert.match(app.$("study-session-summary").textContent, /今回の回答 2 \/ 2問/);
 });
 
 test("answering every question automatically finishes without hiding, moving, or refocusing cards", () => {
@@ -474,7 +539,7 @@ test("answers after explicit finish update history without reopening the finishe
   app.answer(1);
   assert.equal(app.state().index, 3);
   assert.equal(app.state().done.length, 2);
-  assert.match(app.$("study-session-result").textContent, /今回の回答 2 \/ 3問/);
+  assert.match(app.$("study-session-summary").textContent, /今回の回答 2 \/ 3問/);
   assert.deepEqual(app.shown(), ["steel.item-0", "steel.item-1", "steel.item-2"]);
   app.$("study-pause").click();
   assert.equal(app.$("study-resume").hidden, true);

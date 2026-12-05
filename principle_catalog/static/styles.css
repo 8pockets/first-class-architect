@@ -700,6 +700,24 @@ a:focus-visible {
   cursor: pointer;
 }
 
+.unknown-choice {
+  display: block;
+  min-height: 44px;
+  margin: 9px 0 0 auto;
+  padding: 0 14px;
+  border: 1px solid rgb(255 255 255 / 42%);
+  border-radius: 8px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.unknown-choice:hover:not(:disabled) { background: rgb(255 255 255 / 12%); }
+.unknown-choice:disabled { opacity: 0.6; cursor: default; }
+
+.unknown-choice:focus-visible,
 .choice-button:focus-visible {
   position: relative;
   z-index: 1;
@@ -2062,6 +2080,7 @@ a:focus-visible {
 .study-actions button,
 .study-session-actions button,
 #study-toggle-answers,
+#study-review-skipped,
 .study-session-menu > summary,
 .study-return,
 #study-next-tier,
@@ -2127,14 +2146,13 @@ a:focus-visible {
 }
 
 #study-status,
-#study-session-result {
+#study-session-summary {
   margin: 16px 0 0;
   font-size: 0.9rem;
   overflow-wrap: anywhere;
 }
 
-#study-status:empty,
-#study-session-result:empty {
+#study-status:empty {
   display: none;
 }
 
@@ -2424,13 +2442,17 @@ a:focus-visible {
 }
 .study-session-actions button { width: 100%; text-align: left; font-size: 0.85rem; }
 
-.study-session-result { max-width: 780px; margin: 0 auto 12px !important; }
+.study-session-result { max-width: 780px; margin: 0 auto 12px; }
+#study-session-summary { margin: 0; }
+#study-review-skipped { margin-top: 8px; }
 
 .is-studying .site-header,
 .is-studying .study-dashboard,
 .is-studying .study-history-controls { display: none; }
 .is-studying main { padding-top: 8px; }
-.is-studying .principle-card { scroll-margin-top: 76px; }
+.is-studying .principle-card,
+.is-studying #study-review-skipped,
+.is-studying #study-session-result { scroll-margin-top: 76px; }
 
 .study-history-controls > details > summary { font-size: 0.85rem; }
 .study-notices > p { margin: 8px 0; font-size: 0.85rem; }
@@ -2642,6 +2664,7 @@ a:focus-visible {
   .practice-panel,
   .prerequisite-links { display: none !important; }
   .study-history-controls,
+  .unknown-choice,
   .answer-feedback,
   .answer-retry,
   .answer-history { display: none !important; }

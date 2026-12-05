@@ -556,10 +556,9 @@ def test_confirmed_choices_are_buttons_that_control_their_answer(tmp_path: Path)
         answer_id = f"answer-{item.code}"
         assert card.count('class="choice-button"') == 2
         assert card.count('data-answer-choice') == 2
-        # Optional variants live inside the answer; the canonical question
-        # still has A/B, retry, favorite, and a separate prompt-copy control.
         question_controls = card.split('<details id="answer-', maxsplit=1)[0]
-        assert question_controls.count('type="button"') == 5
+        assert question_controls.count('type="button"') == 6
+        assert question_controls.count('data-answer-skip hidden>分からない</button>') == 1
         assert question_controls.count('data-favorite-toggle') == 1
         assert 'data-answer-choice="A"' in card
         assert 'data-answer-choice="B"' in card

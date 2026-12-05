@@ -54,29 +54,44 @@
 
   function itemStatus(item, events, day) {
     const related = events.get(item.itemId) ?? [];
+    const summary = historyApi().summarize(related, item.itemId, item.revision);
+    const exposedToday = related.some((event) => event.revision === item.revision && event.day === day);
+    const todayAnswers = related.filter((event) => event.type === "answer" && event.day === day);
     return {
-      ...historyApi().summarize(related, item.itemId, item.revision),
-      exposedToday: related.some((event) => event.revision === item.revision && event.day === day),
-      answeredToday: related.some((event) => event.type === "answer" && event.day === day),
+      ...summary,
+      exposedToday,
+      due: summary.nextReviewDay !== null && summary.nextReviewDay <= day && !exposedToday,
+      completedToday: todayAnswers.length > 0,
+      answeredToday: todayAnswers.some((event) => event.correct !== null),
     };
+  }
+
+  function reviewOrder({ latestIndependent }) {
+    if (latestIndependent.correct === false) return 0;
+    return latestIndependent.correct === null ? 1 : 2;
   }
 
   function selectItems({ items, events, tier = 1, mode = "mixed", day = historyApi().localDay(new Date()) }) {
     checkSettings(tier, mode);
     checkDay(day);
     const history = indexedEvents(events);
-    const eligible = catalogItems(items)
-      .filter((item) => item.tier <= tier)
+    const statuses = catalogItems(items)
       .sort((a, b) => a.order - b.order || a.inputIndex - b.inputIndex)
-      .map((item) => ({ item, status: itemStatus(item, history, day) }))
-      .filter(({ status }) => !status.exposedToday);
-    const reviews = eligible.filter(({ status }) => status.review)
-      .sort((a, b) => Number(b.status.priority) - Number(a.status.priority))
-      .slice(0, mode === "review" ? MAX_ITEMS : 5)
+      .map((item) => ({ item, status: itemStatus(item, history, day) }));
+    const completed = statuses.filter(({ status }) => status.completedToday).length;
+    const limit = mode === "review" ? MAX_ITEMS : MAX_ITEMS - completed;
+    if (limit <= 0) return [];
+    const eligible = statuses.filter(({ item, status }) => item.tier <= tier && !status.exposedToday);
+    const reviews = eligible.filter(({ status }) => status.due)
+      .sort((a, b) => reviewOrder(a.status) - reviewOrder(b.status) ||
+        Number(b.status.priority) - Number(a.status.priority) || a.status.nextReviewDay.localeCompare(b.status.nextReviewDay))
+      .slice(0, limit)
       .map(({ item }) => ({ itemId: item.itemId, revision: item.revision, kind: "review" }));
     if (mode === "review") return reviews;
-    const fresh = eligible.filter(({ status }) => status.unanswered)
-      .slice(0, MAX_ITEMS - reviews.length)
+    // An assisted skip still leaves the card available for an independent first try.
+    const fresh = eligible.filter(({ status }) => status.unanswered ||
+      (!status.latestIndependent && status.answers.some((answer) => answer.correct === null)))
+      .slice(0, limit - reviews.length)
       .map(({ item }) => ({ itemId: item.itemId, revision: item.revision, kind: "new" }));
     return [...reviews, ...fresh];
   }
@@ -168,7 +183,7 @@
         counts.review += Number(status.review);
         counts.priority += Number(status.priority);
         counts.todayAnswered += Number(status.answeredToday);
-        counts.todayReview += Number(status.review && !status.exposedToday);
+        counts.todayReview += Number(status.due);
       }
     }
     return result;

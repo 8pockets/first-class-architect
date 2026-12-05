@@ -113,6 +113,8 @@
 2. 対象 version と現在のシート構成・権限・サービスアカウント鍵が適合することを確認する。承認後、`npm exec -- wrangler rollback <VERSION_ID> --env production` の `<VERSION_ID>` を対象の ID に置き換えて実行する。または Cloudflare の **Workers & Pages → architect-study → Deployments** で対象 version の **Rollback** を選ぶ。 [Cloudflare の切り戻し手順](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
 3. 対象 version の配信割合、公開ページ、API の `200/401`、Google ログイン後の学習状態と途中セットの再開を確認する。次に `main` の原因コミットを revert し、CI で検証・配信する。既存 version が使えない場合も、修正または revert をローカルで検証してから `main` で配信する。
 
+「分からない」の記録が「学習記録」（旧 `SteelJournal`）にある場合は、この回答値の読み取りに対応した版を使う。画面を戻す場合も新しい履歴を保持したまま同期できることをローカルで確認する。
+
 ### Google Sheets の障害
 
 Worker の切り戻し後もシートの行は現在の状態で残る。`SteelJournal` は `operation_id` と `record_key` を基準に現在のシートと変更前の版を照合する。変更前の版はまずコピーで確認し、復旧対象・件数と保持する更新を確認してから、承認された行または版を復元する。復元後は本番の履歴、セットの再開位置、同期状態を照合する。 [Google Sheets の変更履歴](https://support.google.com/docs/answer/190843)

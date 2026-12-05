@@ -133,6 +133,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
     disclosure.open = true;
     disclosure.card = cards[index];
     disclosure.summary = new FakeElement();
+    cards[index].elements.set("[data-answer-disclosure]", disclosure);
   });
   const noteSlots = withNotes ? disclosures.map((disclosure, index) => {
     const slot = new FakeElement({ dataset: { understandingNote: cards[index].dataset.studyId } });
@@ -497,8 +498,8 @@ test("explicit retry records a new assisted attempt without erasing the first an
   assert.equal(answers.length, 2);
   assert.deepEqual(answers.map((event) => event.choice), ["B", "A"]);
   assert.equal(answers[1].independent, false);
-  assert.equal(app.cards[0].querySelector("[data-answer-result]").textContent, "正解 · 答え確認後 · 要復習");
-  assert.match(app.cards[0].querySelector("[data-answer-status-details]").textContent, /復習解除まで別日の独力正解：0\/2日/);
+  assert.equal(app.cards[0].querySelector("[data-answer-result]").textContent, "正解 · 同日の練習 · 要復習");
+  assert.match(app.cards[0].querySelector("[data-answer-status-details]").textContent, /要復習を外すまで独力正解：0\/2回/);
 });
 
 test("review filters combine with coverage and never hide cards while answering", () => {
