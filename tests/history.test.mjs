@@ -95,6 +95,41 @@ test("assisted errors do not add to an independent error streak", () => {
   assert.equal(app.summary().priority, false);
 });
 
+test("an unknown answer schedules tomorrow without scoring or carrying a wrong streak", () => {
+  const app = boot();
+  app.answer("B");
+  app.day(7);
+  const skipped = app.answer(history.UNKNOWN_CHOICE);
+  assert.equal(skipped.correct, null);
+  assert.equal(skipped.independent, true);
+  assert.equal(app.summary().wrongStreak, 0);
+  assert.equal(app.summary().review, true);
+  assert.equal(app.summary().nextReviewDay, "2026-10-08");
+  assert.equal(app.answer("A").independent, false);
+  assert.equal(app.summary().latestIndependent.id, skipped.id);
+  assert.equal(app.summary().nextReviewDay, "2026-10-08");
+  assert.equal(history.parseBackup(app.store.exportBackup()).find(({ id }) => id === skipped.id).correct, null);
+  assert.throws(() => history.validateEvent({ ...skipped, correct: false }), /採点データ/);
+});
+
+test("review intervals grow on due correct answers and reset after an early independent error", () => {
+  const app = boot();
+  for (const [day, nextReviewDay] of [
+    [6, "2026-10-09"], [7, "2026-10-09"], [9, "2026-10-16"],
+    [18, "2026-11-01"], [32, "2026-12-01"], [62, "2027-01-30"], [122, "2027-03-31"],
+  ]) {
+    app.day(day);
+    app.answer("A");
+    assert.equal(app.summary().nextReviewDay, nextReviewDay);
+  }
+  app.day(123); app.answer("B");
+  assert.equal(app.summary().nextReviewDay, "2027-02-01");
+  app.day(124); app.answer("A");
+  assert.equal(app.summary().nextReviewDay, "2027-02-04");
+  app.day(127); app.answer("A");
+  assert.equal(app.summary().nextReviewDay, "2027-02-11");
+});
+
 test("a question revision has fresh status without deleting or regrading the past", () => {
   const app = boot();
   app.answer("B");

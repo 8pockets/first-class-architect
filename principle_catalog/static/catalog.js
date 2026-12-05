@@ -121,10 +121,18 @@
       ["A", "B"].includes(card.dataset.correctChoice));
   const eventTime = (event) =>
     `${new Date(Date.parse(event.at) - event.offsetMinutes * 60000).toISOString().slice(0, 16).replace("T", " ")}（${cloud && event.offsetMinutes === cloud.offset ? "日本時間" : "回答時の現地日時"}）`;
+  const answerLabel = (event) => event.correct === null ? "分からない" : event.correct ? "正解" : "不正解";
 
   const renderChoiceFeedback = (card, selected) => {
+    const skipped = Boolean(selected) && selected === historyAPI?.UNKNOWN_CHOICE;
+    const skip = card.querySelector("[data-answer-skip]");
+    if (skip) {
+      skip.hidden = !canRecord(card);
+      skip.disabled = Boolean(selected);
+    }
     for (const choice of choicesByCard.get(card) ?? []) {
-      choice.dataset.answerFeedback = !selected ? ""
+      choice.disabled = skipped;
+      choice.dataset.answerFeedback = !selected || skipped ? ""
         : choice.dataset.answerChoice === card.dataset.correctChoice ? "correct"
         : choice.dataset.answerChoice === selected ? "incorrect" : "";
     }
@@ -138,31 +146,38 @@
     const result = card.querySelector("[data-answer-result]");
     const details = card.querySelector("[data-answer-status-details]");
     const attempt = attempts.get(card);
+    const answer = attempt?.answer;
     renderChoiceFeedback(card, attempt?.choice);
     const retry = card.querySelector("[data-answer-retry]");
     if (retry) retry.hidden = !attempt?.answered;
     if (result || details) {
       const state = summary.priority ? "重点復習" : summary.review ? "要復習" : summary.unanswered ? "未回答" : "回答済み";
       if (result) {
-        const labels = attempt?.answer
-          ? [attempt.answer.correct ? "正解" : "不正解",
-            ...(!attempt.answer.independent ? ["答え確認後"] : []),
+        const labels = answer
+          ? [answerLabel(answer),
+            ...(!answer.independent ? ["同日の練習"] : []),
             ...(summary.review ? [state] : [])]
-          : [state];
+          : summary.latest?.correct === null ? ["分からない", ...(summary.review ? [state] : [])] : [state];
         result.textContent = labels.join(" · ");
         result.dataset.reviewState = summary.priority ? "priority" : summary.review ? "review" : "none";
       }
       const latest = summary.latest;
       const latestText = latest
-        ? ` 最終回答：${eventTime(latest)}・${latest.correct ? "正解" : "不正解"}（${latest.independent ? "独力" : "答え確認後"}）。`
+        ? ` 最終回答：${eventTime(latest)}・${answerLabel(latest)}（${latest.independent ? "独力" : "同日の練習"}）。`
         : "";
-      const outcome = attempt?.answer
-        ? `今回：${attempt.answer.choice}を選択 → ${attempt.answer.correct ? "正解" : "不正解"}。${attempt.answer.independent ? "独力の初回回答" : "答え確認後の回答（復習判定の対象外）"}。 `
+      let outcome = "";
+      if (answer) {
+        const choice = answer.correct === null ? "分からない" : `${answer.choice}を選択 → ${answerLabel(answer)}`;
+        const context = answer.independent ? "独力の初回回答" : "同日の練習（復習判定の対象外）";
+        outcome = `今回：${choice}。${context}。 `;
+      }
+      const nextReview = summary.nextReviewDay
+        ? ` 次回の復習：${summary.nextReviewDay}。`
         : "";
       const oldText = summary.oldAnswers.length
         ? ` 旧版の回答${summary.oldAnswers.length}件は今回の判定に含めません。`
         : "";
-      if (details) details.textContent = `${outcome}${state}。独力の連続誤答：${summary.wrongStreak}回。${summary.review ? `復習解除まで別日の独力正解：${summary.recoveryDays}/2日。` : ""}${latestText}${oldText}`;
+      if (details) details.textContent = `${outcome}${state}。独力の連続誤答：${summary.wrongStreak}回。${summary.review ? `要復習を外すまで独力正解：${summary.recoveryDays}/2回。` : ""}${nextReview}${latestText}${oldText}`;
     }
     const list = card.querySelector("[data-answer-history-list]");
     if (list) {
@@ -170,7 +185,8 @@
       const rows = entries.slice(0, 100).map((event) => {
         const row = document.createElement("li");
         const version = event.revision === revision ? "現在版" : "旧版・集計対象外";
-        row.textContent = `${eventTime(event)}｜${event.choice} → ${event.correct ? "正解" : "不正解"}（当時の正解：${event.correctChoice}）｜${event.independent ? "独力" : "答え確認後"}｜${version}`;
+        const outcome = event.correct === null ? answerLabel(event) : `${event.choice} → ${answerLabel(event)}`;
+        row.textContent = `${eventTime(event)}｜${outcome}（当時の正解：${event.correctChoice}）｜${event.independent ? "独力" : "同日の練習"}｜${version}`;
         return row;
       });
       if (!rows.length || entries.length > 100) {
@@ -226,6 +242,11 @@
     const clean = (value) => (value ?? "").replace(/\s+/g, " ").trim();
     const text = (selector) => clean(card.querySelector(selector)?.textContent);
     const selected = attempts.get(card)?.answer;
+    let response = "未回答";
+    if (selected) {
+      const context = selected.independent ? "独力" : "同日の練習";
+      response = selected.correct === null ? "分からない" : `${selected.choice}（${answerLabel(selected)}・${context}）`;
+    }
     const figure = card.querySelector(".practice-question .question-figure svg")?.getAttribute("aria-label");
     const facets = [...card.querySelectorAll(".three-point > div")].map((facet) => {
       const value = facet.querySelector("dd");
@@ -244,8 +265,7 @@
       ...(figure ? [`図の説明：${figure}`] : []),
       ...(choicesByCard.get(card) ?? []).map((choice) =>
         `${choice.dataset.answerChoice}：${clean(choice.querySelector(".choice-text")?.textContent)}`),
-      "", "【今回の回答】",
-      selected ? `${selected.choice}（${selected.correct ? "正解" : "不正解"}・${selected.independent ? "独力" : "答え確認後"}）` : "未回答",
+      "", "【今回の回答】", response,
       "", "【サイトの正解・解説】", `正解：${card.dataset.correctChoice}`,
       text(".answer-content > h4"), ...facets,
       ...(sources.length ? ["", "【サイトに記載された根拠】", ...sources] : []),
@@ -259,10 +279,10 @@
     ].join("\n");
   };
 
-  const recordChoice = (choice) => {
-    const card = choice.closest(".principle-card");
+  const recordChoice = (card, selected) => {
     if (!canRecord(card)) return;
-    if ((card.querySelector("[data-answer-history]")?.open && summaries.get(card)?.hasHistory) ||
+    if (card.querySelector("[data-answer-disclosure]")?.open ||
+        (card.querySelector("[data-answer-history]")?.open && summaries.get(card)?.hasHistory) ||
         viewedDays.get(card)?.has(studyDay())) markViewed(card);
     let attempt = attempts.get(card);
     const day = studyDay();
@@ -270,20 +290,27 @@
     if (attempt.answered) return;
     // Lock before saving: repeated clicks never create another answer, even if storage fails.
     attempt.answered = true;
-    attempt.choice = choice.dataset.answerChoice;
+    attempt.choice = selected;
     renderChoiceFeedback(card, attempt.choice);
     const retry = card.querySelector("[data-answer-retry]");
     if (retry) retry.hidden = false;
     try {
-      attempt.answer = historyStore.answer({ ...metadata(card), attemptId: attempt.id,
-        choice: choice.dataset.answerChoice });
+      attempt.answer = historyStore.answer({ ...metadata(card), attemptId: attempt.id, choice: attempt.choice });
       refreshHistory();
       publish("architect:answer", { ...metadata(card), answer: attempt.answer });
-      if (!historyFailure) reportHistory(cloud ? "" : "回答をこのブラウザに保存しました。表示中のカードは、絞込みを操作するまで移動・非表示にしません。");
+      if (!historyFailure) reportHistory(cloud ? "" : "回答をこのブラウザに保存しました。");
     } catch (error) {
       reportHistory(error.message, true);
       const result = card.querySelector("[data-answer-result]");
-      if (result) result.textContent = "今回の回答は保存されていません。答えを確認後、保存制限を確認してください。";
+      if (attempt.choice === historyAPI.UNKNOWN_CHOICE) {
+        attempt.answered = false;
+        delete attempt.choice;
+        renderChoiceFeedback(card);
+        if (retry) retry.hidden = true;
+        if (result) result.textContent = "「分からない」を保存できませんでした。もう一度お試しください。";
+      } else if (result) {
+        result.textContent = "今回の回答は保存されていません。答えを確認後、保存制限を確認してください。";
+      }
     }
   };
 
@@ -339,8 +366,7 @@
       ? document.getElementById(controlledId)
       : null;
     if (!disclosure) return;
-    if (disclosure.open) markViewed(choice.closest(".principle-card"));
-    recordChoice(choice);
+    recordChoice(choice.closest(".principle-card"), choice.dataset.answerChoice);
     setAnswerOpen(disclosure, true);
     syncBulkAnswerButton();
   };
@@ -481,6 +507,7 @@
   }
 
   for (const card of cards) {
+    card.querySelector("[data-answer-skip]")?.addEventListener("click", () => recordChoice(card, historyAPI?.UNKNOWN_CHOICE));
     const copy = card.querySelector("[data-prompt-copy]");
     if (copy) {
       copy.hidden = false;
@@ -525,7 +552,7 @@
       if (historyStore) attempts.set(card, { id: uuid(), answered: false, day: studyDay() });
       refreshHistory();
       syncBulkAnswerButton();
-      if (!historyFailure) reportHistory("新しい試行を開始しました。今日すでに答えを確認した問題は、答え確認後の回答として記録します。");
+      if (!historyFailure) reportHistory("新しい試行を開始しました。同じ日に解いたり答えを見たりした問題は、練習として記録します。");
     });
     const historyPanel = card.querySelector("[data-answer-history]");
     historyPanel?.querySelector("summary")?.addEventListener("click", () => {
@@ -536,16 +563,16 @@
     });
   }
 
-  for (const button of answerToggleButtons) button.addEventListener("click", () => {
-    const visibleDisclosures = visibleAnswerDisclosures();
-    const shouldOpen =
-      visibleDisclosures.length > 0 &&
-      visibleDisclosures.some((disclosure) => !disclosure.open);
-    for (const disclosure of visibleDisclosures) {
-      if (shouldOpen) markViewed(disclosure.closest(".principle-card"));
-      setAnswerOpen(disclosure, shouldOpen);
+  const setVisibleAnswers = (open) => {
+    for (const disclosure of visibleAnswerDisclosures()) {
+      if (open) markViewed(disclosure.closest(".principle-card"));
+      setAnswerOpen(disclosure, open);
     }
-    updateBulkAnswerButton(shouldOpen);
+    syncBulkAnswerButton();
+  };
+
+  for (const button of answerToggleButtons) button.addEventListener("click", () => {
+    setVisibleAnswers(visibleAnswerDisclosures().some((disclosure) => !disclosure.open));
   });
 
   const applyFilters = ({ preserveAnswers = false } = {}) => {
@@ -749,7 +776,7 @@
   });
 
   globalThis.ArchitectCatalog = {
-    cards, root, closeAnswers, refreshHistory, applyFilters,
+    cards, root, closeAnswers, refreshHistory, applyFilters, setVisibleAnswers,
     readEvents() {
       if (!historyStore) throw new Error("回答履歴を利用できません。保存設定を確認してください。");
       return historyStore.read();

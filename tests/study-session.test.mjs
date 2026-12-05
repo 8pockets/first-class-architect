@@ -46,14 +46,28 @@ test("missing introduction order and tied order have a stable input-order fallba
   assert.deepEqual(clean(select({ items: unordered.map((value) => ({ ...value, order: 1 })) })).map((value) => value.itemId), unordered.map((value) => value.itemId));
 });
 
-test("mixed sets prioritize consecutive errors, cap review at five, then fill from unanswered", () => {
-  const events = items.slice(0, 7).map((value) => event(value));
-  events.push(event(items[6], { day: "2026-10-13" }));
+test("a mixed set with three due reviews fills the remaining seven slots with new questions", () => {
+  const events = items.slice(0, 3).map((value) => event(value));
+  events.push(event(items[2], { day: "2026-10-13" }));
   const selected = select({ events });
   assert.equal(selected.length, 10);
-  assert.equal(selected[0].itemId, items[6].itemId);
-  assert.equal(selected.filter((value) => value.kind === "review").length, 5);
-  assert.deepEqual(clean(selected.slice(5)).map((value) => value.itemId), items.slice(7, 12).map((value) => value.itemId));
+  assert.equal(selected[0].itemId, items[2].itemId);
+  assert.equal(selected.filter((value) => value.kind === "review").length, 3);
+  assert.deepEqual(clean(selected.slice(3)).map((value) => value.itemId), items.slice(3, 10).map((value) => value.itemId));
+});
+
+test("ten due reviews use all daily slots and additional review includes only the remaining due questions", () => {
+  const due = items.slice(0, 12);
+  const events = due.map((value) => event(value));
+  const selected = select({ events });
+  assert.equal(selected.length, 10);
+  assert.equal(selected.every((value) => value.kind === "review"), true);
+  const afterSet = [...events, ...due.slice(0, 10).map((value, index) => event(value,
+    index === 0 ? { day: DAY, choice: "unknown", correct: null } : { day: DAY, correct: true }))];
+  assert.equal(select({ events: afterSet }).length, 0);
+  assert.deepEqual(Array.from(select({ events: afterSet, mode: "review" }), ({ itemId }) => itemId), due.slice(10).map(({ itemId }) => itemId));
+  const tomorrow = select({ events: afterSet, mode: "review", day: "2026-10-16" });
+  assert.deepEqual(Array.from(tomorrow, ({ itemId }) => itemId), [...due.slice(10), due[0]].map(({ itemId }) => itemId));
 });
 
 test("review-only sets contain at most ten eligible reviews and never new items", () => {
@@ -62,6 +76,28 @@ test("review-only sets contain at most ten eligible reviews and never new items"
   assert.equal(selected.length, 10);
   assert.equal(selected.every((value) => value.kind === "review"), true);
   assert.equal(select({ mode: "review" }).length, 0);
+});
+
+test("both set types prioritize due wrong, unknown and correct answers in that order", () => {
+  const events = [event(items[0], { day: "2026-10-12", correct: true }), event(items[1], { choice: "unknown", correct: null }),
+    event(items[2]), event(items[3], { day: "2026-10-13" }), event(items[4], { day: "2026-10-06", correct: true }),
+    event(items[4], { day: "2026-10-09", correct: true }), event(items[5], { day: DAY, choice: "unknown", correct: null })];
+  const expected = [items[3], items[2], items[1], items[0]].map(({ itemId }) => itemId);
+  const reviews = (mode) => Array.from(select({ events, mode }).filter(({ kind }) => kind === "review"), ({ itemId }) => itemId);
+  assert.deepEqual(reviews("review"), expected);
+  assert.deepEqual(reviews("mixed"), expected);
+  assert.equal(select({ events, mode: "review", day: "2026-10-16" }).some(({ itemId }) => itemId === items[4].itemId), true);
+  const progress = sessions.summarizeProgress({ items, events, day: DAY });
+  assert.equal(progress.todayReview, expected.length);
+  assert.equal(progress.todayAnswered, 0);
+});
+
+test("an assisted skip can be revisited as a new independent attempt on a later date", () => {
+  const events = [event(items[0], { type: "view" }), event(items[0], { choice: "unknown", correct: null, independent: false })];
+  assert.equal(select({ events, mode: "review" }).length, 0);
+  assert.equal(select({ events, day: "2026-10-14" }).some(({ itemId }) => itemId === items[0].itemId), false);
+  assert.equal(select({ events })[0].itemId, items[0].itemId);
+  assert.equal(select({ events })[0].kind, "new");
 });
 
 test("same-day answer and disclosure exclude both review and new items", () => {
@@ -74,10 +110,10 @@ test("same-day answer and disclosure exclude both review and new items", () => {
   assert.equal(tomorrow.some((value) => value.itemId === items[1].itemId && value.kind === "new"), true);
 });
 
-test("sets may be shorter than ten and never refill the sixth review into a mixed set", () => {
+test("a mixed set uses all eligible reviews when fewer than ten main questions remain", () => {
   const short = items.slice(0, 7);
   const events = short.map((value) => event(value));
-  assert.equal(select({ items: short, events }).length, 5);
+  assert.equal(select({ items: short, events }).length, 7);
   assert.equal(select({ items: short.slice(0, 2) }).length, 2);
   assert.equal(select({ items: [] }).length, 0);
 });
@@ -97,10 +133,12 @@ test("assisted mistakes alone do not enter the independent review queue", () => 
   assert.equal(sessions.summarizeProgress({ items, events, day: DAY }).review, 0);
 });
 
-test("two correct later independent days resolve review according to existing history rules", () => {
+test("two later independent correct answers clear the weak-card flag and retain scheduled review", () => {
   const events = [event(items[0], { day: "2026-10-11" }), event(items[0], { day: "2026-10-12", correct: true }),
     event(items[0], { day: "2026-10-13", correct: true })];
-  assert.equal(select({ events, mode: "review" }).length, 0);
+  assert.equal(sessions.summarizeProgress({ items, events, day: DAY }).review, 0);
+  assert.equal(select({ events, mode: "review", day: "2026-10-14" }).length, 0);
+  assert.equal(select({ events, mode: "review" })[0].itemId, items[0].itemId);
 });
 
 test("saved sets retain item order, completion, and position across days and catalog reordering", () => {

@@ -389,6 +389,7 @@ def _card(
     <p class="practice-question-text">{escape(item.question.prompt)}</p>
     {question_figure(item.question.figure)}
     <ul class="binary-choices">{_binary_choices(item)}</ul>
+    <button class="unknown-choice" type="button" data-answer-skip hidden>分からない</button>
   </div>
   <div class="answer-feedback" data-answer-result role="status" aria-live="polite">未回答</div>
   <div class="card-disclosures">
@@ -1326,7 +1327,7 @@ def _page(
       </div>
       <details class="study-progress-summary">
         <summary>成績・小項目の現在地</summary>
-        <p class="study-guide">復習は最大5問、残りは未回答から。足りない日は10問未満で終わります。</p>
+        <p class="study-guide">1日10問を目安に、期限が来た復習を優先し、残りを新規問題から選びます。</p>
         <div id="study-metrics" class="study-metrics" aria-label="{metrics_label}"></div>
         <details id="study-map" class="study-map">
           <summary>小項目ごとの現在地を見る</summary>
@@ -1349,10 +1350,9 @@ def _page(
       <summary id="study-history-title">使い方・履歴の管理</summary>
       <p>{history_about}</p>
       <p>各問題の☆でお気に入りを登録・解除できます。「一覧・検索」の「お気に入りのみ」で絞り込めます。{favorite_about}</p>
-      <p>A/Bを選ぶと初回回答を採点・保存します。解説を見るだけでは回答になりません。答えを見た日の解き直しは練習として記録し、独力の成績には含めません。</p>
-      <p>カード下部の目アイコンで正解・解説、iアイコンで補助情報、回転矢印でもう一度解けます。コピーアイコンはChatGPTへの解説依頼文をコピーします。ChatGPTに貼り付けて送信してください。正解・解説を含むため、コピー後の回答は答え確認後として扱います。各アイコンには操作名のツールチップがあります。</p>
-      <p>誤答は要復習、独力で2回連続誤答すると重点復習。日を分けた初回回答で2回連続正解すると復習対象から外れます。合格や習得を保証する判定ではありません。</p>
-      <p>今日の復習には、まだ答えを見ていない日の問題を選びます。一覧の「要復習」からは同じ日の練習もできます。</p>
+      <p>A/Bを選ぶ前に、答えの根拠を一言で説明できるか考えます。根拠が浮かばなければ「分からない」を選ぶと、解説を開かずに次へ進みます。飛ばした問題の解説はセット終了時に確認できます。</p>
+      <p>カード下部の目アイコンで正解・解説、iアイコンで補助情報、回転矢印でもう一度解けます。コピーアイコンはChatGPTへの解説依頼文をコピーします。ChatGPTに貼り付けて送信してください。正解・解説を含むため、コピー後の回答は練習として扱います。各アイコンには操作名のツールチップがあります。</p>
+      <p>期限が来た問題を、前回の独力での結果が誤答、「分からない」、正解の順に出します。誤答と「分からない」は翌日、独力での初回正解は3日後です。その後は期限以降に独力で正解するたび、次回までの間隔が7、14、30、60日と延びます。「今日の復習」から期限が来た残りの問題も解けます。</p>
       <p class="search-disclosure">「Googleで解説を探す」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
       {history_controls}
       </details>
@@ -1446,12 +1446,16 @@ def _page(
           <summary>その他</summary>
           <div class="study-session-actions">
             <button type="button" id="study-finish">今回の学習を終える</button>
+            <button type="button" id="study-open-result" hidden>今回の結果を見る</button>
             <button type="button" id="study-pause">一覧へ戻る</button>
           </div>
         </details>
       </div>
     </section>
-    <p id="study-session-result" class="study-session-result" role="status" aria-live="polite" hidden></p>
+    <div id="study-session-result" class="study-session-result" hidden>
+      <p id="study-session-summary" role="status" aria-live="polite"></p>
+      <button type="button" id="study-review-skipped" aria-controls="study-card-list" hidden>飛ばした問題の解説を見る</button>
+    </div>
     <button type="button" id="study-return" class="study-return" hidden>元の問題へ戻る</button>
     <div id="catalog" class="catalog" data-catalog-root
       data-coverage-scheme="{escape(catalog.coverage.current)}">

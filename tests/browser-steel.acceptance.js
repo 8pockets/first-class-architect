@@ -79,9 +79,7 @@ async (page) => {
     await synced(p);
   }
 
-  async function closeSet(p) {
-    await p.locator("#study-session-menu > summary").click();
-    await p.locator("#study-finish").click();
+  async function pauseSet(p) {
     await p.locator("#study-session-menu > summary").click();
     await p.locator("#study-pause").click();
     await synced(p);
@@ -169,7 +167,9 @@ async (page) => {
 
     await Promise.all([a.setOffline(true), b.setOffline(true)]);
     await answer(pc, 1);
-    await answer(phone, 2);
+    await activeCard(phone, 2).getByRole("button", { name: "分からない", exact: true }).click();
+    check(await phone.evaluate(() => document.activeElement.dataset.studyId) === sample[3].itemId, "Skip didn't focus the next question");
+    check(await activeCard(phone, 2).locator("[data-answer-disclosure]").evaluate((answer) => !answer.open), "Skip revealed the explanation");
     await waitProgress(pc, 2);
     await waitProgress(phone, 2);
     await saveNote(activeCard(pc, 0), "PCで編集した理解メモ");
@@ -203,9 +203,12 @@ async (page) => {
     check(after.filter((op) => op.key.startsWith(prefix) && JSON.parse(op.value).type === "answer")
       .slice(-2).every((op) => JSON.parse(op.value).offsetMinutes === -540), "New records did not use Japan time");
     check(after.some((op) => op.key === journal && JSON.parse(op.value).done.includes(sample[2].itemId)), "Sheet didn't retain second device progress");
+    const skip = after.filter((op) => op.key.startsWith(prefix)).map((op) => JSON.parse(op.value))
+      .find((event) => event.itemId === sample[2].itemId && event.type === "answer");
+    check(skip?.choice === "unknown" && skip.correct === null && skip.independent, "Skip did not sync as a distinct independent outcome");
     check(after.filter((op) => op.key.includes("notes") && op.parents.length)
       .every((op) => op.revision === sample[0].revision), "New memos didn't include their question revision");
-    results.push("通信断・ログアウト保持・別端末の進捗合流・応答消失後の再送・JST");
+    results.push("正解を開かずスキップ・通信断後の同期・別端末での再開・応答消失後の再送・JST");
 
     await pc.getByText("PCで編集した理解メモ", { exact: true }).waitFor();
     await pc.getByText("スマホで編集した理解メモ", { exact: true }).waitFor();
@@ -261,7 +264,18 @@ async (page) => {
     await waitProgress(phone, 3);
     results.push("異なる途中セットを比較し、3問完了のセットを採用");
 
-    await closeSet(phone);
+    await phone.locator("#study-session-menu > summary").click();
+    await phone.locator("#study-finish").click();
+    const studyCards = phone.locator("#study-card-list > .principle-card");
+    await phone.getByRole("button", { name: "飛ばした問題の解説を見る（1問）" }).click();
+    check(await studyCards.count() === 1 && await studyCards.first().getAttribute("data-study-id") === sample[2].itemId,
+      "The results did not isolate the skipped card");
+    check(await studyCards.first().locator("[data-answer-disclosure]").evaluate((answer) => answer.open),
+      "The skipped explanation did not open on request");
+    await phone.getByRole("button", { name: "セット全体に戻る" }).click();
+    check(await studyCards.count() === 10, "The full set could not be restored after checking the skipped explanation");
+    await pauseSet(phone);
+    results.push("結果から飛ばした問題の解説だけを開き、セット全体に戻れる");
     const beforeOfflineStart = (await state()).length;
     await b.setOffline(true);
     await phone.locator("#study-start").click();
@@ -269,37 +283,53 @@ async (page) => {
     check(await phone.locator("#study-session").isHidden(), "Offline mode created a new set with stale data");
     check((await state()).length === beforeOfflineStart, "Offline start wrote to the Sheet");
     await b.setOffline(false);
+    const dayMs = 86_400_000;
+    const studyDate = new Date(Date.now() + 4 * dayMs);
+    await phone.clock.setFixedTime(studyDate);
     const questions = await phone.locator(".principle-card").evaluateAll((cards) => cards
       .filter((card) => Number(card.dataset.coverageTier) === 1)
       .sort((left, right) => Number(left.dataset.introductionOrder) - Number(right.dataset.introductionOrder))
-      .slice(10, 18).map((card) => ({ itemId: card.dataset.studyId, revision: card.dataset.questionRevision })));
-    const yesterday = "2026-10-20T12:00:00.000Z";
-    const today = new Date().toISOString();
+      .slice(10, 21).map((card) => ({ itemId: card.dataset.studyId, revision: card.dataset.questionRevision })));
+    const threeDaysAgo = new Date(studyDate.getTime() - 3 * dayMs).toISOString();
+    const today = studyDate.toISOString();
     const operations = questions.map((question, index) => {
       const id = `selection-fixture-${index}`;
-      const at = index === 7 ? today : yesterday;
+      const at = index === 10 ? today : threeDaysAgo;
       const event = { ...question, id, at, sessionId: "selection", version: 1, offsetMinutes: -540,
         day: new Date(Date.parse(at) + 540 * 60_000).toISOString().slice(0, 10) };
-      const value = index === 7 ? { ...event, type: "view" } :
-        { ...event, type: "answer", attemptId: id, choice: "A", correctChoice: "B", correct: false, independent: true };
+      const answer = { ...event, type: "answer", attemptId: id, correctChoice: "B", independent: true };
+      const value = index === 10 ? { ...event, type: "view" } : index === 0 ? { ...answer, choice: "B", correct: true } :
+        index === 1 ? { ...answer, choice: "unknown", correct: null } : { ...answer, choice: "A", correct: false };
       return { id, key: prefix + id, value: JSON.stringify(value), at, parents: [] };
     });
     check((await page.request.post(base + "api/v1/steel/sync", {
       headers: { Authorization: credential }, data: { operations },
     })).ok(), "The selection fixtures couldn't be saved");
+    const earlierAnswer = after.filter((op) => op.key.startsWith(prefix)).map((op) => JSON.parse(op.value))
+      .find((event) => event.itemId === sample[1].itemId && event.revision === sample[1].revision && event.type === "answer");
+    check(typeof earlierAnswer?.correct === "boolean", "The earlier A/B result was unavailable");
+    const expectedOrder = [
+      ...(earlierAnswer.correct ? [] : [sample[1]]), ...questions.slice(2, 10), sample[2], questions[1],
+      ...(earlierAnswer.correct ? [sample[1]] : []), questions[0],
+    ].map(({ itemId }) => itemId);
     await phone.locator("#study-start").click();
     await waitProgress(phone, 0);
-    const selected = await phone.locator("#study-card-list > .principle-card").evaluateAll((cards) =>
-      cards.map((card) => [card.dataset.studyId, card.querySelector(".study-set-position").textContent]));
-    check(selected.length === 10 && selected.filter(([, label]) => label.includes("· 復習 ·")).length === 5,
-      "A fresh mixed set didn't select five reviews and five new cards");
-    check(selected.every(([id]) => id !== questions[7].itemId), "A card viewed today was selected");
-    await closeSet(phone);
+    const selectedIds = () => studyCards.evaluateAll((cards) => cards.map((card) => card.dataset.studyId));
+    check(JSON.stringify(await selectedIds()) === JSON.stringify(expectedOrder.slice(0, 10)),
+      "A mixed set with twelve due reviews did not select the first ten in priority order");
+    check(await phone.locator("#study-card-list .study-set-position").filter({ hasText: "新規" }).count() === 0,
+      "The mixed set used a slot for a new card while twelve reviews were due");
+    for (let index = 0; index < 10; index++) await answer(phone, index);
+    await phone.locator("#study-session-progress").getByText("終了 10/10", { exact: true }).waitFor();
+    await pauseSet(phone);
+    await phone.locator("#study-start").click();
+    await phone.getByText(/今日の10問で出せる問題はありません/).waitFor();
+    check(await phone.locator("#study-session").isHidden(), "A second daily set exceeded ten cards");
     await phone.locator("#study-review").click();
-    await phone.getByText("7問を1ページにまとめました。", { exact: false }).waitFor({ state: "attached" });
-    check(await phone.locator("#study-card-list .study-set-position").count() === 7, "Review didn't select the eligible review cards");
+    await phone.getByText("2問を1ページにまとめました。", { exact: false }).waitFor({ state: "attached" });
+    check(JSON.stringify(await selectedIds()) === JSON.stringify(expectedOrder.slice(10)), "Extra review did not offer the two remaining due cards");
     check(await phone.locator("#study-card-list .study-set-position").filter({ hasText: "新規" }).count() === 0, "Review included fresh cards");
-    results.push("新規セットの通信断保留・復習5問と未回答5問・閲覧済み除外・今日の復習7問");
+    results.push("誤答、分からない、正解の順で復習10問・閲覧済みを除外・日次10問の後に残り2問を追加復習");
 
     check(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Mobile viewport overflowed");
     check(await guest.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "320px viewport overflowed");

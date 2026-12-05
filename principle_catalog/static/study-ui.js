@@ -14,6 +14,8 @@
   const title = $("study-session-title");
   const progress = $("study-session-progress");
   const result = $("study-session-result");
+  const resultSummary = $("study-session-summary");
+  const reviewSkipped = $("study-review-skipped");
   const resume = $("study-resume");
   const controls = $("catalog-controls");
   const browser = $("catalog-browser");
@@ -32,6 +34,8 @@
   let active = false;
   let blocked = false;
   let unsaved = false;
+  let showingSkipped = false;
+  let skippedIds = [];
   const returnStack = [];
   const auxiliaryIds = [];
   const message = (text, error = false) => {
@@ -61,7 +65,10 @@
   };
   const setMode = (enabled) => {
     active = enabled;
-    if (!enabled) clearSetLabels();
+    if (!enabled) {
+      showingSkipped = false;
+      clearSetLabels();
+    }
     document.body.classList.toggle("is-studying", enabled);
     bar.hidden = !enabled;
     if (!enabled) result.hidden = true;
@@ -72,11 +79,11 @@
     catalog.root.classList.toggle("study-session-active", enabled);
     syncResume();
   };
-  const focusCard = (card) => {
-    if (!card) return;
-    card.setAttribute("tabindex", "-1");
-    card.focus({ preventScroll: true });
-    card.scrollIntoView({ block: "start", behavior: "instant" });
+  const focusAndScroll = (element) => {
+    if (!element) return;
+    element.setAttribute("tabindex", "-1");
+    element.focus({ preventScroll: true });
+    element.scrollIntoView({ block: "start", behavior: "instant" });
   };
   const nextUnansweredIndex = (value) => {
     const index = value.items.findIndex((item) => !value.done.includes(item.itemId));
@@ -92,15 +99,29 @@
     title.textContent = finished ? "今回のセットを終了しました" :
       `${labels[state.tier]} · ${state.mode === "review" ? "今日の復習" : "今日の学習セット"}`;
     progress.textContent = finished ? `終了 ${state.done.length}/${state.items.length}` : `${state.done.length} / ${state.items.length}問`;
-    progress.setAttribute("aria-label", `${finished ? "今回の学習を終了。" : ""}回答 ${state.done.length} / ${state.items.length}問 · 残り ${state.items.length - state.done.length}問`);
+    progress.setAttribute("aria-label", `${finished ? "今回の学習を終了。" : ""}完了 ${state.done.length} / ${state.items.length}問 · 残り ${state.items.length - state.done.length}問`);
     $("study-finish").disabled = finished;
+    $("study-finish").hidden = finished;
+    $("study-open-result").hidden = !finished;
     result.hidden = !active || !finished;
-    if (finished) {
+    if (!result.hidden) {
       const events = catalog.readEvents();
-      const pending = state.items.filter((item) => history.summarize(events, item.itemId, item.revision).review).length;
-      result.textContent = `今回の回答 ${state.done.length} / ${state.items.length}問。要復習 ${pending}問。` +
-        (state.done.length < state.items.length ? "未回答の問題は、次のセットでも選ばれます。" : "") +
-        "答えを見た日の解き直しは練習です。後日、独力で確かめましょう。";
+      let pending = 0;
+      skippedIds = [];
+      for (const item of state.items) {
+        const summary = history.summarize(events, item.itemId, item.revision);
+        pending += Number(summary.review);
+        if (state.done.includes(item.itemId) &&
+            summary.answers.find((answer) => answer.at >= state.createdAt)?.choice === history.UNKNOWN_CHOICE) {
+          skippedIds.push(item.itemId);
+        }
+      }
+      const skipped = skippedIds.length;
+      resultSummary.textContent = `今回の回答 ${state.done.length - skipped} / ${state.items.length}問。` +
+        (skipped ? `分からない ${skipped}問。` : "") + `要復習 ${pending}問。` +
+        (state.done.length < state.items.length ? "未完了の問題は、出題条件を満たせば次のセットにも出ます。" : "");
+      reviewSkipped.hidden = !skipped && !showingSkipped;
+      reviewSkipped.textContent = showingSkipped ? "セット全体に戻る" : `飛ばした問題の解説を見る（${skipped}問）`;
     }
     syncResume();
   };
@@ -119,19 +140,26 @@
       card.prepend(label);
     }
   };
-  const showSet = () => {
-    setMode(true);
+  const clearPrerequisiteNavigation = () => {
     returnStack.length = 0;
     auxiliaryIds.length = 0;
     if (returnButton) returnButton.hidden = true;
-    clearSetLabels();
-    catalog.showCards(state.items.map((item) => item.itemId), { ordered: true });
+  };
+  const showSetCards = (preserveAnswers = false) => {
+    const itemIds = showingSkipped ? skippedIds : state.items.map((item) => item.itemId);
+    catalog.showCards([...itemIds, ...auxiliaryIds], { ordered: true, preserveAnswers });
     labelSetCards();
-    // This is a deliberate end state, not a failed catalogue search.
     $("empty-state").hidden = true;
+  };
+  const showSet = () => {
+    setMode(true);
+    showingSkipped = false;
+    clearPrerequisiteNavigation();
+    clearSetLabels();
+    showSetCards();
     updateSessionText();
     const current = state.items[state.index] || state.items[0];
-    if (current) focusCard(byId.get(current.itemId));
+    if (current) focusAndScroll(byId.get(current.itemId));
   };
   const refreshDashboard = () => {
     const events = catalog.readEvents();
@@ -139,7 +167,7 @@
     const metrics = $("study-metrics");
     const cells = [
       [totals.unanswered, "未回答"], [totals.review, "要復習（重点を含む）"],
-      [totals.priority, "重点復習"], [totals.todayAnswered, "本日回答した論点"],
+      [totals.priority, "重点復習"], [totals.todayAnswered, "本日回答した論点"], [totals.todayReview, "今日できる復習"],
     ].map(([count, label]) => {
       const cell = document.createElement("div");
       const number = document.createElement("strong");
@@ -197,48 +225,45 @@
   };
   function leaveSession() {
     setMode(false);
-    returnStack.length = 0;
-    auxiliaryIds.length = 0;
-    if (returnButton) returnButton.hidden = true;
+    clearPrerequisiteNavigation();
     catalog.applyFilters();
   }
   function start(mode) {
     if (blocked) throw new Error("保存済みの学習セットを読み取れません。データは変更していません。");
     const chosen = engine.selectItems({ items, events: catalog.readEvents(), tier: Number(tier.value), mode, day: localDay() });
     if (!chosen.length) {
-      message(mode === "review" ? "今日、独力で確認できる復習はありません。同日の練習は一覧からできます。" :
-        "この範囲で今日出せる未回答・復習問題はありません。次の層、または一覧からの練習を選べます。");
+      message(mode === "review" ? "この範囲で今日できる復習はありません。同日の練習は一覧からできます。" :
+        "今日の10問で出せる問題はありません。期限が来た問題は「今日の復習」から追加できます。");
       refreshDashboard();
       return;
     }
     state = engine.createSession({ items: chosen, tier: Number(tier.value), mode, day: cloud?.day });
     persist();
-    if (!unsaved) message(`${chosen.length}問を1ページにまとめました。上下にスクロールして、自分のペースで回答できます。途中で離れても、同じセットの未回答から再開できます。`);
+    if (!unsaved) message(`${chosen.length}問を1ページにまとめました。上下にスクロールして、自分のペースで回答できます。途中で離れても、未完了の先頭から再開できます。`);
     showSet();
   }
   function loadSession() {
     const stored = store.read();
     if (cloud) tier.value = cloud.storage.getItem(cloud.tierKey) ?? String(stored?.tier ?? 1);
     if (stored) {
-      let reconciled = engine.reconcileSession(stored, items);
-      if (cloud) {
-        // A persisted answer still counts when its companion progress write was interrupted.
-        const completed = new Set(catalog.readEvents().filter((event) =>
-          event.type === "answer" && event.at >= reconciled.createdAt)
-          .map((event) => `${event.itemId}/${event.revision}`));
-        for (const { itemId, revision } of reconciled.items) {
-          if (!reconciled.done.includes(itemId) && completed.has(`${itemId}/${revision}`)) {
-            reconciled = engine.markDone(reconciled, itemId);
-          }
+      const reconciled = engine.reconcileSession(stored, items);
+      state = reconciled;
+      // A persisted answer still counts when its companion progress write was interrupted.
+      const completed = new Set(catalog.readEvents().filter((event) =>
+        event.type === "answer" && event.at >= stored.createdAt)
+        .map((event) => `${event.itemId}/${event.revision}`));
+      for (const { itemId, revision } of reconciled.items) {
+        if (!state.done.includes(itemId) && completed.has(`${itemId}/${revision}`)) {
+          state = engine.markDone(state, itemId);
         }
       }
-      state = normalizePosition(reconciled);
+      state = normalizePosition(state);
       if (!cloud) tier.value = String(state.tier);
       if (!cloud?.hasSessionConflict && JSON.stringify(state) !== JSON.stringify(stored)) {
         persist();
         if (!unsaved) message(JSON.stringify(reconciled) !== JSON.stringify(stored)
           ? "問題の更新を反映しました。過去の回答は保持し、変更された問題を再確認します。"
-          : "保存済みの問題と回答を保持し、未回答の先頭から再開できるようにしました。");
+          : "保存済みの問題と回答を保持し、未完了の先頭から再開できるようにしました。");
       }
     } else state = null;
     refreshDashboard(); syncResume();
@@ -282,7 +307,23 @@
   $("study-finish").addEventListener("click", protect(() => {
     if (!state) return;
     state = engine.setIndex(state, state.items.length); persist(); updateSessionText();
-    if (menu) { menu.open = false; menu.querySelector("summary")?.focus({ preventScroll: true }); }
+    if (menu) menu.open = false;
+    focusAndScroll(result);
+  }));
+  $("study-open-result").addEventListener("click", () => {
+    if (menu) menu.open = false;
+    focusAndScroll(result);
+  });
+  reviewSkipped.addEventListener("click", protect(() => {
+    if (result.hidden || (!showingSkipped && !skippedIds.length)) return;
+    showingSkipped = !showingSkipped;
+    clearPrerequisiteNavigation();
+    clearSetLabels();
+    showSetCards(true);
+    if (showingSkipped) {
+      catalog.setVisibleAnswers(true);
+      focusAndScroll(byId.get(skippedIds[0]));
+    } else focusAndScroll(reviewSkipped);
   }));
   $("study-pause").addEventListener("click", protect(() => {
     leaveSession(); dashboard.scrollIntoView({ block: "start" });
@@ -315,16 +356,23 @@
   }));
   document.addEventListener("architect:history", protect(() => { refreshDashboard(); if (active) updateSessionText(); }));
   document.addEventListener("architect:answer", protect((event) => {
-    if (!state) return;
-    const { itemId, revision } = event.detail;
-    if (!state.items.some((item) => item.itemId === itemId && item.revision === revision)) return;
-    state = normalizePosition(engine.markDone(state, itemId)); persist(); updateSessionText();
+    const { itemId, revision, answer } = event.detail;
+    const index = state?.items.findIndex((item) => item.itemId === itemId && item.revision === revision) ?? -1;
+    if (index >= 0) {
+      state = normalizePosition(engine.markDone(state, itemId)); persist(); updateSessionText();
+    }
+    if (answer.choice !== history.UNKNOWN_CHOICE) return;
+    if (active && index >= 0) {
+      const next = state.items.slice(index + 1).find((item) => !state.done.includes(item.itemId)) ?? state.items[state.index];
+      focusAndScroll(result.hidden ? byId.get(next?.itemId) : result);
+    } else if (!active) {
+      const current = catalog.cards.indexOf(byId.get(itemId));
+      focusAndScroll(catalog.cards.slice(current + 1).find((card) => !card.hidden));
+    }
   }));
   document.addEventListener("architect:filters", () => {
     setMode(false);
-    auxiliaryIds.length = 0;
-    returnStack.length = 0;
-    if (returnButton) returnButton.hidden = true;
+    clearPrerequisiteNavigation();
   });
   for (const link of document.querySelectorAll("[data-prerequisite-link]")) {
     link.addEventListener("click", (event) => {
@@ -336,15 +384,13 @@
       if (active) {
         if (target.hidden) {
           auxiliaryIds.push(target.dataset.studyId);
-          catalog.showCards([...state.items.map((item) => item.itemId), ...auxiliaryIds],
-            { ordered: true, preserveAnswers: true });
-          labelSetCards();
+          showSetCards(true);
         }
       } else {
         catalog.showCards([target.dataset.studyId]);
       }
       if (returnButton) returnButton.hidden = false;
-      focusCard(target);
+      focusAndScroll(target);
     });
   }
   returnButton?.addEventListener("click", () => {
@@ -352,7 +398,7 @@
     if (!previous) return;
     if (!previous.active) catalog.showCards(previous.ids);
     returnButton.hidden = returnStack.length === 0;
-    focusCard(byId.get(previous.from));
+    focusAndScroll(byId.get(previous.from));
   });
   window.addEventListener("hashchange", () => {
     let id;
@@ -361,7 +407,7 @@
     if (!target || !target.hidden) return;
     leaveSession();
     catalog.showCards([target.dataset.studyId]);
-    focusCard(target);
+    focusAndScroll(target);
     message("固定リンクの問題を表示しています。一覧へ戻ると元の絞り込みに戻ります。");
   });
 })();
