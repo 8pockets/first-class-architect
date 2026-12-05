@@ -78,6 +78,14 @@
 - Learning を手動で変更する前に Google Sheets の変更履歴で変更前の版を記録し、更新対象とヘッダーを照合する。変更後に本番トップを開き直し、Google ログイン後に件数と同期状態を確認する。 [シート構成の照合](./setup.md#統合した台帳学習のモック検証)・[Google Sheets の変更履歴](https://support.google.com/docs/answer/190843)
 - 本番 OAuth の JavaScript 生成元は `https://architect-study.8pockets.workers.dev`。シート ID・鍵・本人識別子は本番 Worker の Secret で管理する。鍵を更新する場合は、新しい鍵で本人ログインとシート接続を確認してから古い鍵を無効化する。 [認証・鍵の設定](./setup.md)
 
+### 教材と学習記録を同じブックにまとめる
+
+既存の Learning ブックに `Topics`、`Lessons`、`Questions`、`Sources`、`SteelQuestions` をコピーし、`Meta` に旧 Catalog と同じ `catalog_version` を加える。`schema_version` は両方で共通の `1` を使う。`SteelQuestions` は公開台帳311問の閲覧用で、サイトの出題はリポジトリの YAML からビルドする。`SteelJournal` と `過去問診断` は既存の Learning ブックで使い続ける。
+
+1. 同一ブックに対応した Worker を `main` から配信し、Actions の成功を確認する。
+2. 本番 Worker の `CATALOG_SPREADSHEET_ID` を既存の `LEARNING_SPREADSHEET_ID` と同じ値に更新する。Learning は引き続き制限付き共有とし、サービスアカウントは現行の編集権限を使う。旧 Catalog は切り戻し用に保管する。 [Worker のシークレット](https://developers.cloudflare.com/workers/configuration/secrets/)
+3. 本人ログインで旧 API の `/api/v1/catalog` と `/api/v1/state`、トップの「今日の10問」の再開と `SteelJournal` の同期を確認する。旧 API にだけ問題が出る場合は `CATALOG_SPREADSHEET_ID` を旧 Catalog の ID に戻す。
+
 ## 切り戻し
 
 ### Worker または静的ファイルの障害

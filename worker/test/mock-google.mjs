@@ -15,7 +15,9 @@ const keys = Promise.all([
 ]);
 
 export async function googleMock({ rows = catalogRows(), sheetStatuses = [], failedJwks = false,
-  learning = learningRows(), steel = [[...STEEL_HEADERS.SteelJournal]], appendOutcomes = [], beforeAppend } = {}) {
+  learning = learningRows(), steel = [[...STEEL_HEADERS.SteelJournal]], appendOutcomes = [], beforeAppend,
+  sharedSpreadsheet = false } = {}) {
+  if (sharedSpreadsheet) learning = { ...learning, Meta: rows.Meta };
   const [googleKey, serviceKey] = await keys;
   const jwk = { ...await exportJWK(googleKey.publicKey), alg: "RS256", kid: keyId, use: "sig" };
   const counters = { jwks: 0, token: 0, sheets: 0 };
@@ -30,7 +32,7 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
     GOOGLE_SERVICE_ACCOUNT_JSON: JSON.stringify({
       type: "service_account", client_email: email, private_key: await exportPKCS8(serviceKey.privateKey),
     }),
-    CATALOG_SPREADSHEET_ID: "fixture-catalog",
+    CATALOG_SPREADSHEET_ID: sharedSpreadsheet ? "fixture-learning" : "fixture-catalog",
     LEARNING_SPREADSHEET_ID: "fixture-learning",
   };
 
@@ -61,12 +63,12 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
       scopes.set(`Bearer ${access_token}`, payload.scope);
       return Response.json({ access_token, expires_in: 3600 });
     }
+    const tabs = url.searchParams.getAll("ranges").map((value) => value.slice(1, -1));
     if (request.method === "GET" && url.origin === "https://sheets.googleapis.com"
-        && url.pathname === "/v4/spreadsheets/fixture-catalog/values:batchGet") {
+        && url.pathname === `/v4/spreadsheets/${env.CATALOG_SPREADSHEET_ID}/values:batchGet` && tabs.includes("Topics")) {
       const status = sheetStatuses[counters.sheets++] ?? 200;
       assert.equal(scopes.get(request.headers.get("Authorization")), readScope);
       assert.equal(url.searchParams.get("valueRenderOption"), "UNFORMATTED_VALUE");
-      const tabs = url.searchParams.getAll("ranges").map((value) => value.slice(1, -1));
       assert.deepEqual(tabs, Object.keys(rows));
       if (status !== 200) return new Response("private upstream error", { status });
       return Response.json({ valueRanges: tabs.map((tab) => ({ values: rows[tab] })) });
@@ -75,7 +77,6 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
         && url.pathname === "/v4/spreadsheets/fixture-learning/values:batchGet") {
       assert.equal(scopes.get(request.headers.get("Authorization")), readScope);
       assert.equal(url.searchParams.get("valueRenderOption"), "UNFORMATTED_VALUE");
-      const tabs = url.searchParams.getAll("ranges").map((value) => value.slice(1, -1));
       if (tabs.length === 1 && tabs[0] === "SteelJournal") {
         return Response.json({ valueRanges: [{ values: steel }] });
       }

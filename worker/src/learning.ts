@@ -162,7 +162,7 @@ async function syncBatch<T extends Input, R extends Stored<T> & StoredEvent>({
 export function createLearningService(sheets: SheetsClient, catalogs: ReturnType<typeof createCatalogReader>) {
   return async function route(endpoint: string, request: Request, env: Env) {
     const { GOOGLE_SERVICE_ACCOUNT_JSON: account, LEARNING_SPREADSHEET_ID: learning, CATALOG_SPREADSHEET_ID: catalogId } = env;
-    if (!account || !learning || !catalogId || learning === catalogId) throw new SheetsError(503);
+    if (!account || !learning || !catalogId) throw new SheetsError(503);
     const read = async () => parseLearningRows(await sheets.batchGet(account, learning, LEARNING_TABS));
     if (endpoint === "/state" || endpoint === "/daily-plan") {
       const query = new URL(request.url).searchParams.getAll("minutes");
