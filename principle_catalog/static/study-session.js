@@ -139,6 +139,10 @@
     return validateSession({ ...validateSession(state), index });
   }
 
+  function sessionIdentity({ createdAt, day, tier, mode }) {
+    return [createdAt, day, tier, mode].join("/");
+  }
+
   function markDone(state, itemId) {
     const value = validateSession(state);
     return validateSession({ ...value, done: [...new Set([...value.done, itemId])] });
@@ -213,7 +217,7 @@
   }
 
   const api = Object.freeze({ STORAGE_KEY, MAX_ITEMS, selectItems, createSession, validateSession,
-    setIndex, markDone, reconcileSession, summarizeProgress, createStore });
+    sessionIdentity, setIndex, markDone, reconcileSession, summarizeProgress, createStore });
   scope.ArchitectStudySession = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(globalThis);

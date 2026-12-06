@@ -176,6 +176,7 @@ async (page) => {
     await saveNote(activeCard(phone, 0), "スマホで編集した理解メモ");
     await activeCard(pc, 0).locator("[data-favorite-toggle]").click();
     await pc.getByText(/^未同期 /).waitFor();
+    const savedSetUrl = pc.url();
     blockLogout = true;
     await pc.locator("#steel-logout").click();
     await pc.getByText(/未同期の記録は再ログイン後に送信/).waitFor();
@@ -195,7 +196,7 @@ async (page) => {
     await login(pc);
     await synced(pc);
     check(didDropResponse, "The lost response fixture did not run");
-    await pc.locator("#study-resume").click();
+    await pc.waitForURL(savedSetUrl);
     await waitProgress(pc, 3);
     check(await pc.evaluate(() => document.activeElement.dataset.studyId) === sample[3].itemId, "Cross-device completion didn't merge");
     const after = await state();
@@ -232,7 +233,7 @@ async (page) => {
     await phone.reload();
     await phone.getByText("Google ログイン済み", { exact: true }).waitFor({ timeout: 5000 });
     check(await phone.locator("#study-tier").inputValue() === "3", "Second device didn't restore the scope");
-    await phone.locator("#study-resume").click();
+    await phone.waitForURL(savedSetUrl);
     await waitProgress(phone, 3);
     const oldBackup = { name: "legacy.json", mimeType: "application/json", buffer: Buffer.from(captured) };
     await pc.locator("#steel-transfer > summary").click();
@@ -273,6 +274,7 @@ async (page) => {
     check(await studyCards.first().locator("[data-answer-disclosure]").evaluate((answer) => answer.open),
       "The skipped explanation did not open on request");
     await phone.getByRole("button", { name: "セット全体に戻る" }).click();
+    await studyCards.nth(9).waitFor();
     check(await studyCards.count() === 10, "The full set could not be restored after checking the skipped explanation");
     await pauseSet(phone);
     results.push("結果から飛ばした問題の解説だけを開き、セット全体に戻れる");

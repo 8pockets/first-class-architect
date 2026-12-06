@@ -2443,6 +2443,15 @@ a:focus-visible {
 .study-session-actions button { width: 100%; text-align: left; font-size: 0.85rem; }
 
 .study-session-result { max-width: 780px; margin: 0 auto 12px; }
+.study-route-notice {
+  max-width: 780px;
+  margin: 16px auto;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+}
+.study-route-notice p { margin: 0 0 8px; }
 #study-session-summary { margin: 0; }
 #study-review-skipped { margin-top: 8px; }
 
@@ -2656,6 +2665,7 @@ a:focus-visible {
   .card-tools,
   .catalog-browser,
   .study-notices,
+  .study-route-notice,
   .study-session-result { display: none !important; }
 
   .study-dashboard,

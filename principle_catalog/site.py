@@ -57,7 +57,7 @@ _OUTPUT_MARKER_CONTENT = "first-class-architect-principle-catalog:v1\n"
 _BASE_URL = re.compile(r"^https://[A-Za-z0-9.-]+/(?:[A-Za-z0-9._~-]+/)*$")
 _PUBLIC_ASSETS = (
     "styles.css", "catalog.js", "answer-history.js", "study-session.js",
-    "study-ui.js", "practice-ui.js", "research.js", "og.png",
+    "study-navigation.js", "study-ui.js", "practice-ui.js", "research.js", "og.png",
 )
 _STEEL_ASSETS = ("steel-app.js", "steel-store.js", "steel-journal.js")
 _TRANSFER_ASSETS = ("history-transfer.js", "history-transfer-ui.js")
@@ -1192,11 +1192,13 @@ def _page(
     research_url = urljoin(link_base, "research/")
     history_script_url = urljoin(link_base, "assets/answer-history.js")
     session_script_url = urljoin(link_base, "assets/study-session.js")
+    navigation_script_url = urljoin(link_base, "assets/study-navigation.js")
     study_script_url = urljoin(link_base, "assets/study-ui.js")
     practice_script_url = _versioned_asset_url(link_base, "practice-ui.js")
     scripts = '<script type="module" src="/assets/steel-app.js"></script>' if worker else "\n  ".join(
         f'<script defer src="{escape(url)}"></script>' for url in (
-            history_script_url, session_script_url, script_url, study_script_url, practice_script_url,
+            history_script_url, session_script_url, script_url, navigation_script_url,
+            study_script_url, practice_script_url,
         )
     )
     account = """
@@ -1432,6 +1434,10 @@ def _page(
       <p id="study-status" role="status" aria-live="polite"></p>
       <p id="history-status" role="status" aria-live="polite">{status_text}</p>
       <p id="favorite-status" role="status" aria-live="polite"></p>{sync_controls}
+    </div>
+    <div id="study-route-notice" class="study-route-notice" hidden>
+      <p id="study-route-message" role="status"></p>
+      <a id="study-route-home" href="./">学習トップへ</a>
     </div>
 
     {legacy_section_routes}

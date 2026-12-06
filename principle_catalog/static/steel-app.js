@@ -274,6 +274,7 @@ window.addEventListener("focus", () => { if (store.signedIn) void store.refresh(
 window.addEventListener("storage", store.storageChanged);
 
 await import("./catalog.js");
+await import("./study-navigation.js");
 await import("./study-ui.js");
 
 void connect();

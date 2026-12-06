@@ -22,7 +22,7 @@ npm exec -- wrangler dev --local --ip 127.0.0.1 --port 8765
 
 ### 統合した台帳学習のモック検証
 
-Workers用ビルドとバンドルのdry-run後に `npm run dev:mock` を起動し、[統合台帳のブラウザ受け入れ](../tests/browser-steel.acceptance.js) を Playwright で実行する。認証・シート・旧履歴は合成データを使う。試験ごとにモックを再起動すると記録が初期化される。
+Workers用ビルドとバンドルのdry-run後に `npm run dev:mock` を起動し、Playwrightで統合台帳とURL・ブラウザ履歴を検証する。認証・シート・旧履歴は合成データを使う。試験ごとにモックを再起動すると記録が初期化される。 [統合台帳](../tests/browser-steel.acceptance.js)・[URLと履歴](../tests/browser-study-navigation.acceptance.js)
 
 ログイン後、同じブラウザで再読み込みして学習を再開できることを確認する。学習中のセッションは自動延長され、ログアウト後は再ログインが必要になる。
 
