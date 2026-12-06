@@ -27,7 +27,8 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     assert {file.relative_to(worker).as_posix() for file in worker.rglob("*") if file.is_file()} == {
         "index.html", "404.html", "research/index.html", ".assetsignore",
         ".principle-catalog-output", "assets/answer-history.js", "assets/catalog.js",
-        "assets/study-session.js", "assets/study-ui.js", "assets/practice-ui.js", "assets/research.js",
+        "assets/study-session.js", "assets/study-navigation.js", "assets/study-ui.js",
+        "assets/practice-ui.js", "assets/research.js",
         "assets/styles.css", "assets/og.png",
         "history-transfer/index.html", "assets/history-transfer.js", "assets/history-transfer-ui.js",
         "assets/steel-app.js", "assets/steel-journal.js", "assets/steel-store.js",

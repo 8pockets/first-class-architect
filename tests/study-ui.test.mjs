@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 
-const scripts = Object.fromEntries(["answer-history", "study-session", "catalog", "study-ui", "practice-ui"]
+const scripts = Object.fromEntries(["answer-history", "study-session", "catalog", "study-navigation", "study-ui", "practice-ui"]
   .map((name) => [name, readFileSync(new URL(`../principle_catalog/static/${name}.js`, import.meta.url), "utf8")]));
 const camel = (name) => name.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
 class Element extends EventTarget {
@@ -90,7 +90,8 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
     "catalog-controls", "study-return", "study-finish", "study-toggle-answers", "study-metrics",
     "study-map-content", "study-start", "study-review", "study-pause", "study-browse", "catalog-search", "progress-filter",
     "source-kind-filter", "coverage-filter", "review-filter", "history-status", "history-export", "history-import",
-    "toggle-visible-answers", "reset-filters", "visible-count", "empty-state", "catalog-browser", "study-session-menu", "favorite-filter", "favorite-status"];
+    "toggle-visible-answers", "reset-filters", "visible-count", "empty-state", "catalog-browser", "study-session-menu",
+    "favorite-filter", "favorite-status", "study-route-notice", "study-route-message", "study-route-home"];
   for (const id of ids) add(["catalog-browser", "study-session-menu"].includes(id) ? "details" : "div",
     { id, value: id === "study-tier" ? "1" : id.endsWith("-filter") ? "all" : "" });
   const $ = (id) => document.getElementById(id);
@@ -137,12 +138,42 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
     add("p", { dataset: { practiceResult: "" } }, body);
   }
   const window = new EventTarget();
-  window.localStorage = storage; window.location = { hash: "" }; window.history = { replaceState() {} };
+  window.localStorage = storage;
+  window.location = new URL("https://study.example/");
+  window.scrollY = 0;
+  window.scrollTo = ({ top }) => {
+    window.scrollY = top;
+    window.dispatchEvent(new Event("scroll"));
+  };
+  const entries = [{ state: null, href: window.location.href }];
+  let position = 0;
+  const traverse = (destination) => {
+    if (!entries[destination]) return;
+    position = destination;
+    window.location.href = entries[position].href;
+    window.dispatchEvent(new Event("popstate"));
+  };
+  const setEntry = (state, href) => {
+    window.location.href = new URL(href, window.location.href).href;
+    entries[position] = { state, href: window.location.href };
+  };
+  window.history = {
+    get state() { return entries[position].state; },
+    replaceState(state, _title, href) { setEntry(state, href); },
+    pushState(state, _title, href) {
+      position += 1;
+      entries.length = position + 1;
+      setEntry(state, href);
+    },
+    back() { traverse(position - 1); },
+  };
   let now = new Date(2026, 9, 15, 12);
   class Clock extends Date { constructor(...args) { super(...(args.length ? args : [now.getTime()])); } }
-  class DetailEvent extends Event { constructor(name, { detail }) { super(name); this.detail = detail; } }
+  class DetailEvent extends Event {
+    constructor(name, options) { super(name, options); this.detail = options.detail; }
+  }
   const serial = ++bootSerial; let uuid = 0;
-  const context = { document, window, Event, CustomEvent: DetailEvent, Date: Clock,
+  const context = { document, window, Event, CustomEvent: DetailEvent, Date: Clock, URL, URLSearchParams,
     navigator: { clipboard: { writeText: async () => {} } },
     crypto: { randomUUID: () => `boot-${serial}-${++uuid}` } };
   vm.createContext(context);
@@ -162,6 +193,7 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
   };
   beforeUI?.(app);
   vm.runInContext(scripts.catalog, context);
+  vm.runInContext(scripts["study-navigation"], context);
   vm.runInContext(scripts["study-ui"], context);
   if (withPractice) vm.runInContext(scripts["practice-ui"], context);
   return app;

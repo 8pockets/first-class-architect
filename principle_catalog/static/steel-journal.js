@@ -74,8 +74,7 @@ function mergeSession(heads) {
 }
 
 export function sessionIdentity(value) {
-  const { createdAt, day, tier, mode } = JSON.parse(value);
-  return [createdAt, day, tier, mode].join("/");
+  return sessions.sessionIdentity(JSON.parse(value));
 }
 
 export function projectJournal(operations) {

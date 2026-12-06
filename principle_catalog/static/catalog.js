@@ -52,6 +52,7 @@
   const FAVORITE_PREFIX = "architect-steel-favorites:v1:item:";
   const favorites = new Map();
   let catalogProjection = true;
+  let catalogScope = "";
   const reportFavorite = (message, failure = false) => {
     if (!favoriteStatus) return;
     favoriteStatus.textContent = message;
@@ -97,8 +98,10 @@
   const attempts = new Map();
   const viewedDays = new Map();
   const summaries = new Map();
-  const publish = (name, detail) => {
-    if (typeof CustomEvent === "function") document.dispatchEvent?.(new CustomEvent(name, { detail }));
+  const publish = (name, detail, cancelable = false) => {
+    if (typeof CustomEvent === "function") {
+      return document.dispatchEvent?.(new CustomEvent(name, { detail, cancelable }));
+    }
   };
   let historyStore = null;
   let historyFailure = false;
@@ -413,7 +416,7 @@
     if (!canonical || canonical === identifier) {
       return;
     }
-    window.history?.replaceState?.(null, "", `#${encodeURIComponent(canonical)}`);
+    window.history?.replaceState?.(window.history.state ?? null, "", `#${encodeURIComponent(canonical)}`);
     document.getElementById(canonical)?.scrollIntoView();
   };
 
@@ -575,8 +578,34 @@
     setVisibleAnswers(visibleAnswerDisclosures().some((disclosure) => !disclosure.open));
   });
 
-  const applyFilters = ({ preserveAnswers = false } = {}) => {
+  const filterSelects = { coverage, progress, source: sourceKind, review: reviewFilter };
+  const readFilters = () => {
+    const filters = { q: search.value, type: activeType, favorite: favoriteFilter?.checked ? "1" : "" };
+    for (const [key, select] of Object.entries(filterSelects)) filters[key] = select?.value;
+    return Object.fromEntries(Object.entries(filters).filter(([key, value]) => value && (key === "q" || value !== "all")));
+  };
+  const setType = (type) => {
+    activeType = typeButtons.some((button) => button.dataset.filterType === type) ? type : "all";
+    for (const button of typeButtons) {
+      const pressed = button.dataset.filterType === activeType;
+      button.classList.toggle("is-active", pressed);
+      button.setAttribute("aria-pressed", String(pressed));
+    }
+  };
+  const restoreFilters = (filters = {}) => {
+    search.value = filters.q ?? "";
+    for (const [key, select] of Object.entries(filterSelects)) {
+      if (!select) continue;
+      const value = filters[key] || "all";
+      select.value = value;
+      if (!select.value) select.value = "all";
+    }
+    if (favoriteFilter) favoriteFilter.checked = filters.favorite === "1";
+    setType(filters.type);
+  };
+  const applyFilters = ({ preserveAnswers = false, scope = catalogScope } = {}) => {
     catalogProjection = true;
+    catalogScope = scope;
     restoreCardOrder();
     if (!preserveAnswers) closeAnswers();
     const query = normalize(search.value);
@@ -598,6 +627,7 @@
         Number.isInteger(coverageTier) &&
         matchesCoverageFilter(activeCoverage, coverageTier);
       const visible =
+        (!scope || scope === `group-${card.dataset.group}` || scope === `subtopic-${card.dataset.section}`) &&
         matchesQuery &&
         matchesType &&
         matchesProgress &&
@@ -611,7 +641,9 @@
     }
 
     updateVisibility(count);
-    publish("architect:filters", null);
+  };
+  const changeFilters = (kind) => {
+    if (publish("architect:filters", { kind }, true) !== false) applyFilters({ scope: kind === "reset" ? "" : catalogScope });
   };
 
   // One visibility path for catalogue filters and the finite study set. Never
@@ -637,7 +669,9 @@
   };
 
   canonicalizeFragment();
-  window.addEventListener("pageshow", closeAnswers);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted || !globalThis.ArchitectStudyNavigation) closeAnswers();
+  });
   window.addEventListener("hashchange", () => {
     closeAnswers();
     canonicalizeFragment();
@@ -649,22 +683,28 @@
     link.addEventListener("click", closeAnswers);
   }
 
-  search.addEventListener("input", applyFilters);
-  progress.addEventListener("change", applyFilters);
-  sourceKind.addEventListener("change", applyFilters);
-  coverage.addEventListener("change", applyFilters);
-  favoriteFilter?.addEventListener("change", applyFilters);
-  reviewFilter?.addEventListener("change", () => { refreshHistory(); applyFilters(); });
+  search.addEventListener("input", (event) => { if (!event.isComposing) changeFilters("search"); });
+  search.addEventListener("compositionend", () => changeFilters("search"));
+  search.addEventListener("blur", () => publish("architect:search-commit", null));
+  search.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.isComposing) publish("architect:search-commit", null);
+  });
+  for (const control of [progress, sourceKind, coverage, favoriteFilter]) {
+    control?.addEventListener("change", () => changeFilters("filter"));
+  }
+  reviewFilter?.addEventListener("change", () => { refreshHistory(); changeFilters("filter"); });
   window.addEventListener("storage", (event) => {
     if (event.key === null || event.key?.startsWith(historyAPI?.PREFIX)) refreshHistory();
     if (event.key === null || event.key?.startsWith(FAVORITE_PREFIX)) refreshFavorites();
   });
   window.addEventListener("focus", () => {
+    if (root.hidden) return;
     for (const disclosure of disclosures) {
-      if (disclosure.open) markViewed(disclosure.closest(".principle-card"));
+      const card = disclosure.closest(".principle-card");
+      if (disclosure.open && card && !card.hidden) markViewed(card);
     }
     for (const card of cards) {
-      if (card.querySelector("[data-answer-history]")?.open && summaries.get(card)?.hasHistory) markViewed(card);
+      if (!card.hidden && card.querySelector("[data-answer-history]")?.open && summaries.get(card)?.hasHistory) markViewed(card);
     }
     refreshHistory();
     refreshFavorites();
@@ -748,35 +788,19 @@
 
   for (const button of typeButtons) {
     button.addEventListener("click", () => {
-      activeType = button.dataset.filterType || "all";
-      for (const candidate of typeButtons) {
-        const pressed = candidate === button;
-        candidate.classList.toggle("is-active", pressed);
-        candidate.setAttribute("aria-pressed", String(pressed));
-      }
-      applyFilters();
+      setType(button.dataset.filterType);
+      changeFilters("filter");
     });
   }
 
   reset.addEventListener("click", () => {
-    search.value = "";
-    progress.value = "all";
-    sourceKind.value = "all";
-    coverage.value = "all";
-    if (reviewFilter) reviewFilter.value = "all";
-    if (favoriteFilter) favoriteFilter.checked = false;
-    activeType = "all";
-    for (const button of typeButtons) {
-      const pressed = button.dataset.filterType === "all";
-      button.classList.toggle("is-active", pressed);
-      button.setAttribute("aria-pressed", String(pressed));
-    }
-    applyFilters();
+    restoreFilters();
+    changeFilters("reset");
     search.focus();
   });
 
   globalThis.ArchitectCatalog = {
-    cards, root, closeAnswers, refreshHistory, applyFilters, setVisibleAnswers,
+    cards, root, closeAnswers, refreshHistory, applyFilters, setVisibleAnswers, readFilters, restoreFilters,
     readEvents() {
       if (!historyStore) throw new Error("回答履歴を利用できません。保存設定を確認してください。");
       return historyStore.read();

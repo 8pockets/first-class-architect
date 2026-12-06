@@ -125,7 +125,7 @@ def test_count_targets_and_scripts_have_explicit_contracts(page):
     for node in counts:
         assert int(node["attrs"]["data-total-count"]) > 0
         assert markup.by_id(node["attrs"]["data-count-for"])
-    scripts = ["answer-history.js", "study-session.js", "catalog.js", "study-ui.js", "practice-ui.js"]
+    scripts = ["answer-history.js", "study-session.js", "catalog.js", "study-navigation.js", "study-ui.js", "practice-ui.js"]
     assert [html.index(f"assets/{name}") for name in scripts] == sorted(html.index(f"assets/{name}") for name in scripts)
     for name in scripts:
         assert re.search(rf'<script defer src="[^"]*/assets/{re.escape(name)}(?:\?v=[a-f0-9]{{12}})?"></script>', html)

@@ -97,6 +97,7 @@ jobs:
           node --check principle_catalog/static/answer-history.js
           node --check principle_catalog/static/research.js
           node --check principle_catalog/static/study-session.js
+          node --check principle_catalog/static/study-navigation.js
           node --check principle_catalog/static/study-ui.js
           node --check principle_catalog/static/practice-ui.js
       - name: Test catalog interactions
