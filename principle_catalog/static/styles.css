@@ -700,24 +700,6 @@ a:focus-visible {
   cursor: pointer;
 }
 
-.unknown-choice {
-  display: block;
-  min-height: 44px;
-  margin: 9px 0 0 auto;
-  padding: 0 14px;
-  border: 1px solid rgb(255 255 255 / 42%);
-  border-radius: 8px;
-  color: inherit;
-  background: transparent;
-  font: inherit;
-  font-size: 0.875rem;
-  cursor: pointer;
-}
-
-.unknown-choice:hover:not(:disabled) { background: rgb(255 255 255 / 12%); }
-.unknown-choice:disabled { opacity: 0.6; cursor: default; }
-
-.unknown-choice:focus-visible,
 .choice-button:focus-visible {
   position: relative;
   z-index: 1;
@@ -1942,7 +1924,35 @@ a:focus-visible {
   font: inherit;
   cursor: pointer;
 }
-.answer-feedback { padding: 10px var(--card-inset-end) 10px var(--card-inset-start); font-size: .9rem; line-height: 1.7; color: #394b42; }
+.answer-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-inline: var(--card-inset-start) var(--card-inset-end);
+  color: #394b42;
+  font-size: .9rem;
+  line-height: 1.7;
+}
+.answer-feedback > [data-answer-result] {
+  min-width: 0;
+  padding-block: 10px;
+  overflow-wrap: anywhere;
+}
+.unknown-choice {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--blue-dark);
+  background: transparent;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.unknown-choice:hover { background: #edf2f4; }
+.unknown-choice:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+.unknown-choice:disabled { display: none; }
 .answer-retry { align-self: flex-start; margin: 0 var(--card-inset-end) 12px var(--card-inset-start); max-width: calc(100% - var(--card-inset-start) - var(--card-inset-end)); }
 .answer-history { margin: 14px var(--card-inset-end) 0 var(--card-inset-start); padding-top: 12px; border-top: 1px solid #d9ded8; font-size: .85rem; }
 .answer-history summary { cursor: pointer; min-height: 44px; padding: 10px 0; }
@@ -2674,7 +2684,6 @@ a:focus-visible {
   .practice-panel,
   .prerequisite-links { display: none !important; }
   .study-history-controls,
-  .unknown-choice,
   .answer-feedback,
   .answer-retry,
   .answer-history { display: none !important; }

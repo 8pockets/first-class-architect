@@ -167,9 +167,15 @@ async (page) => {
 
     await Promise.all([a.setOffline(true), b.setOffline(true)]);
     await answer(pc, 1);
-    await activeCard(phone, 2).getByRole("button", { name: "分からない", exact: true }).click();
-    check(await phone.evaluate(() => document.activeElement.dataset.studyId) === sample[3].itemId, "Skip didn't focus the next question");
-    check(await activeCard(phone, 2).locator("[data-answer-disclosure]").evaluate((answer) => !answer.open), "Skip revealed the explanation");
+    const unknownCard = activeCard(phone, 2);
+    const unknownButton = unknownCard.getByRole("button", { name: "分からない", exact: true });
+    const scrollBeforeUnknown = await unknownButton.evaluate((button) => {
+      button.scrollIntoView({ block: "center", behavior: "instant" });
+      return window.scrollY;
+    });
+    await unknownButton.click();
+    check(Math.abs(await phone.evaluate(() => window.scrollY) - scrollBeforeUnknown) <= 1, "Unknown answer moved the viewport");
+    check(await unknownCard.locator("[data-answer-disclosure]").evaluate((answer) => answer.open), "Unknown answer didn't reveal its explanation");
     await waitProgress(pc, 2);
     await waitProgress(phone, 2);
     await saveNote(activeCard(pc, 0), "PCで編集した理解メモ");
@@ -209,7 +215,7 @@ async (page) => {
     check(skip?.choice === "unknown" && skip.correct === null && skip.independent, "Skip did not sync as a distinct independent outcome");
     check(after.filter((op) => op.key.includes("notes") && op.parents.length)
       .every((op) => op.revision === sample[0].revision), "New memos didn't include their question revision");
-    results.push("正解を開かずスキップ・通信断後の同期・別端末での再開・応答消失後の再送・JST");
+    results.push("「分からない」の解説をその場で表示・通信断後の同期・別端末での再開・応答消失後の再送・JST");
 
     await pc.getByText("PCで編集した理解メモ", { exact: true }).waitFor();
     await pc.getByText("スマホで編集した理解メモ", { exact: true }).waitFor();
@@ -268,7 +274,7 @@ async (page) => {
     await phone.locator("#study-session-menu > summary").click();
     await phone.locator("#study-finish").click();
     const studyCards = phone.locator("#study-card-list > .principle-card");
-    await phone.getByRole("button", { name: "飛ばした問題の解説を見る（1問）" }).click();
+    await phone.getByRole("button", { name: "「分からない」の解説を見直す（1問）" }).click();
     check(await studyCards.count() === 1 && await studyCards.first().getAttribute("data-study-id") === sample[2].itemId,
       "The results did not isolate the skipped card");
     check(await studyCards.first().locator("[data-answer-disclosure]").evaluate((answer) => answer.open),
@@ -277,7 +283,7 @@ async (page) => {
     await studyCards.nth(9).waitFor();
     check(await studyCards.count() === 10, "The full set could not be restored after checking the skipped explanation");
     await pauseSet(phone);
-    results.push("結果から飛ばした問題の解説だけを開き、セット全体に戻れる");
+    results.push("結果から「分からない」と答えた問題の解説だけを開き、セット全体に戻れる");
     const beforeOfflineStart = (await state()).length;
     await b.setOffline(true);
     await phone.locator("#study-start").click();

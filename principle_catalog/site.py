@@ -389,9 +389,11 @@ def _card(
     <p class="practice-question-text">{escape(item.question.prompt)}</p>
     {question_figure(item.question.figure)}
     <ul class="binary-choices">{_binary_choices(item)}</ul>
+  </div>
+  <div class="answer-feedback">
+    <div data-answer-result role="status" aria-live="polite">未回答</div>
     <button class="unknown-choice" type="button" data-answer-skip hidden>分からない</button>
   </div>
-  <div class="answer-feedback" data-answer-result role="status" aria-live="polite">未回答</div>
   <div class="card-disclosures">
   <button class="prompt-copy card-action" type="button" data-prompt-copy title="ChatGPTへの解説依頼文をコピー（正解・解説を含む）" aria-label="解説依頼文をコピー：{escape(question_reference)}（正解・解説を含む）" hidden>{_action_icon('copy')}{_action_icon('check')}</button>
   <span class="visually-hidden" data-prompt-copy-status role="status" aria-live="polite"></span>
@@ -1352,7 +1354,7 @@ def _page(
       <summary id="study-history-title">使い方・履歴の管理</summary>
       <p>{history_about}</p>
       <p>各問題の☆でお気に入りを登録・解除できます。「一覧・検索」の「お気に入りのみ」で絞り込めます。{favorite_about}</p>
-      <p>A/Bを選ぶ前に、答えの根拠を一言で説明できるか考えます。根拠が浮かばなければ「分からない」を選ぶと、解説を開かずに次へ進みます。飛ばした問題の解説はセット終了時に確認できます。</p>
+      <p>A/Bを選ぶ前に、答えの根拠を一言で説明できるか考えます。根拠が浮かばなければ「分からない」を選ぶと、その問題の正解と解説が開きます。</p>
       <p>カード下部の目アイコンで正解・解説、iアイコンで補助情報、回転矢印でもう一度解けます。コピーアイコンはChatGPTへの解説依頼文をコピーします。ChatGPTに貼り付けて送信してください。正解・解説を含むため、コピー後の回答は練習として扱います。各アイコンには操作名のツールチップがあります。</p>
       <p>期限が来た問題を、前回の独力での結果が誤答、「分からない」、正解の順に出します。誤答と「分からない」は翌日、独力での初回正解は3日後です。その後は期限以降に独力で正解するたび、次回までの間隔が7、14、30、60日と延びます。「今日の復習」から期限が来た残りの問題も解けます。</p>
       <p class="search-disclosure">「Googleで解説を探す」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
@@ -1460,7 +1462,7 @@ def _page(
     </section>
     <div id="study-session-result" class="study-session-result" hidden>
       <p id="study-session-summary" role="status" aria-live="polite"></p>
-      <button type="button" id="study-review-skipped" aria-controls="study-card-list" hidden>飛ばした問題の解説を見る</button>
+      <button type="button" id="study-review-skipped" aria-controls="study-card-list" hidden>「分からない」の解説を見直す</button>
     </div>
     <button type="button" id="study-return" class="study-return" hidden>元の問題へ戻る</button>
     <div id="catalog" class="catalog" data-catalog-root

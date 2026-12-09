@@ -129,7 +129,7 @@
         (skipped ? `分からない ${skipped}問。` : "") + `要復習 ${pending}問。` +
         (state.done.length < state.items.length ? "未完了の問題は、出題条件を満たせば次のセットにも出ます。" : "");
       reviewSkipped.hidden = !skipped && view !== "skipped";
-      reviewSkipped.textContent = view === "skipped" ? "セット全体に戻る" : `飛ばした問題の解説を見る（${skipped}問）`;
+      reviewSkipped.textContent = view === "skipped" ? "セット全体に戻る" : `「分からない」の解説を見直す（${skipped}問）`;
     }
     syncResume();
   };
@@ -445,24 +445,15 @@
   document.addEventListener("architect:answer", protect((event) => {
     const { itemId, revision, answer } = event.detail;
     const index = state?.items.findIndex((item) => item.itemId === itemId && item.revision === revision) ?? -1;
-    if (index >= 0) {
-      const wasFinished = finished();
-      state = normalizePosition(engine.markDone(state, itemId));
-      persist();
-      if (activeSet && !wasFinished && finished()) {
-        navigation.go(sessionRoute("result"), { keepScroll: answer.choice !== history.UNKNOWN_CHOICE });
-        return;
-      }
-      updateSessionText();
+    if (index < 0) return;
+    const wasFinished = finished();
+    state = normalizePosition(engine.markDone(state, itemId));
+    persist();
+    if (activeSet && !wasFinished && finished() && answer.choice !== history.UNKNOWN_CHOICE) {
+      navigation.go(sessionRoute("result"), { keepScroll: true });
+      return;
     }
-    if (answer.choice !== history.UNKNOWN_CHOICE) return;
-    if (activeSet && index >= 0) {
-      const next = state.items.slice(index + 1).find((item) => !state.done.includes(item.itemId)) ?? state.items[state.index];
-      focusAndScroll(result.hidden ? byId.get(next?.itemId) : result);
-    } else if (!activeSet) {
-      const current = catalog.cards.indexOf(byId.get(itemId));
-      focusAndScroll(catalog.cards.slice(current + 1).find((card) => !card.hidden));
-    }
+    updateSessionText();
   }));
   document.addEventListener("architect:search-commit", () => { editingSearch = false; });
   document.addEventListener("architect:filters", protect((event) => {

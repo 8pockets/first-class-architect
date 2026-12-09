@@ -558,7 +558,11 @@ def test_confirmed_choices_are_buttons_that_control_their_answer(tmp_path: Path)
         assert card.count('data-answer-choice') == 2
         question_controls = card.split('<details id="answer-', maxsplit=1)[0]
         assert question_controls.count('type="button"') == 6
-        assert question_controls.count('data-answer-skip hidden>分からない</button>') == 1
+        feedback = question_controls.split('<div class="answer-feedback">', maxsplit=1)[1].split(
+            '<div class="card-disclosures">', maxsplit=1
+        )[0]
+        assert 'data-answer-result role="status"' in feedback
+        assert feedback.count('data-answer-skip hidden>分からない</button>') == 1
         assert question_controls.count('data-favorite-toggle') == 1
         assert 'data-answer-choice="A"' in card
         assert 'data-answer-choice="B"' in card
