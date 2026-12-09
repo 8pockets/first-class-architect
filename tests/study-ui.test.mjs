@@ -325,23 +325,35 @@ test("copying a prompt never completes, moves, or hides a question in the active
   assert.equal(app.state().done.length, 1);
 });
 
-test("unknown advances without revealing the answer, survives a reload and counts separately in the result", () => {
+test("unknown reveals only the current answer in place and still counts separately in the result", () => {
   const app = boot({ count: 3 });
   app.$("study-start").click();
+  app.window.scrollY = 240;
   app.answer(1, "unknown");
-  assert.equal(app.cards[2].focusCalls, 1);
-  assert.equal(app.cards[1].querySelector("[data-answer-disclosure]").open, false);
+  assert.equal(app.cards[2].focusCalls, undefined);
+  assert.equal(app.cards[2].scrollCalls, undefined);
+  assert.equal(app.window.scrollY, 240);
+  assert.deepEqual(app.cards.map((card) => card.querySelector("[data-answer-disclosure]").open), [false, true, false]);
   assert.equal(app.cards[1].querySelector('[data-answer-choice="A"]').dataset.answerFeedback, "");
   assert.equal(app.cards[1].querySelector("[data-answer-result]").textContent, "分からない · 要復習");
-  assert.deepEqual(Array.from(app.events(), ({ type, choice, correct }) => [type, choice, correct]), [["answer", "unknown", null]]);
+  assert.deepEqual(Array.from(app.events(), ({ type, choice, correct, independent }) =>
+    [type, choice, correct, independent]), [["answer", "unknown", null, true]]);
 
   const reloaded = boot({ count: 3, storage: app.storage });
   reloaded.$("study-resume").click();
   assert.equal(reloaded.cards[0].focusCalls, 1);
   assert.equal(reloaded.$("study-session-progress").textContent, "1 / 3問");
   reloaded.answer(0, "A");
+  reloaded.window.scrollY = 480;
   reloaded.answer(2, "unknown");
   assert.equal(reloaded.state().index, 3);
+  assert.equal(reloaded.$("study-session-progress").textContent, "終了 3/3");
+  assert.equal(reloaded.window.scrollY, 480);
+  assert.equal(reloaded.$("study-session-result").hidden, true);
+  assert.equal(reloaded.$("study-session-result").focusCalls, undefined);
+  assert.equal(reloaded.$("study-open-result").hidden, false);
+  assert.equal(reloaded.cards[2].querySelector("[data-answer-disclosure]").open, true);
+  reloaded.$("study-open-result").click();
   assert.equal(reloaded.$("study-session-result").focusCalls, 1);
   assert.match(reloaded.$("study-session-summary").textContent, /今回の回答 1 \/ 3問。分からない 2問。要復習 2問。/);
   reloaded.$("study-review-skipped").click();
@@ -368,7 +380,18 @@ test("an unknown answer that fails to save leaves the current question available
   app.storage.setItem = write;
   app.answer(0, "unknown");
   assert.equal(app.state().done.length, 1);
-  assert.equal(app.cards[1].focusCalls, 1);
+  assert.equal(app.cards[0].querySelector("[data-answer-disclosure]").open, true);
+  assert.equal(app.cards[1].focusCalls, undefined);
+});
+
+test("unknown in the catalog reveals the current explanation without moving to the next card", () => {
+  const app = boot({ count: 2 });
+  app.$("study-browse").click();
+  app.answer(0, "unknown");
+  assert.equal(app.cards[0].querySelector("[data-answer-disclosure]").open, true);
+  assert.equal(app.cards[1].querySelector("[data-answer-disclosure]").open, false);
+  assert.equal(app.cards[1].scrollCalls, undefined);
+  assert.equal(app.cards[1].focusCalls, undefined);
 });
 
 test("reload resumes after a saved skip even when the separate progress write failed", () => {

@@ -302,6 +302,7 @@
       refreshHistory();
       publish("architect:answer", { ...metadata(card), answer: attempt.answer });
       if (!historyFailure) reportHistory(cloud ? "" : "回答をこのブラウザに保存しました。");
+      return true;
     } catch (error) {
       reportHistory(error.message, true);
       const result = card.querySelector("[data-answer-result]");
@@ -363,13 +364,11 @@
     syncChoiceExpansion(disclosure);
   };
 
-  const openAnswerForChoice = (choice) => {
-    const controlledId = choice.getAttribute("aria-controls");
-    const disclosure = controlledId
-      ? document.getElementById(controlledId)
-      : null;
+  const openAnswerForChoice = (card, selected) => {
+    const disclosure = card?.querySelector("[data-answer-disclosure]");
     if (!disclosure) return;
-    recordChoice(choice.closest(".principle-card"), choice.dataset.answerChoice);
+    const recorded = recordChoice(card, selected);
+    if (!recorded && selected === historyAPI?.UNKNOWN_CHOICE) return;
     setAnswerOpen(disclosure, true);
     syncBulkAnswerButton();
   };
@@ -505,12 +504,12 @@
   }
 
   for (const choice of answerChoices) {
-    choice.addEventListener("click", () => openAnswerForChoice(choice));
+    choice.addEventListener("click", () => openAnswerForChoice(choice.closest(".principle-card"), choice.dataset.answerChoice));
     // Native buttons synthesize click for Enter/Space. A keydown handler double-counts.
   }
 
   for (const card of cards) {
-    card.querySelector("[data-answer-skip]")?.addEventListener("click", () => recordChoice(card, historyAPI?.UNKNOWN_CHOICE));
+    card.querySelector("[data-answer-skip]")?.addEventListener("click", () => openAnswerForChoice(card, historyAPI?.UNKNOWN_CHOICE));
     const copy = card.querySelector("[data-prompt-copy]");
     if (copy) {
       copy.hidden = false;
