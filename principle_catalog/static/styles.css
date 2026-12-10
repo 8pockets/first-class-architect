@@ -1940,18 +1940,31 @@ a:focus-visible {
   overflow-wrap: anywhere;
 }
 .unknown-choice {
+  position: relative;
+  isolation: isolate;
   min-width: 44px;
   min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  padding: 6px 11px;
+  border: 0;
   color: var(--blue-dark);
   background: transparent;
   font-size: 0.875rem;
   cursor: pointer;
 }
-.unknown-choice:hover { background: #edf2f4; }
-.unknown-choice:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+.unknown-choice::before {
+  position: absolute;
+  inset: 6px 0;
+  z-index: -1;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  pointer-events: none;
+  content: "";
+}
+@media (hover: hover) and (pointer: fine) {
+  .unknown-choice:hover::before { background: #edf2f4; }
+}
+.unknown-choice:focus-visible { outline: none; }
+.unknown-choice:focus-visible::before { outline: 3px solid var(--blue); outline-offset: -3px; }
 .unknown-choice:disabled { display: none; }
 .answer-retry { align-self: flex-start; margin: 0 var(--card-inset-end) 12px var(--card-inset-start); max-width: calc(100% - var(--card-inset-start) - var(--card-inset-end)); }
 .answer-history { margin: 14px var(--card-inset-end) 0 var(--card-inset-start); padding-top: 12px; border-top: 1px solid #d9ded8; font-size: .85rem; }
