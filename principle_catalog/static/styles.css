@@ -2955,3 +2955,57 @@ a:focus-visible {
 @media print {
   .steel-cloud .site-header, .steel-account, .steel-sync, .steel-conflicts, #steel-transfer { display: none !important; }
 }
+
+.study-page .chapter-back {
+  grid-column: 1 / -1;
+  justify-self: start;
+  font-size: .85rem;
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+.is-studying .chapter-back { display: none; }
+.chapter-home #chapter-progress-status {
+  color: var(--ink-soft);
+  margin-block: 0 1rem;
+}
+.chapter-home #chapter-progress-status:empty { display: none; }
+.chapter-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+.chapter-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  height: 100%;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+}
+.chapter-card:hover { border-color: var(--ink); }
+.chapter-card h2 { margin: 0; font-size: 1.06rem; line-height: 1.5; }
+.chapter-arrow { color: var(--ink-soft); }
+.chapter-card p { margin: 0; color: var(--ink-soft); font-size: .85rem; }
+.chapter-progress {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.chapter-progress strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.chapter-progress progress { width: 100%; height: 7px; accent-color: var(--ink); }
+.study-session-actions .chapter-menu-link {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-underline-offset: 3px;
+}

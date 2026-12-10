@@ -71,7 +71,7 @@ class _TaxonomyOutline(HTMLParser):
 def _built_html(tmp_path: Path) -> str:
     output = tmp_path / "site"
     build_site(output, "https://8pockets.github.io/first-class-architect/")
-    return (output / "index.html").read_text(encoding="utf-8")
+    return (output / "chapters/steel/index.html").read_text(encoding="utf-8")
 
 
 def _card_html(html: str, public_code: str) -> str:

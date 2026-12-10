@@ -95,6 +95,7 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
   for (const id of ids) add(["catalog-browser", "study-session-menu"].includes(id) ? "details" : "div",
     { id, value: id === "study-tier" ? "1" : id.endsWith("-filter") ? "all" : "" });
   const $ = (id) => document.getElementById(id);
+  $("study-tier").options = [{ value: "1" }, { value: "2" }, { value: "3" }];
   add("summary", {}, $("study-session-menu"));
   $("study-resume").hidden = true; $("study-return").hidden = true; $("study-session").hidden = true;
   const nav = add("nav"); nav.setAttribute("aria-label", "分野から探す");

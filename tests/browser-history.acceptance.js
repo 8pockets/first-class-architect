@@ -45,7 +45,7 @@ async (page) => {
       view.on("pageerror", (error) => errors.push(error.message));
       view.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
       context.on("request", (request) => requests.push({ url: request.url(), method: request.method() }));
-      await view.goto(base, { waitUntil: "networkidle" });
+      await view.goto(base + "chapters/steel/", { waitUntil: "networkidle" });
       const cards = view.locator(".principle-card");
       const inventory = await cards.evaluateAll((elements) => elements.map((card) => ({
         id: card.dataset.studyId, revision: card.dataset.questionRevision,
@@ -175,7 +175,7 @@ async (page) => {
       check((await answers()).length === countBeforeImport + 1, "Invalid import changed history");
 
       const otherTab = await context.newPage();
-      await otherTab.goto(base, { waitUntil: "networkidle" });
+      await otherTab.goto(base + "chapters/steel/", { waitUntil: "networkidle" });
       await otherTab.evaluate(() => window.__setHistoryTestDay(9));
       const tabItem = inventory.find((item) => item.tier === "3" && ![first.id, second.id, fresh.id, importedItem.id].includes(item.id));
       await choose(tabItem, false, otherTab);
@@ -198,15 +198,15 @@ async (page) => {
       await cardFor(first).locator("[data-answer-choice]").first().evaluate((choice) => choice.setAttribute("aria-pressed", "true"));
       await view.emulateMedia({ media: "print" });
       const print = await cardFor(first).evaluate((card) => ({
-        answer: getComputedStyle(card.querySelector("[data-answer-disclosure]")).display,
-        history: getComputedStyle(card.querySelector("[data-answer-history]")).display,
-        result: getComputedStyle(card.querySelector("[data-answer-result]")).display,
-        retry: getComputedStyle(card.querySelector("[data-answer-retry]")).display,
+        answer: card.querySelector("[data-answer-disclosure]").getClientRects().length,
+        history: card.querySelector("[data-answer-history]").getClientRects().length,
+        result: card.querySelector("[data-answer-result]").getClientRects().length,
+        retry: card.querySelector("[data-answer-retry]").getClientRects().length,
         color: getComputedStyle(card.querySelector('[data-answer-choice][aria-pressed="true"]')).color,
         background: getComputedStyle(card.querySelector('[data-answer-choice][aria-pressed="true"]')).backgroundColor,
         border: getComputedStyle(card.querySelector('[data-answer-choice][aria-pressed="true"]')).borderTopWidth,
       }));
-      check([print.answer, print.history, print.result, print.retry].every((display) => display === "none"), "Private history or answer content leaked to print");
+      check([print.answer, print.history, print.result, print.retry].every((boxes) => boxes === 0), "Private history or answer content leaked to print");
       check(print.color === "rgb(0, 0, 0)" && print.background === "rgba(0, 0, 0, 0)" && print.border === "0px", "Selection styling leaked to question-only print");
       await view.emulateMedia({ media: "screen" });
 

@@ -69,7 +69,7 @@ INITIAL_RESEARCH_RELEASES = (
 def _build(tmp_path: Path) -> tuple[str, str, Path]:
     output = tmp_path / "site"
     build_site(output, BASE_URL)
-    root = (output / "index.html").read_text(encoding="utf-8")
+    root = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
     research = (output / "research/index.html").read_text(encoding="utf-8")
     return root, research, output
 
@@ -970,7 +970,9 @@ def test_research_page_shows_exact_provisional_content_and_keeps_root_confirmed_
 
     assert {
         page.relative_to(output).as_posix() for page in output.rglob("*.html")
-    } == {"index.html", "404.html", "research/index.html"}
+    } == {
+        "index.html", "404.html", "research/index.html", "chapters/steel/index.html", "chapters/rc/index.html",
+    }
     assert root.count('class="principle-card"') == len(display_principles(catalog, published_only=True))
     assert root.count('class="explanation-search-button"') == confirmed_query_count
     if visible_keys:

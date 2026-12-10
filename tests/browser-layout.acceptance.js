@@ -25,7 +25,7 @@ async (page) => {
       });
       const view = await context.newPage();
       view.on("pageerror", (error) => errors.push(error.message));
-      await view.goto(base, { waitUntil: "networkidle" });
+      await view.goto(base + "chapters/steel/", { waitUntil: "networkidle" });
       const inventory = await view.locator(".principle-card").count();
       check(inventory > 0, `${width}px: no study cards loaded`);
       check(await view.evaluate(() => Boolean(window.ArchitectAnswerHistory)), `${width}px: current local history asset not loaded`);

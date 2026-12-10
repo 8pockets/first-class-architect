@@ -109,3 +109,23 @@ test("Japan study day crosses midnight regardless of host timezone", () => {
   assert.equal(jstDay(new Date("2026-11-29T14:59:59.999Z")), "2026-11-29");
   assert.equal(jstDay(new Date(at)), "2026-11-30");
 });
+
+test("chapter sets and tiers sync independently alongside the original steel keys", async () => {
+  const { sync, state } = await fixture();
+  const rcKey = "architect-structure-study-session:v1:rc";
+  const rcTier = "architect-structure-tier:v1:rc";
+  const rc = JSON.stringify({ ...JSON.parse(session()),
+    items: [{ itemId: "structure.rc.beam-flexure-shear", revision: "v1", kind: "new" }] });
+  assert.equal((await sync([
+    operation("steel-set", SESSION_KEY, session(["Q1"])), operation("steel-tier", TIER_KEY, "2"),
+    operation("rc-set", rcKey, rc), operation("rc-tier", rcTier, "1"),
+  ])).status, 200);
+  const projection = projectJournal((await (await state()).json()).operations);
+  assert.equal(projection.conflicts.size, 0);
+  assert.equal(projection.values.get(SESSION_KEY), session(["Q1"]));
+  assert.equal(projection.values.get(TIER_KEY), "2");
+  assert.equal(projection.values.get(rcKey), rc);
+  assert.equal(projection.values.get(rcTier), "1");
+  assert.equal((await sync([operation("foreign-item", rcKey, session(), ["rc-set"])])).status, 400);
+  assert.equal((await sync([operation("foreign-parent", rcKey, rc, ["steel-set"])])).status, 400);
+});

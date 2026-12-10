@@ -7,13 +7,20 @@ const NOTE = "architect-steel-notes:v1:item:";
 const FAVORITE = "architect-steel-favorites:v1:item:";
 export const TIER_KEY = "architect-steel-tier:v1";
 export const SESSION_KEY = sessions.STORAGE_KEY;
+const CHAPTER_TIER_PREFIX = "architect-structure-tier:v1:";
+
+export function tierKey(chapter) {
+  return chapter === "steel" ? TIER_KEY : CHAPTER_TIER_PREFIX + chapter;
+}
 export const JST_OFFSET = -540;
 export const token = (value) => typeof value === "string" && /^[a-zA-Z0-9._:-]{1,200}$/.test(value);
 export const jstDay = (date) => new Date(date.getTime() - JST_OFFSET * 60_000).toISOString().slice(0, 10);
 
 export function recordKind(key) {
-  if (key === SESSION_KEY) return "session";
-  if (key === TIER_KEY) return "tier";
+  if (sessions.sessionChapter(key)) return "session";
+  if (key === TIER_KEY || (key.startsWith(CHAPTER_TIER_PREFIX) &&
+      /^[a-z][a-z0-9-]{0,39}$/.test(key.slice(CHAPTER_TIER_PREFIX.length)) &&
+      key !== CHAPTER_TIER_PREFIX + "steel")) return "tier";
   for (const [prefix, kind] of [[history.PREFIX, "history"], [NOTE, "note"], [FAVORITE, "favorite"]]) {
     if (key.startsWith(prefix) && token(key.slice(prefix.length))) return kind;
   }
@@ -38,7 +45,7 @@ export function inspectValue(key, value) {
       if (!["1", "2", "3"].includes(value)) throw new Error("出題範囲が不正です。");
       return { kind };
     case "session":
-      return { kind, session: sessions.validateSession(JSON.parse(value)) };
+      return { kind, session: sessions.validateChapterSession(JSON.parse(value), sessions.sessionChapter(key)) };
     default:
       throw new Error("学習記録の種別が不正です。");
   }

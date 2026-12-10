@@ -1,8 +1,20 @@
 import { exportTransfer, parseTransfer, planTransfer } from "./history-transfer.js";
-import { JST_OFFSET, jstDay, recordKind, SESSION_KEY, TIER_KEY } from "./steel-journal.js";
+import { JST_OFFSET, jstDay, recordKind, tierKey } from "./steel-journal.js";
 import { createSteelStore } from "./steel-store.js";
 
 const $ = (id) => document.getElementById(id);
+const sessions = globalThis.ArchitectStudySession;
+const chapter = document.body.dataset.chapter ?? "steel";
+const sessionKey = sessions.sessionKey(chapter);
+const chapterLabels = new Map([...document.querySelectorAll("[data-chapter-link]")]
+  .map((link) => [link.dataset.chapterLink, link.querySelector("h2").textContent]));
+if (document.body.dataset.chapter) chapterLabels.set(chapter, document.querySelector(".site-header h1").textContent);
+function sessionLabel(key) {
+  const id = sessions.sessionChapter(key);
+  if (id === "steel" && chapter === "steel" && !document.getElementById("chapter-list")) return "途中セット";
+  const title = chapterLabels.get(id) ?? (id === "steel" ? "鉄骨構造" : id);
+  return `${title}の途中セット`;
+}
 const login = $("steel-login");
 const logout = $("steel-logout");
 const accountStatus = $("steel-account-status");
@@ -55,7 +67,7 @@ function showConflictOptions(conflicts) {
   for (const [key, alternatives] of conflicts) {
     const group = document.createElement("fieldset");
     const label = document.createElement("legend");
-    label.textContent = key === SESSION_KEY ? "途中セット" : `理解メモ ${key.split(":").at(-1)}`;
+    label.textContent = recordKind(key) === "session" ? sessionLabel(key) : `理解メモ ${key.split(":").at(-1)}`;
     group.append(label);
     for (const record of alternatives) {
       const details = document.createElement("p");
@@ -113,9 +125,9 @@ const store = createSteelStore({
 });
 
 globalThis.ArchitectSteel = {
-  storage: store.storage, day: jstDay, offset: JST_OFFSET, tierKey: TIER_KEY,
+  storage: store.storage, day: jstDay, offset: JST_OFFSET, tierKey: tierKey(chapter),
   get signedIn() { return store.signedIn; },
-  get hasSessionConflict() { return store.conflicts.has(SESSION_KEY); },
+  get hasSessionConflict() { return store.conflicts.has(sessionKey); },
   parents: store.parents,
   saveNote: store.write,
   async start(action) {
@@ -128,7 +140,7 @@ globalThis.ArchitectSteel = {
       return;
     }
     await store.refresh();
-    if (store.conflicts.has(SESSION_KEY)) throw new Error("先に途中セットの競合を選んでください。");
+    if (store.conflicts.has(sessionKey)) throw new Error("先に途中セットの競合を選んでください。");
     action();
   },
 };
@@ -272,10 +284,16 @@ window.addEventListener("online", () => {
 window.addEventListener("offline", store.online);
 window.addEventListener("focus", () => { if (store.signedIn) void store.refresh().catch(() => {}); });
 window.addEventListener("storage", store.storageChanged);
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted && store.signedIn) void store.refresh().catch(() => {});
+});
 
-await import("./catalog.js");
-await import("./study-navigation.js");
-await import("./study-ui.js");
+if ($("chapter-list")) await import("./chapter-home.js");
+else {
+  await import("./catalog.js");
+  await import("./study-navigation.js");
+  await import("./study-ui.js");
+}
 
 void connect();
 try {
