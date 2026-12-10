@@ -1,0 +1,153 @@
+// Use a fresh dev:mock journal and serve the Pages build on 8766 under /first-class-architect/.
+async (page) => {
+  const browser = page.context().browser();
+  const worker = "http://127.0.0.1:8765/";
+  const pages = "http://127.0.0.1:8766/first-class-architect/";
+  const publishedPages = "https://8pockets.github.io/first-class-architect/";
+  const google = "https://accounts.google.com/gsi/client";
+  const check = (condition, message) => { if (!condition) throw new Error(message); };
+  const chapter = (view, id) => view.locator(`[data-chapter-link="${id}"]`);
+  const active = (view) => view.locator("#study-card-list > .principle-card");
+  const latestSet = (view) => new URL(view.url()).searchParams.get("set");
+  const synced = (view) => view.getByText("Sheetsと同期済み", { exact: true }).waitFor({ state: "attached" });
+  const noOverflow = (view) => view.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+  const errors = [];
+
+  async function expectText(locator, expected) {
+    await locator.getByText(expected, { exact: true }).waitFor();
+  }
+
+  async function returnToChapters(view) {
+    await view.locator("#study-session-menu > summary").click();
+    await view.getByRole("link", { name: "チャプター一覧へ" }).click();
+    await view.locator("#chapter-list").waitFor();
+  }
+
+  async function device(base, width) {
+    const context = await browser.newContext({ viewport: { width, height: 870 }, timezoneId: "Asia/Tokyo" });
+    context.setDefaultTimeout(12000);
+    await context.route("**/*", async (route) => {
+      const url = route.request().url();
+      if (url === google && base === worker) {
+        await route.fulfill({ response: await route.fetch({ url: "http://127.0.0.1:8767/gsi/client" }) });
+      } else if (url.startsWith(base)) {
+        if (base === worker) {
+          await route.continue();
+          return;
+        }
+        const response = await route.fetch();
+        if (response.headers()["content-type"]?.includes("text/html")) {
+          await route.fulfill({ response, body: (await response.text()).replaceAll(publishedPages, pages) });
+        } else await route.fulfill({ response });
+      } else await route.abort();
+    });
+    await context.addInitScript(() => {
+      const NativeDate = Date;
+      const testTime = () => Number(sessionStorage.getItem("chapter-test-clock")) || NativeDate.now();
+      window.Date = class extends NativeDate {
+        constructor(...args) { super(...(args.length ? args : [testTime()])); }
+        static now() { return testTime(); }
+      };
+    });
+    const view = await context.newPage();
+    view.on("pageerror", (error) => errors.push(error.message));
+    return { context, view };
+  }
+
+  const cloud = await device(worker, 320);
+  const local = await device(pages, 1280);
+  try {
+    const phone = cloud.view;
+    await phone.goto(worker);
+    await expectText(chapter(phone, "steel"), "全311問");
+    await expectText(chapter(phone, "rc"), "全1問");
+    check(await noOverflow(phone), "Chapter TOP overflowed on a 320 px viewport");
+    check(await phone.locator("[data-chapter-progress]:visible").count() === 0, "Private progress is visible to a guest");
+
+    await phone.getByRole("button", { name: "モックでログイン" }).click();
+    await synced(phone);
+    await expectText(chapter(phone, "steel").locator("[data-chapter-started]"), "0");
+    await chapter(phone, "steel").click();
+    await phone.locator("#study-start").click();
+    await active(phone).nth(9).waitFor();
+    const firstSet = latestSet(phone);
+    const firstSteelId = await active(phone).first().getAttribute("data-study-id");
+    await active(phone).first().locator("[data-answer-skip]").click();
+    await synced(phone);
+    await returnToChapters(phone);
+    await expectText(chapter(phone, "steel").locator("[data-chapter-started]"), "1");
+
+    await chapter(phone, "rc").click();
+    await synced(phone);
+    check(await phone.locator("#study-start").textContent() === "今日の学習（1問）", "RC did not show its actual set length");
+    await phone.locator("#study-start").click();
+    await active(phone).first().waitFor();
+    check(await active(phone).count() === 1, "RC showed more than one question");
+    const rcSet = latestSet(phone);
+    check(rcSet && rcSet !== firstSet, "RC reused the steel set identity");
+    await returnToChapters(phone);
+
+    await chapter(phone, "steel").click();
+    await phone.locator("#study-resume").click();
+    await active(phone).nth(9).waitFor();
+    check(latestSet(phone) === firstSet, "Opening RC replaced the steel set");
+    check(await active(phone).first().getAttribute("data-study-id") === firstSteelId, "Steel order changed on resume");
+    await expectText(phone.locator("#study-session-progress"), "1 / 10問");
+    for (let index = 1; index < 10; index++) {
+      await active(phone).nth(index).locator('[data-answer-choice="A"]').click();
+    }
+    await returnToChapters(phone);
+    await expectText(chapter(phone, "steel").locator("[data-chapter-started]"), "10");
+    await chapter(phone, "rc").click();
+    await phone.locator("#study-resume").click();
+    await active(phone).first().waitFor();
+    check(latestSet(phone) === rcSet, "RC could not resume after ten steel answers");
+    await active(phone).first().locator("[data-answer-skip]").click();
+    await expectText(active(phone).first().locator(".answer-key strong"), "A");
+    await active(phone).first().getByRole("textbox", { name: "理解メモ" }).fill("せん断耐力に先に達する");
+    await active(phone).first().getByRole("button", { name: "メモを保存" }).click();
+    await synced(phone);
+    await returnToChapters(phone);
+    await expectText(chapter(phone, "rc").locator("[data-chapter-started]"), "1");
+    await expectText(chapter(phone, "rc").locator("[data-chapter-review]"), "0");
+    await phone.evaluate(() => sessionStorage.setItem("chapter-test-clock", String(Date.now() + 86_400_000)));
+    await phone.reload();
+    await expectText(chapter(phone, "rc").locator("[data-chapter-review]"), "1");
+    const state = await phone.request.get(worker + "api/v1/steel/state");
+    check(state.ok(), "Could not inspect the local mock journal");
+    const { operations } = await state.json();
+    check(operations.some(({ key }) => key === "architect-steel-study-session:v1"), "Missing original steel journal key");
+    check(operations.some(({ key }) => key === "architect-structure-study-session:v1:rc"), "Missing RC journal key");
+    check(operations.filter(({ key, value }) => key.startsWith("architect-steel-history:") &&
+      JSON.parse(value).type === "answer").length === 11, "Answers duplicated or missing");
+    await phone.goto(worker + "?view=study&set=" + encodeURIComponent(firstSet));
+    await phone.waitForURL(worker + "chapters/steel/?view=study&set=" + encodeURIComponent(firstSet));
+    await active(phone).nth(9).waitFor();
+
+    const desktop = local.view;
+    await desktop.goto(pages);
+    await expectText(chapter(desktop, "rc").locator("[data-chapter-started]"), "0");
+    check(await noOverflow(desktop), "Chapter TOP overflowed on desktop");
+    await chapter(desktop, "rc").click();
+    await desktop.locator("#study-browse").click();
+    const card = desktop.locator(".principle-card:visible");
+    await card.locator("[data-answer-disclosure] > summary").click();
+    await desktop.getByRole("link", { name: "← チャプター一覧" }).click();
+    await expectText(chapter(desktop, "rc").locator("[data-chapter-started]"), "0");
+    await chapter(desktop, "rc").click();
+    await desktop.locator("#study-browse").click();
+    await desktop.locator('.principle-card:visible [data-answer-choice="A"]').click();
+    await desktop.getByRole("link", { name: "← チャプター一覧" }).click();
+    await expectText(chapter(desktop, "rc").locator("[data-chapter-started]"), "1");
+    await expectText(chapter(desktop, "steel").locator("[data-chapter-started]"), "0");
+    const oldAnchor = "#structure.steel.fire-strength-fireproofing";
+    await desktop.goto(pages + oldAnchor);
+    await desktop.waitForURL(pages + "chapters/steel/" + oldAnchor);
+    await desktop.locator('[id="structure.steel.fire-strength-fireproofing"]').waitFor();
+    check(errors.length === 0, errors.join("\n"));
+    return "Worker 320px and Pages 1280px: chapter counts, isolated sets, next-day review, and legacy URLs passed";
+  } finally {
+    await cloud.context.close();
+    await local.context.close();
+  }
+}

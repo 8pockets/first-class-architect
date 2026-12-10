@@ -1,4 +1,4 @@
-import { projectJournal, recordKind, SESSION_KEY, sessionIdentity, validateOperation } from "./steel-journal.js";
+import { projectJournal, recordKind, sessionIdentity, validateOperation } from "./steel-journal.js";
 
 const QUEUE_PREFIX = "architect-steel-sync:v1:";
 const encoder = new TextEncoder();
@@ -139,11 +139,12 @@ export function createSteelStore({ request, notify, device = {
   }
 
   function write(key, value, parents, revision) {
-    if (recordKind(key) === "note" && projection.conflicts.has(key)) {
+    const kind = recordKind(key);
+    if (kind === "note" && projection.conflicts.has(key)) {
       throw new Error("先に理解メモの競合を選んでください。");
     }
     if (projection.values.get(key) === value && !projection.conflicts.has(key)) return;
-    if (key === SESSION_KEY && projection.conflicts.has(key)) {
+    if (kind === "session" && projection.conflicts.has(key)) {
       const alternatives = projection.conflicts.get(key);
       const matching = alternatives.filter((record) => sessionIdentity(record.value) === sessionIdentity(value));
       if (!matching.length) throw new Error("先に途中セットの競合を解決してください。");

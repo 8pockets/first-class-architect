@@ -8,7 +8,7 @@ import re
 import unicodedata
 from dataclasses import replace
 from pathlib import Path
-from typing import Any, Never, cast
+from typing import TYPE_CHECKING, Any, Never, cast
 from urllib.parse import urlparse
 
 import yaml
@@ -62,6 +62,10 @@ from principle_catalog.models import (
     TaxonomySubtopic,
     TypeDisplayLabels,
 )
+
+
+if TYPE_CHECKING:
+    from principle_catalog.chapters import ChapterCatalog
 
 
 CATALOG_ROOT = Path("data/principles/steel")
@@ -911,6 +915,74 @@ def _load_display_content(
     _fail(path, f"{label} is only allowed for rule or identification entries")
 
 
+def _load_binary_question(value: Any, path: Path, item_id: str) -> BinaryQuestion:
+    question_data = _mapping(value, path, f"{item_id}.question")
+    _exact_keys(
+        question_data,
+        {"prompt", "choices", "correct"} | ({"figure"} if "figure" in question_data else set()),
+        path,
+        f"{item_id}.question",
+    )
+    prompt = _str(question_data["prompt"], path, f"{item_id}.question.prompt")
+    choices = _mapping(
+        question_data["choices"], path, f"{item_id}.question.choices"
+    )
+    _exact_keys(choices, _CHOICE_LABELS, path, f"{item_id}.question.choices")
+    choice_a = _str(choices["A"], path, f"{item_id}.question.choices.A")
+    choice_b = _str(choices["B"], path, f"{item_id}.question.choices.B")
+    correct = _str(
+        question_data["correct"], path, f"{item_id}.question.correct"
+    )
+    if correct not in _CHOICE_LABELS:
+        _fail(path, f"{item_id}.question.correct must be A or B")
+    if not prompt.endswith(_QUESTION_PROMPT_SUFFIX):
+        _fail(path, f"{item_id}.question.prompt must ask which conclusion is correct")
+    if any(phrase in prompt for phrase in _QUESTION_FORBIDDEN):
+        _fail(path, f"{item_id}.question.prompt uses a forbidden question form")
+    normalized_prompt = unicodedata.normalize("NFKC", prompt)
+    if any(cue in normalized_prompt for cue in _ANSWER_CUE_FORBIDDEN) or any(
+        cue in normalized_prompt for cue in _ANSWER_SYMBOL_CUES
+    ):
+        _fail(path, f"{item_id}.question.prompt reveals the answer")
+    if _contains_invisible(prompt):
+        _fail(path, f"{item_id}.question.prompt contains invisible characters")
+    normalized_choices = {
+        _normalized_choice(choice)
+        for choice in (choice_a, choice_b)
+    }
+    if len(normalized_choices) != 2:
+        _fail(path, f"{item_id}.question choices must be distinct")
+    if max(len(choice_a), len(choice_b)) > 40:
+        _fail(path, f"{item_id}.question choices must be 40 characters or fewer")
+    if abs(len(choice_a) - len(choice_b)) > 10:
+        _fail(path, f"{item_id}.question choices must be similar in length")
+    choice_text = f"{choice_a} {choice_b}"
+    if any(clue in choice_text for clue in _CHOICE_FORBIDDEN):
+        _fail(path, f"{item_id}.question choices contain a forbidden clue")
+    normalized_choice_text = unicodedata.normalize("NFKC", choice_text)
+    if (
+        any(cue in normalized_choice_text for cue in _ANSWER_CUE_FORBIDDEN)
+        or any(cue in normalized_choice_text for cue in _ANSWER_SYMBOL_CUES)
+        or choice_a.strip() in {"○", "×"}
+        or choice_b.strip() in {"○", "×"}
+    ):
+        _fail(path, f"{item_id}.question choices reveal the answer")
+    if _contains_invisible(choice_text):
+        _fail(path, f"{item_id}.question choices contain invisible characters")
+    from principle_catalog.figures import FIGURE_IDS
+
+    figure = question_data.get("figure")
+    if figure is not None and (not isinstance(figure, str) or figure not in FIGURE_IDS):
+        _fail(path, f"{item_id}.question.figure must be a known versioned figure")
+    return BinaryQuestion(
+        prompt=prompt,
+        choice_a=choice_a,
+        choice_b=choice_b,
+        correct=cast(ChoiceLabel, correct),
+        figure=figure,
+    )
+
+
 def _load_section(path: Path, manifest: CatalogManifest) -> tuple[Principle, ...]:
     data = _load_yaml(path)
     _exact_keys(data, {"version", "section", "principles"}, path, "section document")
@@ -969,71 +1041,7 @@ def _load_section(path: Path, manifest: CatalogManifest) -> tuple[Principle, ...
 
         question: BinaryQuestion | None = None
         if "question" in item:
-            question_data = _mapping(item["question"], path, f"{item_id}.question")
-            _exact_keys(
-                question_data,
-                {"prompt", "choices", "correct"} | ({"figure"} if "figure" in question_data else set()),
-                path,
-                f"{item_id}.question",
-            )
-            prompt = _str(question_data["prompt"], path, f"{item_id}.question.prompt")
-            choices = _mapping(
-                question_data["choices"], path, f"{item_id}.question.choices"
-            )
-            _exact_keys(choices, _CHOICE_LABELS, path, f"{item_id}.question.choices")
-            choice_a = _str(choices["A"], path, f"{item_id}.question.choices.A")
-            choice_b = _str(choices["B"], path, f"{item_id}.question.choices.B")
-            correct = _str(
-                question_data["correct"], path, f"{item_id}.question.correct"
-            )
-            if correct not in _CHOICE_LABELS:
-                _fail(path, f"{item_id}.question.correct must be A or B")
-            if not prompt.endswith(_QUESTION_PROMPT_SUFFIX):
-                _fail(path, f"{item_id}.question.prompt must ask which conclusion is correct")
-            if any(phrase in prompt for phrase in _QUESTION_FORBIDDEN):
-                _fail(path, f"{item_id}.question.prompt uses a forbidden question form")
-            normalized_prompt = unicodedata.normalize("NFKC", prompt)
-            if any(cue in normalized_prompt for cue in _ANSWER_CUE_FORBIDDEN) or any(
-                cue in normalized_prompt for cue in _ANSWER_SYMBOL_CUES
-            ):
-                _fail(path, f"{item_id}.question.prompt reveals the answer")
-            if _contains_invisible(prompt):
-                _fail(path, f"{item_id}.question.prompt contains invisible characters")
-            normalized_choices = {
-                _normalized_choice(choice)
-                for choice in (choice_a, choice_b)
-            }
-            if len(normalized_choices) != 2:
-                _fail(path, f"{item_id}.question choices must be distinct")
-            if max(len(choice_a), len(choice_b)) > 40:
-                _fail(path, f"{item_id}.question choices must be 40 characters or fewer")
-            if abs(len(choice_a) - len(choice_b)) > 10:
-                _fail(path, f"{item_id}.question choices must be similar in length")
-            choice_text = f"{choice_a} {choice_b}"
-            if any(clue in choice_text for clue in _CHOICE_FORBIDDEN):
-                _fail(path, f"{item_id}.question choices contain a forbidden clue")
-            normalized_choice_text = unicodedata.normalize("NFKC", choice_text)
-            if (
-                any(cue in normalized_choice_text for cue in _ANSWER_CUE_FORBIDDEN)
-                or any(cue in normalized_choice_text for cue in _ANSWER_SYMBOL_CUES)
-                or choice_a.strip() in {"○", "×"}
-                or choice_b.strip() in {"○", "×"}
-            ):
-                _fail(path, f"{item_id}.question choices reveal the answer")
-            if _contains_invisible(choice_text):
-                _fail(path, f"{item_id}.question choices contain invisible characters")
-            from principle_catalog.figures import FIGURE_IDS
-
-            figure = question_data.get("figure")
-            if figure is not None and (not isinstance(figure, str) or figure not in FIGURE_IDS):
-                _fail(path, f"{item_id}.question.figure must be a known versioned figure")
-            question = BinaryQuestion(
-                prompt=prompt,
-                choice_a=choice_a,
-                choice_b=choice_b,
-                correct=cast(ChoiceLabel, correct),
-                figure=figure,
-            )
+            question = _load_binary_question(item["question"], path, item_id)
         if status == "source_checked" and question is None:
             _fail(path, f"{item_id}.question is required for source_checked entries")
         if status != "source_checked" and question is not None:
@@ -2212,7 +2220,7 @@ def resolve_principle(catalog: Catalog, identifier: str) -> PrincipleResolution:
     )
 
 
-def display_facets(catalog: Catalog, item: Principle) -> CardDisplayFacets:
+def display_facets(catalog: Catalog | ChapterCatalog, item: Principle) -> CardDisplayFacets:
     """Return semantically matched labels and values for one public card.
 
     Unpublished rule/identification entries may not have completed typed content.

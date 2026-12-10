@@ -2,6 +2,7 @@
 async (page) => {
   const browser = page.context().browser();
   const base = "http://127.0.0.1:8765/";
+  const steel = base + "chapters/steel/";
   const google = "https://accounts.google.com/gsi/client";
   const contexts = [];
   const errors = [];
@@ -13,7 +14,7 @@ async (page) => {
   const notice = (view) => view.locator("#study-route-message");
   const synced = (view) => view.locator("#steel-sync-status").getByText("Sheetsと同期済み", { exact: true }).waitFor({ state: "attached" });
   const progress = (view, text) => view.locator("#study-session-progress").getByText(text, { exact: true }).waitFor();
-  async function open(view, url = base) {
+  async function open(view, url = steel) {
     await view.goto(url);
     await view.locator("#study-dashboard").waitFor({ state: "attached" });
     await view.waitForFunction(() => !!history.state?.architectStudyPage);
@@ -81,7 +82,7 @@ async (page) => {
     const fragment = await visible(guest).getAttribute("id");
     await visible(guest).locator(".card-tools > summary").click();
     await visible(guest).locator("[data-principle-link]").click();
-    check(guest.url() === base + "#" + fragment, "Fixed question link changed format");
+    check(guest.url() === steel + "#" + fragment, "Fixed question link changed format");
     await guest.locator(".study-progress-summary > summary").click();
     await guest.locator("#study-map > summary").click();
     await guest.locator("#study-map-content a").first().click();
@@ -199,7 +200,7 @@ async (page) => {
     check(phone.url() === studyUrl && (await ids(phone)).length === 0 && await journal(pc) === replaced,
       "A replaced URL opened or created a different set");
     await phone.locator("#study-route-home").click();
-    await phone.waitForURL(base);
+    await phone.waitForURL(steel);
     check(await phone.locator("#study-start").isVisible() && await phone.locator("#study-resume").isVisible(), "Missing set link did not lead home");
     results.push("個人の絞り込みはログイン後に復元、置き換わったセットのURLから学習トップへ戻れる");
 

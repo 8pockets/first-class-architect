@@ -24,6 +24,7 @@ from principle_catalog.research_questions import (
     validate_research_coverage_history,
     validate_research_question_history,
 )
+from principle_catalog.chapters import load_chapters
 from principle_catalog.site import build_site
 from principle_catalog.exam_coverage import load_exam_coverage
 from principle_catalog.study import (
@@ -159,6 +160,7 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "validate":
         catalog = load_catalog()
+        load_chapters(catalog.taxonomy.display_schema)
         exam_audit = load_exam_coverage(catalog)
         research_queries = load_research_queries(catalog)
         research_questions = load_research_questions(catalog)

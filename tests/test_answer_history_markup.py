@@ -116,7 +116,7 @@ def test_answer_title_and_semantic_code_do_not_leak_via_initial_text_or_accessib
 def test_history_assets_and_browser_only_controls_are_present_without_outbound_requests(tmp_path: Path):
     build_site(tmp_path / "site", BASE_URL)
     output = tmp_path / "site"
-    html = (output / "index.html").read_text(encoding="utf-8")
+    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
     history = (output / "assets/answer-history.js").read_text(encoding="utf-8")
     script = (output / "assets/catalog.js").read_text(encoding="utf-8")
     assert html.index('assets/answer-history.js') < html.index('assets/catalog.js')

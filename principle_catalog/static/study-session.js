@@ -3,6 +3,8 @@
   "use strict";
 
   const STORAGE_KEY = "architect-steel-study-session:v1";
+  const CHAPTER_SESSION_PREFIX = "architect-structure-study-session:v1:";
+  const CHAPTER_ID = /^[a-z][a-z0-9-]{0,39}$/;
   const MAX_ITEMS = 10;
   const MODES = ["mixed", "review"];
   const validToken = (value) => typeof value === "string" && /^[a-zA-Z0-9._:-]{1,200}$/.test(value);
@@ -10,6 +12,29 @@
   const validTier = (value) => Number.isInteger(value) && value >= 1 && value <= 3;
   const ownKeys = (value, keys) => value && typeof value === "object" && !Array.isArray(value) &&
     Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key));
+
+  function sessionKey(chapter = "steel") {
+    if (typeof chapter !== "string" || !CHAPTER_ID.test(chapter)) {
+      throw new Error("チャプターの識別子が不正です。");
+    }
+    return chapter === "steel" ? STORAGE_KEY : CHAPTER_SESSION_PREFIX + chapter;
+  }
+
+  function sessionChapter(key) {
+    if (key === STORAGE_KEY) return "steel";
+    if (!key.startsWith(CHAPTER_SESSION_PREFIX)) return undefined;
+    const chapter = key.slice(CHAPTER_SESSION_PREFIX.length);
+    return chapter !== "steel" && CHAPTER_ID.test(chapter) ? chapter : undefined;
+  }
+
+  function validateChapterSession(value, chapter) {
+    const session = validateSession(value);
+    const prefix = "structure." + chapter + ".";
+    if (chapter !== "steel" && session.items.some(({ itemId }) => !itemId.startsWith(prefix))) {
+      throw new Error("学習セットに別のチャプターの問題が含まれています。");
+    }
+    return session;
+  }
 
   function historyApi() {
     if (!scope.ArchitectAnswerHistory) throw new Error("回答履歴の機能を読み込めないため、学習セットを作成できません。");
@@ -193,31 +218,33 @@
     return result;
   }
 
-  function createStore({ storage }) {
+  function createStore({ storage, chapter = "steel" }) {
+    const key = sessionKey(chapter);
     function read() {
       try {
-        const raw = storage.getItem(STORAGE_KEY);
-        return raw === null ? null : validateSession(JSON.parse(raw));
+        const raw = storage.getItem(key);
+        return raw === null ? null : validateChapterSession(JSON.parse(raw), chapter);
       } catch (error) {
         throw new Error(`保存済み学習セットを読み取れません。データは消去していません。${error.message}`);
       }
     }
     function write(state) {
-      const value = validateSession(state);
+      const value = validateChapterSession(state, chapter);
       read(); // Never replace unreadable saved data, including from another tab.
-      try { storage.setItem(STORAGE_KEY, JSON.stringify(value)); }
+      try { storage.setItem(key, JSON.stringify(value)); }
       catch { throw new Error("学習セットを保存できません。ブラウザの保存制限・空き容量を確認してください。今回の変更は未保存です。"); }
       return value;
     }
     function clear() {
-      try { storage.removeItem(STORAGE_KEY); }
+      try { storage.removeItem(key); }
       catch { throw new Error("学習セットを削除できません。保存済みデータは変更していません。"); }
     }
     return { read, write, clear };
   }
 
   const api = Object.freeze({ STORAGE_KEY, MAX_ITEMS, selectItems, createSession, validateSession,
-    sessionIdentity, setIndex, markDone, reconcileSession, summarizeProgress, createStore });
+    sessionIdentity, sessionKey, sessionChapter, validateChapterSession, setIndex, markDone, reconcileSession,
+    summarizeProgress, createStore });
   scope.ArchitectStudySession = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(globalThis);

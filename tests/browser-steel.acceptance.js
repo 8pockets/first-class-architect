@@ -92,6 +92,7 @@ async (page) => {
   try {
     await guest.goto(base + "learning/");
     await guest.waitForURL(base);
+    await guest.locator('[data-chapter-link="steel"]').click();
     await guest.locator("#study-start").waitFor();
     check(await guest.locator(".principle-card").count() === 311, "The public catalog didn't contain 311 cards");
     check(await guest.locator(".practice-panel").count() === 6 &&
@@ -105,7 +106,7 @@ async (page) => {
     check((await guest.request.get(base + "api/v1/steel/state")).status() === 401, "Guest could read protected state");
     results.push("公開311問・追加資料6件・ゲスト閲覧・旧URL・ゲスト保護");
 
-    await pc.goto(base);
+    await pc.goto(base + "chapters/steel/");
     await login(pc);
     await pc.locator("#study-start").waitFor();
     check(await pc.locator("#study-session").isHidden(), "Header login unexpectedly started a set");
@@ -155,7 +156,7 @@ async (page) => {
     check((await state()).length === 56, "Reimport changed sheet rows");
     results.push("旧56件のプレビュー前0・取り込み56・旧版保持・再取り込み0");
 
-    await phone.goto(base);
+    await phone.goto(base + "chapters/steel/");
     await phone.locator("#study-start").click();
     await login(phone);
     await waitProgress(phone, 1);

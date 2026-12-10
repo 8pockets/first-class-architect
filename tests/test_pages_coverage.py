@@ -16,7 +16,7 @@ from principle_catalog.site import _taxonomy_nav, _taxonomy_sections, build_site
 def _built_html(tmp_path: Path) -> str:
     output = tmp_path / "site"
     build_site(output, "https://8pockets.github.io/first-class-architect/")
-    return (output / "index.html").read_text(encoding="utf-8")
+    return (output / "chapters/steel/index.html").read_text(encoding="utf-8")
 
 
 def _card_openings(html: str) -> list[str]:

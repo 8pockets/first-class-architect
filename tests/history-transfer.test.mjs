@@ -86,3 +86,21 @@ test("keeps the destination unchanged when an import write fails partway through
   assert.throws(() => applyTransfer(target, data, planTransfer(target, data), new Set([noteKey])), /取り込みを完了/);
   assert.deepEqual(target.data, previous);
 });
+
+test("backs up the legacy steel session and a second chapter with independent restore choices", () => {
+  const rcKey = "architect-structure-study-session:v1:rc";
+  const itemId = "structure.rc.beam-flexure-shear";
+  const rcSession = { ...session, index: 0, done: [],
+    items: [{ itemId, revision: "first-revision", kind: "new" }] };
+  const backup = exportTransfer(storage([[sessionKey, JSON.stringify(session)], [rcKey, JSON.stringify(rcSession)]]));
+  const data = parseTransfer(backup);
+  assert.equal(JSON.parse(backup).version, 2);
+  const target = storage([[rcKey, JSON.stringify({ ...rcSession, index: 1, done: [itemId] })]]);
+  const plan = planTransfer(target, data);
+  assert.deepEqual(plan.changes.map(({ key }) => key), [sessionKey]);
+  assert.deepEqual(plan.conflicts.map(({ key }) => key), [rcKey]);
+  assert.equal(applyTransfer(target, data, plan, new Set([rcKey])), 2);
+  assert.deepEqual(JSON.parse(target.getItem(sessionKey)), session);
+  assert.deepEqual(JSON.parse(target.getItem(rcKey)), rcSession);
+  assert.throws(() => parseTransfer(backup.replaceAll("structure.rc.", "structure.wood.")), /別のチャプター/);
+});

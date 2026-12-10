@@ -38,12 +38,22 @@ function extract(storage, prefix, convert) {
 
 export function exportTransfer(storage) {
   const rawSession = storage.getItem(sessions.STORAGE_KEY);
+  const chapterSessions = [];
+  for (let index = 0; index < storage.length; index++) {
+    const key = storage.key(index);
+    if (!key || key === sessions.STORAGE_KEY) continue;
+    const chapter = sessions.sessionChapter(key);
+    const value = chapter ? storage.getItem(key) : null;
+    if (value !== null) chapterSessions.push([chapter, sessions.validateChapterSession(JSON.parse(value), chapter)]);
+  }
+  chapterSessions.sort(([left], [right]) => left.localeCompare(right));
   const data = {
-    format: FORMAT, version: 1, exportedAt: new Date().toISOString(),
+    format: FORMAT, version: chapterSessions.length ? 2 : 1, exportedAt: new Date().toISOString(),
     history: JSON.parse(historyStore(storage).exportBackup()),
     notes: extract(storage, NOTES, (value) => value),
     favorites: extract(storage, FAVORITES, (value) => value === "true" ? true : value === "false" ? false : value),
     session: rawSession === null ? null : sessions.validateSession(JSON.parse(rawSession)),
+    ...(chapterSessions.length ? { chapterSessions } : {}),
   };
   const json = JSON.stringify(data, null, 2);
   parseTransfer(json);
@@ -57,12 +67,21 @@ export function parseTransfer(raw) {
   let input;
   try { input = JSON.parse(raw); } catch { throw new Error("JSON ファイルを読み取れませんでした。"); }
   if (input?.format !== FORMAT) return { events: history.parseBackup(raw), notes: [], favorites: [], session: null };
-  if (input.version !== 1 || !Object.hasOwn(input, "session")) throw new Error("引き継ぎデータの版が不明です。");
+  if (![1, 2].includes(input.version) || !Object.hasOwn(input, "session")) {
+    throw new Error("引き継ぎデータの版が不明です。");
+  }
+  const chapterSessions = input.version === 2
+    ? validatePairs(input.chapterSessions, (value) => value !== null).map(([chapter, session]) => {
+      if (chapter === "steel") throw new Error("鉄骨の学習セットが重複しています。");
+      sessions.sessionKey(chapter); // Use the same identifier validation as the study page and journal.
+      return [chapter, sessions.validateChapterSession(session, chapter)];
+    }) : [];
   return {
     events: history.parseBackup(JSON.stringify(input.history ?? null)),
     notes: validatePairs(input.notes, (value) => typeof value === "string"),
     favorites: validatePairs(input.favorites, (value) => typeof value === "boolean"),
     session: input.session === null ? null : sessions.validateSession(input.session),
+    chapterSessions,
   };
 }
 
@@ -98,8 +117,10 @@ export function planTransfer(storage, data) {
 
   for (const [id, note] of data.notes) compare(NOTES + id, note, "notes", `理解メモ ${id}`);
   for (const [id, selected] of data.favorites) compare(FAVORITES + id, String(selected), "favorites", `お気に入り ${id}`);
-  if (data.session !== null) {
-    compare(sessions.STORAGE_KEY, JSON.stringify(data.session), "session", "途中の学習セット", (before, after) => {
+  const chapterSessions = [...(data.session === null ? [] : [["steel", data.session]]), ...(data.chapterSessions ?? [])];
+  for (const [chapter, session] of chapterSessions) {
+    const label = chapter === "steel" ? "途中の学習セット" : `途中の学習セット（${chapter}）`;
+    compare(sessions.sessionKey(chapter), JSON.stringify(session), "session", label, (before, after) => {
       if (before === null) return false;
       try { return JSON.stringify(canonical(JSON.parse(before))) === JSON.stringify(canonical(JSON.parse(after))); }
       catch { return false; }

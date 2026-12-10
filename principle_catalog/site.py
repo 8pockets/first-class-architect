@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
 import principle_catalog.catalog as catalog_module
+from principle_catalog.chapters import ChapterCatalog, load_chapters
 from principle_catalog.figures import question_figure
 from principle_catalog.practice import load_practice, render_practice
 from principle_catalog.exam_coverage import ExamCoverageAudit, load_exam_coverage
@@ -27,6 +28,8 @@ from principle_catalog.catalog import (
 from principle_catalog.models import (
     CardDisplayFacets,
     Catalog,
+    CoverageTierDefinition,
+    PublicProgressProjection,
     Principle,
     PrincipleType,
     PublicProgress,
@@ -57,10 +60,16 @@ _OUTPUT_MARKER_CONTENT = "first-class-architect-principle-catalog:v1\n"
 _BASE_URL = re.compile(r"^https://[A-Za-z0-9.-]+/(?:[A-Za-z0-9._~-]+/)*$")
 _PUBLIC_ASSETS = (
     "styles.css", "catalog.js", "answer-history.js", "study-session.js",
-    "study-navigation.js", "study-ui.js", "practice-ui.js", "research.js", "og.png",
+    "study-navigation.js", "study-ui.js", "practice-ui.js", "research.js", "chapter-home.js",
+    "chapter-legacy.js", "og.png",
 )
 _STEEL_ASSETS = ("steel-app.js", "steel-store.js", "steel-journal.js")
 _TRANSFER_ASSETS = ("history-transfer.js", "history-transfer-ui.js")
+_TIERS = {
+    1: CoverageTierDefinition(1, "core", "骨格"),
+    2: CoverageTierDefinition(2, "standard", "標準"),
+    3: CoverageTierDefinition(3, "advanced", "発展"),
+}
 _TYPE_LABELS = {
     "principle": "原理",
     "rule": "規定",
@@ -132,17 +141,19 @@ def _stylesheet_url(base_url: str) -> str:
     return _versioned_asset_url(base_url, "styles.css")
 
 
-def _page_kinds(catalog: Catalog, item: Principle) -> tuple[str, ...]:
+def _page_kinds(catalog: Catalog | ChapterCatalog, item: Principle) -> tuple[str, ...]:
+    if isinstance(catalog, ChapterCatalog):
+        return ()
     return tuple(
         dict.fromkeys(catalog.audit.kind_for_page(page) for page in item.source.pages)
     )
 
 
-def _source_filter_kinds(catalog: Catalog, item: Principle) -> tuple[str, ...]:
+def _source_filter_kinds(catalog: Catalog | ChapterCatalog, item: Principle) -> tuple[str, ...]:
     return tuple(dict.fromkeys((*item.source.kinds, *_page_kinds(catalog, item))))
 
 
-def _source_label(catalog: Catalog, item: Principle) -> str:
+def _source_label(catalog: Catalog | ChapterCatalog, item: Principle) -> str:
     pages = "・".join(f"P{page}" for page in item.source.pages)
     parts = [f"PDF {pages}"] if pages else []
     if item.source.question_codes:
@@ -246,7 +257,7 @@ def _explanation_search_action(
 </div>""".strip()
 
 
-def _prerequisite_links(catalog: Catalog, item: Principle) -> str:
+def _prerequisite_links(catalog: Catalog | ChapterCatalog, item: Principle) -> str:
     published = {
         candidate.id: candidate for candidate in catalog.principles
         if candidate.editorial_status == "source_checked"
@@ -265,8 +276,22 @@ def _prerequisite_links(catalog: Catalog, item: Principle) -> str:
     )
 
 
+def _question_revision(item: Principle, facets: CardDisplayFacets) -> str:
+    if item.question is None:
+        raise ValueError(f"published principle has no confirmation question: {item.id}")
+    # Numbering/taxonomy/source metadata can change without regrading history.
+    # A changed question, answer, or taught content starts a separate revision.
+    return hashlib.sha256(json.dumps({
+        "prompt": item.question.prompt,
+        "choices": [item.question.choice_a, item.question.choice_b],
+        "correct": item.question.correct,
+        "figure": item.question.figure,
+        "content": [facets.primary.values, facets.secondary.values, facets.tertiary.values],
+    }, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
 def _card(
-    catalog: Catalog,
+    catalog: Catalog | ChapterCatalog,
     item: Principle,
     progress: PublicProgress,
     print_position: int,
@@ -280,22 +305,20 @@ def _card(
 ) -> str:
     if item.question is None:
         raise ValueError(f"published principle has no confirmation question: {item.id}")
-    coverage = catalog_module.coverage_assignment(catalog, item)
-    coverage_tier = catalog.coverage.tiers[coverage.tier]
+    if isinstance(catalog, ChapterCatalog):
+        coverage_tier = _TIERS[catalog.tiers[item.id]]
+        introduction_order = item.order
+    else:
+        coverage = catalog_module.coverage_assignment(catalog, item)
+        coverage_tier = catalog.coverage.tiers[coverage.tier]
+        introduction_order = coverage.introduction_order
     section_id = catalog.taxonomy.assignments[item.id]
     group = next(
         group for group in catalog.taxonomy.groups
         if any(subtopic.id == section_id for subtopic in group.subtopics)
     )
-    # Numbering/taxonomy/source metadata can change without regrading history.
-    # A changed question, answer, or taught content starts a separate revision.
-    revision = hashlib.sha256(json.dumps({
-        "prompt": item.question.prompt,
-        "choices": [item.question.choice_a, item.question.choice_b],
-        "correct": item.question.correct,
-        "figure": item.question.figure,
-        "content": [facets.primary.values, facets.secondary.values, facets.tertiary.values],
-    }, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    section_title = taxonomy_context[-1]
+    revision = _question_revision(item, facets)
     page_kinds = _page_kinds(catalog, item)
     source_kinds = _source_filter_kinds(catalog, item)
     authoritative_search = tuple(
@@ -346,7 +369,7 @@ def _card(
             item.verification.statement_source,
             item.verification.explanation_completeness,
             item.verification.conditions_completeness,
-            str(coverage.tier),
+            str(coverage_tier.tier),
             coverage_tier.slug,
             coverage_tier.label,
         ]
@@ -364,14 +387,14 @@ def _card(
   data-correct-choice="{item.question.correct}"
   data-type="{escape(item.type)}"
   data-section="{escape(section_id)}"
-  data-section-title="{escape(taxonomy_context[-1])}"
+  data-section-title="{escape(section_title)}"
   data-group="{escape(group.id)}"
   data-group-title="{escape(group.title)}"
-  data-introduction-order="{coverage.introduction_order}"
+  data-introduction-order="{introduction_order}"
   data-prerequisites="{escape(' '.join(item.prerequisites))}"
   data-progress="{escape(progress)}"
   data-source-kind="{escape(' '.join(source_kinds))}"
-  data-coverage-tier="{coverage.tier}"
+  data-coverage-tier="{coverage_tier.tier}"
   data-coverage-label="{escape(coverage_tier.label)}"
   data-search="{escape(search_text.casefold())}">
   {legacy_anchors}
@@ -380,7 +403,7 @@ def _card(
       <span class="coverage-badge coverage-{escape(coverage_tier.slug)}">{escape(coverage_tier.label)}</span>
     </div>
     <p class="card-id">{escape(question_reference)}</p>
-    <h3>{escape(taxonomy_context[-1])}</h3>
+    <h3>{escape(section_title)}</h3>
     <button class="favorite-button" type="button" data-favorite-toggle aria-pressed="false" aria-label="お気に入り：{escape(question_reference)}" title="お気に入りに追加" hidden>☆</button>
   </header>
   <div class="practice-question">
@@ -442,7 +465,7 @@ def _card(
 </article>""".strip()
 
 
-def _taxonomy_nav(catalog: Catalog, items: tuple[Principle, ...]) -> str:
+def _taxonomy_nav(catalog: Catalog | ChapterCatalog, items: tuple[Principle, ...]) -> str:
     taxonomy = catalog.taxonomy
     visible_keys = {item.id for item in items}
     links: list[str] = []
@@ -463,13 +486,13 @@ def _taxonomy_nav(catalog: Catalog, items: tuple[Principle, ...]) -> str:
 
 
 def _taxonomy_sections(
-    catalog: Catalog,
+    catalog: Catalog | ChapterCatalog,
     items: tuple[Principle, ...],
     progress: dict[str, PublicProgress],
-    edition: QuestionEdition,
+    edition: QuestionEdition | None,
     legacy_anchor_aliases: dict[str, tuple[str, ...]],
     legacy_search_aliases: dict[str, tuple[str, ...]],
-    research_queries: ResearchQueryRegistry,
+    research_queries: ResearchQueryRegistry | None,
     practice_variants: dict | None = None,
     *,
     practice_reference_only: bool = False,
@@ -491,15 +514,15 @@ def _taxonomy_sections(
                     catalog,
                     item,
                     progress.get(item.id, "unstarted"),
-                    edition.assignments[item.id],
-                    edition.reference(item.id),
-                    legacy_anchor_aliases[item.id],
-                    legacy_search_aliases[item.id],
+                    edition.assignments[item.id] if edition else item.order,
+                    edition.reference(item.id) if edition else f"問{item.order:03d}",
+                    legacy_anchor_aliases.get(item.id, ()),
+                    legacy_search_aliases.get(item.id, ()),
                     display_facets(catalog, item),
                     (group.id, group.title, subtopic.id, subtopic.title),
                     (
                         research_queries.items[item.id].current
-                        if item.id in research_queries.items
+                        if research_queries and item.id in research_queries.items
                         else None
                     ),
                     "".join(
@@ -737,7 +760,7 @@ def _legacy_section_routes(
     return "\n".join(routes)
 
 
-def _source_kind_options(catalog: Catalog, items: tuple[Principle, ...]) -> str:
+def _source_kind_options(catalog: Catalog | ChapterCatalog, items: tuple[Principle, ...]) -> str:
     present = {
         kind
         for item in items
@@ -750,7 +773,7 @@ def _source_kind_options(catalog: Catalog, items: tuple[Principle, ...]) -> str:
         "jis",
         "aij",
         "government_spec",
-        *catalog.audit.page_kinds,
+        *(_SOURCE_KIND_LABELS if isinstance(catalog, ChapterCatalog) else catalog.audit.page_kinds),
     )
     return "".join(
         f'<option value="{escape(kind)}">{escape(_SOURCE_KIND_LABELS.get(kind, kind))}</option>'
@@ -1160,18 +1183,72 @@ def _research_page(
 """
 
 
+def _account_controls(worker: bool) -> tuple[str, str, str]:
+    if not worker:
+        return "", "", ""
+    account = """
+    <div class="steel-account">
+      <div id="steel-login"></div>
+      <button type="button" id="steel-logout" hidden>ログアウト</button>
+      <span id="steel-account-status" role="status" aria-live="polite"></span>
+    </div>"""
+    transfer_controls = """
+      <details id="steel-transfer" hidden>
+        <summary>学習データの引き継ぎ・バックアップ</summary>
+        <div class="history-backup-actions">
+          <button type="button" id="steel-import-device">この端末の記録を引き継ぐ</button>
+          <label>バックアップJSONを選択<input id="steel-import-file" type="file" accept="application/json,.json"></label>
+          <button type="button" id="steel-backup">学習記録をバックアップ</button>
+        </div>
+        <div id="steel-import-preview" aria-live="polite"></div>
+        <button type="button" id="steel-import-apply" hidden>この内容で取り込む</button>
+        <p id="steel-import-status" role="status"></p>
+      </details>"""
+    sync_controls = """
+      <div class="steel-sync">
+        <span id="steel-sync-status" role="status" aria-live="polite"></span>
+        <button type="button" id="steel-retry" hidden>同期を再試行</button>
+      </div>
+      <section id="steel-conflicts" class="steel-conflicts" hidden></section>"""
+    return account, transfer_controls, sync_controls
+
+
 def _page(
     base_url: str,
-    catalog: Catalog,
-    research_queries: ResearchQueryRegistry,
+    catalog: Catalog | ChapterCatalog,
+    research_queries: ResearchQueryRegistry | None = None,
     exam_audit: ExamCoverageAudit | None = None,
     *,
     worker: bool = False,
 ) -> str:
-    projection = load_public_progress()
-    validate_public_progress(catalog, projection)
-
-    published = display_principles(catalog, published_only=True)
+    if isinstance(catalog, ChapterCatalog):
+        chapter_id, title = catalog.id, catalog.title
+        published = catalog.principles
+        projection = PublicProgressProjection({})
+        practice_variants = {}
+        current_edition = None
+        legacy_anchor_aliases, legacy_search_aliases = {}, {}
+        identity_route_notices = legacy_section_routes = ""
+        scheme = f"{chapter_id}-coverage"
+        max_tier = max(catalog.tiers.values())
+        scope_note = ""
+        placeholder = "例：曲げ、せん断"
+    else:
+        chapter_id, title = "steel", "鉄骨構造"
+        published = display_principles(catalog, published_only=True)
+        projection = load_public_progress()
+        validate_public_progress(catalog, projection)
+        practice_variants = load_practice(catalog)
+        current_edition = catalog.question_editions.editions[catalog.question_editions.current]
+        legacy_anchor_aliases, legacy_search_aliases, identity_route_notices = _identity_routes(catalog)
+        legacy_section_routes = _legacy_section_routes(catalog, published)
+        scheme = catalog.coverage.current
+        max_tier = 3
+        scope_note = (
+            f"対象：教材の鉄骨構造（PDF P{catalog.manifest.first_page}-P{catalog.manifest.last_page}）"
+            "＋鋼材・合成構造・耐震設計の関連論点"
+        )
+        placeholder = "例：座屈、アンカーボルト、溶接"
     if not published:
         raise ValueError("no source-checked principles are available for publication")
     type_counts = Counter(item.type for item in published)
@@ -1179,14 +1256,14 @@ def _page(
         projection.items.get(item.id, "unstarted") for item in published
     )
     research_count = sum(
-        item.id in research_queries.items
+        research_queries is not None and item.id in research_queries.items
         and research_queries.items[item.id].has_research_route
         and item.editorial_status != "source_checked"
         for item in catalog.principles
     )
     group_count = len(catalog.taxonomy.groups)
     subtopic_count = sum(len(group.subtopics) for group in catalog.taxonomy.groups)
-    canonical_url = urljoin(base_url, "./")
+    canonical_url = urljoin(base_url, f"chapters/{chapter_id}/")
     og_url = urljoin(base_url, "assets/og.png")
     link_base = "/" if worker else base_url
     stylesheet_url = _stylesheet_url(link_base)
@@ -1203,30 +1280,7 @@ def _page(
             study_script_url, practice_script_url,
         )
     )
-    account = """
-    <div class="steel-account">
-      <div id="steel-login"></div>
-      <button type="button" id="steel-logout" hidden>ログアウト</button>
-      <span id="steel-account-status" role="status" aria-live="polite"></span>
-    </div>""" if worker else ""
-    transfer_controls = """
-      <details id="steel-transfer" hidden>
-        <summary>学習データの引き継ぎ・バックアップ</summary>
-        <div class="history-backup-actions">
-          <button type="button" id="steel-import-device">この端末の記録を引き継ぐ</button>
-          <label>バックアップJSONを選択<input id="steel-import-file" type="file" accept="application/json,.json"></label>
-          <button type="button" id="steel-backup">学習記録をバックアップ</button>
-        </div>
-        <div id="steel-import-preview" aria-live="polite"></div>
-        <button type="button" id="steel-import-apply" hidden>この内容で取り込む</button>
-        <p id="steel-import-status" role="status"></p>
-      </details>""" if worker else ""
-    sync_controls = """
-      <div class="steel-sync">
-        <span id="steel-sync-status" role="status" aria-live="polite"></span>
-        <button type="button" id="steel-retry" hidden>同期を再試行</button>
-      </div>
-      <section id="steel-conflicts" class="steel-conflicts" hidden></section>""" if worker else ""
+    account, transfer_controls, sync_controls = _account_controls(worker)
     history_about = "Googleログイン後、学習記録を非公開のGoogle Sheetsと同期します。" if worker else (
         "履歴はこの端末のブラウザ内だけに保存します。端末間の自動同期はありません。"
         "ブラウザのデータ削除に備えてバックアップしてください。"
@@ -1245,19 +1299,13 @@ def _page(
     )
     status_text = "" if worker else "履歴はこのブラウザに保存します。"
     metrics_label = "学習アカウントの回答状況" if worker else "この端末の回答状況"
-    practice_variants = load_practice(catalog)
-    current_edition = catalog.question_editions.editions[
-        catalog.question_editions.current
-    ]
-    (
-        legacy_anchor_aliases,
-        legacy_search_aliases,
-        identity_route_notices,
-    ) = _identity_routes(catalog)
-    legacy_section_routes = _legacy_section_routes(catalog, published)
-    summary = (
-        f"PDF P{catalog.manifest.first_page}-P{catalog.manifest.last_page}の鉄骨構造を、"
-        "自作2択問題・正解・内容別の三点で整理した原理台帳。"
+    summary = f"{title}を、自作2択問題・正解・内容別の三点で整理した原理台帳。"
+    top_url = urljoin(link_base, "./")
+    small_chapter = len(published) < 10
+    start_label = f"今日の学習（{len(published)}問）" if small_chapter else "今日の10問"
+    tier_options = "".join(
+        f'<option value="{tier}">{label}</option>'
+        for tier, label in enumerate(("骨格", "骨格＋標準", "全層")[:max_tier], start=1)
     )
     stats = json.dumps(
         {
@@ -1267,7 +1315,7 @@ def _page(
             "subtopics": subtopic_count,
             "types": dict(type_counts),
             "progress": dict(progress_counts),
-            "coverage_scheme": catalog.coverage.current,
+            "coverage_scheme": scheme,
         },
         ensure_ascii=False,
         separators=(",", ":"),
@@ -1277,11 +1325,11 @@ def _page(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>鉄骨構造 原理台帳</title>
+  <title>{escape(title)} 原理台帳</title>
   <meta name="description" content="{escape(summary)}">
   <link rel="canonical" href="{escape(canonical_url)}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="鉄骨構造 原理台帳">
+  <meta property="og:title" content="{escape(title)} 原理台帳">
   <meta property="og:description" content="{escape(summary)}">
   <meta property="og:url" content="{escape(canonical_url)}">
   <meta property="og:image" content="{escape(og_url)}">
@@ -1289,14 +1337,15 @@ def _page(
   <link rel="stylesheet" href="{escape(stylesheet_url)}">
   {scripts}
 </head>
-<body class="study-page{' steel-cloud' if worker else ''}">
+<body class="study-page{' steel-cloud' if worker else ''}" data-chapter="{escape(chapter_id)}">
   <a class="skip-link" href="#catalog">原理一覧へ移動</a>
   <header class="site-header">
-    <h1>鉄骨構造 <span>原理台帳</span></h1>{account}
+    <h1>{escape(title)} <span>原理台帳</span></h1>{account}
+    <a class="chapter-back" href="{escape(top_url)}">← チャプター一覧</a>
     <details class="catalog-about">
       <summary>台帳について</summary>
     <p class="lead">2択から結論を選び、<strong>理由・条件</strong>までつなげて理解する。</p>
-    <div class="scope-note">対象：教材の鉄骨構造（PDF P{catalog.manifest.first_page}-P{catalog.manifest.last_page}）＋鋼材・合成構造・耐震設計の関連論点</div>
+    {f'<div class="scope-note">{escape(scope_note)}</div>' if scope_note else ''}
     <div class="hero-stats" aria-label="台帳の収録範囲">
       <div><strong>{len(published)}</strong><span>公開項目</span></div>
       <div><strong>{group_count}</strong><span>大項目</span></div>
@@ -1312,26 +1361,24 @@ def _page(
 
   <main>
     <section id="study-dashboard" class="study-dashboard" aria-labelledby="study-dashboard-title" hidden>
-      <div class="study-dashboard-heading">
-        <h2 id="study-dashboard-title" class="visually-hidden">今日の学習</h2>
+      <h2 id="study-dashboard-title" class="visually-hidden">今日の学習</h2>
+      <div class="study-dashboard-heading"{' hidden' if max_tier == 1 else ''}>
         <label class="select-field">
           <span>学習範囲</span>
           <select id="study-tier">
-            <option value="1">骨格</option>
-            <option value="2">骨格＋標準</option>
-            <option value="3">全層</option>
+            {tier_options}
           </select>
         </label>
       </div>
       <div class="study-actions">
-        <button type="button" class="study-primary" id="study-start">今日の10問</button>
+        <button type="button" class="study-primary" id="study-start">{start_label}</button>
         <button type="button" id="study-resume" hidden>続きから</button>
         <button type="button" id="study-review">今日の復習</button>
         <button type="button" id="study-browse" aria-label="一覧から探す">一覧・検索</button>
       </div>
       <details class="study-progress-summary">
         <summary>成績・小項目の現在地</summary>
-        <p class="study-guide">1日10問を目安に、期限が来た復習を優先し、残りを新規問題から選びます。</p>
+        <p class="study-guide">章ごとに1日最大10問。期限が来た復習を優先し、残りを新規問題から選びます。</p>
         <div id="study-metrics" class="study-metrics" aria-label="{metrics_label}"></div>
         <details id="study-map" class="study-map">
           <summary>小項目ごとの現在地を見る</summary>
@@ -1372,7 +1419,7 @@ def _page(
       </div>
       <label class="search-field">
         <span>キーワード検索</span>
-        <input type="search" id="catalog-search" placeholder="例：座屈、アンカーボルト、溶接" autocomplete="off">
+        <input type="search" id="catalog-search" placeholder="{escape(placeholder)}" autocomplete="off">
       </label>
       <label class="select-field">
         <span>{'回答・復習' if worker else 'この端末の回答・復習'}</span>
@@ -1456,6 +1503,7 @@ def _page(
             <button type="button" id="study-finish">今回の学習を終える</button>
             <button type="button" id="study-open-result" hidden>今回の結果を見る</button>
             <button type="button" id="study-pause">一覧へ戻る</button>
+            <a class="chapter-menu-link" href="{escape(top_url)}">チャプター一覧へ</a>
           </div>
         </details>
       </div>
@@ -1466,7 +1514,7 @@ def _page(
     </div>
     <button type="button" id="study-return" class="study-return" hidden>元の問題へ戻る</button>
     <div id="catalog" class="catalog" data-catalog-root
-      data-coverage-scheme="{escape(catalog.coverage.current)}">
+      data-coverage-scheme="{escape(scheme)}">
       <div id="study-card-list" class="study-card-list" hidden></div>
       {_taxonomy_sections(
           catalog,
@@ -1485,7 +1533,7 @@ def _page(
 
   <footer class="site-footer">
     <p>2択問題は台帳の内容から作成した自作です。原典の問題文・図版・PDFは掲載していません。</p>
-    <p>{history_storage} / 導入層版：{escape(catalog.coverage.current)}</p>
+    <p>{history_storage} / 導入層版：{escape(scheme)}</p>
   </footer>
   <template id="understanding-note-editor">
     <form class="understanding-note">
@@ -1499,6 +1547,69 @@ def _page(
     </form>
   </template>
   <script type="application/json" id="catalog-stats">{stats}</script>
+</body>
+</html>
+"""
+
+
+def _chapter_home(
+    base_url: str,
+    chapters: list[tuple[str, str, Catalog | ChapterCatalog, tuple[Principle, ...]]],
+    *,
+    worker: bool,
+) -> str:
+    link_base = "/" if worker else base_url
+    account, transfer_controls, sync_controls = _account_controls(worker)
+    script = _versioned_asset_url(link_base, "steel-app.js" if worker else "chapter-home.js")
+    legacy_url = _versioned_asset_url(link_base, "chapter-legacy.js")
+    cards = []
+    index = {}
+    for chapter_id, title, catalog, items in chapters:
+        href = escape(urljoin(link_base, f"chapters/{chapter_id}/"))
+        cards.append(f"""
+        <li>
+          <a class="chapter-card" href="{href}" data-chapter-link="{chapter_id}">
+            <h2>{escape(title)}</h2>
+            <span class="chapter-arrow" aria-hidden="true">→</span>
+            <p data-chapter-count>全{len(items)}問</p>
+            <div class="chapter-progress" data-chapter-progress hidden>
+              <p>着手 <strong data-chapter-started></strong> / {len(items)}問</p>
+              <p>今日の復習 <strong data-chapter-review></strong>問</p>
+              <progress max="{len(items)}" value="0" aria-label="着手した問題数"></progress>
+            </div>
+          </a>
+        </li>""")
+        index[chapter_id] = [
+            {"itemId": item.id, "revision": _question_revision(item, display_facets(catalog, item))}
+            for item in items
+        ]
+    catalog_data = json.dumps(index, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return f"""<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>構造の学習 | 一級建築士</title>
+  <meta name="description" content="一級建築士の構造をチャプター別の2択問題で学ぶ。">
+  <link rel="canonical" href="{escape(base_url)}">
+  <link rel="stylesheet" href="{escape(_stylesheet_url(link_base))}">
+  <script src="{escape(legacy_url)}" defer></script>
+  <script type="module" src="{escape(script)}"></script>
+</head>
+<body class="study-page chapter-home{' steel-cloud' if worker else ''}">
+  <a class="skip-link" href="#chapter-list">チャプター一覧へ移動</a>
+  <header class="site-header">
+    <h1>構造の学習</h1>{account}
+  </header>
+  <main>
+    <p id="chapter-progress-status" role="status"></p>
+    <ul class="chapter-list" id="chapter-list" aria-label="構造のチャプター">
+      {"".join(cards)}
+    </ul>
+    {sync_controls}
+    {transfer_controls}
+  </main>
+  <script type="application/json" id="chapter-items">{catalog_data}</script>
 </body>
 </html>
 """
@@ -1520,11 +1631,13 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
     if worker and urlsplit(base_url).path != "/":
         raise ValueError("Workers base URL must be an HTTPS origin followed by /")
     catalog = load_catalog()
+    chapters = load_chapters(catalog.taxonomy.display_schema)
     exam_audit = load_exam_coverage(catalog)
     research_queries = load_research_queries(catalog)
     research_questions = load_research_questions(catalog)
     research_coverage = load_research_coverage(catalog, research_questions)
-    published_count = sum(
+    additional_count = sum(len(chapter.principles) for chapter in chapters)
+    published_count = additional_count + sum(
         item.editorial_status == "source_checked" for item in catalog.principles
     )
     output = output.resolve()
@@ -1535,7 +1648,20 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
         research = temp / "research"
         assets.mkdir(parents=True)
         research.mkdir(parents=True)
-        root_page = _page(base_url, catalog, research_queries, exam_audit, worker=worker)
+        index_chapters = [
+            ("steel", "鉄骨構造", catalog, display_principles(catalog, published_only=True)),
+            *((chapter.id, chapter.title, chapter, chapter.principles) for chapter in chapters),
+        ]
+        chapter_pages = {"chapters/steel/index.html": _page(
+            base_url, catalog, research_queries, exam_audit, worker=worker,
+        )}
+        for chapter in chapters:
+            chapter_pages[f"chapters/{chapter.id}/index.html"] = _page(base_url, chapter, worker=worker)
+        for name, html in chapter_pages.items():
+            page_path = temp / name
+            page_path.parent.mkdir(parents=True)
+            page_path.write_text(html, encoding="utf-8")
+        root_page = _chapter_home(base_url, index_chapters, worker=worker)
         (temp / "index.html").write_text(root_page, encoding="utf-8")
         (temp / "404.html").write_text(root_page, encoding="utf-8")
         (research / "index.html").write_text(
@@ -1569,7 +1695,7 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
                 (assets / asset).write_text(_asset_text(asset), encoding="utf-8")
             (temp / ".assetsignore").write_text(f"/{_OUTPUT_MARKER}\n", encoding="utf-8")
             allowed = {
-                "index.html", "404.html", "research/index.html",
+                "index.html", "404.html", "research/index.html", *chapter_pages,
                 "history-transfer/index.html", ".assetsignore", _OUTPUT_MARKER,
                 *(f"assets/{asset}" for asset in (*_PUBLIC_ASSETS, *_STEEL_ASSETS, *_TRANSFER_ASSETS)),
             }
@@ -1580,4 +1706,4 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
             (temp / ".nojekyll").write_text("", encoding="utf-8")
         _prepare_output(output)
         shutil.move(str(temp), str(output))
-    return published_count, len(catalog.principles)
+    return published_count, len(catalog.principles) + additional_count

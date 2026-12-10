@@ -1,4 +1,5 @@
 import re
+from pathlib import Path
 
 import pytest
 
@@ -9,23 +10,29 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     pages = tmp_path / "pages"
     worker = tmp_path / "worker"
     site.build_site(pages, "https://example.invalid/first-class-architect/")
-    assert site.build_site(worker, "https://worker.example.invalid/", worker=True) == (311, 311)
+    assert site.build_site(worker, "https://worker.example.invalid/", worker=True) == (312, 312)
 
-    html = (worker / "index.html").read_text()
-    assert '<link rel="canonical" href="https://worker.example.invalid/">' in html
+    top = (worker / "index.html").read_text()
+    html = (worker / "chapters/steel/index.html").read_text()
+    assert '<link rel="canonical" href="https://worker.example.invalid/">' in top
+    assert '<link rel="canonical" href="https://worker.example.invalid/chapters/steel/">' in html
+    assert 'href="/chapters/rc/"' in top
     assert '<meta property="og:image" content="https://worker.example.invalid/assets/og.png">' in html
     assert 'src="/assets/steel-app.js"' in html
+    assert 'id="steel-login"' in top
     assert 'id="steel-login"' in html
     assert 'id="steel-import-file"' in html
     assert html.count("追加資料：") == 6
     assert "data-practice-choice" not in html
-    assert (worker / "404.html").read_text() == html
+    assert (worker / "404.html").read_text() == top
     assert 'href="/#structure.steel.fire-strength-fireproofing"' in (worker / "research/index.html").read_text()
 
     pattern = r'data-study-id="([^"]+)"\s+data-question-revision="([^"]+)"'
-    assert re.findall(pattern, html) == re.findall(pattern, (pages / "index.html").read_text())
+    assert re.findall(pattern, html) == re.findall(pattern, (pages / "chapters/steel/index.html").read_text())
     assert {file.relative_to(worker).as_posix() for file in worker.rglob("*") if file.is_file()} == {
         "index.html", "404.html", "research/index.html", ".assetsignore",
+        "chapters/steel/index.html", "chapters/rc/index.html",
+        "assets/chapter-legacy.js", "assets/chapter-home.js",
         ".principle-catalog-output", "assets/answer-history.js", "assets/catalog.js",
         "assets/study-session.js", "assets/study-navigation.js", "assets/study-ui.js",
         "assets/practice-ui.js", "assets/research.js",
@@ -45,7 +52,8 @@ def test_pages_can_opt_into_transfer_without_changing_the_catalog(tmp_path):
     url = "https://example.invalid/first-class-architect/"
     site.build_site(old, url)
     site.build_site(preview, url, include_history_transfer=True)
-    assert (old / "index.html").read_bytes() == (preview / "index.html").read_bytes()
+    for name in ("index.html", "chapters/steel/index.html", "chapters/rc/index.html"):
+        assert (old / name).read_bytes() == (preview / name).read_bytes()
     assert 'src="../assets/history-transfer-ui.js"' in (preview / "history-transfer/index.html").read_text()
 
 
@@ -57,3 +65,25 @@ def test_worker_build_rejects_provisional_research_before_replacing_assets(tmp_p
         site.build_site(output, "https://worker.example.invalid/", worker=True)
 
     assert not output.exists()
+
+
+def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkeypatch):
+    directory = tmp_path / "data"
+    directory.mkdir()
+    example = Path("data/principles/chapters/rc.yaml").read_text()
+    (directory / "rc.yaml").write_text(example)
+    (directory / "example.yaml").write_text(
+        example.replace("id: rc\n", "id: example\n").replace("鉄筋コンクリート構造（RC造）", "追加章")
+    )
+    load_chapters = site.load_chapters
+    monkeypatch.setattr(site, "load_chapters", lambda schema: load_chapters(schema, directory))
+    output = tmp_path / "worker"
+    site.build_site(output, "https://worker.example.invalid/", worker=True)
+    top = (output / "index.html").read_text()
+    chapter = (output / "chapters/example/index.html").read_text()
+    assert 'href="/chapters/example/"' in top
+    assert '"itemId":"structure.example.beam-flexure-shear"' in top
+    assert chapter.count('class="principle-card"') == 1
+    assert 'data-study-id="structure.example.beam-flexure-shear"' in chapter
+    assert 'data-chapter="example"' in chapter
+    assert "今日の学習（1問）" in chapter

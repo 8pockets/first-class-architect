@@ -10,6 +10,9 @@
   if (!catalog || !engine || !history || !routes || !dashboard) return;
   const $ = (id) => document.getElementById(id);
   const tier = $("study-tier");
+  const maxTier = Number(tier.options[tier.options.length - 1].value);
+  const chapter = document.body.dataset.chapter ?? "steel";
+  const startButton = $("study-start");
   const status = $("study-status");
   const bar = $("study-session");
   const title = $("study-session-title");
@@ -34,6 +37,7 @@
     tier: Number(card.dataset.coverageTier), order: Number(card.dataset.introductionOrder),
     group: card.dataset.group, section: card.dataset.section,
   }));
+  const smallChapter = items.length < engine.MAX_ITEMS;
   const byId = new Map(catalog.cards.map((card) => [card.dataset.studyId, card]));
   let store = null;
   let state = null;
@@ -239,7 +243,14 @@
   }
   const refreshDashboard = () => {
     const events = catalog.readEvents();
-    const totals = engine.summarizeProgress({ items, events, day: localDay() });
+    const day = localDay();
+    const totals = engine.summarizeProgress({ items, events, day });
+    if (smallChapter && (!cloud || cloud.signedIn)) {
+      const available = engine.selectItems({ items, events, tier: Number(tier.value), day }).length;
+      startButton.textContent = available ? `今日の学習（${available}問）` : "今日の学習";
+    } else if (smallChapter) {
+      startButton.textContent = `今日の学習（最大${items.length}問）`;
+    }
     const metrics = $("study-metrics");
     const cells = [
       [totals.unanswered, "未回答"], [totals.review, "要復習（重点を含む）"],
@@ -288,7 +299,7 @@
     const currentTier = Number(tier.value);
     const layerComplete = items.filter((item) => item.tier <= currentTier)
       .every((item) => !history.summarize(events, item.itemId, item.revision).unanswered);
-    suggestion.hidden = currentTier >= 3 || !layerComplete;
+    suggestion.hidden = currentTier >= maxTier || !layerComplete;
     suggestion.textContent = currentTier === 1 ? "骨格を一周しました。標準へ進む" : "標準まで一周しました。発展へ進む";
   };
   function start(mode) {
@@ -296,7 +307,7 @@
     const chosen = engine.selectItems({ items, events: catalog.readEvents(), tier: Number(tier.value), mode, day: localDay() });
     if (!chosen.length) {
       message(mode === "review" ? "この範囲で今日できる復習はありません。同日の練習は一覧からできます。" :
-        "今日の10問で出せる問題はありません。期限が来た問題は「今日の復習」から追加できます。");
+        `${smallChapter ? "今日の学習" : "今日の10問"}で出せる問題はありません。期限が来た問題は「今日の復習」から追加できます。`);
       refreshDashboard();
       return;
     }
@@ -307,7 +318,8 @@
   }
   function loadSession() {
     const stored = store.read();
-    if (cloud) tier.value = cloud.storage.getItem(cloud.tierKey) ?? String(stored?.tier ?? 1);
+    const savedTier = cloud?.storage.getItem(cloud.tierKey);
+    tier.value = String(Math.min(maxTier, Number(savedTier ?? stored?.tier ?? 1)));
     if (stored) {
       const reconciled = engine.reconcileSession(stored, items);
       state = reconciled;
@@ -321,7 +333,6 @@
         }
       }
       state = normalizePosition(state);
-      if (!cloud) tier.value = String(state.tier);
       if (!cloud?.hasSessionConflict && JSON.stringify(state) !== JSON.stringify(stored)) {
         persist();
         if (!unsaved) message(JSON.stringify(reconciled) !== JSON.stringify(stored)
@@ -348,7 +359,7 @@
   }
   dashboard.hidden = false;
   try {
-    store = engine.createStore({ storage: cloud?.storage ?? window.localStorage });
+    store = engine.createStore({ storage: cloud?.storage ?? window.localStorage, chapter });
     loadSession();
   } catch (error) {
     blocked = true;
@@ -372,7 +383,7 @@
         message(error.message, true);
       });
     } else {
-      if (state) tier.value = String(state.tier);
+      if (state) tier.value = String(Math.min(maxTier, state.tier));
       resumeSession();
     }
   }));

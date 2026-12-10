@@ -361,7 +361,7 @@ def test_build_publishes_only_source_checked_entries(tmp_path: Path) -> None:
         "https://8pockets.github.io/first-class-architect/",
     )
     catalog = load_catalog()
-    html = (output / "index.html").read_text(encoding="utf-8")
+    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
 
     expected_published = [
         item for item in catalog.principles if item.editorial_status == "source_checked"
@@ -369,8 +369,9 @@ def test_build_publishes_only_source_checked_entries(tmp_path: Path) -> None:
     unpublished = [
         item for item in catalog.principles if item.editorial_status != "source_checked"
     ]
-    assert published == len(expected_published)
-    assert planned == len(catalog.principles)
+    assert published == len(expected_published) + 1
+    assert planned == len(catalog.principles) + 1
+    published = len(expected_published)
     assert html.count('class="principle-card"') == published
     assert html.count("確認問題（自作・2択）") == published
     assert html.count('class="binary-choices"') == published
@@ -398,7 +399,7 @@ def test_build_embeds_each_current_edition_reference_in_its_question_card(
     output = tmp_path / "site"
     build_site(output, "https://8pockets.github.io/first-class-architect/")
     catalog = load_catalog()
-    html = (output / "index.html").read_text(encoding="utf-8")
+    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
     published = list(display_principles(catalog, published_only=True))
     current = catalog.question_editions.editions[catalog.question_editions.current]
     expected_labels = [current.reference(item.id) for item in published]
@@ -428,7 +429,7 @@ def test_learning_pages_allow_zoom_for_readability(
     expected = (
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
     )
-    pages = [output / "index.html", output / "404.html"]
+    pages = [output / name for name in ("index.html", "404.html", "chapters/steel/index.html", "chapters/rc/index.html")]
     for page in pages:
         html = page.read_text(encoding="utf-8")
         assert html.count('name="viewport"') == 1
@@ -460,7 +461,7 @@ def test_build_places_each_question_before_its_three_point_answer_and_searches_i
 ) -> None:
     output = tmp_path / "site"
     build_site(output, "https://8pockets.github.io/first-class-architect/")
-    html = (output / "index.html").read_text(encoding="utf-8")
+    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
     catalog = load_catalog()
     published = display_principles(catalog, published_only=True)
 
@@ -541,7 +542,7 @@ def test_build_places_each_question_before_its_three_point_answer_and_searches_i
 def test_confirmed_choices_are_buttons_that_control_their_answer(tmp_path: Path) -> None:
     output = tmp_path / "site"
     build_site(output, "https://8pockets.github.io/first-class-architect/")
-    html = (output / "index.html").read_text(encoding="utf-8")
+    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
     catalog = load_catalog()
     published = display_principles(catalog, published_only=True)
 
@@ -613,7 +614,7 @@ def test_confirmed_choice_buttons_preserve_screen_and_print_design(
 def test_build_is_public_read_only_and_privacy_bounded(tmp_path: Path) -> None:
     output = tmp_path / "site"
     build_site(output, "https://8pockets.github.io/first-class-architect/")
-    html = (output / "index.html").read_text(encoding="utf-8")
+    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
     script = (output / "assets/catalog.js").read_text(encoding="utf-8")
     css = (output / "assets/styles.css").read_text(encoding="utf-8")
 
@@ -644,7 +645,7 @@ def test_answer_disclosure_is_closed_by_default_and_accessible_on_screen(
 ) -> None:
     output = tmp_path / "site"
     build_site(output, "https://8pockets.github.io/first-class-architect/")
-    html = (output / "index.html").read_text(encoding="utf-8")
+    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
     css = (output / "assets/styles.css").read_text(encoding="utf-8")
 
     published_count = len(display_principles(load_catalog(), published_only=True))
@@ -699,7 +700,7 @@ def test_controls_expose_one_accessible_visible_answer_bulk_toggle(
 ) -> None:
     output = tmp_path / "site"
     build_site(output, "https://8pockets.github.io/first-class-architect/")
-    html = (output / "index.html").read_text(encoding="utf-8")
+    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
     css = (output / "assets/styles.css").read_text(encoding="utf-8")
 
     opening = (
@@ -798,7 +799,7 @@ def test_nested_404_uses_repository_absolute_asset_urls(tmp_path: Path) -> None:
     html = (output / "404.html").read_text(encoding="utf-8")
 
     assert f'{base_url}assets/styles.css' in html
-    assert f'{base_url}assets/catalog.js' in html
+    assert f'{base_url}assets/chapter-legacy.js' in html
 
 
 def test_public_projection_fails_closed_for_unknown_local_status() -> None:

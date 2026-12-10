@@ -1,0 +1,28 @@
+version: 1
+id: rc
+title: 鉄筋コンクリート構造（RC造）
+order: 20
+sections:
+  - id: beams
+    title: 梁の設計
+    principles:
+      - id: beam-flexure-shear
+        type: principle
+        tier: 1
+        principle: 梁の曲げ降伏とせん断破壊の順序
+        question:
+          prompt: あるRC梁の荷重を同じ載荷条件で徐々に増やす。曲げ降伏に達する荷重を1.0としたとき、せん断耐力に達する荷重は0.8と見積もられた。この二つの限界について、正しい結論はどちらか。
+          choices:
+            A: せん断破壊が曲げ降伏より先に生じる
+            B: 曲げ降伏がせん断破壊より先に生じる
+          correct: A
+        conclusion: せん断耐力に達する荷重が小さいので、せん断破壊が先行する。
+        reason: 荷重を増やすと、曲げ降伏に必要な1.0に達する前に、0.8でせん断力がせん断耐力に達する。曲げ降伏後の変形を確保するには、その段階で生じるせん断力に対して十分なせん断耐力が要る。
+        conditions:
+          - 同じ載荷条件の下で、曲げ降伏とせん断耐力の各限界に達する荷重を比較する。
+          - ここで比較する限界は曲げ降伏とせん断耐力の二つ。
+        sources:
+          - kind: study_material
+            title: 2026 構造・文章問題 / 鉄筋コンクリート構造
+            locator: PDF P224（問題コード 27264・24113）
+            supports: [statement, explanation, conditions]

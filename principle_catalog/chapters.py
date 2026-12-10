@@ -1,0 +1,129 @@
+"""Load source-checked chapters that use the shared study card format."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import cast
+
+from principle_catalog import catalog as validation
+from principle_catalog.models import (
+    ContentVerification,
+    CoverageTier,
+    DisplaySchema,
+    Principle,
+    PrincipleType,
+    SourceRef,
+    TaxonomyGroup,
+    TaxonomyProjection,
+    TaxonomySubtopic,
+)
+
+CHAPTERS_PATH = Path("data/principles/chapters")
+_CHAPTER_ID = re.compile(r"[a-z][a-z0-9-]{0,39}")
+_SLUG = re.compile(r"[a-z][a-z0-9-]{0,79}")
+
+
+@dataclass(frozen=True)
+class ChapterCatalog:
+    id: str
+    title: str
+    order: int
+    principles: tuple[Principle, ...]
+    taxonomy: TaxonomyProjection
+    tiers: dict[str, CoverageTier]
+
+
+def _slug(value: object, path: Path, label: str, pattern: re.Pattern = _SLUG) -> str:
+    slug = validation._str(value, path, label)
+    if not pattern.fullmatch(slug):
+        validation._fail(path, f"{label} must be a lowercase slug")
+    return slug
+
+
+def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
+    record = validation._load_yaml(path)
+    validation._exact_keys(record, {"version", "id", "title", "order", "sections"}, path, "chapter")
+    if validation._int(record["version"], path, "version") != 1:
+        validation._fail(path, "version must be 1")
+    chapter_id = _slug(record["id"], path, "id", _CHAPTER_ID)
+    if chapter_id == "steel" or path.stem != chapter_id:
+        validation._fail(path, "chapter ID must match the filename and be distinct from steel")
+    title = validation._str(record["title"], path, "title")
+    order = validation._int(record["order"], path, "order")
+    if order < 1:
+        validation._fail(path, "order must be positive")
+
+    group_id = f"{chapter_id}.topics"
+    principles: list[Principle] = []
+    assignments: dict[str, str] = {}
+    tiers: dict[str, CoverageTier] = {}
+    sections: dict[str, TaxonomySubtopic] = {}
+    for position, raw in enumerate(validation._list(record["sections"], path, "sections"), 1):
+        section = validation._mapping(raw, path, f"section {position}")
+        validation._exact_keys(section, {"id", "title", "principles"}, path, "section")
+        section_id = f"{chapter_id}.{_slug(section['id'], path, 'section.id')}"
+        if section_id in sections:
+            validation._fail(path, f"duplicate section {section_id}")
+        section_title = validation._str(section["title"], path, "section.title")
+        sections[section_id] = TaxonomySubtopic(section_id, section_title, position)
+        records = validation._list(section["principles"], path, f"{section_id}.principles")
+        if not records:
+            validation._fail(path, f"{section_id} must contain at least one question")
+        for raw_item in records:
+            item = validation._mapping(raw_item, path, "principle")
+            item_id = f"structure.{chapter_id}.{_slug(item.get('id'), path, 'principle.id')}"
+            if item_id in assignments:
+                validation._fail(path, f"duplicate question {item_id}")
+            item_type = validation._str(item.get("type"), path, f"{item_id}.type")
+            if item_type not in {"principle", "rule", "identification"}:
+                validation._fail(path, f"{item_id}: unsupported principle type")
+            keys = {"id", "type", "tier", "principle", "question", "conclusion", "reason", "conditions", "sources"}
+            if item_type != "principle":
+                keys.add("display_content")
+            validation._exact_keys(item, keys, path, item_id)
+            tier = validation._int(item["tier"], path, f"{item_id}.tier")
+            if tier not in (1, 2, 3):
+                validation._fail(path, f"{item_id}.tier must be 1, 2, or 3")
+            conditions = validation._string_list(item["conditions"], path, f"{item_id}.conditions")
+            if not conditions:
+                validation._fail(path, f"{item_id}.conditions must not be empty")
+            sources = validation._load_authoritative_sources(item["sources"], path, f"{item_id}.sources")
+            if {claim for source in sources for claim in source.supports} != {"statement", "explanation", "conditions"}:
+                validation._fail(path, f"{item_id} must cite sources for its statement, explanation, and conditions")
+            principles.append(Principle(
+                id=item_id,
+                section_id=section_id,
+                section_title=section_title,
+                section_order=position,
+                order=len(principles) + 1,
+                type=cast(PrincipleType, item_type),
+                principle=validation._str(item["principle"], path, f"{item_id}.principle"),
+                question=validation._load_binary_question(item["question"], path, item_id),
+                conclusion=validation._str(item["conclusion"], path, f"{item_id}.conclusion"),
+                reason=validation._str(item["reason"], path, f"{item_id}.reason"),
+                conditions=conditions,
+                source=SourceRef((), (), sources),
+                prerequisites=(),
+                editorial_status="source_checked",
+                code=item_id,
+                display_content=validation._load_display_content(
+                    item["display_content"], item_type, path, f"{item_id}.display_content",
+                ) if "display_content" in item else None,
+                verification=ContentVerification("verified", "complete", "complete"),
+            ))
+            assignments[item_id] = section_id
+            tiers[item_id] = cast(CoverageTier, tier)
+    used_tiers = set(tiers.values())
+    if not used_tiers or used_tiers != set(range(1, max(used_tiers) + 1)):
+        validation._fail(path, "chapter must have questions in each tier from 1 to its highest tier")
+    taxonomy = TaxonomyProjection(
+        schema, (TaxonomyGroup(group_id, title, 1, tuple(sections.values())),), assignments,
+    )
+    return ChapterCatalog(chapter_id, title, order, tuple(principles), taxonomy, tiers)
+
+
+def load_chapters(schema: DisplaySchema, directory: Path = CHAPTERS_PATH) -> tuple[ChapterCatalog, ...]:
+    chapters = [_load_chapter(path, schema) for path in sorted(directory.glob("*.yaml"))]
+    return tuple(sorted(chapters, key=lambda chapter: (chapter.order, chapter.id)))
