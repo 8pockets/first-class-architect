@@ -16,7 +16,7 @@
 次回: 原因から自動的に決まる一件
 ```
 
-`次回` は学習者が自由記述しない。原因ごとの対応表からCodexが決め、[再開キュー](https://github.com/8pockets/first-class-architect/issues/8)へ入れる。実施日は[間隔再テスト](https://github.com/8pockets/first-class-architect/issues/7)の規則で決める。
+Codexが原因ごとの対応表から `次回` を決め、再開キューへ入れる。実施日は間隔再テストの規則に従う。 [再開キュー](./sustainable-study-operation.md#再開キュー) · [パイロットの間隔再テスト](./spaced-review.md)
 
 ## 記録する場合
 
@@ -113,7 +113,7 @@
 
 ## 保存境界
 
-GitHubへ置くのは、この分類規則と意思決定だけとする。実際の誤答記録は個人の学習履歴であり、教材の問題文・解説を複製せず、Codexがローカルの学習状態として管理する。ChatGPTの会話履歴は作業面であり、誤答記録の正本にはしない。
+GitHubへ置くのは、この分類規則と意思決定だけとする。パイロットで作った誤答記録は、教材の問題文や解説を複製せず、Codexが個人の学習状態としてローカルに保存する。会話は学習対話と結果入力に使う。 [学習状態の保存先](./morning-study-set-automation.md#保存境界)
 
 実際の保存形式、学習項目とのID連携、毎朝の再開キューへの自動投入は、[毎朝の学習セットとTODOを自動準備する](https://github.com/8pockets/first-class-architect/issues/13) で実装する。
 
