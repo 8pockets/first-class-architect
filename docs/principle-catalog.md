@@ -1,6 +1,15 @@
 # チャプターと問題の作成・公開
 
-構造の原理台帳は、Git上のYAMLから本番の問題・解説・出典を生成する。鉄骨構造は `data/principles/steel/`、RC造など追加チャプターは `data/principles/chapters/` に置く。教材の版と参照位置は [教材と参照範囲](./materials.md)、学習画面の仕様は [学習サイトの使い方](./study-site.md) を参照する。
+構造の原理台帳は、Git上のYAMLから本番の問題・解説・出典を生成する。鉄骨構造は `data/principles/steel/`、RC造など追加チャプターは `data/principles/chapters/` に置く。出題画面と学習記録の仕様はサイトのガイドを参照する。 [学習サイトの使い方](./study-site.md)
+
+## 教材と参照範囲
+
+主教材は `2026_構造_文章問題.pdf`（全509ページ）。教材本体はリポジトリ外で管理する。以下のページ番号はPDF上のページを指す。教材の版は台帳にあるSHA-256で照合する。 [教材の識別情報](../data/principles/steel/manifest.yaml)
+
+| チャプター | 参照範囲 |
+| --- | --- |
+| 鉄骨構造 | P158〜215。P158の章扉、P159〜175の本試験知識表、P176〜211の解説、P212〜215の演習解説を含む。補完問題では公式試験や教材の関連章も参照する。 [鉄骨の公式出題照合](./research/steel-official-exam-coverage.md) |
+| RC造 | 最初の一問は梁の曲げ降伏とせん断破壊の順序。P224の問題コード27264・24113を参照した。 [RC造の問題データ](../data/principles/chapters/rc.yaml) |
 
 ## 作問と出典確認
 
@@ -47,9 +56,9 @@
 
 印刷時の通し番号は表示順に付く。版付きの参照番号は絞り込み後も引き継ぐ。問題文・選択肢・正解・図・学習内容に変更があれば改訂が作られ、保存済みの旧版の履歴は当時の状態で残る。
 
-- [鉄骨の監査・分類・版情報の改訂記録](./steel-catalog-release-2026-10.md)
 - [鉄骨関連の公式出題照合と保守方法](./research/steel-official-exam-coverage.md)
-- [2026年10月までの旧契約と監査の詳細](https://github.com/8pockets/first-class-architect/blob/4b7a59d704eeda81093e886ef0998c8b77828a2b/docs/principle-catalog.md)
+- [既存169問の根拠確認](./research/steel-source-completion-2026-10.md) · [本試験知識表14項目の確認記録](https://github.com/8pockets/first-class-architect/blob/f826fe2e0942f39f82e6e600698d0db2a53c807e/docs/research/steel-source-completion-00-2026-10.md)
+- [2026年10月の鉄骨の分類・公開版・監査の記録](https://github.com/8pockets/first-class-architect/blob/f826fe2e0942f39f82e6e600698d0db2a53c807e/docs/steel-catalog-release-2026-10.md)
 
 ## ローカルで検証して公開する
 
@@ -60,6 +69,6 @@ uv run --locked python -m pytest
 uv run --locked python -m principle_catalog build --target workers --base-url https://architect-study.8pockets.workers.dev/
 ```
 
-`validate` で形式、識別子、出典欄などを照合する。技術的な正答と成立条件は資料に戻って確認する。チャプターを追加したら、モックでTOPの表示、チャプターへの移動、回答・保存、別チャプターとの途中セットの再開を確認する。発行済みの鉄骨の台帳はCIが以前の版とも照合する。 [ローカル検証](./setup.md#ローカルのモック検証) · [本番配布](./cutover.md#本番運用) · [CIの検証項目](../.github/workflows/ci.yml)
+`validate` で形式、識別子、出典欄などを照合する。技術的な正答と成立条件は資料に戻って確認する。チャプターを追加したら、モックでTOPの表示、チャプターへの移動、回答・保存、別チャプターとの途中セットの再開を確認する。発行済みの鉄骨の台帳はCIが以前の版とも照合する。 [ローカル検証](./setup.md#ローカルのモック検証) · [本番運用](./setup.md#本番運用) · [CIの検証項目](../.github/workflows/ci.yml)
 
-`study-brief`、`sync-study-items`、`new-study-candidates` は鉄骨のローカルパイロット用。`sync-progress` はその学習状態を「未学習」「学習中」「復習中」「14日保持」の公開用区分に投影し、既定では `data/public_progress.yaml` に出力する。サイトの個人の学習記録はログイン後に同期する。 [パイロットの保存先](./morning-study-set-automation.md#保存境界) · [公開用の状態ファイル](../data/public_progress.yaml) · [サイトの同期とバックアップ](./study-site.md#同期とバックアップ)
+鉄骨パイロットで使ったローカルCLIと記録形式は当時の仕様に記録している。 [パイロットの自動準備と保存先](https://github.com/8pockets/first-class-architect/blob/f826fe2e0942f39f82e6e600698d0db2a53c807e/docs/morning-study-set-automation.md)
