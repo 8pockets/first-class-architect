@@ -1,6 +1,6 @@
-# ローカル検証と本番セットアップ
+# ローカル検証と本番運用
 
-普段の検証にはローカルのモックを使う。本番 Worker `architect-study` は `main` のCIから配信する。 [本番運用と切り戻し](./cutover.md)
+検証はローカルのモックで行う。本番はCloudflare Workersの `architect-study` で、同じオリジンから学習サイトとAPIを配信する。 [本番サイト](https://architect-study.8pockets.workers.dev/)
 
 ## ローカルのモック検証
 
@@ -28,18 +28,46 @@ uv run --locked python -m principle_catalog build --output tmp/pages-root/first-
 uv run --locked python -m http.server 8766 --bind 127.0.0.1 --directory tmp/pages-root
 ```
 
-## 非公開ブックとサービスアカウント
+## 本番運用
+
+1. [ローカルのモック検証](#ローカルのモック検証) を行い、PRの `validate` が成功してから `main` へマージする。アプリを生成する教材YAMLの変更では、問題ID・版と出典も確認する。 [チャプターと問題の作成・公開](./principle-catalog.md)
+2. マージコミットの `Validate principle catalog` で、`validate` と `deploy-production` の成功を確認する。CIは同じコミットの静的ファイルとWorkerを配信し、`--keep-vars` でCloudflare側の設定を保持する。配信開始時に `main` の最新コミットを確認する。 [GitHub Actions](https://github.com/8pockets/first-class-architect/actions) · [CIの本番設定](#github-actionsの本番設定)
+3. 配信されたサイトでTOP、各チャプター、鉄骨の旧固定リンクを開く。ヘルスAPI `/api/v1/health` が `200`、未ログインの `/api/v1/steel/state` が `401` を確認する。配信履歴ではCIログのWorker version IDを照合できる。
+4. 本人として認証後の状態を照合する場合は、GoogleでログインしてTOPの進捗、チャプターの「続きから」、同期状態を確認する。障害調査では `npm exec -- wrangler tail --env production` またはCloudflareのログから、発生時刻・HTTP状態・request ID・versionを照合する。 [学習画面の仕様](./study-site.md) · [Wranglerのログ](https://developers.cloudflare.com/workers/wrangler/commands/workers/#tail)
+
+## 本番セットアップ
+
+### 非公開ブックとサービスアカウント
 
 1. Google Cloudの本番プロジェクト `architect-study-production` でGoogle Sheets APIを有効にする。本番用サービスアカウントの資格情報はリポジトリ外に保管する。 [APIの有効化](https://developers.google.com/workspace/guides/enable-apis) · [サービスアカウント鍵の管理](https://docs.cloud.google.com/iam/docs/keys-create-delete)
 2. 統合済みの **Architect Study Learning (production)** を「制限付き」で共有し、本番サービスアカウントを編集者にする。ブックのURLからIDを控え、`CATALOG_SPREADSHEET_ID` と `LEARNING_SPREADSHEET_ID` に同じ値を指定する。 [Driveの共有設定](https://support.google.com/drive/answer/2494822)
-3. `npm run sheets:plan` で固定ヘッダーを確認する。既存データを照合する場合は、タブ名をキー、各タブの行配列を値とするJSONを `--catalog-snapshot` と `--learning-snapshot` へ渡せる。統合ブックのスナップショットは両方の引数に同じファイルを渡す。競合したヘッダーがあれば終了コード1になる。 [本番ブックのタブ名](./cutover.md#本番ブックのタブ名)
+3. `npm run sheets:plan` で固定ヘッダーを確認する。既存データを照合する場合は、タブ名をキー、各タブの行配列を値とするJSONを `--catalog-snapshot` と `--learning-snapshot` へ渡せる。統合ブックのスナップショットは両方の引数に同じファイルを渡す。競合したヘッダーがあれば終了コード1になる。 [本番ブックのタブ名](#本番ブックのタブ名)
 
-## 本人ログインの設定
+### 本番ブックのタブ名
+
+普段使うタブは「学習記録」「鉄骨構造の問題一覧」「過去問診断」。Webの個人記録は「学習記録」に保存する。「鉄骨構造の問題一覧」は閲覧用で、サイトの問題はリポジトリのYAMLから生成する。旧教材と旧学習履歴は互換APIと移行記録の参照に使う。
+
+| 現在の名前 | 旧名 |
+| --- | --- |
+| 鉄骨構造の問題一覧 | `SteelQuestions` |
+| 学習記録 | `SteelJournal` |
+| システム情報 | `Meta` |
+| 旧学習の設定 | `Settings` |
+| 旧学習の回答履歴 | `Attempts` |
+| 旧教材の学習履歴 | `LessonEvents` |
+| 旧教材の論点 | `Topics` |
+| 旧教材 | `Lessons` |
+| 旧学習の問題 | `Questions` |
+| 旧教材の出典 | `Sources` |
+
+シートを手動で変更する前に変更履歴で版を控え、更新範囲・件数・影響する履歴を確認する。変更後は本人の画面で履歴と同期を照合する。 [Google Sheetsの変更履歴](https://support.google.com/docs/answer/190843)
+
+### 本人ログインの設定
 
 1. Google Auth Platformでアプリの表示情報と利用対象を設定し、アプリケーションの種類が **Web application** のOAuthクライアントを使う。**Authorized JavaScript origins** には本番の `https://architect-study.8pockets.workers.dev` を登録する。JavaScriptコールバックを使い、リダイレクトURI欄は空欄にする。 [Google Sign-Inの設定](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid)
 2. 許可する本人の識別子を取得する場合は、`http://localhost` と `http://localhost:8787` を登録した開発用クライアントで `GOOGLE_OAUTH_CLIENT_ID='<開発用Client ID>' npm run google:owner-sub` を実行する。`http://localhost:8787/` で本人がログインし、表示された `sub` を本番 WorkerのSecretへ登録する。確認後はブラウザとローカルサーバーを閉じる。 [本人識別子の確認スクリプト](../scripts/google-owner-sub.mjs)
 
-## Workerの設定
+### Workerの設定
 
 本番の `architect-study` は `workers.dev` で配信し、Preview URLsは無効にする。環境設定は `wrangler.jsonc` の `production` にある。CLIで参照する場合は、`npm ci` で固定したWranglerを使用する。 [Workerの設定ファイル](../wrangler.jsonc) · [workers.devの設定](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)
 
@@ -55,8 +83,29 @@ uv run --locked python -m http.server 8766 --bind 127.0.0.1 --directory tmp/page
 
 シークレットは対象の本番Workerに登録し、一覧では名前だけを確認する。ローカルの非公開設定はGit対象外の `.dev.vars` や `.env` で管理する。鍵・トークン・本人識別子・個人の学習記録は作業ログと分けて保管する。鍵を更新する場合は新しい鍵でログインとシートの接続を確認してから旧鍵を無効化する。 [Workersのシークレット](https://developers.cloudflare.com/workers/configuration/secrets/)
 
-## GitHub Actionsの本番設定
+### GitHub Actionsの本番設定
 
 1. Cloudflareで対象アカウントに限定した `Edit Cloudflare Workers` のCI用APIトークンを用意する。 [CloudflareのCI認証](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/#api-token)
 2. GitHubの `production` 環境のSecretに `CLOUDFLARE_API_TOKEN`、環境変数に `CLOUDFLARE_ACCOUNT_ID` を登録する。配布ブランチは `main` を使う。 [GitHub Environments](https://github.com/8pockets/first-class-architect/settings/environments)
-3. マージ後の配信と確認は [本番運用](./cutover.md#本番運用) に従う。初回移行時のモック・ステージングの手順は [移行の記録](./migration.md#cloudflare-workers-への移行) を参照する。
+3. 設定後は `main` のCIで配信と疎通を確認する。 [本番運用](#本番運用)
+
+## 切り戻しと学習記録の復旧
+
+### Workerまたは静的ファイルの障害
+
+1. `npm exec -- wrangler deployments status --env production` で現行versionを控え、`npm exec -- wrangler versions list --env production` で候補を調べる。
+2. 候補のWorkerで現行のシート構成、タブ名、利用可能な鍵と記録を扱えるか、合成データで照合する。「学習記録」に「分からない」の回答や章別の途中セット・出題範囲のキーがある場合は、これらに対応した版を選ぶ。シートの行はWorkerの切り戻し後も保持されるため、読み取り互換性を確かめてから配信する。 [学習記録のキー判定](../principle_catalog/static/steel-journal.js) · [Cloudflareのロールバック](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
+3. 対象を確認し、承認後に `npm exec -- wrangler rollback <VERSION_ID> --env production` またはCloudflareの **Workers & Pages → architect-study → Deployments** から切り戻す。配信割合、公開ページ、APIの `200/401`、本人の学習記録と途中セットの再開を照合する。
+4. 修正または原因コミットのrevertをローカルで検証し、`main` のCIから配信する。利用できる互換版がない場合も、現在の記録を読める修正版で復旧する。
+
+### Google Sheetsの障害
+
+「学習記録」の `operation_id` と `record_key` を使って、現在の行と変更前の版をコピー上で照合する。復旧対象、件数、その間に記録された変更を確認し、承認された行または版を復元する。復旧後は履歴、途中セットの再開位置、同期状態を再確認する。
+
+### 旧Pagesのブラウザデータを回収する場合
+
+1. 元のブラウザプロファイルや端末にデータがあるか、手元にJSONがあるかを確認する。JSONがあれば、本番の「学習データの引き継ぎ・バックアップ」で追加件数と競合を確認したうえで取り込む。
+2. 旧オリジンの書き出し画面が必要な場合は、承認後にGitHub Pagesを一時復旧する。**Settings → Pages** で **Source** が **GitHub Actions** であることを確認し、`Deploy GitHub Pages` を再有効化する。最終成功runの **Re-run all jobs** を使う。再実行できない場合は同runのSHA `0a828ba43ea4f631610517646be4894b48c50691` から再生成し、復旧用のワークフローで同じ成果物を配信する。旧トップと旧引き継ぎ画面が `200` で、配信ファイルが復旧用成果物と一致することを確認する。 [最終配信run](https://github.com/8pockets/first-class-architect/actions/runs/46246897930) · [GitHub Pagesの再公開](https://docs.github.com/en/pages/getting-started-with-github-pages/unpublishing-a-github-pages-site#re-enabling-a-site-that-has-been-unpublished)
+3. 元の端末とブラウザで引き継ぎ画面を開き、JSONを書き出す。本番で本人として追加件数と競合を確認し、取り込んだ記録と再開位置を照合する。回収後は旧Pagesの一時公開を停止する。 [同期とバックアップ](./study-site.md#同期とバックアップ)
+
+初回の本番切替、旧Pagesの停止、学習記録の移行時に行った照合は当時の記録を参照する。 [移行記録](https://github.com/8pockets/first-class-architect/blob/f826fe2e0942f39f82e6e600698d0db2a53c807e/docs/migration.md) · [Cloudflare移行の決定](https://github.com/8pockets/first-class-architect/blob/f826fe2e0942f39f82e6e600698d0db2a53c807e/docs/adr/0001-cloudflare-migration.md)
