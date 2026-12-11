@@ -2,7 +2,9 @@
 
 - 状態　Phase 0 で承認済み
 - 日付　2026年11月29日
-- 関連　[実装設計書](../ARCHITECT_STUDY_DESIGN_CLOUDFLARE.md)・[移行計画](../implementation-plan.md)・[手動セットアップ](../setup.md)
+- 関連　[移行の記録](../migration.md#cloudflare-workers-への移行)・[本番運用](../cutover.md)・[セットアップ](../setup.md)
+
+以下は2026年11月29日の移行判断。当初は手動で配信し、その後 `main` のCI配布、本番のブック統合、台帳を使った学習へ移行した。
 
 ## 配信
 
