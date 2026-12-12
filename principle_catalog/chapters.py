@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import cast
 
@@ -23,6 +23,8 @@ from principle_catalog.models import (
 CHAPTERS_PATH = Path("data/principles/chapters")
 _CHAPTER_ID = re.compile(r"[a-z][a-z0-9-]{0,39}")
 _SLUG = re.compile(r"[a-z][a-z0-9-]{0,79}")
+_NUMBERED_SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
+_QUESTION_EDITION = re.compile(r"K[1-9][0-9]*-R[1-9][0-9]*")
 
 
 @dataclass(frozen=True)
@@ -33,6 +35,12 @@ class ChapterCatalog:
     principles: tuple[Principle, ...]
     taxonomy: TaxonomyProjection
     tiers: dict[str, CoverageTier]
+    question_edition: str | None = None
+    question_numbers: dict[str, int] = field(default_factory=dict)
+
+    @property
+    def question_series(self) -> str | None:
+        return self.question_edition.split("-", 1)[0] if self.question_edition else None
 
 
 def _slug(value: object, path: Path, label: str, pattern: re.Pattern = _SLUG) -> str:
@@ -44,12 +52,21 @@ def _slug(value: object, path: Path, label: str, pattern: re.Pattern = _SLUG) ->
 
 def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
     record = validation._load_yaml(path)
-    validation._exact_keys(record, {"version", "id", "title", "order", "sections"}, path, "chapter")
+    chapter_keys = {"version", "id", "title", "order", "sections"}
+    question_edition = None
+    if "question_edition" in record:
+        chapter_keys.add("question_edition")
+        question_edition = validation._str(record["question_edition"], path, "question_edition")
+        if not _QUESTION_EDITION.fullmatch(question_edition):
+            validation._fail(path, "question_edition must use K<chapter>-R<revision>, for example K7-R1")
+    validation._exact_keys(record, chapter_keys, path, "chapter")
     if validation._int(record["version"], path, "version") != 1:
         validation._fail(path, "version must be 1")
     chapter_id = _slug(record["id"], path, "id", _CHAPTER_ID)
     if chapter_id == "steel" or path.stem != chapter_id:
         validation._fail(path, "chapter ID must match the filename and be distinct from steel")
+    if question_edition and not _NUMBERED_SLUG.fullmatch(chapter_id):
+        validation._fail(path, "numbered chapter IDs must use single hyphens between words")
     title = validation._str(record["title"], path, "title")
     order = validation._int(record["order"], path, "order")
     if order < 1:
@@ -59,6 +76,8 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
     principles: list[Principle] = []
     assignments: dict[str, str] = {}
     tiers: dict[str, CoverageTier] = {}
+    question_numbers: dict[str, int] = {}
+    used_numbers: set[int] = set()
     sections: dict[str, TaxonomySubtopic] = {}
     for position, raw in enumerate(validation._list(record["sections"], path, "sections"), 1):
         section = validation._mapping(raw, path, f"section {position}")
@@ -73,7 +92,8 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
             validation._fail(path, f"{section_id} must contain at least one question")
         for raw_item in records:
             item = validation._mapping(raw_item, path, "principle")
-            item_id = f"structure.{chapter_id}.{_slug(item.get('id'), path, 'principle.id')}"
+            slug = _slug(item.get("id"), path, "principle.id")
+            item_id = f"structure.{chapter_id}.{slug}"
             if item_id in assignments:
                 validation._fail(path, f"duplicate question {item_id}")
             item_type = validation._str(item.get("type"), path, f"{item_id}.type")
@@ -82,7 +102,17 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
             keys = {"id", "type", "tier", "principle", "question", "conclusion", "reason", "conditions", "sources"}
             if item_type != "principle":
                 keys.add("display_content")
+            if question_edition:
+                keys.add("number")
             validation._exact_keys(item, keys, path, item_id)
+            if question_edition:
+                if not _NUMBERED_SLUG.fullmatch(slug):
+                    validation._fail(path, f"{item_id} must use single hyphens between words")
+                number = validation._int(item["number"], path, f"{item_id}.number")
+                if number < 1 or number in used_numbers:
+                    validation._fail(path, f"{item_id}.number must be positive and unique in {question_edition}")
+                used_numbers.add(number)
+                question_numbers[item_id] = number
             tier = validation._int(item["tier"], path, f"{item_id}.tier")
             if tier not in (1, 2, 3):
                 validation._fail(path, f"{item_id}.tier must be 1, 2, or 3")
@@ -121,9 +151,20 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
     taxonomy = TaxonomyProjection(
         schema, (TaxonomyGroup(group_id, title, 1, tuple(sections.values())),), assignments,
     )
-    return ChapterCatalog(chapter_id, title, order, tuple(principles), taxonomy, tiers)
+    return ChapterCatalog(
+        chapter_id, title, order, tuple(principles), taxonomy, tiers, question_edition, question_numbers,
+    )
 
 
 def load_chapters(schema: DisplaySchema, directory: Path = CHAPTERS_PATH) -> tuple[ChapterCatalog, ...]:
-    chapters = [_load_chapter(path, schema) for path in sorted(directory.glob("*.yaml"))]
+    chapters = []
+    series_in_use = {"K6"}
+    for path in sorted(directory.glob("*.yaml")):
+        chapter = _load_chapter(path, schema)
+        series = chapter.question_series
+        if series is not None:
+            if series in series_in_use:
+                validation._fail(path, f"question series {series} is already assigned")
+            series_in_use.add(series)
+        chapters.append(chapter)
     return tuple(sorted(chapters, key=lambda chapter: (chapter.order, chapter.id)))

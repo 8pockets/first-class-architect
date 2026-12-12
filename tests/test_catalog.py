@@ -27,6 +27,7 @@ from principle_catalog.catalog import (
     load_public_progress,
     validate_print_registry_history,
 )
+from principle_catalog.chapters import load_chapters
 from principle_catalog.models import PublicProgressProjection
 from principle_catalog.progress import _coarse_status, public_progress_from_local
 from principle_catalog.site import build_site
@@ -369,8 +370,11 @@ def test_build_publishes_only_source_checked_entries(tmp_path: Path) -> None:
     unpublished = [
         item for item in catalog.principles if item.editorial_status != "source_checked"
     ]
-    assert published == len(expected_published) + 1
-    assert planned == len(catalog.principles) + 1
+    chapter_question_count = sum(
+        len(chapter.principles) for chapter in load_chapters(catalog.taxonomy.display_schema)
+    )
+    assert published == len(expected_published) + chapter_question_count
+    assert planned == len(catalog.principles) + chapter_question_count
     published = len(expected_published)
     assert html.count('class="principle-card"') == published
     assert html.count("確認問題（自作・2択）") == published

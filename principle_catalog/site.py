@@ -20,6 +20,7 @@ from principle_catalog.exam_coverage import ExamCoverageAudit, load_exam_coverag
 from principle_catalog.catalog import (
     display_facets,
     display_principles,
+    display_question_reference,
     load_catalog,
     load_public_progress,
     resolve_principle,
@@ -515,7 +516,7 @@ def _taxonomy_sections(
                     item,
                     progress.get(item.id, "unstarted"),
                     edition.assignments[item.id] if edition else item.order,
-                    edition.reference(item.id) if edition else f"問{item.order:03d}",
+                    display_question_reference(catalog, item, edition),
                     legacy_anchor_aliases.get(item.id, ()),
                     legacy_search_aliases.get(item.id, ()),
                     display_facets(catalog, item),

@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 from principle_catalog.catalog import (
+    CatalogError,
     load_catalog,
     load_public_progress,
     validate_coverage_tier_history,
@@ -15,6 +17,7 @@ from principle_catalog.catalog import (
     validate_question_edition_history,
 )
 from principle_catalog.progress import write_public_progress
+from principle_catalog.question_sheet import QUESTION_SHEET_HEADERS, question_sheet_rows
 from principle_catalog.research import load_research_queries
 from principle_catalog.research_questions import (
     RESEARCH_COVERAGE_TIERS_PATH,
@@ -38,6 +41,11 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="principle-catalog")
     subcommands = parser.add_subparsers(dest="command", required=True)
     subcommands.add_parser("validate", help="validate canonical and public data")
+
+    sheet = subcommands.add_parser("export-question-sheet", help="export the shared question sheet as JSON")
+    sheet.add_argument("--chapter", required=True, help="chapter ID, for example steel or rc")
+    sheet.add_argument("--base-url", required=True, help="site root for the catalog links")
+    sheet.add_argument("--question-id", action="append", default=[], help="sheet or study ID to include; repeat for more IDs")
 
     verify_print_registry = subcommands.add_parser(
         "verify-print-registry",
@@ -158,6 +166,13 @@ def _parser() -> argparse.ArgumentParser:
 def main() -> int:
     parser = _parser()
     args = parser.parse_args()
+    if args.command == "export-question-sheet":
+        try:
+            rows = question_sheet_rows(load_catalog(), args.chapter, args.base_url, args.question_id)
+        except CatalogError as error:
+            parser.error(str(error))
+        print(json.dumps({"headers": QUESTION_SHEET_HEADERS, "rows": rows}, ensure_ascii=False, indent=2))
+        return 0
     if args.command == "validate":
         catalog = load_catalog()
         load_chapters(catalog.taxonomy.display_schema)

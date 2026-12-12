@@ -60,7 +60,7 @@ async (page) => {
     const phone = cloud.view;
     await phone.goto(worker);
     await expectText(chapter(phone, "steel"), "全311問");
-    await expectText(chapter(phone, "rc"), "全1問");
+    await expectText(chapter(phone, "rc"), "全5問");
     check(await noOverflow(phone), "Chapter TOP overflowed on a 320 px viewport");
     check(await phone.locator("[data-chapter-progress]:visible").count() === 0, "Private progress is visible to a guest");
 
@@ -79,10 +79,10 @@ async (page) => {
 
     await chapter(phone, "rc").click();
     await synced(phone);
-    check(await phone.locator("#study-start").textContent() === "今日の学習（1問）", "RC did not show its actual set length");
+    check(await phone.locator("#study-start").textContent() === "今日の学習（5問）", "RC did not show its actual set length");
     await phone.locator("#study-start").click();
-    await active(phone).first().waitFor();
-    check(await active(phone).count() === 1, "RC showed more than one question");
+    await active(phone).nth(4).waitFor();
+    check(await active(phone).count() === 5, "RC did not show all five questions");
     const rcSet = latestSet(phone);
     check(rcSet && rcSet !== firstSet, "RC reused the steel set identity");
     await returnToChapters(phone);
@@ -130,13 +130,13 @@ async (page) => {
     check(await noOverflow(desktop), "Chapter TOP overflowed on desktop");
     await chapter(desktop, "rc").click();
     await desktop.locator("#study-browse").click();
-    const card = desktop.locator(".principle-card:visible");
+    const card = desktop.locator('[data-study-id="structure.rc.beam-flexure-shear"]:visible');
     await card.locator("[data-answer-disclosure] > summary").click();
     await desktop.getByRole("link", { name: "← チャプター一覧" }).click();
     await expectText(chapter(desktop, "rc").locator("[data-chapter-started]"), "0");
     await chapter(desktop, "rc").click();
     await desktop.locator("#study-browse").click();
-    await desktop.locator('.principle-card:visible [data-answer-choice="A"]').click();
+    await card.locator('[data-answer-choice="A"]').click();
     await desktop.getByRole("link", { name: "← チャプター一覧" }).click();
     await expectText(chapter(desktop, "rc").locator("[data-chapter-started]"), "1");
     await expectText(chapter(desktop, "steel").locator("[data-chapter-started]"), "0");

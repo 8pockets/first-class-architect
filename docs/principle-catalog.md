@@ -9,7 +9,7 @@
 | チャプター | 参照範囲 |
 | --- | --- |
 | 鉄骨構造 | P158〜215。P158の章扉、P159〜175の本試験知識表、P176〜211の解説、P212〜215の演習解説を含む。補完問題では公式試験や教材の関連章も参照する。 [鉄骨の公式出題照合](./research/steel-official-exam-coverage.md) |
-| RC造 | 最初の一問は梁の曲げ降伏とせん断破壊の順序。P224の問題コード27264・24113を参照した。 [RC造の問題データ](../data/principles/chapters/rc.yaml) |
+| RC造 | 最初の問題は主教材P224。追加の4問は章別PDF「07_鉄筋コンクリート構造.pdf」の本試験知識表と解説を参照した。資料ごとのページと問題コードはYAMLに記録する。 [RC造の問題データ](../data/principles/chapters/rc.yaml) |
 
 ## 作問と出典確認
 
@@ -31,14 +31,15 @@
 | 設定 | 記載内容 |
 | --- | --- |
 | `version`、`id`、`title`、`order` | 形式の版は `1`。チャプターIDはファイル名と一致させ、英小文字で始まる40文字以内の小文字・数字・ハイフンの文字列とする。`steel` は既存の鉄骨専用。`title` がTOPの名前、正の整数 `order` が鉄骨に続く追加チャプターの表示順。同じ `order` ではID順。 |
+| `question_edition` | 問題一覧を作る章には教材の章番号と問題版を `K7-R1` の形式で指定する。`K6` は鉄骨、`K7` はRC造。版を進める場合も `K7` のような章コードを維持する。 |
 | `sections` | 小項目の `id`、`title`、出題する `principles`。小項目には一問以上を置く。 |
-| `principles` の各項目 | 固定の `id`、`type`、`tier`、題名 `principle`、`question`、`conclusion`、`reason`、`conditions`、`sources`。規定・識別には型に合う `display_content` も記載する。 |
+| `principles` の各項目 | 固定の `id`、`type`、`tier`、題名 `principle`、`question`、`conclusion`、`reason`、`conditions`、`sources`。問題版がある章では正の整数 `number` を重複なく割り当てる。規定・識別には型に合う `display_content` も記載する。 |
 | `question` | 設問を `prompt`、選択肢を `choices.A` と `choices.B`、正解の記号を `correct` に記載する。 |
 | `tier` | 骨格が `1`、標準が `2`、発展が `3`。骨格から使用する最高の層まで、各層に問題を置く。 |
 | `display_content` | `rule` は `rule`、`applicability`、`numbers_exceptions`。`identification` は `definition`、`distinguishing_conditions`、`confusable_points`。どちらも二つ目は空でないリストとし、三つ目は該当がなければ空リストを使う。 |
 | `sources` | 各出典に `kind`、`title`、`locator`、`supports` を記載する。複数の出典を合わせて `statement`、`explanation`、`conditions` の3つを支える。必要に応じて `url` にHTTPSの参照先を記載する。 |
 
-ビルドするとTOPにチャプターが並び、`/chapters/<チャプターID>/` に学習ページが生成される。出題・復習・途中セットはチャプター単位で使える。公開後のチャプターIDと問題IDは保存記録や固定リンクの参照に使うため維持する。追加チャプターの問題コードは `structure.<チャプターID>.<問題ID>`。たとえばRC造の最初の問題は `structure.rc.beam-flexure-shear`。
+ビルドするとTOPにチャプターが並び、`/chapters/<チャプターID>/` に学習ページが生成される。出題・復習・途中セットはチャプター単位で使える。追加チャプターの学習キーと固定リンクには `structure.<チャプターID>.<問題のid>` を使う。公開後は両方の `id` を維持する。問題版のある章では、チャプターと問題の `id` の単語を1つのハイフンで区切る。
 
 ## 鉄骨の問題を編集する
 
@@ -59,6 +60,25 @@
 - [鉄骨関連の公式出題照合と保守方法](./research/steel-official-exam-coverage.md)
 - [既存169問の根拠確認](./research/steel-source-completion-2026-10.md) · [本試験知識表14項目の確認記録](https://github.com/8pockets/first-class-architect/blob/f826fe2e0942f39f82e6e600698d0db2a53c807e/docs/research/steel-source-completion-00-2026-10.md)
 - [2026年10月の鉄骨の分類・公開版・監査の記録](https://github.com/8pockets/first-class-architect/blob/f826fe2e0942f39f82e6e600698d0db2a53c807e/docs/steel-catalog-release-2026-10.md)
+
+## Google Sheetsへの保存と照合
+
+問題を追加するときは、YAMLを編集し、統合ブック **Architect Study Learning (production)** のチャプター別問題一覧にも保存する。鉄骨は「鉄骨構造の問題一覧」、RC造は「RC造の問題一覧」。新しいチャプターのタブは同じ14列で作る。 [本番ブックのタブ名](./setup.md#本番ブックのタブ名)
+
+| 列 | 鉄骨構造の例 | RC造の例 | 採番規則 |
+| --- | --- | --- | --- |
+| A 問題番号 | `K6-R3 Q001` | `K7-R1 Q001` | 問題版とゼロ埋めした番号。新規問題には未使用の次の番号を振る。同じ版では表示順を変えても既存番号を維持する。 |
+| M 問題ID | `S-K6-FRAME-H-SECTION-AXIS-ROLE` | `RC-K7-BEAM-FLEXURE-SHEAR` | 構造の略号、教材の章コード、問題の識別子を大文字とハイフンでつなぐ。版を進めても問題IDを維持する。 |
+
+1. YAMLの出典を確認し、`uv run --locked python -m principle_catalog validate` を実行してから、対象チャプターをエクスポートする。JSONの `headers` がA:Nの列名、`rows` がA:Mの文字列。対象を絞るには `--question-id` にM列の問題IDを指定する。複数あるときは繰り返し指定する。
+
+   ```sh
+   uv run --locked python -m principle_catalog export-question-sheet --chapter rc --base-url https://architect-study.8pockets.workers.dev/
+   ```
+
+2. 保存直前に対象タブのA:Nの見出しとM列のIDを読み、エクスポートと照合する。M列をキーに既存行を特定し、新規IDは最後の問題の直後にA:Mが空の行を確保して追加する。問題版を進める場合は対象版のA列をまとめて更新する。再実行時は保存済みIDを再確認する。競合や重複があれば該当行を保全し、解消できない差分を報告する。
+3. A:Mを文字列として保存する。L列には表示URLと同じリンク先を設定する。既存の鉄骨の旧固定リンクは維持する。新しい行のN列には対象タブの同列から数式だけをコピーする。新しいタブでは鉄骨の数式をひな形にして、`problem` の参照式を同じ行のM列から学習キーに変換する式にする。RC造では `REGEXREPLACE(LOWER(INDEX($M:$M, ROW())), "^rc-k7-", "structure.rc.")`。保存先は対象の問題一覧に限定する。
+4. 保存後に見出しと更新行を読み直す。A:Nの列順、A列の採番、M列のIDの一意性を確認し、追加行のA:Mとリンク先、既存行の更新箇所をエクスポートと照合する。N列は各タブの数式を確認し、追加チャプターではM列から得た学習キーがL列のリンクの末尾と一致することも確認する。計算エラーがないことと保存件数を報告し、アクセスできない場合や不一致が残る場合は未完了の範囲を示す。
 
 ## ローカルで検証して公開する
 
