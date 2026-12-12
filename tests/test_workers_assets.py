@@ -1,3 +1,4 @@
+import json
 import re
 from pathlib import Path
 
@@ -33,7 +34,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     assert {file.relative_to(worker).as_posix() for file in worker.rglob("*") if file.is_file()} == {
         "index.html", "404.html", "research/index.html", ".assetsignore",
         "chapters/steel/index.html", "chapters/rc/index.html",
-        "assets/chapter-legacy.js", "assets/chapter-home.js",
+        "assets/chapter-legacy.js", "assets/chapter-home.js", "assets/review-items.json",
         ".principle-catalog-output", "assets/answer-history.js", "assets/catalog.js",
         "assets/study-session.js", "assets/study-navigation.js", "assets/study-ui.js",
         "assets/practice-ui.js", "assets/research.js",
@@ -41,6 +42,12 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
         "history-transfer/index.html", "assets/history-transfer.js", "assets/history-transfer-ui.js",
         "assets/steel-app.js", "assets/steel-journal.js", "assets/steel-store.js",
     }
+    manifest = json.loads((worker / "assets/review-items.json").read_text())
+    rc_html = (worker / "chapters/rc/index.html").read_text()
+    assert len(manifest) == 316
+    assert {(x["itemId"], x["revision"]) for x in manifest} == set(re.findall(pattern, html + rc_html))
+    assert all(x["sectionTitle"] and f'id="{x["anchor"]}"' in (html if x["chapter"] == "steel" else rc_html)
+               for x in manifest)
     assert (worker / ".assetsignore").read_text() == "/.principle-catalog-output\n"
     assert not (pages / "learning").exists()
     assert not (pages / "assets/adaptive-learning.js").exists()

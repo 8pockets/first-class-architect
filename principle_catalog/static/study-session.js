@@ -79,7 +79,7 @@
 
   function itemStatus(item, events, day) {
     const related = events.get(item.itemId) ?? [];
-    const summary = historyApi().summarize(related, item.itemId, item.revision);
+    const summary = historyApi().summarize(related, item.itemId, item.revision, day);
     const exposedToday = related.some((event) => event.revision === item.revision && event.day === day);
     const todayAnswers = related.filter((event) => event.type === "answer" && event.day === day);
     return {
@@ -91,31 +91,39 @@
     };
   }
 
-  function reviewOrder({ latestIndependent }) {
-    if (latestIndependent.correct === false) return 0;
-    return latestIndependent.correct === null ? 1 : 2;
+  function analyze(items, events, day) {
+    checkDay(day);
+    const history = indexedEvents(events);
+    return catalogItems(items).map((item) => ({ item, status: itemStatus(item, history, day) }));
+  }
+
+  function compareReviews(a, b) {
+    return a.status.retrievability - b.status.retrievability ||
+      a.status.nextReviewDay.localeCompare(b.status.nextReviewDay);
   }
 
   function selectItems({ items, events, tier = 1, mode = "mixed", day = historyApi().localDay(new Date()) }) {
     checkSettings(tier, mode);
-    checkDay(day);
-    const history = indexedEvents(events);
-    const statuses = catalogItems(items)
-      .sort((a, b) => a.order - b.order || a.inputIndex - b.inputIndex)
-      .map((item) => ({ item, status: itemStatus(item, history, day) }));
+    const statuses = analyze(items, events, day)
+      .sort((a, b) => a.item.order - b.item.order || a.item.inputIndex - b.item.inputIndex);
     const completed = statuses.filter(({ status }) => status.completedToday).length;
     const limit = mode === "review" ? MAX_ITEMS : MAX_ITEMS - completed;
     if (limit <= 0) return [];
     const eligible = statuses.filter(({ item, status }) => item.tier <= tier && !status.exposedToday);
-    const reviews = eligible.filter(({ status }) => status.due)
-      .sort((a, b) => reviewOrder(a.status) - reviewOrder(b.status) ||
-        Number(b.status.priority) - Number(a.status.priority) || a.status.nextReviewDay.localeCompare(b.status.nextReviewDay))
+    const due = eligible.filter(({ status }) => status.due);
+    const ranked = due.filter(({ status }) => !status.awaitingFirst).sort(compareReviews);
+    const waiting = due.filter(({ status }) => status.awaitingFirst)
+      .sort((a, b) => a.status.nextReviewDay.localeCompare(b.status.nextReviewDay));
+    // Reconstruct today's allocation even after reloading or switching devices.
+    const used = statuses.some(({ status }) => status.answers[0]?.day < day &&
+      (!status.latestIndependent || status.independentAnswers[0].day === day) &&
+      status.answers.some((answer) => answer.day === day));
+    const reserveCount = used ? 0 : 1;
+    const reviews = [...waiting.slice(0, reserveCount), ...ranked, ...waiting.slice(reserveCount)]
       .slice(0, limit)
       .map(({ item }) => ({ itemId: item.itemId, revision: item.revision, kind: "review" }));
     if (mode === "review") return reviews;
-    // An assisted skip still leaves the card available for an independent first try.
-    const fresh = eligible.filter(({ status }) => status.unanswered ||
-      (!status.latestIndependent && status.answers.some((answer) => answer.correct === null)))
+    const fresh = eligible.filter(({ status }) => status.unanswered)
       .slice(0, limit - reviews.length)
       .map(({ item }) => ({ itemId: item.itemId, revision: item.revision, kind: "new" }));
     return [...reviews, ...fresh];
@@ -198,17 +206,19 @@
   }
 
   function summarizeProgress({ items, events, day = historyApi().localDay(new Date()) }) {
-    checkDay(day);
-    const history = indexedEvents(events);
-    const emptyCounts = () => ({ total: 0, unanswered: 0, review: 0, priority: 0, todayAnswered: 0, todayReview: 0 });
+    const entries = analyze(items, events, day);
+    const emptyCounts = () => ({ total: 0, unanswered: 0, review: 0, priority: 0,
+      tried: 0, improving: 0, recovered: 0, todayAnswered: 0, todayReview: 0 });
     const result = { ...emptyCounts(), byTier: { 1: emptyCounts(), 2: emptyCounts(), 3: emptyCounts() },
       bySection: Object.create(null) };
-    for (const item of catalogItems(items)) {
-      const status = itemStatus(item, history, day);
+    for (const { item, status } of entries) {
       if (!result.bySection[item.section]) result.bySection[item.section] = { ...emptyCounts(), group: item.group };
       for (const counts of [result, result.byTier[item.tier], result.bySection[item.section]]) {
         counts.total += 1;
         counts.unanswered += Number(status.unanswered);
+        counts.tried += Number(!!status.latestIndependent);
+        counts.improving += Number(status.improving);
+        counts.recovered += Number(status.recovered);
         counts.review += Number(status.review);
         counts.priority += Number(status.priority);
         counts.todayAnswered += Number(status.answeredToday);
@@ -244,7 +254,7 @@
 
   const api = Object.freeze({ STORAGE_KEY, MAX_ITEMS, selectItems, createSession, validateSession,
     sessionIdentity, sessionKey, sessionChapter, validateChapterSession, setIndex, markDone, reconcileSession,
-    summarizeProgress, createStore });
+    analyze, summarizeProgress, createStore });
   scope.ArchitectStudySession = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(globalThis);

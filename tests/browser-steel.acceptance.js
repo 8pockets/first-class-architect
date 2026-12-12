@@ -318,7 +318,7 @@ async (page) => {
       .find((event) => event.itemId === sample[1].itemId && event.revision === sample[1].revision && event.type === "answer");
     check(typeof earlierAnswer?.correct === "boolean", "The earlier A/B result was unavailable");
     const expectedOrder = [
-      ...(earlierAnswer.correct ? [] : [sample[1]]), ...questions.slice(2, 10), sample[2], questions[1],
+      ...(earlierAnswer.correct ? [] : [sample[1]]), sample[2], ...questions.slice(1, 10),
       ...(earlierAnswer.correct ? [sample[1]] : []), questions[0],
     ].map(({ itemId }) => itemId);
     await phone.locator("#study-start").click();
@@ -338,7 +338,7 @@ async (page) => {
     await phone.getByText("2問を1ページにまとめました。", { exact: false }).waitFor({ state: "attached" });
     check(JSON.stringify(await selectedIds()) === JSON.stringify(expectedOrder.slice(10)), "Extra review did not offer the two remaining due cards");
     check(await phone.locator("#study-card-list .study-set-position").filter({ hasText: "新規" }).count() === 0, "Review included fresh cards");
-    results.push("誤答、分からない、正解の順で復習10問・閲覧済みを除外・日次10問の後に残り2問を追加復習");
+    results.push("FSRSの想起確率順で復習10問・閲覧済みを除外・日次10問の後に残り2問を追加復習");
 
     check(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Mobile viewport overflowed");
     check(await guest.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "320px viewport overflowed");

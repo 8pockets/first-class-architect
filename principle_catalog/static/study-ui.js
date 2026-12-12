@@ -253,8 +253,8 @@
     }
     const metrics = $("study-metrics");
     const cells = [
-      [totals.unanswered, "未回答"], [totals.review, "要復習（重点を含む）"],
-      [totals.priority, "重点復習"], [totals.todayAnswered, "本日回答した論点"], [totals.todayReview, "今日できる復習"],
+      [totals.unanswered, "未回答"], [totals.review, "要復習"],
+      [totals.todayAnswered, "今日の回答"], [totals.todayReview, "今日の復習"],
     ].map(([count, label]) => {
       const cell = document.createElement("div");
       const number = document.createElement("strong");
@@ -264,6 +264,29 @@
       return cell;
     });
     metrics.replaceChildren(...cells);
+    const weakness = $("study-weakness");
+    if (weakness) {
+      weakness.hidden = Boolean(cloud && !cloud.signedIn);
+      const title = document.createElement("h3");
+      title.textContent = `苦手 ${totals.priority}問 ／ 独力で試した ${totals.tried}問`;
+      const description = document.createElement("p");
+      description.textContent = "誤答と「分からない」が別の日に計2回で苦手。別の日に独力で1回正解すると改善中、2回続けば克服です。";
+      const actions = document.createElement("div");
+      for (const [review, label, count] of [
+        ["priority", "苦手すべて", totals.priority], ["improving", "うち改善中", totals.improving],
+        ["recovered", "克服", totals.recovered],
+      ]) {
+        const action = document.createElement(count ? "a" : "span");
+        const caption = document.createElement("span");
+        const amount = document.createElement("strong");
+        caption.textContent = label;
+        amount.textContent = `${count}問`;
+        action.append(caption, amount);
+        if (count) linkTo(action, { view: "list", filters: { review } });
+        actions.append(action);
+      }
+      weakness.replaceChildren(title, description, actions);
+    }
     const container = $("study-map-content");
     const groups = new Map();
     for (const [sectionId, counts] of Object.entries(totals.bySection)) {
@@ -279,9 +302,20 @@
       }
       const row = document.createElement("li");
       const link = document.createElement("a");
-      link.textContent = `${card.dataset.sectionTitle}：回答 ${counts.total - counts.unanswered}/${counts.total} · 要復習 ${counts.review}`;
+      const name = document.createElement("strong");
+      name.textContent = card.dataset.sectionTitle;
+      const score = document.createElement("span");
+      score.textContent = counts.tried ? `苦手 ${counts.priority}問 ／ 独力で試した ${counts.tried}問` : "独力の回答なし";
+      link.append(name, score);
       linkTo(link, { view: "list", scope: `subtopic-${sectionId}` });
-      row.append(link); groups.get(counts.group).list.append(row);
+      row.append(link);
+      if (counts.priority) {
+        const weak = document.createElement("a");
+        weak.textContent = `苦手な${counts.priority}問を見る`;
+        linkTo(weak, { view: "list", scope: `subtopic-${sectionId}`, filters: { review: "priority" } });
+        row.append(weak);
+      }
+      groups.get(counts.group).list.append(row);
     }
     container.replaceChildren(...[...groups.values()].map(({ section }) => section));
     // A next layer is suggested, never automatically selected or locked.

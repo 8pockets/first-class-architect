@@ -3,6 +3,7 @@ import "./study-session.js";
 
 const history = globalThis.ArchitectAnswerHistory;
 const sessions = globalThis.ArchitectStudySession;
+export const analyzeItems = sessions.analyze;
 const NOTE = "architect-steel-notes:v1:item:";
 const FAVORITE = "architect-steel-favorites:v1:item:";
 export const TIER_KEY = "architect-steel-tier:v1";
