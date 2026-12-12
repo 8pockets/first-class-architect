@@ -2,6 +2,7 @@ import re
 from pathlib import Path
 
 import pytest
+import yaml
 
 from principle_catalog import site
 
@@ -10,7 +11,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     pages = tmp_path / "pages"
     worker = tmp_path / "worker"
     site.build_site(pages, "https://example.invalid/first-class-architect/")
-    assert site.build_site(worker, "https://worker.example.invalid/", worker=True) == (312, 312)
+    assert site.build_site(worker, "https://worker.example.invalid/", worker=True) == (316, 316)
 
     top = (worker / "index.html").read_text()
     html = (worker / "chapters/steel/index.html").read_text()
@@ -70,11 +71,18 @@ def test_worker_build_rejects_provisional_research_before_replacing_assets(tmp_p
 def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkeypatch):
     directory = tmp_path / "data"
     directory.mkdir()
-    example = Path("data/principles/chapters/rc.yaml").read_text()
-    (directory / "rc.yaml").write_text(example)
-    (directory / "example.yaml").write_text(
-        example.replace("id: rc\n", "id: example\n").replace("鉄筋コンクリート構造（RC造）", "追加章")
-    )
+    rc_data = Path("data/principles/chapters/rc.yaml").read_text()
+    (directory / "rc.yaml").write_text(rc_data)
+    first_section = yaml.safe_load(rc_data)["sections"][0]
+    example = {
+        "version": 1,
+        "id": "example",
+        "title": "追加章",
+        "order": 30,
+        "question_edition": "K13-R1",
+        "sections": [{**first_section, "principles": first_section["principles"][:1]}],
+    }
+    (directory / "example.yaml").write_text(yaml.safe_dump(example, allow_unicode=True))
     load_chapters = site.load_chapters
     monkeypatch.setattr(site, "load_chapters", lambda schema: load_chapters(schema, directory))
     output = tmp_path / "worker"
@@ -85,5 +93,6 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
     assert '"itemId":"structure.example.beam-flexure-shear"' in top
     assert chapter.count('class="principle-card"') == 1
     assert 'data-study-id="structure.example.beam-flexure-shear"' in chapter
+    assert '<p class="card-id">K13-R1 Q001</p>' in chapter
     assert 'data-chapter="example"' in chapter
     assert "今日の学習（1問）" in chapter

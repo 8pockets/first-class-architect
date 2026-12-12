@@ -61,6 +61,7 @@ from principle_catalog.models import (
     TaxonomyProjection,
     TaxonomySubtopic,
     TypeDisplayLabels,
+    format_question_reference,
 )
 
 
@@ -2218,6 +2219,16 @@ def resolve_principle(catalog: Catalog, identifier: str) -> PrincipleResolution:
         migration=migration,
         historically_split=historically_split,
     )
+
+
+def display_question_reference(
+    catalog: Catalog | ChapterCatalog, item: Principle, edition: QuestionEdition | None,
+) -> str:
+    if edition is not None:
+        return edition.reference(item.id)
+    if not isinstance(catalog, Catalog) and catalog.question_edition is not None:
+        return format_question_reference(catalog.question_edition, catalog.question_numbers[item.id])
+    return f"問{item.order:03d}"
 
 
 def display_facets(catalog: Catalog | ChapterCatalog, item: Principle) -> CardDisplayFacets:

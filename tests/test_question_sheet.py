@@ -1,0 +1,108 @@
+import json
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+from principle_catalog.__main__ import main
+from principle_catalog.catalog import CatalogError, display_principles, load_catalog
+from principle_catalog.chapters import load_chapters
+from principle_catalog.question_sheet import QUESTION_SHEET_HEADERS, question_sheet_rows
+
+
+BASE_URL = "https://example.org/study/"
+
+
+@pytest.fixture(scope="module")
+def catalog():
+    return load_catalog()
+
+
+def test_steel_sheet_preserves_number_key_and_public_link(catalog):
+    rows = question_sheet_rows(catalog, "steel", BASE_URL)
+    items = display_principles(catalog, published_only=True)
+    edition = catalog.question_editions.editions[catalog.question_editions.current]
+
+    assert QUESTION_SHEET_HEADERS == (
+        "問題番号", "分野", "小項目", "学習範囲", "問題文", "選択肢A", "選択肢B", "正答",
+        "解説", "出典", "図", "台帳リンク", "問題ID", "理解メモ",
+    )
+    assert len(rows) == len(items)
+    assert len({row[12] for row in rows}) == len(rows)
+    for row, item in zip(rows, items, strict=True):
+        assert len(row) == 13
+        assert all(isinstance(cell, str) for cell in row)
+        assert row[0] == edition.reference(item.id)
+        assert row[4:8] == (
+            item.question.prompt, item.question.choice_a, item.question.choice_b, item.question.correct,
+        )
+        assert row[10:] == (
+            "台帳で表示" if item.question.figure else "",
+            f"{BASE_URL}chapters/steel/#{item.code}",
+            item.id,
+        )
+
+
+def test_rc_sheet_exports_typed_explanation_and_source(catalog):
+    first = "RC-K7-BEAM-FLEXURE-SHEAR"
+    rule = "RC-K7-BEAM-BAR-STRENGTH-ANCHORAGE-LENGTH"
+    study_id = "structure.rc.beam-bar-strength-anchorage-length"
+
+    rows = question_sheet_rows(catalog, "rc", BASE_URL, (study_id, first))
+    assert [row[12] for row in rows] == [first, rule]
+    assert rows[0][:4] == ("K7-R1 Q001", "鉄筋コンクリート構造（RC造）", "梁の設計", "骨格")
+    assert rows[1][0] == "K7-R1 Q003"
+    assert rows[0][8].startswith("結論：")
+    assert rows[1][8].startswith("規定：")
+    assert "\n適用範囲：" in rows[1][8]
+    assert "P22（問題コード 02113・27121）" in rows[1][9]
+    assert rows[1][10:] == ("", f"{BASE_URL}chapters/rc/#{study_id}", rule)
+
+    with pytest.raises(CatalogError, match="unknown or unpublished question IDs"):
+        question_sheet_rows(catalog, "steel", BASE_URL, (rule,))
+
+
+def test_export_question_sheet_cli(catalog, monkeypatch, capsys):
+    question_id = "RC-K7-BEAM-FLEXURE-SHEAR"
+    monkeypatch.setattr("principle_catalog.__main__.load_catalog", lambda: catalog)
+    monkeypatch.setattr(sys, "argv", [
+        "principle-catalog", "export-question-sheet", "--chapter", "rc",
+        "--base-url", BASE_URL, "--question-id", question_id,
+    ])
+    assert main() == 0
+    export = json.loads(capsys.readouterr().out)
+    assert export["headers"] == list(QUESTION_SHEET_HEADERS)
+    assert len(export["rows"]) == 1
+    assert len(export["rows"][0]) == len(export["headers"]) - 1
+    assert export["rows"][0][-1] == question_id
+
+
+def test_new_chapter_number_is_independent_of_its_display_order(catalog, tmp_path, monkeypatch):
+    original_rows = question_sheet_rows(catalog, "rc", BASE_URL)
+    chapter = yaml.safe_load(Path("data/principles/chapters/rc.yaml").read_text())
+    sections = chapter["sections"]
+    sections.insert(0, sections.pop())
+    path = tmp_path / "rc.yaml"
+    path.write_text(yaml.safe_dump(chapter, allow_unicode=True))
+    monkeypatch.setattr("principle_catalog.question_sheet.load_chapters", lambda schema: load_chapters(schema, tmp_path))
+
+    reordered_rows = question_sheet_rows(catalog, "rc", BASE_URL)
+    assert reordered_rows[0][0] == "K7-R1 Q005"
+    assert {row[12]: row for row in reordered_rows} == {row[12]: row for row in original_rows}
+
+    chapter["question_edition"] = "K7-R2"
+    path.write_text(yaml.safe_dump(chapter, allow_unicode=True))
+    next_edition_rows = question_sheet_rows(catalog, "rc", BASE_URL)
+    for prior, current in zip(reordered_rows, next_edition_rows, strict=True):
+        assert current[0] == prior[0].replace("K7-R1", "K7-R2")
+        assert current[1:] == prior[1:]
+
+
+def test_numbered_chapter_rejects_duplicate_question_numbers(catalog, tmp_path):
+    chapter = yaml.safe_load(Path("data/principles/chapters/rc.yaml").read_text())
+    cards = chapter["sections"][0]["principles"]
+    cards[1]["number"] = cards[0]["number"]
+    (tmp_path / "rc.yaml").write_text(yaml.safe_dump(chapter, allow_unicode=True))
+    with pytest.raises(CatalogError, match="number must be positive and unique"):
+        load_chapters(catalog.taxonomy.display_schema, tmp_path)

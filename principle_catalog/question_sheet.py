@@ -1,0 +1,99 @@
+"""Project source-checked questions into the shared Google Sheets layout."""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from urllib.parse import urljoin, urlsplit
+
+from principle_catalog.catalog import (
+    CatalogError,
+    coverage_assignment,
+    display_facets,
+    display_principles,
+    display_question_reference,
+)
+from principle_catalog.chapters import ChapterCatalog, load_chapters
+from principle_catalog.models import Catalog
+
+
+QUESTION_SHEET_HEADERS = (
+    "問題番号", "分野", "小項目", "学習範囲", "問題文", "選択肢A", "選択肢B", "正答",
+    "解説", "出典", "図", "台帳リンク", "問題ID", "理解メモ",
+)
+
+
+def question_sheet_rows(
+    catalog: Catalog,
+    chapter_id: str,
+    base_url: str,
+    question_ids: Sequence[str] = (),
+) -> tuple[tuple[str, ...], ...]:
+    """Return A:M in display order. Sheets computes the note in column N."""
+    url = urlsplit(base_url)
+    if url.scheme != "https" or not url.hostname or url.query or url.fragment:
+        raise CatalogError("--base-url must be an HTTPS site root without a query or fragment")
+
+    view: Catalog | ChapterCatalog
+    if chapter_id == "steel":
+        view = catalog
+        items = display_principles(catalog, published_only=True)
+        edition = catalog.question_editions.editions[catalog.question_editions.current]
+        sheet_ids = {item.id: item.id for item in items}
+    else:
+        chapters = load_chapters(catalog.taxonomy.display_schema)
+        chapter = next((entry for entry in chapters if entry.id == chapter_id), None)
+        if chapter is None:
+            raise CatalogError(f"unknown chapter: {chapter_id}")
+        if chapter.question_series is None:
+            raise CatalogError(f"chapter {chapter_id} needs a question_edition to export a question sheet")
+        view = chapter
+        items = chapter.principles
+        edition = None
+        prefix = f"{chapter.id.upper()}-{chapter.question_series}-"
+        sheet_ids = {item.id: f"{prefix}{item.code.rsplit('.', 1)[-1].upper()}" for item in items}
+
+    selected = set(question_ids)
+    missing = selected.difference(sheet_ids, sheet_ids.values())
+    if missing:
+        raise CatalogError(
+            f"unknown or unpublished question IDs in {chapter_id}: {', '.join(sorted(missing))}"
+        )
+
+    labels = {
+        subtopic.id: (group.title, subtopic.title)
+        for group in view.taxonomy.groups
+        for subtopic in group.subtopics
+    }
+    chapter_url = urljoin(f"{base_url.rstrip('/')}/", f"chapters/{chapter_id}/")
+    rows = []
+    for item in items:
+        sheet_id = sheet_ids[item.id]
+        if selected and item.id not in selected and sheet_id not in selected:
+            continue
+        question = item.question
+        if question is None:
+            raise CatalogError(f"published principle has no confirmation question: {item.id}")
+
+        group, subtopic = labels[view.taxonomy.assignments[item.id]]
+        tier = (
+            view.tiers[item.id] if isinstance(view, ChapterCatalog)
+            else coverage_assignment(view, item).tier
+        )
+        facets = display_facets(view, item)
+        explanation = "\n".join(
+            f"{facet.label}：{'、'.join(facet.values)}"
+            for facet in (facets.primary, facets.secondary, facets.tertiary)
+            if facet.values
+        )
+        sources = [f"主教材 p.{page}" for page in item.source.pages]
+        sources.extend(item.source.question_codes)
+        sources.extend(
+            " / ".join(part for part in (source.title, source.locator, source.url) if part)
+            for source in item.source.authoritative_sources
+        )
+        rows.append((
+            display_question_reference(view, item, edition), group, subtopic, catalog.coverage.tiers[tier].label,
+            question.prompt, question.choice_a, question.choice_b, question.correct, explanation,
+            "\n".join(sources), "台帳で表示" if question.figure else "", f"{chapter_url}#{item.code}", sheet_id,
+        ))
+    return tuple(rows)

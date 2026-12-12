@@ -277,6 +277,10 @@ class MigrationRegistry:
     retired: dict[str, MigrationRecord]
 
 
+def format_question_reference(edition: str, number: int) -> str:
+    return f"{edition} Q{number:03d}"
+
+
 @dataclass(frozen=True)
 class QuestionEdition:
     id: str
@@ -285,7 +289,7 @@ class QuestionEdition:
     assignments: dict[str, int]
 
     def reference(self, key: str) -> str:
-        return f"{self.id} Q{self.assignments[key]:03d}"
+        return format_question_reference(self.id, self.assignments[key])
 
 
 @dataclass(frozen=True)

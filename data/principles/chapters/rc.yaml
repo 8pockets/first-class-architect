@@ -2,11 +2,13 @@ version: 1
 id: rc
 title: 鉄筋コンクリート構造（RC造）
 order: 20
+question_edition: K7-R1
 sections:
   - id: beams
     title: 梁の設計
     principles:
       - id: beam-flexure-shear
+        number: 1
         type: principle
         tier: 1
         principle: 梁の曲げ降伏とせん断破壊の順序
@@ -25,4 +27,113 @@ sections:
           - kind: study_material
             title: 2026 構造・文章問題 / 鉄筋コンクリート構造
             locator: PDF P224（問題コード 27264・24113）
+            supports: [statement, explanation, conditions]
+      - id: beam-shear-reserve
+        number: 2
+        type: principle
+        tier: 1
+        principle: 梁の曲げ耐力とせん断余裕度
+        question:
+          prompt: 逆対称曲げで両端が曲げ降伏するRC梁を比べる。内法スパンとせん断終局耐力が同じとき、両端の曲げ耐力を高めた梁のせん断余裕度について、正しい結論はどちらか。
+          choices:
+            A: せん断余裕度は大きくなる
+            B: せん断余裕度は小さくなる
+          correct: B
+        conclusion: せん断終局耐力が同じなら、両端の曲げ耐力を高めた梁のせん断余裕度は小さくなる。
+        reason: 曲げ降伏時のせん断力は、両端の曲げモーメントの大きさを足して内法スパンで割った値になる。せん断余裕度はせん断終局耐力をこのせん断力で割った比なので、分母が増えると小さくなる。
+        conditions:
+          - 逆対称曲げで両端に曲げ降伏が生じる場合を比べる。
+          - 内法スパンとせん断終局耐力をそろえ、鉛直荷重によるせん断力の差は考えない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P9〜10（問題コード 27264・24113・05141）
+            supports: [statement, explanation, conditions]
+  - id: reinforcement-anchorage
+    title: 定着・継手
+    principles:
+      - id: beam-bar-strength-anchorage-length
+        number: 3
+        type: rule
+        tier: 1
+        principle: 梁主筋の強度と必要定着長さ
+        question:
+          prompt: 柱に定着する梁の引張主筋を、同じ径で降伏強度が高い異形鉄筋に替える。柱のコンクリート強度、定着方法、鉄筋周りの付着条件は同じとする。主筋が降伏するときの引張力を柱に伝えるための必要定着長さについて、正しい結論はどちらか。
+          choices:
+            A: 必要定着長さは長くなる
+            B: 必要定着長さは短くなる
+          correct: A
+        conclusion: 同じ径で強度が高い鉄筋に替えると、必要定着長さは長くなる。
+        reason: 鉄筋の断面積が同じなら、鉄筋の降伏強度を高めると降伏時の引張力が増える。同じ付着条件でより大きな引張力を伝えるには、より長い定着が必要になる。
+        conditions:
+          - 梁の異形引張主筋を柱に定着し、主筋の降伏時に相当する引張力を伝える場合を比べる。
+          - 鉄筋径、コンクリートの設計基準強度、定着方法、鉄筋周辺の付着条件をそろえる。
+        display_content:
+          rule: 同じ径で強度が高い鉄筋に替えると、降伏時に伝える引張力が増えるため、必要定着長さは長くなる。
+          applicability:
+            - 柱に定着する梁の異形引張主筋を対象とし、鉄筋径、コンクリートの設計基準強度、定着方法と付着条件をそろえる。
+          numbers_exceptions: []
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P22（問題コード 02113・27121）
+            supports: [statement, explanation, conditions]
+  - id: shear-walls
+    title: 耐力壁の設計
+    principles:
+      - id: shear-wall-opening-dimensions
+        number: 4
+        type: rule
+        tier: 1
+        principle: 開口の形状と耐力壁のせん断耐力
+        question:
+          prompt: 外形と配筋が等しい二つのRC耐力壁に、面積が同じで幅と高さが異なる開口をそれぞれ一つ設ける。いずれも一枚の有開口耐力壁として扱える。開口による壁板の許容せん断力の低減率について、正しい結論はどちらか。
+          choices:
+            A: 開口の幅と高さも低減率に影響する
+            B: 開口の面積だけで低減率が決まる
+          correct: A
+        conclusion: 開口面積が同じでも、幅と高さの組み合わせによって許容せん断力の低減率は変わり得る。
+        reason: せん断耐力の低減には、面積から求める開口周比に加え、壁の長さに対する開口幅の比と、壁の高さに対する開口高の比を用いる。開口の形が変わると、低減を決める比も変わり得る。
+        conditions:
+          - 一枚の有開口耐力壁として扱える形状と配置の開口を対象とする。
+          - 開口による壁板の許容せん断力の低減について比較する。
+        display_content:
+          rule: 開口による壁板の許容せん断力の低減には、開口周比と、壁に対する開口の幅と高さの比を用いる。
+          applicability:
+            - 一枚の有開口耐力壁として扱えるRC耐力壁の許容せん断力を算定する。
+          numbers_exceptions:
+            - 面積が同じ開口でも、幅または高さの比が大きくなると低減率が変わる場合がある。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P19・60・88（問題コード 07264・20122）
+            supports: [statement, explanation, conditions]
+  - id: columns
+    title: 柱の設計
+    principles:
+      - id: column-long-term-allowable-shear
+        number: 5
+        type: rule
+        tier: 1
+        principle: 柱の長期許容せん断力と帯筋の扱い
+        question:
+          prompt: 常時の荷重を受けるRC柱について、長期許容せん断力を算定する。コンクリートの負担分に対する帯筋の負担分の扱いとして、正しい結論はどちらか。
+          choices:
+            A: 帯筋の負担分を加算する
+            B: 帯筋の負担分を加算しない
+          correct: B
+        conclusion: RC柱の長期許容せん断力には、帯筋の負担分を加算しない。
+        reason: 柱の長期荷重時の照査は、コンクリートのせん断ひび割れの発生を抑えるために行う。帯筋はひび割れが生じた後の抵抗を担うため、この算定にはコンクリートの許容せん断抵抗を用いる。
+        conditions:
+          - 鉄筋コンクリート造の柱を対象に、長期荷重に対する許容せん断力を算定する。
+        display_content:
+          rule: 柱の長期許容せん断力は、せん断ひび割れの発生を抑えるため、コンクリートの許容せん断抵抗を用いて算定する。
+          applicability:
+            - 長期荷重を受けるRC柱の許容せん断力の算定に適用する。
+          numbers_exceptions:
+            - 地震時などの短期許容せん断力は、短期荷重用の算定式で照査する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P14・53〜54（問題コード 06131・19123）
             supports: [statement, explanation, conditions]
