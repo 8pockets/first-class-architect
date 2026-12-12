@@ -9,6 +9,7 @@ const WRITE_SCOPE = "https://www.googleapis.com/auth/spreadsheets";
 const TAB_NAMES = Object.keys(CATALOG_HEADERS) as (keyof CatalogRows)[];
 const MAX_SHEET_BYTES = 8 * 1024 * 1024;
 type SheetCell = string | number | boolean;
+export type Report = { id: number; title: string; rows: SheetCell[][] };
 const quotedTab = (title: string) => `'${title.replaceAll("'", "''")}'`;
 
 export class SheetsError extends Error {
@@ -157,6 +158,51 @@ export function createSheetsClient(fetcher: typeof fetch) {
         if (!Array.isArray(valueRanges) || valueRanges.length !== tabs.length) throw new SheetsError(502);
         return Object.fromEntries(tabs.map((tab, index) => [tab, object(valueRanges[index]).values]));
       });
+    },
+    // Only update dedicated tabs with matching reserved IDs and titles. A name
+    // collision with a user's own tab must never overwrite their data.
+    async replaceReports(accountJson: string, sheetId: string, reports: Report[]) {
+      const spreadsheet = `${SHEETS_URL}/${encodeURIComponent(sheetId)}`;
+      const url = new URL(spreadsheet);
+      url.searchParams.set("fields", "sheets(properties(sheetId,title,gridProperties(rowCount,columnCount)))");
+      const { sheets } = await call(accountJson, url, {}, READ_SCOPE, 64 * 1024);
+      if (!Array.isArray(sheets)) throw new SheetsError(502);
+      const tabs = sheets.map(sheet => object(object(sheet).properties));
+      const requests: unknown[] = [];
+      for (const { id, title, rows } of reports) {
+        const existing = tabs.find(tab => tab.sheetId === id || tab.title === title);
+        if (existing && (existing.title !== title || existing.sheetId !== id)) throw new SheetsError(502);
+        if (!existing) {
+          requests.push({ addSheet: { properties: { sheetId: id, title, gridProperties: {
+            rowCount: Math.max(1000, rows.length), columnCount: 26, frozenRowCount: 1, frozenColumnCount: 1,
+          } } } });
+        } else {
+          const grid = object(existing.gridProperties);
+          for (const [dimension, extra] of [["ROWS", rows.length - Number(grid.rowCount)],
+            ["COLUMNS", rows[0].length - Number(grid.columnCount)]] as const) {
+            if (extra > 0) requests.push({ appendDimension: { sheetId: id, dimension, length: extra } });
+          }
+        }
+        // The open-ended range also clears rows no longer in the report.
+        requests.push({ updateCells: {
+          range: { sheetId: id, startColumnIndex: 0, endColumnIndex: rows[0].length },
+          fields: "userEnteredValue",
+          rows: rows.map(row => ({ values: row.map(cell => ({
+            userEnteredValue: typeof cell === "number" ? { numberValue: cell } : { stringValue: String(cell) },
+          })) })),
+        } });
+        if (!existing) {
+          requests.push({ repeatCell: { range: { sheetId: id, endRowIndex: 1 },
+            cell: { userEnteredFormat: { textFormat: { bold: true }, backgroundColor: { red: 0.85, green: 0.91, blue: 0.95 } } },
+            fields: "userEnteredFormat(textFormat,backgroundColor)" } });
+          requests.push({ autoResizeDimensions: { dimensions: {
+            sheetId: id, dimension: "COLUMNS", startIndex: 0, endIndex: rows[0].length,
+          } } });
+        }
+      }
+      await call(accountJson, new URL(spreadsheet + ":batchUpdate"), {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ requests }),
+      }, WRITE_SCOPE, 64 * 1024);
     },
     async write(accountJson: string, sheetId: string, tab: string, cells: string, rows: SheetCell[][], method: "append" | "update") {
       const spreadsheet = `${SHEETS_URL}/${encodeURIComponent(sheetId)}`;

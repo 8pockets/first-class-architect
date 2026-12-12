@@ -1378,12 +1378,13 @@ def _page(
         <button type="button" id="study-browse" aria-label="一覧から探す">一覧・検索</button>
       </div>
       <details class="study-progress-summary">
-        <summary>成績・小項目の現在地</summary>
+        <summary>成績・苦手な問題</summary>
         <p class="study-guide">章ごとに1日最大10問。期限が来た復習を優先し、残りを新規問題から選びます。</p>
         <div id="study-metrics" class="study-metrics" aria-label="{metrics_label}"></div>
+        <div id="study-weakness" class="study-weakness" hidden></div>
         <details id="study-map" class="study-map">
           <summary>小項目ごとの現在地を見る</summary>
-          <p>回答の記録です。正解数だけで習得や合格を判定するものではありません。</p>
+          <p>同じ問題は何度解いても1問です。苦手な問題数には改善中も含みます。</p>
           <div id="study-map-content"></div>
         </details>
       </details>
@@ -1404,7 +1405,7 @@ def _page(
       <p>各問題の☆でお気に入りを登録・解除できます。「一覧・検索」の「お気に入りのみ」で絞り込めます。{favorite_about}</p>
       <p>A/Bを選ぶ前に、答えの根拠を一言で説明できるか考えます。根拠が浮かばなければ「分からない」を選ぶと、その問題の正解と解説が開きます。</p>
       <p>カード下部の目アイコンで正解・解説、iアイコンで補助情報、回転矢印でもう一度解けます。コピーアイコンはChatGPTへの解説依頼文をコピーします。ChatGPTに貼り付けて送信してください。正解・解説を含むため、コピー後の回答は練習として扱います。各アイコンには操作名のツールチップがあります。</p>
-      <p>期限が来た問題を、前回の独力での結果が誤答、「分からない」、正解の順に出します。誤答と「分からない」は翌日、独力での初回正解は3日後です。その後は期限以降に独力で正解するたび、次回までの間隔が7、14、30、60日と延びます。「今日の復習」から期限が来た残りの問題も解けます。</p>
+      <p>独力の回答から問題ごとに次の復習日を決めます（FSRS）。期限が来たもののうち、忘れていそうな問題から出します。解説を先に見て答えた問題は、翌日から独力で解けるように1日1問まで優先します。「今日の復習」から期限が来た残りの問題も解けます。</p>
       <p class="search-disclosure">「Googleで解説を探す」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
       {history_controls}
       </details>
@@ -1427,8 +1428,10 @@ def _page(
         <select id="review-filter">
           <option value="all">すべて</option>
           <option value="unanswered">未回答</option>
-          <option value="review">要復習（重点を含む）</option>
-          <option value="priority">重点復習（連続誤答）</option>
+          <option value="review">要復習（苦手を含む）</option>
+          <option value="priority">苦手（改善中を含む）</option>
+          <option value="improving">改善中</option>
+          <option value="recovered">克服</option>
           <option value="history">回答履歴あり</option>
         </select>
       </label>
@@ -1553,6 +1556,22 @@ def _page(
 """
 
 
+def _review_items(chapters: list[tuple[str, str, Catalog | ChapterCatalog, tuple[Principle, ...]]]) -> list[dict]:
+    """Public metadata for the Worker, using the same keys as the chapter cards."""
+    result = []
+    for chapter_id, title, catalog, items in chapters:
+        edition = None if isinstance(catalog, ChapterCatalog) else catalog.question_editions.editions[catalog.question_editions.current]
+        names = {sub.id: sub.title for group in catalog.taxonomy.groups for sub in group.subtopics}
+        for item in items:
+            section = catalog.taxonomy.assignments[item.id]
+            result.append({
+                "chapter": chapter_id, "title": title, "section": section, "sectionTitle": names[section],
+                "itemId": item.id, "revision": _question_revision(item, display_facets(catalog, item)),
+                "number": display_question_reference(catalog, item, edition), "anchor": item.code,
+            })
+    return result
+
+
 def _chapter_home(
     base_url: str,
     chapters: list[tuple[str, str, Catalog | ChapterCatalog, tuple[Principle, ...]]],
@@ -1576,6 +1595,7 @@ def _chapter_home(
             <div class="chapter-progress" data-chapter-progress hidden>
               <p>着手 <strong data-chapter-started></strong> / {len(items)}問</p>
               <p>今日の復習 <strong data-chapter-review></strong>問</p>
+              <p data-chapter-weakness></p>
               <progress max="{len(items)}" value="0" aria-label="着手した問題数"></progress>
             </div>
           </a>
@@ -1692,12 +1712,15 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
             for asset in _TRANSFER_ASSETS:
                 (assets / asset).write_text(_asset_text(asset), encoding="utf-8")
         if worker:
+            (assets / "review-items.json").write_text(
+                json.dumps(_review_items(index_chapters), ensure_ascii=False, separators=(",", ":")), encoding="utf-8",
+            )
             for asset in _STEEL_ASSETS:
                 (assets / asset).write_text(_asset_text(asset), encoding="utf-8")
             (temp / ".assetsignore").write_text(f"/{_OUTPUT_MARKER}\n", encoding="utf-8")
             allowed = {
                 "index.html", "404.html", "research/index.html", *chapter_pages,
-                "history-transfer/index.html", ".assetsignore", _OUTPUT_MARKER,
+                "history-transfer/index.html", ".assetsignore", _OUTPUT_MARKER, "assets/review-items.json",
                 *(f"assets/{asset}" for asset in (*_PUBLIC_ASSETS, *_STEEL_ASSETS, *_TRANSFER_ASSETS)),
             }
             files = {path.relative_to(temp).as_posix() for path in temp.rglob("*") if path.is_file()}

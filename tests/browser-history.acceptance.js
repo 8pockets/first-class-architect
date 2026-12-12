@@ -93,7 +93,7 @@ async (page) => {
       log = await answers(first);
       check(log.length === 3 && log.filter((entry) => entry.independent).length === 1, "Reload erased exposure evidence");
 
-      for (const [day, right, expected] of [[7, false, "重点復習"], [8, true, "要復習"], [9, true, "正解"]]) {
+      for (const [day, right, expected] of [[7, false, "苦手"], [8, true, "改善中"], [9, true, "克服"]]) {
         // Advance on the next document, not while yesterday's answer remains
         // on screen (which would correctly count as seeing today's answer).
         await view.evaluate((day) => sessionStorage.setItem("history-test-clock",

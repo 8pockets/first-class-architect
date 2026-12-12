@@ -154,12 +154,12 @@
     const retry = card.querySelector("[data-answer-retry]");
     if (retry) retry.hidden = !attempt?.answered;
     if (result || details) {
-      const state = summary.priority ? "重点復習" : summary.review ? "要復習" : summary.unanswered ? "未回答" : "回答済み";
+      const state = summary.statusLabel;
       if (result) {
         const labels = answer
           ? [answerLabel(answer),
             ...(!answer.independent ? ["同日の練習"] : []),
-            ...(summary.review ? [state] : [])]
+            ...(summary.review || summary.recovered || summary.awaitingFirst ? [state] : [])]
           : summary.latest?.correct === null ? ["分からない", ...(summary.review ? [state] : [])] : [state];
         result.textContent = labels.join(" · ");
         result.dataset.reviewState = summary.priority ? "priority" : summary.review ? "review" : "none";
@@ -180,7 +180,8 @@
       const oldText = summary.oldAnswers.length
         ? ` 旧版の回答${summary.oldAnswers.length}件は今回の判定に含めません。`
         : "";
-      if (details) details.textContent = `${outcome}${state}。独力の連続誤答：${summary.wrongStreak}回。${summary.review ? `要復習を外すまで独力正解：${summary.recoveryDays}/2回。` : ""}${nextReview}${latestText}${oldText}`;
+      const breakdown = !summary.latestIndependent ? "" : `独力で正解 ${summary.correct}回・誤答 ${summary.wrong}回・分からない ${summary.unknown}回。`;
+      if (details) details.textContent = `${outcome}${state}。${breakdown}独力の連続誤答：${summary.wrongStreak}回。${summary.review ? `要復習を外すまで独力正解：${summary.recoveryDays}/2回。` : ""}${nextReview}${latestText}${oldText}`;
     }
     const list = card.querySelector("[data-answer-history-list]");
     if (list) {

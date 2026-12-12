@@ -7,7 +7,6 @@
   const MAX_EVENTS = 100000;
   const MAX_IMPORT_BYTES = 20 * 1024 * 1024;
   const UNKNOWN_CHOICE = "unknown";
-  const REVIEW_INTERVAL_DAYS = [3, 7, 14, 30, 60];
   const DAY_MS = 86_400_000;
   const validToken = (value) =>
     typeof value === "string" && /^[a-zA-Z0-9._:-]{1,200}$/.test(value);
@@ -84,7 +83,35 @@
     return mergeEvents(backup.events);
   }
 
-  function summarize(events, itemId, revision) {
+  // FSRS-6, default parameters and 90% retention. Both clients run this
+  // day-based subset (Again/Good, no short-term steps or random fuzz).
+  // See docs/adr/0002-review-history-and-fsrs.md for the equations and reference version.
+  const weights = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001,
+    1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542];
+  const round = (n) => Math.round(n * 1e8) / 1e8;
+  const clamp = (value, low, high) => Math.max(low, Math.min(value, high));
+  const factor = round(0.9 ** (-1 / weights[20]) - 1);
+  const initialDifficulty = (rating) => round(weights[4] - Math.exp((rating - 1) * weights[5]) + 1);
+  function recall(memory, day) {
+    const elapsed = Math.max(0, (Date.parse(day) - Date.parse(memory.day)) / DAY_MS);
+    return round((1 + factor * elapsed / memory.stability) ** -weights[20]);
+  }
+
+  function updateMemory(previous, { day, correct }) {
+    const w = weights;
+    const rating = correct === true ? 3 : 1;
+    if (!previous) return { day, stability: w[rating - 1], difficulty: clamp(initialDifficulty(rating), 1, 10) };
+    const { stability: s, difficulty: d } = previous;
+    const forgotten = 1 - recall(previous, day);
+    const adjusted = d + round(w[6] * (3 - rating) * (10 - d) / 9);
+    const difficulty = clamp(round(w[7] * initialDifficulty(4) + (1 - w[7]) * adjusted), 1, 10);
+    const stability = correct === true
+      ? s * (1 + Math.exp(w[8]) * (11 - d) * s ** -w[9] * (Math.exp(w[10] * forgotten) - 1))
+      : Math.min(s, w[11] * d ** -w[12] * ((s + 1) ** w[13] - 1) * Math.exp(w[14] * forgotten));
+    return { day, difficulty, stability: round(clamp(stability, 0.001, 36500)) };
+  }
+
+  function summarize(events, itemId, revision, day = localDay(new Date())) {
     const related = events.filter((event) => event.itemId === itemId);
     const current = related.filter((event) => event.revision === revision).sort(order);
     const answers = current.filter((event) => event.type === "answer");
@@ -95,38 +122,38 @@
       if (event.type === "answer" && event.independent && !exposedDays.has(event.day)) independentAnswers.push(event);
       exposedDays.add(event.day);
     }
-    let review = false;
+    let memory = null;
     let wrongStreak = 0;
     let recoveryDays = 0;
-    let correctStreak = 0;
-    let nextReviewDay = null;
+    let wrong = 0;
+    let unknown = 0;
     for (const answer of independentAnswers) {
-      if (answer.correct !== true) {
-        review = true;
-        wrongStreak = answer.correct === false ? wrongStreak + 1 : 0;
-        recoveryDays = 0;
-        correctStreak = 0;
-        nextReviewDay = daysAfter(answer.day, 1);
-      } else {
-        wrongStreak = 0;
-        if (review) {
-          recoveryDays++;
-          if (recoveryDays >= 2) review = false;
-        }
-        // A correct answer before the scheduled day does not lengthen the interval.
-        if (nextReviewDay && answer.day < nextReviewDay) continue;
-        correctStreak = Math.min(correctStreak + 1, REVIEW_INTERVAL_DAYS.length);
-        nextReviewDay = daysAfter(answer.day, REVIEW_INTERVAL_DAYS[correctStreak - 1]);
-      }
+      memory = updateMemory(memory, answer);
+      wrongStreak = answer.correct === false ? wrongStreak + 1 : 0;
+      if (answer.correct === false) wrong++;
+      if (answer.correct === null) unknown++;
+      recoveryDays = answer.correct === true ? recoveryDays + 1 : 0;
     }
+    const failures = wrong + unknown;
+    const review = failures > 0 && recoveryDays < 2;
+    const priority = review && failures >= 2;
+    const improving = priority && recoveryDays === 1;
+    const recovered = failures >= 2 && !review;
+    const awaitingFirst = !memory && answers.length > 0;
+    // Stability is the interval in days at the target retention of 90%.
+    const nextReviewDay = memory ? daysAfter(memory.day, Math.max(1, Math.round(memory.stability)))
+      : awaitingFirst ? daysAfter(answers[0].day, 1) : null;
+    const statusLabel = improving ? "改善中" : priority ? "苦手" : review ? "要復習" :
+      recovered ? "克服" : awaitingFirst ? "独力で未挑戦" : memory ? "回答済み" : "未回答";
     return {
       answers, oldAnswers, independentAnswers,
       latest: answers.at(-1) ?? null,
       latestIndependent: independentAnswers.at(-1) ?? null,
-      nextReviewDay,
+      nextReviewDay, memory, retrievability: memory ? recall(memory, day) : null,
       unanswered: answers.length === 0,
       hasHistory: answers.length + oldAnswers.length > 0,
-      review, priority: review && wrongStreak >= 2, wrongStreak,
+      review, priority, improving, recovered, awaitingFirst, statusLabel,
+      wrongStreak, wrong, unknown, correct: independentAnswers.length - failures,
       recoveryDays: review ? recoveryDays : 0,
     };
   }
@@ -135,6 +162,8 @@
     if (filter === "unanswered") return summary.unanswered;
     if (filter === "review") return summary.review;
     if (filter === "priority") return summary.priority;
+    if (filter === "improving") return summary.improving;
+    if (filter === "recovered") return summary.recovered;
     if (filter === "history") return summary.hasHistory;
     return filter === "all";
   }

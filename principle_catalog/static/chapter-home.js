@@ -35,6 +35,8 @@ function render() {
       const started = totals.total - totals.unanswered;
       link.querySelector("[data-chapter-started]").textContent = started;
       link.querySelector("[data-chapter-review]").textContent = totals.todayReview;
+      link.querySelector("[data-chapter-weakness]").textContent =
+        `苦手 ${totals.priority}問 ／ 独力で試した ${totals.tried}問`;
       link.querySelector("progress").value = started;
     }
   }

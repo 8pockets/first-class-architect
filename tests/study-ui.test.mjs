@@ -88,7 +88,7 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
   const ids = ["study-dashboard", "study-tier", "study-status", "study-session", "study-session-title", "study-session-progress",
     "study-session-result", "study-session-summary", "study-review-skipped", "study-open-result", "study-resume",
     "catalog-controls", "study-return", "study-finish", "study-toggle-answers", "study-metrics",
-    "study-map-content", "study-start", "study-review", "study-pause", "study-browse", "catalog-search", "progress-filter",
+    "study-weakness", "study-map-content", "study-start", "study-review", "study-pause", "study-browse", "catalog-search", "progress-filter",
     "source-kind-filter", "coverage-filter", "review-filter", "history-status", "history-export", "history-import",
     "toggle-visible-answers", "reset-filters", "visible-count", "empty-state", "catalog-browser", "study-session-menu",
     "favorite-filter", "favorite-status", "study-route-notice", "study-route-message", "study-route-home"];
@@ -424,7 +424,8 @@ test("optional practice has separate events and cannot mark a main question done
   assert.equal(app.state().done.length, 0);
   assert.equal(app.history.summarize(app.events(), "steel.item-0", "rev1").review, true);
   const metricCells = app.$("study-metrics").children;
-  assert.equal(metricCells[3].children[0].textContent, "0");
+  const today = metricCells.find(cell => cell.children[1].textContent === "今日の回答");
+  assert.equal(today.children[0].textContent, "0");
 });
 
 test("an in-set prerequisite only scrolls within the same page and return keeps answers open", () => {
@@ -464,10 +465,10 @@ test("compact review status retains priority and separate-day recovery details",
     app.day(15);
   } });
   const card = app.cards[0];
-  assert.equal(card.querySelector("[data-answer-result]").textContent, "重点復習");
+  assert.equal(card.querySelector("[data-answer-result]").textContent, "苦手");
   assert.match(card.querySelector("[data-answer-status-details]").textContent, /連続誤答：2回/);
   app.answer(0, "A");
-  assert.equal(card.querySelector("[data-answer-result]").textContent, "正解 · 要復習");
+  assert.equal(card.querySelector("[data-answer-result]").textContent, "正解 · 改善中");
   assert.match(card.querySelector("[data-answer-status-details]").textContent, /独力正解：1\/2回/);
 });
 

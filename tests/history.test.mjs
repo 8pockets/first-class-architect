@@ -67,7 +67,8 @@ test("two independent wrong attempts make priority; two later distinct local day
   assert.equal(app.summary().priority, true);
   assert.equal(app.summary().wrongStreak, 2);
   app.day(8); app.answer("A");
-  assert.equal(app.summary().priority, false);
+  assert.equal(app.summary().priority, true);
+  assert.equal(app.summary().improving, true);
   assert.equal(app.summary().review, true);
   assert.equal(app.summary().recoveryDays, 1);
   app.answer("A");
@@ -112,22 +113,49 @@ test("an unknown answer schedules tomorrow without scoring or carrying a wrong s
   assert.throws(() => history.validateEvent({ ...skipped, correct: false }), /採点データ/);
 });
 
-test("review intervals grow on due correct answers and reset after an early independent error", () => {
+// Day-based reference vectors from ts-fsrs 5.4.2, next_state + next_interval:
+// default parameters, enable_short_term=false, enable_fuzz=false, ratings Good/Again.
+test("FSRS-6 replays elapsed days, including early reviews, late reviews and a lapse", () => {
   const app = boot();
-  for (const [day, nextReviewDay] of [
-    [6, "2026-10-09"], [7, "2026-10-09"], [9, "2026-10-16"],
-    [18, "2026-11-01"], [32, "2026-12-01"], [62, "2027-01-30"], [122, "2027-03-31"],
+  for (const [day, choice, stability, difficulty, due] of [
+    [6, "A", 2.3065, 2.11810397, "2026-10-08"],
+    [7, "A", 7.31530068, 2.11121424, "2026-10-14"],
+    [9, "A", 16.12727185, 2.1043314, "2026-10-25"],
+    [18, "A", 47.33578119, 2.09745544, "2026-12-04"],
+    [32, "A", 92.18293456, 2.09058635, "2027-02-01"],
+    [62, "A", 177.22087968, 2.08372413, "2027-05-27"],
+    [122, "A", 329.0676699, 2.07686878, "2027-12-25"],
+    [123, "B", 5.10082874, 7.38094902, "2027-02-05"],
+    [124, "A", 7.06957723, 7.36879644, "2027-02-08"],
+    [127, "A", 12.18484163, 7.35665601, "2027-02-16"],
   ]) {
     app.day(day);
-    app.answer("A");
-    assert.equal(app.summary().nextReviewDay, nextReviewDay);
+    app.answer(choice);
+    const state = app.summary();
+    assert.equal(state.memory.stability, stability);
+    assert.equal(state.memory.difficulty, difficulty);
+    assert.equal(state.nextReviewDay, due);
   }
-  app.day(123); app.answer("B");
-  assert.equal(app.summary().nextReviewDay, "2027-02-01");
-  app.day(124); app.answer("A");
-  assert.equal(app.summary().nextReviewDay, "2027-02-04");
-  app.day(127); app.answer("A");
-  assert.equal(app.summary().nextReviewDay, "2027-02-11");
+});
+
+test("non-consecutive failures, improvement, recovery and relapse use only independent days", () => {
+  const app = boot();
+  for (const [day, choice, label] of [
+    [1, "B", "要復習"], [2, "A", "要復習"], [3, "unknown", "苦手"],
+    [4, "A", "改善中"], [5, "A", "克服"], [6, "unknown", "苦手"],
+  ]) {
+    app.day(day); app.answer(choice);
+    const before = app.summary();
+    app.answer("A");
+    assert.equal(app.summary().statusLabel, label);
+    assert.deepEqual(app.summary().memory, before.memory);
+    assert.equal(history.matchesFilter(before, "improving"), label === "改善中");
+    assert.equal(history.matchesFilter(before, "recovered"), label === "克服");
+  }
+  assert.equal(app.summary().wrong, 1);
+  assert.equal(app.summary().unknown, 2);
+  assert.equal(app.summary().correct, 3);
+  assert.equal(app.summary("rev2").memory, null);
 });
 
 test("a question revision has fresh status without deleting or regrading the past", () => {

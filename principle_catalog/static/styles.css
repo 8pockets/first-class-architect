@@ -2207,6 +2207,53 @@ a:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+.study-weakness {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+.study-weakness h3 { margin: 0; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.study-weakness p { margin: 6px 0; color: var(--ink-soft); font-size: .84rem; }
+.study-weakness div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 14px;
+  gap: 5px;
+}
+.study-weakness div > * {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 60px;
+  padding: 4px 0;
+  color: var(--ink-soft);
+  font-size: .77rem;
+  line-height: 1.6;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.study-weakness strong { font-size: 1.05rem; }
+.study-weakness div a {
+  color: var(--blue-dark);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.study-weakness a span, #study-map-content a strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.study-weakness div a:hover { border-color: var(--blue); }
+#study-map-content li > a:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+}
+#study-map-content a span { color: var(--ink-soft); }
+#study-map-content li > a + a { color: var(--blue-dark); font-weight: 700; }
+
 .study-map {
   margin-top: 16px;
   border-top: 1px solid var(--line);

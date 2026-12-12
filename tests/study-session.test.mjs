@@ -67,7 +67,7 @@ test("ten due reviews use all daily slots and additional review includes only th
   assert.equal(select({ events: afterSet }).length, 0);
   assert.deepEqual(Array.from(select({ events: afterSet, mode: "review" }), ({ itemId }) => itemId), due.slice(10).map(({ itemId }) => itemId));
   const tomorrow = select({ events: afterSet, mode: "review", day: "2026-10-16" });
-  assert.deepEqual(Array.from(tomorrow, ({ itemId }) => itemId), [...due.slice(10), due[0]].map(({ itemId }) => itemId));
+  assert.deepEqual(Array.from(tomorrow, ({ itemId }) => itemId), [due[0], ...due.slice(10)].map(({ itemId }) => itemId));
 });
 
 test("review-only sets contain at most ten eligible reviews and never new items", () => {
@@ -78,26 +78,26 @@ test("review-only sets contain at most ten eligible reviews and never new items"
   assert.equal(select({ mode: "review" }).length, 0);
 });
 
-test("both set types prioritize due wrong, unknown and correct answers in that order", () => {
+test("both set types rank by retrievability, with equal weight for unknown and wrong", () => {
   const events = [event(items[0], { day: "2026-10-12", correct: true }), event(items[1], { choice: "unknown", correct: null }),
     event(items[2]), event(items[3], { day: "2026-10-13" }), event(items[4], { day: "2026-10-06", correct: true }),
     event(items[4], { day: "2026-10-09", correct: true }), event(items[5], { day: DAY, choice: "unknown", correct: null })];
-  const expected = [items[3], items[2], items[1], items[0]].map(({ itemId }) => itemId);
+  const expected = [items[3], items[1], items[2], items[0]].map(({ itemId }) => itemId);
   const reviews = (mode) => Array.from(select({ events, mode }).filter(({ kind }) => kind === "review"), ({ itemId }) => itemId);
   assert.deepEqual(reviews("review"), expected);
   assert.deepEqual(reviews("mixed"), expected);
-  assert.equal(select({ events, mode: "review", day: "2026-10-16" }).some(({ itemId }) => itemId === items[4].itemId), true);
+  assert.equal(select({ events, mode: "review", day: "2026-10-23" }).some(({ itemId }) => itemId === items[4].itemId), true);
   const progress = sessions.summarizeProgress({ items, events, day: DAY });
   assert.equal(progress.todayReview, expected.length);
   assert.equal(progress.todayAnswered, 0);
 });
 
-test("an assisted skip can be revisited as a new independent attempt on a later date", () => {
+test("an assisted skip is offered as a review from the next day", () => {
   const events = [event(items[0], { type: "view" }), event(items[0], { choice: "unknown", correct: null, independent: false })];
-  assert.equal(select({ events, mode: "review" }).length, 0);
+  assert.equal(select({ events, mode: "review" }).length, 1);
   assert.equal(select({ events, day: "2026-10-14" }).some(({ itemId }) => itemId === items[0].itemId), false);
   assert.equal(select({ events })[0].itemId, items[0].itemId);
-  assert.equal(select({ events })[0].kind, "new");
+  assert.equal(select({ events })[0].kind, "review");
 });
 
 test("same-day answer and disclosure exclude both review and new items", () => {
@@ -127,9 +127,9 @@ test("revision changes reintroduce only the changed question without mutating ol
   assert.equal(JSON.stringify(old), original);
 });
 
-test("assisted mistakes alone do not enter the independent review queue", () => {
+test("assisted mistakes get a first-try slot without changing performance", () => {
   const events = [event(items[0], { type: "view" }), event(items[0], { independent: false })];
-  assert.equal(select({ events }).some((value) => value.itemId === items[0].itemId), false);
+  assert.equal(select({ events })[0].itemId, items[0].itemId);
   assert.equal(sessions.summarizeProgress({ items, events, day: DAY }).review, 0);
 });
 
@@ -138,7 +138,7 @@ test("two later independent correct answers clear the weak-card flag and retain 
     event(items[0], { day: "2026-10-13", correct: true })];
   assert.equal(sessions.summarizeProgress({ items, events, day: DAY }).review, 0);
   assert.equal(select({ events, mode: "review", day: "2026-10-14" }).length, 0);
-  assert.equal(select({ events, mode: "review" })[0].itemId, items[0].itemId);
+  assert.equal(select({ events, mode: "review", day: "2026-10-17" })[0].itemId, items[0].itemId);
 });
 
 test("saved sets retain item order, completion, and position across days and catalog reordering", () => {
@@ -249,7 +249,7 @@ test("personal counts exclude variants and retired cards, count each main questi
     event(item(99), { day: DAY })];
   const result = sessions.summarizeProgress({ items: values, events, day: DAY });
   assert.deepEqual(clean({ ...result, byTier: undefined, bySection: undefined }),
-    { total: 3, unanswered: 1, review: 1, priority: 1, todayAnswered: 2, todayReview: 1 });
+    { total: 3, unanswered: 1, review: 1, priority: 1, tried: 2, improving: 0, recovered: 0, todayAnswered: 2, todayReview: 1 });
   assert.equal(result.byTier[1].priority, 1);
   assert.equal(result.byTier[2].todayAnswered, 1);
   assert.equal(result.byTier[3].unanswered, 1);
@@ -273,4 +273,28 @@ test("module also exposes the same API through CommonJS", () => {
   vm.runInNewContext(readFileSync(new URL("../principle_catalog/static/study-session.js", import.meta.url), "utf8"), common);
   assert.equal(common.module.exports, common.ArchitectStudySession);
   assert.equal(typeof common.module.exports.selectItems, "function");
+});
+
+test("reserve one assisted question per day, then all dated reviews, waiting questions and new", () => {
+  const pending = items.slice(15, 17).flatMap((x) => [event(x, { type: "view" }),
+    event(x, { independent: false, correct: true })]);
+  const due = items.slice(0, 12).map((x) => event(x));
+  const events = [...due, ...pending];
+  const first = select({ events });
+  assert.equal(first.length, 10);
+  assert.deepEqual(clean(first).map(x => x.itemId), [items[15], ...items.slice(0, 9)].map(x => x.itemId));
+  const after = [...events, event(items[15], { day: DAY, correct: true })];
+  assert.deepEqual(clean(select({ events: after })).map(x => x.itemId), items.slice(0, 9).map(x => x.itemId));
+  const short = select({ events: [...due.slice(0, 3), ...pending] });
+  assert.equal(short.filter(x => x.kind === "review").length, 5);
+  assert.equal(short.filter(x => x.kind === "new").length, 5);
+  const totals = sessions.summarizeProgress({ items, events: pending, day: DAY });
+  assert.equal(totals.todayReview, 2);
+  assert.equal(totals.tried, 0);
+  assert.equal(totals.priority, 0);
+});
+
+test("a sufficiently overdue success outranks a more recent failure", () => {
+  const events = [event(items[0]), event(items[1], { day: "2026-06-01", correct: true })];
+  assert.equal(select({ events })[0].itemId, items[1].itemId);
 });

@@ -22,6 +22,7 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
   const jwk = { ...await exportJWK(googleKey.publicKey), alg: "RS256", kid: keyId, use: "sig" };
   const counters = { jwks: 0, token: 0, sheets: 0 };
   const writes = [];
+  const reports = new Map();
   const scopes = new Map();
   const readScope = "https://www.googleapis.com/auth/spreadsheets.readonly";
   const writeScope = "https://www.googleapis.com/auth/spreadsheets";
@@ -72,12 +73,43 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
     if (request.method === "GET" && url.origin === "https://sheets.googleapis.com"
         && [catalogUrl, learningUrl].includes(url.pathname)) {
       assert.equal(scopes.get(request.headers.get("Authorization")), readScope);
+      if (url.searchParams.get("fields") === "sheets(properties(sheetId,title,gridProperties(rowCount,columnCount)))") {
+        return Response.json({ sheets: [...reports.values()].map(({ properties }) => ({ properties })) });
+      }
       assert.equal(url.searchParams.get("fields"), "sheets(properties(title))");
       const names = new Set([
         ...(url.pathname === catalogUrl ? Object.keys(rows) : []),
         ...(url.pathname === learningUrl ? [...Object.keys(learning), "SteelJournal"] : []),
       ]);
       return Response.json({ sheets: [...names].map((tab) => ({ properties: { title: title(tab) } })) });
+    }
+    if (request.method === "POST" && url.origin === "https://sheets.googleapis.com"
+        && url.pathname === learningUrl + ":batchUpdate") {
+      assert.equal(scopes.get(request.headers.get("Authorization")), writeScope);
+      const batch = await request.json();
+      const next = structuredClone(reports);
+      for (const entry of batch.requests) {
+        if (entry.addSheet) {
+          const { properties } = entry.addSheet;
+          if (next.has(properties.sheetId) || [...next.values()].some(tab => tab.properties.title === properties.title)) {
+            return unavailableRange();
+          }
+          next.set(properties.sheetId, { properties, rows: [] });
+        } else if (entry.appendDimension) {
+          const { sheetId, dimension, length } = entry.appendDimension;
+          next.get(sheetId).properties.gridProperties[dimension === "ROWS" ? "rowCount" : "columnCount"] += length;
+        } else if (entry.updateCells) {
+          const { range, fields, rows } = entry.updateCells;
+          assert.equal(fields, "userEnteredValue");
+          assert.ok(next.has(range.sheetId));
+          next.get(range.sheetId).rows = rows.map(row => row.values.map(({ userEnteredValue: cell }) => {
+            assert.ok(!("formulaValue" in cell));
+            return cell.numberValue ?? cell.stringValue;
+          }));
+        } else assert.ok(entry.repeatCell || entry.autoResizeDimensions);
+      }
+      for (const [id, tab] of next) reports.set(id, tab);
+      return Response.json({ replies: batch.requests.map(() => ({})) });
     }
     const tabs = url.searchParams.getAll("ranges").map((value) => logicalTab.get(value.slice(1, -1)));
     if (tabs.includes(undefined)) return unavailableRange();
@@ -129,5 +161,5 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
     assert.fail(`Unexpected outbound request: ${request.method} ${url.origin}${url.pathname}`);
   }
 
-  return { env, sign, counters, writes, learning, steel, upstream, fetch: (input, init) => upstream(new Request(input, init)) };
+  return { env, sign, counters, writes, learning, steel, reports, upstream, fetch: (input, init) => upstream(new Request(input, init)) };
 }

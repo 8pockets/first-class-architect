@@ -28,6 +28,10 @@ uv run --locked python -m principle_catalog build --output tmp/pages-root/first-
 uv run --locked python -m http.server 8766 --bind 127.0.0.1 --directory tmp/pages-root
 ```
 
+### 復習と分析のモック検証
+
+新しいモックで [苦手な問題の受け入れ試験](../tests/browser-review.acceptance.js) を実行する。RC造の合成履歴を使い、小項目からの絞り込み、正解直後の改善中表示、TOPの集計を確認できる。Workerの `npm run test:worker` はモック上の分析タブへの書き込みと、同名タブがある場合の保護も確認する。
+
 ## 本番運用
 
 1. [ローカルのモック検証](#ローカルのモック検証) を行い、PRの `validate` が成功してから `main` へマージする。アプリを生成する教材YAMLの変更では、問題ID・版と出典も確認する。 [チャプターと問題の作成・公開](./principle-catalog.md)
@@ -59,6 +63,16 @@ uv run --locked python -m http.server 8766 --bind 127.0.0.1 --directory tmp/page
 | 旧教材 | `Lessons` |
 | 旧学習の問題 | `Questions` |
 | 旧教材の出典 | `Sources` |
+
+この版では、履歴の同期後に以下の3タブを自動生成する。教材の分類と問題の版はサイトと同じビルドの `assets/review-items.json` を使う。学習者の回答は公開アセットに含めない。
+
+| 自動集計タブ | 専用シートID | 内容 |
+| --- | --- | --- |
+| 問題別成績 | 152400001 | 現行版の問題ごとの独力の結果・練習回数・最終独力日・問題リンク |
+| 苦手分野 | 152400002 | チャプター・小項目ごとの苦手、独力で試した問題数、改善中、克服 |
+| 復習予定 | 152400003 | 復習予定日、集計時点の推定想起確率、安定度、難易度 |
+
+これらの集計列は再作成されるため、手入力のメモは別の場所に残す。既存タブの名前と専用IDが一致しない場合、集計は書き込まない。「学習記録」の保存と集計処理は独立している。集計時刻が古い場合は、Workerの警告、同名タブ・IDの競合、APIのエラーを確認する。次の履歴送信で再集計する。
 
 シートを手動で変更する前に変更履歴で版を控え、更新範囲・件数・影響する履歴を確認する。変更後は本人の画面で履歴と同期を照合する。 [Google Sheetsの変更履歴](https://support.google.com/docs/answer/190843)
 
