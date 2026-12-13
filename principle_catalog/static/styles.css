@@ -800,12 +800,20 @@ a:focus-visible {
   margin: 16px 0 0;
 }
 
+.answer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
 .answer-key {
   display: flex;
   align-items: center;
   gap: 8px;
-  width: fit-content;
-  margin: 17px 0 0;
+  margin: 0;
   padding: 5px 9px;
   color: var(--blue-dark);
   background: #e3edf1;
@@ -922,10 +930,8 @@ a:focus-visible {
   color: #a32f2f;
 }
 
-.explanation-search-action {
-  padding: 14px 24px 16px 28px;
-  background: #f8f5ee;
-  border-bottom: 1px solid var(--line);
+.answer-row .explanation-search-action {
+  display: flex;
 }
 
 .explanation-search-button {
@@ -934,20 +940,23 @@ a:focus-visible {
   min-height: 44px;
   align-items: center;
   justify-content: center;
+  text-decoration: none;
+}
+
+.research-card .explanation-search-button {
   padding: 8px 16px;
   color: white;
   background: var(--blue);
   border-radius: 8px;
   font-size: 0.8rem;
   font-weight: 800;
-  text-decoration: none;
 }
 
-.explanation-search-button:hover {
+.research-card .explanation-search-button:hover {
   background: var(--blue-dark);
 }
 
-.explanation-search-button:focus-visible {
+.research-card .explanation-search-button:focus-visible {
   outline: 3px solid var(--blue-dark);
   outline-offset: 3px;
 }
@@ -1794,7 +1803,6 @@ a:focus-visible {
     white-space: normal;
   }
 
-  .explanation-search-action,
   .research-card .explanation-search-action {
     padding: 20px 18px 20px 23px;
   }
@@ -1931,7 +1939,8 @@ a:focus-visible {
   padding-block: 10px;
   overflow-wrap: anywhere;
 }
-.unknown-choice {
+.unknown-choice,
+.answer-row .explanation-search-button {
   position: relative;
   isolation: isolate;
   min-width: 44px;
@@ -1941,9 +1950,11 @@ a:focus-visible {
   color: var(--blue-dark);
   background: transparent;
   font-size: 0.875rem;
+  line-height: 1.7;
   cursor: pointer;
 }
-.unknown-choice::before {
+.unknown-choice::before,
+.answer-row .explanation-search-button::before {
   position: absolute;
   inset: 6px 0;
   z-index: -1;
@@ -1953,10 +1964,13 @@ a:focus-visible {
   content: "";
 }
 @media (hover: hover) and (pointer: fine) {
-  .unknown-choice:hover::before { background: #edf2f4; }
+  .unknown-choice:hover::before,
+  .answer-row .explanation-search-button:hover::before { background: #edf2f4; }
 }
-.unknown-choice:focus-visible { outline: none; }
-.unknown-choice:focus-visible::before { outline: 3px solid var(--blue); outline-offset: -3px; }
+.unknown-choice:focus-visible,
+.answer-row .explanation-search-button:focus-visible { outline: none; }
+.unknown-choice:focus-visible::before,
+.answer-row .explanation-search-button:focus-visible::before { outline: 3px solid var(--blue); outline-offset: -3px; }
 .unknown-choice:disabled { display: none; }
 .answer-retry { align-self: flex-start; margin: 0 var(--card-inset-end) 12px var(--card-inset-start); max-width: calc(100% - var(--card-inset-start) - var(--card-inset-end)); }
 .answer-history { margin: 14px var(--card-inset-end) 0 var(--card-inset-start); padding-top: 12px; border-top: 1px solid #d9ded8; font-size: .85rem; }
@@ -2575,7 +2589,6 @@ a:focus-visible {
 .card-tools-content { padding: 0 var(--card-inset-end) 8px var(--card-inset-start); }
 .answer-status-details { margin: 0 0 12px; color: var(--ink-soft); font-size: .85rem; line-height: 1.7; overflow-wrap: anywhere; }
 .card-content-type { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--ink-soft); font-size: 0.8rem; }
-.answer-content .explanation-search-action { padding: 8px 0; border: 0; background: none; }
 .card-tools .answer-history { margin: 0; padding-top: 0; }
 .card-tools .card-source { padding: 0; background: none; }
 
