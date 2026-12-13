@@ -47,11 +47,33 @@ def test_windows_and_confirmed_absence():
     assert r["points"] == dict(recent=30, older=10, necessity=25, application=15)
     assert r["incomplete"] and r["score_floor"] == 80
     d = decision("y", need=10, use=0)
-    assert summarize(d)[0]["trial_priority"] is None
+    r, = summarize(d)
+    assert r["frequency_status"] == "直接未確認" and r["learning_priority"] == "C"
+    assert r["points"]["recent"] is r["points"]["older"] is r["score_floor"] is None
     r, = summarize(d, checked_years=list(range(2007, 2027)))
     assert r["trial_priority"] == "C" and r["recent"]["count"] == 0
+    assert r["frequency_status"] == "全期間確認" and r["score_floor"] == 10
+    assert r["points"]["recent"] == r["points"]["older"] == 0
     d["evidence"].append(evidence(None, "未確認", "年度不明"))
-    assert summarize(d, checked_years=list(range(2007, 2027)))[0]["trial_priority"] is None
+    assert summarize(d, checked_years=list(range(2007, 2027)))[0]["base_priority"] is None
+
+
+@pytest.mark.parametrize("need,use,level", [(35, 15, "A"), (35, 8, "B"), (25, 15, "B"),
+                                           (25, 0, "B"), (10, 15, "B"), (10, 8, "C"), (0, 0, "C")])
+def test_provisional_learning_order_does_not_fabricate_exam_counts(need, use, level):
+    d = decision("x", need=need, use=use)
+    d["evidence"] = [evidence(2022, "関連"), evidence(2025, "未確認"), evidence(2006)]
+    r, = summarize(d)
+    assert r["learning_priority"] == r["trial_priority"] == level
+    assert r["understanding_points"] == need + use and r["priority_basis"] == "理解と応用"
+    assert r["frequency_status"] == "直接未確認" and r["base_priority"] is None
+    assert priority.sensitivity([r]) == {"45": [], "55": []}
+    d["evidence"].append(evidence(2016))
+    updated, = summarize(d)
+    assert updated["frequency_status"] == "直接確認あり" and updated["priority_basis"] == "出題と理解"
+    assert updated["score_floor"] == need + use + 5
+    assert updated["points"]["recent"] is None and updated["points"]["older"] == 5
+    assert "SABC".index(updated["learning_priority"]) <= "SABC".index(level)
 
 
 @pytest.mark.parametrize("points,level", [(29, "C"), (30, "B"), (54, "B"),
@@ -74,8 +96,12 @@ def test_prerequisite_exception_is_explicit_and_does_not_cascade():
                              decision("low", supports=["a", "b"]), b, a)
     assert r["promoted"] and r["base_priority"] is None and r["trial_priority"] == "S"
     assert r["qualified_supports"] == ["a", "b"] and r["recent"]["count"] is None
-    assert s["qualified_supports"] == ["a"] and s["trial_priority"] is None
-    assert low["trial_priority"] is None
+    assert r["priority_basis"] == "不可欠な前提" and r["frequency_status"] == "直接未確認"
+    assert s["qualified_supports"] == ["a"] and s["learning_priority"] == "A"
+    assert low["learning_priority"] == "B"
+    result, *_ = summarize(decision("c", need=35, supports=["a", "tentative"]),
+                           a, decision("tentative", need=35))
+    assert result["learning_priority"] == "A" and not result["promoted"]
 
 
 def test_reject_ambiguous_or_circular_supports():
@@ -153,11 +179,11 @@ def test_backtest_hides_current_and_future_evidence_and_recomputes_promotions():
         decision("prior", need=35, supports=["a", "b"]),
         decision("other", [2025], need=10, use=0)])
     first, second = priority.evaluate(data, 2026, 2025)
-    assert (first["selected"], first["captured"], first["observed"]) == (1, 1, 3)
+    assert (first["selected"], first["captured"], first["observed"]) == (2, 1, 3)
     assert first["repeat"] == first["repeat_captured"] == 1
-    assert first["frequency_only_expected"] == 1 and first["extra_prerequisites"] == 1
+    assert first["frequency_only_expected"] == 1.667 and first["provisional_selected"] == 1
     assert second["selected"] == 3 and second["captured"] == 2
-    assert second["pending_observed"] == 0 and second["extra_prerequisites"] == 0
+    assert second["provisional_selected"] == second["provisional_captured"] == 0
     assert data["decisions"][1]["evidence"][1]["year"] == 2026
     del data["decisions"][1]["assessment"]
     with pytest.raises(ValueError):
@@ -186,3 +212,17 @@ def test_documented_example_and_protected_output(tmp_path):
     assert len(r["recent"]["unknown_years"]) == 9
     assert subprocess.run(command, capture_output=True).returncode != 0
     assert target.read_bytes() == before
+
+
+def test_require_all_reports_missing_assessments_but_allows_incomplete_frequency(tmp_path):
+    source, target = tmp_path / "input.json", tmp_path / "result.json"
+    d = decision("候補", need=35)
+    a = d.pop("assessment")
+    command = [sys.executable, priority.__file__, "--input", source, "--out", target,
+               "--through", "2026", "--require-all"]
+    source.write_text(json.dumps({"subject": "構造", "decisions": [d]}))
+    assert subprocess.run(command, capture_output=True).returncode != 0 and not target.exists()
+    d["assessment"] = a
+    source.write_text(json.dumps({"subject": "構造", "decisions": [d]}))
+    subprocess.run(command, check=True, capture_output=True)
+    assert json.loads(target.read_bytes())["decisions"][0]["learning_priority"] == "A"

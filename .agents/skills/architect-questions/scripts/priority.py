@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""本試験の照合表から判断別に直接出題の年度を集計する。根拠と配点が揃った判断を仮採点する。"""
+"""本試験の直接出題を集計し、確認状況と学習優先度を別々に出力する。"""
 import argparse
 import json
 import re
@@ -61,6 +61,13 @@ def grade(points):
     return "B" if points >= 30 else "C"
 
 
+def provisional_grade(need, use):
+    """出題を確認できない間も、理解と応用の50点分で学習順を示す。"""
+    if need == 35 and use == 15:
+        return "A"
+    return "B" if need + use >= 25 else "C"
+
+
 def score(rows, shift=0):
     """Two passes: only independently qualified judgments can justify an exception."""
     ids = {}
@@ -84,12 +91,16 @@ def score(rows, shift=0):
         r = (0, 15, 30, 40)[min(3, recent)]
         o = min(2, older) * 5
         # Missing years imply a lower bound. Never infer absence from a blank bibliography.
-        incomplete = any(d[k]["unknown_years"] for k in ("recent", "older"))
         total = Fraction((r + o) * (50 + shift), 50) + Fraction(need * (35 - shift), 35) + use
-        base = grade(total) if recent or older or not incomplete else None
-        d.update(points={"recent": r, "older": o, "necessity": need, "application": use},
-                 score_floor=round(float(total), 2), incomplete=incomplete,
-                 base_priority=base, trial_priority=base, promoted=False, qualified_supports=[])
+        base = grade(total) if recent or older or not d["incomplete"] else None
+        d.update(points={"recent": r if recent or d["recent"]["count"] == 0 else None,
+                         "older": o if older or d["older"]["count"] == 0 else None,
+                         "necessity": need, "application": use},
+                 score_floor=round(float(total), 2) if base else None,
+                 understanding_points=need + use, base_priority=base,
+                 learning_priority=base or provisional_grade(need, use),
+                 priority_basis="出題と理解" if base else "理解と応用",
+                 promoted=False, qualified_supports=[])
 
     graph = {}
     for i, d in enumerate(rows):
@@ -108,7 +119,10 @@ def score(rows, shift=0):
                 d["qualified_supports"].append(link["id"])
         if d["points"]["necessity"] == 35 and len(d["qualified_supports"]) >= 2:
             d["promoted"] = d["base_priority"] != "S"
-            d["trial_priority"] = "S"
+            if d["promoted"]:
+                d.update(learning_priority="S", priority_basis="不可欠な前提")
+        # 旧形式の集計表でも同じ学習優先度を読めるようにする。
+        d["trial_priority"] = d["learning_priority"]
 
     checked, path = set(), set()
 
@@ -131,7 +145,7 @@ def frequency_only(rows, actual, size):
     groups = {}
     for i, row in enumerate(rows):
         points = row["points"]
-        groups.setdefault(points["recent"] + points["older"], set()).add(i)
+        groups.setdefault((points["recent"] or 0) + (points["older"] or 0), set()).add(i)
     expected = Fraction()
     for points in sorted(groups, reverse=True):
         group = groups[points]
@@ -159,16 +173,14 @@ def evaluate(data, through, start):
             checked = [y for y in d.get("checked_years", data.get("checked_years", [])) if y < year]
             past["decisions"].append({**d, "evidence": earlier, "checked_years": checked})
         snapshot = summarize(past, year - 1)["decisions"]
-        chosen = {i for i, r in enumerate(snapshot) if r["trial_priority"] in ("S", "A")}
+        chosen = {i for i, r in enumerate(snapshot) if r["learning_priority"] in ("S", "A")}
         seen = {i for i, r in enumerate(snapshot) if any(r[k]["direct_years"] for k in ("recent", "older"))}
-        pending = {i for i, r in enumerate(snapshot) if r["trial_priority"] is None}
-        prerequisites = {i for i in pending if snapshot[i]["points"]["necessity"] == 35}
+        provisional = {i for i in chosen if snapshot[i]["priority_basis"] == "理解と応用"}
         results.append({"year": year, "eligible": len(ds), "selected": len(chosen),
                         "observed": len(actual), "captured": len(actual & chosen),
                         "repeat": len(actual & seen), "repeat_captured": len(actual & seen & chosen),
-                        "pending_observed": len(actual & pending),
-                        "extra_prerequisites": len(prerequisites),
-                        "extra_captured": len(actual & prerequisites),
+                        "provisional_selected": len(provisional),
+                        "provisional_captured": len(actual & provisional),
                         "frequency_only_expected": frequency_only(snapshot, actual, len(chosen)),
                         "missed": [ds[i]["judgment"] for i in sorted(actual - chosen)]})
     return results
@@ -206,15 +218,20 @@ def summarize(data, through):
                 f"{label} の照合済み年度を確認してください")
         known = set(checked) - unresolved if None not in unresolved else set()
         known |= direct
-        require(d.get("trial_priority") is None,
-                f"{label} の trial_priority は計算結果です。assessment に配点を記してください")
+        require(d.get("trial_priority") is None and d.get("learning_priority") is None,
+                f"{label} の優先度は計算結果です。assessment に配点を記してください")
         row = {k: d[k] for k in ("judgment", "item", "existing_ids", "tier", "necessity",
                "application", "rationale", "number", "section", "assessment") if k in d}
-        row.update(trial_priority=None, pending_sources=sum(m == "未確認" for m in refs.values()))
+        row.update(learning_priority=None, trial_priority=None, priority_basis=None,
+                   pending_sources=sum(m == "未確認" for m in refs.values()))
         for name, window in (("recent", recent), ("older", older)):
             hits, missing = sorted(direct & window), sorted(window - known)
             row[name] = {"direct_years": hits, "unknown_years": missing,
                          "count": len(hits) if not missing else None}
+        row["incomplete"] = any(row[k]["unknown_years"] for k in ("recent", "older"))
+        row["frequency_status"] = "全期間確認"
+        if row["incomplete"]:
+            row["frequency_status"] = "直接確認あり" if direct & (recent | older) else "直接未確認"
         result.append(row)
     if any("assessment" in d for d in result):
         score(result)
@@ -227,8 +244,8 @@ def sensitivity(rows):
         altered = deepcopy(rows)
         score(altered, shift=delta)
         changes[str(50 + delta)] = [
-            {"judgment": r["judgment"], "from": r["trial_priority"], "to": s["trial_priority"]}
-            for r, s in zip(rows, altered, strict=True) if r["trial_priority"] != s["trial_priority"]
+            {"judgment": r["judgment"], "from": r["learning_priority"], "to": s["learning_priority"]}
+            for r, s in zip(rows, altered, strict=True) if r["learning_priority"] != s["learning_priority"]
         ]
     return changes
 
@@ -238,6 +255,7 @@ def main():
     p.add_argument("--input", type=Path, required=True)
     p.add_argument("--through", type=int, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--require-all", action="store_true", help="全判断に学習優先度が付いていることを確認")
     p.add_argument("--validate-from", type=int, help="指定年度から各前年の履歴でS・Aを検証")
     p.add_argument("--reserve-plan", type=Path, action="append", default=[],
                    help="同じ科目の作問計画を章ごとに追加し、初見用の肢との重複を検査")
@@ -246,6 +264,9 @@ def main():
         data = yaml.safe_load(args.input.read_text(encoding="utf-8"))
         report = summarize(data, args.through)
         check_reserves(data, [yaml.safe_load(path.read_text(encoding="utf-8")) for path in args.reserve_plan])
+        if args.require_all:
+            require(all(r["learning_priority"] for r in report["decisions"]),
+                    "未評価の判断があります。必要度・応用と根拠を補ってください")
         if args.validate_from is not None:
             report["yearly"] = evaluate(data, args.through, args.validate_from)
             report["sensitivity"] = sensitivity(report["decisions"])
@@ -256,8 +277,9 @@ def main():
         p.error(str(exc))
     rows = report["decisions"]
     if any("assessment" in r for r in rows):
-        print("仮判定", {g or "保留": sum(r["trial_priority"] == g for r in rows)
+        print("学習優先度", {g or "未評価": sum(r["learning_priority"] == g for r in rows)
                        for g in ("S", "A", "B", "C", None)})
+        print(f"理解と応用による暫定評価 {sum(r['priority_basis'] == '理解と応用' for r in rows)}件")
     print(f"判断 {len(rows)}件、直近10年で直接出題を確認した判断 {sum(bool(r['recent']['direct_years']) for r in rows)}件")
     print(f"2期間のいずれかに未確認年度あり {sum(any(r[k]['unknown_years'] for k in ('recent','older')) for r in rows)}件")
 
