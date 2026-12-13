@@ -60,7 +60,10 @@ class FakeElement extends EventTarget {
   }
 }
 
-const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, storage, clipboard } = {}) => {
+const searchSelector = '[data-research-search="explanation"]';
+const googleSearch = "https://www.google.com/search?" + new URLSearchParams({ q: "鉄骨 + A&B 50% #1" });
+
+const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, storage, clipboard, browser } = {}) => {
   const defaultCards = [
     new FakeElement({
       dataset: {
@@ -110,9 +113,16 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
   });
   if (withHistory) cards.forEach((card, index) => {
     Object.assign(card.dataset, { studyId: `steel.test-${index}`, questionRevision: "rev1", correctChoice: "A" });
-    for (const selector of ["[data-answer-result]", "[data-answer-status-details]", "[data-answer-retry]", "[data-answer-history]", "[data-answer-history-list]", '[data-research-search="explanation"]']) {
+    for (const selector of ["[data-answer-result]", "[data-answer-status-details]", "[data-answer-retry]", "[data-answer-history]", "[data-answer-history-list]"]) {
       card.elements.set(selector, new FakeElement());
     }
+    const link = new FakeElement({ dataset: { researchSearch: "explanation" } });
+    link.href = googleSearch;
+    link.target = "_blank";
+    link.textContent = "Googleで解説を探す";
+    link.cloneNode = () => Object.assign(new FakeElement(), { href: link.href, target: link.target });
+    link.after = (node) => { link.nextElementSibling = node; };
+    card.elements.set(searchSelector, link);
   });
   const disclosures = cards.map(
     (_card, index) => new FakeElement({ id: `answer-${index + 1}` }),
@@ -265,7 +275,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
   const serial = ++bootSerial;
   let id = 0;
   const copiedPrompts = [];
-  const context = { document, Event, window, navigator: { clipboard: clipboard === undefined
+  const context = { document, Event, window, navigator: { ...browser, clipboard: clipboard === undefined
     ? { writeText: async (value) => { copiedPrompts.push(value); } } : clipboard },
     crypto: { randomUUID: () => `boot-${serial}-id-${++id}` } };
   vm.createContext(context);
@@ -591,6 +601,45 @@ test("following the external explanation search marks the next answer assisted",
   const answers = app.storedEvents().filter((event) => event.type === "answer");
   assert.equal(answers.length, 2);
   assert.equal(answers.every((event) => !event.independent), true);
+});
+
+test("iPhone and desktop-mode iPad hand the full Google URL to Brave and retain an ordinary link", () => {
+  for (const browser of [{ userAgent: "iPhone CriOS/128" }, { platform: "MacIntel", maxTouchPoints: 5 }]) {
+    const app = bootCatalog({ withHistory: true, browser });
+    const link = app.cards[0].querySelector(searchSelector);
+    assert.equal(link.href, `brave://open-url?url=${encodeURIComponent(googleSearch)}`);
+    assert.equal(link.target, "_self");
+    assert.match(link.getAttribute("aria-label"), /Brave/);
+    const fallback = app.cards[1].querySelector(searchSelector).nextElementSibling;
+    assert.equal(fallback.href, googleSearch);
+    assert.equal(fallback.target, "_blank");
+    assert.equal(app.storedEvents().length, 0);
+    link.dispatchEvent(new Event("click"));
+    fallback.dispatchEvent(new Event("auxclick"));
+    app.answerChoices[0].dispatchEvent(new Event("click"));
+    app.answerChoices[2].dispatchEvent(new Event("click"));
+    assert.deepEqual(app.storedEvents().filter(e => e.type === "answer").map(e => e.independent), [false, false]);
+  }
+});
+
+test("Android directs the same search to Brave with the original URL as Chrome's fallback", () => {
+  const app = bootCatalog({ withHistory: true, browser: { userAgent: "Android Chrome/128" } });
+  const link = app.cards[0].querySelector(searchSelector);
+  const [url, intent] = link.href.split("#Intent;");
+  assert.equal(url.replace(/^intent:/, "https:"), googleSearch);
+  assert.equal(intent, `scheme=https;package=com.brave.browser;S.browser_fallback_url=${encodeURIComponent(googleSearch)};end`);
+  assert.equal(link.nextElementSibling.href, googleSearch);
+});
+
+test("desktop and Brave itself keep normal Google links", () => {
+  for (const browser of [{ platform: "MacIntel", maxTouchPoints: 0 }, { userAgent: "iPhone Brave/1" },
+    { userAgent: "Android", brave: {} }]) {
+    const app = bootCatalog({ withHistory: true, browser });
+    const link = app.cards[0].querySelector(searchSelector);
+    assert.equal(link.href, googleSearch);
+    assert.equal(link.target, "_blank");
+    assert.equal(link.nextElementSibling, undefined);
+  }
 });
 
 test("answers start closed and opening a lower answer keeps the answer above open", () => {

@@ -242,6 +242,43 @@
     catch (error) { reportHistory(error.message, true); }
   };
 
+  const { userAgent, platform, maxTouchPoints, brave } = navigator;
+  const ios = /iPhone|iPad|iPod/.test(userAgent) || (platform === "MacIntel" && maxTouchPoints > 1);
+  const android = /Android/.test(userAgent);
+  const setupExplanationSearch = (card) => {
+    const link = card.querySelector('[data-research-search="explanation"]');
+    if (!link) return;
+    const track = (target) => {
+      const recordView = () => markViewed(card);
+      target.addEventListener("click", recordView);
+      target.addEventListener("auxclick", recordView);
+    };
+    track(link);
+    if ((!ios && !android) || brave || /Brave\//.test(userAgent)) return;
+
+    // Keep a normal link if the app is missing or the user cancels the handoff.
+    const reference = card.querySelector(".card-header > .card-id").textContent;
+    const fallback = link.cloneNode(false);
+    delete fallback.dataset.researchSearch;
+    fallback.className = "explanation-search-fallback";
+    fallback.textContent = "このブラウザで開く";
+    fallback.setAttribute("aria-label", `${fallback.textContent}（別タブ）：${reference}のGoogle検索`);
+    track(fallback);
+    link.after(fallback);
+
+    const google = link.href;
+    const encoded = encodeURIComponent(google);
+    link.textContent += "（Brave）";
+    link.setAttribute("aria-label", `${link.textContent}：${reference}`);
+    if (ios) {
+      link.target = "_self";
+      link.href = `brave://open-url?url=${encoded}`;
+    } else {
+      link.href = google.replace(/^https:/, "intent:") +
+        `#Intent;scheme=https;package=com.brave.browser;S.browser_fallback_url=${encoded};end`;
+    }
+  };
+
   const explanationPrompt = (card) => {
     const clean = (value) => (value ?? "").replace(/\s+/g, " ").trim();
     const text = (selector) => clean(card.querySelector(selector)?.textContent);
@@ -539,9 +576,7 @@
         } finally { copy.disabled = false; }
       });
     }
-    const explanationSearch = card.querySelector('[data-research-search="explanation"]');
-    explanationSearch?.addEventListener("click", () => markViewed(card));
-    explanationSearch?.addEventListener("auxclick", () => markViewed(card));
+    setupExplanationSearch(card);
     card.querySelector("[data-answer-retry]")?.addEventListener("click", () => {
       const historyPanel = card.querySelector("[data-answer-history]");
       if (historyPanel?.open && summaries.get(card)?.hasHistory) markViewed(card);
