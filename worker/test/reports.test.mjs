@@ -100,6 +100,20 @@ test("a colliding user tab blocks the report batch without blocking or repeating
   assert.equal(google.steel.length, 2);
 });
 
+test("answers across journal pages contribute once to FSRS and all three reports", async () => {
+  const { google, sync } = await setup();
+  await sync(wrong, skip);
+  const second = google.steel.pop();
+  while (google.steel.length < 2000) google.steel.push([]);
+  google.steel.push(second, google.steel[1]);
+  await sync(wrong, skip, right);
+  assert.equal(google.steel.length, 2003);
+  const row = title => [...google.reports.values()].find(tab => tab.properties.title === title).rows[1];
+  assert.deepEqual(row("問題別成績").slice(3, 9), ["改善中", 3, 1, 1, 1, 0]);
+  assert.deepEqual(row("苦手分野").slice(2, 6), [1, 1, 1, 0]);
+  assert.equal(row("復習予定")[4], "改善中");
+});
+
 test("a slow sheet update rechecks the journal and catches up with another device", async () => {
   const saved = [];
   const env = { ASSETS: { fetch: async () => Response.json(questions) } };

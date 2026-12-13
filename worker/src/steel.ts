@@ -25,10 +25,6 @@ export function createSteelService(sheets: SheetsClient) {
     const account = env.GOOGLE_SERVICE_ACCOUNT_JSON;
     const sheet = env.LEARNING_SPREADSHEET_ID;
     if (!account || !sheet) throw new SheetsError(503);
-    const { [TAB]: rows } = await sheets.batchGet(account, sheet, [TAB]);
-    if (!Array.isArray(rows) || !Array.isArray(rows[0]) || rows[0].length !== HEADERS.length ||
-        HEADERS.some((column, index) => rows[0][index] !== column)) throw new SheetsError(502);
-
     const operations = new Map<string, Operation>();
     const histories = new Map<string, string>();
     const attempts = new Map<string, string>();
@@ -43,13 +39,22 @@ export function createSteelService(sheets: SheetsClient) {
       }
       operations.set(record.id, record);
     }
-    try {
-      for (const [key, id, kind, , revision, , , , , , path, value, deleted, at, parents] of rows.slice(1)) {
-        if (key !== owner) continue;
-        remember(parseOperation({ id, key: path, value: deleted === true ? null : value ?? "", at,
-          parents: JSON.parse(parents), revision: kind === "note" && revision ? revision : undefined }));
+    let firstPage = true;
+    for await (const rows of sheets.journalPages(account, sheet, TAB)) {
+      if (firstPage) {
+        const header = rows.shift();
+        if (!Array.isArray(header) || header.length !== HEADERS.length ||
+            HEADERS.some((column, index) => header[index] !== column)) throw new SheetsError(502);
+        firstPage = false;
       }
-    } catch { throw new SheetsError(502); }
+      try {
+        for (const [key, id, kind, , revision, , , , , , path, value, deleted, at, parents] of rows) {
+          if (key !== owner) continue;
+          remember(parseOperation({ id, key: path, value: deleted === true ? null : value ?? "", at,
+            parents: JSON.parse(parents), revision: kind === "note" && revision ? revision : undefined }));
+        }
+      } catch { throw new SheetsError(502); }
+    }
 
     if (endpoint === "/steel/state") return { operations: [...operations.values()] };
     const body = await readRequestBody(request);
