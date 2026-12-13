@@ -35,6 +35,8 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
                 assert 'id="steel-sync-status"' in content
                 assert 'id="steel-conflicts"' in content
             if path.startswith("chapters/"):
+                assert "確認問題（自作・2択）" not in content
+                assert content.count("2択問題は台帳の内容から作成した自作です。") == 1
                 for name in ("chapter-back", "chapter-menu-link"):
                     assert f'<a class="{name}" href="{home}">ホームに戻る</a>' in content
     assert html.count("追加資料：") == 6
@@ -140,6 +142,7 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
     assert 'href="/chapters/example/"' in top
     assert '"itemId":"structure.example.beam-flexure-shear"' in top
     assert chapter.count('class="principle-card"') == 1
+    assert "確認問題（自作・2択）" not in chapter
     assert 'data-study-id="structure.example.beam-flexure-shear"' in chapter
     assert '<p class="card-id">K13-R1 Q001</p>' in chapter
     assert 'data-chapter="example"' in chapter

@@ -428,7 +428,6 @@ def _card(
   </header>
   <div class="practice-question">
     <p class="print-question-number" aria-hidden="true"><span data-print-position>問{print_position}</span> [{escape(question_reference)}]</p>
-    <p class="practice-question-label">確認問題（自作・2択）</p>
     <p class="practice-question-text">{escape(item.question.prompt)}</p>
     {question_figure(item.question.figure)}
     <ul class="binary-choices">{_binary_choices(item)}</ul>
