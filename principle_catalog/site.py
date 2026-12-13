@@ -247,14 +247,14 @@ def _explanation_search_action(
     if queries is None:
         return ""
     accessible_name = (
-        f"{neutral or item.principle}：分かりやすい解説をGoogleで検索（別タブ）"
+        f"{neutral or item.principle}：解説を見る（Google検索・別タブ）"
     )
     return f"""
 <div class="explanation-search-action">
   <a class="explanation-search-button" href="{escape(google_search_url(queries.explanation))}" target="_blank"
     rel="external nofollow noopener noreferrer" referrerpolicy="no-referrer"
     aria-label="{escape(accessible_name)}"
-    data-research-search="explanation">Googleで解説を探す</a>
+    data-research-search="explanation">解説を見る</a>
 </div>""".strip()
 
 
@@ -1155,7 +1155,7 @@ def _research_page(
       <p>PROVISIONAL CONTENT</p>
       <h2 id="research-warning-title">ここは確認済み学習カードではありません</h2>
       <p>掲載内容は根拠確認前の暫定情報です。誤り、条件不足、複数の論点の混同を含む可能性があります。試験知識として確定せず、リンク先の一次資料や信頼できる解説で該当箇所を確認してください。</p>
-      <p class="search-disclosure">「Googleで解説を探す」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
+      <p class="search-disclosure">「解説を見る」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
       <p>検索語はCodexによる調査結果を反映した監査スナップショットです。検索や内容更新を自動実行する仕組みではありません。</p>
     </section>
 
@@ -1332,7 +1332,7 @@ def _page(
       <summary>台帳について</summary>
     <p class="lead">2択から結論を選び、<strong>理由・条件</strong>までつなげて理解する。</p>
     {f'<div class="scope-note">{escape(scope_note)}</div>' if scope_note else ''}
-    <p class="search-disclosure">「Googleで解説を探す」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
+    <p class="search-disclosure">「解説を見る」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
     <div class="hero-stats" aria-label="台帳の収録範囲">
       <div><strong>{len(published)}</strong><span>公開項目</span></div>
       <div><strong>{group_count}</strong><span>大項目</span></div>
@@ -1379,7 +1379,7 @@ def _page(
       <div>
         <p class="section-kicker">EVIDENCE REVIEW</p>
         <h2 id="research-entry-title">根拠確認中の項目を調べる</h2>
-        <p>根拠確認中の{research_count}件について、暫定内容と「Googleで解説を探す」ボタンを別ページに分けました。</p>
+        <p>根拠確認中の{research_count}件について、暫定内容と「解説を見る」ボタンを別ページに分けました。</p>
       </div>
       <a href="{escape(research_url)}">根拠確認中の項目を見る <span aria-hidden="true">→</span></a>
     </section>''' if research_count else ''}

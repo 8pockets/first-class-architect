@@ -60,7 +60,10 @@ class FakeElement extends EventTarget {
   }
 }
 
-const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, storage, clipboard } = {}) => {
+const searchSelector = '[data-research-search="explanation"]';
+const googleSearch = "https://www.google.com/search?" + new URLSearchParams({ q: "鉄骨 + A&B 50% #1" });
+
+const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, storage, clipboard, browser } = {}) => {
   const defaultCards = [
     new FakeElement({
       dataset: {
@@ -110,9 +113,14 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
   });
   if (withHistory) cards.forEach((card, index) => {
     Object.assign(card.dataset, { studyId: `steel.test-${index}`, questionRevision: "rev1", correctChoice: "A" });
-    for (const selector of ["[data-answer-result]", "[data-answer-status-details]", "[data-answer-retry]", "[data-answer-history]", "[data-answer-history-list]", '[data-research-search="explanation"]']) {
+    for (const selector of ["[data-answer-result]", "[data-answer-status-details]", "[data-answer-retry]", "[data-answer-history]", "[data-answer-history-list]"]) {
       card.elements.set(selector, new FakeElement());
     }
+    const link = new FakeElement({ dataset: { researchSearch: "explanation" } });
+    link.href = googleSearch;
+    link.target = "_blank";
+    link.textContent = "解説を見る";
+    card.elements.set(searchSelector, link);
   });
   const disclosures = cards.map(
     (_card, index) => new FakeElement({ id: `answer-${index + 1}` }),
@@ -235,13 +243,13 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
     };
     elementsById.set("understanding-note-editor", { content: { firstElementChild: { cloneNode } } });
   }
-  const document = {
+  const document = Object.assign(new EventTarget(), {
     querySelector: (selector) => elements.get(selector) ?? null,
     querySelectorAll: (selector) =>
       selector === "[data-filter-type]" ? typeButtons : [],
     getElementById: (identifier) => elementsById.get(identifier) ?? null,
     createElement: () => new FakeElement(),
-  };
+  });
   const window = new EventTarget();
   window.location = { hash: "" };
   window.history = {
@@ -261,7 +269,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
   const serial = ++bootSerial;
   let id = 0;
   const copiedPrompts = [];
-  const context = { document, Event, window, navigator: { clipboard: clipboard === undefined
+  const context = { document, Event, window, navigator: { ...browser, clipboard: clipboard === undefined
     ? { writeText: async (value) => { copiedPrompts.push(value); } } : clipboard },
     crypto: { randomUUID: () => `boot-${serial}-id-${++id}` } };
   vm.createContext(context);
@@ -272,6 +280,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
     answerChoices,
     cards,
     copiedPrompts,
+    document,
     disclosures,
     noteSlots,
     groups,
@@ -578,13 +587,90 @@ test("question-only printing does not mark answers exposed", () => {
 
 test("following the external explanation search marks the next answer assisted", () => {
   const app = bootCatalog({ withHistory: true });
-  app.cards[0].querySelector('[data-research-search="explanation"]').dispatchEvent(new Event("click"));
-  app.cards[1].querySelector('[data-research-search="explanation"]').dispatchEvent(new Event("auxclick"));
+  app.cards[0].querySelector(searchSelector).dispatchEvent(new Event("click"));
+  app.cards[1].querySelector(searchSelector).dispatchEvent(new Event("auxclick"));
   app.answerChoices[0].dispatchEvent(new Event("click"));
   app.answerChoices[2].dispatchEvent(new Event("click"));
   const answers = app.storedEvents().filter((event) => event.type === "answer");
   assert.equal(answers.length, 2);
   assert.equal(answers.every((event) => !event.independent), true);
+});
+
+function iosSearch(browser = { userAgent: "iPhone" }) {
+  const app = bootCatalog({ withHistory: true, browser });
+  const link = app.cards[0].querySelector(searchSelector);
+  const pending = new Set();
+  const navigations = [];
+  app.window.setTimeout = (callback, delay) => {
+    assert.equal(delay, 2000);
+    pending.add(callback);
+    return callback;
+  };
+  app.window.clearTimeout = (callback) => pending.delete(callback);
+  link.cloneNode = () => ({
+    target: link.target,
+    click() { navigations.push([this.href, this.target]); },
+  });
+  const expire = () => {
+    for (const callback of pending) callback();
+    pending.clear();
+  };
+  return { app, link, navigations, expire };
+}
+
+test("iPhone and desktop-mode iPad fall back to the same Google search once if Brave doesn't open", () => {
+  for (const browser of [{ userAgent: "iPhone CriOS/128" }, { platform: "MacIntel", maxTouchPoints: 5 }]) {
+    const { app, link, navigations, expire } = iosSearch(browser);
+    assert.equal(link.textContent, "解説を見る");
+    assert.equal(link.href, `brave://open-url?url=${encodeURIComponent(googleSearch)}`);
+    assert.equal(link.target, "_self");
+    assert.match(link.getAttribute("aria-label"), /Brave/);
+    assert.equal(app.storedEvents().length, 0);
+    link.dispatchEvent(new Event("click"));
+    link.dispatchEvent(new Event("click"));
+    assert.deepEqual(navigations, []);
+    expire();
+    assert.deepEqual(navigations, [[googleSearch, "_self"]]);
+    assert.equal(app.storedEvents().length, 1);
+    app.answerChoices[0].dispatchEvent(new Event("click"));
+    assert.equal(app.storedEvents().find(e => e.type === "answer").independent, false);
+  }
+});
+
+test("leaving the page for Brave and returning cancels iOS fallback even if a timer resumes", () => {
+  const { app, link, navigations, expire } = iosSearch();
+  link.dispatchEvent(new Event("click"));
+  app.document.hidden = true;
+  app.document.dispatchEvent(new Event("visibilitychange"));
+  app.document.hidden = false;
+  expire();
+  link.dispatchEvent(new Event("click"));
+  app.window.dispatchEvent(new Event("pagehide"));
+  expire();
+  link.dispatchEvent(Object.assign(new Event("click"), { metaKey: true }));
+  link.dispatchEvent(new Event("auxclick"));
+  expire();
+  assert.deepEqual(navigations, []);
+});
+
+test("Android directs the same search to Brave with the original URL as Chrome's fallback", () => {
+  const app = bootCatalog({ withHistory: true, browser: { userAgent: "Android Chrome/128" } });
+  const link = app.cards[0].querySelector(searchSelector);
+  const [url, intent] = link.href.split("#Intent;");
+  assert.equal(url.replace(/^intent:/, "https:"), googleSearch);
+  assert.equal(intent, `scheme=https;package=com.brave.browser;S.browser_fallback_url=${encodeURIComponent(googleSearch)};end`);
+  assert.equal(link.textContent, "解説を見る");
+});
+
+test("desktop and Brave itself keep normal Google links", () => {
+  for (const browser of [{ platform: "MacIntel", maxTouchPoints: 0 }, { userAgent: "iPhone Brave/1" },
+    { userAgent: "Android", brave: {} }]) {
+    const app = bootCatalog({ withHistory: true, browser });
+    const link = app.cards[0].querySelector(searchSelector);
+    assert.equal(link.href, googleSearch);
+    assert.equal(link.target, "_blank");
+    assert.equal(link.textContent, "解説を見る");
+  }
 });
 
 test("answers start closed and opening a lower answer keeps the answer above open", () => {
