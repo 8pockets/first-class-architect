@@ -1405,14 +1405,15 @@ def _page(
         </label>
       </div>
       <div class="study-actions">
-        <button type="button" class="study-primary" id="study-start">{start_label}</button>
+        <button type="button" class="study-primary" id="study-start" aria-describedby="study-mix">{start_label}</button>
         <button type="button" id="study-resume" hidden>続きから</button>
         <button type="button" id="study-review">今日の復習</button>
         <button type="button" id="study-browse" aria-label="一覧から探す">一覧・検索</button>
       </div>
+      <p id="study-mix" role="status" hidden></p>
       <details class="study-progress-summary">
         <summary>成績・苦手な問題</summary>
-        <p class="study-guide">章ごとに1日最大10問。期限が来た復習を優先し、残りを新規問題から選びます。</p>
+        <p class="study-guide">章ごとに1日最大10問。期限が来た復習を優先します。新規は選んだ範囲のS・Aから、理解に必要な前提を先に出します。</p>
         <div id="study-metrics" class="study-metrics" aria-label="{metrics_label}"></div>
         <div id="study-weakness" class="study-weakness" hidden></div>
         <details id="study-map" class="study-map">
@@ -1521,6 +1522,7 @@ def _page(
       <h2 id="study-session-title" class="visually-hidden">今日の10問</h2>
       <div class="study-session-toolbar">
         <p id="study-session-progress" role="status" aria-live="polite"></p>
+        <span id="study-session-mix"></span>
         <button type="button" id="study-toggle-answers" data-toggle-visible-answers aria-label="表示中の答えをすべて開く" aria-controls="catalog" aria-pressed="false">答えを開く</button>
         <details id="study-session-menu" class="study-session-menu">
           <summary>その他</summary>

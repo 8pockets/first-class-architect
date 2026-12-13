@@ -10,6 +10,12 @@ uv run --locked python "$SKILL/scripts/review.py" --repo "$PWD" --out "$WORK/aud
 
 `report.json` の `existing` が既存問題の結果。問題番号のある章を対象に、同じ設問文（幅・空白を正規化）、片側だけに特定語を含む問題、解説の句読点を点検する。点検語は「だけ」を標準に、`--cue` で増やせる。語を含む側が誤答だった割合の分母はその語が片側にある問題数。全体の正答率とは別。重複候補は意味と条件も読む。
 
+## 前提関係と新規導入順
+
+Node.js 22.12以上でブラウザと同じ選定処理を実行する。`review.py` の `report.json` で `study_order` を章ごとに読む。`questions` は点検した問題数、`with_prerequisites` は明示した前提のある問題数、`links` は関係数。`order_checked` が真なら、章全体の連番と前提の先行を照合済み。`high_in_first_50` は新規50問目までに含まれるS・Aの数、`last_high` は最後のS・Aが現れる位置。未評価の試作では順番を確定しない。
+
+正式登録前には `node --test tests/study-session.test.mjs tests/study-ui.test.mjs` と `uv run --locked python -m pytest tests/test_question_sheet.py` も実行する。前提が残り枠を使い切ったときの繰り越し、下層のない小項目、当日の解説閲覧、復習の優先、保存済みセットの順番を確認する。前提のある問題数や関係数が変わる場合は根拠を見直して回帰テストも更新する。
+
 ## 本試験知識表の索引
 
 Poppler の `pdftotext` があるとき、`PDF` に指定されたローカル教材の絶対パスを設定して実行する。例は2026年版のRC造の章別PDF。ページや件数を別の版に流用しない。
@@ -58,7 +64,8 @@ uv run --locked python "$SKILL/scripts/review.py" --repo "$PWD" \
 ```
 
 - 計画のみ調べる場合は `--draft` を外す。5桁コードの索引を持たない教材は `--index` と `--plan` の両方を外し、対応と初見用の分離を手作業で照合する。この場合も `--draft` の全問が `priority.yaml` に入るので、公式問題の対応を別に調べて記入する。
-- 読み取ったリポジトリの一時コピーで既存データを `principle_catalog validate` で検証する。候補を加えた章は共通出力で再検証し、既存行を照合して候補だけを `export.json` に保存する。見出しはA〜O、各行はA〜M。N列は本登録先で計算し、O列は試作後の採点で決める。台帳のURLは未公開を示す `preview.invalid`。
+- 読み取ったリポジトリの一時コピーで既存データを `principle_catalog validate` で検証する。候補を加えた章は共通出力で再検証し、既存行を照合して候補だけを `export.json` に保存する。見出しはA〜Q、各行はA〜M。前提は `prerequisites` に出す。N列は本登録先で計算し、O・Q列は試作後の採点を経て確定する。台帳のURLは未公開を示す `preview.invalid`。
+- 本登録時は章全体の `export-question-sheet` を使う。P列は同じ章・版の直接の前提番号を `Q001、Q074` のように記入する。指定がない場合は空欄。Q列は `introduction_order` が示す全層・未着手の通し順を数値で入れる。復習と本人の履歴は含めない。変更した問以外の順位も照合し、保存後にM列のIDごとにP・Q列を再読する。
 - 正式登録時は `data/principles/learning-priorities/<章ID>.yaml` に学習キーごとの `rank`、`basis`、`direct` を記す。採点結果の `learning_priority`、`priority_basis`、対象期間内に直接出題を確認したかを使う。全件検証後に本番用の正規出力を取り直す。O列は `priorities` をM列の問題IDで照合し、値とセルのメモを反映する。N列の数式を保つ。
 - `questions.md` は正答なし。`report.json` には監査結果・計画・試作分の件数が入る。確認者には先に設問だけを渡す。内容の重複、原典の正しさ、出題条件の十分性は機械検査では確定しない。
 - 番号のない章は集計外として表示する。鉄骨は既存監査に対応。鉄骨の追加・新しい章・改訂は台帳の構造が異なるので、差分の自動追加は使わない。別の作業コピーに必要な台帳一式をそろえ、プロジェクトの検証・出力コマンドを使う。

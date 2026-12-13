@@ -87,6 +87,7 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
   const add = (tag, options, parent = document.body) => { const node = new Element(tag, options); parent.append(node); return node; };
   const ids = ["study-dashboard", "study-tier", "study-status", "study-session", "study-session-title", "study-session-progress",
     "study-session-result", "study-session-summary", "study-review-skipped", "study-open-result", "study-resume",
+    "study-mix", "study-session-mix",
     "catalog-controls", "study-return", "study-finish", "study-toggle-answers", "study-metrics",
     "study-weakness", "study-map-content", "study-start", "study-review", "study-pause", "study-browse", "catalog-search", "progress-filter",
     "source-kind-filter", "coverage-filter", "review-filter", "history-status",
@@ -108,6 +109,7 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
     const card = add("article", { id: `steel.item-${i}`, className: "principle-card", dataset: {
       studyId: `steel.item-${i}`, questionRevision: revision, correctChoice: "A", coverageTier: "1",
       introductionOrder: String(i + 1), group: "frame", section: "frame", groupTitle: "架構", sectionTitle: "骨組",
+      prerequisites: "",
       type: "principle", progress: "unstarted", sourceKind: "pdf", search: `question-${i}`,
     } }, section);
     add("span", { dataset: { printPosition: "" } }, card);
@@ -224,6 +226,22 @@ test("today's ten questions show the saved set together without moving cards whe
   assert.match(app.$("study-session-progress").getAttribute("aria-label"), /完了 2 \/ 10問 · 残り 8問/);
   assert.equal(app.document.querySelector(".study-card-next"), null);
   assert.match(app.cards[3].querySelector(".study-set-position").textContent, /第4問 · 新規 · 架構/);
+});
+
+test("the dashboard and saved session show their mix and use rank plus prerequisite metadata", () => {
+  const app = boot({ beforeUI(app) {
+    app.day(14); app.fixtureAnswer(2); app.day(15);
+    app.cards[7].dataset.learningPriority = "S";
+    app.cards[7].dataset.prerequisites = "steel.item-8";
+    app.cards[8].dataset.learningPriority = "C";
+    app.cards[4].dataset.learningPriority = "A";
+  } });
+  assert.equal(app.$("study-mix").textContent, "今日の内訳　復習1問・新規9問");
+  app.$("study-start").click();
+  assert.deepEqual(app.shown().slice(0, 4), ["steel.item-2", "steel.item-8", "steel.item-7", "steel.item-4"]);
+  assert.equal(app.$("study-session-mix").textContent, "復習1問・新規9問");
+  app.answer(2);
+  assert.equal(app.$("study-session-mix").textContent, "復習1問・新規9問");
 });
 
 test("review starts with priority errors and excludes questions disclosed earlier today", () => {

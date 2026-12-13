@@ -305,13 +305,19 @@ async (page) => {
     const earlierAnswer = after.filter((op) => op.key.startsWith(prefix)).map((op) => JSON.parse(op.value))
       .find((event) => event.itemId === sample[1].itemId && event.revision === sample[1].revision && event.type === "answer");
     check(typeof earlierAnswer?.correct === "boolean", "The earlier A/B result was unavailable");
+    // Within each group, these independent failures have identical recall and due dates.
+    const ranks = await phone.locator(".principle-card").evaluateAll(cards =>
+      Object.fromEntries(cards.map(card => [card.dataset.studyId, "SABC".indexOf(card.dataset.learningPriority)])));
+    const byPriority = (a, b) => ranks[a.itemId] - ranks[b.itemId];
+    const olderFailures = earlierAnswer.correct ? [sample[2]] : [sample[1], sample[2]];
     const expectedOrder = [
-      ...(earlierAnswer.correct ? [] : [sample[1]]), sample[2], ...questions.slice(1, 10),
+      ...olderFailures.sort(byPriority), ...questions.slice(1, 10).sort(byPriority),
       ...(earlierAnswer.correct ? [sample[1]] : []), questions[0],
     ].map(({ itemId }) => itemId);
     await phone.locator("#study-start").click();
     await waitProgress(phone, 0);
     const selectedIds = () => studyCards.evaluateAll((cards) => cards.map((card) => card.dataset.studyId));
+    check(await phone.locator("#study-session-mix").textContent() === "復習10問・新規0問", "Incorrect review mix");
     check(JSON.stringify(await selectedIds()) === JSON.stringify(expectedOrder.slice(0, 10)),
       "A mixed set with twelve due reviews did not select the first ten in priority order");
     check(await phone.locator("#study-card-list .study-set-position").filter({ hasText: "新規" }).count() === 0,
