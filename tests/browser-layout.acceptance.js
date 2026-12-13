@@ -68,7 +68,8 @@ async (page) => {
       await scope.locator("summary").click();
       check(!(await scope.evaluate((element) => element.open)), `${width}px: coverage panel did not close`);
 
-      await view.locator(".study-history-controls summary").click();
+      check(await view.locator(".study-history-controls, #steel-transfer").count() === 0,
+        `${width}px: chapter still shows management controls`);
       await view.locator("#catalog-browser > summary").click();
       await view.locator(".advanced-filters > summary").click();
       await view.locator("#toggle-visible-answers").click();
@@ -131,17 +132,12 @@ async (page) => {
           }
         }
 
-        const historyPanel = document.querySelector(".study-history-controls");
-        const historyRect = historyPanel.getBoundingClientRect();
-        const historyStyle = getComputedStyle(historyPanel);
-        const historyLeft = historyRect.left + numeric(historyStyle.paddingLeft);
-        const historyRight = historyRect.right - numeric(historyStyle.paddingRight);
-        const input = document.querySelector("#history-import");
-        const inputRect = input.getBoundingClientRect();
-        const labelRect = input.closest("label").getBoundingClientRect();
-        fail(inputRect.height >= 44, "History restore input lost its 44px touch target");
-        fail(within(inputRect, historyLeft, historyRight), "History restore input escaped panel padding");
-        fail(within(inputRect, labelRect.left, labelRect.right), "History restore input escaped label width");
+        const home = document.querySelector(".chapter-back");
+        const header = home.closest("header");
+        const rect = home.getBoundingClientRect();
+        fail(home.textContent === "ホームに戻る", "Incorrect home link text");
+        fail(rect.height >= 44 && within(rect, 0, innerWidth), "Home link is clipped or too small");
+        fail(getComputedStyle(home).color === getComputedStyle(header).color, "Home link lost the header text color");
 
         const controls = document.querySelector(".controls");
         const controlsRect = controls.getBoundingClientRect();
@@ -158,7 +154,7 @@ async (page) => {
         }
         return {
           checkedChildren, checkedSources,
-          historyInputHeight: inputRect.height,
+          homeLinkHeight: rect.height,
           failures: failures.slice(0, 20),
           failureCount: failures.length,
         };

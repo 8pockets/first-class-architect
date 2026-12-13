@@ -2020,7 +2020,6 @@ a:focus-visible {
 .study-progress-summary > summary,
 .catalog-browser > summary,
 .card-tools > summary,
-.study-history-controls summary,
 .advanced-filters > summary,
 .study-map > summary,
 .source-provenance > summary {
@@ -2132,7 +2131,8 @@ a:focus-visible {
 .card-tools > summary:focus-visible,
 .study-session-menu > summary:focus-visible,
 #study-toggle-answers:focus-visible,
-.study-history-controls summary:focus-visible,
+.chapter-back:focus-visible,
+.chapter-menu-link:focus-visible,
 .advanced-filters > summary:focus-visible,
 .study-map > summary:focus-visible,
 .source-provenance > summary:focus-visible,
@@ -2299,11 +2299,6 @@ a:focus-visible {
 .study-page .study-history-controls {
   margin: 8px 0;
   padding: 0 16px;
-}
-
-.study-history-controls #history-status {
-  margin: 4px 0 0;
-  font-size: 0.8rem;
 }
 
 .advanced-filters {
@@ -2526,16 +2521,14 @@ a:focus-visible {
 #study-review-skipped { margin-top: 8px; }
 
 .is-studying .site-header,
-.is-studying .study-dashboard,
-.is-studying .study-history-controls { display: none; }
+.is-studying .study-dashboard { display: none; }
 .is-studying main { padding-top: 8px; }
 .is-studying .principle-card,
 .is-studying #study-review-skipped,
 .is-studying #study-session-result { scroll-margin-top: 76px; }
 
-.study-history-controls > details > summary { font-size: 0.85rem; }
 .study-notices > p { margin: 8px 0; font-size: 0.85rem; }
-#history-status:not([data-notice="true"]):not([data-error="true"]),
+#history-status:not([data-error="true"]),
 #favorite-status:not([data-notice="true"]):not([data-error="true"]) { display: none; }
 .is-studying #study-status:not([data-error="true"]) { display: none; }
 .is-studying .study-notices {
@@ -2972,7 +2965,6 @@ a:focus-visible {
 }
 .steel-cloud.is-studying .site-header:has(.steel-account) { display: grid; }
 .steel-cloud.is-studying .site-header .catalog-about,
-.steel-cloud.is-studying #steel-transfer,
 .steel-cloud:not(.steel-signed-in) [data-favorite-toggle],
 .steel-cloud:not(.steel-signed-in) [data-answer-history],
 .steel-cloud:not(.steel-signed-in) label:has(#review-filter, #favorite-filter),
@@ -2980,7 +2972,7 @@ a:focus-visible {
 .steel-sync:not(:has(#steel-sync-status:not(:empty))) { display: none; }
 .steel-sync { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .8rem; }
 .is-studying .steel-sync:not(:has(#steel-retry:not([hidden]))) { display: none; }
-.steel-conflicts:not([hidden]), #steel-transfer:not([hidden]) {
+.steel-conflicts:not([hidden]) {
   margin-block: 10px;
   padding: 10px;
   border: 1px solid var(--line, #cbd5e1);
@@ -2993,21 +2985,23 @@ a:focus-visible {
 .is-studying .steel-sync button { pointer-events: auto; }
 .steel-conflicts fieldset { min-width: 0; }
 .steel-conflicts fieldset p { white-space: pre-wrap; }
-#steel-transfer > summary { cursor: pointer; }
-#steel-import-preview select { max-width: 100%; }
 @media (max-width: 450px) {
   .steel-account:has(#steel-logout:not([hidden])) [role="status"] { position: absolute; margin: 0; }
   .steel-cloud .site-header { padding-inline: 10px; column-gap: 6px; }
 }
 @media print {
-  .steel-cloud .site-header, .steel-account, .steel-sync, .steel-conflicts, #steel-transfer { display: none !important; }
+  .steel-cloud .site-header, .steel-account, .steel-sync, .steel-conflicts { display: none !important; }
 }
 
 .study-page .chapter-back {
   grid-column: 1 / -1;
   justify-self: start;
-  font-size: .85rem;
-  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .95rem;
+  font-weight: 700;
+  color: inherit;
   text-underline-offset: 3px;
 }
 .is-studying .chapter-back { display: none; }

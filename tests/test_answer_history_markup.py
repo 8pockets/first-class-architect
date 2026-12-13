@@ -136,7 +136,7 @@ def test_answer_title_and_semantic_code_do_not_leak_via_initial_text_or_accessib
     assert 'data-answer-choice="A"' in html and 'data-answer-choice="B"' in html
 
 
-def test_history_assets_and_browser_only_controls_are_present_without_outbound_requests(tmp_path: Path):
+def test_browser_history_keeps_local_records_without_manual_controls_or_outbound_requests(tmp_path: Path):
     build_site(tmp_path / "site", BASE_URL)
     output = tmp_path / "site"
     html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
@@ -150,9 +150,9 @@ def test_history_assets_and_browser_only_controls_are_present_without_outbound_r
     assert "localStorage" in script
     for forbidden in ("fetch(", "XMLHttpRequest", "sendBeacon", "document.cookie", "https://", "http://"):
         assert forbidden not in history + script
-    assert "端末間の自動同期はありません" in html
-    assert 'id="history-export"' in html
-    assert 'id="history-import" type="file"' in html
+    assert "回答履歴・理解メモは端末内のみ" in html
+    assert 'id="history-export"' not in html
+    assert 'id="history-import"' not in html
     assert 'id="history-status" role="status"' in html
     for value in ("all", "unanswered", "review", "priority", "history"):
         select = html.split('<select id="review-filter">', 1)[1].split("</select>", 1)[0]

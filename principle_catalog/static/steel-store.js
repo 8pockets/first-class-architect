@@ -163,13 +163,6 @@ export function createSteelStore({ request, notify, device = {
 
   return {
     storage,
-    transferStorage: {
-      get length() { return keys.length; },
-      key: storage.key,
-      getItem(key) {
-        return storage.getItem(key) ?? (projection.parents.has(key) && recordKind(key) === "note" ? "" : null);
-      },
-    },
     get signedIn() { return !!active; },
     get conflicts() { return projection.conflicts; },
     parents(key) { return projection.parents.get(key) ?? []; },

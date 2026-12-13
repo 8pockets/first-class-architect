@@ -200,8 +200,6 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
   favoriteFilter.checked = false;
   const favoriteStatus = new FakeElement();
   const historyStatus = new FakeElement();
-  const historyExport = new FakeElement();
-  const historyImport = new FakeElement();
   const toggleVisibleAnswers = new FakeElement();
   const reset = new FakeElement();
   const visibleCount = new FakeElement();
@@ -226,8 +224,6 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
   if (withHistory) {
     elements.set("#review-filter", reviewFilter);
     elements.set("#history-status", historyStatus);
-    elements.set("#history-export", historyExport);
-    elements.set("#history-import", historyImport);
   }
   const legacyAnchor = new FakeElement({
     dataset: { canonicalFragment: "structure.steel.compression-member-slenderness" },
@@ -294,8 +290,6 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
     favoriteStatus,
     reviewFilter,
     historyStatus,
-    historyImport,
-    historyExport,
     storedEvents: () => {
       const result = [];
       for (let i = 0; i < window.localStorage.length; i += 1) {

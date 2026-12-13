@@ -13,8 +13,6 @@
   const favoriteFilter = document.querySelector("#favorite-filter");
   const favoriteStatus = document.querySelector("#favorite-status");
   const historyStatus = document.querySelector("#history-status");
-  const historyExport = document.querySelector("#history-export");
-  const historyImport = document.querySelector("#history-import");
   const toggleVisibleAnswers = document.querySelector("#toggle-visible-answers");
   const answerToggleButtons = [toggleVisibleAnswers, document.querySelector("#study-toggle-answers")].filter(Boolean);
   const typeButtons = [...document.querySelectorAll("[data-filter-type]")];
@@ -105,12 +103,11 @@
   };
   let historyStore = null;
   let historyFailure = false;
-  const reportHistory = (message, failure = false, notice = false) => {
+  const reportHistory = (message, failure = false) => {
     historyFailure = failure;
     if (historyStatus) {
       historyStatus.textContent = message;
       historyStatus.dataset.error = String(failure);
-      historyStatus.dataset.notice = String(failure || notice);
     }
   };
   const uuid = () => globalThis.crypto.randomUUID();
@@ -195,7 +192,7 @@
       });
       if (!rows.length || entries.length > 100) {
         const row = document.createElement("li");
-        row.textContent = rows.length ? `最新100件を表示しています。全${entries.length}件はバックアップに含まれます。` : "まだ回答履歴はありません。";
+        row.textContent = rows.length ? `全${entries.length}件のうち最新100件を表示しています。` : "まだ回答履歴はありません。";
         rows.push(row);
       }
       list.replaceChildren(...rows);
@@ -802,31 +799,6 @@
       }
     });
   }
-
-  historyExport?.addEventListener("click", () => {
-    if (!historyStore) { reportHistory("回答履歴を利用できないため、バックアップできません。", true); return; }
-    let url;
-    try {
-      url = URL.createObjectURL(new Blob([historyStore.exportBackup()], { type: "application/json" }));
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `steel-answer-history-${studyDay()}.json`;
-      link.click();
-      reportHistory("回答履歴のバックアップをダウンロードしました。個人の学習記録として安全に保管してください。", false, true);
-    } catch (error) { reportHistory(`バックアップできません。${error.message}`, true); }
-    finally { if (url) setTimeout(() => URL.revokeObjectURL(url), 1000); }
-  });
-  historyImport?.addEventListener("change", async () => {
-    const file = historyImport.files?.[0];
-    if (!file) return;
-    try {
-      if (!historyStore) throw new Error("回答履歴を利用できません。");
-      if (file.size > historyAPI.MAX_IMPORT_BYTES) throw new Error("履歴ファイルは20 MB以下にしてください。");
-      const added = historyStore.importBackup(await file.text());
-      if (refreshHistory()) reportHistory(`${added}件の履歴を追加しました。同じ履歴は重複せず、既存の記録は保持しました。絞込みを操作すると復習対象が更新されます。`, false, true);
-    } catch (error) { refreshHistory(); reportHistory(error.message, true); }
-    finally { historyImport.value = ""; }
-  });
 
   for (const button of typeButtons) {
     button.addEventListener("click", () => {
