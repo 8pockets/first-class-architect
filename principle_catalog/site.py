@@ -251,9 +251,7 @@ def _action_icon(name: str) -> str:
     )
 
 
-def _explanation_search_action(query: str | None, reference: str) -> str:
-    if query is None:
-        return ""
+def _explanation_search_action(query: str, reference: str) -> str:
     accessible_name = f"{reference}：解説を見る（Google検索・別タブ）"
     return f"""
 <div class="explanation-search-action">
@@ -321,13 +319,12 @@ def _card(
 ) -> str:
     if item.question is None:
         raise ValueError(f"published principle has no confirmation question: {item.id}")
-    explanation_query = research_queries.explanation if research_queries else None
     if isinstance(catalog, ChapterCatalog):
+        chapter_title = catalog.title
         coverage_tier = _TIERS[catalog.tiers[item.id]]
         introduction_order = item.order
-        if catalog.id == "rc":
-            explanation_query = f"RC造 {item.section_title} {item.principle} 解説"
     else:
+        chapter_title = "鉄骨構造"
         coverage = catalog_module.coverage_assignment(catalog, item)
         coverage_tier = catalog.coverage.tiers[coverage.tier]
         introduction_order = coverage.introduction_order
@@ -337,6 +334,10 @@ def _card(
         if any(subtopic.id == section_id for subtopic in group.subtopics)
     )
     section_title = taxonomy_context[-1]
+    explanation_query = (
+        research_queries.explanation if research_queries
+        else f"{chapter_title} {section_title} {item.principle} 解説"
+    )
     revision = _question_revision(item, facets)
     page_kinds = _page_kinds(catalog, item)
     source_kinds = _source_filter_kinds(catalog, item)
