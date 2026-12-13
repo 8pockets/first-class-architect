@@ -23,10 +23,10 @@ principles:
   - S-K6-H-SECTION-AXIS-LATERAL-BUCKLING
   editorial_status: source_checked
   question:
-    prompt: 強軸曲げを受けるH形鋼梁の圧縮フランジが横へ移動し、断面もねじれる不安定現象について、正しい結論はどちらか。
+    prompt: 強軸曲げを受けるH形鋼梁で、圧縮フランジが梁の材軸に沿って横にたわみ、断面全体がねじれた。この不安定現象の名称について、正しい結論はどちらか。
     choices:
-      A: フランジ板だけの局部座屈
-      B: 横座屈
+      A: フランジの局部座屈
+      B: 梁の横座屈
     correct: B
   verification:
     statement_source: verified

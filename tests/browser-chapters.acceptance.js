@@ -60,7 +60,7 @@ async (page) => {
     const phone = cloud.view;
     await phone.goto(worker);
     await expectText(chapter(phone, "steel"), "全311問");
-    await expectText(chapter(phone, "rc"), "全5問");
+    await expectText(chapter(phone, "rc"), "全8問");
     check(await noOverflow(phone), "Chapter TOP overflowed on a 320 px viewport");
     check(await phone.locator("[data-chapter-progress]:visible").count() === 0, "Private progress is visible to a guest");
 
@@ -79,10 +79,17 @@ async (page) => {
 
     await chapter(phone, "rc").click();
     await synced(phone);
-    check(await phone.locator("#study-start").textContent() === "今日の学習（5問）", "RC did not show its actual set length");
+    await expectText(phone, "今日の学習（6問）");
+    await phone.locator("#study-tier").selectOption("2");
+    await expectText(phone, "今日の学習（8問）");
     await phone.locator("#study-start").click();
-    await active(phone).nth(4).waitFor();
-    check(await active(phone).count() === 5, "RC did not show all five questions");
+    await active(phone).nth(7).waitFor();
+    check(await active(phone).count() === 8, "RC did not show all eight questions");
+    for (const id of ["slab-diaphragm-stiffness", "slab-thickness-short-span", "cantilever-slab-support-thickness"]) {
+      check(await active(phone).and(phone.locator(`[data-study-id="structure.rc.${id}"]`)).count() === 1,
+        `Missing or duplicated slab question: ${id}`);
+    }
+    check(await noOverflow(phone), "RC questions overflowed on a 320 px viewport");
     const rcSet = latestSet(phone);
     check(rcSet && rcSet !== firstSet, "RC reused the steel set identity");
     await returnToChapters(phone);

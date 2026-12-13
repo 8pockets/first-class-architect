@@ -390,10 +390,10 @@ principles:
   - S-K6-EXPOSED-BASE-MODEL-BY-DESIGN-TARGET
   editorial_status: source_checked
   question:
-    prompt: 露出柱脚アンカーボルトのナットの戻り止めについて、正しい結論はどちらか。
+    prompt: 露出柱脚のアンカーボルトに座金を用い、通常のナットを締め付けて戻り止めを行う。ナットの溶接や他の緩み止めを併用しない場合、正しい結論はどちらか。
     choices:
-      A: 一重ナットだけで戻り止めを行う
-      B: 二重ナット等で戻り止めを行う
+      A: ナットを一重にして締め付ける
+      B: ナットを二重にして締め付ける
     correct: B
   display_content:
     rule: アンカーボルトには座金を用い、ナットは二重使用または同等以上の効力を持つ戻り止めを行う。
