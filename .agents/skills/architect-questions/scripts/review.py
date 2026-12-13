@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""既存台帳を読み取り、候補があれば一時コピーで検証する。外部書き込みなし。"""
+import argparse
+from collections import Counter, defaultdict
+from contextlib import chdir
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unicodedata
+
+import yaml
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def normalized(text):
+    return "".join(unicodedata.normalize("NFKC", text).split())
+
+
+def audit(rows, cues):
+    numbers, ids = [r[0] for r in rows], [r[12] for r in rows]
+    require(len(ids) == len(set(ids)), "問題IDの重複")
+    require(len(numbers) == len(set(numbers)), "問題番号の重複")
+    prompts = defaultdict(list)
+    for row in rows:
+        prompts[normalized(row[4])].append(row[0])
+    flags = {}
+    for word in cues:
+        hits = []
+        for row in rows:
+            sides = [label for label, text in zip("AB", row[5:7])
+                     if normalized(word) in normalized(text)]
+            if len(sides) == 1:
+                hits.append({"number": row[0], "id": row[12], "side": sides[0],
+                             "incorrect": sides[0] != row[7]})
+        flags[word] = {"one_side": len(hits), "incorrect": sum(h["incorrect"] for h in hits),
+                       "items": hits}
+    return {"total": len(rows), "correct_positions": dict(Counter(r[7] for r in rows)),
+            "duplicate_prompts": [group for group in prompts.values() if len(group) > 1],
+            "punctuation": [r[0] for r in rows if "。、" in r[8]], "cues": flags}
+
+
+def check_plan(index, plan, existing):
+    for key in ("subject", "sha256"):
+        require(plan[key] == index[key] and plan[key], f"教材の {key} が一致しません")
+    codes = {r["code"] for r in index["rows"]}
+    require(all(isinstance(c, str) and re.fullmatch(r"[0-9]{5}", c) for c in codes),
+            "索引には先頭0を保った5桁コードが必要です")
+    years = plan["years"]
+    require(codes and set(years) == codes, "年度表のコードを索引と照合してください。先頭0を保つため文字列で指定します")
+    require(all(y is None or (type(y) is int and 1000 <= y <= 9999)
+                for y in years.values()), "年度は西暦の整数か null にしてください")
+    study, reserved, proposed = set(), set(), {}
+    labels, summary = set(), []
+    for d in plan["decisions"]:
+        label, status = d["judgment"], d["coverage"]
+        require(label.strip() and normalized(label) not in labels, f"判断名の空欄または重複 {label}")
+        labels.add(normalized(label))
+        require(status in {"直接", "解説のみ", "未出題", "未確認"}, f"{label} の対応区分が不明です")
+        refs = d.get("existing_ids", [])
+        require(isinstance(refs, list) and set(refs) <= existing, f"{label} の参照IDを確認してください")
+        if status in {"直接", "解説のみ"}:
+            require(refs, f"{label} の既存IDがありません")
+        source, hold = d["sources"], d.get("reserve", [])
+        require(isinstance(source, list) and isinstance(hold, list), "sources / reserve はリストです")
+        require(source or hold, f"{label} に原典コードがありません")
+        group = set(source + hold)
+        require(group <= codes, f"{label} に索引外のコードがあります")
+        require(not reserved.intersection(hold), f"{label} の初見候補を別の判断でも使っています")
+        study.update(source)
+        reserved.update(hold)
+        if "item" in d:
+            require(status != "未確認" and source and d["item"] not in proposed,
+                    f"{label} の出典、確認状態、候補IDを確認してください")
+            proposed[d["item"]] = set(source)
+        summary.append({"judgment": label, "coverage": status,
+                        "years": sorted({years[c] for c in group if years[c] is not None}),
+                        "year_unknown": sorted(c for c in group if years[c] is None),
+                        "item": d.get("item"), "reserved": len(hold)})
+    require(not study & reserved, "初見用と作問用に同じ原典を使用しています")
+    require(study | reserved == codes, f"判断に未割り当てのコード {sorted(codes - study - reserved)}")
+    return {"codes": len(codes), "judgments": summary, "reserved": len(reserved)}, proposed, reserved
+
+
+def stage(draft, proposed, reserved, load_yaml):
+    # Only append to an existing numbered chapter. Never synthesize a steel registry.
+    cid = draft["id"]
+    require(re.fullmatch(r"[a-z][a-z0-9-]*", cid) and cid != "steel", "追加章のIDを指定してください")
+    path = Path("data/principles/chapters") / (cid + ".yaml")
+    chapter = load_yaml(path)
+    require(set(draft) == {"id", "question_edition", "sections"}
+            and chapter.get("question_edition") == draft["question_edition"], "問題版・差分形式を確認してください")
+    sections = {s["id"]: s for s in chapter["sections"]}
+    last = max(i["number"] for s in sections.values() for i in s["principles"])
+    items = {}
+    for section in draft["sections"]:
+        require(set(section) == {"id", "title", "principles"} and section["principles"], "小項目の形式が不正です")
+        key = section["id"]
+        if key not in sections:
+            sections[key] = {"id": key, "title": section["title"], "principles": []}
+            chapter["sections"].append(sections[key])
+        require(sections[key]["title"] == section["title"], "既存の小項目名が異なります")
+        for item in section["principles"]:
+            slug = item["id"]
+            require(slug not in items and item["number"] > last, "候補ID・既存番号との重複を確認してください")
+            if proposed is not None:
+                locators = " ".join(s["locator"] for s in item["sources"] if s["kind"] == "study_material")
+                cited = set(re.findall(r"(?<!\d)\d{5}(?!\d)", unicodedata.normalize("NFKC", locators)))
+                require(slug in proposed and proposed[slug] <= cited, f"{slug} の作問用コードを出典に記録してください")
+                text = unicodedata.normalize("NFKC", str(item))
+                require(not set(re.findall(r"(?<!\d)\d{5}(?!\d)", text)) & reserved,
+                        f"{slug} の問題または出典に初見用コードがあります")
+            items[slug] = item
+            sections[key]["principles"].append(item)
+    require(items and (proposed is None or items.keys() == proposed.keys()), "作問計画と試作のIDが一致しません")
+    require(sorted(x["number"] for x in items.values()) == list(range(last + 1, last + 1 + len(items))),
+            f"新規番号は {last+1} から連続して指定してください")
+    path.write_text(yaml.safe_dump(chapter, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    return cid, items
+
+
+def validate():
+    run = subprocess.run([sys.executable, "-B", "-m", "principle_catalog", "validate"],
+                         capture_output=True, text=True)
+    require(run.returncode == 0, run.stderr.strip() or run.stdout.strip())
+
+
+def review(args):
+    repo = args.repo.resolve()
+    require((repo / "principle_catalog/question_sheet.py").is_file(),
+            "共通出力を持つ first-class-architect のルートを --repo で指定してください")
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(repo))
+    from principle_catalog.catalog import _load_yaml, load_catalog
+    from principle_catalog.chapters import load_chapters
+    from principle_catalog.question_sheet import QUESTION_SHEET_HEADERS, question_sheet_rows
+
+    require(bool(args.index) == bool(args.plan), "--index と --plan は一緒に指定してください")
+    require(not args.out.exists(), f"既存の出力を保護しました。別の --out を指定してください {args.out}")
+    require(all(normalized(w) for w in args.cue), "空の点検語は使えません")
+    cues = list(dict.fromkeys(["だけ", *args.cue]))
+    draft = _load_yaml(args.draft) if args.draft else None
+    proposed, reserved = None, set()
+    export, blind = None, []
+    base = "https://preview.invalid/"
+    with TemporaryDirectory(prefix="architect-questions-") as tmp:
+        root = Path(tmp)
+        for name in ("data/principles", "principle_catalog"):
+            shutil.copytree(repo / name, root / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pdf"))
+        shutil.copyfile(repo / "data/public_progress.yaml", root / "data/public_progress.yaml")
+        with chdir(root):
+            validate()
+            catalog = load_catalog()
+            chapters = load_chapters(catalog.taxonomy.display_schema)
+            included = ["steel", *(c.id for c in chapters if c.question_edition)]
+            before = {k: question_sheet_rows(catalog, k, base) for k in included}
+            all_rows = [r for part in before.values() for r in part]
+            report = {"chapters": {k: len(v) for k, v in before.items()},
+                      "excluded_unnumbered": [c.id for c in chapters if not c.question_edition],
+                      "existing": audit(all_rows, cues)}
+            if args.index:
+                index = json.loads(args.index.read_text(encoding="utf-8"))
+                plan = _load_yaml(args.plan)
+                report["plan"], proposed, reserved = check_plan(index, plan, {r[12] for r in all_rows})
+            if draft is not None:
+                cid, items = stage(draft, proposed, reserved, _load_yaml)
+                validate()
+                after = question_sheet_rows(catalog, cid, base)
+                new = [r for r in after if r not in before[cid]]
+                require(tuple(r for r in after if r in before[cid]) == before[cid],
+                        "既存の問題一覧に差分が出ました")
+                require(len(new) == len(items) and len(QUESTION_SHEET_HEADERS) == 14,
+                        "試作件数または列定義が一致しません")
+                for r in new:
+                    slug = r[11].split("#")[-1].rsplit(".", 1)[-1]
+                    item = items[slug]
+                    question = item["question"]
+                    series = draft["question_edition"].split("-")[0]
+                    require(len(r) == 13 and r[0] == f'{draft["question_edition"]} Q{item["number"]:03d}'
+                            and r[11].endswith(f"#structure.{cid}.{slug}")
+                            and r[12] == f"{cid}-{series}-{slug}".upper()
+                            and r[4:8] == (question["prompt"], question["choices"]["A"],
+                                          question["choices"]["B"], question["correct"]) and r[8] and r[9],
+                            f"{slug} の出力に不一致があります")
+                    blind.append(f"## {r[0]}\n\n{r[4]}\n\n- A　{r[5]}\n- B　{r[6]}\n")
+                report["trial"] = audit(new, cues)
+                combined = audit(all_rows + new, cues)
+                report["overlap"] = [g for g in combined["duplicate_prompts"]
+                                     if any(r[0] in g for r in new)]
+                export = {"headers": QUESTION_SHEET_HEADERS, "rows": new}
+    args.out.mkdir(parents=True, exist_ok=False)
+    for name, data in [("report.json", report), ("export.json", export)]:
+        if data is not None:
+            (args.out / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if blind:
+        (args.out / "questions.md").write_text("# 試作問題\n\n" + "\n".join(blind), encoding="utf-8")
+    print("形式検証済み", report["chapters"], "番号なし・集計外", report["excluded_unnumbered"])
+    for word, entry in report["existing"]["cues"].items():
+        print(f"既存の「{word}」片側 {entry['one_side']}問、うち誤答側 {entry['incorrect']}問")
+    if export:
+        print(f"試作 {len(blind)}問、既存との設問重複候補を含む群 {len(report['overlap'])}件")
+    print(f"原典の内容・初見の判定は別途必要です。出力先 {args.out}")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--repo", type=Path, default=Path.cwd())
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--cue", action="append", default=[], help="片側への出現を調べる追加の表現")
+    for field in ("draft", "index", "plan"):
+        p.add_argument("--" + field, type=Path)
+    args = p.parse_args()
+    for attr in ("out", "index", "plan", "draft"):
+        if getattr(args, attr) is not None:
+            setattr(args, attr, getattr(args, attr).resolve())
+    try:
+        review(args)
+    except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
+        p.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()
