@@ -475,12 +475,14 @@ def _card(
     </summary>
     <div class="answer-content">
       <h4>{escape(item.principle)}</h4>
-      <p class="answer-key"><span>正解</span><strong>{escape(item.question.correct)}</strong></p>
+      <div class="answer-row">
+        <p class="answer-key"><span>正解</span><strong>{escape(item.question.correct)}</strong></p>
+        {_explanation_search_action(explanation_query, question_reference)}
+      </div>
       <dl class="three-point">{_facet_list(facets)}</dl>
       <div data-understanding-note="{escape(item.id)}"></div>
       <p class="card-id">{escape(item.code)}</p>
       {_authoritative_sources(item)}
-      {_explanation_search_action(explanation_query, question_reference)}
       {_prerequisite_links(catalog, item)}
       {practice_html}
     </div>

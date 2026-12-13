@@ -85,6 +85,11 @@ def _root_card(html: str, code: str) -> str:
     return html.split(opening, maxsplit=1)[1].split("</article>", maxsplit=1)[0]
 
 
+def _assert_explanation_beside_answer(card: str) -> None:
+    row = card.split('<div class="answer-row">', 1)[1].split("</div>", 1)[0]
+    assert row.index('class="answer-key"') < row.index('class="explanation-search-button"')
+
+
 def _explanation_search_links(
     html: str,
 ) -> list[tuple[str, str, str, str]]:
@@ -1207,6 +1212,7 @@ def test_confirmed_card_with_queries_adds_one_explanation_button_inside_answer(
     assert root.count('class="explanation-search-button"') == expected_button_count
     assert card.count(action_opening) == 1
     assert card.count('class="explanation-search-button"') == 1
+    _assert_explanation_beside_answer(card)
     assert card.index('class="answer-content"') < card.index(action_opening)
     assert card.index(action_opening) < card.index('class="card-tools"')
     assert card.index(action_opening) < card.index('<footer class="card-source">')
@@ -1247,6 +1253,7 @@ def test_added_chapters_search_by_public_topic_inside_each_answer(tmp_path: Path
         for item in chapter.principles:
             card = _root_card(html, item.code)
             answer = card.split('class="answer-content">', 1)[1].split("</details>", 1)[0]
+            _assert_explanation_beside_answer(answer)
             [(href, _, label, text)] = _explanation_search_links(answer)
             assert text == "解説を見る"
             assert display_question_reference(chapter, item, None) in label
