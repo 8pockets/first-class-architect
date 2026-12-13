@@ -168,7 +168,7 @@ principles:
   order: 6
   type: identification
   principle: 開断面・箱形断面と横座屈
-  conclusion: 教材図ではH形鋼・I形鋼は横座屈しやすく、箱形鋼は横座屈しにくい。
+  conclusion: 寸法と横補剛の条件が同程度なら、強軸曲げを受けるH形鋼・I形鋼の梁は、箱形鋼の梁より横座屈しやすい。
   reason: 教材に記載なし
   conditions:
   - 同程度の寸法・横補剛条件の梁断面の概略比較
@@ -189,7 +189,7 @@ principles:
       B: H形鋼より箱形鋼が生じやすい
     correct: A
   display_content:
-    definition: 教材図ではH形鋼・I形鋼は横座屈しやすく、箱形鋼は横座屈しにくい。
+    definition: 寸法と横補剛の条件が同程度なら、強軸曲げを受けるH形鋼・I形鋼の梁は、箱形鋼の梁より横座屈しやすい。
     distinguishing_conditions:
     - 同程度の寸法・横補剛条件の梁断面の概略比較
     - H形・I形は強軸曲げ

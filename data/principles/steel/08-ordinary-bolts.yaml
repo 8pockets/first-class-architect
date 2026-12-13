@@ -95,10 +95,10 @@ principles:
   order: 4
   type: rule
   principle: 普通ボルト孔径の鋼構造設計規準値
-  conclusion: 教材が紹介する日本建築学会の設計規準値では、普通ボルト孔径を軸径+0.5mmとする。施行令の原則上限+1mmとは別の値である。
+  conclusion: 日本建築学会の「鋼構造設計規準」では、普通ボルトの軸径に0.5mmを加える。軸径20mmなら孔径は20.5mmとなる。
   reason: 教材に記載なし
   conditions:
-  - 教材P183に示された設計規準値の学習
+  - 普通ボルトの孔径を日本建築学会の規準で決める場合
   - 施行令の孔径上限と混同しない
   source:
     pages:
@@ -108,18 +108,17 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   question:
-    prompt: 軸径20mmの普通ボルトで、教材が紹介する学会規準値を使う孔径について、正しい結論はどちらか。
+    prompt: 普通ボルトの軸径を20mmとする。日本建築学会の「鋼構造設計規準」によるボルト孔径として、正しい結論はどちらか。
     choices:
       A: 21.5mm
       B: 20.5mm
     correct: B
   display_content:
-    rule: 教材が紹介する日本建築学会の設計規準値では、普通ボルト孔径を軸径+0.5mmとする。施行令の原則上限+1mmとは別の値である。
+    rule: 日本建築学会の「鋼構造設計規準」では、普通ボルトの軸径に0.5mmを加える。軸径20mmなら孔径は20.5mmとなる。
     applicability:
-    - 教材P183に示された設計規準値の学習
-    - 施行令の孔径上限と混同しない
+    - 普通ボルトの孔径を日本建築学会の規準で決める場合
     numbers_exceptions:
-    - 施行令の孔径上限と混同しない
+    - 施行令による原則の上限（軸径＋1mm）と区別する
   verification:
     statement_source: verified
     explanation_completeness: complete

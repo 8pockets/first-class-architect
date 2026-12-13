@@ -14,7 +14,7 @@ from principle_catalog.catalog import (
 )
 from principle_catalog.models import AuthoritativeSource, DisplayFacet
 from principle_catalog.research import ResearchQueryPair
-from principle_catalog.site import _card, build_site
+from principle_catalog.site import _card, _content_revision, _question_revision, build_site
 
 BASE_URL = "https://8pockets.github.io/first-class-architect/"
 
@@ -82,6 +82,29 @@ def test_question_revision_tracks_question_and_taught_content_not_number_or_orde
         changed = replace(facets, **{field: replace(facet, values=(*facet.values, "内容変更"))})
         assert baseline != _revision(_render(catalog, item, facets=changed))
     assert baseline == _revision(_render(catalog, replace(item, source=replace(item.source, question_codes=()))))
+
+
+def test_rewording_preserves_only_reviewed_content_and_keeps_new_objectives_separate():
+    catalog = load_catalog()
+    items = {item.id: item for item in catalog.principles}
+    for item in items.values():
+        if not item.review_revision:
+            continue
+        facets = display_facets(catalog, item)
+        assert _content_revision(item, facets) == item.review_revision.content
+        assert _question_revision(item, facets) == item.review_revision.revision
+        changed = replace(item, question=replace(item.question, prompt="別の条件での判断"))
+        assert _question_revision(changed, facets) == _content_revision(changed, facets)
+        assert _question_revision(changed, facets) != item.review_revision.revision
+
+    # Published revisions before the material references were removed.
+    omission = items["S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION"]
+    assert _revision(_render(catalog, omission)) == "b6c52dc0879340b0c034f1f5214399dc6ee02b8623999fdc06dee4d7bf42dce0"
+    for key, previous in {
+        "S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS": "0736bae4616e789a88a4ab430b2b895cae90ad6f0562a274632c5d079280e64e",
+        "S-K6-DIAPHRAGM-FLANGE-MISALIGNMENT-LIMIT": "06cce9c6d5f0c70fb7ef80bf46f650a00fd76c97f5f3ac17c522d7dfbfd5e9ff",
+    }.items():
+        assert _revision(_render(catalog, items[key])) != previous
 
 
 def test_answer_title_and_semantic_code_do_not_leak_via_initial_text_or_accessible_labels():

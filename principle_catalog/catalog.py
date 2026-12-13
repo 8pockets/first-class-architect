@@ -52,6 +52,7 @@ from principle_catalog.models import (
     QuestionEdition,
     QuestionEditionRegistry,
     QuestionEditionStatus,
+    ReviewRevision,
     RuleDisplayContent,
     SourceSupport,
     SourceAudit,
@@ -99,6 +100,13 @@ _PUBLIC_PROGRESS: set[str] = {
 _GAP = "教材に記載なし"
 _CHOICE_LABELS: set[str] = {"A", "B"}
 _QUESTION_PROMPT_SUFFIX = "正しい結論はどちらか。"
+_EXTERNAL_REFERENCE = re.compile(
+    r"教材|テキスト|教科書|本書|前述|前記の|前問|別紙|別冊|"
+    r"(?<!仕)(?:上記の|上の?|下の?|次の?)表(?!面|示|現)|別表を参照|"
+    r"資料(?:を参照|に示|の図|の表)|PDF|(?<![A-Za-z])p\.?\d+を参照",
+    re.IGNORECASE,
+)
+_FIGURE_REFERENCE = re.compile(r"上図|下図|次の図|図のように|図に示|図を参照|図\d+")
 _QUESTION_FORBIDDEN = {
     "説明しなさい",
     "述べなさい",
@@ -916,6 +924,14 @@ def _load_display_content(
     _fail(path, f"{label} is only allowed for rule or identification entries")
 
 
+def _check_study_text(text: str, path: Path, label: str, *, has_figure: bool) -> None:
+    normalized = "".join(unicodedata.normalize("NFKC", text).split())
+    if _EXTERNAL_REFERENCE.search(normalized) or (
+        not has_figure and _FIGURE_REFERENCE.search(normalized)
+    ):
+        _fail(path, f"{label} must be self-contained; move external references to sources")
+
+
 def _load_binary_question(value: Any, path: Path, item_id: str) -> BinaryQuestion:
     question_data = _mapping(value, path, f"{item_id}.question")
     _exact_keys(
@@ -975,6 +991,8 @@ def _load_binary_question(value: Any, path: Path, item_id: str) -> BinaryQuestio
     figure = question_data.get("figure")
     if figure is not None and (not isinstance(figure, str) or figure not in FIGURE_IDS):
         _fail(path, f"{item_id}.question.figure must be a known versioned figure")
+    for field, text in (("prompt", prompt), ("choices.A", choice_a), ("choices.B", choice_b)):
+        _check_study_text(text, path, f"{item_id}.question.{field}", has_figure=figure is not None)
     return BinaryQuestion(
         prompt=prompt,
         choice_a=choice_a,
@@ -2270,6 +2288,20 @@ def display_facets(catalog: Catalog | ChapterCatalog, item: Principle) -> CardDi
     )
 
 
+def _check_explanations(catalog: Catalog | ChapterCatalog, path: Path) -> None:
+    # Only validate the fields actually shown. Source locators and legacy
+    # placeholders such as the unused reason of a rule are not lesson text.
+    for item in catalog.principles:
+        if item.editorial_status != "source_checked" or item.question is None:
+            continue
+        facets = display_facets(catalog, item)
+        has_figure = item.question.figure is not None
+        _check_study_text(item.principle, path, item.id, has_figure=has_figure)
+        for facet in (facets.primary, facets.secondary, facets.tertiary):
+            for value in facet.values:
+                _check_study_text(value, path, f"{item.id}.{facet.label}", has_figure=has_figure)
+
+
 def display_principles(
     catalog: Catalog,
     *,
@@ -2657,6 +2689,20 @@ def _validate_current_coverage(
         )
 
 
+def _load_review_revisions(path: Path, known: set[str]) -> dict[str, ReviewRevision]:
+    result = {}
+    for key, value in _load_yaml(path).items():
+        if key not in known:
+            _fail(path, f"unknown review revision item: {key}")
+        record = _mapping(value, path, key)
+        _exact_keys(record, {"content", "revision"}, path, key)
+        for field, digest in record.items():
+            if not isinstance(digest, str) or not _SHA256.fullmatch(digest):
+                _fail(path, f"{key}.{field} must be a SHA-256 digest")
+        result[key] = ReviewRevision(**record)
+    return result
+
+
 def load_catalog(manifest_path: Path = MANIFEST_PATH) -> Catalog:
     manifest = _load_manifest(manifest_path)
     audit = _load_source_audit(manifest_path.parent / SOURCE_AUDIT_FILENAME, manifest)
@@ -2730,8 +2776,9 @@ def load_catalog(manifest_path: Path = MANIFEST_PATH) -> Catalog:
             manifest.projection_paths["migration"],
             "retired migration keys must match retired identity keys",
         )
+    revisions = _load_review_revisions(manifest_path.parent / "review-revisions.yaml", known)
     principles = tuple(
-        replace(item, code=identities.active[item.id].code)
+        replace(item, code=identities.active[item.id].code, review_revision=revisions.get(item.id))
         for item in physical_principles
     )
     by_id = {item.id: item for item in principles}
@@ -2981,7 +3028,7 @@ def load_catalog(manifest_path: Path = MANIFEST_PATH) -> Catalog:
             manifest.projection_paths["coverage_tiers"],
             "coverage tiers differ from the independently audited snapshot",
         )
-    return Catalog(
+    catalog = Catalog(
         manifest=manifest,
         audit=audit,
         principles=sorted_principles,
@@ -2991,6 +3038,8 @@ def load_catalog(manifest_path: Path = MANIFEST_PATH) -> Catalog:
         question_editions=question_editions,
         coverage=coverage,
     )
+    _check_explanations(catalog, manifest_path)
+    return catalog
 
 
 def validate_print_registry_history(

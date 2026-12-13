@@ -1,12 +1,12 @@
 version: 1
 verified_card_revisions:
   structure.steel.angle-channel-brace-effective-area: e0bbbc810b49cf690e9c5704ce1bb207b58830f7c0f81f505d4c71407ebd75d2
-  structure.steel.beam-deflection-check-omission: ddb7638539b8070a30f3e37c525a50026d64f1eb4097d2bb141c5681156979bf
+  structure.steel.beam-deflection-check-omission: 413ba4a3ac178eec61ea06b6d69f0014ba112b2ddb89d46337bb837de5705393
   structure.steel.beam-end-strength-section-loss-and-tube-deformation: c9e270db4af6eacfa52127b240676673f9cbef028abd885074777e02674dee7f
   structure.steel.beam-lateral-buckling: 298ffc2e3c483024940449af86b85f2dbe99c363831cabe7659e20faf734e8d5
-  structure.steel.bolt-minimum-edge-distance: e09ec0cf447f10a7adbb946d0f6df11d29ef77ce2a10b0ad7a2e7e82359051ae
+  structure.steel.bolt-minimum-edge-distance: ca30b1f0b76f136d673e49632b3168e96a643f631f21532430efbb6913512fa6
   structure.steel.brace-bolt-count-increases-effective-area: 1f07e674b4340f06a52c152b7ff0592817565be5ae7ebfac603acabe6389524e
-  structure.steel.brace-capacity-design-joint-overstrength: 71f43c41c5b21e95b864c645eac31bab0d91b6ecf1f18f3ffabffdd8822a5d63
+  structure.steel.brace-capacity-design-joint-overstrength: 03c005062be7f2154697c8c12eab306408f833e9678f79fb8da0dbbeafa9a28e
   structure.steel.brace-hysteresis-by-slenderness: 7ce3a229d71cee1f333f61feda34d19d6dcf12e1282f46367311de5be63533f4
   structure.steel.brace-share-seismic-stress-amplification: c50a11fbb141804fb1168d2fef2db38fbb8ae029d9fb62653387c761d72e88fe
   structure.steel.brace-side-fillet-weld-force-transfer: 41845b84f6c6fd08a8434dfecd5953fabc8e1a374247f4a83e8a750c2908767c
@@ -20,12 +20,12 @@ verified_card_revisions:
   structure.steel.combined-bolt-weld-construction-order: c63edfb4702ba2bbc1c8004d66c338483e92d44884443ddd152b03af7a42abe5
   structure.steel.compression-elastic-buckling-strength-independence: b9af340e33c8eac52eb6ba989391216877cacb2fe38f6b368a18c4137f382dbd
   structure.steel.compression-member-slenderness: 4f495cdea4578a35b5491d91218723ce94141aaac1a3a408848ad26eff2e1af8
-  structure.steel.diaphragm-flange-misalignment-limit: 082190dbfff412bb46228d16f2e67b422ccf608c54136d5170910ccb121865d3
+  structure.steel.diaphragm-flange-misalignment-limit: 8c43d96d093f33771d8a66bdbd165704d42e9b59983c03f745935bdfd81c5972
   structure.steel.dissimilar-steel-weld-weaker-base-governs: 308ca2b7aee9a484fd5c8b0f6e7cd05adfe430447edae2c2ea2326ee95c5fe94
   structure.steel.double-angle-brace-reduces-eccentricity: 374e69691216e0565b2677d15b7f24f78a2a576d9d891bcedfb338670181402f
   structure.steel.ductile-anchor-bolt-types-and-yield-sequence: 0a7dde475487a26ec7db9d6a85cd934247969082f6738fe4a4ed727a1cdfdbdd
   structure.steel.elastic-deflection-not-reduced-by-higher-steel-grade: 18c1a9c6d497217ce30a78d60203310bf29be79ecec4a11c22fcb530e15fa69d
-  structure.steel.embedded-base-effective-fixed-point: 45076d7e194075b1d777b24f3d6bdb32d491fd69f59ad04ee392b2435c0da6a9
+  structure.steel.embedded-base-effective-fixed-point: 8a18844f4cdbcb29215b0ebfc2a1ee3c6c59e30b712b1411fd146affd5ff1af9
   structure.steel.embedded-base-force-transfer: 25aca273079a2993738d8070733bd804781e6359eaad4f52d7f17f01d1382cee
   structure.steel.exam-aluminum-expansion: 7b436c40c296d528843cf5dec5993c432fa828fe1d1581a25cfd4e46f3c14df4
   structure.steel.exam-bcp325-strength: 62c40771ba3c3a17ed4a3add9837e01fe445390f9df3d220deb0912eb5f32d06
@@ -53,7 +53,7 @@ verified_card_revisions:
   structure.steel.exam-damper-brace-stud: 3b5b9fbc6be2cb65571f0d66e3122b35a98afd549c31bd4c0fd6d72b23e2fe98
   structure.steel.exam-damper-connection: 11f596cc369e394708ae1f80b68368a74559f5d7d0c67c6cdd4530e877dc52d0
   structure.steel.exam-damper-fatigue: 169434193a578e57659a9351362b772b0ca517657c520cbca34d15e7b1800684
-  structure.steel.exam-damper-high-strength-frame: aac07ca0f8a65537845ee417e8a777f270aee785384ff6cee2e158db55372615
+  structure.steel.exam-damper-high-strength-frame: 4b7d4c42c3412d25323cb3a7cca441c1cd188f65bcd6dc5cd8a92b6123bd2bf1
   structure.steel.exam-damper-layout: 181aa6a979d37db208a629c783672fe5bbbf502860ed9474d521c88e9628bd3e
   structure.steel.exam-damper-ly225: 2081f3e216570fa6664567f54e5a644b1d4a4211cfbde4c5e2145eff150007c9
   structure.steel.exam-damper-panel-angle: 7244248f730010dbcd8ece2105eae4bd9dca9942ee5947ace00e659c798d47e6
@@ -119,13 +119,13 @@ verified_card_revisions:
   structure.steel.exposed-base-anchor-embedment-length: 7e896f7b20b66de45044a701da54feefe856c1a8101ac9a88ca3deba7ac67e8b
   structure.steel.exposed-base-model-by-design-target: 1abc0a107ab5d3bdfc1215ea677f1fde02b2de09d7b96e374990acb626bc1f68
   structure.steel.exposed-base-rc-analogy-for-axial-and-bending: 3af6821b18e72e8144bbcb4b3015a2c4a0c576b47af0fa1a91a4f1e97939021a
-  structure.steel.exposed-base-shear-capacity-not-additive: ec3e1dfb65c67cfd436ad246d4e52621181522888f751c7d8c4ad3fcf8330874
-  structure.steel.fa-h-beam-flange-web-width-thickness-limits: 33255b9a215c73a3edc3f144508b21d05d4b7d625777d9d0d3eaed3cbb9a0ed4
+  structure.steel.exposed-base-shear-capacity-not-additive: 6082271c5f18662fbbe54b0959496be7fc05ba680c62ebdcfe383b22280daa6b
+  structure.steel.fa-h-beam-flange-web-width-thickness-limits: 9bd9790fc59fda6f78994b301b16f9179aefaff23a9b3942dad1497312e6563d
   structure.steel.fatigue-check-cycle-threshold: 8ea22a81d5724395563ce77c009242a466f0939350fb2f74e7f039424c9b65d9
   structure.steel.first-stage-bending-check-not-plastic-bracing-check: 818387b1374097f0b3abfe620d13cad06cab3d50b2eb965e282481fbebe98f35
   structure.steel.floor-horizontal-truss-secondary-beam-axial-force: 4067aa1c5dfcb8d56b5e2cee47fe5e0d78c96acf776cc7bb86af5c7ab854868d
   structure.steel.frame-column-buckling-length-restraint: 8faa9aee6d92fd3a94707b0d4c6c5389ab44e5498ee37082585c5edb7ce62d10
-  structure.steel.friction-joint-gap-filler-rule: dd1fdb24f88aa76ec971e38bd2d15916fbf62e976c69642e3f041d22495cc0d3
+  structure.steel.friction-joint-gap-filler-rule: 7bca0812adb2b0b6ffca9e42e83632c5cd9d6dcac4ec20eb2b9035ba038aabc3
   structure.steel.friction-joint-post-slip-rupture-model: f13038ed67a8c487c39472230d4cbe567e81558f1fa76b1e2a16b90ce16804dc
   structure.steel.friction-joint-pre-slip-force-transfer: ab123fc15061e89225834fe752d01b4529550df71730357bb17884accdbec60c
   structure.steel.friction-joint-repeated-load-below-slip: 6a270b2b50932553ed367a9ef82bf8f6196a98e1c8592feceea4184e3c5f1a78
@@ -144,19 +144,19 @@ verified_card_revisions:
   structure.steel.member-local-buckling-width-thickness: abb0fccf25142ec1a06eb7ce54c122ad3f8d6440db0c37ca521f54a351199646
   structure.steel.moment-frame-hysteresis: 07e9c4b47ec0a9eb6e913b8f4d575954698232cef1dd5d3bfdeb98cb6250031d
   structure.steel.multipass-heat-input-interpass-upper-control: 49de35f45a0131cd397a6a83d4b56915d147a756419eceea78dbe6bab056fa6f
-  structure.steel.no-lateral-buckling-section-allowable-bending: 11b90917164b93d12ee039a5ffc5efccba72788fcd7939f8b1e54cccb1f6188c
+  structure.steel.no-lateral-buckling-section-allowable-bending: 7b1fb51f78e9bfa1d719a28a931493e84813ff7ff66d2157a47fe9faad211d92
   structure.steel.no-scallop-improves-beam-end-ductility: 6dd1512bd2fcf26cb340b18afd262e670947a2cb88206108eeaa90e33ab7d04e
   structure.steel.partial-penetration-weld-applicability: 35633def852faced582776f75de6f31a637dc554442165bc49ed9dc490194199
-  structure.steel.reference-fatigue-strength-joint-type: aa2b3cee83fc80c91b62b36823a0e13f538c7a5424adee4aef9ce5cfbab1adee
+  structure.steel.reference-fatigue-strength-joint-type: cabd5fd422198b0c754f7d60ce0cd1611e600db5063c922c11c7a798d5785203
   structure.steel.square-tube-column-diaphragm-types: 61bc61a39749561eab0bf295251456291257a2e56d00a8689c4761d67254272c
-  structure.steel.tack-weld-minimum-bead: 94ad57c8bfa5a6f17ee3dceb05a0bade6e040a0082a8073fde196b9c416d7315
+  structure.steel.tack-weld-minimum-bead: 9d828c36575e34e2d45b5ea2511f6538eb2e4b150868d06bc5ea59e2f2b97371
   structure.steel.through-diaphragm-thickness-mismatch-prevention: 89fb5cadf8d16201f754a8cb1ade5e20be102b303b51a8d6259d9e07369a2681
   structure.steel.weld-allowable-stress-full-penetration: a0d8a849e9cfaaaad9b09e882a1eadc288d707d2ff17559f4b08a9a60dca31a9
   structure.steel.weld-throat-allowable-shear-independent-of-joint-form: 23fb1dfd65d3a8d8ab0a31184805e200a600b980e143f7c721e8cca9f718ce22
   structure.steel.wider-flange-reduces-bracing-demand: 9033faad67bf80db2effc305ea8c71b6a0390023cc4914be9b6901eda0d2cc05
   structure.steel.width-thickness-limit-decreases-with-strength: c92f268e752f895dcd517bca4d5e70791335b279e32411759305c56184f56d26
   structure.steel.wrapped-base-ductile-failure-mode: 0da02283ed764136b9d7eb2d02bc2fc27df801e73d42f4f6ff855a7d704ddcbd
-  structure.steel.wrapped-base-height-and-top-confinement: 2ab3d548c5d03dbfbb412350e9544ca4689434473605126191ec4ea722bd2460
+  structure.steel.wrapped-base-height-and-top-confinement: f2dae071cd09f647e7fd6bc57105a2d29fb570864105c6a3a5b7980868e537f2
   structure.steel.wrapped-base-moment-distribution: 10ec189637a5afc495b22b37337c96055890ee7ae34550b3f4d0f6d69c725bec
   structure.steel.wrapped-base-shear-q2-greater-than-q1: 21139c30ecdc7299e0f10e1fece7c6e7a2e44cc1b1b1ef6570690bc9f3f9be2c
   structure.steel.x-brace-tension-compression-capacity: d47f1d2827f031603033664fea2c7c27556a5df020a81ec447a93222cad13091
@@ -2265,7 +2265,7 @@ questions:
       structure.steel.bolt-minimum-edge-distance: source_gap
     verified_cards:
     - structure.steel.bolt-minimum-edge-distance
-    verification_note: 原問題の「縁端距離と切断方法」を、次の適用条件付き説明と照合：最小縁端距離は、縁端の種類と軸径に応じて教材表の値以上とする。
+    verification_note: 原問題の「縁端距離と切断方法」を、次の適用条件付き説明と照合：最小縁端距離はボルトの軸径と縁の加工方法で決まる。軸径20mmでは、せん断切断縁34mmと圧延縁26mmを区別する。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2019
   question: 18
@@ -4187,7 +4187,7 @@ questions:
       structure.steel.beam-deflection-check-omission: source_gap
     verified_cards:
     - structure.steel.beam-deflection-check-omission
-    verification_note: 原問題の「たわみ確認と梁せい」を、次の適用条件付き説明と照合：教材のたわみ検討省略の目安は梁せいが有効長さの1/15を超える場合である。
+    verification_note: 原問題の「たわみ確認と梁せい」を、次の適用条件付き説明と照合：梁せいが有効長さの1/15を超える場合と、ちょうど等しい場合を区別する。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 埋込み柱脚の力伝達
@@ -4915,7 +4915,7 @@ questions:
       structure.steel.reference-fatigue-strength-joint-type: source_checked
     verified_cards:
     - structure.steel.reference-fatigue-strength-joint-type
-    verification_note: 原問題の「継手形式と疲労強さ」を、次の適用条件付き説明と照合：教材で比較する継手の基準疲労強さ（2×10^6回に対応する応力範囲）は、高力ボルト摩擦接合部140N/mm²、完全溶込み溶接継手100N/mm²である。
+    verification_note: 原問題の「継手形式と疲労強さ」を、次の適用条件付き説明と照合：梁フランジの代表的な継手区分の基準疲労強さ（2×10^6回に対応する応力範囲）は、高力ボルト摩擦接合部140N/mm²、完全溶込み溶接継手100N/mm²である。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 柱継手の位置
@@ -5703,7 +5703,7 @@ questions:
       structure.steel.bolt-minimum-edge-distance: source_gap
     verified_cards:
     - structure.steel.bolt-minimum-edge-distance
-    verification_note: 原問題の「切断方法と縁端距離」を、次の適用条件付き説明と照合：最小縁端距離は、縁端の種類と軸径に応じて教材表の値以上とする。
+    verification_note: 原問題の「切断方法と縁端距離」を、次の適用条件付き説明と照合：最小縁端距離はボルトの軸径と縁の加工方法で決まる。軸径20mmでは、せん断切断縁34mmと圧延縁26mmを区別する。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2024
   question: 17
