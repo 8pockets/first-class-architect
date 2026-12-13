@@ -377,7 +377,7 @@ def test_build_publishes_only_source_checked_entries(tmp_path: Path) -> None:
     assert planned == len(catalog.principles) + chapter_question_count
     published = len(expected_published)
     assert html.count('class="principle-card"') == published
-    assert html.count("確認問題（自作・2択）") == published
+    assert html.count('class="practice-question-text"') == published
     assert html.count('class="binary-choices"') == published
     assert html.count('class="choice-button"') == published * 2
     assert html.count("data-answer-choice") == published * 2

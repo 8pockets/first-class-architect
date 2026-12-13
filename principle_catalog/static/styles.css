@@ -653,14 +653,6 @@ a:focus-visible {
   display: none;
 }
 
-.practice-question-label {
-  margin: 0 0 7px;
-  color: #f6b58f;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-}
-
 .practice-question-text {
   margin: 0;
   overflow-wrap: anywhere;
@@ -2841,10 +2833,6 @@ a:focus-visible {
     font-size: 9pt;
     font-weight: 700;
     line-height: 1.32;
-  }
-
-  .practice-question-label {
-    display: none;
   }
 
   .practice-question-text {
