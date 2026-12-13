@@ -89,8 +89,8 @@ sections:
         question:
           prompt: 外形と配筋が等しい二つのRC耐力壁に、面積が同じで幅と高さが異なる開口をそれぞれ一つ設ける。いずれも一枚の有開口耐力壁として扱える。開口による壁板の許容せん断力の低減率について、正しい結論はどちらか。
           choices:
-            A: 開口の幅と高さも低減率に影響する
-            B: 開口の面積だけで低減率が決まる
+            A: 壁に対する開口の幅の比と高さの比も用いる
+            B: 壁に対する開口の幅の比と高さの比は用いない
           correct: A
         conclusion: 開口面積が同じでも、幅と高さの組み合わせによって許容せん断力の低減率は変わり得る。
         reason: せん断耐力の低減には、面積から求める開口周比に加え、壁の長さに対する開口幅の比と、壁の高さに対する開口高の比を用いる。開口の形が変わると、低減を決める比も変わり得る。
@@ -136,4 +136,94 @@ sections:
           - kind: study_material
             title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
             locator: PDF P14・53〜54（問題コード 06131・19123）
+            supports: [statement, explanation, conditions]
+  - id: floor-slabs
+    title: 床スラブ
+    principles:
+      - id: slab-diaphragm-stiffness
+        number: 6
+        type: principle
+        tier: 1
+        principle: 床を介した水平力の伝達と面内剛性
+        question:
+          prompt: RC造の建物で、同じ階の離れた位置にある耐力壁に、床スラブを介して地震時の水平力を配分する。この働きに直接関わる床スラブの剛性について、正しい結論はどちらか。
+          choices:
+            A: 床面内の変形に抵抗する剛性
+            B: 床面外の曲げに抵抗する剛性
+          correct: A
+        conclusion: 耐力壁に水平力を配分するときに直接関わるのは、床スラブの面内剛性である。
+        reason: 床が水平力を受けると、床面に沿って力が各耐力壁へ伝わる。床面内でどれだけ変形するかが力の配分に影響する。床面外の曲げ剛性は、床に載せた重さによる鉛直方向のたわみを考えるときに関わる。
+        conditions:
+          - 床と耐力壁が水平力を伝えられるように接続され、同じ階の水平力の配分を考える場合。床を完全に剛と仮定する必要はない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P16（問題コード 24263・25253）、P58（10-1）
+            supports: [statement, explanation, conditions]
+          - kind: aij
+            title: 日本建築学会 公開資料 9条
+            locator: PDF P2（6項(3)）、P10（剛床仮定の解説）
+            url: https://news-sv.aij.or.jp/kouzou/s22/public/080331-0411/09.pdf
+            supports: [explanation, conditions]
+      - id: slab-thickness-short-span
+        number: 7
+        type: rule
+        tier: 2
+        principle: 一般のRC床版の厚さを決める二つの下限
+        question:
+          prompt: 構造耐力上主要な現場打ちRC床版で、片持ちではない。短辺方向の有効張り間長さは2.8m、長辺方向は4.8mとする。建築基準法施行令第77条の2第1項ただし書を適用しない場合、同項第一号による厚さの下限について、正しい結論はどちらか。
+          choices:
+            A: 70mmである
+            B: 80mmである
+          correct: B
+        conclusion: この床版について、同号が求める厚さの下限は80mmである。
+        reason: 短辺方向の2,800mmを40で割ると70mmになる。厚さは80mm以上でもある必要があるので、二つの下限のうち大きい80mmを採る。
+        conditions:
+          - 構造耐力上主要な片持ち以外の現場打ちRC床版で、第77条の2第1項ただし書を適用しない場合。
+        display_content:
+          rule: この床版の下限は80mm。短辺方向の2,800mmを40で割った70mmでは、80mm以上というもう一つの条件を満たさない。
+          applicability:
+            - 構造耐力上主要な片持ち以外の現場打ちRC床版について、施行令第77条の2第1項第一号を適用する。
+          numbers_exceptions:
+            - 短辺方向の有効張り間長さの1/40と80mmのうち大きい方を採る。ここでは同項ただし書の構造計算による確認を用いない。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第77条の2第1項本文・ただし書・第一号（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_77_2
+            supports: [statement, explanation, conditions]
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P17（問題コード 25133）、P58（10-2）
+            supports: [statement, explanation]
+      - id: cantilever-slab-support-thickness
+        number: 8
+        type: rule
+        tier: 2
+        principle: 片持ちスラブの支持端の厚さとコンクリートの種類
+        question:
+          prompt: 普通コンクリートを使ったRC造の片持ちスラブで、支持部の面から先端までの持出し長さは1.8mとする。日本建築学会の公開資料「18条 床スラブ」第1項と表10の通常の厚さ制限を用いるとき、支持端の厚さの下限について、正しい結論はどちらか。
+          choices:
+            A: 180mmである
+            B: 198mmである
+          correct: A
+        conclusion: この片持ちスラブの支持端の厚さの下限は180mmである。
+        reason: 持出し長さ1,800mmの1/10は180mmで、80mmも上回る。198mmは軽量コンクリートの場合の係数1.1を掛けた値である。
+        conditions:
+          - 普通コンクリートの片持ちスラブの支持端について、指定資料の通常の厚さ制限を適用し、別途の計算や実験による確認は用いない。
+        display_content:
+          rule: 支持端の下限は180mm。持出し長さ1,800mmの1/10と80mmを比べて、大きい方を採る。
+          applicability:
+            - 普通コンクリートの片持ちスラブの支持端に、指定資料の通常の制限を用いる。別途の計算や実験による確認は用いない。
+          numbers_exceptions:
+            - 198mmは軽量コンクリートに対する係数1.1を掛けた値。普通コンクリートにはこの係数を掛けない。
+        sources:
+          - kind: aij
+            title: 日本建築学会 公開資料 18条 床スラブ
+            locator: PDF P1（第1項、表10の片持ちの行、注3）
+            url: https://news-sv.aij.or.jp/kouzou/s22/public/080331-0411/18.pdf
+            supports: [statement, explanation, conditions]
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P17（問題コード 19121）、P58（10-2）
             supports: [statement, explanation, conditions]

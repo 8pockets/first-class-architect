@@ -315,10 +315,10 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   question:
-    prompt: 表面が良好な完全溶込み溶接で、内部の溶込み不足を確認する検査計画について、正しい結論はどちらか。
+    prompt: 鉄骨の完全溶込み溶接で外観検査に合格した。内部に溶込み不足がないかを調べるための検査方法について、正しい結論はどちらか。
     choices:
-      A: 必要な超音波探傷等も実施する
-      B: 外観検査の結果だけで内部も合格とする
+      A: 超音波探傷試験で確認する
+      B: 目視による外観検査で確認する
     correct: A
   verification:
     statement_source: verified

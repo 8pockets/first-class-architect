@@ -63,6 +63,20 @@ def test_rc_sheet_exports_typed_explanation_and_source(catalog):
         question_sheet_rows(catalog, "steel", BASE_URL, (rule,))
 
 
+def test_rc_floor_slabs_keep_their_numbers_and_learning_links(catalog):
+    rows = question_sheet_rows(catalog, "rc", BASE_URL)
+    slabs = [row for row in rows if row[2] == "床スラブ"]
+    expected = [
+        ("K7-R1 Q006", "slab-diaphragm-stiffness", "骨格", "A"),
+        ("K7-R1 Q007", "slab-thickness-short-span", "標準", "B"),
+        ("K7-R1 Q008", "cantilever-slab-support-thickness", "標準", "A"),
+    ]
+    for row, (number, slug, tier, answer) in zip(slabs, expected, strict=True):
+        assert (row[0], row[3], row[7]) == (number, tier, answer)
+        assert row[11] == f"{BASE_URL}chapters/rc/#structure.rc.{slug}"
+        assert row[12] == f"RC-K7-{slug.upper()}"
+
+
 def test_export_question_sheet_cli(catalog, monkeypatch, capsys):
     question_id = "RC-K7-BEAM-FLEXURE-SHEAR"
     monkeypatch.setattr("principle_catalog.__main__.load_catalog", lambda: catalog)
@@ -88,7 +102,7 @@ def test_new_chapter_number_is_independent_of_its_display_order(catalog, tmp_pat
     monkeypatch.setattr("principle_catalog.question_sheet.load_chapters", lambda schema: load_chapters(schema, tmp_path))
 
     reordered_rows = question_sheet_rows(catalog, "rc", BASE_URL)
-    assert reordered_rows[0][0] == "K7-R1 Q005"
+    assert reordered_rows[0][0] == "K7-R1 Q006"
     assert {row[12]: row for row in reordered_rows} == {row[12]: row for row in original_rows}
 
     chapter["question_edition"] = "K7-R2"

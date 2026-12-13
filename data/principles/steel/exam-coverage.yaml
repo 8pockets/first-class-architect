@@ -3,7 +3,7 @@ verified_card_revisions:
   structure.steel.angle-channel-brace-effective-area: e0bbbc810b49cf690e9c5704ce1bb207b58830f7c0f81f505d4c71407ebd75d2
   structure.steel.beam-deflection-check-omission: ddb7638539b8070a30f3e37c525a50026d64f1eb4097d2bb141c5681156979bf
   structure.steel.beam-end-strength-section-loss-and-tube-deformation: c9e270db4af6eacfa52127b240676673f9cbef028abd885074777e02674dee7f
-  structure.steel.beam-lateral-buckling: fbdf195dbf28882f0c068cf0e63e20d39bfd4093c96a4fadc9a76b08cfc8f827
+  structure.steel.beam-lateral-buckling: 298ffc2e3c483024940449af86b85f2dbe99c363831cabe7659e20faf734e8d5
   structure.steel.bolt-minimum-edge-distance: e09ec0cf447f10a7adbb946d0f6df11d29ef77ce2a10b0ad7a2e7e82359051ae
   structure.steel.brace-bolt-count-increases-effective-area: 1f07e674b4340f06a52c152b7ff0592817565be5ae7ebfac603acabe6389524e
   structure.steel.brace-capacity-design-joint-overstrength: 71f43c41c5b21e95b864c645eac31bab0d91b6ecf1f18f3ffabffdd8822a5d63
@@ -42,17 +42,17 @@ verified_card_revisions:
   structure.steel.exam-cold-forming: 37624ed4eaa6b29c0ca49b41f70379e40902e4e4b4d8f3e25d20435b94e5c8a6
   structure.steel.exam-cold-route1: dd83373a8313e08f0f5f700bbad395921a827f48f5111174f2c023c0f99442e1
   structure.steel.exam-cold-route2-ratio: 87bffa472bc47e1b3cd6f323855b22bd3512366a8c4d1432c115d061c4d43f27
-  structure.steel.exam-cold-route3-local: d680988b7423a2356b54c9eef26388d4848dab6815ef2e697f3f7060630f9d44
+  structure.steel.exam-cold-route3-local: 304047ec0f15e41b8ade0a0340d63ca581a4c798ad359a785f247ce19f21de0c
   structure.steel.exam-composite-bottom-flange: 32701bb5914be79c022562ba758cfeb886c414ef77b64da6c453b1640ae0599d
-  structure.steel.exam-composite-full: f49ac3c6a01e3dff68b4231d0562ce48086eccb41c9fc5cd5353ad5db6f0b542
+  structure.steel.exam-composite-full: cfa583079cec6b4b1e222cb817ad2730c146a6988f4d5f267a88d5b9f2079ae8
   structure.steel.exam-composite-stud: d8dff4c1a0f6327c2a9a84b78ab15979b2f3f0a6e5eb2c2f6f855d81b72ec26f
-  structure.steel.exam-composite-stud-force: edab5843e93d4fd556d0abe84670c4e760f4313a8758d2fb02870587a50b1440
+  structure.steel.exam-composite-stud-force: 56c26d3d50722a30b639658e4957772bc366aba82befcb6027bb4bcbe531ee65
   structure.steel.exam-composite-top-flange: a078eb7a2b4d196abbc7039d62cd9b6acc13472d0f092deb71aff60494fe5071
   structure.steel.exam-composite-width: 89d313c5a1bd2f124c69ba134a408cded4ac6a4825b073b2f50a80de2d961457
   structure.steel.exam-concrete-expansion: 77a326c89f7d99cbd24e05b15ae08eaea25f01bc3d35ed656e67722de997c5fb
   structure.steel.exam-damper-brace-stud: 3b5b9fbc6be2cb65571f0d66e3122b35a98afd549c31bd4c0fd6d72b23e2fe98
   structure.steel.exam-damper-connection: 11f596cc369e394708ae1f80b68368a74559f5d7d0c67c6cdd4530e877dc52d0
-  structure.steel.exam-damper-fatigue: 90704b7f38222846da37f75eaad5628554326525c2c6b3637c7ffccb91bad35e
+  structure.steel.exam-damper-fatigue: 169434193a578e57659a9351362b772b0ca517657c520cbca34d15e7b1800684
   structure.steel.exam-damper-high-strength-frame: aac07ca0f8a65537845ee417e8a777f270aee785384ff6cee2e158db55372615
   structure.steel.exam-damper-layout: 181aa6a979d37db208a629c783672fe5bbbf502860ed9474d521c88e9628bd3e
   structure.steel.exam-damper-ly225: 2081f3e216570fa6664567f54e5a644b1d4a4211cfbde4c5e2145eff150007c9
@@ -62,14 +62,14 @@ verified_card_revisions:
   structure.steel.exam-damper-yield-sequence: 5a8e823fc11471cecacad1233df1cb50683f6d84e6535949ea0f0f134f1f27a0
   structure.steel.exam-deck-deformation: 6219e61802123017d59ceab37d0848c25af6c5798e1eed5af65e344ec7935dce
   structure.steel.exam-deck-inplane: 66f8d3ba4c663c8665b9a869b91e6bc139168b2234c5dd8895019d216d9837d9
-  structure.steel.exam-ds-member: c53a6bed2c68c1e6c42fe4ffa4491d4982d532e36ce287fd2ca5087925ab4823
+  structure.steel.exam-ds-member: ebb869431efdc9dd966d2ee27f8af89b0622298be9ccdaeb7c9938b434f3400b
   structure.steel.exam-eaf-carbon: d48de3632f7c8f0799205e7fe8b1df70c6f244244e8ac024ff7fd6832a7f8010
   structure.steel.exam-fatigue-steel-grade: 0a428e5fe553245b5aa0879604d8fdbbd6389e68b5767d77bc2feb40d0cbb91b
   structure.steel.exam-floor-frequency: b2c6542c4b09e86b129b5c257db5c43b883a7e15688aca815c78d42f0eec88c0
   structure.steel.exam-heat-tensile-f: 118726be0f50a38a84a01dfad66aabb5e177004673bb0ad5df792208cdf1cbc9
-  structure.steel.exam-light-building-wind: f6dd0d7725cb2b6d2729f048f71cc11c0e6f0c48c6b1f128c39c15975ae4a802
-  structure.steel.exam-mixed-core: 7aabd8b33daeae7332e049d9b6baf81cffcd2ec8f4aacf5e073142118eafa6ca
-  structure.steel.exam-mixed-direction-rules: 9d03e60e4430839009effba43a560cc9933e59241a55fec43125b35e8c142bc3
+  structure.steel.exam-light-building-wind: 80d20336e16ecb6777cf9e8425d328aa06088b5cb7f74d6d9c504188d4581f17
+  structure.steel.exam-mixed-core: 880372e6b1b7c274fe2b71ae23cb93a8c988445b93fd5b1bbd79b2cb83f91564
+  structure.steel.exam-mixed-direction-rules: 4af92d10d7864f367cd1d726250cbbc55f719661810b7fd2bec4fe3f9ae4abc9
   structure.steel.exam-mixed-rc-s-transfer: 1fa86f1280e82682497d504ecd783d17cfdef6e68c7a3c21f0acca43b34d6fed
   structure.steel.exam-mixed-vertical-ds: 6df767fd866758cb7bc80f24d9b6c1c7bf129631580fe7aa35a207905dcfdeb3
   structure.steel.exam-panel-ds: 3a6f0083a8284f60b24c65d44d8f761adb37fb5794a5d4f2bb61c76f92dc9a7f
@@ -79,13 +79,13 @@ verified_card_revisions:
   structure.steel.exam-route-brace-end: 1ccfc8473cf5682d6fb03f455f547b188be312764a657629af714714d6695477
   structure.steel.exam-route-ceiling: 1e52feed0cdbe9f38eaa02f2d22894c3109a0b51ab3c3300bbb7771a5a922ecb
   structure.steel.exam-route-direction: dd1e06a4bf127bc176789003a94207e9d68b8f05665a75b34559822137a81402
-  structure.steel.exam-route-upper-selection: 449ef598b3dfdfcc3d8832b1d9229284d7efa9544b9be049782713eb43d7e2be
+  structure.steel.exam-route-upper-selection: 8e3a21d5b2b40737ab4d59f64177b7b8baab083fea9850eef37b757dacadcbaa
   structure.steel.exam-route1-co: 7f55474f52fb4e9bf4f3fdc70cdfb98e5311c909d0e26a71045fc84970a290e1
   structure.steel.exam-route11-checks: 00b72248f3111fbd9a0c5c43a0889ec4bfa8becb77d01d1f2c8aaf92a10031ef
   structure.steel.exam-route11-scale: eece0f0ee0fd654fc9e6ee581d916dfbcfe4c6a819bf879dbef580d99570747b
-  structure.steel.exam-route12-bracing: 0e3af0238f5564611b08c7d35bcbfea3fe82c2e58ac3c28a4c11a827cdd0ffa2
+  structure.steel.exam-route12-bracing: ed4d78da93913607777b00068b306241c0c006081f8f4bf49dc4633603576a7e
   structure.steel.exam-route12-eccentricity: 9fd0e45f2c1fae9d7f78c2fe9b5eca9970c481320da9d677e155ad8df34c360f
-  structure.steel.exam-route12-one-story: 2b2d2a9f1026c0cbee9d6d8c3967cc0c847b80277183ca7a27cc4ffbaf7e8abc
+  structure.steel.exam-route12-one-story: 675e084f7f5156605c753dc13b092539ff48dfc7151e44d8c412620b37bd24d4
   structure.steel.exam-route12-scale: 448cb07cb801979241974d25ec79c9d61ad731605fc1a1f719a3680b19e72717
   structure.steel.exam-route2-aspect: 43e76349273a751c8f4300b595f643a6f4ff9122e092396a4d227b1d7405a3df
   structure.steel.exam-route2-co: 9a6bf32a490f51fd915a92805225e22776b7ba0539a2325942e8ae0a759bd0b1
@@ -95,23 +95,23 @@ verified_card_revisions:
   structure.steel.exam-sn-charpy-grade: c430eac6274bd7a80ef5c16766949375c3d46d62c70c6acbb712a33ae7a84e8a
   structure.steel.exam-sn-thickness-f: 51f1ff28bb93fe6f4076d2b26ea97f5b1507deda0941bc354653d75798fc9b7d
   structure.steel.exam-sn-tolerance: 47a5976fe8cc107c80d404c60d94979821104bf334bbcf7e5a97fe40474033fc
-  structure.steel.exam-sn-yield-range: 5f7f8f6e7b45f4582d7fb161e0a499d2ef7dc847e2baf82a9a9cdc2b4f924e74
+  structure.steel.exam-sn-yield-range: a4e96053c57321b7bc865d7a591ee1fc6875b7fcce0f7dabf8c77d16c0195a44
   structure.steel.exam-sn490-f40: 8fa96787e6aabc0e4a7e5c6ece567371eee92e42419befa9762c42a2e62a26ef
   structure.steel.exam-sn490-symbol: 3011f2baac43ec24040aa00d1c1b57280914ea21fd455a60e44a729dcf64eb94
-  structure.steel.exam-src-allowable-shear: 51a085558cae597684972af413e54b949a1cb61b95a0614a48110b47467d3a39
+  structure.steel.exam-src-allowable-shear: f47728260bc81979b07cdd1f19501d0a3a217f7cb0e5c7f0f311c6b7104a9714
   structure.steel.exam-src-bending: 0d3de0cc9f562d9d90574e51241d66f438080726ae0affd9efc0758222dd27f4
   structure.steel.exam-src-elastic-stiffness: 353d296a1a3f80e2482db081a4e943e8f39570eae302146ea91d65affee8a82b
   structure.steel.exam-src-embedded-min: edf9527d7d7e755721db6e2abf6d571003237ccbc118327f3efa46baa7b06cff
   structure.steel.exam-src-nonembedded-ds: 92d508d1af4d9a566ba28ded268a17a5324c4ef1ac26c6efda47d8ddb4d14357
-  structure.steel.exam-src-nonembedded-sum: 72f44b028baa4b15f4f664446483d13eb0e3836a1cbc40e64b5c8f58bffa5f9e
+  structure.steel.exam-src-nonembedded-sum: efb2b1768064f2abad28edc78de5bd725dd8c2fa5eac5265fdf36ebee594b9c9
   structure.steel.exam-src-shear: c720910cf626d385f655519b4636ae35122df7553f3bcc90c25fa651fa7099a1
   structure.steel.exam-src-tension-base: 7062a10df21b3c3c919db1605cc9706d7afaf72e8008fe32d6384da98c70545b
-  structure.steel.exam-src-web-hole: dd4b1a9d0674439d16043666cdcb16a73edea7733e7ca21c1bc8ac24269e6c5a
+  structure.steel.exam-src-web-hole: 89814b7a007f3e6d3e3b8d67f3f8c0b3a38f5bbe601f2a9c6ee77757477d5039
   structure.steel.exam-src-web-type: 52f6d13a2712c0b02f4b80ade095088e1bc7b7b65fed336f567377e4fa870724
   structure.steel.exam-steel-anisotropy: df2d7bab5980d9edc51418a908fe825fccd2abff1215b440b2c020446526f058
   structure.steel.exam-steel-damping: c4a9f4d8be0d7a6ac010dabbbfcea6dd0d31885c6af9b6bdb88eba77f949f396
   structure.steel.exam-steel-period: aea082ed44fbd9bc7ea3ef41540054a1e3ff5b150ed8f73ca5c44a0393c94b98
-  structure.steel.exam-steel-retrofit: b23ee9fe7db11a9a6ea1d6107c7d3fac3d85496242c35c530c2c1ffe5ecd8c85
+  structure.steel.exam-steel-retrofit: 11c89cb66fa44304dcd7b452b2bd7204c109eb710c76d9dd1f22b726ce9f1e7e
   structure.steel.exam-sulfur-toughness: 2857b47c31eeba17c354ca4651122d6904146569ce888f4ef31b1f7b529e5187
   structure.steel.exam-sus-f: b2cb8c04ca22da39bf211c42e7f08a441b9cd39c5f33bf328b5b1c5098a1e099
   structure.steel.exam-sus-offset: 4d5485bbbfa378c1b09ebf7b216857f3f17e756164dddf27a14cd26cfadf37d5

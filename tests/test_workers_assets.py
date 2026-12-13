@@ -12,7 +12,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     pages = tmp_path / "pages"
     worker = tmp_path / "worker"
     site.build_site(pages, "https://example.invalid/first-class-architect/")
-    assert site.build_site(worker, "https://worker.example.invalid/", worker=True) == (316, 316)
+    assert site.build_site(worker, "https://worker.example.invalid/", worker=True) == (319, 319)
 
     top = (worker / "index.html").read_text()
     html = (worker / "chapters/steel/index.html").read_text()
@@ -44,7 +44,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     }
     manifest = json.loads((worker / "assets/review-items.json").read_text())
     rc_html = (worker / "chapters/rc/index.html").read_text()
-    assert len(manifest) == 316
+    assert len(manifest) == 319
     assert {(x["itemId"], x["revision"]) for x in manifest} == set(re.findall(pattern, html + rc_html))
     assert all(x["sectionTitle"] and f'id="{x["anchor"]}"' in (html if x["chapter"] == "steel" else rc_html)
                for x in manifest)
