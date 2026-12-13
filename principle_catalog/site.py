@@ -1193,34 +1193,22 @@ def _research_page(
 """
 
 
-def _account_controls(worker: bool) -> tuple[str, str, str]:
+def _account_controls(worker: bool) -> tuple[str, str]:
     if not worker:
-        return "", "", ""
+        return "", ""
     account = """
     <div class="steel-account">
       <div id="steel-login"></div>
       <button type="button" id="steel-logout" hidden>ログアウト</button>
       <span id="steel-account-status" role="status" aria-live="polite"></span>
     </div>"""
-    transfer_controls = """
-      <details id="steel-transfer" hidden>
-        <summary>学習データの引き継ぎ・バックアップ</summary>
-        <div class="history-backup-actions">
-          <button type="button" id="steel-import-device">この端末の記録を引き継ぐ</button>
-          <label>バックアップJSONを選択<input id="steel-import-file" type="file" accept="application/json,.json"></label>
-          <button type="button" id="steel-backup">学習記録をバックアップ</button>
-        </div>
-        <div id="steel-import-preview" aria-live="polite"></div>
-        <button type="button" id="steel-import-apply" hidden>この内容で取り込む</button>
-        <p id="steel-import-status" role="status"></p>
-      </details>"""
     sync_controls = """
       <div class="steel-sync">
         <span id="steel-sync-status" role="status" aria-live="polite"></span>
         <button type="button" id="steel-retry" hidden>同期を再試行</button>
       </div>
       <section id="steel-conflicts" class="steel-conflicts" hidden></section>"""
-    return account, transfer_controls, sync_controls
+    return account, sync_controls
 
 
 def _page(
@@ -1290,19 +1278,7 @@ def _page(
             study_script_url, practice_script_url,
         )
     )
-    account, transfer_controls, sync_controls = _account_controls(worker)
-    history_about = "Googleログイン後、学習記録を非公開のGoogle Sheetsと同期します。" if worker else (
-        "履歴はこの端末のブラウザ内だけに保存します。端末間の自動同期はありません。"
-        "ブラウザのデータ削除に備えてバックアップしてください。"
-    )
-    favorite_about = "お気に入りも同期されます。" if worker else (
-        "お気に入りもこのブラウザ内だけに保存され、履歴のバックアップには含まれません。"
-    )
-    history_controls = "" if worker else """
-      <div class="history-backup-actions">
-        <button type="button" id="history-export">履歴をバックアップ</button>
-        <label>履歴を復元・統合<input id="history-import" type="file" accept="application/json,.json"></label>
-      </div>"""
+    account, sync_controls = _account_controls(worker)
     history_storage = (
         "学習記録はログイン後にGoogle Sheetsと同期"
         if worker else "回答履歴・理解メモは端末内のみ / Cookie・外部解析なし"
@@ -1351,11 +1327,12 @@ def _page(
   <a class="skip-link" href="#catalog">原理一覧へ移動</a>
   <header class="site-header">
     <h1>{escape(title)} <span>原理台帳</span></h1>{account}
-    <a class="chapter-back" href="{escape(top_url)}">← チャプター一覧</a>
+    <a class="chapter-back" href="{escape(top_url)}">ホームに戻る</a>
     <details class="catalog-about">
       <summary>台帳について</summary>
     <p class="lead">2択から結論を選び、<strong>理由・条件</strong>までつなげて理解する。</p>
     {f'<div class="scope-note">{escape(scope_note)}</div>' if scope_note else ''}
+    <p class="search-disclosure">「Googleで解説を探す」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
     <div class="hero-stats" aria-label="台帳の収録範囲">
       <div><strong>{len(published)}</strong><span>公開項目</span></div>
       <div><strong>{group_count}</strong><span>大項目</span></div>
@@ -1407,20 +1384,7 @@ def _page(
       <a href="{escape(research_url)}">根拠確認中の項目を見る <span aria-hidden="true">→</span></a>
     </section>''' if research_count else ''}
 
-    <section class="study-history-controls" aria-labelledby="study-history-title">
-      <details>
-      <summary id="study-history-title">使い方・履歴の管理</summary>
-      <p>{history_about}</p>
-      <p>各問題の☆でお気に入りを登録・解除できます。「一覧・検索」の「お気に入りのみ」で絞り込めます。{favorite_about}</p>
-      <p>A/Bを選ぶ前に、答えの根拠を一言で説明できるか考えます。根拠が浮かばなければ「分からない」を選ぶと、その問題の正解と解説が開きます。</p>
-      <p>カード下部の目アイコンで正解・解説、iアイコンで補助情報、回転矢印でもう一度解けます。コピーアイコンはChatGPTへの解説依頼文をコピーします。ChatGPTに貼り付けて送信してください。正解・解説を含むため、コピー後の回答は練習として扱います。各アイコンには操作名のツールチップがあります。</p>
-      <p>独力の回答から問題ごとに次の復習日を決めます（FSRS）。期限が来たもののうち、忘れていそうな問題から出します。解説を先に見て答えた問題は、翌日から独力で解けるように1日1問まで優先します。「今日の復習」から期限が来た残りの問題も解けます。</p>
-      <p class="search-disclosure">「Googleで解説を探す」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
-      {history_controls}
-      </details>
-      <noscript><p>回答の採点・保存・絞込みにはJavaScriptが必要です。正解と解説は各カードで開けます。</p></noscript>
-    </section>
-    {transfer_controls}
+    <noscript><p>回答の採点・保存・絞込みにはJavaScriptが必要です。正解と解説は各カードで開けます。</p></noscript>
 
     <details id="catalog-browser" class="catalog-browser">
       <summary>一覧・検索</summary>
@@ -1516,7 +1480,7 @@ def _page(
             <button type="button" id="study-finish">今回の学習を終える</button>
             <button type="button" id="study-open-result" hidden>今回の結果を見る</button>
             <button type="button" id="study-pause">一覧へ戻る</button>
-            <a class="chapter-menu-link" href="{escape(top_url)}">チャプター一覧へ</a>
+            <a class="chapter-menu-link" href="{escape(top_url)}">ホームに戻る</a>
           </div>
         </details>
       </div>
@@ -1588,7 +1552,7 @@ def _chapter_home(
     worker: bool,
 ) -> str:
     link_base = "/" if worker else base_url
-    account, transfer_controls, sync_controls = _account_controls(worker)
+    account, sync_controls = _account_controls(worker)
     script = _versioned_asset_url(link_base, "steel-app.js" if worker else "chapter-home.js")
     legacy_url = _versioned_asset_url(link_base, "chapter-legacy.js")
     cards = []
@@ -1637,7 +1601,6 @@ def _chapter_home(
       {"".join(cards)}
     </ul>
     {sync_controls}
-    {transfer_controls}
   </main>
   <script type="application/json" id="chapter-items">{catalog_data}</script>
 </body>

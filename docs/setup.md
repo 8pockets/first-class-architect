@@ -124,8 +124,8 @@ uv run --locked python -m http.server 8766 --bind 127.0.0.1 --directory tmp/page
 
 ### 旧Pagesのブラウザデータを回収する場合
 
-1. 元のブラウザプロファイルや端末にデータがあるか、手元にJSONがあるかを確認する。JSONがあれば、本番の「学習データの引き継ぎ・バックアップ」で追加件数と競合を確認したうえで取り込む。
+1. 元のブラウザプロファイルや端末にデータがあるか、手元にJSONがあるかを確認する。JSONがあれば、書き出しは不要。本番の学習画面には手動取り込み機能がない。旧データは自動同期の対象外なので、元のファイルを保管する。
 2. 旧オリジンの書き出し画面が必要な場合は、承認後にGitHub Pagesを一時復旧する。**Settings → Pages** で **Source** が **GitHub Actions** であることを確認し、`Deploy GitHub Pages` を再有効化する。最終成功runの **Re-run all jobs** を使う。再実行できない場合は同runのSHA `0a828ba43ea4f631610517646be4894b48c50691` から再生成し、復旧用のワークフローで同じ成果物を配信する。旧トップと旧引き継ぎ画面が `200` で、配信ファイルが復旧用成果物と一致することを確認する。 [最終配信run](https://github.com/8pockets/first-class-architect/actions/runs/46246897930) · [GitHub Pagesの再公開](https://docs.github.com/en/pages/getting-started-with-github-pages/unpublishing-a-github-pages-site#re-enabling-a-site-that-has-been-unpublished)
-3. 元の端末とブラウザで引き継ぎ画面を開き、JSONを書き出す。本番で本人として追加件数と競合を確認し、取り込んだ記録と再開位置を照合する。回収後は旧Pagesの一時公開を停止する。 [同期とバックアップ](./study-site.md#同期とバックアップ)
+3. 元の端末とブラウザで引き継ぎ画面を開き、JSONを書き出す。回収後は旧Pagesの一時公開を停止する。復旧する場合は、現行の学習記録との差分件数と競合を事前に確認し、承認された記録だけを復元する。 [学習記録の同期](./study-site.md#学習記録の同期)
 
 初回の本番切替、旧Pagesの停止、学習記録の移行時に行った照合は当時の記録を参照する。 [移行記録](https://github.com/8pockets/first-class-architect/blob/f826fe2e0942f39f82e6e600698d0db2a53c807e/docs/migration.md) · [Cloudflare移行の決定](https://github.com/8pockets/first-class-architect/blob/f826fe2e0942f39f82e6e600698d0db2a53c807e/docs/adr/0001-cloudflare-migration.md)

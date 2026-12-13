@@ -89,7 +89,7 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
     "study-session-result", "study-session-summary", "study-review-skipped", "study-open-result", "study-resume",
     "catalog-controls", "study-return", "study-finish", "study-toggle-answers", "study-metrics",
     "study-weakness", "study-map-content", "study-start", "study-review", "study-pause", "study-browse", "catalog-search", "progress-filter",
-    "source-kind-filter", "coverage-filter", "review-filter", "history-status", "history-export", "history-import",
+    "source-kind-filter", "coverage-filter", "review-filter", "history-status",
     "toggle-visible-answers", "reset-filters", "visible-count", "empty-state", "catalog-browser", "study-session-menu",
     "favorite-filter", "favorite-status", "study-route-notice", "study-route-message", "study-route-home"];
   for (const id of ids) add(["catalog-browser", "study-session-menu"].includes(id) ? "details" : "div",
