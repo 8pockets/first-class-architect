@@ -227,3 +227,4319 @@ sections:
             title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
             locator: PDF P17（問題コード 19121）、P58（10-2）
             supports: [statement, explanation, conditions]
+      - id: secondary-beam-deflection
+        number: 9
+        type: principle
+        tier: 1
+        principle: 小梁のたわみと床の変形
+        question:
+          prompt: RC床の荷重を小梁から大梁に伝える。スラブの断面を変えず、小梁のたわみによる床の沈み込みを抑えるには、小梁の曲げ剛性について、正しい結論はどちらか。
+          choices:
+            A: 曲げ剛性を下げる
+            B: 曲げ剛性を高める
+          correct: B
+        conclusion: 曲げ剛性を高める。
+        reason: 小梁はスラブの支点になる。小梁がたわむと床の支持位置も下がるため、小梁自身の変形を小さくする。
+        conditions:
+          - 小梁のスパン、支持条件、荷重が同じ場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P16（問題コード 21134）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: slab-depth-deflection
+        number: 10
+        type: principle
+        tier: 2
+        principle: 厚さと強度が長期たわみに及ぼす影響
+        question:
+          prompt: 同じスパンのRC床で長期たわみを抑えたい。厚さを2割増す案と、厚さを保ってコンクリートの設計基準強度を2割増す案を比べる。ひび割れ前の曲げ剛性の増加が一般に大きい案について、正しい結論はどちらか。
+          choices:
+            A: 床を厚くする案の方が大きい
+            B: 強度を上げる案の方が大きい
+          correct: A
+        conclusion: 床を厚くする案の方が大きい。
+        reason: 長方形断面の断面二次モーメントは厚さの3乗に比例する。強度を同率で上げてもヤング係数の増加は比較的小さい。
+        conditions:
+          - 単位幅の床の初期剛性を比較する。実際の長期たわみには自重、ひび割れやクリープも影響する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P17（問題コード 25303）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: slab-serviceability
+        number: 11
+        type: rule
+        tier: 3
+        principle: 使用上の支障と床厚の境界
+        question:
+          prompt: 片持ちでないRC床版の短辺有効長さは4,500mm。平成12年建設省告示第1459号の厚さによる判定で、有効長さの1/30を超えれば変形・振動の検討対象から外れる。厚さ150mmの判定について、正しい結論はどちらか。
+          choices:
+            A: 厚さによる除外の条件を満たさない
+            B: 厚さによる除外の条件を満たす
+          correct: A
+        conclusion: 厚さによる除外の条件を満たさない。
+        reason: 4,500÷30＝150mm。境界に等しいので「超える」に当てはまらない。床版の構造に関する厚さの最低値とは判定目的が異なる。
+        conditions:
+          - この告示の厚さによる判定に限る。対象となること自体は使用上の支障があるという意味ではない。
+        display_content:
+          rule: 厚さによる除外の条件を満たさない。
+          applicability:
+            - この告示の厚さによる判定に限る。対象となること自体は使用上の支障があるという意味ではない。
+          numbers_exceptions:
+            - 4,500÷30＝150mm。境界に等しいので「超える」に当てはまらない。床版の構造に関する厚さの最低値とは判定目的が異なる。
+        sources:
+          - kind: notification
+            title: 平成12年建設省告示第1459号
+            locator: 第一（鉄筋コンクリート造の床版、2026年12月13日照合）
+            url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006503.pdf
+            supports:
+              - statement
+              - explanation
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P17（問題コード 24124）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: slab-bar-spacing
+        number: 12
+        type: rule
+        tier: 2
+        principle: 短辺・長辺の引張鉄筋間隔
+        question:
+          prompt: 厚さ160mmの現場打ちRC床版で、最大曲げモーメント位置の引張鉄筋を両方向とも250mm間隔とした。建築基準法施行令第77条の2第1項のただし書を適用しない場合、間隔の上限を超える方向について、正しい結論はどちらか。
+          choices:
+            A: 短辺方向が上限を超える
+            B: 長辺方向が上限を超える
+          correct: A
+        conclusion: 短辺方向が上限を超える。
+        reason: 短辺方向の上限は200mm。長辺方向の上限は300mmと厚さの3倍の小さい方で、この床では300mmとなる。
+        conditions:
+          - 構造耐力上主要な床版で、同項第二号を適用する。
+        display_content:
+          rule: 短辺方向が上限を超える。
+          applicability:
+            - 構造耐力上主要な床版で、同項第二号を適用する。
+          numbers_exceptions:
+            - 短辺方向の上限は200mm。長辺方向の上限は300mmと厚さの3倍の小さい方で、この床では300mmとなる。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第77条の2第1項第二号・ただし書（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_77_2
+            supports:
+              - statement
+              - explanation
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P18（問題コード 24134）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: slab-shrinkage-steel
+        number: 13
+        type: rule
+        tier: 3
+        principle: 床の収縮ひび割れ制御と鉄筋比
+        question:
+          prompt: 辺長比1.3の二方向RC床で、温度変化や収縮に伴うひび割れを制御する。日本建築学会の収縮ひび割れ制御設計・施工指針（案）における原則の鉄筋比の下限について、正しい結論はどちらか。
+          choices:
+            A: 鉄筋比は0.2％とする
+            B: 鉄筋比は0.4％とする
+          correct: B
+        conclusion: 鉄筋比は0.4％とする。
+        reason: 温度変化や収縮が拘束されると引張応力が生じる。ひび割れの分散を図るための目安は、一般的なスラブの最小鉄筋比と区別する。
+        conditions:
+          - 鉄筋全断面積のコンクリート全断面積に対する割合を扱う。辺長比が2以上で一方向に近い床の長辺方向の緩和は用いない。
+        display_content:
+          rule: 鉄筋比は0.4％とする。
+          applicability:
+            - 鉄筋全断面積のコンクリート全断面積に対する割合を扱う。辺長比が2以上で一方向に近い床の長辺方向の緩和は用いない。
+          numbers_exceptions:
+            - 温度変化や収縮が拘束されると引張応力が生じる。ひび割れの分散を図るための目安は、一般的なスラブの最小鉄筋比と区別する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P18（問題コード 18122）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: cantilever-vertical-motion
+        number: 14
+        type: principle
+        tier: 1
+        principle: 片持ち床と上下振動
+        question:
+          prompt: 外壁から長く張り出したRCバルコニーの配筋を計画する。地震時に支持部が上下に揺れる場合、鉛直方向の慣性力による支持端の曲げについて、正しい結論はどちらか。
+          choices:
+            A: 長期荷重による曲げと併せて検討する
+            B: 長期荷重による曲げの検討で代用する
+          correct: A
+        conclusion: 長期荷重による曲げと併せて検討する。
+        reason: 片持ち部分の質量に鉛直の慣性力が働く。自重による曲げに加わる向きの振動では、支持端の曲げが増える。
+        conditions:
+          - 上下振動の影響が無視できない張出しを想定する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P18（問題コード 29244）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: concrete-properties
+    title: コンクリートの性質
+    principles:
+      - id: thermal-strain
+        number: 15
+        type: principle
+        tier: 1
+        principle: 鉄筋とコンクリートの温度変形
+        question:
+          prompt: 普通コンクリートと鋼製の鉄筋からなるRC部材が常温付近で一様に温まった。両材料がそれぞれ自由に伸びるとしたとき、同じ長さ当たりの伸びについて、正しい結論はどちらか。
+          choices:
+            A: 鉄筋の伸びはコンクリートの約2倍になる
+            B: 鉄筋の伸びはコンクリートとほぼ等しい
+          correct: B
+        conclusion: 鉄筋の伸びはコンクリートとほぼ等しい。
+        reason: 普通コンクリートと鋼の線膨張係数はいずれも1℃当たり約0.00001で、同じ温度差に対する自由ひずみは近い。
+        conditions:
+          - 常温付近の概算。骨材による差や火災時の挙動は別に考える。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P2（問題コード 25284）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: secant-modulus
+        number: 16
+        type: principle
+        tier: 2
+        principle: 圧縮試験と割線剛性
+        question:
+          prompt: コンクリートの圧縮応力度とひずみの関係を曲線で表した。弾性域のヤング係数を割線の勾配で近似する際、原点と結ぶ代表点について、正しい結論はどちらか。
+          choices:
+            A: 最大応力度に達した点を選ぶ
+            B: 最大応力度の約1/3の点を選ぶ
+          correct: B
+        conclusion: 最大応力度の約1/3の点を選ぶ。
+        reason: 高応力域では曲線の勾配が緩くなる。ピークまでの割線では、比較的小さな荷重時の剛性を低く見積もる。
+        conditions:
+          - 原点を使う概算であり、試験規格に基づく測定の下側基準点は別に定められる。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P2（問題コード 03284）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: strength-modulus
+        number: 17
+        type: principle
+        tier: 1
+        principle: 圧縮強度とヤング係数
+        question:
+          prompt: 気乾単位体積重量と骨材の種類が同じ二つの普通コンクリートで、圧縮強度が異なる。一般に圧縮強度が高い方のヤング係数について、正しい結論はどちらか。
+          choices:
+            A: ヤング係数は小さい
+            B: ヤング係数は大きい
+          correct: B
+        conclusion: ヤング係数は大きい。
+        reason: 気乾単位体積重量が同じなら、圧縮強度が高いほど同じ圧縮応力度に対する弾性ひずみが小さくなる傾向にある。
+        conditions:
+          - 強度以外の条件がほぼ等しい場合の比較。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P2（問題コード 26283）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: density-modulus
+        number: 18
+        type: principle
+        tier: 2
+        principle: 気乾単位体積重量と剛性
+        question:
+          prompt: 同じ設計基準強度の普通コンクリートと軽量コンクリート1種を比べる。気乾単位体積重量の小さい軽量コンクリートのヤング係数について、正しい結論はどちらか。
+          choices:
+            A: 普通コンクリートより小さい
+            B: 普通コンクリートより大きい
+          correct: A
+        conclusion: 普通コンクリートより小さい。
+        reason: ヤング係数の推定には強度と気乾単位体積重量の両方が関わる。強度が同じでも、軽い方は剛性が低くなりやすい。
+        conditions:
+          - 両材料に同じ形式のヤング係数推定式を使う概算。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P2（問題コード 02284）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: modulus-cube-root
+        number: 19
+        type: principle
+        tier: 3
+        principle: 設計基準強度と剛性の倍率
+        question:
+          prompt: RC部材のコンクリートのヤング係数を、他の条件を固定して設計基準強度の立方根に比例すると見積もる。強度を24から48N/mm²に変えた場合の倍率について、正しい結論はどちらか。
+          choices:
+            A: 約2.00倍になる
+            B: 約1.26倍になる
+          correct: B
+        conclusion: 約1.26倍になる。
+        reason: 強度の比は48÷24＝2。ヤング係数の比は2の立方根で約1.26となり、強度と同じ割合では増えない。
+        conditions:
+          - 気乾単位体積重量や骨材に関する係数は変えない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P2（問題コード 20243）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: aggregate-stiffness
+        number: 20
+        type: principle
+        tier: 2
+        principle: 骨材の性質とコンクリートの剛性
+        question:
+          prompt: 同じ圧縮強度を示すコンクリートを、弾性特性の異なる二種類の粗骨材で作った。試験で得るヤング係数について、正しい結論はどちらか。
+          choices:
+            A: 骨材の違いで差が生じ得る
+            B: 圧縮強度が等しければ同じ値になる
+          correct: A
+        conclusion: 骨材の違いで差が生じ得る。
+        reason: コンクリートの変形には骨材自身の変形も含まれる。破壊時の応力度が同じでも、荷重の小さい段階の勾配まで一致するとは限らない。
+        conditions:
+          - 骨材の種類が異なる実材料を比較する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P2（問題コード 25282）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: poisson-transverse
+        number: 21
+        type: principle
+        tier: 2
+        principle: ポアソン比と横ひずみ
+        question:
+          prompt: 普通コンクリートを弾性範囲で一軸圧縮する。軸方向の縮みひずみの大きさが0.001のとき、一般的なポアソン比を用いた横方向の伸びひずみの概算について、正しい結論はどちらか。
+          choices:
+            A: 約0.0005となる
+            B: 約0.0002となる
+          correct: B
+        conclusion: 約0.0002となる。
+        reason: ポアソン比は横ひずみと縦ひずみの大きさの比で、普通コンクリートでは約0.2。0.001×0.2＝0.0002となる。
+        conditions:
+          - 横方向の変形が拘束されていない一軸圧縮を扱う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P2（問題コード 19245）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: shear-modulus
+        number: 22
+        type: principle
+        tier: 2
+        principle: せん断弾性係数とヤング係数
+        question:
+          prompt: コンクリートを等方弾性体とみなす。ヤング係数E、ポアソン比ν、せん断弾性係数Gの関係はG＝E÷{2(1＋ν)}とする。ν＝0.2のとき、Gの概算について、正しい結論はどちらか。
+          choices:
+            A: Eの約0.42倍である
+            B: Eの約0.83倍である
+          correct: A
+        conclusion: Eの約0.42倍である。
+        reason: 分母は2×1.2＝2.4となるので、GはEの約0.42倍。ポアソン比が同じならEが大きいほどGも大きい。
+        conditions:
+          - 弾性範囲の関係で、せん断ひび割れ後の剛性を表すものではない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P2（問題コード 29283）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: tensile-flexural-strength
+        number: 23
+        type: principle
+        tier: 1
+        principle: 引張強度と曲げ強度
+        question:
+          prompt: 同じ寸法の無筋コンクリートの試験体を曲げる。引張強度が高い試験体の曲げ強度の一般的な傾向について、正しい結論はどちらか。
+          choices:
+            A: 曲げ強度は低くなる
+            B: 曲げ強度も高くなる
+          correct: B
+        conclusion: 曲げ強度も高くなる。
+        reason: 曲げを受ける試験体では引張側の縁からひび割れが生じるため、引張抵抗が大きいほど曲げに対しても強くなる傾向がある。
+        conditions:
+          - 材料の曲げ試験であり、鉄筋が降伏するRC梁の終局曲げ耐力とは区別する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P3（問題コード 07283）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: lightweight-shear
+        number: 24
+        type: rule
+        tier: 2
+        principle: 軽量コンクリートの許容せん断応力度
+        question:
+          prompt: 日本建築学会のRC規準で、同じ設計基準強度の普通コンクリートから軽量コンクリート1種に替える。長期と短期の許容せん断応力度の扱いについて、正しい結論はどちらか。
+          choices:
+            A: 長期・短期とも普通コンクリートと同じ値とする
+            B: 長期・短期とも普通コンクリートの0.9倍とする
+          correct: B
+        conclusion: 長期・短期とも普通コンクリートの0.9倍とする。
+        reason: 軽量コンクリートにはせん断に対する低減を適用する。短期の値を求める場合にも普通コンクリートに対する比は0.9となる。
+        conditions:
+          - 日本建築学会「鉄筋コンクリート構造計算規準」の許容せん断応力度を比較する。
+        display_content:
+          rule: 長期・短期とも普通コンクリートの0.9倍とする。
+          applicability:
+            - 日本建築学会「鉄筋コンクリート構造計算規準」の許容せん断応力度を比較する。
+          numbers_exceptions:
+            - 軽量コンクリートにはせん断に対する低減を適用する。短期の値を求める場合にも普通コンクリートに対する比は0.9となる。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P3（問題コード 20244）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: peak-strain
+        number: 25
+        type: principle
+        tier: 1
+        principle: 圧縮強度に達するひずみ
+        question:
+          prompt: 普通コンクリートの円柱を一軸圧縮する。最大圧縮応力度に達したときの軸方向ひずみの代表的な大きさについて、正しい結論はどちらか。
+          choices:
+            A: 約0.2％である
+            B: 約2％である
+          correct: A
+        conclusion: 約0.2％である。
+        reason: 普通コンクリートでは概ね0.15〜0.3％で圧縮強度に達する。0.002を百分率で表すと0.2％となる。
+        conditions:
+          - 最大応力度の時点を扱い、強度低下後のひずみと区別する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P3（問題コード 18245）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: peak-strain-strength
+        number: 26
+        type: principle
+        tier: 2
+        principle: 圧縮強度とピークひずみの関係
+        question:
+          prompt: 一軸圧縮した二つの無拘束コンクリート円柱で、それぞれ最大応力度を記録した。一般に圧縮強度の高い方のピーク時の軸方向ひずみについて、正しい結論はどちらか。
+          choices:
+            A: ひずみの大きさは大きい
+            B: ひずみの大きさは小さい
+          correct: A
+        conclusion: ひずみの大きさは大きい。
+        reason: 高強度になると初期剛性も上がるが、最大応力度の増加に伴いその点のひずみも大きくなる傾向がある。
+        conditions:
+          - 同じ応力度で比べる場合や、ピーク後の変形能力の比較とは異なる。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P3（問題コード 06283）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: story-unit-weight
+        number: 27
+        type: principle
+        tier: 2
+        principle: 強度が異なる階の自重
+        question:
+          prompt: RC造の高層建物で上下階に異なる強度のコンクリートを使い、各強度区分に対応する単位体積重量が違う。各階の固定荷重を積算する方法について、正しい結論はどちらか。
+          choices:
+            A: 各階の強度区分に応じた重量を使う
+            B: 全階について最上階と同じ重量を使う
+          correct: A
+        conclusion: 各階の強度区分に応じた重量を使う。
+        reason: 自重は体積に単位体積重量を掛けて求める。強度区分により採用値が異なる場合はその区分ごとに集計する。
+        conditions:
+          - コンクリート部分の単位体積重量を選ぶ場面で、鉄筋などの重量も別途整合させる。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P3（問題コード 06123）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: compression-tension
+        number: 28
+        type: principle
+        tier: 1
+        principle: コンクリートの圧縮と引張の強度
+        question:
+          prompt: 同じ種類の骨材を用いた普通コンクリートで、圧縮強度の異なる二種類の引張強度を比べる。一般的な傾向について、正しい結論はどちらか。
+          choices:
+            A: 圧縮強度の高い方が引張強度は低い
+            B: 圧縮強度の高い方が引張強度も高い
+          correct: B
+        conclusion: 圧縮強度の高い方が引張強度も高い。
+        reason: 引張強度は圧縮強度に比べ小さいが、圧縮強度が上がると引張強度も上がる傾向がある。
+        conditions:
+          - 材料としての強度の比較で、断面算定で引張力を見込めるかは別の判断になる。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P6（問題コード 04281）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: reinforcing-steel
+    title: 鉄筋の性質と許容応力度
+    principles:
+      - id: grade-symbol
+        number: 29
+        type: principle
+        tier: 1
+        principle: 異形鉄筋の記号と強度
+        question:
+          prompt: RC梁の配筋図にSD345とある。数字の345が示す強度の種類について、正しい結論はどちらか。
+          choices:
+            A: 引張強さの下限を表す
+            B: 降伏点または耐力の下限を表す
+          correct: B
+        conclusion: 降伏点または耐力の下限を表す。
+        reason: 鋼材が降伏し始める応力度と、引張試験で最大荷重に達する応力度は異なる。SDの数字は前者に対応する。
+        conditions:
+          - 単位はN/mm²。明瞭な降伏点を示さないときは耐力で判定する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P3・32（問題コード 27292）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: short-main-tension
+        number: 30
+        type: rule
+        tier: 1
+        principle: 主筋の短期許容引張応力度
+        question:
+          prompt: RC梁の引張主筋はSD345で、基準強度Fは345N/mm²とする。施行令第90条の表二による短期許容引張応力度について、正しい結論はどちらか。
+          choices:
+            A: 230N/mm²とする
+            B: 345N/mm²とする
+          correct: B
+        conclusion: 345N/mm²とする。
+        reason: 異形鉄筋を主筋に使うとき、短期の値はFである。Fを1.5で割る操作は長期の検討に用いる。
+        conditions:
+          - せん断補強以外に用いる異形鉄筋の引張りを扱う。
+        display_content:
+          rule: 345N/mm²とする。
+          applicability:
+            - せん断補強以外に用いる異形鉄筋の引張りを扱う。
+          numbers_exceptions:
+            - 異形鉄筋を主筋に使うとき、短期の値はFである。Fを1.5で割る操作は長期の検討に用いる。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第90条 表二（異形鉄筋）（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_90
+            supports:
+              - statement
+              - explanation
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P3・32（問題コード 07141）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: long-main-limit
+        number: 31
+        type: rule
+        tier: 2
+        principle: 主筋の長期許容引張応力度の上限
+        question:
+          prompt: RC柱にSD345のD25を主筋として使う。施行令第90条の表二で、長期許容引張応力度は基準強度345N/mm²を1.5で割った値と上限215N/mm²の小さい方である。採用値について、正しい結論はどちらか。
+          choices:
+            A: 215N/mm²を採用する
+            B: 230N/mm²を採用する
+          correct: A
+        conclusion: 215N/mm²を採用する。
+        reason: 345÷1.5＝230N/mm²は上限を超えるので、215N/mm²で頭打ちになる。
+        conditions:
+          - 径28mm以下の異形鉄筋を主筋に使う。径が28mmを超えると上限が異なる。
+        display_content:
+          rule: 215N/mm²を採用する。
+          applicability:
+            - 径28mm以下の異形鉄筋を主筋に使う。径が28mmを超えると上限が異なる。
+          numbers_exceptions:
+            - 345÷1.5＝230N/mm²は上限を超えるので、215N/mm²で頭打ちになる。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第90条 表二（異形鉄筋）（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_90
+            supports:
+              - statement
+              - explanation
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P3・32（問題コード 18253）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: long-beam-grade
+        number: 32
+        type: principle
+        tier: 2
+        principle: 主筋の鋼種と長期許容曲げモーメント
+        question:
+          prompt: RC梁のD25の引張主筋を同じ本数のSD345からSD390に替える。どちらも引張鉄筋比はつり合い鉄筋比以下とし、応力中心距離は同じとする。長期許容曲げモーメントについて、正しい結論はどちらか。
+          choices:
+            A: 変更前より大きくなる
+            B: 変更前と同じである
+          correct: B
+        conclusion: 変更前と同じである。
+        reason: 長期の許容引張応力度はどちらも215N/mm²が上限になる。これに掛ける鉄筋断面積と応力中心距離も変わらない。
+        conditions:
+          - 引張鉄筋の長期許容応力度で曲げが決まる場合。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第90条 表二（異形鉄筋）（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_90
+            supports:
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P4・33（問題コード 29142）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: long-stirrup-grade
+        number: 33
+        type: principle
+        tier: 2
+        principle: あばら筋の鋼種と長期のせん断設計
+        question:
+          prompt: RC梁のあばら筋の径・本数・間隔を保ち、鋼種をSD295からSD345に替える。施行令第90条の表二によるせん断補強用の長期許容引張応力度について、正しい結論はどちらか。
+          choices:
+            A: 変更後は215N/mm²となる
+            B: 両者とも195N/mm²となる
+          correct: B
+        conclusion: 両者とも195N/mm²となる。
+        reason: 基準強度を1.5で割ると両者とも195N/mm²を超える。せん断補強用の上限は195N/mm²であり、主筋用の上限を流用できない。
+        conditions:
+          - 長期のあばら筋の負担分を算定する場合。鋼種の変更による短期の効果とは区別する。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第90条 表二（異形鉄筋）（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_90
+            supports:
+              - statement
+              - explanation
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P4・32（問題コード 01122）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: short-beam-grade
+        number: 34
+        type: principle
+        tier: 1
+        principle: 主筋の鋼種と短期許容曲げモーメント
+        question:
+          prompt: RC梁の引張主筋をSD345からSD390に替える。両断面とも引張鉄筋比はつり合い鉄筋比より小さく、鉄筋量と応力中心距離は変えない。短期許容曲げモーメントについて、正しい結論はどちらか。
+          choices:
+            A: 変更前より大きくなる
+            B: 変更前と同じである
+          correct: A
+        conclusion: 変更前より大きくなる。
+        reason: 短期は主筋の許容引張応力度が345から390N/mm²に上がる。主筋の許容引張力が増すので、同じ腕の長さでも抵抗できる曲げが増す。
+        conditions:
+          - 圧縮側コンクリートが先に許容値に達しない場合。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第90条 表二（異形鉄筋）（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_90
+            supports:
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P4・32（問題コード 04132）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: steel-elasticity
+        number: 35
+        type: principle
+        tier: 2
+        principle: 鉄筋の弾性係数の使い分け
+        question:
+          prompt: RC断面の曲げで鉄筋に生じる軸方向の弾性ひずみを求める。軸応力度をひずみに換算する際に、分母に使う係数の概数について、正しい結論はどちらか。
+          choices:
+            A: 0.79×10⁵N/mm²を使う
+            B: 2.05×10⁵N/mm²を使う
+          correct: B
+        conclusion: 2.05×10⁵N/mm²を使う。
+        reason: 軸方向の伸縮にはヤング係数を使う。0.79×10⁵N/mm²はせん断応力度とせん断ひずみを関係付ける係数である。
+        conditions:
+          - 普通の鉄筋の弾性域を扱う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P4（問題コード 19255）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: frame-stiffness
+    title: 架構の剛性と応力
+    principles:
+      - id: cracked-stiffness
+        number: 36
+        type: principle
+        tier: 1
+        principle: 地震時のひび割れと剛性
+        question:
+          prompt: 地震でRC梁に曲げひび割れが広がると予想される。ひび割れ後の変形を求める解析で、ひび割れ前を基準にした梁の曲げ剛性について、正しい結論はどちらか。
+          choices:
+            A: 剛性の低下を考慮する
+            B: 剛性の増加を考慮する
+          correct: A
+        conclusion: 剛性の低下を考慮する。
+        reason: ひび割れ位置では引張側コンクリートの負担が減る。同じ曲げモーメントで曲率が大きくなる。
+        conditions:
+          - ひび割れの影響が無視できない荷重段階の変形を扱う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P4（問題コード 28131）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: gross-flexural-stiffness
+        number: 37
+        type: principle
+        tier: 1
+        principle: ひび割れ前の曲げ剛性の近似
+        question:
+          prompt: RC柱のひび割れ前の曲げ剛性を、鉄筋の影響を省いて見積もる。全断面の断面二次モーメントに掛ける係数について、正しい結論はどちらか。
+          choices:
+            A: コンクリートのヤング係数を使う
+            B: 鉄筋のヤング係数を使う
+          correct: A
+        conclusion: コンクリートのヤング係数を使う。
+        reason: 全断面をコンクリートとみなした近似なので、面積の小さい鉄筋のヤング係数を断面全体に適用すると剛性を過大に見積もる。
+        conditions:
+          - 初期剛性の略算で、鉄筋を等価なコンクリート断面に換算する精算とは区別する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P4（問題コード 21133）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: steel-grade-stiffness
+        number: 38
+        type: principle
+        tier: 1
+        principle: 鉄筋の強度と弾性剛性
+        question:
+          prompt: ひび割れ前のRC梁で、同じ断面積・配置の主筋を降伏強度の高い鋼種に替える。コンクリートと梁断面は同じである。初期曲げ剛性について、正しい結論はどちらか。
+          choices:
+            A: 降伏強度に比例して増す
+            B: ほぼ変わらない
+          correct: B
+        conclusion: ほぼ変わらない。
+        reason: 鉄筋の降伏強度が高くても弾性域の応力とひずみの比はほぼ共通である。弾性剛性を決める材料定数と断面形状は変わらない。
+        conditions:
+          - 通常の鉄筋で降伏前を比べる。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P4（問題コード 25111）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: short-column-force
+        number: 39
+        type: principle
+        tier: 1
+        principle: 腰壁による柱の負担の偏り
+        question:
+          prompt: 同じ階に同断面のRC柱が並ぶ。一方の柱に腰壁が一体で取り付き、自由に変形できる高さが短い。同じ層間変位が生じるときの弾性せん断力について、正しい結論はどちらか。
+          choices:
+            A: 腰壁のない柱の方が大きい
+            B: 腰壁付きの柱の方が大きい
+          correct: B
+        conclusion: 腰壁付きの柱の方が大きい。
+        reason: 変形できる区間が短い柱ほど水平剛性が高い。層間変位が共通なら剛性の高い柱に力が集中する。
+        conditions:
+          - 腰壁と柱の間に縁を切るスリットがなく、他の拘束条件は同じとする。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P5（問題コード 22243・22244）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: short-column-failure
+        number: 40
+        type: principle
+        tier: 1
+        principle: 短柱の破壊形式
+        question:
+          prompt: RC造の開口上下に垂れ壁と腰壁を一体に設け、柱の内法高さを短くした。配筋を変えず柱の曲げ降伏より先に起きやすくなる破壊について、正しい結論はどちらか。
+          choices:
+            A: 柱のせん断破壊である
+            B: 柱主筋の引張破断である
+          correct: A
+        conclusion: 柱のせん断破壊である。
+        reason: 柱端に同じ曲げモーメントを生じさせるには、内法高さが短いほど大きなせん断力が必要になる。せん断破壊が先行しやすい。
+        conditions:
+          - せん断補強を増やしていない短柱で、一般的な破壊傾向を問う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P5（問題コード 23241・26251）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: short-column-ratio
+        number: 41
+        type: principle
+        tier: 2
+        principle: 短柱を避ける形状の比較
+        question:
+          prompt: RC柱の内法高さと曲げ方向の柱せいの比を比較する。柱せいが同じ二案で、短柱になりにくい形状について、正しい結論はどちらか。
+          choices:
+            A: 内法高さが柱せいの5倍の案
+            B: 内法高さが柱せいの2倍の案
+          correct: A
+        conclusion: 内法高さが柱せいの5倍の案。
+        reason: 内法高さの柱せいに対する比が大きいと、同じ柱端曲げを生じさせるのに必要なせん断力が小さくなる。
+        conditions:
+          - 同じ端部拘束と配筋で比較する。比だけで安全性を確定することはできない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P5（問題コード 26123）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: short-column-rotation
+        number: 42
+        type: principle
+        tier: 1
+        principle: 柱の内法高さと変形能力
+        question:
+          prompt: 同じ断面・軸力・配筋のRC柱で、内法高さを短くするとせん断耐力が大きくなった。このとき塑性変形能力の一般的な傾向について、正しい結論はどちらか。
+          choices:
+            A: 塑性変形能力は小さくなる
+            B: 塑性変形能力は大きくなる
+          correct: A
+        conclusion: 塑性変形能力は小さくなる。
+        reason: 短柱は高いせん断力を負担できても、せん断による損傷が進みやすい。最大の力と力を保って変形できる範囲は別の指標である。
+        conditions:
+          - 同じ材料と端部条件で柱の形状の影響を比較する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P5（問題コード 03111・30113）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: slit-column
+        number: 43
+        type: principle
+        tier: 1
+        principle: 完全スリットと柱の剛性
+        question:
+          prompt: 腰壁とRC柱の境に、想定変形時にも接触しない完全スリットを設けた。柱の水平剛性の算定で腰壁による柱の拘束について、正しい結論はどちらか。
+          choices:
+            A: 拘束を見込む
+            B: 拘束を見込まない
+          correct: B
+        conclusion: 拘束を見込まない。
+        reason: 柱と腰壁の間で力を伝えないため、腰壁の高さ分だけ柱の変形区間が短くなる扱いはしない。
+        conditions:
+          - 完全に縁が切れた柱側の評価に限る。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P5（問題コード 30241）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: slit-beam
+        number: 44
+        type: principle
+        tier: 2
+        principle: 柱際のスリットと梁の剛性
+        question:
+          prompt: RC梁と一体の腰壁の両端で柱との縁を切った。腰壁と梁の境にはスリットがない。梁の曲げ剛性を求めるときの腰壁について、正しい結論はどちらか。
+          choices:
+            A: 梁から分離したものとする
+            B: 梁との一体性を考慮する
+          correct: B
+        conclusion: 梁との一体性を考慮する。
+        reason: 柱際で縁を切っても、梁との接合面では力を伝えられる。腰壁は梁とともに変形し、曲げに抵抗する。
+        conditions:
+          - 腰壁と梁の一体性が確保され、腰壁の影響を無視できない場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P5（問題コード 07251）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: one-sided-flange
+        number: 45
+        type: principle
+        tier: 2
+        principle: 外周梁のスラブの協力幅
+        question:
+          prompt: 外周のRC梁に建物内側から床スラブが一体で取り付く。曲げ剛性の算定で、スラブの協力幅について、正しい結論はどちらか。
+          choices:
+            A: 片側のスラブの協力幅を無視する
+            B: スラブのある側の協力幅を算入する
+          correct: B
+        conclusion: スラブのある側の協力幅を算入する。
+        reason: 片側でも梁と一緒に曲げに抵抗する床部分がある。有効幅には梁幅と実際に協力する側の幅を用いる。
+        conditions:
+          - スラブと梁が一体で、協力幅を評価できる場合。床の全幅を算入するわけではない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P6（問題コード 30132・07131）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: modular-ratio
+        number: 46
+        type: principle
+        tier: 2
+        principle: コンクリートの剛性とヤング係数比
+        question:
+          prompt: 鉄筋のヤング係数をEs、コンクリートのヤング係数をEcとし、換算に用いる比をn＝Es/Ecとする。Esが同じままEcが大きくなるときのnについて、正しい結論はどちらか。
+          choices:
+            A: 小さくなる
+            B: 大きくなる
+          correct: A
+        conclusion: 小さくなる。
+        reason: 分子は一定で分母が増える。コンクリートが硬くなるほど同じ鉄筋を換算したコンクリート面積は小さくなる。
+        conditions:
+          - 実際の弾性係数の比を扱い、規準の区分ごとの丸めは行わない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P7（問題コード 30133）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: beam-face-moment
+        number: 47
+        type: principle
+        tier: 2
+        principle: 梁端の設計断面と曲げモーメント
+        question:
+          prompt: 水平力を受けて逆対称曲げとなるRC梁で、柱心からスパン中央の反曲点へ向かうにつれて曲げモーメントの絶対値は小さくなる。柱面を梁端の設計断面とするときの値について、正しい結論はどちらか。
+          choices:
+            A: 柱心の値より小さい
+            B: 柱心の値より大きい
+          correct: A
+        conclusion: 柱心の値より小さい。
+        reason: 柱面は柱心から梁の内側に入った位置にある。その距離とせん断力の積に相当する分だけ曲げの絶対値が減る。
+        conditions:
+          - 柱心から柱面までのせん断力は一定で、鉛直荷重による曲げは含めない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P7（問題コード 20221）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: rigid-zone
+        number: 48
+        type: principle
+        tier: 2
+        principle: 線材モデルの柱梁接合部
+        question:
+          prompt: RCラーメンを柱心・梁心を結ぶ線材に置き換える。接合部内の変形が部材中央より十分小さいとき、剛性のモデル化について、正しい結論はどちらか。
+          choices:
+            A: 接合部内も部材中央と同じ剛性とする
+            B: 接合部付近に剛域を設ける
+          correct: B
+        conclusion: 接合部付近に剛域を設ける。
+        reason: 柱と梁が重なる部分は断面が大きく、曲げ変形が小さい。剛域を考慮すると部材が実際に曲がる長さに近づく。
+        conditions:
+          - 接合部の局所変形を別途モデル化しない弾性解析を想定する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P7（問題コード 27131）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: floor-diaphragm
+        number: 49
+        type: principle
+        tier: 1
+        principle: 細長い平面の床の面内変形
+        question:
+          prompt: 平面が細長いRC建物で、両端の妻面に耐力壁が集中する。中央付近の床が水平面内で大きくたわむ場合の地震時の力の分配について、正しい結論はどちらか。
+          choices:
+            A: 各構面の水平変位を同一として求める
+            B: 床の面内変形を含めて求める
+          correct: B
+        conclusion: 床の面内変形を含めて求める。
+        reason: 床が両端の壁に水平力を伝える途中で変形すると、中間と端部の構面で変位が異なる。剛床の仮定ではこの差が消える。
+        conditions:
+          - 両端の壁に平行な方向に地震力が働く場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P7（問題コード 26134）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: diaphragm-wall-force
+        number: 50
+        type: principle
+        tier: 3
+        principle: 剛床仮定と妻面壁の負担
+        question:
+          prompt: 細長いRC建物の両妻面に対称に耐力壁があり、中間にラーメンが並ぶ。妻面に平行な同じ水平力に対し、床の面内変形で中間ラーメンの負担が増えた。剛床時と比べた両妻面壁の負担の合計について、正しい結論はどちらか。
+          choices:
+            A: 小さくなる
+            B: 大きくなる
+          correct: A
+        conclusion: 小さくなる。
+        reason: 同じ層せん断力を中間ラーメンと妻面壁が分担する。中間部で引き受けた増加分だけ壁に届く力は減る。
+        conditions:
+          - 層全体の外力を固定し、ほかの抵抗要素はないものとする。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P7（問題コード 03261）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: bond-splitting
+    title: 付着と割裂破壊
+    principles:
+      - id: cover-splitting
+        number: 51
+        type: principle
+        tier: 1
+        principle: かぶりと付着割裂
+        question:
+          prompt: 同じ異形鉄筋に引張力を伝えるRC柱で、主筋に沿うかぶりの割裂を防ぎたい。ほかの配筋条件が同じなら、かぶり厚さについて、正しい結論はどちらか。
+          choices:
+            A: かぶりを厚くする
+            B: かぶりを薄くする
+          correct: A
+        conclusion: かぶりを厚くする。
+        reason: 鉄筋の節が周囲のコンクリートを押し広げる。薄いかぶりはその力で割れ、主筋に沿って剥がれやすい。
+        conditions:
+          - 主筋に沿う割裂に対する比較で、かぶりの法定最小値の判定は別に行う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P7・47（問題コード 25122）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: thick-bar-bond
+        number: 52
+        type: principle
+        tier: 2
+        principle: 太径鉄筋と許容付着応力度
+        question:
+          prompt: RC部材の太径異形鉄筋で、かぶり厚さを鉄筋径の1.5倍で割った比が0.8である。この比を通常値に乗じる補正を用いる場合、許容付着応力度について、正しい結論はどちらか。
+          choices:
+            A: 通常値の125％となる
+            B: 通常値の80％となる
+          correct: B
+        conclusion: 通常値の80％となる。
+        reason: 径に対してかぶりが薄いので、割裂を考慮して許容値を低くする。0.8で割ると逆に許容値が増してしまう。
+        conditions:
+          - かぶり厚さによる低減が必要な太径鉄筋について、指定の補正を使う場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P7（問題コード 02134）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: upper-bar-bond
+        number: 53
+        type: principle
+        tier: 1
+        principle: 打込み位置と付着
+        question:
+          prompt: 同じRC梁で、下に400mmのコンクリートを打ち込む水平な上端筋と、底面に近い下端筋を比べる。径・種類が同じ場合の許容付着応力度について、正しい結論はどちらか。
+          choices:
+            A: 下端筋の方が小さい
+            B: 上端筋の方が小さい
+          correct: B
+        conclusion: 上端筋の方が小さい。
+        reason: 打込み後にコンクリートが沈むと、上端筋の下面に空隙ができやすい。鉄筋の節から力を伝えにくくなる。
+        conditions:
+          - 打込み時に下側のコンクリートの深さが300mm以上ある上端筋を扱う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P8（問題コード 07133）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: tension-shift
+        number: 54
+        type: principle
+        tier: 3
+        principle: 斜めひび割れと付着長さ
+        question:
+          prompt: RC梁端に斜めひび割れが生じ、端から有効せい分は主筋の引張力が一定とみなす。端から2,400mmの区間で主筋の力を伝えるとき、有効せいが500mmなら付着に有効な長さについて、正しい結論はどちらか。
+          choices:
+            A: 2,400mmとする
+            B: 1,900mmとする
+          correct: B
+        conclusion: 1,900mmとする。
+        reason: 付着で伝わるのは鉄筋の引張力の変化分である。一定の区間500mmを除くと2,400－500＝1,900mmになる。
+        conditions:
+          - 梁端でテンションシフトを見込む略算に限る。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P8（問題コード 29134）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: bar-clearance
+        number: 55
+        type: principle
+        tier: 1
+        principle: 主筋のあきと割裂
+        question:
+          prompt: 同じ面に沿ってRC柱の主筋間を結ぶ割裂ひび割れが懸念される。主筋径とかぶりが同じなら、隣り合う主筋のあきについて、正しい結論はどちらか。
+          choices:
+            A: あきを広げる方が有利である
+            B: あきを狭める方が有利である
+          correct: A
+        conclusion: あきを広げる方が有利である。
+        reason: あきが狭いと、隣の鉄筋から生じたひび割れがつながりやすい。鉄筋間に残るコンクリートの幅を確保する。
+        conditions:
+          - 柱の一辺に並ぶ主筋相互の割裂を考える。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P12（問題コード 29131）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: crowded-bars
+        number: 56
+        type: principle
+        tier: 2
+        principle: 主筋の増設と付着破壊
+        question:
+          prompt: RC柱の同じ幅の一辺に同径の主筋を追加し、主筋のあきが狭くなる。地震時に各主筋が降伏するときの付着割裂について、正しい結論はどちらか。
+          choices:
+            A: 割裂の危険が下がる
+            B: 割裂の危険が高まる
+          correct: B
+        conclusion: 割裂の危険が高まる。
+        reason: 同じ幅で伝える鉄筋の合力が増し、鉄筋間のコンクリートは薄くなる。主筋の増設で曲げに強くなっても付着に余裕が生まれるとは限らない。
+        conditions:
+          - 横補強筋とかぶりを増やさず、柱幅も同じ場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P12（問題コード 01112）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: corner-split
+        number: 57
+        type: principle
+        tier: 2
+        principle: 隅角部の主筋と割裂
+        question:
+          prompt: RC柱の隅で主筋から二つの外面に向かう割裂が問題になった。かぶり厚さが同じ場合、隅の主筋の選び方について、正しい結論はどちらか。
+          choices:
+            A: 隅への太径筋の集中を避ける
+            B: 隅へ太径筋を集中させる
+          correct: A
+        conclusion: 隅への太径筋の集中を避ける。
+        reason: 隅は二方向に自由面があり、かぶりが剥がれやすい。太い鉄筋に大きな力を集中させると隅の割裂に不利になる。
+        conditions:
+          - 所要主筋量を確保しつつ、あきにも余裕がある配置を比較する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P13（問題コード 02111）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: transverse-splitting
+        number: 58
+        type: principle
+        tier: 1
+        principle: 横補強筋による割裂の抑制
+        question:
+          prompt: RC柱の主筋の付着で生じる割裂ひび割れを抑えたい。割裂面を横切る中子筋の配置について、正しい結論はどちらか。
+          choices:
+            A: 間隔を狭くする方が有利である
+            B: 間隔を広くする方が有利である
+          correct: A
+        conclusion: 間隔を狭くする方が有利である。
+        reason: 中子筋は主筋周りのコンクリートが横に開くのを拘束する。同じ径なら密にするほど単位長さ当たりの拘束が増す。
+        conditions:
+          - 中子筋が十分に定着され、想定した割裂面に有効に働く場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P13（問題コード 29133）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: wall-bar-bond
+        number: 59
+        type: principle
+        tier: 2
+        principle: 鉄筋応力の変化と付着の負担
+        question:
+          prompt: RC耐力壁の壁筋は、RC柱の主筋に比べて同じ長さ当たりの引張応力度の変化が小さい。鉄筋径と周囲の条件が等しいとき、付着割裂が生じやすい方について、正しい結論はどちらか。
+          choices:
+            A: 柱の主筋の方である
+            B: 壁の壁筋の方である
+          correct: A
+        conclusion: 柱の主筋の方である。
+        reason: 鉄筋の力が短い距離で大きく変わるほど、周囲へ伝える付着力が大きくなる。応力度の変化が小さい壁筋は負担が軽い。
+        conditions:
+          - 比較は示した応力分布に限る。壁の付着検討を常に省けるわけではない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P13（問題コード 04123）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: flexural-design
+    title: 曲げの断面算定
+    principles:
+      - id: cracked-column-section
+        number: 60
+        type: principle
+        tier: 1
+        principle: 許容曲げの算定で有効とする断面
+        question:
+          prompt: 曲げと軸力を受けるRC柱で、断面の一部に引張応力が生じる。ひび割れを想定した許容曲げモーメントの算定で、引張側の抵抗について、正しい結論はどちらか。
+          choices:
+            A: 鉄筋とコンクリートに引張力を分担させる
+            B: 引張鉄筋に引張力を負担させる
+          correct: B
+        conclusion: 引張鉄筋に引張力を負担させる。
+        reason: ひび割れをまたぐ引張力は鉄筋が担う。圧縮側ではコンクリートと圧縮鉄筋の両方を考慮する。
+        conditions:
+          - ひび割れ後の許容応力度設計を扱う。初期剛性の算定とは区別する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P6（問題コード 20242・26131）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: minimum-beam-steel
+        number: 61
+        type: rule
+        tier: 3
+        principle: 梁の最小引張鉄筋量
+        question:
+          prompt: RC梁の長期最大曲げ位置で、最小引張鉄筋量を幅と有効せいの積の0.4％と、計算上必要な量の4/3の小さい方とする。幅400mm、有効せい750mm、必要量750mm²のときの下限について、正しい結論はどちらか。
+          choices:
+            A: 1,200mm²となる
+            B: 1,000mm²となる
+          correct: B
+        conclusion: 1,000mm²となる。
+        reason: 断面からは400×750×0.004＝1,200mm²、必要量からは750×4/3＝1,000mm²。小さい方を採る。
+        conditions:
+          - 指定した最小量の規定を用いる。長期荷重による正または負の曲げが最大になる断面を扱う。
+        display_content:
+          rule: 1,000mm²となる。
+          applicability:
+            - 指定した最小量の規定を用いる。長期荷重による正または負の曲げが最大になる断面を扱う。
+          numbers_exceptions:
+            - 断面からは400×750×0.004＝1,200mm²、必要量からは750×4/3＝1,000mm²。小さい方を採る。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P9（問題コード 07113）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: beam-tension-ratio
+        number: 62
+        type: principle
+        tier: 1
+        principle: 梁の引張鉄筋比の分母
+        question:
+          prompt: 幅300mm、全せい600mm、有効せい500mmのRC梁で引張鉄筋断面積は1,800mm²。引張鉄筋比は引張鉄筋断面積を幅と有効せいの積で割る。百分率での値について、正しい結論はどちらか。
+          choices:
+            A: 1.2％となる
+            B: 1.0％となる
+          correct: A
+        conclusion: 1.2％となる。
+        reason: 1,800÷（300×500）×100＝1.2％。全せいの600mmを使うと1.0％になるが、引張鉄筋の重心までの距離を使う。
+        conditions:
+          - 長方形断面の梁について一方の曲げ方向の引張鉄筋を数える。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P9（問題コード 24131）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: allowable-column-moment
+        number: 63
+        type: principle
+        tier: 2
+        principle: 柱の許容曲げモーメントを決める材料
+        question:
+          prompt: 同じ軸力の下、RC柱でコンクリートの圧縮、鉄筋の圧縮、鉄筋の引張りがそれぞれ許容値に達する曲げモーメントを420、380、450kN・mと試算した。柱の許容曲げモーメントについて、正しい結論はどちらか。
+          choices:
+            A: 380kN・mである
+            B: 420kN・mである
+          correct: A
+        conclusion: 380kN・mである。
+        reason: 圧縮鉄筋が380kN・mで最初に許容値に達する。コンクリートと引張鉄筋の二つで決めると、この限界を見落とす。
+        conditions:
+          - 軸力を一定に保ち、同じ向きの曲げを徐々に増やす場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P10・46（問題コード 05134）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: allowable-beam-moment
+        number: 64
+        type: principle
+        tier: 1
+        principle: 梁の許容曲げモーメントの決め方
+        question:
+          prompt: RC梁で、圧縮縁コンクリートが許容値に達する曲げモーメントは210kN・m、引張鉄筋では250kN・mである。この梁の許容曲げモーメントについて、正しい結論はどちらか。
+          choices:
+            A: 210kN・mとする
+            B: 250kN・mとする
+          correct: A
+        conclusion: 210kN・mとする。
+        reason: どちらの材料も許容値内に収める。250kN・mまで増やすとコンクリートが既に許容圧縮応力度を超えている。
+        conditions:
+          - 軸力のない梁で、この二つの限界を比較する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P10（問題コード 26133）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: overbalanced-beam
+        number: 65
+        type: principle
+        tier: 2
+        principle: つり合い鉄筋比を超える梁
+        question:
+          prompt: 軸力のない長方形RC梁で、引張鉄筋比が許容応力度設計のつり合い鉄筋比より大きい。曲げを増やすと先に許容応力度に達する側について、正しい結論はどちらか。
+          choices:
+            A: 引張側鉄筋である
+            B: 圧縮側コンクリートである
+          correct: B
+        conclusion: 圧縮側コンクリートである。
+        reason: 引張鉄筋が相対的に多いと、その全量が許容引張応力度に達する前に圧縮側が限界に達する。両者が同時になるのがつり合いである。
+        conditions:
+          - 許容応力度に関するつり合いを扱い、終局時のひずみの判定とは区別する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P10（問題コード 28134）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: underbalanced-beam
+        number: 66
+        type: principle
+        tier: 2
+        principle: 引張鉄筋で決まる梁の許容曲げ
+        question:
+          prompt: RC梁の引張鉄筋比はつり合い鉄筋比未満である。許容曲げモーメントは引張鉄筋の許容引張力と応力中心距離の積で求める。許容引張力400kN、応力中心距離0.5m、有効せい0.6mの場合の値について、正しい結論はどちらか。
+          choices:
+            A: 200kN・mである
+            B: 240kN・mである
+          correct: A
+        conclusion: 200kN・mである。
+        reason: 引張力と圧縮力の合力の間隔は0.5mなので400×0.5＝200kN・m。圧縮縁から測る有効せいをそのまま使うと大きく見積もる。
+        conditions:
+          - 引張鉄筋の許容値で決まる場合に用いる。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P10（問題コード 05132）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: compression-sharing
+        number: 67
+        type: principle
+        tier: 2
+        principle: 持続荷重と圧縮鉄筋の分担
+        question:
+          prompt: RC梁に一定の曲げを長期間作用させた。圧縮側コンクリートのクリープが進むとき、付着している圧縮鉄筋の負担について、正しい結論はどちらか。
+          choices:
+            A: 圧縮力の分担が増える
+            B: 圧縮力の分担が減る
+          correct: A
+        conclusion: 圧縮力の分担が増える。
+        reason: コンクリートの縮みとともに鉄筋も縮む。常温でクリープの小さい鉄筋には圧縮応力が加わり、力の分担が移る。
+        conditions:
+          - 圧縮鉄筋とコンクリートの付着が確保されている場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P8（問題コード 06124）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: compression-creep
+        number: 68
+        type: principle
+        tier: 1
+        principle: 圧縮鉄筋と長期たわみ
+        question:
+          prompt: 同じRC梁で圧縮側の鉄筋を増やす。引張鉄筋と持続荷重を変えないとき、クリープによるたわみの増加量について、正しい結論はどちらか。
+          choices:
+            A: 大きくなる
+            B: 小さくなる
+          correct: B
+        conclusion: 小さくなる。
+        reason: 圧縮鉄筋が圧縮力を分担する分、コンクリートの応力度が下がる。時間とともに生じる圧縮側の縮みが抑えられる。
+        conditions:
+          - 同じ材料・断面寸法で、圧縮鉄筋の効果を比べる。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P10（問題コード 01124）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: compression-ductility
+        number: 69
+        type: principle
+        tier: 2
+        principle: 圧縮鉄筋と曲げ降伏後の変形
+        question:
+          prompt: RC梁の曲げ降伏後に圧縮縁の圧壊で急に耐力が落ちるのを遅らせたい。引張鉄筋量が同じなら圧縮鉄筋量について、正しい結論はどちらか。
+          choices:
+            A: 減らす方が有利である
+            B: 増やす方が有利である
+          correct: B
+        conclusion: 増やす方が有利である。
+        reason: 圧縮力を鉄筋が分担するとコンクリートの圧縮負担が軽くなり、圧壊まで曲げ変形を続けやすくなる。
+        conditions:
+          - 圧縮鉄筋が座屈せず、せん断や付着の破壊が先行しない場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P8（問題コード 07114）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: ultimate-beam-moment
+        number: 70
+        type: principle
+        tier: 2
+        principle: 梁の曲げ終局強度の略算
+        question:
+          prompt: 引張鉄筋が先に降伏するRC梁で、曲げ終局強度を0.9×引張鉄筋断面積×鉄筋の降伏強度×有効せいで略算する。コンクリート強度だけを高めたときの計算値について、正しい結論はどちらか。
+          choices:
+            A: 強度に比例して大きくなる
+            B: 強度が上がっても変わらない
+          correct: B
+        conclusion: 強度が上がっても変わらない。
+        reason: この式では引張鉄筋の降伏力と有効せいの0.9倍が抵抗モーメントを決める。コンクリート強度は直接の入力に含まれない。
+        conditions:
+          - 変更前後とも引張鉄筋が先に降伏し、この略算式が使える場合に限る。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P11（問題コード 26112）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: slab-tensile-bars
+        number: 71
+        type: principle
+        tier: 2
+        principle: 梁端の負曲げとスラブ筋
+        question:
+          prompt: RC梁端の上側が引張りになる。梁と一体の床の有効幅内に、梁と平行で接合部に十分定着した上端筋がある。梁の曲げ終局強度を見積もるときの床筋について、正しい結論はどちらか。
+          choices:
+            A: 引張鉄筋量に含める
+            B: 引張鉄筋量から除く
+          correct: A
+        conclusion: 引張鉄筋量に含める。
+        reason: 有効幅内で定着した床筋も梁の上端筋とともに引張力を負担する。無視すると梁端の曲げ耐力を低く見積もり得る。
+        conditions:
+          - 床が引張側で、梁方向に力を伝達できる鉄筋に限る。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P11（問題コード 04141）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: member-shear
+    title: 梁・柱のせん断設計
+    principles:
+      - id: main-bar-shear
+        number: 72
+        type: principle
+        tier: 1
+        principle: 短期許容せん断力の負担要素
+        question:
+          prompt: 日本建築学会のRC規準によって柱・梁の短期許容せん断力を算定する。コンクリートとせん断補強筋の負担分のほかに、軸方向主筋の負担分について、正しい結論はどちらか。
+          choices:
+            A: 独立の項として加える
+            B: 独立の項として加えない
+          correct: B
+        conclusion: 独立の項として加えない。
+        reason: せん断ひび割れに抵抗するコンクリートと、それを横切る横補強筋の寄与を評価する。主筋の引張力を直接上乗せする計算ではない。
+        conditions:
+          - 柱・梁の短期許容せん断力を扱う。終局強度式の引張鉄筋比の扱いとは異なる。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P8（問題コード 06133）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: beam-design-shear
+        number: 73
+        type: principle
+        tier: 3
+        principle: 梁の塑性ヒンジとせん断力の割増し
+        question:
+          prompt: RC造の耐震計算ルート3で梁の設計用せん断力を長期分40kN＋割増係数×保有水平耐力時のせん断力200kNで求める。係数の下限は両端ヒンジの梁が1.1、それ以外が1.2。片端にだけヒンジが生じる梁で下限を使った値について、正しい結論はどちらか。
+          choices:
+            A: 260kNである
+            B: 280kNである
+          correct: B
+        conclusion: 280kNである。
+        reason: 片端は両端ヒンジの条件を満たさない。40＋1.2×200＝280kNで、1.1を用いると20kN小さくなる。
+        conditions:
+          - 指定した梁の割増係数で、長期分と地震時の分が同じ向きに作用する場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P9（問題コード 28143）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: beam-clear-span
+        number: 74
+        type: principle
+        tier: 1
+        principle: 梁の内法スパンと曲げ降伏時のせん断力
+        question:
+          prompt: 逆対称曲げを受けるRC梁で、両端の曲げ耐力の絶対値の和は600kN・mである。両端が降伏するときのせん断力をこの和と内法スパンの商で求める。内法スパンを6mから4mに短くした場合について、正しい結論はどちらか。
+          choices:
+            A: 150kNから100kNに減る
+            B: 100kNから150kNに増える
+          correct: B
+        conclusion: 100kNから150kNに増える。
+        reason: 同じ端部曲げの差を短い距離で生じさせるには大きなせん断力が必要である。600÷6＝100、600÷4＝150となる。
+        conditions:
+          - 区間内の鉛直荷重を無視する。せん断耐力が同じなら短い案はせん断余裕度も小さい。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P10（問題コード 05141）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: opening-location
+        number: 75
+        type: principle
+        tier: 1
+        principle: 梁の設備貫通孔の位置
+        question:
+          prompt: RC梁の端部は大きなせん断力を受けて塑性ヒンジとなり、中央部はせん断力が小さい。配管用の同径の貫通孔を設ける候補について、正しい結論はどちらか。
+          choices:
+            A: 中央部を優先する
+            B: 端部を優先する
+          correct: A
+        conclusion: 中央部を優先する。
+        reason: 孔の周囲では力の流れが変わり応力が集中する。大きなせん断力と塑性変形を受ける位置に重ねると損傷が進みやすい。
+        conditions:
+          - 位置以外の条件が同じで、孔の大きさや補強は別に検討する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P10（問題コード 24112）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: opening-resistant-area
+        number: 76
+        type: principle
+        tier: 1
+        principle: 梁の貫通孔とせん断耐力
+        question:
+          prompt: 同じRC梁の同じ位置で、設備用の円孔を大きくし、孔周囲の補強は変えない。一般にその断面のせん断耐力について、正しい結論はどちらか。
+          choices:
+            A: 上昇する
+            B: 低下する
+          correct: B
+        conclusion: 低下する。
+        reason: 孔が大きくなるとせん断力を伝えるコンクリートの有効な部分が減る。孔の上下に残る断面の負担が重くなる。
+        conditions:
+          - 梁せい、孔の中心位置、材料と配筋が同じ場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P11（問題コード 02142）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: shear-material-factor
+        number: 77
+        type: principle
+        tier: 3
+        principle: 保有水平耐力計算と鉄筋強度の割増し
+        question:
+          prompt: RC造の保有水平耐力計算で、JIS適合の梁主筋には曲げ強度の算定時に基準強度の1.1倍を使う。せん断破壊への余裕を確保するため、同じ規格のあばら筋でせん断終局強度を算定する際の扱いについて、正しい結論はどちらか。
+          choices:
+            A: あばら筋は基準強度のまま扱う
+            B: あばら筋にも1.1倍を用いる
+          correct: A
+        conclusion: あばら筋は基準強度のまま扱う。
+        reason: 主筋の実強度が高いと曲げ降伏までに大きなせん断力が生じる。あばら筋の強度まで割り増すとせん断側の余裕を大きく評価してしまう。
+        conditions:
+          - 主筋の曲げ強度の割増しが認められる場合に、せん断補強筋の強度と使い分ける。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P11（問題コード 27242・30252）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: stirrup-ratio-shear
+        number: 78
+        type: principle
+        tier: 1
+        principle: あばら筋比と短期許容せん断力
+        question:
+          prompt: RC梁であばら筋の径と鋼種を保って間隔を狭くする。補強筋比による加算が有効な範囲で、短期許容せん断力について、正しい結論はどちらか。
+          choices:
+            A: 大きくなる
+            B: 小さくなる
+          correct: A
+        conclusion: 大きくなる。
+        reason: 単位長さに含まれるあばら筋の断面積が増える。斜めひび割れを横切って引張力を負担できる鉄筋が増す。
+        conditions:
+          - コンクリートと梁寸法は一定で、補強筋比の算入上限に達していない場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P14（問題コード 29121）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: transverse-grade
+        number: 79
+        type: principle
+        tier: 2
+        principle: せん断補強筋の強度と終局耐力
+        question:
+          prompt: RC梁で同じ断面積のあばら筋を使い、終局強度式に算入できる降伏強度を高くする。せん断補強筋の項が補強筋比と降伏強度の積の平方根に比例するとき、この項について、正しい結論はどちらか。
+          choices:
+            A: 小さくなる
+            B: 大きくなる
+          correct: B
+        conclusion: 大きくなる。
+        reason: 補強筋比が同じなら積は増え、その平方根も増える。長期の許容応力度に上限があることとは別の計算である。
+        conditions:
+          - 補強筋の降伏強度を有効に評価できる範囲に限る。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P15（問題コード 27114）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: concrete-shear-strength
+        number: 80
+        type: principle
+        tier: 1
+        principle: コンクリートの強度と部材のせん断耐力
+        question:
+          prompt: RC柱で断面・配筋・軸力を変えず、コンクリートの設計基準強度を高める。一般に柱のせん断終局耐力について、正しい結論はどちらか。
+          choices:
+            A: 小さくなる
+            B: 大きくなる
+          correct: B
+        conclusion: 大きくなる。
+        reason: コンクリートが斜めの圧縮力をより多く負担できる。横補強筋が同じでも、コンクリートの負担分が増える。
+        conditions:
+          - 普通強度域の部材で、せん断終局強度式の適用範囲内とする。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P15（問題コード 29123）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: allowable-axial-shear
+        number: 81
+        type: principle
+        tier: 2
+        principle: 短期許容せん断力と軸圧縮の効果
+        question:
+          prompt: 日本建築学会のRC規準で柱の短期許容せん断力を求める。軸方向の圧縮応力度が高いことによるコンクリートのせん断ひび割れ強度の増加について、正しい結論はどちらか。
+          choices:
+            A: 増加分を見込まない
+            B: 増加分を見込む
+          correct: A
+        conclusion: 増加分を見込まない。
+        reason: 水平力の向きによって柱の軸力は増減する。短期許容せん断力には軸圧縮による有利な増加分を算入しない。
+        conditions:
+          - 軸圧縮の寄与を評価できる柱のせん断終局耐力とは区別する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P15（問題コード 03134）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: shear-span-factor
+        number: 82
+        type: principle
+        tier: 3
+        principle: せん断スパン比と割増係数
+        question:
+          prompt: RC梁の短期許容せん断力の算定で、せん断スパンを有効せいで割った比をaとする。係数を4/（a＋1）で求めるとき、せん断スパン1.2m、有効せい0.6mの場合の係数について、正しい結論はどちらか。
+          choices:
+            A: 約1.33である
+            B: 約2.00である
+          correct: A
+        conclusion: 約1.33である。
+        reason: a＝1.2÷0.6＝2。分母は2＋1なので、4÷3となる。比だけで4を割ると2になる。
+        conditions:
+          - 示した係数の式が適用できる範囲で比較する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P15（問題コード 05131）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: shear-span-capacity
+        number: 83
+        type: principle
+        tier: 2
+        principle: せん断スパン比と梁の終局耐力
+        question:
+          prompt: RC梁の断面と配筋を固定したまま、載荷位置を支点に近づけてせん断スパンを短くする。有効せいに対するせん断スパンの比が小さくなると、一般にせん断終局耐力について、正しい結論はどちらか。
+          choices:
+            A: 小さくなる
+            B: 大きくなる
+          correct: B
+        conclusion: 大きくなる。
+        reason: 載荷点と支点を結ぶコンクリートの斜め圧縮によって力を伝えやすくなる。作用するせん断力の大きさとは別に耐力を比較する。
+        conditions:
+          - 同じ材料で、強度式のせん断スパン比の上下限にかからない範囲とする。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P15（問題コード 04142）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: ductility
+    title: 柱・梁の靱性
+    principles:
+      - id: column-main-ductility
+        number: 84
+        type: principle
+        tier: 1
+        principle: 柱主筋の増設と破壊の順序
+        question:
+          prompt: RC柱で主筋量を増やして曲げ耐力を上げた。帯筋と断面はそのままで、せん断耐力の増加は小さい。曲げ降伏より先にせん断破壊する危険について、正しい結論はどちらか。
+          choices:
+            A: 高くなる
+            B: 低くなる
+          correct: A
+        conclusion: 高くなる。
+        reason: 曲げ降伏させるのに必要なせん断力が増し、せん断耐力に先に達しやすくなる。主筋の増設が靱性の改善につながるとは限らない。
+        conditions:
+          - 同じ内法高さと曲げモーメント分布で、せん断側の余裕が減る場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P4（問題コード 22114）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: beam-strength-class
+        number: 85
+        type: principle
+        tier: 2
+        principle: 梁の部材種別と設計基準強度
+        question:
+          prompt: RC梁の部材種別を判定するとき、終局時の平均せん断応力度を設計基準強度で割った値を用いる。平均せん断応力度は同じで、設計基準強度を上げるときの判定上の傾向について、正しい結論はどちらか。
+          choices:
+            A: 靱性の評価に有利になる
+            B: 靱性の評価に不利になる
+          correct: A
+        conclusion: 靱性の評価に有利になる。
+        reason: 分母が増えるので強度に対してせん断の負担が相対的に軽くなる。比が小さい側が変形能力の確保に有利である。
+        conditions:
+          - 曲げ降伏する梁で、この比以外の部材種別の判定条件は同じとする。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P9（問題コード 06141）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: shear-stress-ratio
+        number: 86
+        type: principle
+        tier: 1
+        principle: 曲げ降伏後のせん断応力度と靱性
+        question:
+          prompt: 同じコンクリートのRC梁で曲げ降伏後の変形能力を確保したい。終局時の平均せん断応力度を設計基準強度で割った値が0.06と0.12の梁を比べる。一般に変形能力の大きい方について、正しい結論はどちらか。
+          choices:
+            A: 0.06の梁である
+            B: 0.12の梁である
+          correct: A
+        conclusion: 0.06の梁である。
+        reason: 強度に対するせん断応力度が小さいと、曲げ降伏後にせん断損傷が進んで急に耐力を失うまでの余裕が大きい。
+        conditions:
+          - せん断補強の効果など、ほかの変形能力を左右する条件は同等とする。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P9（問題コード 26124）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: beam-width-ductility
+        number: 87
+        type: principle
+        tier: 2
+        principle: 梁幅の変更と平均せん断応力度
+        question:
+          prompt: RC梁の平均せん断応力度をせん断力÷（梁幅×有効せい）とする。せん断力と有効せいは固定し、梁幅を400mmから500mmに広げる。靱性の評価に使う平均せん断応力度について、正しい結論はどちらか。
+          choices:
+            A: 元の1.25倍になる
+            B: 元の0.8倍になる
+          correct: B
+        conclusion: 元の0.8倍になる。
+        reason: 力を受ける面積が1.25倍になる。せん断応力度は梁幅に反比例するので400÷500＝0.8倍となる。
+        conditions:
+          - コンクリート強度が同じなら、強度に対するせん断応力度の比も低下する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P9（問題コード 07132）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: column-shear-margin
+        number: 88
+        type: principle
+        tier: 1
+        principle: 柱のせん断余裕度と曲げ降伏後の変形
+        question:
+          prompt: 両端が曲げ降伏するRC柱で、降伏時に必要なせん断力を保ったまません断終局耐力を高めた。曲げ降伏後にせん断破壊を起こさず変形できる範囲について、正しい結論はどちらか。
+          choices:
+            A: 広がりやすい
+            B: 狭まりやすい
+          correct: A
+        conclusion: 広がりやすい。
+        reason: 曲げ降伏時のせん断力に対するせん断終局耐力の比が増える。繰返し変形でせん断抵抗が低下しても余裕を保ちやすい。
+        conditions:
+          - 軸力、付着や主筋の座屈などほかの制約が同じ場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P9（問題コード 28114）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: axial-shear-strength
+        number: 89
+        type: principle
+        tier: 2
+        principle: 軸圧縮と柱のせん断終局耐力
+        question:
+          prompt: 同断面・同配筋のRC柱に作用する圧縮軸力を増やす。軸圧縮による強度増加を評価できる範囲で、せん断終局耐力について、正しい結論はどちらか。
+          choices:
+            A: 小さくなる傾向がある
+            B: 大きくなる傾向がある
+          correct: B
+        conclusion: 大きくなる傾向がある。
+        reason: 軸圧縮が斜めひび割れの開きを抑え、せん断に抵抗できる力が増す。大きな力に耐えることと大きく変形できることは別である。
+        conditions:
+          - 過大な圧縮で破壊する領域を除き、軸力項を含む終局強度式で比較する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P11（問題コード 22112・27113）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: axial-ductility
+        number: 90
+        type: principle
+        tier: 1
+        principle: 柱の軸力比と塑性変形能力
+        question:
+          prompt: 同一断面のRC柱で、平均軸圧縮応力度をコンクリートの設計基準強度で割った軸力比が0.15と0.35の場合を比べる。一般に塑性変形能力が高い方について、正しい結論はどちらか。
+          choices:
+            A: 軸力比0.35の柱である
+            B: 軸力比0.15の柱である
+          correct: B
+        conclusion: 軸力比0.15の柱である。
+        reason: 軸圧縮の負担が小さければ、曲げが加わったときに圧縮縁のコンクリートが圧壊するまでの変形の余地が大きい。
+        conditions:
+          - 材料、配筋、柱の高さなどは同一で、圧縮軸力の大きさが異なる場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P11・12（問題コード 28112・02141）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: column-crushing
+        number: 91
+        type: principle
+        tier: 2
+        principle: 圧縮破壊を防ぐ柱の強度選択
+        question:
+          prompt: 高い軸力を受けるRC柱で断面を広げずに、平均軸圧縮応力度と設計基準強度の比を下げてせん断圧縮破壊を抑えたい。軸力を固定したときの設計基準強度について、正しい結論はどちらか。
+          choices:
+            A: 低くする
+            B: 高くする
+          correct: B
+        conclusion: 高くする。
+        reason: 軸力と面積が同じなら平均軸圧縮応力度は一定である。分母となる設計基準強度を高くすると比が下がる。
+        conditions:
+          - 強度の変更で軸力比を改善する場合。横補強による拘束も別に検討する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P12（問題コード 01113）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: confined-core
+        number: 92
+        type: principle
+        tier: 1
+        principle: 帯筋の拘束と最大耐力後の挙動
+        question:
+          prompt: 軸圧縮を受けるRC柱で、閉鎖した帯筋による内部コンクリートの横拘束を強める。最大圧縮耐力に達した後の耐力低下について、正しい結論はどちらか。
+          choices:
+            A: 緩やかになる
+            B: 急激になる
+          correct: A
+        conclusion: 緩やかになる。
+        reason: 圧縮を受けたコンクリートが横に膨らむのを帯筋が抑える。圧縮耐力が高まり、最大値を過ぎても内部が崩れにくくなる。
+        conditions:
+          - 内部コンクリートを有効に拘束でき、帯筋の定着が十分な場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P12（問題コード 30112）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: seismic-axial-limit
+        number: 93
+        type: rule
+        tier: 2
+        principle: 地震時に曲げが増大する柱の軸圧縮
+        question:
+          prompt: 地震時に曲げが特に増えるRC柱で、日本建築学会のRC規準の推奨値として、短期軸圧縮力をコンクリート全断面積で割った値を設計基準強度の1/3以下とする。設計基準強度30N/mm²、平均軸圧縮応力度11N/mm²の場合について、正しい結論はどちらか。
+          choices:
+            A: 推奨値を超える
+            B: 推奨値の範囲内である
+          correct: A
+        conclusion: 推奨値を超える。
+        reason: 目安は30÷3＝10N/mm²。11N/mm²はこれを上回り、圧縮側の変形の余裕が小さくなる。
+        conditions:
+          - 地震時の柱の靱性に関する推奨値で、法令の一律の上限として扱わない。
+        display_content:
+          rule: 推奨値を超える。
+          applicability:
+            - 地震時の柱の靱性に関する推奨値で、法令の一律の上限として扱わない。
+          numbers_exceptions:
+            - 目安は30÷3＝10N/mm²。11N/mm²はこれを上回り、圧縮側の変形の余裕が小さくなる。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P12（問題コード 19115）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: column-detailing
+    title: 柱と横補強筋の配筋
+    principles:
+      - id: column-steel-area
+        number: 94
+        type: rule
+        tier: 2
+        principle: 柱の主筋量の下限
+        question:
+          prompt: 一辺500mmの正方形RC柱で、施行令第77条第六号により主筋断面積の合計をコンクリート断面積の0.8％以上とする。主筋合計の下限について、正しい結論はどちらか。
+          choices:
+            A: 2,000mm²である
+            B: 1,600mm²である
+          correct: A
+        conclusion: 2,000mm²である。
+        reason: 全断面は500×500＝250,000mm²。これに0.008を掛けると2,000mm²となる。かぶり部分を除かずに求める。
+        conditions:
+          - 構造耐力上主要な柱に同条の仕様規定を適用し、断面積の下限を求める。
+        display_content:
+          rule: 2,000mm²である。
+          applicability:
+            - 構造耐力上主要な柱に同条の仕様規定を適用し、断面積の下限を求める。
+          numbers_exceptions:
+            - 全断面は500×500＝250,000mm²。これに0.008を掛けると2,000mm²となる。かぶり部分を除かずに求める。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第77条第六号（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_77
+            supports:
+              - statement
+              - explanation
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P12（問題コード 23121）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: column-min-side
+        number: 95
+        type: rule
+        tier: 1
+        principle: 柱の小径と支点間距離
+        question:
+          prompt: 構造耐力上主要なRC柱で支点間距離は6,000mm。施行令第77条第五号のただし書を使わず、小径を支点間距離の1/15以上とする。長方形断面が350mm×600mmのときの判定について、正しい結論はどちらか。
+          choices:
+            A: 小径の条件を満たす
+            B: 小径の条件を満たさない
+          correct: B
+        conclusion: 小径の条件を満たさない。
+        reason: 必要な小径は6,000÷15＝400mm。短い辺の350mmと比較するため、長辺が600mmあっても足りない。
+        conditions:
+          - 所定の構造計算で安全を確認する場合の例外は適用しない。
+        display_content:
+          rule: 小径の条件を満たさない。
+          applicability:
+            - 所定の構造計算で安全を確認する場合の例外は適用しない。
+          numbers_exceptions:
+            - 必要な小径は6,000÷15＝400mm。短い辺の350mmと比較するため、長辺が600mmあっても足りない。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第77条第五号・ただし書（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_77
+            supports:
+              - statement
+              - explanation
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P14・52（問題コード 05112・25132）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: minimum-stirrup-purpose
+        number: 96
+        type: principle
+        tier: 1
+        principle: 最小あばら筋比の目的
+        question:
+          prompt: RC梁で、計算上のせん断力が小さくても最小あばら筋比を確保する。主に備える損傷について、正しい結論はどちらか。
+          choices:
+            A: 斜めひび割れに伴う急なせん断破壊
+            B: 曲げひび割れ直後の引張主筋の降伏
+          correct: A
+        conclusion: 斜めひび割れに伴う急なせん断破壊。
+        reason: あばら筋は斜めひび割れを横切って力を伝える。曲げひび割れと同時に引張主筋が降伏するのを避けるには最小引張鉄筋量を確認する。
+        conditions:
+          - 通常のRC梁の最小横補強量の目的を扱う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P13・48（問題コード 01121）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: minimum-transverse-ratio
+        number: 97
+        type: rule
+        tier: 1
+        principle: 梁と柱のせん断補強筋比の下限
+        question:
+          prompt: 日本建築学会のRC規準による一般の梁と柱で、あばら筋比と帯筋比をともに0.18％とした。せん断補強筋比の下限に対する判定について、正しい結論はどちらか。
+          choices:
+            A: 梁・柱ともに下限に達する
+            B: 梁・柱ともに下限に達しない
+          correct: B
+        conclusion: 梁・柱ともに下限に達しない。
+        reason: 梁のあばら筋比と柱の帯筋比はいずれも0.2％以上を確保する。0.18％は両方で不足する。
+        conditions:
+          - 一般の梁・柱の最低量を扱う。設計用せん断力によってはさらに多く必要になる。
+        display_content:
+          rule: 梁・柱ともに下限に達しない。
+          applicability:
+            - 一般の梁・柱の最低量を扱う。設計用せん断力によってはさらに多く必要になる。
+          numbers_exceptions:
+            - 梁のあばら筋比と柱の帯筋比はいずれも0.2％以上を確保する。0.18％は両方で不足する。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第77条第四号（柱の帯筋比）（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_77
+            supports:
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P13・49（問題コード 07111）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: two-leg-stirrup
+        number: 98
+        type: principle
+        tier: 2
+        principle: あばら筋比と有効な脚の数
+        question:
+          prompt: 幅400mmのRC梁に、片脚の断面積80mm²のあばら筋を2脚で160mm間隔に配置する。あばら筋比は一組の有効な脚の合計断面積を梁幅と間隔の積で割る。百分率での値について、正しい結論はどちらか。
+          choices:
+            A: 0.125％である
+            B: 0.25％である
+          correct: B
+        conclusion: 0.25％である。
+        reason: 一組は80×2＝160mm²。160÷（400×160）×100＝0.25％となる。片脚で計算すると半分になる。
+        conditions:
+          - せん断に有効な脚が二つある閉鎖形のあばら筋を扱う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P13・49（問題コード 24132）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: boundary-beam-stirrup
+        number: 99
+        type: rule
+        tier: 2
+        principle: 耐震壁の周りの梁のあばら筋
+        question:
+          prompt: 日本建築学会のRC規準により耐震壁の付帯ラーメンを設計する。壁板の配筋が十分な場合に、周囲の梁に確保するあばら筋比の下限について、正しい結論はどちらか。
+          choices:
+            A: 0.2％である
+            B: 0.1％である
+          correct: A
+        conclusion: 0.2％である。
+        reason: 周囲の梁には壁板と一体で力を伝える役割がある。壁板の補強量を理由に梁の最小あばら筋比を半減できない。
+        conditions:
+          - 耐震壁の周囲にあるラーメンの梁を対象とする。
+        display_content:
+          rule: 0.2％である。
+          applicability:
+            - 耐震壁の周囲にあるラーメンの梁を対象とする。
+          numbers_exceptions:
+            - 周囲の梁には壁板と一体で力を伝える役割がある。壁板の補強量を理由に梁の最小あばら筋比を半減できない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P13（問題コード 19114）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: foundation-lap
+        number: 100
+        type: rule
+        tier: 2
+        principle: せいの大きな基礎梁とあばら筋の継手
+        question:
+          prompt: せいの大きいRC基礎梁の途中に水平打継ぎを設け、上下のあばら筋を重ね継手でつなぐ。日本建築学会のRC規準による継手の端部について、正しい結論はどちらか。
+          choices:
+            A: 直線のまま重ねる
+            B: フックを設けて重ねる
+          correct: B
+        conclusion: フックを設けて重ねる。
+        reason: 打継ぎをまたぐあばら筋の定着を確保するため、重ねる端部にフックを設ける。直線の主筋の重ね方をそのまま使わない。
+        conditions:
+          - 水平打継ぎ部のあばら筋を重ね継手とする場合。
+        display_content:
+          rule: フックを設けて重ねる。
+          applicability:
+            - 水平打継ぎ部のあばら筋を重ね継手とする場合。
+          numbers_exceptions:
+            - 打継ぎをまたぐあばら筋の定着を確保するため、重ねる端部にフックを設ける。直線の主筋の重ね方をそのまま使わない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P13（問題コード 07124）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: column-buckling
+        number: 101
+        type: principle
+        tier: 1
+        principle: 帯筋の間隔と柱主筋の座屈
+        question:
+          prompt: RC柱が繰返し曲げを受け、主筋が圧縮側になる。主筋の局部的な座屈を遅らせるために、同径の帯筋の間隔について、正しい結論はどちらか。
+          choices:
+            A: 狭くする方が有利である
+            B: 広くする方が有利である
+          correct: A
+        conclusion: 狭くする方が有利である。
+        reason: 帯筋は主筋の横への移動を抑える。隣り合う支持点の距離が短いほど、圧縮を受ける主筋が横に曲がりにくい。
+        conditions:
+          - 帯筋が主筋を有効に拘束している場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P13・51（問題コード 25123）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: end-hoop-pitch
+        number: 102
+        type: rule
+        tier: 2
+        principle: 柱端と中央の帯筋間隔
+        question:
+          prompt: 小径500mmのRC柱で梁の下面から800mm下の位置を考える。施行令第77条第三号では梁面から柱の小径の2倍以内は100mm、それ以外は150mmが帯筋間隔の上限で、最も細い主筋の径の15倍も超えられない。主筋径がすべて20mmのときの上限について、正しい結論はどちらか。
+          choices:
+            A: 150mmとなる
+            B: 100mmとなる
+          correct: B
+        conclusion: 100mmとなる。
+        reason: 800mmは500×2＝1,000mm以内なので柱端の100mmを使う。主筋径による上限は20×15＝300mmで、100mmの方が小さい。
+        conditions:
+          - 構造耐力上主要な柱で同号を適用する。帯筋径は6mm以上とする。
+        display_content:
+          rule: 100mmとなる。
+          applicability:
+            - 構造耐力上主要な柱で同号を適用する。帯筋径は6mm以上とする。
+          numbers_exceptions:
+            - 800mmは500×2＝1,000mm以内なので柱端の100mmを使う。主筋径による上限は20×15＝300mmで、100mmの方が小さい。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第77条第三号（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_77
+            supports:
+              - statement
+              - explanation
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P14・51（問題コード 23122）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: welded-hoop
+        number: 103
+        type: rule
+        tier: 3
+        principle: 帯筋の端部の溶接
+        question:
+          prompt: RC柱の通常の帯筋で、末端にフックを設ける方法に代えて溶接で閉鎖する。日本建築学会のRC規準で所要の溶接長さと品質を確保した片面溶接の採用について、正しい結論はどちらか。
+          choices:
+            A: 片面溶接を採用できる
+            B: 両面溶接にする必要がある
+          correct: A
+        conclusion: 片面溶接を採用できる。
+        reason: 帯筋同士を所定の長さで片面溶接して閉じる方法がある。端部が開かず、内部を拘束できる継ぎ方とする。
+        conditions:
+          - 高強度せん断補強筋を除く通常の帯筋で、所定の溶接条件を満たす場合。
+        display_content:
+          rule: 片面溶接を採用できる。
+          applicability:
+            - 高強度せん断補強筋を除く通常の帯筋で、所定の溶接条件を満たす場合。
+          numbers_exceptions:
+            - 帯筋同士を所定の長さで片面溶接して閉じる方法がある。端部が開かず、内部を拘束できる継ぎ方とする。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P14・52（問題コード 07112）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: hoop-hook-angle
+        number: 104
+        type: rule
+        tier: 1
+        principle: 独立柱の帯筋の末端フック
+        question:
+          prompt: 壁が取り付かないRC独立柱の隅角部で、一般の帯筋の端を溶接せずにフックで定着する。日本建築学会のRC規準の通常の納まりとして選ぶ角度について、正しい結論はどちらか。
+          choices:
+            A: 135度とする
+            B: 90度とする
+          correct: A
+        conclusion: 135度とする。
+        reason: 隅のかぶりが損傷しても帯筋が開きにくいよう、末端を内部に向けて折り曲げる。独立柱の隅に90度のフックは使わない。
+        conditions:
+          - 135度フックには帯筋径の6倍以上の余長を確保する。
+        display_content:
+          rule: 135度とする。
+          applicability:
+            - 135度フックには帯筋径の6倍以上の余長を確保する。
+          numbers_exceptions:
+            - 隅のかぶりが損傷しても帯筋が開きにくいよう、末端を内部に向けて折り曲げる。独立柱の隅に90度のフックは使わない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P14・52（問題コード 02114）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: circular-transform
+        number: 105
+        type: principle
+        tier: 3
+        principle: 円形柱の等価な正方形断面
+        question:
+          prompt: 主筋が外周に等間隔に並ぶ円形RC柱の曲げ強度を、同じ断面積の正方形柱に置き換えて略算する。主筋の本数と総断面積を保つときの配置について、正しい結論はどちらか。
+          choices:
+            A: 向かい合う二辺に全数を集める
+            B: 四辺の主筋本数をそろえる
+          correct: B
+        conclusion: 四辺の主筋本数をそろえる。
+        reason: 円周に分散した主筋には曲げの中立軸に近いものもある。二辺に集中させると曲げに有効な位置に鉄筋を寄せすぎる。
+        conditions:
+          - 円周上の均等配筋を想定し、各辺に等しく配分できる場合の近似とする。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P21（問題コード 27144）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: column-crack-location
+        number: 106
+        type: principle
+        tier: 1
+        principle: 水平力による柱の曲げひび割れ
+        question:
+          prompt: 水平力で逆対称曲げを受けるRC柱の中央に反曲点がある。軸力と断面が一様なとき、曲げひび割れが生じやすい位置について、正しい結論はどちらか。
+          choices:
+            A: 柱頭・柱脚の引張縁である
+            B: 柱中央の反曲点付近である
+          correct: A
+        conclusion: 柱頭・柱脚の引張縁である。
+        reason: 反曲点では曲げモーメントがゼロになる。曲げの絶対値の大きい端部で引張縁の応力度が大きくなる。
+        conditions:
+          - 軸圧縮を考慮しても端部に引張応力が生じる場合。斜めのせん断ひび割れは対象外とする。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P21・63（問題コード 30111）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: beam-column-joints
+    title: 柱梁接合部
+    principles:
+      - id: joint-hoop-spacing
+        number: 107
+        type: rule
+        tier: 2
+        principle: 接合部の帯筋間隔と隣接柱
+        question:
+          prompt: RC柱梁接合部の帯筋間隔を150mm以下、かつ隣接する柱の帯筋間隔の1.5倍以下とする。上下の柱とも帯筋間隔が80mmのとき、接合部の間隔の上限について、正しい結論はどちらか。
+          choices:
+            A: 150mmである
+            B: 120mmである
+          correct: B
+        conclusion: 120mmである。
+        reason: 隣接柱の間隔からは80×1.5＝120mm。両方の条件を満たすには150mmより厳しい120mmが上限となる。
+        conditions:
+          - 日本建築学会のRC規準による接合部の帯筋間隔を扱う。
+        display_content:
+          rule: 120mmである。
+          applicability:
+            - 日本建築学会のRC規準による接合部の帯筋間隔を扱う。
+          numbers_exceptions:
+            - 隣接柱の間隔からは80×1.5＝120mm。両方の条件を満たすには150mmより厳しい120mmが上限となる。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P14・57（問題コード 24133）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: joint-hoop-ratio
+        number: 108
+        type: rule
+        tier: 2
+        principle: 接合部内の最小帯筋比
+        question:
+          prompt: 日本建築学会のRC規準によって柱梁接合部内に帯筋比0.25％を確保した。せん断補強筋比の最低量について、正しい結論はどちらか。
+          choices:
+            A: 最低量を満たす
+            B: 最低量に達しない
+          correct: A
+        conclusion: 最低量を満たす。
+        reason: 接合部内のせん断補強筋比の下限は0.2％である。0.25％はこれを上回る。
+        conditions:
+          - 補強筋比の検討に限る。帯筋の径と間隔、接合部のせん断耐力は別に確認する。
+        display_content:
+          rule: 最低量を満たす。
+          applicability:
+            - 補強筋比の検討に限る。帯筋の径と間隔、接合部のせん断耐力は別に確認する。
+          numbers_exceptions:
+            - 接合部内のせん断補強筋比の下限は0.2％である。0.25％はこれを上回る。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P15・57（問題コード 01114）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: joint-hoop-capacity
+        number: 109
+        type: principle
+        tier: 1
+        principle: 接合部の帯筋量とせん断強度
+        question:
+          prompt: RC純ラーメンの柱梁接合部で、必要な帯筋量を確保した上で帯筋を増やす。一般的な接合部のせん断設計式で、帯筋増量による許容せん断力とせん断終局耐力の割増しについて、正しい結論はどちらか。
+          choices:
+            A: どちらにも割増しを見込む
+            B: どちらにも割増しを見込まない
+          correct: B
+        conclusion: どちらにも割増しを見込まない。
+        reason: 接合部の式はコンクリートの強度、接合形状、有効幅や柱せいで評価する。梁・柱の横補強筋のような加算項は設けない。
+        conditions:
+          - 必要な帯筋を省けるという意味ではない。通常の接合部の算定式を使う場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P15・16・57（問題コード 21141・01143）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: joint-effective-width
+        number: 110
+        type: principle
+        tier: 2
+        principle: 大梁の幅と接合部の有効幅
+        question:
+          prompt: RC柱の中心に取り付く大梁の幅を広げると、接合部の有効幅が広がった。柱せい、接合形状、材料強度が同じときの接合部のせん断終局耐力について、正しい結論はどちらか。
+          choices:
+            A: 小さくなる
+            B: 大きくなる
+          correct: B
+        conclusion: 大きくなる。
+        reason: 接合部のせん断に有効な面積は有効幅と柱せいの積である。同じ強度でも抵抗できる面積が広がる。
+        conditions:
+          - 有効幅が上限に達しておらず、偏心を生じない場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P16・57（問題コード 04144）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: joint-beam-bar-capacity
+        number: 111
+        type: principle
+        tier: 2
+        principle: 梁主筋量と接合部が負担できる力
+        question:
+          prompt: RC柱梁接合部で、形状、有効幅、柱せいとコンクリート強度を変えず、取り付く梁の主筋量を増した。通常の算定式で求める接合部自体のせん断耐力について、正しい結論はどちらか。
+          choices:
+            A: 変わらない
+            B: 大きくなる
+          correct: A
+        conclusion: 変わらない。
+        reason: 梁の主筋量は梁端から伝わる力に影響する。接合部が抵抗できるせん断力の式には梁主筋量を直接加算しない。
+        conditions:
+          - 接合部の抵抗側の値を比べる。梁降伏時に作用する力は別に求める。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P16・57（問題コード 06143）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: joint-concrete
+        number: 112
+        type: principle
+        tier: 1
+        principle: 接合部のコンクリート強度と終局耐力
+        question:
+          prompt: RC柱梁接合部の形状と寸法を変えず、コンクリートの設計基準強度を高めた。一般に接合部のせん断終局耐力について、正しい結論はどちらか。
+          choices:
+            A: 減少する
+            B: 増加する
+          correct: B
+        conclusion: 増加する。
+        reason: 接合部ではコンクリートが斜め方向の圧縮で力を伝える。有効面積が同じならコンクリートの強度が増すほど負担できる力も増す。
+        conditions:
+          - 使用する強度式が適用できる強度範囲で比較する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P16・57（問題コード 03114）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: joint-input-shear
+        number: 113
+        type: principle
+        tier: 2
+        principle: 梁降伏時に接合部へ入るせん断力
+        question:
+          prompt: RCラーメンで接合部の左右の梁が曲げ降伏する。降伏形式を変えずに両梁の引張主筋量を増やすと、接合部に作用する設計用せん断力について、正しい結論はどちらか。
+          choices:
+            A: 大きくなる
+            B: 小さくなる
+          correct: A
+        conclusion: 大きくなる。
+        reason: 主筋の降伏強度が同じでも断面積が増すと降伏時の引張力は増える。梁端から接合部に伝わる力が増すためである。
+        conditions:
+          - 両案とも引張鉄筋が先に降伏し、架構寸法と材料が同じ場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P16・57（問題コード 01142）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: eccentric-joint
+        number: 114
+        type: principle
+        tier: 1
+        principle: 偏心して取り付く梁とねじり
+        question:
+          prompt: RC造の外周柱の中心から梁の中心線が平面上でずれ、梁から伝わる力の作用線が柱心を通らない。柱梁接合部の設計で、このずれに伴うねじりについて、正しい結論はどちらか。
+          choices:
+            A: 中心接合と同じ扱いにする
+            B: ねじりの影響を考慮する
+          correct: B
+        conclusion: ねじりの影響を考慮する。
+        reason: 力の作用線が回転中心から離れると、力と偏心距離の積に相当するモーメントが生じる。中心接合の検討ではこれが抜ける。
+        conditions:
+          - 偏心の影響が無視できない接合部を扱う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P16（問題コード 19124）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: joint-seismic-check
+        number: 115
+        type: rule
+        tier: 3
+        principle: 接合部の大地震時と中地震時の検討
+        question:
+          prompt: 日本建築学会のRC規準に従い、柱梁接合部のせん断終局強度に基づく大地震時の安全性の短期設計を行い、条件を満たした。同規準で中地震時の損傷制御のための接合部の短期せん断設計について、正しい結論はどちらか。
+          choices:
+            A: 省略できる
+            B: 別途実施が必要である
+          correct: A
+        conclusion: 省略できる。
+        reason: 大地震時に接合部のせん断破壊を防ぐ設計を行った場合は、中地震時の損傷もある程度制御できるため、重ねて行う検討を省略できる。
+        conditions:
+          - 同規準の接合部のせん断設計についての扱いで、建物全体の中地震時の検討は対象外である。
+        display_content:
+          rule: 省略できる。
+          applicability:
+            - 同規準の接合部のせん断設計についての扱いで、建物全体の中地震時の検討は対象外である。
+          numbers_exceptions:
+            - 大地震時に接合部のせん断破壊を防ぐ設計を行った場合は、中地震時の損傷もある程度制御できるため、重ねて行う検討を省略できる。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P16（問題コード 07134）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: wall-design
+    title: 耐力壁の壁板と側柱
+    principles:
+      - id: wall-construction
+        number: 116
+        type: principle
+        tier: 1
+        principle: 耐力壁の厚さと施工性
+        question:
+          prompt: RC耐力壁の壁厚120mmで仕様上の最低厚さと必要耐力を満たしたが、配筋が密でコンクリートの充塡が難しい。面外方向の安定性にも余裕を持たせる案について、正しい結論はどちらか。
+          choices:
+            A: 壁厚を増やす
+            B: 壁厚を減らす
+          correct: A
+        conclusion: 壁厚を増やす。
+        reason: 壁を厚くすると鉄筋間にコンクリートを通す空間を確保しやすい。同じ高さに対して壁が厚くなれば面外にもたわみにくい。
+        conditions:
+          - 施行令第78条の2第1項第一号の最低厚さに加え、施工性と安定性を検討する。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第78条の2第1項第一号（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_78_2
+            supports:
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P18・59（問題コード 18121・24123）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: wall-height-thickness
+        number: 117
+        type: rule
+        tier: 2
+        principle: 耐力壁の高さから決まる厚さ
+        question:
+          prompt: 階高4,200mmのRC耐力壁を計画する。施行令の最低厚さ120mmに加えて、設計条件として階高の1/30以上を確保する。両方を満たす壁厚の下限について、正しい結論はどちらか。
+          choices:
+            A: 120mmである
+            B: 140mmである
+          correct: B
+        conclusion: 140mmである。
+        reason: 4,200÷30＝140mm。二つの下限のうち大きい140mmで決まる。
+        conditions:
+          - 施行令第78条の2第1項第一号の数値は120mm。階高による条件はこの設計で別に課したものとする。
+        display_content:
+          rule: 140mmである。
+          applicability:
+            - 施行令第78条の2第1項第一号の数値は120mm。階高による条件はこの設計で別に課したものとする。
+          numbers_exceptions:
+            - 4,200÷30＝140mm。二つの下限のうち大きい140mmで決まる。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第78条の2第1項第一号（法令の最低厚さ）（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_78_2
+            supports:
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P18（問題コード 05111）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: wall-crack-control
+        number: 118
+        type: principle
+        tier: 1
+        principle: 壁筋の間隔とひび割れの分散
+        question:
+          prompt: RC耐力壁の乾燥収縮に伴うひび割れを分散させたい。同じ壁筋比を保ち、付着と施工に支障がない範囲で有利な配筋について、正しい結論はどちらか。
+          choices:
+            A: 太い鉄筋を広い間隔で配る
+            B: 細い鉄筋を狭い間隔で配る
+          correct: B
+        conclusion: 細い鉄筋を狭い間隔で配る。
+        reason: 壁筋を細かく分散すると、コンクリートと鉄筋が力を伝え合う箇所が増える。一つのひび割れに開きが集中しにくい。
+        conditions:
+          - 同じ壁厚と拘束条件で、ひび割れの幅や進展を抑える目的を扱う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P18・59（問題コード 03113）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: single-wall-spacing
+        number: 119
+        type: rule
+        tier: 1
+        principle: 階数と耐力壁の単配筋の間隔
+        question:
+          prompt: 2階建てRC造で耐力壁に径10mmの鉄筋を縦横とも単配筋とする。施行令第78条の2第1項第三号を適用するときの間隔の上限について、正しい結論はどちらか。
+          choices:
+            A: 350mmである
+            B: 300mmである
+          correct: B
+        conclusion: 300mmである。
+        reason: 単配筋の通常の上限は30cmである。35cmまで広げられるのは平家建ての場合で、2階建ては該当しない。
+        conditions:
+          - 径9mm以上の単配筋を縦横に配置する。複配筋の上限は適用しない。
+        display_content:
+          rule: 300mmである。
+          applicability:
+            - 径9mm以上の単配筋を縦横に配置する。複配筋の上限は適用しない。
+          numbers_exceptions:
+            - 単配筋の通常の上限は30cmである。35cmまで広げられるのは平家建ての場合で、2階建ては該当しない。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第78条の2第1項第三号（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_78_2
+            supports:
+              - statement
+              - explanation
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P18・59（問題コード 23123）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: wall-ratio-directions
+        number: 120
+        type: rule
+        tier: 1
+        principle: 壁板の縦横の補強筋比
+        question:
+          prompt: 日本建築学会のRC規準で耐震壁の壁板のせん断補強筋比を縦横それぞれ0.25％以上とする。縦0.20％、横0.30％の壁板の判定について、正しい結論はどちらか。
+          choices:
+            A: 縦方向の補強が不足する
+            B: 縦横とも補強が足りる
+          correct: A
+        conclusion: 縦方向の補強が不足する。
+        reason: 二方向を平均すれば0.25％だが、方向ごとに判定する。横の余裕を縦の不足分に振り替えることはできない。
+        conditions:
+          - 壁板について直交する各方向の最小量を照合する。
+        display_content:
+          rule: 縦方向の補強が不足する。
+          applicability:
+            - 壁板について直交する各方向の最小量を照合する。
+          numbers_exceptions:
+            - 二方向を平均すれば0.25％だが、方向ごとに判定する。横の余裕を縦の不足分に振り替えることはできない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P18（問題コード 19111）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: wall-shear-stiffness
+        number: 121
+        type: principle
+        tier: 1
+        principle: 壁厚と面内せん断剛性
+        question:
+          prompt: 無開口のRC耐力壁の壁厚を150mmから180mmに増やす。ひび割れ前の壁板の面内せん断剛性は壁厚に比例するとして、変更後の剛性について、正しい結論はどちらか。
+          choices:
+            A: 元の約1.7倍である
+            B: 元の1.2倍である
+          correct: B
+        conclusion: 元の1.2倍である。
+        reason: せん断を受ける面積は厚さに比例するので、180÷150＝1.2倍になる。厚さの3乗を使う面外曲げとは異なる。
+        conditions:
+          - 壁の高さ・長さ・せん断弾性係数を一定とする。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P18（問題コード 25112）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: wall-long-shear
+        number: 122
+        type: principle
+        tier: 2
+        principle: 耐力壁の長期許容せん断力と横筋
+        question:
+          prompt: 日本建築学会のRC規準で無開口耐力壁の長期許容せん断力を求める。壁厚と長さ、コンクリートを変えず横筋を増やした場合の算定値について、正しい結論はどちらか。
+          choices:
+            A: 変わらない
+            B: 大きくなる
+          correct: A
+        conclusion: 変わらない。
+        reason: 長期は壁厚、柱を含めた壁の全長、コンクリートの長期許容せん断応力度の積で求める。横筋の引張抵抗を加算しない。
+        conditions:
+          - 長期の許容値を扱う。ひび割れ後の短期の抵抗機構とは区別する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P18・60（問題コード 05133）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: wall-strength
+        number: 123
+        type: principle
+        tier: 1
+        principle: 耐力壁のせん断終局耐力と圧縮強度
+        question:
+          prompt: RC耐力壁の壁板で斜め圧縮による抵抗を大きくしたい。形状、配筋と軸力が同じとき、壁のせん断終局耐力を増やすのに有利な変更について、正しい結論はどちらか。
+          choices:
+            A: コンクリートの圧縮強度を上げる
+            B: コンクリートの圧縮強度を下げる
+          correct: A
+        conclusion: コンクリートの圧縮強度を上げる。
+        reason: 地震時のせん断力の一部を壁板の斜め圧縮で伝える。圧縮強度が高いとその経路でより大きい力を受けられる。
+        conditions:
+          - 壁のせん断終局耐力を比べる。基礎の浮上りなどで決まる建物全体の耐力とは異なる。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P19（問題コード 26113）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: wall-boundary-steel
+        number: 124
+        type: principle
+        tier: 3
+        principle: 引張側柱の主筋と壁のせん断終局耐力
+        question:
+          prompt: 両側に柱のあるRC耐力壁で、引張側柱の主筋を等価な引張鉄筋比に算入するせん断終局強度式を用いる。壁筋比、形状、材料強度、軸応力度が同じで引張側柱の主筋を増やしたときの算定値について、正しい結論はどちらか。
+          choices:
+            A: 変わらない
+            B: 大きくなる
+          correct: B
+        conclusion: 大きくなる。
+        reason: 壁板の配筋が同じでも、引張側柱の主筋を増やすと等価な引張鉄筋比が上がる。この比に応じてせん断耐力が増す。
+        conditions:
+          - 等価な引張鉄筋比の効果がある範囲の終局強度式に限る。
+        sources:
+          - kind: government_research
+            title: 建築研究所 建築研究資料第175号 第7章 耐力壁部材
+            locator: 7.5.6 せん断終局強度（等価引張鉄筋比）
+            url: https://www.kenken.go.jp/japanese/contents/publications/data/175/8.pdf#page=46
+            supports:
+              - explanation
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P19（問題コード 06144）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: wall-short-shear
+        number: 125
+        type: principle
+        tier: 2
+        principle: 壁板と両側柱の短期の負担
+        question:
+          prompt: RC耐力壁で、壁板にせん断ひび割れが全面に生じた状態を考える。壁板の許容せん断力は500kN、左右の側柱は各80kNである。壁板と両側柱の負担分を加える方式による短期許容せん断力について、正しい結論はどちらか。
+          choices:
+            A: 580kNとなる
+            B: 660kNとなる
+          correct: B
+        conclusion: 660kNとなる。
+        reason: 左右の側柱はともに抵抗するので、500＋80＋80＝660kN。片方で計算すると他方の負担を落とす。
+        conditions:
+          - 両側柱が有効で、壁板と両側柱の和による値を求める場合に限る。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P19・60（問題コード 04134）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: opening-stiffness
+        number: 126
+        type: principle
+        tier: 1
+        principle: 壁の開口と剛性の評価
+        question:
+          prompt: 一枚の耐力壁として扱えるRC壁に窓を設け、開口に応じて許容せん断力を低減した。地震時の水平力分配に使うせん断剛性について、正しい結論はどちらか。
+          choices:
+            A: 開口の大きさに応じて低減する
+            B: 無開口の壁と同じ値を用いる
+          correct: A
+        conclusion: 開口の大きさに応じて低減する。
+        reason: 窓の部分にはせん断力を伝える壁板がない。同じ力でも変形が増えるので、耐力の低減に加えて剛性の低下も見込む。
+        conditions:
+          - 開口の影響が無視できない壁で、剛性と耐力はそれぞれに対応する方法で評価する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P19（問題コード 30131）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: foundation-uplift
+        number: 127
+        type: principle
+        tier: 1
+        principle: 耐力壁の基礎の浮上り
+        question:
+          prompt: RC連層耐力壁で、壁板のせん断破壊や曲げ降伏より先に引張側の基礎が浮き上がり、壁全体が回転し始める。保有水平耐力の算定について、正しい結論はどちらか。
+          choices:
+            A: 基礎の浮上りによる耐力の制約を考慮する
+            B: 壁本体の曲げ・せん断耐力で決める
+          correct: A
+        conclusion: 基礎の浮上りによる耐力の制約を考慮する。
+        reason: 転倒モーメントに基礎が抵抗できなければ、壁本体が強くてもそれ以上の水平力を負担できない場合がある。
+        conditions:
+          - 基礎の引抜き抵抗や地盤の支持力が制約となる場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P19（問題コード 06251）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: opening-min-bar
+        number: 128
+        type: rule
+        tier: 2
+        principle: 耐力壁の開口周囲の補強筋径
+        question:
+          prompt: RC耐力壁の窓周りに補強筋を配置する。施行令第78条の2第1項第二号を適用する場合、開口部の周囲の補強筋径の下限について、正しい結論はどちらか。
+          choices:
+            A: 12mmである
+            B: 9mmである
+          correct: A
+        conclusion: 12mmである。
+        reason: 開口の周囲には径12mm以上の補強筋が必要である。径9mmは壁板の縦横筋に関する第三号の基準である。
+        conditions:
+          - 開口周囲の仕様規定を扱う。必要な断面積も別途確保する。
+        display_content:
+          rule: 12mmである。
+          applicability:
+            - 開口周囲の仕様規定を扱う。必要な断面積も別途確保する。
+          numbers_exceptions:
+            - 開口の周囲には径12mm以上の補強筋が必要である。径9mmは壁板の縦横筋に関する第三号の基準である。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第78条の2第1項第二号・第三号（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_78_2
+            supports:
+              - statement
+              - explanation
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P20（問題コード 23124）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: opening-steel-share
+        number: 129
+        type: principle
+        tier: 3
+        principle: 開口補強に有効な壁筋
+        question:
+          prompt: RC耐力壁の窓の上下と左右に、開口周りの引張力を伝えられる壁筋が十分に定着されている。追加する開口補強筋の必要量を計算するとき、この縦横筋の負担について、正しい結論はどちらか。
+          choices:
+            A: 有効な分も算入できない
+            B: 有効な分を算入できる
+          correct: B
+        conclusion: 有効な分を算入できる。
+        reason: 開口を迂回する力は適切な位置にある壁筋でも伝達できる。必要量から既に負担できる分を差し引いて追加量を求める。
+        conditions:
+          - 有効性を確認した鉄筋に限る。開口周囲に必要な補強筋の仕様も満たす。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P20・61（問題コード 06134）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: core-long-span
+        number: 130
+        type: principle
+        tier: 1
+        principle: RCコアと外周鉄骨の大スパン化
+        question:
+          prompt: 階段室周りのRC連層壁を主な耐震要素とし、外周は鉄骨造とする。居室の中間柱を減らし大スパン化する際に、コアと外周柱を支点に床の鉛直荷重を支える計画について、正しい結論はどちらか。
+          choices:
+            A: 外周柱は水平力用とし床をコアから張り出す
+            B: 鉄骨梁でコアと外周の間を架け渡す
+          correct: B
+        conclusion: 鉄骨梁でコアと外周の間を架け渡す。
+        reason: 水平力を主にコアが受け持つことで、外周の鉄骨骨組を主に鉛直荷重に合わせて計画できる。鉄骨梁を両側で支えれば中間柱を減らせる。
+        conditions:
+          - コアと外周を支点とする混合構造で、床からコアへの水平力の伝達も確保する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P20（問題コード 29234・05234）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: wall-column-confinement
+        number: 131
+        type: principle
+        tier: 1
+        principle: 曲げ降伏する壁の側柱の拘束
+        question:
+          prompt: 両側柱付きRC耐力壁が曲げ降伏した後、圧縮側柱の損傷を遅らせて靱性を高めたい。側柱の帯筋について、正しい結論はどちらか。
+          choices:
+            A: 帯筋を密にする
+            B: 帯筋を粗くする
+          correct: A
+        conclusion: 帯筋を密にする。
+        reason: 壁が曲がると端の柱に大きな圧縮力が集まる。帯筋で内部のコンクリートを拘束し、主筋の座屈を抑えると耐力が落ちにくい。
+        conditions:
+          - 曲げ降伏が先行し、側柱の端部の圧縮変形が問題になる場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P20・61（問題コード 29124）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: wall-boundary-ductility
+        number: 132
+        type: principle
+        tier: 1
+        principle: 壁端の側柱と塑性変形能力
+        question:
+          prompt: RC耐力壁が曲げ降伏したときの平均せん断応力度は等しい。壁板の両端に十分に拘束された側柱がある壁と、側柱がない壁で、一般に塑性変形能力が高い方について、正しい結論はどちらか。
+          choices:
+            A: 両端に側柱がない壁である
+            B: 両端に側柱がある壁である
+          correct: B
+        conclusion: 両端に側柱がある壁である。
+        reason: 側柱は壁板がひび割れ後に広がるのを拘束し、壁端に集中する圧縮力も受け持つ。大きな変形まで耐力を保ちやすい。
+        conditions:
+          - 壁板の材料と配筋条件などをそろえて、側柱の有無による傾向を比べる。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P20・61（問題コード 02144）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: wing-wall
+        number: 133
+        type: rule
+        tier: 3
+        principle: そで壁を柱と一体の耐震要素に含める条件
+        question:
+          prompt: RC柱と一体で働くそで壁を、厚さ150mm以上、複配筋、せん断補強筋比0.4％以上の条件で評価する。厚さ160mm、複配筋、補強筋比0.35％の壁の判定について、正しい結論はどちらか。
+          choices:
+            A: 三つの条件をすべて満たす
+            B: 補強筋比の条件を満たさない
+          correct: B
+        conclusion: 補強筋比の条件を満たさない。
+        reason: 厚さと配筋形式を満たしても、0.35％は0.4％に届かない。厚さの余裕で補強筋比の不足を補う判定はしない。
+        conditions:
+          - 指定した条件で柱とともに有効な構造部材に含める場合を扱う。
+        display_content:
+          rule: 補強筋比の条件を満たさない。
+          applicability:
+            - 指定した条件で柱とともに有効な構造部材に含める場合を扱う。
+          numbers_exceptions:
+            - 厚さと配筋形式を満たしても、0.35％は0.4％に届かない。厚さの余裕で補強筋比の不足を補う判定はしない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P21（問題コード 21122）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: discontinuous-wall
+        number: 134
+        type: principle
+        tier: 2
+        principle: 連続しない耐力壁と荷重経路
+        question:
+          prompt: 低層のRC建物で、上階の壁の直下に壁がない。壁から梁・柱を経て基礎まで力を伝えられることを構造計算で確認した。この壁の耐震上の評価について、正しい結論はどちらか。
+          choices:
+            A: 基礎まで直下に壁が必要である
+            B: 耐力壁として評価できる場合がある
+          correct: B
+        conclusion: 耐力壁として評価できる場合がある。
+        reason: 壁が途切れる位置で力を受ける部材があり、その先の伝達経路と安全性も確かめられれば、壁の抵抗を評価できる。
+        conditions:
+          - 低層建物で壁の配置と応力の流れを考慮し、関係する部材の検討を行った場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P21（問題コード 26253）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: cover-and-splices
+    title: かぶりと継手
+    principles:
+      - id: cover-durability
+        number: 135
+        type: principle
+        tier: 1
+        principle: かぶり厚さと耐久性
+        question:
+          prompt: 中性化に伴う鉄筋腐食を遅らせたい。RC外壁で仕上げ・環境とコンクリートの品質が同じなら、鉄筋位置までのかぶり厚さについて、正しい結論はどちらか。
+          choices:
+            A: 大きい方が有利である
+            B: 小さい方が有利である
+          correct: A
+        conclusion: 大きい方が有利である。
+        reason: 中性化は表面から内部へ進む。表面から鉄筋までの距離が長いほど、同じ速度で進んでも到達までの時間を確保できる。
+        conditions:
+          - ひび割れや施工の影響が同等な場合。コンクリート自体の緻密さを高める方法もある。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P21・64（問題コード 30304）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: cover-fire
+        number: 136
+        type: principle
+        tier: 1
+        principle: かぶりと耐火性
+        question:
+          prompt: RC梁のかぶりを計画するとき、付着と耐久性の検討に加えて、火災時の鉄筋温度の上昇を遅らせる働きについて、正しい結論はどちらか。
+          choices:
+            A: 耐火性の検討から除外する
+            B: 耐火性の検討でも考慮する
+          correct: B
+        conclusion: 耐火性の検討でも考慮する。
+        reason: 加熱面から鉄筋までのコンクリートが熱の伝わりを遅らせる。鉄筋の強度低下を抑える点でも厚さに意味がある。
+        conditions:
+          - 部材に必要な耐火性能は断面や加熱条件と合わせて確認する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P21（問題コード 27123）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: coupler-cover
+        number: 137
+        type: principle
+        tier: 1
+        principle: 機械式継手部分でのかぶりの測り方
+        question:
+          prompt: RC柱の主筋を太い機械式継手でつなぎ、その外側に沿わせた帯筋がコンクリート表面に最も近い。継手部のかぶり厚さを測る際の起点について、正しい結論はどちらか。
+          choices:
+            A: 帯筋の外面とする
+            B: 継手金物の外面とする
+          correct: A
+        conclusion: 帯筋の外面とする。
+        reason: 最も外側の鋼材から表面までの距離を確保する。継手金物から測ると、その外にある帯筋の分だけかぶりを大きく見積もる。
+        conditions:
+          - 帯筋が継手より外へ張り出している位置を扱う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P21（問題コード 30234）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: thick-bar-splice
+        number: 138
+        type: rule
+        tier: 1
+        principle: 太径異形鉄筋の重ね継手
+        question:
+          prompt: 日本建築学会のRC規準でD35の主筋を継ぐ。太径鉄筋の付着割裂に配慮した継手の原則について、正しい結論はどちらか。
+          choices:
+            A: 重ね継手を避ける
+            B: 重ね継手を優先する
+          correct: A
+        conclusion: 重ね継手を避ける。
+        reason: 径が大きいと伝える引張力の増加に対して付着面の増加が小さく、周囲が割裂しやすい。D35以上では原則として重ね継手を用いない。
+        conditions:
+          - 通常の配筋で、個別に性能を確認する特別な扱いを用いない。
+        display_content:
+          rule: 重ね継手を避ける。
+          applicability:
+            - 通常の配筋で、個別に性能を確認する特別な扱いを用いない。
+          numbers_exceptions:
+            - 径が大きいと伝える引張力の増加に対して付着面の増加が小さく、周囲が割裂しやすい。D35以上では原則として重ね継手を用いない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P22（問題コード 19113）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: lap-minimum
+        number: 139
+        type: principle
+        tier: 1
+        principle: 重ね継手長さの判定方向
+        question:
+          prompt: RC梁の主筋で、鉄筋の種類とコンクリート強度から重ね継手の所定長さを800mmと求めた。重ねによる付着力の伝達を確保するため、長さの判定について、正しい結論はどちらか。
+          choices:
+            A: 800mm以上を確保する
+            B: 800mm以下に抑える
+          correct: A
+        conclusion: 800mm以上を確保する。
+        reason: 鉄筋からコンクリートを介してもう一方の鉄筋に力を移すには、付着に必要な区間が要る。所定長さは下限を示す。
+        conditions:
+          - 重ね継手を使用できる径・位置で、その必要長さを検討する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P22（問題コード 25121）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: staggered-laps
+        number: 140
+        type: principle
+        tier: 2
+        principle: 重ね継手の集中を避ける配筋
+        question:
+          prompt: RC大梁の下端筋に長さ900mmの重ね継手を設ける。隣り合う継手位置を重ね長さの半分程度ずらす納まりを採用する場合、始点のずれについて、正しい結論はどちらか。
+          choices:
+            A: 約900mmとする
+            B: 約450mmとする
+          correct: B
+        conclusion: 約450mmとする。
+        reason: 重ねる区間の長さは900mmのまま、隣の継手の始点を900÷2＝450mm移す。必要な重ね長さと、位置のずれは別の寸法である。
+        conditions:
+          - 半分程度ずらして継手の集中を避ける場合で、ほかの配置方法を排除しない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P22・82（問題コード 07122）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: splice-hinge
+        number: 141
+        type: principle
+        tier: 1
+        principle: ガス圧接継手と梁端の降伏域
+        question:
+          prompt: 地震時にRC大梁端の柱面から梁せい分の範囲で塑性ヒンジを想定する。上端筋の通常のガス圧接継手の位置について、正しい結論はどちらか。
+          choices:
+            A: 柱面から梁せいの半分の位置を選ぶ
+            B: 降伏域の外の応力が小さい位置を選ぶ
+          correct: B
+        conclusion: 降伏域の外の応力が小さい位置を選ぶ。
+        reason: 柱面から梁せいの半分では、想定した降伏域に入る。繰返し大きなひずみが生じる場所を避けて継手を設ける。
+        conditions:
+          - 通常の継手位置の選定で、降伏域での性能を別途確認する特例を使わない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P22・83（問題コード 07121）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: splice-strength
+        number: 142
+        type: principle
+        tier: 1
+        principle: 継手に必要な強度と存在応力
+        question:
+          prompt: RC主筋のガス圧接継手を、設計上の応力が小さい位置に設ける。継手に求める力の伝達性能の基準について、正しい結論はどちらか。
+          choices:
+            A: 母材の引張強さに対応する力を伝える
+            B: その位置の設計引張力までを伝える
+          correct: A
+        conclusion: 母材の引張強さに対応する力を伝える。
+        reason: 設計時にその位置で見込んだ力が小さくても、荷重条件や応力分布は変化する。継手が弱点にならないよう母材の強度を伝えられるものとする。
+        conditions:
+          - 通常の主筋のガス圧接継手の強度を扱う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P22（問題コード 02112）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: class-a-splice
+        number: 143
+        type: principle
+        tier: 3
+        principle: 降伏域におけるA級継手の靱性
+        question:
+          prompt: 主筋の降伏が予想されるRC材端で、使用条件を満たすA級の機械式継手を採用する。母材とほぼ同じ強度と剛性がある場合の変形性能について、正しい結論はどちらか。
+          choices:
+            A: 母材より靱性が低い可能性を考慮する
+            B: 母材と同じ靱性があるとみなす
+          correct: A
+        conclusion: 母材より靱性が低い可能性を考慮する。
+        reason: A級でほぼ母材並みとするのは強度と剛性である。靱性までほぼ母材並みのSA級と同じ判断はできない。
+        conditions:
+          - 継手の適用範囲と位置の条件を満たした上で、降伏後の変形性能を検討する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P23（問題コード 28232）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: bar-development
+    title: 梁主筋の定着とフック
+    principles:
+      - id: exterior-development
+        number: 144
+        type: principle
+        tier: 2
+        principle: 外柱への水平投影長さ
+        question:
+          prompt: RC外柱に梁主筋を折り曲げて定着する。水平投影長さを柱せいの0.75倍以上とする条件で、柱せい800mm、折曲げ後の鉛直部250mmのとき、必要な水平投影長さの下限について、正しい結論はどちらか。
+          choices:
+            A: 600mmである
+            B: 350mmである
+          correct: A
+        conclusion: 600mmである。
+        reason: 800×0.75＝600mm。鉛直部は水平に投影しても長さが増えないため、250mmを差し引けない。
+        conditions:
+          - 外周部の柱梁接合部で指定した投影長さの条件を扱う。必要定着長さと余長も別に確認する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P21（問題コード 20141）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: bottom-hook-direction
+        number: 145
+        type: rule
+        tier: 1
+        principle: 外柱に定着する梁下端筋の向き
+        question:
+          prompt: 中間階のRC外柱で大梁が終わる。通常の折曲げ定着により下端筋を接合部の内部へ納める場合、下端筋を曲げる向きについて、正しい結論はどちらか。
+          choices:
+            A: 下向きに曲げる
+            B: 上向きに曲げる
+          correct: B
+        conclusion: 上向きに曲げる。
+        reason: 上向きにすると梁下端から接合部の内部に折曲げ部分を納められる。接合部内で力を伝える経路を確保する。
+        conditions:
+          - 外柱の接合部で、通常の梁下端筋を折り曲げて定着する場合。
+        display_content:
+          rule: 上向きに曲げる。
+          applicability:
+            - 外柱の接合部で、通常の梁下端筋を折り曲げて定着する場合。
+          numbers_exceptions:
+            - 上向きにすると梁下端から接合部の内部に折曲げ部分を納められる。接合部内で力を伝える経路を確保する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P21（問題コード 01141）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: development-concrete
+        number: 146
+        type: principle
+        tier: 1
+        principle: 柱のコンクリート強度と梁主筋の定着
+        question:
+          prompt: 同じ径と鋼種の梁主筋をRC柱に定着する。柱のコンクリートの設計基準強度を高め、付着に使える応力度が大きくなった。付着で決まる必要定着長さについて、正しい結論はどちらか。
+          choices:
+            A: 短くなる
+            B: 長くなる
+          correct: A
+        conclusion: 短くなる。
+        reason: 伝える鉄筋の引張力が等しければ、単位長さで伝えられる力が大きいほど短い区間で力を移せる。
+        conditions:
+          - 付着が支配し、別の最小長さや投影長さの制約で決まらない場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P22（問題コード 20145・05121）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: through-bar-depth
+        number: 147
+        type: principle
+        tier: 2
+        principle: 通し配筋と柱せいの確保
+        question:
+          prompt: RC中柱を貫通する大梁主筋が、地震時に柱の両面で引張降伏と圧縮降伏を起こす。主筋を同径で高強度に替えるとき、付着による力の伝達に有利な変更について、正しい結論はどちらか。
+          choices:
+            A: 梁方向の柱せいを大きくする
+            B: 梁方向の柱せいを小さくする
+          correct: A
+        conclusion: 梁方向の柱せいを大きくする。
+        reason: 高強度になると接合部の両側で生じる主筋の力の差が大きくなる。柱せいを大きくすれば力を移す距離が延び、必要な付着応力度を抑えられる。
+        conditions:
+          - 両側に曲げヒンジを想定する通し配筋で、鉄筋径とコンクリート強度は変えない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P22（問題コード 20142）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: hook-tail
+        number: 148
+        type: rule
+        tier: 1
+        principle: 標準フックの角度と余長
+        question:
+          prompt: JASS 5の標準フックを同じ径の異形鉄筋に設ける。折曲げ角度を180度から90度に替えたとき、折曲げた先に必要な直線部分の余長について、正しい結論はどちらか。
+          choices:
+            A: 短くなる
+            B: 長くなる
+          correct: B
+        conclusion: 長くなる。
+        reason: 折曲げ角度が小さい標準フックほど長い余長を確保する。曲げた先の直線部と定着のための投影長さは別に確認する。
+        conditions:
+          - 引張鉄筋の標準フックについて、径、鋼種と適用条件をそろえて比較する。
+        display_content:
+          rule: 長くなる。
+          applicability:
+            - 引張鉄筋の標準フックについて、径、鋼種と適用条件をそろえて比較する。
+          numbers_exceptions:
+            - 折曲げ角度が小さい標準フックほど長い余長を確保する。曲げた先の直線部と定着のための投影長さは別に確認する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P23・77（問題コード 30122）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: hook-development
+        number: 149
+        type: rule
+        tier: 2
+        principle: フック付き定着の必要長さ
+        question:
+          prompt: JASS 5に従ってRC部材の引張異形鉄筋を定着する。90度と180度の標準フックで、それぞれ所定の余長を確保した。同じ鉄筋・コンクリートの場合、フック付き定着の必要長さについて、正しい結論はどちらか。
+          choices:
+            A: 角度による差はない
+            B: 180度の方が短くなる
+          correct: A
+        conclusion: 角度による差はない。
+        reason: 折曲げ角度で異なるのはフック先の必要余長である。標準フックの条件を満たした後、角度を理由に定着長さをさらに短くはしない。
+        conditions:
+          - フック付き定着として必要な長さを比べる。曲げを含む鉄筋の加工全長とは異なる。
+        display_content:
+          rule: 角度による差はない。
+          applicability:
+            - フック付き定着として必要な長さを比べる。曲げを含む鉄筋の加工全長とは異なる。
+          numbers_exceptions:
+            - 折曲げ角度で異なるのはフック先の必要余長である。標準フックの条件を満たした後、角度を理由に定着長さをさらに短くはしない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P23・77（問題コード 05122）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: u-shaped-bars
+        number: 150
+        type: rule
+        tier: 3
+        principle: 中間階のU字形折曲げ定着
+        question:
+          prompt: 最上階を除くRC梁で上端筋と下端筋を外柱内で連続させ、U字形に定着する。JASS 5で90度フックの折曲げ定着に準じて水平部分の長さを決めるときの扱いについて、正しい結論はどちらか。
+          choices:
+            A: 90度フックと同じ長さを確保する
+            B: 90度フックの半分の長さを確保する
+          correct: A
+        conclusion: 90度フックと同じ長さを確保する。
+        reason: 上下の主筋が連続していても、柱内でそれぞれの力を伝える距離が要る。二つの水平部分で必要長さを半分ずつ分け合う扱いはしない。
+        conditions:
+          - 最上階以外で、90度の折曲げ定着を準用できるU字形の納まりを扱う。
+        display_content:
+          rule: 90度フックと同じ長さを確保する。
+          applicability:
+            - 最上階以外で、90度の折曲げ定着を準用できるU字形の納まりを扱う。
+          numbers_exceptions:
+            - 上下の主筋が連続していても、柱内でそれぞれの力を伝える距離が要る。二つの水平部分で必要長さを半分ずつ分け合う扱いはしない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P23（問題コード 05124）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: core-anchorage
+        number: 151
+        type: principle
+        tier: 2
+        principle: 横補強筋で囲まれたコアへの定着
+        question:
+          prompt: 同じ引張鉄筋をRC柱の帯筋で拘束されたコア内に定着する案と、横拘束のない部分に定着する案を比べる。拘束の有無で付着割裂に対する割増しが変わるとき、必要定着長さが短い方について、正しい結論はどちらか。
+          choices:
+            A: 横拘束のない部分の案である
+            B: 拘束されたコア内の案である
+          correct: B
+        conclusion: 拘束されたコア内の案である。
+        reason: 横補強筋は鉄筋の節がコンクリートを押し広げて起こす割裂を抑える。拘束がない場合に必要な長さの割増しを、コア内では省ける。
+        conditions:
+          - 鉄筋の引張力、径、コンクリートの強度が同じで、付着の条件が長さを決める場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P23・77（問題コード 05123）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: crack-patterns
+    title: ひび割れの位置と向き
+    principles:
+      - id: shear-crack-wall
+        number: 152
+        type: principle
+        tier: 1
+        principle: 水平力を受ける壁の斜めひび割れ
+        question:
+          prompt: 正面から見てRC壁の下辺を固定し、上辺を右にずらす。左下から右上の対角線が伸びるとき、壁中央のせん断ひび割れが走る向きについて、正しい結論はどちらか。
+          choices:
+            A: 左上と右下を結ぶ向きである
+            B: 左下と右上を結ぶ向きである
+          correct: A
+        conclusion: 左上と右下を結ぶ向きである。
+        reason: 引張りで開くひび割れは、引張りの向きにほぼ直交する。伸びる対角線に沿うのは引張応力の向きである。
+        conditions:
+          - 開口のない壁板に一方向のせん断変形が生じる場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P67（問題コード 22121）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: beam-gravity-crack
+        number: 153
+        type: principle
+        tier: 1
+        principle: 鉛直荷重による梁中央の曲げひび割れ
+        question:
+          prompt: RC梁の両端を固定し、全長に下向きの等分布荷重を作用させる。梁が中央で下にたわむとき、スパン中央の曲げひび割れの始点について、正しい結論はどちらか。
+          choices:
+            A: 梁の上縁から始まる
+            B: 梁の下縁から始まる
+          correct: B
+        conclusion: 梁の下縁から始まる。
+        reason: スパン中央は下側が伸びる正曲げになる。上側に引張りが生じるのは固定端付近であり、中央と引張側が逆になる。
+        conditions:
+          - 梁の自重と積載荷重による曲げを考え、軸力は無視する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P62・69（問題コード 25141）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: footing-crack
+        number: 154
+        type: principle
+        tier: 2
+        principle: 接地圧を受けるフーチングの引張側
+        question:
+          prompt: RC独立基礎で、柱の外側へ張り出したフーチングが地盤から上向きの圧力を受ける。柱面を固定端とする片持ち部分の付け根で曲げひび割れが生じる面について、正しい結論はどちらか。
+          choices:
+            A: 上面に生じる
+            B: 下面に生じる
+          correct: B
+        conclusion: 下面に生じる。
+        reason: 張出し先端が上に押されると付け根の下面が伸びる。下向きに荷重を受ける片持ち床とは曲げの向きが逆になる。
+        conditions:
+          - 上向きの地盤反力が支配する柱面近くの曲げを扱う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P70（問題コード 29111）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: fixed-slab-crack
+        number: 155
+        type: principle
+        tier: 1
+        principle: 周囲を固定した床の端部のひび割れ
+        question:
+          prompt: 四辺が梁で固定されたRC床スラブに下向きの等分布荷重が作用する。辺の中央付近で、支持梁に接する床端部の曲げひび割れについて、正しい結論はどちらか。
+          choices:
+            A: 下面から生じやすい
+            B: 上面から生じやすい
+          correct: B
+        conclusion: 上面から生じやすい。
+        reason: 端部では梁が床の回転を拘束して負曲げが生じ、上側が引張りになる。床の中央では下側が引張りになる。
+        conditions:
+          - 固定度の高い床版の端部を扱い、隅角部のねじりは考えない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P70・71（問題コード 29111）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: restrained-shrinkage
+        number: 156
+        type: principle
+        tier: 1
+        principle: 壁の乾燥収縮を拘束する柱と梁
+        question:
+          prompt: 薄いRC壁が周囲の太い柱・梁より先に乾燥して縮もうとする。周囲と一体で自由に縮めないときに、壁板に生じる面内応力について、正しい結論はどちらか。
+          choices:
+            A: 引張応力が生じる
+            B: 圧縮応力が生じる
+          correct: A
+        conclusion: 引張応力が生じる。
+        reason: 自由に縮んだ場合よりも長い状態に周囲から引き留められるため、壁に引張応力が生じる。これが乾燥収縮ひび割れの原因となる。
+        conditions:
+          - 壁の自由収縮量が周囲より大きい場合。外力による応力は含めない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P70・71（問題コード 29111）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: bond-crack-path
+        number: 157
+        type: principle
+        tier: 1
+        principle: 梁の付着割裂ひび割れの方向
+        question:
+          prompt: 水平なRC梁の下端に沿って主筋を配置した。主筋の節が周囲を押し広げてかぶりを割るとき、梁側面に現れやすいひび割れの方向について、正しい結論はどちらか。
+          choices:
+            A: 主筋を横切る鉛直方向である
+            B: 主筋に沿った水平方向である
+          correct: B
+        conclusion: 主筋に沿った水平方向である。
+        reason: 付着割裂では主筋の長さに沿ってかぶりが剥がれる。梁下縁から主筋を横切って上へ進むのは曲げひび割れの典型である。
+        conditions:
+          - 梁の下端主筋に沿う付着割裂破壊を扱う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P72・73（問題コード 02121）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: hook-pullout
+        number: 158
+        type: principle
+        tier: 2
+        principle: 折曲げ定着部からのコンクリートの抜出し
+        question:
+          prompt: RC外柱に折り曲げて定着した大梁の上端筋に、大きな引張力が働く。折曲げ部分が周囲のコンクリートを伴って梁側へ抜け出すときの局部破壊の形について、正しい結論はどちらか。
+          choices:
+            A: 定着部を通る水平な層状になる
+            B: 定着部から柱面に広がるコーン状になる
+          correct: B
+        conclusion: 定着部から柱面に広がるコーン状になる。
+        reason: 折曲げ部分から局部的に伝わる力で、定着部の周囲を起点として表面へ広がる斜めの破壊面が生じる。
+        conditions:
+          - 定着部の引抜きによる破壊で、接合部全体のせん断破壊とは区別する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P72・73・74（問題コード 02121・06111）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: corner-opening-crack
+        number: 159
+        type: principle
+        tier: 1
+        principle: 有開口耐力壁のひび割れの起点
+        question:
+          prompt: 四角い窓が一つあるRC耐力壁を面内にせん断変形させる。開口周囲で応力が集中し、斜めひび割れの起点となりやすい場所について、正しい結論はどちらか。
+          choices:
+            A: 窓の隅角部である
+            B: 窓の各辺の中央である
+          correct: A
+        conclusion: 窓の隅角部である。
+        reason: 力の経路が窓を避けて急に向きを変える隅に引張応力が集中する。開口補強では隅から伸びる斜めひび割れに注意する。
+        conditions:
+          - 鋭い隅をもつ矩形開口の周囲を比較する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P74・75（問題コード 06111）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: reinforcement-details
+    title: 配筋の納まりと計算
+    principles:
+      - id: cross-tie-tail
+        number: 160
+        type: rule
+        tier: 3
+        principle: 副帯筋の90度フックの余長
+        question:
+          prompt: RC柱の副帯筋で、帯筋に囲まれたコンクリート内に一端を差し込み、90度フックにできる条件を満たす。必要余長は鉄筋径の8倍以上とする。径10mmのとき余長の下限について、正しい結論はどちらか。
+          choices:
+            A: 80mmとなる
+            B: 60mmとなる
+          correct: A
+        conclusion: 80mmとなる。
+        reason: 10×8＝80mmである。135度フックの6倍を使うと20mm不足する。
+        conditions:
+          - 拘束された部分へ余長部を入れる副帯筋の一端に限る。独立柱の外周帯筋の隅角部とは異なる。
+        display_content:
+          rule: 80mmとなる。
+          applicability:
+            - 拘束された部分へ余長部を入れる副帯筋の一端に限る。独立柱の外周帯筋の隅角部とは異なる。
+          numbers_exceptions:
+            - 10×8＝80mmである。135度フックの6倍を使うと20mm不足する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P76・78（問題コード 19131・28121）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: hook-versus-straight
+        number: 161
+        type: principle
+        tier: 2
+        principle: 直線定着とフック付き定着の比較
+        question:
+          prompt: 同じRC部材に同じ異形鉄筋を引張鉄筋として定着する。所定の曲げ径と余長を確保したとき、直線定着と90度フック付き定着の必要定着長さについて、正しい結論はどちらか。
+          choices:
+            A: 直線定着の方が長い
+            B: フック付き定着の方が長い
+          correct: A
+        conclusion: 直線定着の方が長い。
+        reason: 直線定着は主に付着で引張力を伝える。フック付きは曲げた部分の抵抗も利用できるため、必要な直線方向の長さを短くできる。
+        conditions:
+          - 所定の曲げ径・余長と拘束を確保する。鉄筋の加工全長の比較はしない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P77（問題コード 22131）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: diagonal-beam-bars
+        number: 162
+        type: principle
+        tier: 2
+        principle: 短スパン梁のX形配筋
+        question:
+          prompt: RC短スパン梁で繰返し地震力による斜めひび割れと付着割裂を抑えたい。四隅の主筋を残して他の主筋の一部を対角線に沿って交差させる配筋の目的について、正しい結論はどちらか。
+          choices:
+            A: 梁端の曲げ拘束を解いて単純支持にする
+            B: せん断に抵抗して変形能力を高める
+          correct: B
+        conclusion: せん断に抵抗して変形能力を高める。
+        reason: X形に交差する鉄筋は斜め方向の力を軸力で受けられる。短い梁で急なせん断破壊を抑える工夫であり、端部を回転自由にする接合方法ではない。
+        conditions:
+          - 対角線方向の鉄筋が十分に定着された短スパン梁を扱う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P78・79・85（問題コード 28121・04111）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: roof-bar-length
+        number: 163
+        type: principle
+        tier: 3
+        principle: 最上階外柱の梁上端筋の定着区間
+        question:
+          prompt: 最上階のRC外柱で、上に柱が続かないL形接合部に梁上端の一段目の鉄筋を曲げ下げる。日本建築学会の鉄筋コンクリート造配筋指針に従って、この鉄筋の定着長さとして確保する区間について、正しい結論はどちらか。
+          choices:
+            A: 折曲げ前の水平部分で確保する
+            B: 折曲げ後の鉛直部分で確保する
+          correct: B
+        conclusion: 折曲げ後の鉛直部分で確保する。
+        reason: 最上階では上から拘束する柱がない。上端一段目の鉄筋は柱の内部へ下げた部分で必要な定着長さを確保する。
+        conditions:
+          - 通常のL形折曲げ定着に限る。中間階や下端筋の納まりと区別する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P80（問題コード 26141）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: l-beam-hook
+        number: 164
+        type: principle
+        tier: 2
+        principle: 片側スラブ付き梁のあばら筋フック
+        question:
+          prompt: 片側に床のあるRC外周梁を床と同時に打ち込む。キャップタイを使わず、あばら筋の一端を所定の余長のある90度フックにできるとき、その端部を置く側について、正しい結論はどちらか。
+          choices:
+            A: 床スラブがない側に置く
+            B: 床スラブが付く側に置く
+          correct: B
+        conclusion: 床スラブが付く側に置く。
+        reason: 床スラブと一体の側はフック周りのコンクリートが拘束される。外側の自由面近くでは同じ拘束を期待できない。
+        conditions:
+          - 一端に90度フックの使用が認められるL形梁の納まりを扱う。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P81・82・85（問題コード 01131・04111）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: slab-bottom-length
+        number: 165
+        type: principle
+        tier: 2
+        principle: スラブ下端筋の直線定着
+        question:
+          prompt: RC床スラブの端部で下端が圧縮側になる。下端筋を支持梁内に直線定着するのに、鉄筋径の10倍以上かつ150mm以上を確保する。径13mmで必要な長さの下限について、正しい結論はどちらか。
+          choices:
+            A: 150mmである
+            B: 130mmである
+          correct: A
+        conclusion: 150mmである。
+        reason: 径から求めた10×13＝130mmは、もう一つの下限150mmを下回る。両条件を満たす長さを選ぶ。
+        conditions:
+          - スラブ端の下側が圧縮域で、指定の直線定着を使える場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P83・84（問題コード 03121）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: beam-moment-units
+        number: 166
+        type: principle
+        tier: 2
+        principle: 有効せいから求める曲げ終局強度
+        question:
+          prompt: RC梁の曲げ終局強度を0.9×引張鉄筋断面積×降伏強度×有効せいで求める。全せい650mm、下縁から引張筋重心まで50mm、上側圧縮、引張鉄筋断面積2,000mm²、降伏強度300N/mm²とする。1kN・m＝10⁶N・mmのときの値について、正しい結論はどちらか。
+          choices:
+            A: 324kN・mとなる
+            B: 351kN・mとなる
+          correct: A
+        conclusion: 324kN・mとなる。
+        reason: 有効せいは650－50＝600mmなので、0.9×2,000×300×600÷10⁶＝324kN・m。全せいで計算すると351kN・mになる。
+        conditions:
+          - 引張鉄筋が先に降伏し、指定の略算式を使える場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P86（問題コード 23111）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: double-wall-bars
+        number: 167
+        type: principle
+        tier: 2
+        principle: 複配筋の壁筋比の計算
+        question:
+          prompt: 厚さ200mmのRC壁の両面に、断面積60mm²の横筋を200mm間隔で配置した。横筋比を一間隔内の両面の横筋断面積の和と壁厚・間隔の積の商で求める。百分率での値について、正しい結論はどちらか。
+          choices:
+            A: 0.15％である
+            B: 0.30％である
+          correct: B
+        conclusion: 0.30％である。
+        reason: 一間隔の横筋は両面で120mm²。120÷（200×200）×100＝0.30％で、片面分の計算では半分になる。
+        conditions:
+          - 同じ間隔で壁の両面に横筋を配置している場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P87（問題コード 18131）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: wall-modeling
+    title: 有開口壁と連層耐力壁
+    principles:
+      - id: opening-reduction
+        number: 168
+        type: principle
+        tier: 3
+        principle: 開口によるせん断耐力の低減計算
+        question:
+          prompt: 一枚のRC有開口壁として扱える場合に、無開口壁のせん断耐力に掛ける係数を、1から開口周比・開口幅比・開口高さ比の最大値を引いて求める。幅比0.36、高さ比0.16、開口周比0.24のときの係数について、正しい結論はどちらか。
+          choices:
+            A: 0.76である
+            B: 0.64である
+          correct: B
+        conclusion: 0.64である。
+        reason: 三つのうち最も大きいのは幅比0.36であり、1－0.36＝0.64となる。開口周比だけを使うと耐力を大きく見積もる。
+        conditions:
+          - 指定した耐力の低減式による。せん断剛性の低減式とは異なる。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P88・92（問題コード 20122・21111）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: wall-boundary-effect
+        number: 169
+        type: principle
+        tier: 3
+        principle: 周囲の梁による拘束と壁の破壊形式
+        question:
+          prompt: RC連層耐力壁の回転を周囲の梁が強く拘束している。その効果を省くと保有水平耐力は小さく算定された。壁の破壊形式と靱性の判定に対するこの省略について、正しい結論はどちらか。
+          choices:
+            A: 靱性の評価も安全側になる
+            B: 靱性を危険側に評価するおそれがある
+          correct: B
+        conclusion: 靱性を危険側に評価するおそれがある。
+        reason: 周囲の梁が伝える力で壁の曲げとせん断の関係が変わる。耐力を小さく見ても、実際の破壊形式を取り違えれば変形能力を過大に評価し得る。
+        conditions:
+          - 耐力壁と同じ面内にある梁の境界効果が大きい場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P89（問題コード 20123）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: wall-post-yield
+        number: 170
+        type: principle
+        tier: 2
+        principle: 連層耐力壁の曲げ降伏後のせん断設計
+        question:
+          prompt: RC連層耐力壁を全体曲げ降伏させ、さらに塑性変形を期待する。せん断破壊を防止するために確認する変形の範囲について、正しい結論はどちらか。
+          choices:
+            A: 設計で期待する塑性変形に達するまで
+            B: 最初に曲げ降伏が生じるまで
+          correct: A
+        conclusion: 設計で期待する塑性変形に達するまで。
+        reason: 曲げ降伏後にせん断破壊すると期待したエネルギー吸収が得られない。必要な変形までせん断耐力の余裕を確保する。
+        conditions:
+          - 保有水平耐力計算で壁の靱性を見込む場合。崩壊時のせん断力に割増しを行う方法がある。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P91（問題コード 20125）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: coupled-walls
+        number: 171
+        type: principle
+        tier: 2
+        principle: 各階に連続する縦長開口と壁のモデル
+        question:
+          prompt: RC壁に床から上部の梁まで達する開口が複数階に連続する。左右の壁が境界梁を介して連動し、一枚の壁とは変形の様子が大きく異なる。解析モデルについて、正しい結論はどちらか。
+          choices:
+            A: 左右の壁とつなぎ梁に分ける
+            B: 一枚の壁の耐力を低減して扱う
+          correct: A
+        conclusion: 左右の壁とつなぎ梁に分ける。
+        reason: 開口の上下に壁板が残らないため、左右の壁の間で力を伝えるのは主として境界梁になる。壁と梁の変形をそれぞれ表せるモデルを選ぶ。
+        conditions:
+          - 縦長の開口が連続して並列耐力壁として挙動する場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P93（問題コード 20121）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: material-behavior
+    title: 材料の変形と劣化
+    principles:
+      - id: elastic-limit
+        number: 172
+        type: principle
+        tier: 2
+        principle: 比例限度と弾性限界
+        question:
+          prompt: 鋼製の鉄筋の引張試験で、応力とひずみの比例関係を外れたが、弾性限界を超えていない。この時点で荷重を取り除いたときのひずみについて、正しい結論はどちらか。
+          choices:
+            A: 元のひずみに戻る
+            B: 永久ひずみが残る
+          correct: A
+        conclusion: 元のひずみに戻る。
+        reason: 比例限度は直線関係が成り立つ範囲の端で、弾性限界は除荷後に元に戻れる範囲の端である。直線を外れたことだけでは塑性変形と決まらない。
+        conditions:
+          - 比例限度と弾性限界を区別できる応力・ひずみ関係を想定する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P34（鉄筋の応力度とひずみ）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: yield-plateau
+        number: 173
+        type: principle
+        tier: 1
+        principle: 鉄筋の降伏棚とひずみ
+        question:
+          prompt: 引張試験で明瞭な降伏を示す鉄筋が下降伏点に達し、降伏棚に入った。試験機で引き伸ばし続けるときの応力度の変化について、正しい結論はどちらか。
+          choices:
+            A: ひずみと同じ割合で応力度が増加する
+            B: ひずみが増えても応力度はほぼ一定である
+          correct: B
+        conclusion: ひずみが増えても応力度はほぼ一定である。
+        reason: 降伏棚では塑性変形が進み、応力度がほぼ一定でも伸びが増える。応力度とひずみが比例するのは載荷初期の範囲である。
+        conditions:
+          - ひずみ硬化に入る前の降伏棚を考える。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P34（鉄筋の応力度とひずみ）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: carbonation-test
+        number: 174
+        type: principle
+        tier: 1
+        principle: 中性化の進行と呈色
+        question:
+          prompt: RC壁から採取した試料の新しい割裂面にフェノールフタレイン溶液を吹き付けた。表面から15mmまでは無色で、その奥が赤紫色になった。中性化が進んでいると判断する範囲について、正しい結論はどちらか。
+          choices:
+            A: 表面から約15mmの範囲である
+            B: 深さ約15mmより奥の範囲である
+          correct: A
+        conclusion: 表面から約15mmの範囲である。
+        reason: アルカリ性が高い部分は赤紫色を示す。表面側の発色しない部分でアルカリ性が低下したと判断する。
+        conditions:
+          - 通常の呈色試験で中性化深さの目安を読む。鉄筋の腐食量を直接測る試験ではない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P64（12-3）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: corrosion-cracking
+        number: 175
+        type: principle
+        tier: 1
+        principle: 腐食によるひび割れと鉄筋の向き
+        question:
+          prompt: RC外壁の中性化が鉄筋の位置まで進み、縦筋に沿って腐食が広がった。鉄筋の腐食膨張でかぶりに現れやすいひび割れについて、正しい結論はどちらか。
+          choices:
+            A: 縦筋を横切って横に伸びる
+            B: 縦筋に沿って縦に伸びる
+          correct: B
+        conclusion: 縦筋に沿って縦に伸びる。
+        reason: 腐食生成物が鉄筋の周囲で膨張してかぶりを押し開く。腐食の続く鉄筋の方向に割れがつながりやすい。
+        conditions:
+          - 腐食を確認した場合の傾向で、方向だけでひび割れの原因を断定しない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P64（12-3）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: alkali-silica
+        number: 176
+        type: principle
+        tier: 2
+        principle: アルカリシリカ反応と体積変化
+        question:
+          prompt: 反応性シリカを含む骨材とアルカリを含むコンクリートに水分が供給される。アルカリシリカ反応によるひび割れを引き起こす体積変化について、正しい結論はどちらか。
+          choices:
+            A: 内部で乾燥収縮が生じる
+            B: 内部で膨張が生じる
+          correct: B
+        conclusion: 内部で膨張が生じる。
+        reason: 反応で生じた物質が吸水して膨張し、周囲を押し広げる。乾燥で水分が失われる収縮ひび割れとは機構が異なる。
+        conditions:
+          - 反応性骨材、アルカリ、水分がそろい、反応が進む場合。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P65（12-4）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: freeze-thaw
+        number: 177
+        type: principle
+        tier: 1
+        principle: 凍結融解と微細な空気泡
+        question:
+          prompt: 寒冷地で水にぬれたRC外壁が凍結と融解を繰り返す。配合で凍害を軽減するため、AE剤による微細な独立気泡について、正しい結論はどちらか。
+          choices:
+            A: 適切な量を連行する
+            B: できる限り取り除く
+          correct: A
+        conclusion: 適切な量を連行する。
+        reason: 細かく分散した空気泡は凍結時に移動する水の逃げ場になる。コンクリート内部の圧力を和らげ、繰返しによる損傷を減らす。
+        conditions:
+          - 管理された微細な気泡についての判断で、締固め不足による大きな空隙は含めない。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P65（12-5）
+            supports:
+              - statement
+              - explanation
+              - conditions
+  - id: detail-checks
+    title: 断面と配筋の照合
+    principles:
+      - id: beam-spacing-limit
+        number: 178
+        type: rule
+        tier: 2
+        principle: 梁せいとあばら筋の最大間隔
+        question:
+          prompt: RC梁の全せいは440mm。あばら筋の間隔について、施行令第78条の梁せいの3/4以下に加え、設計条件として梁せいの1/2以下かつ250mm以下を課す。全条件を満たす間隔の上限について、正しい結論はどちらか。
+          choices:
+            A: 250mmとなる
+            B: 220mmとなる
+          correct: B
+        conclusion: 220mmとなる。
+        reason: 各条件の上限は440×3/4＝330mm、440×1/2＝220mm、250mm。最小の220mmが支配する。
+        conditions:
+          - 構造耐力上主要な一般の梁を扱い、臥梁は除く。設計条件と法令の条件を分けて照合する。
+        display_content:
+          rule: 220mmとなる。
+          applicability:
+            - 構造耐力上主要な一般の梁を扱い、臥梁は除く。設計条件と法令の条件を分けて照合する。
+          numbers_exceptions:
+            - 各条件の上限は440×3/4＝330mm、440×1/2＝220mm、250mm。最小の220mmが支配する。
+        sources:
+          - kind: law
+            title: 建築基準法施行令
+            locator: 第78条（一般の梁のあばら筋間隔）（2026年12月13日照合）
+            url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_78
+            supports:
+              - conditions
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P49（9-2）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: slab-opening-bars
+        number: 179
+        type: principle
+        tier: 1
+        principle: 床スラブの開口隅の補強
+        question:
+          prompt: RC床の中央に矩形開口を設ける。縦横の補強筋に加え、隅角部から斜めに伸びるひび割れの開きを抑える斜め補強筋の向きについて、正しい結論はどちらか。
+          choices:
+            A: 想定したひび割れに沿う向きに置く
+            B: 想定したひび割れを横切る向きに置く
+          correct: B
+        conclusion: 想定したひび割れを横切る向きに置く。
+        reason: ひび割れの両側に定着した鉄筋が引張力を負担すると、ひび割れの開きを抑えられる。割れに沿う配置では両側をつなげない。
+        conditions:
+          - 開口で切断される鉄筋の補強も確保した上で、隅の斜め補強を考える。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P59（床スラブ開口部の補強）
+            supports:
+              - statement
+              - explanation
+              - conditions
+      - id: wall-short-governing
+        number: 180
+        type: principle
+        tier: 3
+        principle: 耐力壁の短期許容せん断力の選択
+        question:
+          prompt: RC耐力壁の短期許容せん断力に、ひび割れを生じない限界とひび割れ後に壁筋・側柱が抵抗する限界の大きい方を採る。前者が750kN、後者が820kNのときの採用値について、正しい結論はどちらか。
+          choices:
+            A: 820kNである
+            B: 750kNである
+          correct: A
+        conclusion: 820kNである。
+        reason: 二つは異なる抵抗状態を表す。この算定ではひび割れ後の抵抗の方が大きいので、820kNを採る。
+        conditions:
+          - 壁板と周囲の柱が有効に働く場合に、指定した二つの短期許容せん断力を比較する。
+        sources:
+          - kind: study_material
+            title: 合格ロケット2026 構造 07_鉄筋コンクリート構造.pdf
+            locator: PDF P60（11-2）
+            supports:
+              - statement
+              - explanation
+              - conditions
