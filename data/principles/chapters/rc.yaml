@@ -30,6 +30,7 @@ sections:
             supports: [statement, explanation, conditions]
       - id: beam-shear-reserve
         number: 2
+        prerequisites: [beam-flexure-shear, beam-clear-span]  # 曲げとせん断の先後を押さえ、両端降伏時に必要なせん断力を余裕度の分母に使う。
         type: principle
         tier: 1
         principle: 梁の曲げ耐力とせん断余裕度
@@ -252,6 +253,7 @@ sections:
               - conditions
       - id: slab-depth-deflection
         number: 10
+        prerequisites: [secondary-beam-deflection, strength-modulus]  # 曲げ剛性とたわみの関係に、強度を変えた場合のヤング係数の変化を組み合わせる。
         type: principle
         tier: 2
         principle: 厚さと強度が長期たわみに及ぼす影響
@@ -275,6 +277,7 @@ sections:
               - conditions
       - id: slab-serviceability
         number: 11
+        prerequisites: [slab-thickness-short-span]  # 構造上の厚さの下限と、使用上の支障の検討を省ける境界を区別する。
         type: rule
         tier: 3
         principle: 使用上の支障と床厚の境界
@@ -349,6 +352,7 @@ sections:
               - conditions
       - id: slab-shrinkage-steel
         number: 13
+        prerequisites: [restrained-shrinkage]  # 収縮を拘束したときの引張応力から、ひび割れを分散させる目的に進む。
         type: rule
         tier: 3
         principle: 床の収縮ひび割れ制御と鉄筋比
@@ -473,6 +477,7 @@ sections:
               - conditions
       - id: density-modulus
         number: 18
+        prerequisites: [strength-modulus]  # 一方の条件をそろえた強度と剛性の比較から、今度は重量を変える比較に進む。
         type: principle
         tier: 2
         principle: 気乾単位体積重量と剛性
@@ -496,6 +501,7 @@ sections:
               - conditions
       - id: modulus-cube-root
         number: 19
+        prerequisites: [strength-modulus]  # 強度とヤング係数の大小関係を具体的な倍率に置き換える。
         type: principle
         tier: 3
         principle: 設計基準強度と剛性の倍率
@@ -663,6 +669,7 @@ sections:
               - conditions
       - id: peak-strain-strength
         number: 26
+        prerequisites: [peak-strain]  # 最大応力度に達するひずみを特定し、強度による差を比べる。
         type: principle
         tier: 2
         principle: 圧縮強度とピークひずみの関係
@@ -758,6 +765,7 @@ sections:
               - conditions
       - id: short-main-tension
         number: 30
+        prerequisites: [grade-symbol]  # 鉄筋記号が示す強度を読んで短期値を選ぶ。
         type: rule
         tier: 1
         principle: 主筋の短期許容引張応力度
@@ -795,6 +803,7 @@ sections:
               - conditions
       - id: long-main-limit
         number: 31
+        prerequisites: [grade-symbol]  # 鉄筋の強度を特定して長期の上限と比較する。
         type: rule
         tier: 2
         principle: 主筋の長期許容引張応力度の上限
@@ -832,6 +841,7 @@ sections:
               - conditions
       - id: long-beam-grade
         number: 32
+        prerequisites: [long-main-limit]  # 長期許容応力度が上限で決まることを曲げの比較に用いる。
         type: principle
         tier: 2
         principle: 主筋の鋼種と長期許容曲げモーメント
@@ -861,6 +871,7 @@ sections:
               - conditions
       - id: long-stirrup-grade
         number: 33
+        prerequisites: [long-main-limit]  # 主筋の長期上限とせん断補強筋の上限を使い分ける。
         type: principle
         tier: 2
         principle: あばら筋の鋼種と長期のせん断設計
@@ -892,6 +903,7 @@ sections:
               - conditions
       - id: short-beam-grade
         number: 34
+        prerequisites: [short-main-tension]  # 短期の主筋応力度から引張側で決まる曲げの差を考える。
         type: principle
         tier: 1
         principle: 主筋の鋼種と短期許容曲げモーメント
@@ -1039,6 +1051,7 @@ sections:
               - conditions
       - id: short-column-failure
         number: 40
+        prerequisites: [short-column-force]  # 腰壁で変形区間が短くなった柱への力の集中を破壊形式に結び付ける。
         type: principle
         tier: 1
         principle: 短柱の破壊形式
@@ -1062,6 +1075,7 @@ sections:
               - conditions
       - id: short-column-ratio
         number: 41
+        prerequisites: [short-column-failure]  # 短柱の破壊形式を踏まえて内法高さの案を比べる。
         type: principle
         tier: 2
         principle: 短柱を避ける形状の比較
@@ -1085,6 +1099,7 @@ sections:
               - conditions
       - id: short-column-rotation
         number: 42
+        prerequisites: [short-column-failure]  # 短柱のせん断破壊のしやすさを変形能力に結び付ける。
         type: principle
         tier: 1
         principle: 柱の内法高さと変形能力
@@ -1108,6 +1123,7 @@ sections:
               - conditions
       - id: slit-column
         number: 43
+        prerequisites: [short-column-force]  # 腰壁が一体の場合を基準に、柱との縁を切った場合を考える。
         type: principle
         tier: 1
         principle: 完全スリットと柱の剛性
@@ -1131,6 +1147,7 @@ sections:
               - conditions
       - id: slit-beam
         number: 44
+        prerequisites: [slit-column]  # 柱際で切った縁と、力を伝える梁との接合面を区別する。
         type: principle
         tier: 2
         principle: 柱際のスリットと梁の剛性
@@ -1246,6 +1263,7 @@ sections:
               - conditions
       - id: floor-diaphragm
         number: 49
+        prerequisites: [slab-diaphragm-stiffness]  # 床の面内剛性による水平力伝達を細長い平面に適用する。
         type: principle
         tier: 1
         principle: 細長い平面の床の面内変形
@@ -1269,6 +1287,7 @@ sections:
               - conditions
       - id: diaphragm-wall-force
         number: 50
+        prerequisites: [floor-diaphragm]  # 床の変形を考慮したときの力の配分に進む。
         type: principle
         tier: 3
         principle: 剛床仮定と妻面壁の負担
@@ -1364,6 +1383,7 @@ sections:
               - conditions
       - id: tension-shift
         number: 54
+        prerequisites: [wall-bar-bond]  # 鉄筋力の変化を付着で伝える区間だけを取り出す。
         type: principle
         tier: 3
         principle: 斜めひび割れと付着長さ
@@ -1410,6 +1430,7 @@ sections:
               - conditions
       - id: crowded-bars
         number: 56
+        prerequisites: [bar-clearance]  # 増設に伴う主筋のあきの減少から割裂の危険を判断する。
         type: principle
         tier: 2
         principle: 主筋の増設と付着破壊
@@ -1433,6 +1454,7 @@ sections:
               - conditions
       - id: corner-split
         number: 57
+        prerequisites: [cover-splitting]  # かぶりが割裂に抵抗する仕組みを二つの自由面のある隅に適用する。
         type: principle
         tier: 2
         principle: 隅角部の主筋と割裂
@@ -1528,6 +1550,7 @@ sections:
               - conditions
       - id: minimum-beam-steel
         number: 61
+        prerequisites: [beam-tension-ratio]  # 引張鉄筋比の基準面積から必要鉄筋量を求める。
         type: rule
         tier: 3
         principle: 梁の最小引張鉄筋量
@@ -1580,6 +1603,7 @@ sections:
               - conditions
       - id: allowable-column-moment
         number: 63
+        prerequisites: [cracked-column-section]  # 圧縮側と引張側の分担を踏まえて材料ごとの許容値を照合する。
         type: principle
         tier: 2
         principle: 柱の許容曲げモーメントを決める材料
@@ -1603,6 +1627,7 @@ sections:
               - conditions
       - id: allowable-beam-moment
         number: 64
+        prerequisites: [cracked-column-section]  # 有効断面で力を負担する両材料の限界を比べる。
         type: principle
         tier: 1
         principle: 梁の許容曲げモーメントの決め方
@@ -1626,6 +1651,7 @@ sections:
               - conditions
       - id: overbalanced-beam
         number: 65
+        prerequisites: [beam-tension-ratio, allowable-beam-moment]  # 引張鉄筋比と許容値を先に迎える材料の関係を考える。
         type: principle
         tier: 2
         principle: つり合い鉄筋比を超える梁
@@ -1649,6 +1675,7 @@ sections:
               - conditions
       - id: underbalanced-beam
         number: 66
+        prerequisites: [allowable-beam-moment]  # 支配材料を特定した後に引張力と応力中心間距離を用いる。
         type: principle
         tier: 2
         principle: 引張鉄筋で決まる梁の許容曲げ
@@ -1672,6 +1699,7 @@ sections:
               - conditions
       - id: compression-sharing
         number: 67
+        prerequisites: [compression-creep]  # 圧縮鉄筋が力を分担する仕組みから持続荷重時の変化に進む。
         type: principle
         tier: 2
         principle: 持続荷重と圧縮鉄筋の分担
@@ -1764,6 +1792,7 @@ sections:
               - conditions
       - id: slab-tensile-bars
         number: 71
+        prerequisites: [one-sided-flange, ultimate-beam-moment]  # 梁に協力する床の範囲と曲げ終局強度に算入する引張鉄筋量を結ぶ。
         type: principle
         tier: 2
         principle: 梁端の負曲げとスラブ筋
@@ -1813,6 +1842,7 @@ sections:
               - conditions
       - id: beam-design-shear
         number: 73
+        prerequisites: [beam-clear-span]  # 梁端が降伏するときのせん断力と設計上の割増しを区別する。
         type: principle
         tier: 3
         principle: 梁の塑性ヒンジとせん断力の割増し
@@ -1905,6 +1935,7 @@ sections:
               - conditions
       - id: shear-material-factor
         number: 77
+        prerequisites: [beam-shear-reserve]  # 主筋強度の増加がせん断余裕度に及ぼす影響を割増しの対象に結び付ける。
         type: principle
         tier: 3
         principle: 保有水平耐力計算と鉄筋強度の割増し
@@ -1928,6 +1959,7 @@ sections:
               - conditions
       - id: stirrup-ratio-shear
         number: 78
+        prerequisites: [main-bar-shear]  # 短期のせん断力を負担する要素のうち、あばら筋の寄与を比較する。
         type: principle
         tier: 1
         principle: あばら筋比と短期許容せん断力
@@ -1997,6 +2029,7 @@ sections:
               - conditions
       - id: allowable-axial-shear
         number: 81
+        prerequisites: [main-bar-shear]  # 短期の負担要素と軸圧縮による効果を区別する。
         type: principle
         tier: 2
         principle: 短期許容せん断力と軸圧縮の効果
@@ -2069,6 +2102,7 @@ sections:
     principles:
       - id: column-main-ductility
         number: 84
+        prerequisites: [beam-shear-reserve]  # 曲げ耐力の増加によるせん断余裕度の変化を柱に適用する。
         type: principle
         tier: 1
         principle: 柱主筋の増設と破壊の順序
@@ -2092,6 +2126,7 @@ sections:
               - conditions
       - id: beam-strength-class
         number: 85
+        prerequisites: [shear-stress-ratio]  # せん断応力度を強度で除した比から部材の靱性を考える。
         type: principle
         tier: 2
         principle: 梁の部材種別と設計基準強度
@@ -2115,6 +2150,7 @@ sections:
               - conditions
       - id: shear-stress-ratio
         number: 86
+        prerequisites: [beam-flexure-shear]  # 曲げ降伏が先行した後に残るせん断の余裕を比較する。
         type: principle
         tier: 1
         principle: 曲げ降伏後のせん断応力度と靱性
@@ -2138,6 +2174,7 @@ sections:
               - conditions
       - id: beam-width-ductility
         number: 87
+        prerequisites: [shear-stress-ratio]  # 靱性の比較に使う平均せん断応力度に梁幅が与える影響を求める。
         type: principle
         tier: 2
         principle: 梁幅の変更と平均せん断応力度
@@ -2161,6 +2198,7 @@ sections:
               - conditions
       - id: column-shear-margin
         number: 88
+        prerequisites: [beam-flexure-shear]  # 降伏後の変形を確保するために必要なせん断耐力の余裕を考える。
         type: principle
         tier: 1
         principle: 柱のせん断余裕度と曲げ降伏後の変形
@@ -2230,6 +2268,7 @@ sections:
               - conditions
       - id: column-crushing
         number: 91
+        prerequisites: [axial-ductility]  # 軸力比が変形能力に与える影響をコンクリート強度の選択に使う。
         type: principle
         tier: 2
         principle: 圧縮破壊を防ぐ柱の強度選択
@@ -2276,6 +2315,7 @@ sections:
               - conditions
       - id: seismic-axial-limit
         number: 93
+        prerequisites: [axial-ductility]  # 軸力比で見た圧縮側の余裕を具体的な応力度で確認する。
         type: rule
         tier: 2
         principle: 地震時に曲げが増大する柱の軸圧縮
@@ -2405,6 +2445,7 @@ sections:
               - conditions
       - id: minimum-transverse-ratio
         number: 97
+        prerequisites: [minimum-stirrup-purpose]  # せん断補強の最低量を設ける目的を踏まえて下限と比較する。
         type: rule
         tier: 1
         principle: 梁と柱のせん断補強筋比の下限
@@ -2463,6 +2504,7 @@ sections:
               - conditions
       - id: boundary-beam-stirrup
         number: 99
+        prerequisites: [minimum-transverse-ratio]  # 一般の梁の最小補強筋比を壁の周辺梁にも適用できるかを考える。
         type: rule
         tier: 2
         principle: 耐震壁の周りの梁のあばら筋
@@ -2581,6 +2623,7 @@ sections:
               - conditions
       - id: welded-hoop
         number: 103
+        prerequisites: [hoop-hook-angle]  # 通常の端部フックと溶接で閉じる方法を区別する。
         type: rule
         tier: 3
         principle: 帯筋の端部の溶接
@@ -2688,6 +2731,7 @@ sections:
     principles:
       - id: joint-hoop-spacing
         number: 107
+        prerequisites: [end-hoop-pitch]  # 隣接する柱端の帯筋間隔を接合部の上限の比較に使う。
         type: rule
         tier: 2
         principle: 接合部の帯筋間隔と隣接柱
@@ -2792,6 +2836,7 @@ sections:
               - conditions
       - id: joint-beam-bar-capacity
         number: 111
+        prerequisites: [joint-concrete, joint-input-shear]  # 接合部の抵抗側と梁端から入る力を分けて主筋量の影響を考える。
         type: principle
         tier: 2
         principle: 梁主筋量と接合部が負担できる力
@@ -2838,6 +2883,7 @@ sections:
               - conditions
       - id: joint-input-shear
         number: 113
+        prerequisites: [ultimate-beam-moment]  # 梁の引張鉄筋量と降伏時の力の関係を接合部に伝わる力へつなぐ。
         type: principle
         tier: 2
         principle: 梁降伏時に接合部へ入るせん断力
@@ -3274,6 +3320,7 @@ sections:
               - conditions
       - id: opening-steel-share
         number: 129
+        prerequisites: [corner-opening-crack, wall-ratio-directions]  # 開口隅のひび割れを踏まえて壁の縦横筋の有効分を判断する。
         type: principle
         tier: 3
         principle: 開口補強に有効な壁筋
@@ -3320,6 +3367,7 @@ sections:
               - conditions
       - id: wall-column-confinement
         number: 131
+        prerequisites: [confined-core]  # 帯筋の拘束効果を圧縮を受ける壁端の側柱に適用する。
         type: principle
         tier: 1
         principle: 曲げ降伏する壁の側柱の拘束
@@ -3343,6 +3391,7 @@ sections:
               - conditions
       - id: wall-boundary-ductility
         number: 132
+        prerequisites: [wall-column-confinement]  # 側柱による端部の拘束を壁全体の変形能力に結び付ける。
         type: principle
         tier: 1
         principle: 壁端の側柱と塑性変形能力
@@ -3611,6 +3660,7 @@ sections:
               - conditions
       - id: class-a-splice
         number: 143
+        prerequisites: [splice-strength]  # 継手が伝えるべき力と、降伏域で必要な変形性能を区別する。
         type: principle
         tier: 3
         principle: 降伏域におけるA級継手の靱性
@@ -3689,6 +3739,7 @@ sections:
               - conditions
       - id: development-concrete
         number: 146
+        prerequisites: [beam-bar-strength-anchorage-length]  # 鉄筋側の必要伝達力とコンクリート側の付着抵抗を分けて定着長さを考える。
         type: principle
         tier: 1
         principle: 柱のコンクリート強度と梁主筋の定着
@@ -3712,6 +3763,7 @@ sections:
               - conditions
       - id: through-bar-depth
         number: 147
+        prerequisites: [beam-bar-strength-anchorage-length, wall-bar-bond]  # 鉄筋強度と応力変化による付着の負担から必要な伝達距離に進む。
         type: principle
         tier: 2
         principle: 通し配筋と柱せいの確保
@@ -3764,6 +3816,7 @@ sections:
               - conditions
       - id: hook-development
         number: 149
+        prerequisites: [hook-tail]  # フックの余長と定着長さを区別する。
         type: rule
         tier: 2
         principle: フック付き定着の必要長さ
@@ -3793,6 +3846,7 @@ sections:
               - conditions
       - id: u-shaped-bars
         number: 150
+        prerequisites: [hook-development]  # フック付き定着で必要な長さを連続した上下の主筋に適用する。
         type: rule
         tier: 3
         principle: 中間階のU字形折曲げ定着
@@ -3822,6 +3876,7 @@ sections:
               - conditions
       - id: core-anchorage
         number: 151
+        prerequisites: [transverse-splitting]  # 横補強筋が割裂を抑える効果を定着位置の比較に使う。
         type: principle
         tier: 2
         principle: 横補強筋で囲まれたコアへの定着
@@ -3894,6 +3949,7 @@ sections:
               - conditions
       - id: footing-crack
         number: 154
+        prerequisites: [fixed-slab-crack]  # 固定端の引張側を荷重方向が反転する場合に読み替える。
         type: principle
         tier: 2
         principle: 接地圧を受けるフーチングの引張側
@@ -3963,6 +4019,7 @@ sections:
               - conditions
       - id: bond-crack-path
         number: 157
+        prerequisites: [cover-splitting]  # 鉄筋周囲のかぶりが割れる仕組みからひび割れの向きを考える。
         type: principle
         tier: 1
         principle: 梁の付着割裂ひび割れの方向
@@ -3986,6 +4043,7 @@ sections:
               - conditions
       - id: hook-pullout
         number: 158
+        prerequisites: [bottom-hook-direction]  # 折曲げ定着部の位置を押さえて抜出しに伴う破壊面を追う。
         type: principle
         tier: 2
         principle: 折曲げ定着部からのコンクリートの抜出し
@@ -4035,6 +4093,7 @@ sections:
     principles:
       - id: cross-tie-tail
         number: 160
+        prerequisites: [hook-tail]  # 曲げ角度と余長の関係を副帯筋の径に適用する。
         type: rule
         tier: 3
         principle: 副帯筋の90度フックの余長
@@ -4064,6 +4123,7 @@ sections:
               - conditions
       - id: hook-versus-straight
         number: 161
+        prerequisites: [hook-development]  # 余長と必要定着長さを分けた上で直線定着と比較する。
         type: principle
         tier: 2
         principle: 直線定着とフック付き定着の比較
@@ -4110,6 +4170,7 @@ sections:
               - conditions
       - id: roof-bar-length
         number: 163
+        prerequisites: [exterior-development]  # 水平投影長さと最上階の鉛直定着区間を区別する。
         type: principle
         tier: 3
         principle: 最上階外柱の梁上端筋の定着区間
@@ -4179,6 +4240,7 @@ sections:
               - conditions
       - id: beam-moment-units
         number: 166
+        prerequisites: [beam-tension-ratio, ultimate-beam-moment]  # 有効せいの取り方を確認して曲げ終局強度の略算に適用する。
         type: principle
         tier: 2
         principle: 有効せいから求める曲げ終局強度
@@ -4202,6 +4264,7 @@ sections:
               - conditions
       - id: double-wall-bars
         number: 167
+        prerequisites: [wall-ratio-directions]  # 縦横を別々に扱う壁筋比について両面の同方向の鉄筋を合算する。
         type: principle
         tier: 2
         principle: 複配筋の壁筋比の計算
@@ -4228,6 +4291,7 @@ sections:
     principles:
       - id: opening-reduction
         number: 168
+        prerequisites: [shear-wall-opening-dimensions]  # 開口形状に応じた低減を三つの比で計算する。
         type: principle
         tier: 3
         principle: 開口によるせん断耐力の低減計算
@@ -4251,6 +4315,7 @@ sections:
               - conditions
       - id: wall-boundary-effect
         number: 169
+        prerequisites: [wall-post-yield]  # 壁の曲げ降伏後に必要なせん断の余裕を周辺梁の拘束と結び付ける。
         type: principle
         tier: 3
         principle: 周囲の梁による拘束と壁の破壊形式
@@ -4274,6 +4339,7 @@ sections:
               - conditions
       - id: wall-post-yield
         number: 170
+        prerequisites: [beam-flexure-shear]  # 曲げ降伏とせん断破壊の順序を連層耐力壁の変形に適用する。
         type: principle
         tier: 2
         principle: 連層耐力壁の曲げ降伏後のせん断設計
@@ -4297,6 +4363,7 @@ sections:
               - conditions
       - id: coupled-walls
         number: 171
+        prerequisites: [opening-stiffness]  # 開口による剛性の変化を踏まえて壁として扱える範囲を考える。
         type: principle
         tier: 2
         principle: 各階に連続する縦長開口と壁のモデル
@@ -4392,6 +4459,7 @@ sections:
               - conditions
       - id: corrosion-cracking
         number: 175
+        prerequisites: [cover-durability]  # 中性化がかぶりを通じて鉄筋に達した後の腐食を扱う。
         type: principle
         tier: 1
         principle: 腐食によるひび割れと鉄筋の向き
@@ -4522,6 +4590,7 @@ sections:
               - conditions
       - id: wall-short-governing
         number: 180
+        prerequisites: [wall-short-shear]  # ひび割れ後の壁板と両側柱による抵抗をもう一方の限界と比べる。
         type: principle
         tier: 3
         principle: 耐力壁の短期許容せん断力の選択

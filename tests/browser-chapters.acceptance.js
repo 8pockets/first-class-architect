@@ -81,6 +81,9 @@ async (page) => {
     await active(phone).nth(9).waitFor();
     const firstSet = latestSet(phone);
     const firstSteelId = await active(phone).first().getAttribute("data-study-id");
+    await expectText(phone.locator("#study-session-mix"), "復習0問・新規10問");
+    check(await active(phone).evaluateAll(cards => cards.every(card =>
+      card.dataset.learningPriority === "S" && card.dataset.coverageTier === "1")), "Unexpected steel opening mix");
     await active(phone).first().locator("[data-answer-skip]").click();
     await synced(phone);
     await returnToChapters(phone);
@@ -97,6 +100,7 @@ async (page) => {
         `Missing or duplicated RC question: ${id}`);
     }
     await phone.locator("#study-tier").selectOption("2");
+    await expectText(phone.locator("#study-mix"), "今日の内訳　復習0問・新規10問");
     await phone.locator("#study-start").click();
     await active(phone).nth(9).waitFor();
     check(await active(phone).count() === 10, "RC did not start a ten-question set");
@@ -104,6 +108,10 @@ async (page) => {
       card.dataset.studyId.startsWith("structure.rc.") && Number(card.dataset.coverageTier) <= 2)),
       "RC study set includes another chapter or advanced material");
     check(await noOverflow(phone), "RC questions overflowed on a 320 px viewport");
+    const numbers = await active(phone).evaluateAll(cards => cards.map(card => card.querySelector(".card-id").textContent));
+    check(numbers.indexOf("K7-R1 Q074") >= 0 && numbers.indexOf("K7-R1 Q074") < numbers.indexOf("K7-R1 Q002"),
+      "RC prerequisite was not introduced before the shear reserve question");
+    await expectText(phone.locator("#study-session-mix"), "復習0問・新規10問");
     const rcSet = latestSet(phone);
     check(rcSet && rcSet !== firstSet, "RC reused the steel set identity");
     await returnToChapters(phone);

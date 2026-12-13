@@ -47,6 +47,26 @@ def audit(rows, cues):
             "punctuation": [r[0] for r in rows if "。、" in r[8]], "cues": flags}
 
 
+def audit_order(sheet):
+    """章全体の順序を照合する。実際の履歴や解答は使わない。"""
+    rows = sheet["rows"]
+    required, positions = sheet["prerequisites"], sheet["introduction_order"]
+    keys = {row[12] for row in rows}
+    require(keys == required.keys(), "前提問題のIDに過不足があります")
+    report = {"questions": len(keys), "with_prerequisites": sum(bool(x) for x in required.values()),
+              "links": sum(map(len, required.values())), "order_checked": bool(positions)}
+    if not positions:
+        return report
+    require(keys == positions.keys() and sorted(positions.values()) == list(range(1, len(keys) + 1)),
+            "新規導入順が連番ではありません")
+    numbers = {row[0]: positions[row[12]] for row in rows}
+    for key, deps in required.items():
+        require(all(numbers[n] < positions[key] for n in deps), f"{key} より後に前提問題があります")
+    high = [positions[k] for k in keys if sheet["priorities"][k]["rank"] in ("S", "A")]
+    report.update(high_in_first_50=sum(pos <= 50 for pos in high), last_high=max(high, default=None))
+    return report
+
+
 def check_plan(index, plan, existing):
     for key in ("subject", "sha256"):
         require(plan[key] == index[key] and plan[key], f"教材の {key} が一致しません")
@@ -175,7 +195,7 @@ def review(args):
     sys.path.insert(0, str(repo))
     from principle_catalog.catalog import _load_yaml, load_catalog
     from principle_catalog.chapters import load_chapters
-    from principle_catalog.question_sheet import QUESTION_SHEET_HEADERS, question_sheet_rows
+    from principle_catalog.question_sheet import QUESTION_SHEET_HEADERS, export_question_sheet
 
     require(bool(args.index) == bool(args.plan), "--index と --plan は一緒に指定してください")
     require(not args.out.exists(), f"既存の出力を保護しました。別の --out を指定してください {args.out}")
@@ -196,9 +216,11 @@ def review(args):
             catalog = load_catalog()
             chapters = load_chapters(catalog.taxonomy.display_schema)
             included = ["steel", *(c.id for c in chapters if c.question_edition)]
-            before = {k: question_sheet_rows(catalog, k, base) for k in included}
+            sheets = {k: export_question_sheet(catalog, k, base) for k in included}
+            before = {k: sheet["rows"] for k, sheet in sheets.items()}
             all_rows = [r for part in before.values() for r in part]
             report = {"chapters": {k: len(v) for k, v in before.items()},
+                      "study_order": {k: audit_order(sheet) for k, sheet in sheets.items()},
                       "excluded_unnumbered": [c.id for c in chapters if not c.question_edition],
                       "existing": audit(all_rows, cues)}
             if args.index:
@@ -209,12 +231,13 @@ def review(args):
                 cid, items = stage(draft, proposed, reserved, _load_yaml)
                 # The row projection reloads and validates the staged chapter. Its
                 # new IDs still need assessment before the full publication check.
-                after = question_sheet_rows(catalog, cid, base)
+                staged = export_question_sheet(catalog, cid, base, include_priorities=False)
+                after = staged["rows"]
                 new = [r for r in after if r not in before[cid]]
                 require(tuple(r for r in after if r in before[cid]) == before[cid],
                         "既存の問題一覧に差分が出ました")
                 require(len(new) == len(items) and QUESTION_SHEET_HEADERS[12:14] == ("問題ID", "理解メモ")
-                        and QUESTION_SHEET_HEADERS[14:] in ((), ("学習優先度",)),
+                        and QUESTION_SHEET_HEADERS[14:] == ("学習優先度", "前提問題", "新規導入順（全層）"),
                         "試作件数または列定義が一致しません")
                 for r in new:
                     slug = r[11].split("#")[-1].rsplit(".", 1)[-1]
@@ -232,7 +255,8 @@ def review(args):
                 combined = audit(all_rows + new, cues)
                 report["overlap"] = [g for g in combined["duplicate_prompts"]
                                      if any(r[0] in g for r in new)]
-                export = {"headers": QUESTION_SHEET_HEADERS, "rows": new}
+                export = {"headers": QUESTION_SHEET_HEADERS, "rows": new,
+                          "prerequisites": {r[12]: staged["prerequisites"][r[12]] for r in new}}
     args.out.mkdir(parents=True, exist_ok=False)
     for name, data in [("report.json", report), ("export.json", export)]:
         if data is not None:

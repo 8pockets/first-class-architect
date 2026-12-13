@@ -23,6 +23,9 @@ function event(item, { day = "2026-10-14", type = "answer", correct = false, ind
     ...overrides };
 }
 const select = (overrides = {}) => sessions.selectItems({ items, events: [], tier: 1, day: DAY, ...overrides });
+const ranked = (n, tier, learningPriority, section = "shared", prereqs = []) =>
+  item(n, { tier, learningPriority, section, prerequisites: prereqs.map((id) => item(id).itemId) });
+const ids = (selection) => Array.from(selection, ({ itemId }) => Number(itemId.split("-").pop()));
 const create = (overrides = {}) => sessions.createSession({ items: select(), tier: 1, now: new Date("2026-10-15T10:00:00.000Z"), ...overrides });
 
 class MemoryStorage {
@@ -44,6 +47,67 @@ test("missing introduction order and tied order have a stable input-order fallba
   const unordered = [item(9, { order: undefined }), item(8, { order: undefined }), item(7, { order: undefined })];
   assert.deepEqual(clean(select({ items: unordered })).map((value) => value.itemId), unordered.map((value) => value.itemId));
   assert.deepEqual(clean(select({ items: unordered.map((value) => ({ ...value, order: 1 })) })).map((value) => value.itemId), unordered.map((value) => value.itemId));
+});
+
+test("a new chapter introduces S/A by layer before B and C within the learner's scope", () => {
+  const pool = [ranked(1, 1, "C"), ranked(2, 2, "B"), ranked(3, 3, "S"), ranked(4, 1, "A"),
+    ranked(5, 2, "A"), ranked(6, 1, "S"), ranked(7, 1, "B"), ranked(8, 2, "S"), ranked(9, 1, "A")];
+  const original = JSON.stringify(pool);
+  assert.deepEqual(ids(select({ items: pool, tier: 3 })), [6, 4, 9, 8, 5, 3, 7, 2, 1]);
+  assert.deepEqual(ids(select({ items: pool, tier: 2 })), [6, 4, 9, 8, 5, 7, 2, 1]);
+  assert.deepEqual(ids(select({ items: pool })), [6, 4, 9, 7, 1]);
+  assert.equal(JSON.stringify(pool), original);
+});
+
+test("explicit dependencies are recursive, shared, and also count as a section introduction", () => {
+  const pool = [ranked(1, 2, "S", "a", [3]), ranked(2, 1, "B", "a"), ranked(3, 1, "C", "a", [4]),
+    ranked(4, 1, "B", "other"), ranked(5, 2, "A", "a", [3]), ranked(6, 1, "C", "unused")];
+  assert.deepEqual(ids(select({ items: pool, tier: 2 })), [4, 3, 1, 5, 2, 6]);
+  const events = [event(pool[2], { day: DAY, correct: null, choice: "unknown" })];
+  assert.deepEqual(ids(select({ items: pool, events, tier: 2 })), [1, 5, 2, 4, 6]);
+  const viewed = [event(pool[2], { day: DAY, type: "view" })];
+  assert.deepEqual(ids(select({ items: pool, events: viewed, tier: 2 })), [2, 4, 6]);
+});
+
+test("each existing lower layer contributes one introduction, with no lock for absent layers", () => {
+  const pool = [ranked(1, 3, "S"), ranked(2, 1, "C"), ranked(3, 1, "B"), ranked(4, 2, "C"),
+    ranked(5, 3, "A", "no-base"), ranked(6, 2, "C", "no-base"), ranked(7, 3, "A", "no-lower")];
+  assert.deepEqual(ids(select({ items: pool, tier: 3 })), [3, 4, 1, 6, 5, 7, 2]);
+  const viewed = [event(pool[2], { day: DAY, type: "view" })];
+  assert.deepEqual(ids(select({ items: pool, tier: 3, events: viewed })), [2, 4, 1, 6, 5, 7]);
+  const attempted = [event(pool[1], { day: DAY })];
+  assert.deepEqual(ids(select({ items: pool, tier: 3, events: attempted })), [4, 1, 6, 5, 7, 3]);
+});
+
+test("a prerequisite can take the last slot without forcing its dependent into the set", () => {
+  const pool = [ranked(1, 2, "S", "target", [2]), ranked(2, 1, "C", "target"), ...items.slice(2, 11)];
+  const events = pool.slice(2).map((it) => event(it));
+  const chosen = select({ items: pool, tier: 2, events });
+  assert.equal(chosen.length, 10);
+  assert.equal(chosen.at(-1).itemId, pool[1].itemId);
+  assert.equal(chosen.at(-1).kind, "new");
+  assert.deepEqual(chosen, sessions.summarizeProgress({ items: pool, tier: 2, events, day: DAY }).nextItems);
+  const full = select({ items: pool, tier: 2, events: [...events, event(pool[1])] });
+  assert.equal(full.length, 10);
+  assert.ok(full.every((value) => value.kind === "review"));
+  const tomorrow = pool.slice(1).map(it => event(it, { day: DAY, correct: true }));
+  assert.deepEqual(ids(select({ items: pool, tier: 2, events: tomorrow, day: "2026-10-16" })), [1]);
+});
+
+test("review urgency dominates rank, which breaks ties in both modes and within first-attempt slots", () => {
+  const pool = [ranked(1, 1, "B"), ranked(2, 1, "S"), ranked(3, 1, "C"), ranked(4, 1, "S")];
+  const events = [event(pool[0]), event(pool[1]), event(pool[2], { day: "2026-10-12" })];
+  assert.deepEqual(ids(select({ items: pool, events })), [3, 2, 1, 4]);
+  assert.deepEqual(ids(select({ items: pool, events, mode: "review" })), [3, 2, 1]);
+  const assisted = pool.slice(0, 2).flatMap(it => [event(it, { type: "view" }), event(it, { independent: false })]);
+  assert.deepEqual(ids(select({ items: pool, events: [...assisted, events[2]] })), [2, 3, 1, 4]);
+});
+
+test("changes to priority and prerequisites leave an in-progress set intact", () => {
+  const saved = sessions.markDone(create(), items[0].itemId);
+  const revised = items.map((it, index) => ({ ...it, learningPriority: index ? "S" : "C",
+    prerequisites: index ? [] : [items[12].itemId] }));
+  assert.deepEqual(clean(sessions.reconcileSession(saved, revised)), clean(saved));
 });
 
 test("a mixed set with three due reviews fills the remaining seven slots with new questions", () => {

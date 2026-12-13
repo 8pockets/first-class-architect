@@ -97,23 +97,74 @@
     return catalogItems(items).map((item) => ({ item, status: itemStatus(item, history, day) }));
   }
 
-  function compareReviews(a, b) {
-    return a.status.retrievability - b.status.retrievability ||
-      a.status.nextReviewDay.localeCompare(b.status.nextReviewDay);
+  const rank = (item) => ({ S: 0, A: 1, B: 2, C: 3 })[item.learningPriority] ?? 4;
+  const band = (item) => Math.max(1, rank(item)); // S and A share the first pass.
+  const byPriority = (a, b) => rank(a) - rank(b) || a.order - b.order;
+
+  function compareDue(a, b) {
+    return a.status.nextReviewDay.localeCompare(b.status.nextReviewDay) || byPriority(a.item, b.item);
+  }
+
+  // Used both for the learner's available slots and the all-new Sheets projection.
+  // An attempted card or an earlier slot suffices. Correctness only affects review.
+  function newQuestionOrder(items, limit = Infinity) {
+    if (limit <= 0) return [];
+    const byId = new Map(items.map((item) => [item.itemId, item]));
+    const introduced = new Set(items.filter((item) => item.attempted).map((item) => item.itemId));
+    const ordered = [...items].sort((a, b) =>
+      band(a) - band(b) || a.tier - b.tier || byPriority(a, b));
+    const sections = new Map();
+    for (const item of ordered) {
+      if (!sections.has(item.section)) sections.set(item.section, [[], [], []]);
+      sections.get(item.section)[item.tier - 1].push(item);
+    }
+    const result = [];
+    const visiting = new Set();
+    function introduce(item) {
+      if (!item) return false;
+      if (introduced.has(item.itemId)) return true;
+      if (item.unavailable || result.length >= limit || visiting.has(item.itemId)) return false;
+      visiting.add(item.itemId);
+      try {
+        for (const key of item.prerequisites ?? []) {
+          if (!introduce(byId.get(key))) return false;
+        }
+        const layers = sections.get(item.section);
+        for (let i = 0; i < item.tier - 1; i++) {
+          const lower = layers[i];
+          if (lower.length && !lower.some((other) => introduced.has(other.itemId)) &&
+              !lower.some(introduce)) return false;
+        }
+        if (result.length >= limit) return false;
+        introduced.add(item.itemId);
+        result.push(item);
+        return true;
+      } finally {
+        visiting.delete(item.itemId);
+      }
+    }
+    for (const item of ordered) {
+      if (result.length >= limit) break;
+      introduce(item);
+    }
+    return result;
   }
 
   function selectItems({ items, events, tier = 1, mode = "mixed", day = historyApi().localDay(new Date()) }) {
+    return selectFromStatuses(analyze(items, events, day), tier, mode, day);
+  }
+
+  function selectFromStatuses(statuses, tier, mode, day) {
     checkSettings(tier, mode);
-    const statuses = analyze(items, events, day)
-      .sort((a, b) => a.item.order - b.item.order || a.item.inputIndex - b.item.inputIndex);
+    statuses.sort((a, b) => a.item.order - b.item.order || a.item.inputIndex - b.item.inputIndex);
     const completed = statuses.filter(({ status }) => status.completedToday).length;
     const limit = mode === "review" ? MAX_ITEMS : MAX_ITEMS - completed;
     if (limit <= 0) return [];
     const eligible = statuses.filter(({ item, status }) => item.tier <= tier && !status.exposedToday);
     const due = eligible.filter(({ status }) => status.due);
-    const ranked = due.filter(({ status }) => !status.awaitingFirst).sort(compareReviews);
-    const waiting = due.filter(({ status }) => status.awaitingFirst)
-      .sort((a, b) => a.status.nextReviewDay.localeCompare(b.status.nextReviewDay));
+    const ranked = due.filter(({ status }) => !status.awaitingFirst).sort((a, b) =>
+      a.status.retrievability - b.status.retrievability || compareDue(a, b));
+    const waiting = due.filter(({ status }) => status.awaitingFirst).sort(compareDue);
     // Reconstruct today's allocation even after reloading or switching devices.
     const used = statuses.some(({ status }) => status.answers[0]?.day < day &&
       (!status.latestIndependent || status.independentAnswers[0].day === day) &&
@@ -122,10 +173,12 @@
     const reviews = [...waiting.slice(0, reserveCount), ...ranked, ...waiting.slice(reserveCount)]
       .slice(0, limit)
       .map(({ item }) => ({ itemId: item.itemId, revision: item.revision, kind: "review" }));
-    if (mode === "review") return reviews;
-    const fresh = eligible.filter(({ status }) => status.unanswered)
-      .slice(0, limit - reviews.length)
-      .map(({ item }) => ({ itemId: item.itemId, revision: item.revision, kind: "new" }));
+    if (mode === "review" || reviews.length === limit) return reviews;
+    const pool = statuses.filter(({ item }) => item.tier <= tier).map(({ item, status }) => ({
+      ...item, attempted: !status.unanswered, unavailable: status.exposedToday,
+    }));
+    const fresh = newQuestionOrder(pool, limit - reviews.length)
+      .map(({ itemId, revision }) => ({ itemId, revision, kind: "new" }));
     return [...reviews, ...fresh];
   }
 
@@ -205,7 +258,7 @@
     return validateSession({ ...value, items: selected, done: [...done], index });
   }
 
-  function summarizeProgress({ items, events, day = historyApi().localDay(new Date()) }) {
+  function summarizeProgress({ items, events, tier, day = historyApi().localDay(new Date()) }) {
     const entries = analyze(items, events, day);
     const emptyCounts = () => ({ total: 0, unanswered: 0, review: 0, priority: 0,
       tried: 0, improving: 0, recovered: 0, todayAnswered: 0, todayReview: 0 });
@@ -225,6 +278,7 @@
         counts.todayReview += Number(status.due);
       }
     }
+    if (tier !== undefined) result.nextItems = selectFromStatuses(entries, tier, "mixed", day);
     return result;
   }
 
@@ -252,7 +306,7 @@
     return { read, write, clear };
   }
 
-  const api = Object.freeze({ STORAGE_KEY, MAX_ITEMS, selectItems, createSession, validateSession,
+  const api = Object.freeze({ STORAGE_KEY, MAX_ITEMS, newQuestionOrder, selectItems, createSession, validateSession,
     sessionIdentity, sessionKey, sessionChapter, validateChapterSession, setIndex, markDone, reconcileSession,
     analyze, summarizeProgress, createStore });
   scope.ArchitectStudySession = api;

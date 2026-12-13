@@ -42,6 +42,7 @@
 | `principles` の各項目 | 固定の `id`、`type`、`tier`、題名 `principle`、`question`、`conclusion`、`reason`、`conditions`、`sources`。問題版がある章では正の整数 `number` を重複なく割り当てる。規定・識別には型に合う `display_content` も記載する。 |
 | `question` | 設問を `prompt`、選択肢を `choices.A` と `choices.B`、正解の記号を `correct` に記載する。 |
 | `tier` | 骨格が `1`、標準が `2`、発展が `3`。骨格から使用する最高の層まで、各層に問題を置く。 |
+| `prerequisites` | 判断に必要な前提がある場合だけ、同じ章の問題の `id` を配列で指定する。RC造Q002なら `[beam-flexure-shear, beam-clear-span]` と書く。重複、未知のID、上の層への依存、自分自身を含む循環はエラー。番号の大小は問わない。 |
 | `display_content` | `rule` は `rule`、`applicability`、`numbers_exceptions`。`identification` は `definition`、`distinguishing_conditions`、`confusable_points`。どちらも二つ目は空でないリストとし、三つ目は該当がなければ空リストを使う。 |
 | `sources` | 各出典に `kind`、`title`、`locator`、`supports` を記載する。複数の出典を合わせて `statement`、`explanation`、`conditions` の3つを支える。必要に応じて `url` にHTTPSの参照先を記載する。 |
 
@@ -81,23 +82,24 @@
 
 ## Google Sheetsへの保存と照合
 
-問題を追加するときは、YAMLを編集し、統合ブック **Architect Study Learning (production)** のチャプター別問題一覧にも保存する。鉄骨は「鉄骨構造の問題一覧」、RC造は「RC造の問題一覧」。新しいチャプターのタブは同じ15列で作る。 [本番ブックのタブ名](./setup.md#本番ブックのタブ名)
+問題を追加するときは、YAMLを編集し、統合ブック **Architect Study Learning (production)** のチャプター別問題一覧にも保存する。鉄骨は「鉄骨構造の問題一覧」、RC造は「RC造の問題一覧」。新しいチャプターのタブは同じ17列で作る。 [本番ブックのタブ名](./setup.md#本番ブックのタブ名)
 
 | 列 | 鉄骨構造の例 | RC造の例 | 採番規則 |
 | --- | --- | --- | --- |
 | A 問題番号 | `K6-R3 Q001` | `K7-R1 Q001` | 問題版とゼロ埋めした番号。新規問題には未使用の次の番号を振る。同じ版では表示順を変えても既存番号を維持する。 |
 | M 問題ID | `S-K6-FRAME-H-SECTION-AXIS-ROLE` | `RC-K7-BEAM-FLEXURE-SHEAR` | 構造の略号、教材の章コード、問題の識別子を大文字とハイフンでつなぐ。版を進めても問題IDを維持する。 |
 
-1. YAMLの出典を確認し、`uv run --locked python -m principle_catalog validate` を実行してから、対象チャプターをエクスポートする。JSONの `headers` がA:Oの列名、`rows` がA:Mの文字列、`priorities` がM列の問題IDをキーとするO列の値とセルのメモ。対象を絞るには `--question-id` にM列の問題IDを指定する。複数あるときは繰り返し指定する。
+1. YAMLの出典を確認し、`uv run --locked python -m principle_catalog validate` を実行してから、対象チャプターをエクスポートする。JSONの `headers` がA:Qの列名、`rows` がA:Mの文字列。O:Qはそれぞれ `priorities`、`prerequisites`、`introduction_order` にM列の問題IDをキーとして出力する。順番の計算にはNode.jsでサイトと同じ処理を使う。対象を絞る場合は `--question-id` にM列の問題IDを指定する。複数あるときは繰り返し指定する。
 
    ```sh
    uv run --locked python -m principle_catalog export-question-sheet --chapter rc --base-url https://architect-study.8pockets.workers.dev/
    ```
 
-2. 保存直前に対象タブのA:Oの見出しとM列のIDを読み、エクスポートと照合する。M列をキーに既存行を特定し、新規IDは最後の問題の直後にA:Oが空の行を確保して追加する。問題版を進める場合は対象版のA列をまとめて更新する。再実行時は保存済みIDを再確認する。競合や重複があれば該当行を保全し、解消できない差分を報告する。
+2. 保存直前に対象タブのA:Qの見出しとM列のIDを読み、エクスポートと照合する。M列をキーに既存行を特定し、新規IDは最後の問題の直後にA:Qが空の行を確保して追加する。問題版を進める場合は対象版のA列をまとめて更新する。再実行時は保存済みIDを再確認する。競合や重複があれば該当行を保全し、解消できない差分を報告する。
 3. A:Mを文字列として保存する。L列には表示URLと同じリンク先を設定する。既存の鉄骨の旧固定リンクは維持する。新しい行のN列には対象タブの同列から数式だけをコピーする。新しいタブでは鉄骨の数式をひな形にして、`problem` の参照式を同じ行のM列から学習キーに変換する式にする。RC造では `REGEXREPLACE(LOWER(INDEX($M:$M, ROW())), "^rc-k7-", "structure.rc.")`。保存先は対象の問題一覧に限定する。
 4. O列「学習優先度」にはM列のIDで照合した `rank` を文字列として、`note` をセルのメモとして別に書き込む。優先度だけの更新ではA:Nを保つ。N列に空欄を含めた一括書き込みは避ける。
-5. 保存後に見出しと更新行を読み直す。A:Oの列順、A列の採番、M列のIDの一意性を確認し、追加行のA:Mとリンク先、既存行の更新箇所、O列とメモをエクスポートと照合する。N列は各タブの数式を確認し、追加チャプターではM列から得た学習キーがL列のリンクの末尾と一致することも確認する。計算エラーがないことと保存件数を報告し、アクセスできない場合や不一致が残る場合は未完了の範囲を示す。
+5. P列「前提問題」は同じ章・版の番号を `Q001、Q074` の形式で記入し、指定なしは空欄とする。Q列「新規導入順（全層）」は全層を未着手から始めたときの順番を数値で記入する。本人の着手や復習は含まない。問題の追加、優先度や前提の変更時は章全体を再出力して差分を反映し、行の並びは保つ。
+6. 保存後に見出しと更新行を読み直す。A:Qの列順、A列の採番、M列のIDの一意性を確認し、追加行のA:Mとリンク先、既存行の更新箇所、O列とメモ、P列とQ列をエクスポートと照合する。N列は各タブの数式を確認し、追加チャプターではM列から得た学習キーがL列のリンクの末尾と一致することも確認する。計算エラーがないことと保存件数を報告し、アクセスできない場合や不一致が残る場合は未完了の範囲を示す。
 
 ## ローカルで検証して公開する
 

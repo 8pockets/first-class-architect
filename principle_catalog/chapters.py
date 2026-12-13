@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 from typing import cast
 
@@ -100,6 +101,8 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
             if item_type not in {"principle", "rule", "identification"}:
                 validation._fail(path, f"{item_id}: unsupported principle type")
             keys = {"id", "type", "tier", "principle", "question", "conclusion", "reason", "conditions", "sources"}
+            if "prerequisites" in item:
+                keys.add("prerequisites")
             if item_type != "principle":
                 keys.add("display_content")
             if question_edition:
@@ -135,7 +138,11 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
                 reason=validation._str(item["reason"], path, f"{item_id}.reason"),
                 conditions=conditions,
                 source=SourceRef((), (), sources),
-                prerequisites=(),
+                prerequisites=tuple(
+                    f"structure.{chapter_id}.{key}" for key in validation._string_list(
+                        item.get("prerequisites", []), path, f"{item_id}.prerequisites"
+                    )
+                ),
                 editorial_status="source_checked",
                 code=item_id,
                 display_content=validation._load_display_content(
@@ -148,6 +155,17 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
     used_tiers = set(tiers.values())
     if not used_tiers or used_tiers != set(range(1, max(used_tiers) + 1)):
         validation._fail(path, "chapter must have questions in each tier from 1 to its highest tier")
+    # Question numbers and section positions are stable references, not dependency order.
+    for item in principles:
+        for key in item.prerequisites:
+            if key not in tiers:
+                validation._fail(path, f"{item.id} has unknown prerequisite: {key}")
+            if tiers[key] > tiers[item.id]:
+                validation._fail(path, f"{item.id} has prerequisite in a later tier: {key}")
+    try:
+        TopologicalSorter({item.id: item.prerequisites for item in principles}).prepare()
+    except CycleError as error:
+        validation._fail(path, f"prerequisite cycle: {error.args[1]}")
     taxonomy = TaxonomyProjection(
         schema, (TaxonomyGroup(group_id, title, 1, tuple(sections.values())),), assignments,
     )

@@ -13,6 +13,7 @@
   const maxTier = Number(tier.options[tier.options.length - 1].value);
   const chapter = document.body.dataset.chapter ?? "steel";
   const startButton = $("study-start");
+  const mix = $("study-mix");
   const status = $("study-status");
   const bar = $("study-session");
   const title = $("study-session-title");
@@ -35,6 +36,8 @@
   const items = catalog.cards.map((card) => ({
     itemId: card.dataset.studyId, revision: card.dataset.questionRevision,
     tier: Number(card.dataset.coverageTier), order: Number(card.dataset.introductionOrder),
+    learningPriority: card.dataset.learningPriority,
+    prerequisites: card.dataset.prerequisites.split(" ").filter(Boolean),
     group: card.dataset.group, section: card.dataset.section,
   }));
   const smallChapter = items.length < engine.MAX_ITEMS;
@@ -69,7 +72,18 @@
   };
   const finished = () => Boolean(state && state.index >= state.items.length);
   const canResume = () => Boolean(state?.items.length && !finished());
-  const syncResume = () => { resume.hidden = !canResume() || !!activeSet; };
+  const mixLabel = (selection) => {
+    const count = selection.filter(({ kind }) => kind === "review").length;
+    return `復習${count}問・新規${selection.length - count}問`;
+  };
+  let preview = [];
+  const syncResume = () => {
+    resume.hidden = !canResume() || !!activeSet;
+    const resuming = cloud && canResume();
+    const selection = resuming ? state.items : preview;
+    mix.hidden = !selection.length || Boolean(cloud && (!cloud.signedIn || cloud.hasSessionConflict));
+    mix.textContent = mix.hidden ? "" : (resuming ? "途中のセット　" : "今日の内訳　") + mixLabel(selection);
+  };
   const clearSetLabels = () => {
     for (const card of catalog.cards) {
       card.querySelector(".study-set-position")?.remove();
@@ -111,6 +125,7 @@
     title.textContent = done ? "今回のセットを終了しました" :
       `${labels[state.tier]} · ${state.mode === "review" ? "今日の復習" : "今日の学習セット"}`;
     progress.textContent = done ? `終了 ${state.done.length}/${state.items.length}` : `${state.done.length} / ${state.items.length}問`;
+    $("study-session-mix").textContent = mixLabel(state.items);
     progress.setAttribute("aria-label", `${done ? "今回の学習を終了。" : ""}完了 ${state.done.length} / ${state.items.length}問 · 残り ${state.items.length - state.done.length}問`);
     $("study-finish").disabled = done;
     $("study-finish").hidden = done;
@@ -244,9 +259,11 @@
   const refreshDashboard = () => {
     const events = catalog.readEvents();
     const day = localDay();
-    const totals = engine.summarizeProgress({ items, events, day });
+    const totals = engine.summarizeProgress({ items, events, day, tier: Number(tier.value) });
+    preview = totals.nextItems;
+    syncResume();
     if (smallChapter && (!cloud || cloud.signedIn)) {
-      const available = engine.selectItems({ items, events, tier: Number(tier.value), day }).length;
+      const available = preview.length;
       startButton.textContent = available ? `今日の学習（${available}問）` : "今日の学習";
     } else if (smallChapter) {
       startButton.textContent = `今日の学習（最大${items.length}問）`;

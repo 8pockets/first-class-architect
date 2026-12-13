@@ -69,6 +69,7 @@ def test_steel_sheet_preserves_number_key_and_public_link(catalog):
     assert QUESTION_SHEET_HEADERS == (
         "問題番号", "分野", "小項目", "学習範囲", "問題文", "選択肢A", "選択肢B", "正答",
         "解説", "出典", "図", "台帳リンク", "問題ID", "理解メモ", "学習優先度",
+        "前提問題", "新規導入順（全層）",
     )
     assert len(rows) == len(items)
     assert len({row[12] for row in rows}) == len(rows)
@@ -167,6 +168,45 @@ def test_priorities_are_keyed_by_sheet_id(catalog, chapter, counts, provisional)
     assert sum("暫定評価" in cell["note"] for cell in cells.values()) == provisional
 
 
+@pytest.mark.parametrize("chapter,links", [("rc", 77), ("steel", 112)])
+def test_every_prerequisite_and_available_lower_layer_is_introduced_first(catalog, chapter, links):
+    sheet = export_question_sheet(catalog, chapter, BASE_URL)
+    rows = sheet["rows"]
+    order = sheet["introduction_order"]
+    deps = sheet["prerequisites"]
+    assert set(order) == set(deps) == {row[12] for row in rows}
+    assert sorted(order.values()) == list(range(1, len(rows) + 1))
+    assert sum(len(prior) for prior in deps.values()) == links
+    positions = {row[0]: order[row[12]] for row in rows}
+    layers = ("骨格", "標準", "発展")
+    for number, group, section, layer, *_, key in rows:
+        assert all(positions[ref] < positions[number] for ref in deps[key])
+        for lower in layers[:layers.index(layer)]:
+            earlier = [positions[r[0]] for r in rows if r[1:4] == (group, section, lower)]
+            assert not earlier or min(earlier) < positions[number]
+    if chapter == "rc":
+        key = "RC-K7-BEAM-SHEAR-RESERVE"
+        subset = export_question_sheet(catalog, chapter, BASE_URL, [key])
+        assert subset["prerequisites"] == {key: ["K7-R1 Q001", "K7-R1 Q074"]}
+        assert subset["introduction_order"] == {key: order[key]}
+        assert order[key] > 2
+
+
+@pytest.mark.parametrize("bad,reason", [
+    (["missing"], "unknown prerequisite"),
+    (["beam-flexure-shear"], "prerequisite cycle"),
+    (["beam-shear-reserve"], "prerequisite cycle"),
+    (["slab-thickness-short-span"], "later tier"),
+    (["beam-shear-reserve", "beam-shear-reserve"], "duplicates"),
+])
+def test_chapter_rejects_impossible_prerequisites(catalog, tmp_path, bad, reason):
+    data = yaml.safe_load(Path("data/principles/chapters/rc.yaml").read_text())
+    data["sections"][0]["principles"][0]["prerequisites"] = bad
+    (tmp_path / "rc.yaml").write_text(yaml.safe_dump(data, allow_unicode=True))
+    with pytest.raises(CatalogError, match=reason):
+        load_chapters(catalog.taxonomy.display_schema, tmp_path)
+
+
 @pytest.mark.parametrize("problem", ["missing", "unknown", "duplicate", "rank", "basis"])
 def test_priority_must_cover_exactly_the_registered_questions(catalog, tmp_path, monkeypatch, problem):
     item = display_principles(catalog, published_only=True)[0]
@@ -230,6 +270,10 @@ def test_unassessed_draft_can_be_reviewed_before_publication(tmp_path):
     subprocess.run([sys.executable, str(script), "--repo", str(root),
                     "--draft", str(source), "--out", str(out)], check=True)
     preview = json.loads((out / "export.json").read_text())
-    assert preview["headers"][-2:] == ["理解メモ", "学習優先度"]
+    assert preview["headers"][-4:] == ["理解メモ", "学習優先度", "前提問題", "新規導入順（全層）"]
+    assert preview["prerequisites"] == {"RC-K7-REVIEW-SAMPLE": []}
+    report = json.loads((out / "report.json").read_text())
+    assert report["study_order"]["rc"]["links"] >= 77
+    assert report["study_order"]["steel"]["order_checked"]
     assert len(preview["rows"][0]) == 13
     assert "review-sample" in (out / "priority.yaml").read_text()
