@@ -71,24 +71,33 @@
 - [既存169問の根拠確認](./research/steel-source-completion-2026-10.md) · [本試験知識表14項目の確認記録](https://github.com/8pockets/first-class-architect/blob/f826fe2e0942f39f82e6e600698d0db2a53c807e/docs/research/steel-source-completion-00-2026-10.md)
 - [2026年10月の鉄骨の分類・公開版・監査の記録](https://github.com/8pockets/first-class-architect/blob/f826fe2e0942f39f82e6e600698d0db2a53c807e/docs/steel-catalog-release-2026-10.md)
 
+## 学習優先度
+
+各章の学習キー（`item.id`）に対する評価を [learning-priorities](../data/principles/learning-priorities/) の章別YAMLで管理する。導入層・教材の版・問題番号とは独立している。評価だけを変える場合は問題版や学習履歴を変更しない。
+
+- `rank` はS・A・B・C、`basis` は「出題と理解」「理解と応用」「不可欠な前提」。`direct` は構造の本試験で直接出題を確認したかを示す。未確認なら `false` とし、出題ゼロと断定しない。
+- [作問時の評価手順](../.agents/skills/architect-questions/references/exam-priority.md) に従って採点し、調査資料や解答は優先度のファイルに含めない。新章の試作時はファイルを省略できる。正式登録時は全問の評価を用意し、検証コマンドでIDの過不足を確認する。
+- 公開カードとシートのO列は同じ評価を使う。鉄骨は学習キーがM列の問題IDと同じ。RC造の学習キーは `structure.rc.beam-flexure-shear` のようにL列のURLの末尾と同じ。
+
 ## Google Sheetsへの保存と照合
 
-問題を追加するときは、YAMLを編集し、統合ブック **Architect Study Learning (production)** のチャプター別問題一覧にも保存する。鉄骨は「鉄骨構造の問題一覧」、RC造は「RC造の問題一覧」。新しいチャプターのタブは同じ14列で作る。 [本番ブックのタブ名](./setup.md#本番ブックのタブ名)
+問題を追加するときは、YAMLを編集し、統合ブック **Architect Study Learning (production)** のチャプター別問題一覧にも保存する。鉄骨は「鉄骨構造の問題一覧」、RC造は「RC造の問題一覧」。新しいチャプターのタブは同じ15列で作る。 [本番ブックのタブ名](./setup.md#本番ブックのタブ名)
 
 | 列 | 鉄骨構造の例 | RC造の例 | 採番規則 |
 | --- | --- | --- | --- |
 | A 問題番号 | `K6-R3 Q001` | `K7-R1 Q001` | 問題版とゼロ埋めした番号。新規問題には未使用の次の番号を振る。同じ版では表示順を変えても既存番号を維持する。 |
 | M 問題ID | `S-K6-FRAME-H-SECTION-AXIS-ROLE` | `RC-K7-BEAM-FLEXURE-SHEAR` | 構造の略号、教材の章コード、問題の識別子を大文字とハイフンでつなぐ。版を進めても問題IDを維持する。 |
 
-1. YAMLの出典を確認し、`uv run --locked python -m principle_catalog validate` を実行してから、対象チャプターをエクスポートする。JSONの `headers` がA:Nの列名、`rows` がA:Mの文字列。対象を絞るには `--question-id` にM列の問題IDを指定する。複数あるときは繰り返し指定する。
+1. YAMLの出典を確認し、`uv run --locked python -m principle_catalog validate` を実行してから、対象チャプターをエクスポートする。JSONの `headers` がA:Oの列名、`rows` がA:Mの文字列、`priorities` がM列の問題IDをキーとするO列の値とセルのメモ。対象を絞るには `--question-id` にM列の問題IDを指定する。複数あるときは繰り返し指定する。
 
    ```sh
    uv run --locked python -m principle_catalog export-question-sheet --chapter rc --base-url https://architect-study.8pockets.workers.dev/
    ```
 
-2. 保存直前に対象タブのA:Nの見出しとM列のIDを読み、エクスポートと照合する。M列をキーに既存行を特定し、新規IDは最後の問題の直後にA:Mが空の行を確保して追加する。問題版を進める場合は対象版のA列をまとめて更新する。再実行時は保存済みIDを再確認する。競合や重複があれば該当行を保全し、解消できない差分を報告する。
+2. 保存直前に対象タブのA:Oの見出しとM列のIDを読み、エクスポートと照合する。M列をキーに既存行を特定し、新規IDは最後の問題の直後にA:Oが空の行を確保して追加する。問題版を進める場合は対象版のA列をまとめて更新する。再実行時は保存済みIDを再確認する。競合や重複があれば該当行を保全し、解消できない差分を報告する。
 3. A:Mを文字列として保存する。L列には表示URLと同じリンク先を設定する。既存の鉄骨の旧固定リンクは維持する。新しい行のN列には対象タブの同列から数式だけをコピーする。新しいタブでは鉄骨の数式をひな形にして、`problem` の参照式を同じ行のM列から学習キーに変換する式にする。RC造では `REGEXREPLACE(LOWER(INDEX($M:$M, ROW())), "^rc-k7-", "structure.rc.")`。保存先は対象の問題一覧に限定する。
-4. 保存後に見出しと更新行を読み直す。A:Nの列順、A列の採番、M列のIDの一意性を確認し、追加行のA:Mとリンク先、既存行の更新箇所をエクスポートと照合する。N列は各タブの数式を確認し、追加チャプターではM列から得た学習キーがL列のリンクの末尾と一致することも確認する。計算エラーがないことと保存件数を報告し、アクセスできない場合や不一致が残る場合は未完了の範囲を示す。
+4. O列「学習優先度」にはM列のIDで照合した `rank` を文字列として、`note` をセルのメモとして別に書き込む。優先度だけの更新ではA:Nを保つ。N列に空欄を含めた一括書き込みは避ける。
+5. 保存後に見出しと更新行を読み直す。A:Oの列順、A列の採番、M列のIDの一意性を確認し、追加行のA:Mとリンク先、既存行の更新箇所、O列とメモをエクスポートと照合する。N列は各タブの数式を確認し、追加チャプターではM列から得た学習キーがL列のリンクの末尾と一致することも確認する。計算エラーがないことと保存件数を報告し、アクセスできない場合や不一致が残る場合は未完了の範囲を示す。
 
 ## ローカルで検証して公開する
 

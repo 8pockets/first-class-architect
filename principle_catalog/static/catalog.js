@@ -9,6 +9,7 @@
   const progress = document.querySelector("#progress-filter");
   const sourceKind = document.querySelector("#source-kind-filter");
   const coverage = document.querySelector("#coverage-filter");
+  const priority = document.querySelector("#priority-filter");
   const reviewFilter = document.querySelector("#review-filter");
   const favoriteFilter = document.querySelector("#favorite-filter");
   const favoriteStatus = document.querySelector("#favorite-status");
@@ -617,7 +618,7 @@
     setVisibleAnswers(visibleAnswerDisclosures().some((disclosure) => !disclosure.open));
   });
 
-  const filterSelects = { coverage, progress, source: sourceKind, review: reviewFilter };
+  const filterSelects = { coverage, priority, progress, source: sourceKind, review: reviewFilter };
   const readFilters = () => {
     const filters = { q: search.value, type: activeType, favorite: favoriteFilter?.checked ? "1" : "" };
     for (const [key, select] of Object.entries(filterSelects)) filters[key] = select?.value;
@@ -651,6 +652,7 @@
     const activeProgress = progress.value;
     const activeSourceKind = sourceKind.value;
     const activeCoverage = coverage.value;
+    const activePriority = priority?.value ?? "all";
     let count = 0;
 
     for (const card of cards) {
@@ -672,6 +674,7 @@
         matchesProgress &&
         matchesSourceKind &&
         matchesCoverage &&
+        (activePriority === "all" || activePriority.includes(card.dataset.learningPriority)) &&
         (!favoriteFilter?.checked || favorites.get(card.dataset.studyId) === true) &&
         (!reviewFilter || reviewFilter.value === "all" ||
           (summaries.has(card) && historyAPI.matchesFilter(summaries.get(card), reviewFilter.value)));
@@ -730,7 +733,7 @@
   search.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.isComposing) publish("architect:search-commit", null);
   });
-  for (const control of [progress, sourceKind, coverage, favoriteFilter]) {
+  for (const control of [progress, sourceKind, coverage, priority, favoriteFilter]) {
     control?.addEventListener("change", () => changeFilters("filter"));
   }
   reviewFilter?.addEventListener("change", () => { refreshHistory(); changeFilters("filter"); });

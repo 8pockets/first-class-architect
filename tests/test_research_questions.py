@@ -1122,6 +1122,7 @@ def test_validate_cli_loads_both_fixed_research_ledgers(
     )
     monkeypatch.setattr(cli, "load_catalog", lambda: catalog)
     # The tiny research fixture intentionally omits the production exam corpus.
+    monkeypatch.setattr(cli, "load_priorities", lambda chapter, items: {})
     monkeypatch.setattr(cli, "load_exam_coverage", lambda loaded: SimpleNamespace(verified=0, objectives=0))
     monkeypatch.setattr(
         cli,

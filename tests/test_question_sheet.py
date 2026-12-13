@@ -1,5 +1,7 @@
 import json
+import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -8,7 +10,8 @@ import yaml
 from principle_catalog.__main__ import main
 from principle_catalog.catalog import CatalogError, display_principles, load_catalog
 from principle_catalog.chapters import load_chapters
-from principle_catalog.question_sheet import QUESTION_SHEET_HEADERS, question_sheet_rows
+from principle_catalog import learning_priority
+from principle_catalog.question_sheet import QUESTION_SHEET_HEADERS, export_question_sheet, question_sheet_rows
 
 
 BASE_URL = "https://example.org/study/"
@@ -65,7 +68,7 @@ def test_steel_sheet_preserves_number_key_and_public_link(catalog):
 
     assert QUESTION_SHEET_HEADERS == (
         "問題番号", "分野", "小項目", "学習範囲", "問題文", "選択肢A", "選択肢B", "正答",
-        "解説", "出典", "図", "台帳リンク", "問題ID", "理解メモ",
+        "解説", "出典", "図", "台帳リンク", "問題ID", "理解メモ", "学習優先度",
     )
     assert len(rows) == len(items)
     assert len({row[12] for row in rows}) == len(rows)
@@ -145,8 +148,40 @@ def test_export_question_sheet_cli(catalog, monkeypatch, capsys):
     export = json.loads(capsys.readouterr().out)
     assert export["headers"] == list(QUESTION_SHEET_HEADERS)
     assert len(export["rows"]) == 1
-    assert len(export["rows"][0]) == len(export["headers"]) - 1
+    assert len(export["rows"][0]) == 13  # A:M only, N is a live formula
     assert export["rows"][0][-1] == question_id
+    assert list(export["priorities"]) == [question_id]
+    assert export["priorities"][question_id]["rank"] == "S"
+    assert "直接出題は未確認" in export["priorities"][question_id]["note"]
+
+
+@pytest.mark.parametrize("chapter,counts,provisional", [
+    ("steel", {"S": 36, "A": 74, "B": 135, "C": 66}, 116),
+    ("rc", {"S": 6, "A": 63, "B": 82, "C": 29}, 38),
+])
+def test_priorities_are_keyed_by_sheet_id(catalog, chapter, counts, provisional):
+    export = export_question_sheet(catalog, chapter, BASE_URL)
+    cells = export["priorities"]
+    assert set(cells) == {r[12] for r in export["rows"]}
+    assert Counter(cell["rank"] for cell in cells.values()) == counts
+    assert sum("暫定評価" in cell["note"] for cell in cells.values()) == provisional
+
+
+@pytest.mark.parametrize("problem", ["missing", "unknown", "duplicate", "rank", "basis"])
+def test_priority_must_cover_exactly_the_registered_questions(catalog, tmp_path, monkeypatch, problem):
+    item = display_principles(catalog, published_only=True)[0]
+    row = f"{item.id}: {{rank: A, basis: 理解と応用, direct: false}}\n"
+    data = {
+        "missing": "{}",
+        "unknown": row + "other: {}",
+        "duplicate": row * 2,
+        "rank": row.replace("rank: A", "rank: Z"),
+        "basis": row.replace("rank: A", "rank: S"),
+    }
+    (tmp_path / "steel.yaml").write_text(data[problem])
+    monkeypatch.setattr(learning_priority, "PRIORITY_PATH", tmp_path)
+    with pytest.raises(CatalogError):
+        learning_priority.load_priorities("steel", (item,))
 
 
 def test_new_chapter_number_is_independent_of_its_display_order(catalog, tmp_path, monkeypatch):
@@ -178,3 +213,23 @@ def test_numbered_chapter_rejects_duplicate_question_numbers(catalog, tmp_path):
     (tmp_path / "rc.yaml").write_text(yaml.safe_dump(chapter, allow_unicode=True))
     with pytest.raises(CatalogError, match="number must be positive and unique"):
         load_chapters(catalog.taxonomy.display_schema, tmp_path)
+
+
+def test_unassessed_draft_can_be_reviewed_before_publication(tmp_path):
+    root = Path.cwd()
+    script = root / ".agents/skills/architect-questions/scripts/review.py"
+    chapter = yaml.safe_load((root / "data/principles/chapters/rc.yaml").read_text())
+    section = chapter["sections"][0]
+    number = 1 + max(r["number"] for s in chapter["sections"] for r in s["principles"])
+    item = dict(section["principles"][0], id="review-sample", number=number)
+    item["question"]["prompt"] = "試作例。" + item["question"]["prompt"]
+    draft = {"id": "rc", "question_edition": chapter["question_edition"],
+             "sections": [{**section, "principles": [item]}]}
+    source, out = tmp_path / "draft.yaml", tmp_path / "out"
+    source.write_text(yaml.safe_dump(draft, allow_unicode=True))
+    subprocess.run([sys.executable, str(script), "--repo", str(root),
+                    "--draft", str(source), "--out", str(out)], check=True)
+    preview = json.loads((out / "export.json").read_text())
+    assert preview["headers"][-2:] == ["理解メモ", "学習優先度"]
+    assert len(preview["rows"][0]) == 13
+    assert "review-sample" in (out / "priority.yaml").read_text()

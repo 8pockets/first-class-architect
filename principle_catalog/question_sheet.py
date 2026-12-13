@@ -13,12 +13,13 @@ from principle_catalog.catalog import (
     display_question_reference,
 )
 from principle_catalog.chapters import ChapterCatalog, load_chapters
+from principle_catalog.learning_priority import load_priorities
 from principle_catalog.models import Catalog
 
 
 QUESTION_SHEET_HEADERS = (
     "問題番号", "分野", "小項目", "学習範囲", "問題文", "選択肢A", "選択肢B", "正答",
-    "解説", "出典", "図", "台帳リンク", "問題ID", "理解メモ",
+    "解説", "出典", "図", "台帳リンク", "問題ID", "理解メモ", "学習優先度",
 )
 
 
@@ -29,6 +30,18 @@ def question_sheet_rows(
     question_ids: Sequence[str] = (),
 ) -> tuple[tuple[str, ...], ...]:
     """Return A:M in display order. Sheets computes the note in column N."""
+    return export_question_sheet(catalog, chapter_id, base_url, question_ids, include_priorities=False)["rows"]
+
+
+def export_question_sheet(
+    catalog: Catalog,
+    chapter_id: str,
+    base_url: str,
+    question_ids: Sequence[str] = (),
+    *,
+    include_priorities: bool = True,
+) -> dict:
+    """Keep O keyed by M, separate from A:M, so imports never blank N formulas."""
     url = urlsplit(base_url)
     if url.scheme != "https" or not url.hostname or url.query or url.fragment:
         raise CatalogError("--base-url must be an HTTPS site root without a query or fragment")
@@ -65,11 +78,16 @@ def question_sheet_rows(
         for subtopic in group.subtopics
     }
     chapter_url = urljoin(f"{base_url.rstrip('/')}/", f"chapters/{chapter_id}/")
+    priorities = load_priorities(chapter_id, items) if include_priorities else {}
+    priority_cells = {}
     rows = []
     for item in items:
         sheet_id = sheet_ids[item.id]
         if selected and item.id not in selected and sheet_id not in selected:
             continue
+        if priorities:
+            priority = priorities[item.id]
+            priority_cells[sheet_id] = {"rank": priority.rank, "note": priority.description}
         question = item.question
         if question is None:
             raise CatalogError(f"published principle has no confirmation question: {item.id}")
@@ -96,4 +114,4 @@ def question_sheet_rows(
             question.prompt, question.choice_a, question.choice_b, question.correct, explanation,
             "\n".join(sources), "台帳で表示" if question.figure else "", f"{chapter_url}#{item.code}", sheet_id,
         ))
-    return tuple(rows)
+    return {"headers": QUESTION_SHEET_HEADERS, "rows": tuple(rows), "priorities": priority_cells}
