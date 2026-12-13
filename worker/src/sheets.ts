@@ -8,6 +8,7 @@ const READ_SCOPE = "https://www.googleapis.com/auth/spreadsheets.readonly";
 const WRITE_SCOPE = "https://www.googleapis.com/auth/spreadsheets";
 const TAB_NAMES = Object.keys(CATALOG_HEADERS) as (keyof CatalogRows)[];
 const MAX_SHEET_BYTES = 8 * 1024 * 1024;
+const JOURNAL_PAGE_ROWS = 2000;
 type SheetCell = string | number | boolean;
 export type Report = { id: number; title: string; rows: SheetCell[][] };
 const quotedTab = (title: string) => `'${title.replaceAll("'", "''")}'`;
@@ -25,6 +26,8 @@ export class SheetsError extends Error {
   }
 }
 
+class SheetResponseTooLarge extends SheetsError {}
+
 async function readJson(response: Response, limit: number): Promise<unknown> {
   if (!response.body) throw new SheetsError(502);
   const reader = response.body.getReader();
@@ -38,7 +41,7 @@ async function readJson(response: Response, limit: number): Promise<unknown> {
       size += value.byteLength;
       if (size > limit) {
         await reader.cancel();
-        throw new SheetsError(502);
+        throw new SheetResponseTooLarge(502);
       }
       parts.push(decoder.decode(value, { stream: true }));
     }
@@ -147,27 +150,63 @@ export function createSheetsClient(fetcher: typeof fetch) {
     }
   }
 
+  async function sheetProperties(accountJson: string, spreadsheet: string) {
+    const url = new URL(spreadsheet);
+    url.searchParams.set("fields", "sheets(properties(sheetId,title,gridProperties(rowCount,columnCount)))");
+    const { sheets } = await call(accountJson, url, {}, READ_SCOPE, 64 * 1024);
+    if (!Array.isArray(sheets)) throw new SheetsError(502);
+    return sheets.map(sheet => object(object(sheet).properties));
+  }
+
+  async function readRanges(accountJson: string, spreadsheet: string, ranges: string[]) {
+    const url = new URL(`${spreadsheet}/values:batchGet`);
+    for (const range of ranges) url.searchParams.append("ranges", range);
+    url.searchParams.set("valueRenderOption", "UNFORMATTED_VALUE");
+    const { valueRanges } = await call(accountJson, url, {}, READ_SCOPE, MAX_SHEET_BYTES);
+    if (!Array.isArray(valueRanges) || valueRanges.length !== ranges.length) throw new SheetsError(502);
+    return valueRanges.map(object);
+  }
+
   return {
     async batchGet(accountJson: string, sheetId: string, tabs: readonly string[]) {
       const spreadsheet = `${SHEETS_URL}/${encodeURIComponent(sheetId)}`;
       return withSheetTitles(accountJson, spreadsheet, tabs, async (titles) => {
-        const url = new URL(`${spreadsheet}/values:batchGet`);
-        for (const title of titles) url.searchParams.append("ranges", quotedTab(title));
-        url.searchParams.set("valueRenderOption", "UNFORMATTED_VALUE");
-        const { valueRanges } = await call(accountJson, url, {}, READ_SCOPE, MAX_SHEET_BYTES);
-        if (!Array.isArray(valueRanges) || valueRanges.length !== tabs.length) throw new SheetsError(502);
-        return Object.fromEntries(tabs.map((tab, index) => [tab, object(valueRanges[index]).values]));
+        const results = await readRanges(accountJson, spreadsheet, titles.map(quotedTab));
+        return Object.fromEntries(tabs.map((tab, index) => [tab, results[index].values]));
       });
+    },
+    async *journalPages(accountJson: string, sheetId: string, tab: string) {
+      const spreadsheet = `${SHEETS_URL}/${encodeURIComponent(sheetId)}`;
+      const tabs = await sheetProperties(accountJson, spreadsheet);
+      const sheet = tabs.find(t => t.title === japaneseSheetTitle(tab)) ?? tabs.find(t => t.title === tab);
+      if (!sheet || typeof sheet.title !== "string") throw new SheetsError(502);
+      const { rowCount } = object(sheet.gridProperties);
+      if (typeof rowCount !== "number" || !Number.isSafeInteger(rowCount) || rowCount < 1) throw new SheetsError(502);
+      const title = quotedTab(sheet.title);
+      // Sheets omits trailing empty rows, so a short page need not be the last one.
+      let size = JOURNAL_PAGE_ROWS;
+      for (let first = 1; first <= rowCount;) {
+        const last = Math.min(first + size - 1, rowCount);
+        try {
+          const [page] = await readRanges(accountJson, spreadsheet, [`${title}!${first}:${last}`]);
+          if (typeof page.range !== "string") throw new SheetsError(502);
+          const rows = page.values === undefined ? [] : page.values;
+          if (!Array.isArray(rows) || rows.length > last - first + 1 || !rows.every(Array.isArray)) throw new SheetsError(502);
+          yield rows;
+          first = last + 1;
+          size = Math.min(size * 2, JOURNAL_PAGE_ROWS);
+        } catch (error) {
+          // Long notes can exceed the byte limit even within a single page.
+          if (!(error instanceof SheetResponseTooLarge) || first === last) throw error;
+          size = Math.floor((last - first + 1) / 2);
+        }
+      }
     },
     // Only update dedicated tabs with matching reserved IDs and titles. A name
     // collision with a user's own tab must never overwrite their data.
     async replaceReports(accountJson: string, sheetId: string, reports: Report[]) {
       const spreadsheet = `${SHEETS_URL}/${encodeURIComponent(sheetId)}`;
-      const url = new URL(spreadsheet);
-      url.searchParams.set("fields", "sheets(properties(sheetId,title,gridProperties(rowCount,columnCount)))");
-      const { sheets } = await call(accountJson, url, {}, READ_SCOPE, 64 * 1024);
-      if (!Array.isArray(sheets)) throw new SheetsError(502);
-      const tabs = sheets.map(sheet => object(object(sheet).properties));
+      const tabs = await sheetProperties(accountJson, spreadsheet);
       const requests: unknown[] = [];
       for (const { id, title, rows } of reports) {
         const existing = tabs.find(tab => tab.sheetId === id || tab.title === title);

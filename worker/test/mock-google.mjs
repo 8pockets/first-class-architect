@@ -16,7 +16,7 @@ const keys = Promise.all([
 
 export async function googleMock({ rows = catalogRows(), sheetStatuses = [], failedJwks = false,
   learning = learningRows(), steel = [[...STEEL_HEADERS.SteelJournal]], appendOutcomes = [], beforeAppend,
-  sharedSpreadsheet = false, japaneseTabs = [] } = {}) {
+  sharedSpreadsheet = false, japaneseTabs = [], journalStatuses = [] } = {}) {
   if (sharedSpreadsheet) learning = { ...learning, Meta: rows.Meta };
   const [googleKey, serviceKey] = await keys;
   const jwk = { ...await exportJWK(googleKey.publicKey), alg: "RS256", kid: keyId, use: "sig" };
@@ -74,7 +74,11 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
         && [catalogUrl, learningUrl].includes(url.pathname)) {
       assert.equal(scopes.get(request.headers.get("Authorization")), readScope);
       if (url.searchParams.get("fields") === "sheets(properties(sheetId,title,gridProperties(rowCount,columnCount)))") {
-        return Response.json({ sheets: [...reports.values()].map(({ properties }) => ({ properties })) });
+        const sheets = [...reports.values()].map(({ properties }) => ({ properties }));
+        if (url.pathname === learningUrl) sheets.push({ properties: {
+          sheetId: 1, title: title("SteelJournal"), gridProperties: { rowCount: steel.length, columnCount: 26 },
+        } });
+        return Response.json({ sheets });
       }
       assert.equal(url.searchParams.get("fields"), "sheets(properties(title))");
       const names = new Set([
@@ -111,7 +115,8 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
       for (const [id, tab] of next) reports.set(id, tab);
       return Response.json({ replies: batch.requests.map(() => ({})) });
     }
-    const tabs = url.searchParams.getAll("ranges").map((value) => logicalTab.get(value.slice(1, -1)));
+    const ranges = url.searchParams.getAll("ranges");
+    const tabs = ranges.map(value => logicalTab.get(value.split("!")[0].slice(1, -1)));
     if (tabs.includes(undefined)) return unavailableRange();
     if (request.method === "GET" && url.origin === "https://sheets.googleapis.com"
         && url.pathname === `${catalogUrl}/values:batchGet` && tabs.includes("Topics")) {
@@ -127,7 +132,15 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
       assert.equal(scopes.get(request.headers.get("Authorization")), readScope);
       assert.equal(url.searchParams.get("valueRenderOption"), "UNFORMATTED_VALUE");
       if (tabs.length === 1 && tabs[0] === "SteelJournal") {
-        return Response.json({ valueRanges: [{ values: steel }] });
+        const range = ranges[0];
+        const status = journalStatuses.shift() ?? 200;
+        if (status !== 200) return new Response("journal unavailable", { status, headers: { "Retry-After": "3" } });
+        const cells = range.split("!")[1];
+        const [first, last] = cells ? cells.split(":").map(Number) : [1, steel.length];
+        assert.ok(first >= 1 && first <= last && last <= steel.length);
+        const values = steel.slice(first - 1, last);
+        while (values.length && !values.at(-1).length) values.pop();
+        return Response.json({ valueRanges: [{ range, values: values.length ? values : undefined }] });
       }
       assert.deepEqual(tabs, Object.keys(learning));
       return Response.json({ valueRanges: tabs.map((tab) => ({ values: learning[tab] })) });

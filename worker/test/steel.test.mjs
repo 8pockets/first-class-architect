@@ -110,6 +110,57 @@ test("Japan study day crosses midnight regardless of host timezone", () => {
   assert.equal(jstDay(new Date(at)), "2026-11-30");
 });
 
+test("an 8 MiB journal of long notes still loads, accepts a child and deduplicates retries", async () => {
+  const { google, state, sync } = await fixture({ japaneseTabs: ["SteelJournal"] });
+  const text = "字".repeat(49_000);
+  assert.equal((await sync([operation("n0", note, text)])).status, 200);
+  for (let i = 1; i < 60; i++) {
+    const row = [...google.steel[1]];
+    row[1] = "n" + i;
+    row[14] = JSON.stringify(["n" + (i - 1)]);
+    google.steel.push(row);
+  }
+  assert.ok(Buffer.byteLength(JSON.stringify(google.steel)) > 8 * 1024 * 1024);
+  const loaded = await state();
+  assert.equal(loaded.status, 200);
+  assert.equal((await loaded.json()).operations.length, 60);
+  const batch = [operation("n0", note, text), operation("n60", note, "最新版", ["n59"])];
+  for (let i = 0; i < 2; i++) {
+    const response = await sync(batch);
+    assert.equal(response.status, 200);
+    const { operations, acknowledged } = await response.json();
+    assert.deepEqual(acknowledged, ["n0", "n60"]);
+    assert.equal(projectJournal(operations).values.get(note), "最新版");
+  }
+  assert.equal(google.steel.length, 62);
+});
+
+test("a failed later page stops sync, and empty pages do not hide a legacy journal's last row", async () => {
+  const journalStatuses = [];
+  const { google, state, sync } = await fixture({ journalStatuses });
+  assert.equal((await sync([operation("start", note, "開始")])).status, 200);
+  const last = [...google.steel[1]];
+  last[1] = "end";
+  last[11] = "末尾";
+  last[14] = '["start"]';
+  while (google.steel.length < 4000) google.steel.push([]);
+  google.steel.push(last);
+  journalStatuses.push(200, 429);
+  const batch = [operation("next", note, "次", ["end"])];
+  const failed = await sync(batch);
+  assert.equal(failed.status, 503);
+  assert.equal(failed.headers.get("Retry-After"), "3");
+  assert.equal(google.writes.length, 1);
+  last[14] = "invalid parent data";
+  assert.equal((await sync(batch)).status, 502);
+  assert.equal(google.writes.length, 1);
+  last[14] = '["start"]';
+  assert.equal((await sync(batch)).status, 200);
+  const { operations } = await (await state()).json();
+  assert.deepEqual(operations.map(({ id }) => id), ["start", "end", "next"]);
+  assert.equal(projectJournal(operations).conflicts.size, 0);
+});
+
 test("chapter sets and tiers sync independently alongside the original steel keys", async () => {
   const { sync, state } = await fixture();
   const rcKey = "architect-structure-study-session:v1:rc";
