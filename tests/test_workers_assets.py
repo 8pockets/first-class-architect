@@ -21,7 +21,6 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     assert '<link rel="canonical" href="https://worker.example.invalid/chapters/steel/">' in html
     assert 'href="/chapters/rc/"' in top
     assert '<meta property="og:image" content="https://worker.example.invalid/assets/og.png">' in html
-    assert 'src="/assets/steel-app.js"' in html
     assert 'id="steel-login"' in top
     assert 'id="steel-login"' in html
     for path in ("index.html", "chapters/steel/index.html", "chapters/rc/index.html"):
@@ -70,6 +69,8 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     for path in ("index.html", "chapters/steel/index.html", "chapters/rc/index.html"):
         assert 'rel="manifest"' not in (pages / path).read_text()
         page = (worker / path).read_text()
+        assert 'id="study-module" href="/assets/steel-app.js?v=' in page
+        assert 'await import(document.getElementById("study-module").href)' in page
         assert '<link rel="manifest" href="/manifest.webmanifest">' in page
         assert '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">' in page
         assert 'name="apple-mobile-web-app-title" content="一級建築士"' in page

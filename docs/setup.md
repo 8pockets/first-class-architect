@@ -14,8 +14,12 @@ npm run typecheck
 npm run test:worker
 npm exec -- wrangler deploy --env production --dry-run --outdir tmp/worker-bundle
 npm run test:worker-runtime
+npm exec -- playwright install chromium webkit
+npm run test:pwa
 npm run dev:mock
 ```
+
+`test:pwa` は一時的なHTTPSモックを自動起動し、WebKitとChromiumで起動、再試行、通信断・復帰、回答の同期と画面復元を確認する。PRと本番配信前の検証でも実行する。
 
 `dev:mock` は `http://127.0.0.1:8765/` にサイトを配信し、Google認証とSheetsを合成データで再現する。Playwrightのモックログイン用の応答は8767で配信する。各試験の前にモックを再起動すると、合成記録が初期化される。
 

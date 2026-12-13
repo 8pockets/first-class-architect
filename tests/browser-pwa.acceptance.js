@@ -1,63 +1,177 @@
-// Run with npm run dev:mock -- --https and a fresh journal. WebKit requires HTTPS for Secure cookies.
-async (page) => {
-  const base = "https://127.0.0.1:8765/";
-  const context = await page.context().browser().newContext({
-    ignoreHTTPSErrors: true, // Miniflare's local self-signed certificate
-    viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, timezoneId: "Asia/Tokyo",
+import assert from "node:assert/strict";
+import { after, before, describe, it } from "node:test";
+import { chromium, webkit } from "playwright";
+import { googleMock } from "../worker/test/mock-google.mjs";
+import { mockLoginScript, startMockSite } from "../worker/test/mock-runtime.mjs";
+
+const state = "/api/v1/steel/state";
+const gsi = "https://accounts.google.com/gsi/client";
+const phone = { width: 390, height: 844 };
+
+for (const engine of [webkit, chromium]) describe(engine.name(), () => {
+  let browser, runtime, base, loginScript;
+  before(async () => {
+    const google = await googleMock();
+    runtime = startMockSite(google, { https: true });
+    base = (await runtime.ready).origin;
+    loginScript = mockLoginScript(await google.sign());
+    browser = await engine.launch();
   });
-  context.setDefaultTimeout(12000);
-  const google = "https://accounts.google.com/gsi/client";
-  const blocked = new Set([base + "api/v1/auth-config"]);
-  const errors = [];
-  const check = (ok, message) => { if (!ok) throw new Error(message); };
-  await context.route("**/*", async (route) => {
-    const url = route.request().url();
-    if (blocked.has(url)) return route.abort();
-    if (url === google) return route.fulfill({ response: await route.fetch({ url: "http://127.0.0.1:8767/gsi/client" }) });
-    if (url.startsWith(base)) return route.continue();
-    return route.abort();
+  after(async () => {
+    await browser?.close();
+    await runtime?.dispose();
   });
-  const view = await context.newPage();
-  view.on("pageerror", (error) => errors.push(error.message));
-  const retry = view.locator("#startup-retry");
-  const synced = () => view.locator("#steel-sync-status").getByText("Sheetsと同期済み", { exact: true }).waitFor({ state: "attached" });
-  const login = view.getByRole("button", { name: "モックでログイン" });
-  const cards = view.locator("#study-card-list > .principle-card");
-  try {
-    await view.goto(base);
-    const manifest = await view.request.get(base + "manifest.webmanifest");
-    check(manifest.ok() && manifest.headers()["content-type"].includes("manifest+json"), "Missing manifest");
+
+  async function open(t) {
+    const context = await browser.newContext({
+      baseURL: base, ignoreHTTPSErrors: true, viewport: phone,
+      hasTouch: true, isMobile: true, timezoneId: "Asia/Tokyo",
+    });
+    context.setDefaultTimeout(12000);
+    const blocked = new Set();
+    const requests = [];
+    const errors = [];
+    await context.route("**/*", async (route) => {
+      const url = new URL(route.request().url());
+      requests.push(url.pathname);
+      if (blocked.has(url.pathname)) return route.abort();
+      if (url.href === gsi) return route.fulfill({ contentType: "text/javascript", body: loginScript });
+      if (url.origin === base) return route.continue();
+      return route.abort();
+    });
+    const page = await context.newPage();
+    page.on("pageerror", (error) => errors.push(error.message));
+    t.after(async () => {
+      await context.close();
+      assert.deepEqual(errors, []);
+    });
+    const retry = page.locator("#startup-retry");
+    const login = page.getByRole("button", { name: "モックでログイン" });
+    const synced = () => page.locator("#steel-sync-status").getByText("Sheetsと同期済み",
+      { exact: true }).waitFor({ state: "attached" });
+    return { page, context, login, retry, synced, blocked, requests };
+  }
+
+  it("serves the manifest and icons and recovers Google sign-in manually and automatically", async (t) => {
+    const { page, blocked, retry, login, synced } = await open(t);
+    blocked.add("/api/v1/auth-config");
+    await page.goto("/");
+    const manifest = await page.request.get("/manifest.webmanifest");
+    assert.ok(manifest.ok());
+    assert.match(manifest.headers()["content-type"], /manifest\+json/);
     for (const icon of [...(await manifest.json()).icons, { src: "/apple-touch-icon.png" }]) {
-      const image = await view.request.get(new URL(icon.src, base).href);
-      check(image.ok() && image.headers()["content-type"].includes("image/png"), "Missing icon " + icon.src);
+      const image = await page.request.get(icon.src);
+      assert.ok(image.ok());
+      assert.match(image.headers()["content-type"], /image\/png/);
     }
     await retry.waitFor();
     blocked.clear();
-    blocked.add(google);
+    blocked.add("/gsi/client");
     await retry.click();
     await retry.waitFor();
     blocked.clear();
-    await view.evaluate(() => window.dispatchEvent(new Event("online")));
+    await page.evaluate(() => window.dispatchEvent(new Event("online")));
     await login.click();
     await synced();
-    check(await retry.isHidden(), "The startup failure persisted after sign-in");
+    assert.ok(await retry.isHidden());
+  });
 
-    blocked.add(base + "api/v1/steel/state");
-    await view.reload();
+  it("recovers from a missing app module and a missing chapter module without a reload loop", async (t) => {
+    const { page, retry, login, blocked, requests } = await open(t);
+    blocked.add("/assets/steel-store.js");
+    await page.goto("/");
+    await retry.waitFor({ timeout: 4000 });
+    blocked.clear();
+    await page.evaluate(() => window.dispatchEvent(new Event("online")));
+    await login.waitFor();
+    blocked.add("/assets/study-ui.js");
+    await page.goto("/chapters/rc/");
     await retry.waitFor();
+    await page.waitForFunction(() => performance.getEntriesByType("navigation")[0]?.type === "reload");
+    await retry.waitFor();
+    assert.equal(requests.filter((p) => p === "/chapters/rc/").length, 2);
     blocked.clear();
     await retry.click();
-    await synced();
-    check(await login.isHidden() && await retry.isHidden(), "Session did not recover without signing in again");
+    await login.waitFor();
+    await page.locator("#study-start").waitFor();
+  });
 
-    await view.locator('[data-chapter-link="steel"]').click();
+  it("keeps the retry button tappable at 449, 450, 451px and in landscape", async (t) => {
+    const { page, retry, login, blocked } = await open(t);
+    blocked.add(state);
+    await page.goto("/chapters/rc/");
+    await retry.waitFor();
+    await login.waitFor();
+    await page.locator("#study-start").click();
+    await page.locator("#steel-account-status:not(:empty)").waitFor();
+    for (const width of [449, 450, 451, 844]) {
+      await page.setViewportSize({ width, height: width === 844 ? 390 : 844 });
+      assert.ok(await retry.evaluate((button) => {
+        const { x, y, width, height } = button.getBoundingClientRect();
+        return [1, height / 2, height - 1].every((offset) =>
+          button.contains(document.elementFromPoint(x + width / 2, y + offset)));
+      }), "Retry is covered at " + width);
+    }
+  });
+
+  it("retries a late startup failure and avoids a second full read on successful recovery", async (t) => {
+    const { page, context, requests, retry, login, synced, blocked } = await open(t);
+    await page.goto("/");
+    await login.click();
     await synced();
-    await view.locator("#study-start").click();
+    const failure = Promise.withResolvers();
+    const started = Promise.withResolvers();
+    await page.route("**" + state, async (route) => {
+      started.resolve();
+      await failure.promise;
+      await route.abort();
+    }, { times: 1 });
+    await page.reload();
+    await started.promise;
+    await context.setOffline(true);
+    await page.waitForFunction(() => !navigator.onLine);
+    await context.setOffline(false);
+    await page.waitForFunction(() => navigator.onLine);
+    failure.resolve();
+    await retry.waitFor();
+    await synced();
+    blocked.add(state);
+    await page.reload();
+    await retry.waitFor();
+    blocked.clear();
+    requests.length = 0;
+    await retry.click();
+    await synced();
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 100)));
+    assert.equal(requests.filter((path) => path === state).length, 1);
+    assert.ok(await login.isHidden() && await retry.isHidden());
+  });
+
+  it("syncs exactly one offline answer, blocks taps through the notice and restores the draft", async (t) => {
+    const { page, context, login, synced } = await open(t);
+    const cards = page.locator("#study-card-list > .principle-card");
+    await page.goto("/");
+    await login.click();
+    await synced();
+    await page.locator('[data-chapter-link="steel"]').click();
+    await synced();
+    await page.locator("#study-start").click();
     await cards.nth(9).waitFor();
     await synced();
     await context.setOffline(true);
     await cards.first().locator("[data-answer-skip]").click();
-    await view.getByText(/^未同期 /).waitFor();
+    const notice = page.locator("#steel-sync-status");
+    await page.getByText(/^未同期 /).waitFor();
+    const box = await notice.boundingBox();
+    const x = box.x + box.width / 2, y = box.y + box.height / 2;
+    const choice = cards.nth(1).locator('[data-answer-choice="A"]');
+    await choice.evaluate((el, y) => {
+      const rect = el.getBoundingClientRect();
+      window.scrollBy({ top: rect.y + rect.height / 2 - y, behavior: "instant" });
+    }, y);
+    const underneath = await choice.boundingBox();
+    assert.ok(underneath.y < y && y < underneath.y + underneath.height && underneath.x < x && x < underneath.x + underneath.width);
+    await page.touchscreen.tap(x, y);
     await context.setOffline(false);
     await synced();
     const answer = cards.first().locator("[data-answer-disclosure]");
@@ -69,8 +183,8 @@ async (page) => {
       field.scrollIntoView({ block: "center", behavior: "instant" });
       await new Promise(requestAnimationFrame);
     });
-    const refreshed = view.waitForResponse(base + "api/v1/steel/state");
-    const scroll = await view.evaluate(() => {
+    const refreshed = page.waitForResponse(base + state);
+    const scroll = await page.evaluate(() => {
       const y = window.scrollY;
       window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
       window.dispatchEvent(new Event("focus"));
@@ -78,17 +192,14 @@ async (page) => {
     });
     await (await refreshed).finished();
     await synced();
-    check(await answer.evaluate((el) => el.open) && await memo.inputValue() === "入力中", "Restoration lost the open explanation or draft");
-    const after = await view.evaluate(() => window.scrollY);
-    check(scroll > 0 && Math.abs(after - scroll) <= 1, `Restoration moved the question: ${scroll} to ${after}`);
-    const answers = await view.evaluate(async () => {
-      const { operations } = await (await fetch("/api/v1/steel/state")).json();
-      return operations.filter(({ key, value }) => key.startsWith("architect-steel-history:") && JSON.parse(value).type === "answer").length;
-    });
-    check(answers === 1, "Lost or duplicated offline answer");
-    check(!errors.length, errors.join("\n"));
-    return "Manifest, icons, sign-in retries, session recovery, offline answer and page restoration passed";
-  } finally {
-    await context.close();
-  }
-}
+    assert.ok(await answer.evaluate((el) => el.open));
+    assert.equal(await memo.inputValue(), "入力中");
+    assert.ok(scroll > 0 && Math.abs(await page.evaluate(() => window.scrollY) - scroll) <= 1);
+    const answers = await page.evaluate(async (path) => {
+      const { operations } = await (await fetch(path)).json();
+      return operations.filter(({ key }) => key.startsWith("architect-steel-history:"))
+        .map(({ value }) => JSON.parse(value)).filter(({ type }) => type === "answer").map(({ choice }) => choice);
+    }, state);
+    assert.deepEqual(answers, ["unknown"]);
+  });
+});

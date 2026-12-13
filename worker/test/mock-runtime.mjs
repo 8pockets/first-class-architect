@@ -15,3 +15,30 @@ export function startMockRuntime(google, options = {}) {
     },
   }));
 }
+
+export function startMockSite(google, options) {
+  return startMockRuntime(google, {
+    ...options,
+    assets: {
+      directory: "_site-worker", binding: "ASSETS", run_worker_first: ["/api", "/api/*", "/learning", "/learning/"],
+      routerConfig: { has_user_worker: true },
+      assetConfig: { html_handling: "auto-trailing-slash", not_found_handling: "404-page" },
+    },
+  });
+}
+
+export function mockLoginScript(credential) {
+  return `{
+    let callback;
+    window.google = { accounts: { id: {
+      initialize(options) { callback = options.callback; },
+      renderButton(node) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'モックでログイン';
+        button.onclick = () => callback({ credential: ${JSON.stringify(credential)} });
+        node.append(button);
+      }
+    } } };
+  }`;
+}

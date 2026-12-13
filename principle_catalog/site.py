@@ -148,6 +148,13 @@ def _stylesheet_url(base_url: str) -> str:
     return _versioned_asset_url(base_url, "styles.css")
 
 
+def _app_script() -> str:
+    # Keep recovery in the document so it works even if the first script fails.
+    url = _versioned_asset_url("/", "steel-app.js")
+    return f"""<link rel="modulepreload" id="study-module" href="{url}">
+  <script type="module">{_asset_text("study-startup.js")}</script>"""
+
+
 def _page_kinds(catalog: Catalog | ChapterCatalog, item: Principle) -> tuple[str, ...]:
     if isinstance(catalog, ChapterCatalog):
         return ()
@@ -1282,7 +1289,7 @@ def _page(
     navigation_script_url = urljoin(link_base, "assets/study-navigation.js")
     study_script_url = urljoin(link_base, "assets/study-ui.js")
     practice_script_url = _versioned_asset_url(link_base, "practice-ui.js")
-    scripts = '<script type="module" src="/assets/steel-app.js"></script>' if worker else "\n  ".join(
+    scripts = _app_script() if worker else "\n  ".join(
         f'<script defer src="{escape(url)}"></script>' for url in (
             history_script_url, session_script_url, script_url, navigation_script_url,
             study_script_url, practice_script_url,
@@ -1563,7 +1570,9 @@ def _chapter_home(
 ) -> str:
     link_base = "/" if worker else base_url
     account, sync_controls = _account_controls(worker)
-    script = _versioned_asset_url(link_base, "steel-app.js" if worker else "chapter-home.js")
+    script = _app_script() if worker else (
+        f'<script type="module" src="{escape(_versioned_asset_url(link_base, "chapter-home.js"))}"></script>'
+    )
     legacy_url = _versioned_asset_url(link_base, "chapter-legacy.js")
     cards = []
     index = {}
@@ -1598,7 +1607,7 @@ def _chapter_home(
   <link rel="canonical" href="{escape(base_url)}">
   <link rel="stylesheet" href="{escape(_stylesheet_url(link_base))}">
   <script src="{escape(legacy_url)}" defer></script>
-  <script type="module" src="{escape(script)}"></script>
+  {script}
 </head>
 <body class="study-page chapter-home{' steel-cloud' if worker else ''}">
   <a class="skip-link" href="#chapter-list">チャプター一覧へ移動</a>

@@ -23,11 +23,22 @@ const retry = $("steel-retry");
 const startupError = $("startup-error");
 let sessionFailed = false;
 let loginFailed = false;
+let sessionTimer;
+let loginTimer;
 const LOGOUT_PENDING = "architect-steel-logout-pending";
 let auth;
 let clearingSession;
 let afterLogin;
 let pendingCount = 0;
+
+// A request can fail after the browser has already reported that it is online.
+function retryLater(error, attempt, run) {
+  if (attempt >= 2 || !navigator.onLine || (error.status && error.status < 500)) return;
+  const delay = Math.max(2000 * 2 ** attempt, error.retryAfter || 0);
+  return setTimeout(() => {
+    if (navigator.onLine && !store.signedIn) run(attempt + 1);
+  }, delay);
+}
 
 function showStartupError() {
   startupError.hidden = store.signedIn || (!sessionFailed && !loginFailed);
@@ -138,7 +149,7 @@ globalThis.ArchitectSteel = {
   get hasSessionConflict() { return store.conflicts.has(sessionKey); },
   parents: store.parents,
   saveNote: store.write,
-  async start(action) {
+  async start(action, { justConnected = false } = {}) {
     if (!store.signedIn) {
       afterLogin = action;
       if (auth) return;
@@ -147,14 +158,15 @@ globalThis.ArchitectSteel = {
       login.querySelector("button, [role=button], iframe")?.focus();
       return;
     }
-    await store.refresh();
+    if (!justConnected || pendingCount) await store.refresh();
     if (store.conflicts.has(sessionKey)) throw new Error("先に途中セットの競合を選んでください。");
     action();
   },
 };
 
-async function connect(credential) {
+async function connect(credential, attempt = 0) {
   if (auth && (!credential || store.signedIn || auth.interactive)) return;
+  clearTimeout(sessionTimer);
   sessionFailed = false;
   showStartupError();
   auth?.controller.abort();
@@ -179,7 +191,7 @@ async function connect(credential) {
     accountStatus.textContent = "Google ログイン済み";
     const action = afterLogin;
     afterLogin = undefined;
-    if (action) await globalThis.ArchitectSteel.start(action);
+    if (action) await globalThis.ArchitectSteel.start(action, { justConnected: true });
   } catch (error) {
     if (auth !== session) return;
     if (!store.signedIn) auth = undefined;
@@ -187,6 +199,8 @@ async function connect(credential) {
       accountStatus.textContent = "";
       sessionFailed = true;
       showStartupError();
+      // Only check the session cookie again, never replay a Google credential.
+      sessionTimer = retryLater(error, attempt, (next) => connect(undefined, next));
     } else if (credential || error.status !== 401) accountStatus.textContent = error.message;
     else if (afterLogin) void globalThis.ArchitectSteel.start(afterLogin);
   }
@@ -236,7 +250,8 @@ function retryStartup() {
   if (loginFailed) void loadLogin();
 }
 
-async function loadLogin() {
+async function loadLogin(attempt = 0) {
+  clearTimeout(loginTimer);
   loginFailed = false;
   showStartupError();
   try {
@@ -246,14 +261,15 @@ async function loadLogin() {
       const script = document.createElement("script");
       script.src = "https://accounts.google.com/gsi/client";
       script.onload = resolve;
-      script.onerror = reject;
+      script.onerror = (error) => { script.remove(); reject(error); };
       document.head.append(script);
     });
     globalThis.google.accounts.id.initialize({ client_id: googleClientId, callback: onCredential, auto_select: false });
     globalThis.google.accounts.id.renderButton(login, { theme: "outline", size: "medium", locale: "ja" });
-  } catch {
+  } catch (error) {
     loginFailed = true;
     showStartupError();
+    loginTimer = retryLater(error, attempt, loadLogin);
   }
 }
 

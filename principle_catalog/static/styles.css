@@ -2958,10 +2958,8 @@ a:focus-visible {
   font-weight: 700;
 }
 .steel-account [role="status"]:not(:empty) {
-  position: absolute;
-  inset-block-start: calc(100% + 4px);
-  inset-inline-end: 0;
-  z-index: 20;
+  grid-column: 1 / -1;
+  justify-self: end;
   width: max-content;
   max-width: min(88vw, 22rem);
   padding: 6px 9px;
@@ -2989,6 +2987,7 @@ a:focus-visible {
 .steel-sync:not(:has(#steel-sync-status:not(:empty))) { display: none; }
 .steel-sync { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .8rem; }
 .is-studying .steel-sync {
+  pointer-events: auto;
   width: fit-content;
   margin-inline: auto;
   padding: 4px 8px 4px 14px;
@@ -3008,19 +3007,14 @@ a:focus-visible {
 }
 .steel-conflicts h2 { font-size: .95rem; }
 .is-studying .steel-conflicts { max-height: 45vh; overflow: auto; pointer-events: auto; }
-.is-studying .steel-sync button { pointer-events: auto; }
 .steel-conflicts fieldset { min-width: 0; }
 .steel-conflicts fieldset p { white-space: pre-wrap; }
+.steel-account:has(#steel-logout[hidden]) { display: contents; }
+#steel-login, #steel-logout { justify-self: end; }
+#steel-account-status:empty { display: none; }
 @media (max-width: 450px) {
   .steel-account { display: contents; }
-  #steel-login, #steel-logout { justify-self: end; }
-  #steel-account-status:empty { display: none; }
-  .steel-account #steel-account-status:not(:empty) {
-    position: static;
-    grid-column: 1 / -1;
-    justify-self: end;
-    margin: 0;
-  }
+  .steel-account #steel-account-status:not(:empty) { margin: 0; }
   .steel-cloud .site-header { padding-inline: 10px; column-gap: 6px; }
 }
 @media print {

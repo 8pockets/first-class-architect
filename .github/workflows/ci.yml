@@ -124,6 +124,10 @@ jobs:
           npm run sheets:plan
           npm exec -- wrangler deploy --env production --dry-run --outdir tmp/worker-bundle
           npm run test:worker-runtime
+      - name: Test PWA startup, offline answers and recovery
+        run: |
+          npm exec -- playwright install --with-deps chromium webkit
+          npm run test:pwa
       - name: Save verified Worker static assets
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0

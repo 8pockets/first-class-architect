@@ -170,10 +170,10 @@ export function createSteelStore({ request, notify, device = {
     connect({ owner, operations }, signal) {
       if (!/^[a-f0-9]{64}$/.test(owner)) throw new Error("本人確認ができませんでした。");
       const session = { owner, signal, operations: operations.map(validateOperation), acknowledged: new Set(), failures: 0 };
-      queued(session);
+      const pending = queued(session);
       active = session;
       rebuild(active, "login");
-      schedule(0);
+      if (pending.length) schedule(0);
     },
     disconnect() {
       clearTimeout(active?.timer);
