@@ -72,6 +72,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
         progress: "unstarted",
         sourceKind: "pdf prior_question_table",
         coverageTier: "1",
+        learningPriority: "C",
       },
     }),
     new FakeElement({
@@ -81,6 +82,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
         progress: "learning",
         sourceKind: "pdf teaching_material",
         coverageTier: "2",
+        learningPriority: "A",
       },
     }),
     new FakeElement({
@@ -90,6 +92,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
         progress: "mastered",
         sourceKind: "pdf law teaching_material",
         coverageTier: "3",
+        learningPriority: "S",
       },
     }),
   ];
@@ -195,6 +198,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
   const progress = new FakeElement({ value: "all" });
   const sourceKind = new FakeElement({ value: "all" });
   const coverage = new FakeElement({ value: "all" });
+  const priority = new FakeElement({ value: "all" });
   const reviewFilter = new FakeElement({ value: "all" });
   const favoriteFilter = new FakeElement();
   favoriteFilter.checked = false;
@@ -214,6 +218,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
     ["#progress-filter", progress],
     ["#source-kind-filter", sourceKind],
     ["#coverage-filter", coverage],
+    ["#priority-filter", priority],
     ["#favorite-filter", favoriteFilter],
     ["#favorite-status", favoriteStatus],
     ["#toggle-visible-answers", toggleVisibleAnswers],
@@ -286,6 +291,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
     groups,
     canonicalCard,
     coverage,
+    priority,
     favoriteFilter,
     favoriteStatus,
     reviewFilter,
@@ -905,6 +911,22 @@ test("source-kind filtering finds cards by PDF page kind or authority kind", () 
 
   assert.deepEqual(cards.map(({ hidden }) => hidden), [true, true, false]);
   assert.deepEqual(groups.map(({ hidden }) => hidden), [true, false]);
+});
+
+test("learning priority combines with coverage and resets without reordering cards", () => {
+  const { cards, coverage, priority, visibleCount, reset } = bootCatalog();
+  priority.value = "SA";
+  priority.dispatchEvent(new Event("change"));
+  assert.deepEqual(cards.map((card) => card.hidden), [true, false, false]);
+  coverage.value = "advanced-only";
+  coverage.dispatchEvent(new Event("change"));
+  assert.deepEqual(cards.map((card) => card.hidden), [true, true, false]);
+  priority.value = "A";
+  priority.dispatchEvent(new Event("change"));
+  assert.equal(visibleCount.textContent, "0");
+  reset.dispatchEvent(new Event("click"));
+  assert.equal(priority.value, "all");
+  assert.deepEqual(cards.map((card) => card.hidden), [false, false, false]);
 });
 
 test("coverage filtering can isolate each tier or combine core with standard", () => {

@@ -207,12 +207,14 @@ def review(args):
                 report["plan"], proposed, reserved = check_plan(index, plan, {r[12] for r in all_rows})
             if draft is not None:
                 cid, items = stage(draft, proposed, reserved, _load_yaml)
-                validate()
+                # The row projection reloads and validates the staged chapter. Its
+                # new IDs still need assessment before the full publication check.
                 after = question_sheet_rows(catalog, cid, base)
                 new = [r for r in after if r not in before[cid]]
                 require(tuple(r for r in after if r in before[cid]) == before[cid],
                         "既存の問題一覧に差分が出ました")
-                require(len(new) == len(items) and len(QUESTION_SHEET_HEADERS) == 14,
+                require(len(new) == len(items) and QUESTION_SHEET_HEADERS[12:14] == ("問題ID", "理解メモ")
+                        and QUESTION_SHEET_HEADERS[14:] in ((), ("学習優先度",)),
                         "試作件数または列定義が一致しません")
                 for r in new:
                     slug = r[11].split("#")[-1].rsplit(".", 1)[-1]

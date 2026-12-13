@@ -8,6 +8,7 @@ from pathlib import Path
 
 from principle_catalog.catalog import (
     CatalogError,
+    display_principles,
     load_catalog,
     load_public_progress,
     validate_coverage_tier_history,
@@ -17,7 +18,8 @@ from principle_catalog.catalog import (
     validate_question_edition_history,
 )
 from principle_catalog.progress import write_public_progress
-from principle_catalog.question_sheet import QUESTION_SHEET_HEADERS, question_sheet_rows
+from principle_catalog.learning_priority import load_priorities
+from principle_catalog.question_sheet import export_question_sheet
 from principle_catalog.research import load_research_queries
 from principle_catalog.research_questions import (
     RESEARCH_COVERAGE_TIERS_PATH,
@@ -168,14 +170,16 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "export-question-sheet":
         try:
-            rows = question_sheet_rows(load_catalog(), args.chapter, args.base_url, args.question_id)
+            export = export_question_sheet(load_catalog(), args.chapter, args.base_url, args.question_id)
         except CatalogError as error:
             parser.error(str(error))
-        print(json.dumps({"headers": QUESTION_SHEET_HEADERS, "rows": rows}, ensure_ascii=False, indent=2))
+        print(json.dumps(export, ensure_ascii=False, indent=2))
         return 0
     if args.command == "validate":
         catalog = load_catalog()
-        load_chapters(catalog.taxonomy.display_schema)
+        load_priorities("steel", display_principles(catalog, published_only=True))
+        for chapter in load_chapters(catalog.taxonomy.display_schema):
+            load_priorities(chapter.id, chapter.principles)
         exam_audit = load_exam_coverage(catalog)
         research_queries = load_research_queries(catalog)
         research_questions = load_research_questions(catalog)

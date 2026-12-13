@@ -15,6 +15,7 @@ from urllib.parse import urljoin, urlsplit
 import principle_catalog.catalog as catalog_module
 from principle_catalog.chapters import ChapterCatalog, load_chapters
 from principle_catalog.figures import question_figure
+from principle_catalog.learning_priority import LearningPriority, RANK_LABELS, load_priorities
 from principle_catalog.practice import load_practice, render_practice
 from principle_catalog.exam_coverage import ExamCoverageAudit, load_exam_coverage
 from principle_catalog.catalog import (
@@ -304,6 +305,25 @@ def _content_revision(item: Principle, facets: CardDisplayFacets) -> str:
     }, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
+def _priority_filter(priorities: dict[str, LearningPriority]) -> str:
+    if not priorities:
+        return ""
+    counts = Counter(priority.rank for priority in priorities.values())
+    options = "".join(
+        f'<option value="{rank}">{rank} {label}（{counts[rank]}問）</option>'
+        for rank, label in RANK_LABELS.items()
+    )
+    return f"""
+      <label class="select-field priority-field">
+        <span>学習優先度</span>
+        <select id="priority-filter">
+          <option value="all">すべて</option>
+          <option value="SA">S・A（{counts["S"] + counts["A"]}問）</option>
+          {options}
+        </select>
+      </label>"""
+
+
 def _card(
     catalog: Catalog | ChapterCatalog,
     item: Principle,
@@ -316,6 +336,7 @@ def _card(
     taxonomy_context: tuple[str, ...],
     research_queries: ResearchQueryPair | None,
     practice_html: str = "",
+    priority: LearningPriority | None = None,
 ) -> str:
     if item.question is None:
         raise ValueError(f"published principle has no confirmation question: {item.id}")
@@ -400,6 +421,12 @@ def _card(
         for alias in legacy_anchor_aliases
         if alias != item.code
     )
+    priority_badge = priority_details = priority_attribute = ""
+    if priority:
+        description = escape(priority.description)
+        priority_attribute = f' data-learning-priority="{priority.rank}"'
+        priority_badge = f'<span class="priority-badge" title="{description}">優先度 {priority.rank}</span>'
+        priority_details = f'<p class="card-priority">{description}</p>'
     return f"""
 <article class="principle-card" id="{escape(item.code)}"
   data-study-id="{escape(item.id)}"
@@ -415,12 +442,13 @@ def _card(
   data-progress="{escape(progress)}"
   data-source-kind="{escape(' '.join(source_kinds))}"
   data-coverage-tier="{coverage_tier.tier}"
-  data-coverage-label="{escape(coverage_tier.label)}"
+  data-coverage-label="{escape(coverage_tier.label)}"{priority_attribute}
   data-search="{escape(search_text.casefold())}">
   {legacy_anchors}
   <header class="card-header">
     <div class="badge-row">
       <span class="coverage-badge coverage-{escape(coverage_tier.slug)}">{escape(coverage_tier.label)}</span>
+      {priority_badge}
     </div>
     <p class="card-id">{escape(question_reference)}</p>
     <h3>{escape(section_title)}</h3>
@@ -461,6 +489,7 @@ def _card(
     <summary class="card-action" title="補助情報（回答状況・種類・履歴・出典）">{_action_icon('info')}<span class="visually-hidden">補助情報：{escape(question_reference)}</span></summary>
     <div class="card-tools-content">
     <p class="answer-status-details" data-answer-status-details>未回答</p>
+    {priority_details}
     <p class="card-content-type">内容の種類 <span class="type-badge type-{escape(item.type)}">{_TYPE_LABELS[item.type]}</span></p>
     <details class="answer-history" data-answer-history>
       <summary>この問題の回答履歴</summary>
@@ -515,6 +544,7 @@ def _taxonomy_sections(
     practice_variants: dict | None = None,
     *,
     practice_reference_only: bool = False,
+    priorities: dict[str, LearningPriority] | None = None,
 ) -> str:
     by_subtopic: dict[str, list[Principle]] = {}
     for item in items:
@@ -548,6 +578,7 @@ def _taxonomy_sections(
                         render_practice(variant, reference_only=practice_reference_only)
                         for variant in (practice_variants or {}).get(item.id, ())
                     ),
+                    priority=priorities.get(item.id) if priorities else None,
                 )
                 for item in subtopic_items
             )
@@ -1262,6 +1293,7 @@ def _page(
         placeholder = "例：座屈、アンカーボルト、溶接"
     if not published:
         raise ValueError("no source-checked principles are available for publication")
+    priorities = load_priorities(chapter_id, published, published_subset=True)
     type_counts = Counter(item.type for item in published)
     progress_counts = Counter(
         projection.items.get(item.id, "unstarted") for item in published
@@ -1431,6 +1463,7 @@ def _page(
           <option value="core+standard">骨格＋標準</option>
         </select>
       </label>
+      {_priority_filter(priorities)}
       <details class="advanced-filters">
         <summary>詳細条件：種類・学習計画・出典</summary>
         <div class="advanced-filter-fields">
@@ -1516,6 +1549,7 @@ def _page(
           research_queries,
           practice_variants,
           practice_reference_only=worker,
+          priorities=priorities,
       )}
       <p class="empty-state" id="empty-state" hidden>条件に一致する原理がありません。</p>
     </div>

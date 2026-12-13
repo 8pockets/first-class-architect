@@ -35,6 +35,10 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
                 assert 'id="steel-sync-status"' in content
                 assert 'id="steel-conflicts"' in content
             if path.startswith("chapters/"):
+                assert 'id="priority-filter"' in content
+                assert content.count('class="priority-badge"') == content.count('class="principle-card"')
+                assert content.count('class="card-priority"') == content.count('class="principle-card"')
+                assert 'value="SA"' in content
                 assert "確認問題（自作・2択）" not in content
                 assert content.count("2択問題は台帳の内容から作成した自作です。") == 1
                 for name in ("chapter-back", "chapter-menu-link"):
@@ -146,6 +150,8 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
     assert 'data-study-id="structure.example.beam-flexure-shear"' in chapter
     assert '<p class="card-id">K13-R1 Q001</p>' in chapter
     assert 'data-chapter="example"' in chapter
+    assert 'data-learning-priority=' not in chapter
+    assert 'id="priority-filter"' not in chapter
     assert "今日の学習（1問）" in chapter
     assert chapter.count('data-research-search="explanation">解説を見る</a>') == 1
     query = f"追加章 {first_section['title']} {first_section['principles'][0]['principle']} 解説"
