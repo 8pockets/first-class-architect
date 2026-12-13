@@ -7,6 +7,7 @@ import pytest
 import yaml
 
 from principle_catalog import site
+from principle_catalog.research import google_search_url
 
 
 def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
@@ -143,3 +144,6 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
     assert '<p class="card-id">K13-R1 Q001</p>' in chapter
     assert 'data-chapter="example"' in chapter
     assert "今日の学習（1問）" in chapter
+    assert chapter.count('data-research-search="explanation">解説を見る</a>') == 1
+    query = f"追加章 {first_section['title']} {first_section['principles'][0]['principle']} 解説"
+    assert f'href="{google_search_url(query)}"' in chapter

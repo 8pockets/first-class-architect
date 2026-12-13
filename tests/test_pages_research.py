@@ -15,7 +15,8 @@ import pytest
 import yaml
 
 import principle_catalog.site as site_module
-from principle_catalog.catalog import CatalogError, display_principles, load_catalog
+from principle_catalog.catalog import CatalogError, display_principles, display_question_reference, load_catalog
+from principle_catalog.chapters import load_chapters
 from principle_catalog.models import (
     ResearchCoverageRecord,
     ResearchCoverageRevision,
@@ -1236,6 +1237,21 @@ def test_confirmed_card_with_queries_adds_one_explanation_button_inside_answer(
     hidden = re.search(r"\.explanation-search-button\s*\{([^}]*)\}", print_rules)
     assert hidden is not None
     assert "display: none !important" in hidden.group(1)
+
+
+def test_added_chapters_search_by_public_topic_inside_each_answer(tmp_path: Path) -> None:
+    _, _, output = _build(tmp_path)
+    for chapter in load_chapters(load_catalog().taxonomy.display_schema):
+        html = (output / "chapters" / chapter.id / "index.html").read_text(encoding="utf-8")
+        assert len(_explanation_search_links(html)) == len(chapter.principles)
+        for item in chapter.principles:
+            card = _root_card(html, item.code)
+            answer = card.split('class="answer-content">', 1)[1].split("</details>", 1)[0]
+            [(href, _, label, text)] = _explanation_search_links(answer)
+            assert text == "解説を見る"
+            assert display_question_reference(chapter, item, None) in label
+            query = f"{chapter.title} {item.section_title} {item.principle} 解説"
+            assert unescape(href) == google_search_url(query)
 
 
 def test_every_card_has_one_direct_explanation_search_and_no_visible_search_trails(
