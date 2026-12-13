@@ -90,7 +90,7 @@ principles:
   order: 4
   type: rule
   principle: FA材H形鋼梁のフランジ・ウェブ幅厚比上限
-  conclusion: FA材の炭素鋼H形鋼梁では、フランジ上限は9√(235/F)、ウェブ上限は60√(235/F)で、ウェブの上限が大きい。
+  conclusion: FA材の炭素鋼H形鋼梁では、フランジ上限は9√(235/F)、ウェブ上限は60√(235/F)で、F＝235N/mm²なら平方根の部分は1になる。フランジは9、ウェブは60である。
   reason: 教材に記載なし
   conditions:
   - 炭素鋼H形鋼梁
@@ -115,13 +115,13 @@ principles:
   - S-K6-WIDTH-THICKNESS-LIMIT-MEANING
   editorial_status: source_checked
   question:
-    prompt: F=235N/mm²のFA材H形鋼梁で、教材のフランジ幅厚比上限について、正しい結論はどちらか。
+    prompt: 基準強度Fが235N/mm²で部材種別がFAの炭素鋼H形鋼梁について、フランジの幅厚比の上限として正しい結論はどちらか。
     choices:
       A: '60'
       B: '9'
     correct: B
   display_content:
-    rule: FA材の炭素鋼H形鋼梁では、フランジ上限は9√(235/F)、ウェブ上限は60√(235/F)で、ウェブの上限が大きい。
+    rule: FA材の炭素鋼H形鋼梁では、フランジ上限は9√(235/F)、ウェブ上限は60√(235/F)で、F＝235N/mm²なら平方根の部分は1になる。フランジは9、ウェブは60である。
     applicability:
     - 炭素鋼H形鋼梁
     - 部材種別FA

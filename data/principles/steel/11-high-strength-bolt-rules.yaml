@@ -98,7 +98,7 @@ principles:
   order: 3
   type: rule
   principle: ボルトの最小縁端距離
-  conclusion: 最小縁端距離は、縁端の種類と軸径に応じて教材表の値以上とする。
+  conclusion: 最小縁端距離はボルトの軸径と縁の加工方法で決まる。軸径20mmのせん断切断縁では34mm以上が必要で、26mmは同じ軸径で圧延縁などに適用する値である。
   reason: 教材に記載なし
   conditions:
   - 軸径12/16/20/22/24/27mmの順に、せん断縁・手動ガス切断縁は22/28/34/38/44/49mm
@@ -118,13 +118,13 @@ principles:
   - S-K6-BOLT-EDGE-DISTANCE-TERM-IDENTIFICATION
   editorial_status: source_checked
   question:
-    prompt: 軸径20mm、せん断縁の接合板で、教材表による最小縁端距離について、正しい結論はどちらか。
+    prompt: 高力ボルト接合で、ボルトの軸径は20mm、接合板の縁はせん断切断縁とする。この縁で確保する最小縁端距離について、正しい結論はどちらか。
     choices:
       A: 34mm以上
       B: 26mm以上
     correct: A
   display_content:
-    rule: 最小縁端距離は、縁端の種類と軸径に応じて教材表の値以上とする。
+    rule: 最小縁端距離はボルトの軸径と縁の加工方法で決まる。軸径20mmのせん断切断縁では34mm以上が必要で、26mmは同じ軸径で圧延縁などに適用する値である。
     applicability:
     - 軸径12/16/20/22/24/27mmの順に、せん断縁・手動ガス切断縁は22/28/34/38/44/49mm
     - 同じ順に、圧延縁・自動ガス切断縁・のこ引き縁・機械仕上げ縁は18/22/26/28/32/36mm
@@ -256,7 +256,7 @@ principles:
   order: 7
   type: identification
   principle: はしあき距離・へりあき距離の識別
-  conclusion: 教材図では、荷重方向の材端からボルト中心までをはしあき距離、荷重方向と直交する材縁からボルト中心までをへりあき距離として示す。
+  conclusion: ボルト中心から荷重方向に測った材端までの距離を「はしあき距離」、荷重と直交する方向に測った材縁までの距離を「へりあき距離」という。
   reason: 教材に記載なし
   conditions:
   - 引張力を受けるボルト接合板の縁端距離を読む場合
@@ -276,7 +276,7 @@ principles:
       B: はしあき距離
     correct: B
   display_content:
-    definition: 教材図では、荷重方向の材端からボルト中心までをはしあき距離、荷重方向と直交する材縁からボルト中心までをへりあき距離として示す。
+    definition: ボルト中心から荷重方向に測った材端までの距離を「はしあき距離」、荷重と直交する方向に測った材縁までの距離を「へりあき距離」という。
     distinguishing_conditions:
     - 引張力を受けるボルト接合板の縁端距離を読む場合
     confusable_points:

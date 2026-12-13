@@ -19,6 +19,45 @@ def catalog():
     return load_catalog()
 
 
+@pytest.mark.parametrize("field, reference", [
+    ("prompt", "教 材の規定"),
+    ("A", "上記の表"),
+    ("B", "前述の内容"),
+    ("prompt", "下図の配置"),
+    ("reason", "テキストを参照"),
+    ("applicability", "教材の表による"),
+])
+def test_study_text_cannot_require_external_material(catalog, tmp_path, field, reference):
+    data = yaml.safe_load(Path("data/principles/chapters/rc.yaml").read_text())
+    items = [item for section in data["sections"] for item in section["principles"]]
+    item = next(i for i in items if i["type"] == ("rule" if field == "applicability" else "principle"))
+    if field == "applicability":
+        item["display_content"][field].append(reference)
+    elif field == "reason":
+        item[field] = reference
+    elif field == "prompt":
+        item["question"][field] = reference + "について、正しい結論はどちらか。"
+    else:
+        item["question"]["choices"] = {"A": "比較する条件", "B": "比較する対象"}
+        item["question"]["choices"][field] = reference
+    (tmp_path / "rc.yaml").write_text(yaml.safe_dump(data, allow_unicode=True))
+    with pytest.raises(CatalogError, match="self-contained"):
+        load_chapters(catalog.taxonomy.display_schema, tmp_path)
+
+
+def test_published_questions_stand_alone_and_keep_sources_and_embedded_figures(catalog):
+    rows = question_sheet_rows(catalog, "steel", BASE_URL)
+    assert all("教材" not in "".join(row[4:9]) for row in rows)
+    assert any("教材" in row[9] for row in rows)
+    assert any("図1" in row[5] and row[10] for row in rows)
+    by_number = {row[0]: row for row in rows}
+    assert "たわみ" in by_number["K6-R3 Q047"][4]
+    bracing = by_number["K6-R3 Q075"]
+    assert all(value in bracing[4] for value in ("170＋20n", "130＋20n", "λ＝200"))
+    assert "2箇所から4箇所" in bracing[8]
+    assert "許容値を超え" in by_number["K6-R3 Q208"][4]
+
+
 def test_steel_sheet_preserves_number_key_and_public_link(catalog):
     rows = question_sheet_rows(catalog, "steel", BASE_URL)
     items = display_principles(catalog, published_only=True)

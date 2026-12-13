@@ -49,10 +49,10 @@ principles:
   order: 2
   type: identification
   principle: 打込み耐火被覆の施工法と特徴
-  conclusion: 教材でいう打込み耐火被覆は、鉄骨の周囲に軽量コンクリート等を打設して覆う方式である。教材の『接合部がない・施工性に優れる』という一律の比較評価は採らない。
+  conclusion: 打込み工法は、鉄骨の周囲に型枠を設け、軽量コンクリートなどを打設して耐火被覆をつくる工法である。
   reason: 教材に記載なし
   conditions:
-  - 教材P205の打込み工法の識別
+  - 型枠の中に被覆材料を打ち込む場合
   - 必要な被覆厚・材料・耐火性能は採用仕様ごとに確認する
   source:
     pages:
@@ -61,18 +61,18 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   question:
-    prompt: 鉄骨の周囲に型枠を設けてコンクリート系の材料を打設する、教材の耐火被覆工法について、正しい結論はどちらか。
+    prompt: 鉄骨の周囲に型枠を設け、軽量コンクリートを打設して鉄骨を覆う。この耐火被覆工法の名称として、正しい結論はどちらか。
     choices:
       A: 打込み
       B: 塗仕上げ
     correct: A
   display_content:
-    definition: 教材でいう打込み耐火被覆は、鉄骨の周囲に軽量コンクリート等を打設して覆う方式である。教材の『接合部がない・施工性に優れる』という一律の比較評価は採らない。
+    definition: 打込み工法は、鉄骨の周囲に型枠を設け、軽量コンクリートなどを打設して耐火被覆をつくる工法である。
     distinguishing_conditions:
-    - 教材P205の打込み工法の識別
+    - 型枠の中に被覆材料を打ち込む場合
     - 必要な被覆厚・材料・耐火性能は採用仕様ごとに確認する
     confusable_points:
-    - 本問では「塗仕上げ」と区別する。
+    - 鉄骨の表面に被覆材料を塗り付ける塗仕上げとは、材料の施工方法が異なる。
   verification:
     statement_source: verified
     explanation_completeness: complete

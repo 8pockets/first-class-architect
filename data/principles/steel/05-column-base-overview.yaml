@@ -166,7 +166,7 @@ principles:
   - S-K6-EXPOSED-BASE-MODEL-BY-DESIGN-TARGET
   editorial_status: source_checked
   question:
-    prompt: 通常の露出柱脚で公称軸径24mmのアンカーボルトを用いるとき、教材の孔径上限について、正しい結論はどちらか。
+    prompt: 一般的な露出柱脚のベースプレートに、公称軸径24mmのアンカーボルトを通す。アンカーボルト孔の直径の上限として、正しい結論はどちらか。
     choices:
       A: 26mm
       B: 29mm
@@ -176,7 +176,8 @@ principles:
     applicability:
     - 通常の露出柱脚のベースプレートのアンカーボルト孔
     - 公称軸径に対する孔径の上限
-    numbers_exceptions: []
+    numbers_exceptions:
+    - 上限は24＋5＝29mm。26mmは上限の範囲内だが、最大の孔径ではない。
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -187,13 +188,12 @@ principles:
   display_content:
     rule: ベースプレート厚さはアンカーボルト径の1.3倍以上とする。
     applicability:
-    - 教材で示す通常の露出柱脚の仕様
-    - アンカーボルト径の1.3倍という厚さの条件を適用する場合
+    - 露出柱脚でベースプレート厚さの仕様規定を適用する場合
     numbers_exceptions:
-    - ベースプレート厚さはアンカーボルト径の1.3倍以上とする。
+    - 下限は24×1.3＝31.2mm。28.8mmは径の1.2倍にしかならない。
   principle: 露出柱脚ベースプレートの厚さ
   question:
-    prompt: 教材の露出柱脚の仕様を適用し、アンカーボルト径を24mmとする。ベースプレート厚さの下限として正しい結論はどちらか。
+    prompt: 鉄骨造の露出柱脚を仕様規定に従って設計する。アンカーボルトの径が24mmのとき、ベースプレートの厚さの下限として、正しい結論はどちらか。
     choices:
       A: 31.2mm以上とする
       B: 28.8mm以上とする
@@ -201,7 +201,7 @@ principles:
   conclusion: ベースプレート厚さはアンカーボルト径の1.3倍以上とする。
   reason: ベースプレートの変形を抑えるため。
   conditions:
-  - 教材で示す通常の露出柱脚の仕様
+  - 露出柱脚でベースプレート厚さの仕様規定を適用する場合
   - アンカーボルト径の1.3倍という厚さの条件を適用する場合
   source:
     pages:
@@ -240,7 +240,7 @@ principles:
   - S-K6-EXPOSED-BASE-MODEL-BY-DESIGN-TARGET
   editorial_status: source_checked
   question:
-    prompt: 露出柱脚で下面摩擦耐力80kN、アンカーボルトせん断耐力50kNと評価した場合、教材のせん断耐力の扱いについて、正しい結論はどちらか。
+    prompt: 一般的な露出柱脚で、ベースプレート下面の摩擦耐力は80kN、アンカーボルトのせん断耐力は50kNである。柱脚のせん断耐力の評価として、正しい結論はどちらか。
     choices:
       A: 80kNを採用する
       B: 130kNを採用する
@@ -250,7 +250,8 @@ principles:
     applicability:
     - 通常の露出柱脚の最大又は降伏せん断耐力
     - 摩擦耐力とアンカーボルトせん断耐力の同時加算を見込まない評価
-    numbers_exceptions: []
+    numbers_exceptions:
+    - 80kNと50kNの大きい方は80kN。130kNは両者の合計なので採用しない。
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -261,13 +262,12 @@ principles:
   display_content:
     rule: 根巻き高さは柱の大きい見付け幅の2.5倍以上とし、上端部の帯筋を密に配置する。
     applicability:
-    - 教材で示す根巻き柱脚の仕様
-    - 根巻き高さを大きい見付け幅の2.5倍以上とする条件を適用
+    - 根巻き柱脚で根巻き高さの仕様規定を適用する場合
     numbers_exceptions:
-    - 根巻き高さは柱の大きい見付け幅の2.5倍以上とし、上端部の帯筋を密に配置する。
+    - 高さの下限は400×2.5＝1,000mm。800mmは柱幅の2倍で不足する。
   principle: 根巻き柱脚の高さと上端拘束
   question:
-    prompt: 教材の根巻き柱脚の高さの仕様を適用し、柱の大きい見付け幅を400mmとする。根巻き高さの下限として正しい結論はどちらか。
+    prompt: 鉄骨造の根巻き柱脚を仕様規定に従って設計する。柱の見付け幅の大きい方が400mmのとき、根巻き部分の高さの下限として、正しい結論はどちらか。
     choices:
       A: 800mm以上とする
       B: 1000mm以上とする
@@ -275,7 +275,7 @@ principles:
   conclusion: 根巻き高さは柱の大きい見付け幅の2.5倍以上とし、上端部の帯筋を密に配置する。
   reason: 根巻き部のせん断降伏を防いで曲げ降伏を先行させ、上端へ集中する力に対してコンクリートを拘束するため。
   conditions:
-  - 教材で示す根巻き柱脚の仕様
+  - 根巻き柱脚で根巻き高さの仕様規定を適用する場合
   - 根巻き高さを大きい見付け幅の2.5倍以上とする条件を適用
   source:
     pages:
@@ -300,7 +300,7 @@ principles:
   reason: 教材に記載なし
   conditions:
   - 埋込み形式柱脚の応力解析
-  - 特別な剛性検討を行わない教材の標準的モデル
+  - 柱脚の剛性を個別に検討しない場合の簡略なモデル
   source:
     pages:
     - 172
@@ -313,7 +313,7 @@ principles:
   - S-K6-EMBEDDED-BASE-MINIMUM-DEPTH
   editorial_status: source_checked
   question:
-    prompt: 柱幅400mmの埋込み柱脚を教材の標準的モデルで計算するとき、固定位置について、正しい結論はどちらか。
+    prompt: 柱幅400mmの埋込み柱脚で、剛性を個別に検討せずに応力解析を行う。基礎コンクリートの上端を基準とした柱の固定点の位置として、正しい結論はどちらか。
     choices:
       A: 基礎上端から800mm下
       B: 基礎上端から600mm下
@@ -322,8 +322,9 @@ principles:
     rule: 埋込み柱脚は、ベースプレート位置ではなく、基礎コンクリートまたは地中梁上端から柱幅の1.5倍下がった位置を固定点として計算する。
     applicability:
     - 埋込み形式柱脚の応力解析
-    - 特別な剛性検討を行わない教材の標準的モデル
-    numbers_exceptions: []
+    - 柱脚の剛性を個別に検討しない場合の簡略なモデル
+    numbers_exceptions:
+    - 柱幅400mmの1.5倍は600mmなので、固定点は基礎上端から600mm下となる。
   verification:
     statement_source: verified
     explanation_completeness: complete

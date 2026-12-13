@@ -151,9 +151,11 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
     taxonomy = TaxonomyProjection(
         schema, (TaxonomyGroup(group_id, title, 1, tuple(sections.values())),), assignments,
     )
-    return ChapterCatalog(
+    chapter = ChapterCatalog(
         chapter_id, title, order, tuple(principles), taxonomy, tiers, question_edition, question_numbers,
     )
+    validation._check_explanations(chapter, path)
+    return chapter
 
 
 def load_chapters(schema: DisplaySchema, directory: Path = CHAPTERS_PATH) -> tuple[ChapterCatalog, ...]:

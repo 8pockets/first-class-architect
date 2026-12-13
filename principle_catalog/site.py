@@ -278,6 +278,15 @@ def _prerequisite_links(catalog: Catalog | ChapterCatalog, item: Principle) -> s
 
 
 def _question_revision(item: Principle, facets: CardDisplayFacets) -> str:
+    content = _content_revision(item, facets)
+    # An approved rewording keeps progress only for that exact content.
+    # Any later change automatically starts a new revision.
+    if item.review_revision and item.review_revision.content == content:
+        return item.review_revision.revision
+    return content
+
+
+def _content_revision(item: Principle, facets: CardDisplayFacets) -> str:
     if item.question is None:
         raise ValueError(f"published principle has no confirmation question: {item.id}")
     # Numbering/taxonomy/source metadata can change without regrading history.

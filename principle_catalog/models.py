@@ -117,6 +117,12 @@ class BinaryQuestion:
 
 
 @dataclass(frozen=True)
+class ReviewRevision:
+    content: str
+    revision: str
+
+
+@dataclass(frozen=True)
 class Principle:
     id: str
     section_id: str
@@ -140,6 +146,7 @@ class Principle:
         explanation_completeness="unreviewed",
         conditions_completeness="unreviewed",
     )
+    review_revision: ReviewRevision | None = None
 
     @property
     def key(self) -> str:
