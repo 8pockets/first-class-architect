@@ -251,20 +251,13 @@ def _action_icon(name: str) -> str:
     )
 
 
-def _explanation_search_action(
-    item: Principle,
-    queries: ResearchQueryPair | None,
-    *,
-    neutral: str | None = None,
-) -> str:
-    if queries is None:
+def _explanation_search_action(query: str | None, reference: str) -> str:
+    if query is None:
         return ""
-    accessible_name = (
-        f"{neutral or item.principle}：解説を見る（Google検索・別タブ）"
-    )
+    accessible_name = f"{reference}：解説を見る（Google検索・別タブ）"
     return f"""
 <div class="explanation-search-action">
-  <a class="explanation-search-button" href="{escape(google_search_url(queries.explanation))}" target="_blank"
+  <a class="explanation-search-button" href="{escape(google_search_url(query))}" target="_blank"
     rel="external nofollow noopener noreferrer" referrerpolicy="no-referrer"
     aria-label="{escape(accessible_name)}"
     data-research-search="explanation">解説を見る</a>
@@ -328,9 +321,12 @@ def _card(
 ) -> str:
     if item.question is None:
         raise ValueError(f"published principle has no confirmation question: {item.id}")
+    explanation_query = research_queries.explanation if research_queries else None
     if isinstance(catalog, ChapterCatalog):
         coverage_tier = _TIERS[catalog.tiers[item.id]]
         introduction_order = item.order
+        if catalog.id == "rc":
+            explanation_query = f"RC造 {item.section_title} {item.principle} 解説"
     else:
         coverage = catalog_module.coverage_assignment(catalog, item)
         coverage_tier = catalog.coverage.tiers[coverage.tier]
@@ -456,7 +452,7 @@ def _card(
       <div data-understanding-note="{escape(item.id)}"></div>
       <p class="card-id">{escape(item.code)}</p>
       {_authoritative_sources(item)}
-      {_explanation_search_action(item, research_queries, neutral=question_reference)}
+      {_explanation_search_action(explanation_query, question_reference)}
       {_prerequisite_links(catalog, item)}
       {practice_html}
     </div>
@@ -909,7 +905,7 @@ def _research_card(
     <h4>根拠の状態</h4>
     <ul>{evidence}</ul>
   </aside>
-  {_explanation_search_action(item, queries)}
+  {_explanation_search_action(queries.explanation, item.principle)}
   <footer class="card-source research-card-source">
     <a href="#{escape(item.code)}" data-principle-link aria-label="{escape(item.principle)}への固定リンク">#</a>
   </footer>
