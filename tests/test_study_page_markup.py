@@ -114,8 +114,7 @@ def test_search_and_progress_fold_without_hiding_save_status(page):
         assert not any(parent["tag"] == "details" for parent in markup.by_id(identifier)["parents"])
         assert markup.by_id(identifier)["parents"][-1]["attrs"].get("class") == "study-notices"
     assert any(parent["attrs"].get("class") == "study-progress-summary" for parent in markup.by_id("study-metrics")["parents"])
-    for identifier in ("history-export", "history-import"):
-        assert any(parent["tag"] == "details" for parent in markup.by_id(identifier)["parents"])
+    assert not any(node["attrs"].get("class") == "study-history-controls" for node in markup.elements)
 
 
 def test_count_targets_and_scripts_have_explicit_contracts(page):

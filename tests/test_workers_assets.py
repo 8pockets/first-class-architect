@@ -23,7 +23,19 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     assert 'src="/assets/steel-app.js"' in html
     assert 'id="steel-login"' in top
     assert 'id="steel-login"' in html
-    assert 'id="steel-import-file"' in html
+    for path in ("index.html", "chapters/steel/index.html", "chapters/rc/index.html"):
+        for build, home in ((worker, "/"), (pages, "https://example.invalid/first-class-architect/")):
+            content = (build / path).read_text()
+            assert "使い方・履歴の管理" not in content
+            assert "学習データの引き継ぎ・バックアップ" not in content
+            assert 'id="steel-transfer"' not in content
+            assert 'type="file"' not in content
+            if build == worker:
+                assert 'id="steel-sync-status"' in content
+                assert 'id="steel-conflicts"' in content
+            if path.startswith("chapters/"):
+                for name in ("chapter-back", "chapter-menu-link"):
+                    assert f'<a class="{name}" href="{home}">ホームに戻る</a>' in content
     assert html.count("追加資料：") == 6
     assert "data-practice-choice" not in html
     assert (worker / "404.html").read_text() == top

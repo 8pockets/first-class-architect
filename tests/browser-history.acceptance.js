@@ -10,7 +10,7 @@ async (page) => {
   const results = [];
 
   for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
-    const context = await browser.newContext({ viewport, timezoneId: "Asia/Tokyo", acceptDownloads: true });
+    const context = await browser.newContext({ viewport, timezoneId: "Asia/Tokyo" });
     const errors = [];
     const requests = [];
     let revisionOverride = false;
@@ -148,36 +148,18 @@ async (page) => {
       check(Math.abs(beforeY - afterY) <= 2, `Answer choice moved viewport: ${beforeY} -> ${afterY}`);
       check(await view.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Horizontal overflow after answering");
 
-      await view.locator(".study-history-controls summary").click();
-      const [download] = await Promise.all([view.waitForEvent("download"), view.locator("#history-export").click()]);
-      const stream = await download.createReadStream();
-      let backup = "";
-      for await (const chunk of stream) backup += chunk.toString("utf8");
-      const archive = JSON.parse(backup);
-      check(archive.format === "architect-steel-answer-history" && archive.events.length > 0, "Export is not a valid history archive");
-      const countBeforeImport = (await answers()).length;
-      await view.locator("#history-import").setInputFiles({ name: "history.json", mimeType: "application/json", buffer: Buffer.from(backup) });
-      await view.waitForFunction(() => document.querySelector("#history-status").textContent.includes("0件の履歴を追加"));
-      check((await answers()).length === countBeforeImport, "Backup import duplicated existing answers");
-      const importedItem = inventory.at(-1);
-      const importedEvent = { ...archive.events.find((event) => event.type === "answer"),
-        id: "acceptance-import-event", attemptId: "acceptance-import-attempt", sessionId: "acceptance-import-session",
-        itemId: importedItem.id, revision: importedItem.revision,
-        choice: importedItem.correct, correctChoice: importedItem.correct, correct: true, independent: true };
-      const additionalArchive = JSON.stringify({ ...archive, events: [importedEvent] });
-      const originalIds = (await answers()).map((event) => event.id);
-      await view.locator("#history-import").setInputFiles({ name: "additional.json", mimeType: "application/json", buffer: Buffer.from(additionalArchive) });
-      await view.waitForFunction(() => document.querySelector("#history-status").textContent.includes("1件の履歴を追加"));
-      const mergedAnswers = await answers();
-      check(mergedAnswers.length === countBeforeImport + 1 && originalIds.every((id) => mergedAnswers.some((event) => event.id === id)), "Import replaced rather than merged existing history");
-      await view.locator("#history-import").setInputFiles({ name: "invalid.json", mimeType: "application/json", buffer: Buffer.from('{"format":"wrong","events":[]}') });
-      await view.waitForFunction(() => document.querySelector("#history-status").dataset.error === "true");
-      check((await answers()).length === countBeforeImport + 1, "Invalid import changed history");
+      check(await view.locator("#history-export, #history-import").count() === 0, "Manual history controls remain");
+      const savedIDs = (await answers()).map((event) => event.id);
+      await view.getByRole("link", { name: "ホームに戻る", exact: true }).click();
+      await view.locator('[data-chapter-link="steel"]').click();
+      const restoredIDs = new Set((await answers()).map((event) => event.id));
+      check(restoredIDs.size === savedIDs.length && savedIDs.every((id) => restoredIDs.has(id)),
+        "Returning home and reopening the chapter changed saved answers");
 
       const otherTab = await context.newPage();
       await otherTab.goto(base + "chapters/steel/", { waitUntil: "networkidle" });
       await otherTab.evaluate(() => window.__setHistoryTestDay(9));
-      const tabItem = inventory.find((item) => item.tier === "3" && ![first.id, second.id, fresh.id, importedItem.id].includes(item.id));
+      const tabItem = inventory.find((item) => item.tier === "3" && ![first.id, second.id, fresh.id].includes(item.id));
       await choose(tabItem, false, otherTab);
       check((await answers(tabItem)).length === 1, "A second tab's appended answer was lost");
       await otherTab.close();
@@ -234,7 +216,7 @@ async (page) => {
       check(errors.length === 0, `Browser errors: ${errors.join("; ")}`);
       check(requests.every((request) => request.method === "GET" && request.url.startsWith(base)), "History caused an outbound or mutating network request");
       results.push({ viewport, cards: inventory.length, answerEvents: (await answers()).length,
-        backupEvents: archive.events.length, scrollDelta: afterY - beforeY,
+        scrollDelta: afterY - beforeY,
         browserErrors: errors.length, networkRequests: requests.length, passed: true });
     } finally { await context.close(); }
   }

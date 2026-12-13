@@ -19,7 +19,7 @@ async (page) => {
 
   async function returnToChapters(view) {
     await view.locator("#study-session-menu > summary").click();
-    await view.getByRole("link", { name: "チャプター一覧へ" }).click();
+    await view.getByRole("link", { name: "ホームに戻る", exact: true }).click();
     await view.locator("#chapter-list").waitFor();
   }
 
@@ -66,7 +66,16 @@ async (page) => {
 
     await phone.getByRole("button", { name: "モックでログイン" }).click();
     await synced(phone);
+    check(await phone.locator("#steel-transfer").count() === 0, "Home still has transfer controls");
     await expectText(chapter(phone, "steel").locator("[data-chapter-started]"), "0");
+    await chapter(phone, "steel").click();
+    await synced(phone);
+    check(await phone.locator("#steel-transfer, .study-history-controls").count() === 0, "Chapter still has management controls");
+    const homeLink = phone.getByRole("link", { name: "ホームに戻る", exact: true });
+    check(await homeLink.evaluate((link) => getComputedStyle(link).color === getComputedStyle(link.closest("header")).color
+      && link.getBoundingClientRect().height >= 44), "Home link lost header contrast or tap area");
+    await homeLink.click();
+    await phone.locator("#chapter-list").waitFor();
     await chapter(phone, "steel").click();
     await phone.locator("#study-start").click();
     await active(phone).nth(9).waitFor();
@@ -139,12 +148,12 @@ async (page) => {
     await desktop.locator("#study-browse").click();
     const card = desktop.locator('[data-study-id="structure.rc.beam-flexure-shear"]:visible');
     await card.locator("[data-answer-disclosure] > summary").click();
-    await desktop.getByRole("link", { name: "← チャプター一覧" }).click();
+    await desktop.getByRole("link", { name: "ホームに戻る", exact: true }).click();
     await expectText(chapter(desktop, "rc").locator("[data-chapter-started]"), "0");
     await chapter(desktop, "rc").click();
     await desktop.locator("#study-browse").click();
     await card.locator('[data-answer-choice="A"]').click();
-    await desktop.getByRole("link", { name: "← チャプター一覧" }).click();
+    await desktop.getByRole("link", { name: "ホームに戻る", exact: true }).click();
     await expectText(chapter(desktop, "rc").locator("[data-chapter-started]"), "1");
     await expectText(chapter(desktop, "steel").locator("[data-chapter-started]"), "0");
     const oldAnchor = "#structure.steel.fire-strength-fireproofing";

@@ -14,7 +14,7 @@ async (page) => {
 
   function check(value, message) { if (!value) throw new Error(message); }
   async function device(width, timezoneId, loseResponse = false) {
-    const context = await browser.newContext({ viewport: { width, height: 870 }, timezoneId, acceptDownloads: true });
+    const context = await browser.newContext({ viewport: { width, height: 870 }, timezoneId });
     await context.route("**/*", async (route) => {
       const req = route.request();
       const url = req.url();
@@ -118,43 +118,44 @@ async (page) => {
     check(!(await pc.evaluate(() => document.cookie)).includes("__Host-architect-session"), "JavaScript could read the session cookie");
     results.push("Googleログインを再読み込み後も維持・CookieはJavaScriptからアクセス不可");
 
-    const sample = await pc.evaluate(() => {
-      const cards = [...document.querySelectorAll('.principle-card[data-coverage-tier="1"]')]
-        .sort((a, b) => Number(a.dataset.introductionOrder) - Number(b.dataset.introductionOrder)).slice(0, 10);
-      const items = cards.map((card) => ({ itemId: card.dataset.studyId, revision: card.dataset.questionRevision, kind: "new" }));
-      const base = { version: 1, itemId: items[0].itemId, revision: "archived-v1",
-        at: "2026-11-10T12:30:00.000Z", day: "2026-11-10", offsetMinutes: 0, sessionId: "archived" };
-      for (let i = 0; i < 53; i++) {
-        const id = `legacy-${i}`;
-        const record = i < 26 ? { ...base, id, type: "answer", attemptId: `legacy-attempt-${i}`,
-          choice: "A", correctChoice: "B", correct: false, independent: true } : { ...base, id, type: "view" };
-        localStorage.setItem(`architect-steel-history:v1:event:${id}`, JSON.stringify(record));
-      }
-      localStorage.setItem(`architect-steel-notes:v1:item:${items[0].itemId}`, "旧記録の理解メモ");
-      localStorage.setItem(`architect-steel-favorites:v1:item:${items[0].itemId}`, "false");
-      localStorage.setItem("architect-steel-study-session:v1", JSON.stringify({
-        version: 1, tier: 1, mode: "mixed", createdAt: "2026-11-10T12:00:00.000Z",
-        day: "2026-11-10", items, done: [items[0].itemId], index: 1,
-      }));
-      return items;
-    });
-    const captured = await pc.evaluate(async () => (await import("/assets/history-transfer.js")).exportTransfer(localStorage));
-    await pc.locator("#steel-transfer > summary").click();
-    await pc.locator("#steel-import-device").click();
-    await pc.getByText(/追加 56件 · 競合 0件/).waitFor();
-    check((await state()).length === 0, "Preview wrote to the mock Sheet");
-    await pc.locator("#steel-import-apply").click();
-    await pc.getByText("56件を取り込みました。", { exact: true }).waitFor();
-    const imported = await state();
-    check(imported.length === 56, "Imported row count was not 56");
-    check(imported.filter((op) => op.key.startsWith(prefix) && JSON.parse(op.value).type === "answer").length === 26, "Legacy answers differed");
-    check(imported.filter((op) => op.key.startsWith(prefix) && JSON.parse(op.value).type === "view").length === 27, "Legacy views differed");
-    check(JSON.parse(imported.find((op) => op.key.startsWith(prefix)).value).revision === "archived-v1", "Old revision lost");
-    await pc.locator("#steel-import-file").setInputFiles({ name: "legacy.json", mimeType: "application/json", buffer: Buffer.from(captured) });
-    await pc.getByText(/追加 0件 · 競合 0件/).waitFor();
-    check(await pc.locator("#steel-import-apply").isHidden(), "Repeat backup offered another import");
-    check((await state()).length === 56, "Reimport changed sheet rows");
-    results.push("旧56件のプレビュー前0・取り込み56・旧版保持・再取り込み0");
+    // Start with an existing account, including history from an earlier question revision.
+    const sample = await pc.locator('.principle-card[data-coverage-tier="1"]').evaluateAll((cards) => cards
+      .sort((a, b) => Number(a.dataset.introductionOrder) - Number(b.dataset.introductionOrder)).slice(0, 10)
+      .map((card) => ({ itemId: card.dataset.studyId, revision: card.dataset.questionRevision, kind: "new" })));
+    const firstId = sample[0].itemId;
+    const archived = { version: 1, itemId: firstId, revision: "archived-v1",
+      at: "2026-11-10T12:30:00.000Z", day: "2026-11-10", offsetMinutes: 0, sessionId: "archived" };
+    const stored = [];
+    for (let i = 0; i < 53; i++) {
+      const id = `legacy-${i}`;
+      const record = i < 26 ? { ...archived, id, type: "answer", attemptId: `legacy-attempt-${i}`,
+        choice: "A", correctChoice: "B", correct: false, independent: true } : { ...archived, id, type: "view" };
+      stored.push({ key: prefix + id, value: JSON.stringify(record) });
+    }
+    const savedSet = {
+      version: 1, tier: 1, mode: "mixed", createdAt: "2026-11-10T12:00:00.000Z",
+      day: "2026-11-10", items: sample, done: [firstId], index: 1,
+    };
+    stored.push(
+      { key: `architect-steel-notes:v1:item:${firstId}`, value: "旧記録の理解メモ" },
+      { key: `architect-steel-favorites:v1:item:${firstId}`, value: "false" },
+      { key: journal, value: JSON.stringify(savedSet) },
+    );
+    const seed = stored.map((record, i) => ({ ...record, id: `seed-${i}`, at: archived.at, parents: [] }));
+    for (let i = 0; i < seed.length; i += 40) {
+      const response = await page.request.post(base + "api/v1/steel/sync", {
+        headers: { Authorization: credential }, data: { operations: seed.slice(i, i + 40) },
+      });
+      check(response.ok(), "Could not seed the mock journal");
+    }
+    await refresh(pc);
+    check(await pc.locator("#steel-transfer, .study-history-controls").count() === 0, "Management controls remain");
+    const records = await state();
+    check(records.length === 56, "Existing row count changed");
+    check(records.filter((op) => op.key.startsWith(prefix) && JSON.parse(op.value).type === "answer").length === 26, "Legacy answers differed");
+    check(records.filter((op) => op.key.startsWith(prefix) && JSON.parse(op.value).type === "view").length === 27, "Legacy views differed");
+    check(JSON.parse(records.find((op) => op.key.startsWith(prefix)).value).revision === "archived-v1", "Old revision lost");
+    results.push("旧版の回答・閲覧履歴を含む既存の学習記録56件を維持");
 
     await phone.goto(base + "chapters/steel/");
     await phone.locator("#study-start").click();
@@ -242,21 +243,8 @@ async (page) => {
     check(await phone.locator("#study-tier").inputValue() === "3", "Second device didn't restore the scope");
     await phone.waitForURL(savedSetUrl);
     await waitProgress(phone, 3);
-    const oldBackup = { name: "legacy.json", mimeType: "application/json", buffer: Buffer.from(captured) };
-    await pc.locator("#steel-transfer > summary").click();
-    await pc.locator("#steel-import-file").setInputFiles(oldBackup);
-    await pc.getByText(/追加 0件 · 競合 2件/).waitFor();
-    await pc.locator("#steel-import-apply").click();
-    await pc.getByText("0件を取り込みました。", { exact: true }).waitFor();
-    await pc.locator("#steel-import-file").setInputFiles(oldBackup);
-    await pc.locator('#steel-import-preview select[data-key*="notes"]').selectOption("replace");
-    await pc.locator("#steel-import-apply").click();
-    await pc.getByText("1件を取り込みました。", { exact: true }).waitFor();
-    check((await state()).filter((op) => op.key.includes("notes")).at(-1).value === "旧記録の理解メモ", "Explicit conflict choice wasn't persisted");
-    results.push("引き継ぎ競合2件・既定はSheets優先・指定のメモだけ置換");
 
-    const alternate = JSON.parse(imported.find((op) => op.key === journal).value);
-    alternate.createdAt = "2026-11-10T13:00:00.000Z";
+    const alternate = { ...savedSet, createdAt: "2026-11-10T13:00:00.000Z" };
     const alternateResponse = await page.request.post(base + "api/v1/steel/sync", {
       headers: { Authorization: credential },
       data: { operations: [{ id: "simultaneous-set", key: journal, value: JSON.stringify(alternate),
