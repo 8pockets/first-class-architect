@@ -247,14 +247,14 @@ def _explanation_search_action(
     if queries is None:
         return ""
     accessible_name = (
-        f"{neutral or item.principle}：分かりやすい解説をGoogleで検索（別タブ）"
+        f"{neutral or item.principle}：解説を見る（Google検索・別タブ）"
     )
     return f"""
 <div class="explanation-search-action">
   <a class="explanation-search-button" href="{escape(google_search_url(queries.explanation))}" target="_blank"
     rel="external nofollow noopener noreferrer" referrerpolicy="no-referrer"
     aria-label="{escape(accessible_name)}"
-    data-research-search="explanation">Googleで解説を探す</a>
+    data-research-search="explanation">解説を見る</a>
 </div>""".strip()
 
 
@@ -1155,7 +1155,7 @@ def _research_page(
       <p>PROVISIONAL CONTENT</p>
       <h2 id="research-warning-title">ここは確認済み学習カードではありません</h2>
       <p>掲載内容は根拠確認前の暫定情報です。誤り、条件不足、複数の論点の混同を含む可能性があります。試験知識として確定せず、リンク先の一次資料や信頼できる解説で該当箇所を確認してください。</p>
-      <p class="search-disclosure">「Googleで解説を探す」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
+      <p class="search-disclosure">「解説を見る」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
       <p>検索語はCodexによる調査結果を反映した監査スナップショットです。検索や内容更新を自動実行する仕組みではありません。</p>
     </section>
 
@@ -1402,7 +1402,7 @@ def _page(
       <div>
         <p class="section-kicker">EVIDENCE REVIEW</p>
         <h2 id="research-entry-title">根拠確認中の項目を調べる</h2>
-        <p>根拠確認中の{research_count}件について、暫定内容と「Googleで解説を探す」ボタンを別ページに分けました。</p>
+        <p>根拠確認中の{research_count}件について、暫定内容と「解説を見る」ボタンを別ページに分けました。</p>
       </div>
       <a href="{escape(research_url)}">根拠確認中の項目を見る <span aria-hidden="true">→</span></a>
     </section>''' if research_count else ''}
@@ -1415,7 +1415,7 @@ def _page(
       <p>A/Bを選ぶ前に、答えの根拠を一言で説明できるか考えます。根拠が浮かばなければ「分からない」を選ぶと、その問題の正解と解説が開きます。</p>
       <p>カード下部の目アイコンで正解・解説、iアイコンで補助情報、回転矢印でもう一度解けます。コピーアイコンはChatGPTへの解説依頼文をコピーします。ChatGPTに貼り付けて送信してください。正解・解説を含むため、コピー後の回答は練習として扱います。各アイコンには操作名のツールチップがあります。</p>
       <p>独力の回答から問題ごとに次の復習日を決めます（FSRS）。期限が来たもののうち、忘れていそうな問題から出します。解説を先に見て答えた問題は、翌日から独力で解けるように1日1問まで優先します。「今日の復習」から期限が来た残りの問題も解けます。</p>
-      <p class="search-disclosure">「Googleで解説を探す」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
+      <p class="search-disclosure">「解説を見る」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
       {history_controls}
       </details>
       <noscript><p>回答の採点・保存・絞込みにはJavaScriptが必要です。正解と解説は各カードで開けます。</p></noscript>

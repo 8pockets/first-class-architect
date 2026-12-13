@@ -245,34 +245,41 @@
   const { userAgent, platform, maxTouchPoints, brave } = navigator;
   const ios = /iPhone|iPad|iPod/.test(userAgent) || (platform === "MacIntel" && maxTouchPoints > 1);
   const android = /Android/.test(userAgent);
+  const tryBrave = (ios || android) && !brave && !/Brave\//.test(userAgent);
+  let searchFallbackTimer;
+  const cancelSearchFallback = () => window.clearTimeout(searchFallbackTimer);
+  if (ios && tryBrave) {
+    // Don't open Google a second time when the user returns from Brave.
+    document.addEventListener("visibilitychange", cancelSearchFallback);
+    window.addEventListener("pagehide", cancelSearchFallback);
+  }
+
   const setupExplanationSearch = (card) => {
     const link = card.querySelector('[data-research-search="explanation"]');
     if (!link) return;
-    const track = (target) => {
-      const recordView = () => markViewed(card);
-      target.addEventListener("click", recordView);
-      target.addEventListener("auxclick", recordView);
-    };
-    track(link);
-    if ((!ios && !android) || brave || /Brave\//.test(userAgent)) return;
+    const recordView = () => markViewed(card);
+    link.addEventListener("click", recordView);
+    link.addEventListener("auxclick", recordView);
+    if (!tryBrave) return;
 
-    // Keep a normal link if the app is missing or the user cancels the handoff.
     const reference = card.querySelector(".card-header > .card-id").textContent;
-    const fallback = link.cloneNode(false);
-    delete fallback.dataset.researchSearch;
-    fallback.className = "explanation-search-fallback";
-    fallback.textContent = "このブラウザで開く";
-    fallback.setAttribute("aria-label", `${fallback.textContent}（別タブ）：${reference}のGoogle検索`);
-    track(fallback);
-    link.after(fallback);
-
+    link.setAttribute("aria-label", `${reference}：解説を見る（BraveでGoogle検索）`);
     const google = link.href;
     const encoded = encodeURIComponent(google);
-    link.textContent += "（Brave）";
-    link.setAttribute("aria-label", `${link.textContent}：${reference}`);
     if (ios) {
       link.target = "_self";
       link.href = `brave://open-url?url=${encoded}`;
+      link.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        cancelSearchFallback();
+        searchFallbackTimer = window.setTimeout(() => {
+          if (document.hidden) return;
+          // Keep no-referrer and navigate in this tab without firing the view handler again.
+          const fallback = link.cloneNode(false);
+          fallback.href = google;
+          fallback.click();
+        }, 2000);
+      });
     } else {
       link.href = google.replace(/^https:/, "intent:") +
         `#Intent;scheme=https;package=com.brave.browser;S.browser_fallback_url=${encoded};end`;

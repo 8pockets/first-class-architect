@@ -119,9 +119,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
     const link = new FakeElement({ dataset: { researchSearch: "explanation" } });
     link.href = googleSearch;
     link.target = "_blank";
-    link.textContent = "Googleで解説を探す";
-    link.cloneNode = () => Object.assign(new FakeElement(), { href: link.href, target: link.target });
-    link.after = (node) => { link.nextElementSibling = node; };
+    link.textContent = "解説を見る";
     card.elements.set(searchSelector, link);
   });
   const disclosures = cards.map(
@@ -249,13 +247,13 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
     };
     elementsById.set("understanding-note-editor", { content: { firstElementChild: { cloneNode } } });
   }
-  const document = {
+  const document = Object.assign(new EventTarget(), {
     querySelector: (selector) => elements.get(selector) ?? null,
     querySelectorAll: (selector) =>
       selector === "[data-filter-type]" ? typeButtons : [],
     getElementById: (identifier) => elementsById.get(identifier) ?? null,
     createElement: () => new FakeElement(),
-  };
+  });
   const window = new EventTarget();
   window.location = { hash: "" };
   window.history = {
@@ -286,6 +284,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
     answerChoices,
     cards,
     copiedPrompts,
+    document,
     disclosures,
     noteSlots,
     groups,
@@ -594,8 +593,8 @@ test("question-only printing does not mark answers exposed", () => {
 
 test("following the external explanation search marks the next answer assisted", () => {
   const app = bootCatalog({ withHistory: true });
-  app.cards[0].querySelector('[data-research-search="explanation"]').dispatchEvent(new Event("click"));
-  app.cards[1].querySelector('[data-research-search="explanation"]').dispatchEvent(new Event("auxclick"));
+  app.cards[0].querySelector(searchSelector).dispatchEvent(new Event("click"));
+  app.cards[1].querySelector(searchSelector).dispatchEvent(new Event("auxclick"));
   app.answerChoices[0].dispatchEvent(new Event("click"));
   app.answerChoices[2].dispatchEvent(new Event("click"));
   const answers = app.storedEvents().filter((event) => event.type === "answer");
@@ -603,23 +602,61 @@ test("following the external explanation search marks the next answer assisted",
   assert.equal(answers.every((event) => !event.independent), true);
 });
 
-test("iPhone and desktop-mode iPad hand the full Google URL to Brave and retain an ordinary link", () => {
+function iosSearch(browser = { userAgent: "iPhone" }) {
+  const app = bootCatalog({ withHistory: true, browser });
+  const link = app.cards[0].querySelector(searchSelector);
+  const pending = new Set();
+  const navigations = [];
+  app.window.setTimeout = (callback, delay) => {
+    assert.equal(delay, 2000);
+    pending.add(callback);
+    return callback;
+  };
+  app.window.clearTimeout = (callback) => pending.delete(callback);
+  link.cloneNode = () => ({
+    target: link.target,
+    click() { navigations.push([this.href, this.target]); },
+  });
+  const expire = () => {
+    for (const callback of pending) callback();
+    pending.clear();
+  };
+  return { app, link, navigations, expire };
+}
+
+test("iPhone and desktop-mode iPad fall back to the same Google search once if Brave doesn't open", () => {
   for (const browser of [{ userAgent: "iPhone CriOS/128" }, { platform: "MacIntel", maxTouchPoints: 5 }]) {
-    const app = bootCatalog({ withHistory: true, browser });
-    const link = app.cards[0].querySelector(searchSelector);
+    const { app, link, navigations, expire } = iosSearch(browser);
+    assert.equal(link.textContent, "解説を見る");
     assert.equal(link.href, `brave://open-url?url=${encodeURIComponent(googleSearch)}`);
     assert.equal(link.target, "_self");
     assert.match(link.getAttribute("aria-label"), /Brave/);
-    const fallback = app.cards[1].querySelector(searchSelector).nextElementSibling;
-    assert.equal(fallback.href, googleSearch);
-    assert.equal(fallback.target, "_blank");
     assert.equal(app.storedEvents().length, 0);
     link.dispatchEvent(new Event("click"));
-    fallback.dispatchEvent(new Event("auxclick"));
+    link.dispatchEvent(new Event("click"));
+    assert.deepEqual(navigations, []);
+    expire();
+    assert.deepEqual(navigations, [[googleSearch, "_self"]]);
+    assert.equal(app.storedEvents().length, 1);
     app.answerChoices[0].dispatchEvent(new Event("click"));
-    app.answerChoices[2].dispatchEvent(new Event("click"));
-    assert.deepEqual(app.storedEvents().filter(e => e.type === "answer").map(e => e.independent), [false, false]);
+    assert.equal(app.storedEvents().find(e => e.type === "answer").independent, false);
   }
+});
+
+test("leaving the page for Brave and returning cancels iOS fallback even if a timer resumes", () => {
+  const { app, link, navigations, expire } = iosSearch();
+  link.dispatchEvent(new Event("click"));
+  app.document.hidden = true;
+  app.document.dispatchEvent(new Event("visibilitychange"));
+  app.document.hidden = false;
+  expire();
+  link.dispatchEvent(new Event("click"));
+  app.window.dispatchEvent(new Event("pagehide"));
+  expire();
+  link.dispatchEvent(Object.assign(new Event("click"), { metaKey: true }));
+  link.dispatchEvent(new Event("auxclick"));
+  expire();
+  assert.deepEqual(navigations, []);
 });
 
 test("Android directs the same search to Brave with the original URL as Chrome's fallback", () => {
@@ -628,7 +665,7 @@ test("Android directs the same search to Brave with the original URL as Chrome's
   const [url, intent] = link.href.split("#Intent;");
   assert.equal(url.replace(/^intent:/, "https:"), googleSearch);
   assert.equal(intent, `scheme=https;package=com.brave.browser;S.browser_fallback_url=${encodeURIComponent(googleSearch)};end`);
-  assert.equal(link.nextElementSibling.href, googleSearch);
+  assert.equal(link.textContent, "解説を見る");
 });
 
 test("desktop and Brave itself keep normal Google links", () => {
@@ -638,7 +675,7 @@ test("desktop and Brave itself keep normal Google links", () => {
     const link = app.cards[0].querySelector(searchSelector);
     assert.equal(link.href, googleSearch);
     assert.equal(link.target, "_blank");
-    assert.equal(link.nextElementSibling, undefined);
+    assert.equal(link.textContent, "解説を見る");
   }
 });
 
