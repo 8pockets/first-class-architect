@@ -65,6 +65,12 @@ _PUBLIC_ASSETS = (
     "chapter-legacy.js", "og.png",
 )
 _STEEL_ASSETS = ("steel-app.js", "steel-store.js", "steel-journal.js")
+_APP_FILES = ("manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png")
+_APP_HEAD = """
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="一級建築士">
+  <meta name="theme-color" content="#172133">"""
 _TRANSFER_ASSETS = ("history-transfer.js", "history-transfer-ui.js")
 _TIERS = {
     1: CoverageTierDefinition(1, "core", "骨格"),
@@ -140,6 +146,13 @@ def _versioned_asset_url(base_url: str, name: str) -> str:
 
 def _stylesheet_url(base_url: str) -> str:
     return _versioned_asset_url(base_url, "styles.css")
+
+
+def _app_script() -> str:
+    # Keep recovery in the document so it works even if the first script fails.
+    url = _versioned_asset_url("/", "steel-app.js")
+    return f"""<link rel="modulepreload" id="study-module" href="{url}">
+  <script type="module">{_asset_text("study-startup.js")}</script>"""
 
 
 def _page_kinds(catalog: Catalog | ChapterCatalog, item: Principle) -> tuple[str, ...]:
@@ -1201,6 +1214,10 @@ def _account_controls(worker: bool) -> tuple[str, str]:
       <div id="steel-login"></div>
       <button type="button" id="steel-logout" hidden>ログアウト</button>
       <span id="steel-account-status" role="status" aria-live="polite"></span>
+    </div>
+    <div id="startup-error" hidden>
+      <span role="status"></span>
+      <button type="button" id="startup-retry">再試行</button>
     </div>"""
     sync_controls = """
       <div class="steel-sync">
@@ -1272,7 +1289,7 @@ def _page(
     navigation_script_url = urljoin(link_base, "assets/study-navigation.js")
     study_script_url = urljoin(link_base, "assets/study-ui.js")
     practice_script_url = _versioned_asset_url(link_base, "practice-ui.js")
-    scripts = '<script type="module" src="/assets/steel-app.js"></script>' if worker else "\n  ".join(
+    scripts = _app_script() if worker else "\n  ".join(
         f'<script defer src="{escape(url)}"></script>' for url in (
             history_script_url, session_script_url, script_url, navigation_script_url,
             study_script_url, practice_script_url,
@@ -1311,7 +1328,7 @@ def _page(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{escape(title)} 原理台帳</title>
+  <title>{escape(title)} 原理台帳</title>{_APP_HEAD if worker else ""}
   <meta name="description" content="{escape(summary)}">
   <link rel="canonical" href="{escape(canonical_url)}">
   <meta property="og:type" content="website">
@@ -1553,7 +1570,9 @@ def _chapter_home(
 ) -> str:
     link_base = "/" if worker else base_url
     account, sync_controls = _account_controls(worker)
-    script = _versioned_asset_url(link_base, "steel-app.js" if worker else "chapter-home.js")
+    script = _app_script() if worker else (
+        f'<script type="module" src="{escape(_versioned_asset_url(link_base, "chapter-home.js"))}"></script>'
+    )
     legacy_url = _versioned_asset_url(link_base, "chapter-legacy.js")
     cards = []
     index = {}
@@ -1583,12 +1602,12 @@ def _chapter_home(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>構造の学習 | 一級建築士</title>
+  <title>構造の学習 | 一級建築士</title>{_APP_HEAD if worker else ""}
   <meta name="description" content="一級建築士の構造をチャプター別の2択問題で学ぶ。">
   <link rel="canonical" href="{escape(base_url)}">
   <link rel="stylesheet" href="{escape(_stylesheet_url(link_base))}">
   <script src="{escape(legacy_url)}" defer></script>
-  <script type="module" src="{escape(script)}"></script>
+  {script}
 </head>
 <body class="study-page chapter-home{' steel-cloud' if worker else ''}">
   <a class="skip-link" href="#chapter-list">チャプター一覧へ移動</a>
@@ -1689,9 +1708,11 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
             )
             for asset in _STEEL_ASSETS:
                 (assets / asset).write_text(_asset_text(asset), encoding="utf-8")
+            for name in _APP_FILES:
+                shutil.copy2(Path(__file__).with_name("static") / name, temp / name)
             (temp / ".assetsignore").write_text(f"/{_OUTPUT_MARKER}\n", encoding="utf-8")
             allowed = {
-                "index.html", "404.html", "research/index.html", *chapter_pages,
+                "index.html", "404.html", "research/index.html", *chapter_pages, *_APP_FILES,
                 "history-transfer/index.html", ".assetsignore", _OUTPUT_MARKER, "assets/review-items.json",
                 *(f"assets/{asset}" for asset in (*_PUBLIC_ASSETS, *_STEEL_ASSETS, *_TRANSFER_ASSETS)),
             }

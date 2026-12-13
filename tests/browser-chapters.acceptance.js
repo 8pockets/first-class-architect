@@ -129,9 +129,11 @@ async (page) => {
     await phone.evaluate(() => sessionStorage.setItem("chapter-test-clock", String(Date.now() + 86_400_000)));
     await phone.reload();
     await expectText(chapter(phone, "rc").locator("[data-chapter-review]"), "1");
-    const state = await phone.request.get(worker + "api/v1/steel/state");
-    check(state.ok(), "Could not inspect the local mock journal");
-    const { operations } = await state.json();
+    const { operations } = await phone.evaluate(async () => {
+      const state = await fetch("/api/v1/steel/state");
+      if (!state.ok) throw new Error("Could not inspect the local mock journal: " + state.status);
+      return state.json();
+    });
     check(operations.some(({ key }) => key === "architect-steel-study-session:v1"), "Missing original steel journal key");
     check(operations.some(({ key }) => key === "architect-structure-study-session:v1:rc"), "Missing RC journal key");
     check(operations.filter(({ key, value }) => key.startsWith("architect-steel-history:") &&

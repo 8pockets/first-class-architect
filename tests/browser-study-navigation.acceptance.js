@@ -40,9 +40,11 @@ async (page) => {
     await view.getByText("Google ログイン済み", { exact: true }).waitFor();
   }
   async function journal(view) {
-    const response = await view.request.get(base + "api/v1/steel/state");
-    check(response.ok(), `Mock journal returned ${response.status()}`);
-    return JSON.stringify((await response.json()).operations);
+    return view.evaluate(async () => {
+      const response = await fetch("/api/v1/steel/state");
+      if (!response.ok) throw new Error(`Mock journal returned ${response.status}`);
+      return JSON.stringify((await response.json()).operations);
+    });
   }
   const matches = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -98,9 +100,11 @@ async (page) => {
     const search = pc.locator("#catalog-search");
     await search.fill("座");
     await search.fill("座屈");
+    await pc.waitForURL((url) => url.searchParams.get("q") === "座屈");
     const searchUrl = pc.url();
     const review = pc.locator("#review-filter");
     await review.selectOption("unanswered");
+    await pc.waitForURL((url) => url.searchParams.get("review") === "unanswered");
     const filteredUrl = pc.url();
     const filteredIds = await ids(pc);
     const start = pc.locator("#study-start");

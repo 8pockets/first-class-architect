@@ -9,6 +9,7 @@
     "typecheck": "wrangler types --env-file .dev.vars.example && tsc --noEmit",
     "test:worker": "node --experimental-strip-types --test worker/test/*.test.mjs",
     "test:worker-runtime": "node --experimental-strip-types worker/test/runtime.mjs",
+    "test:pwa": "node --experimental-strip-types --test tests/browser-pwa.acceptance.js",
     "dev:mock": "node --experimental-strip-types worker/test/mock-preview.mjs",
     "google:owner-sub": "node --experimental-strip-types scripts/google-owner-sub.mjs",
     "sheets:plan": "node --experimental-strip-types scripts/init-sheets.mjs"
@@ -18,6 +19,7 @@
   },
   "devDependencies": {
     "miniflare": "5.20261127.0-beta",
+    "playwright": "1.62.1",
     "typescript": "6.0.3",
     "wrangler": "4.169.0"
   }

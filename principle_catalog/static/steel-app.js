@@ -20,11 +20,34 @@ const accountStatus = $("steel-account-status");
 const syncStatus = $("steel-sync-status");
 const conflictPanel = $("steel-conflicts");
 const retry = $("steel-retry");
+const startupError = $("startup-error");
+let sessionFailed = false;
+let loginFailed = false;
+let sessionTimer;
+let loginTimer;
 const LOGOUT_PENDING = "architect-steel-logout-pending";
 let auth;
 let clearingSession;
 let afterLogin;
 let pendingCount = 0;
+
+// A request can fail after the browser has already reported that it is online.
+function retryLater(error, attempt, run) {
+  if (attempt >= 2 || !navigator.onLine || (error.status && error.status < 500)) return;
+  const delay = Math.max(2000 * 2 ** attempt, error.retryAfter || 0);
+  return setTimeout(() => {
+    if (navigator.onLine && !store.signedIn) run(attempt + 1);
+  }, delay);
+}
+
+function showStartupError() {
+  startupError.hidden = store.signedIn || (!sessionFailed && !loginFailed);
+  if (!startupError.hidden) {
+    startupError.querySelector("span").textContent = sessionFailed
+      ? "学習記録を読み込めませんでした。"
+      : "Googleログインを読み込めませんでした。";
+  }
+}
 
 async function request(path, { method = "GET", body, signal, credential, keepalive } = {}) {
   const headers = {};
@@ -108,6 +131,7 @@ const store = createSteelStore({
     pendingCount = pending;
     login.hidden = connected;
     logout.hidden = !connected;
+    showStartupError();
     retry.hidden = !connected || reason !== "error" && !pending;
     syncStatus.textContent = !connected ? "" : pending ? `未同期 ${pending}件` :
       reason === "error" || !navigator.onLine ? "Sheetsに未接続" : "Sheetsと同期済み";
@@ -125,7 +149,7 @@ globalThis.ArchitectSteel = {
   get hasSessionConflict() { return store.conflicts.has(sessionKey); },
   parents: store.parents,
   saveNote: store.write,
-  async start(action) {
+  async start(action, { justConnected = false } = {}) {
     if (!store.signedIn) {
       afterLogin = action;
       if (auth) return;
@@ -134,14 +158,17 @@ globalThis.ArchitectSteel = {
       login.querySelector("button, [role=button], iframe")?.focus();
       return;
     }
-    await store.refresh();
+    if (!justConnected || pendingCount) await store.refresh();
     if (store.conflicts.has(sessionKey)) throw new Error("先に途中セットの競合を選んでください。");
     action();
   },
 };
 
-async function connect(credential) {
+async function connect(credential, attempt = 0) {
   if (auth && (!credential || store.signedIn || auth.interactive)) return;
+  clearTimeout(sessionTimer);
+  sessionFailed = false;
+  showStartupError();
   auth?.controller.abort();
   const controller = new AbortController();
   const { signal } = controller;
@@ -164,11 +191,17 @@ async function connect(credential) {
     accountStatus.textContent = "Google ログイン済み";
     const action = afterLogin;
     afterLogin = undefined;
-    if (action) await globalThis.ArchitectSteel.start(action);
+    if (action) await globalThis.ArchitectSteel.start(action, { justConnected: true });
   } catch (error) {
     if (auth !== session) return;
     if (!store.signedIn) auth = undefined;
-    if (credential || error.status !== 401) accountStatus.textContent = error.message;
+    if (!store.signedIn && error.status !== 401 && error.status !== 403) {
+      accountStatus.textContent = "";
+      sessionFailed = true;
+      showStartupError();
+      // Only check the session cookie again, never replay a Google credential.
+      sessionTimer = retryLater(error, attempt, (next) => connect(undefined, next));
+    } else if (credential || error.status !== 401) accountStatus.textContent = error.message;
     else if (afterLogin) void globalThis.ArchitectSteel.start(afterLogin);
   }
 }
@@ -184,15 +217,24 @@ logout.addEventListener("click", () => {
   void clearSession();
 });
 retry.addEventListener("click", () => void store.refresh().catch(() => {}));
+$("startup-retry").addEventListener("click", retryStartup);
 window.addEventListener("online", () => {
   store.online();
+  retryStartup();
   if (localStorage.getItem(LOGOUT_PENDING)) void clearSession();
 });
 window.addEventListener("offline", store.online);
-window.addEventListener("focus", () => { if (store.signedIn) void store.refresh().catch(() => {}); });
+function resume() {
+  if (store.signedIn) void store.refresh().catch(() => {});
+  else if (navigator.onLine) retryStartup();
+}
+window.addEventListener("focus", resume);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && navigator.onLine) retryStartup();
+});
 window.addEventListener("storage", store.storageChanged);
 window.addEventListener("pageshow", (event) => {
-  if (event.persisted && store.signedIn) void store.refresh().catch(() => {});
+  if (event.persisted) resume();
 });
 
 if ($("chapter-list")) await import("./chapter-home.js");
@@ -202,20 +244,34 @@ else {
   await import("./study-ui.js");
 }
 
-void connect();
-try {
-  const { googleClientId } = await request("auth-config");
-  if (!googleClientId) throw new Error("Googleログインを設定してください。");
-  const script = document.createElement("script");
-  script.src = "https://accounts.google.com/gsi/client";
-  script.addEventListener("load", () => {
+function retryStartup() {
+  if (store.signedIn) return;
+  if (sessionFailed) void connect();
+  if (loginFailed) void loadLogin();
+}
+
+async function loadLogin(attempt = 0) {
+  clearTimeout(loginTimer);
+  loginFailed = false;
+  showStartupError();
+  try {
+    const { googleClientId } = await request("auth-config");
+    if (!googleClientId) throw new Error("Missing Google client ID");
+    await new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://accounts.google.com/gsi/client";
+      script.onload = resolve;
+      script.onerror = (error) => { script.remove(); reject(error); };
+      document.head.append(script);
+    });
     globalThis.google.accounts.id.initialize({ client_id: googleClientId, callback: onCredential, auto_select: false });
     globalThis.google.accounts.id.renderButton(login, { theme: "outline", size: "medium", locale: "ja" });
-  });
-  script.addEventListener("error", () => {
-    if (!store.signedIn) accountStatus.textContent = "Googleログインを読み込めませんでした。";
-  });
-  document.head.append(script);
-} catch (error) {
-  if (!store.signedIn) accountStatus.textContent = error.message;
+  } catch (error) {
+    loginFailed = true;
+    showStartupError();
+    loginTimer = retryLater(error, attempt, loadLogin);
+  }
 }
+
+void connect();
+void loadLogin();
