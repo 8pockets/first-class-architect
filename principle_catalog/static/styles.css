@@ -2534,7 +2534,7 @@ a:focus-visible {
 .is-studying .study-notices {
   position: fixed;
   right: 12px;
-  bottom: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
   left: 12px;
   z-index: 30;
   max-width: 756px;
@@ -2940,6 +2940,23 @@ a:focus-visible {
   grid-template-columns: minmax(0, 1fr) auto;
 }
 .steel-cloud .site-header .catalog-about { grid-column: 1 / -1; }
+#startup-error {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: .875rem;
+}
+#startup-retry {
+  flex: none;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+}
 .steel-account [role="status"]:not(:empty) {
   position: absolute;
   inset-block-start: calc(100% + 4px);
@@ -2971,6 +2988,15 @@ a:focus-visible {
 .steel-cloud:not(.steel-signed-in) .understanding-note { display: none; }
 .steel-sync:not(:has(#steel-sync-status:not(:empty))) { display: none; }
 .steel-sync { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .8rem; }
+.is-studying .steel-sync {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 4px 8px 4px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
 .is-studying .steel-sync:not(:has(#steel-retry:not([hidden]))) { display: none; }
 .steel-conflicts:not([hidden]) {
   margin-block: 10px;
@@ -2986,7 +3012,15 @@ a:focus-visible {
 .steel-conflicts fieldset { min-width: 0; }
 .steel-conflicts fieldset p { white-space: pre-wrap; }
 @media (max-width: 450px) {
-  .steel-account:has(#steel-logout:not([hidden])) [role="status"] { position: absolute; margin: 0; }
+  .steel-account { display: contents; }
+  #steel-login, #steel-logout { justify-self: end; }
+  #steel-account-status:empty { display: none; }
+  .steel-account #steel-account-status:not(:empty) {
+    position: static;
+    grid-column: 1 / -1;
+    justify-self: end;
+    margin: 0;
+  }
   .steel-cloud .site-header { padding-inline: 10px; column-gap: 6px; }
 }
 @media print {

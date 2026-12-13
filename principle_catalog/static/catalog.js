@@ -667,7 +667,9 @@
 
   canonicalizeFragment();
   window.addEventListener("pageshow", (event) => {
-    if (event.persisted || !globalThis.ArchitectStudyNavigation) closeAnswers();
+    if (!globalThis.ArchitectStudyNavigation || (event.persisted && !document.body.classList.contains("is-studying"))) {
+      closeAnswers();
+    }
   });
   window.addEventListener("hashchange", () => {
     closeAnswers();

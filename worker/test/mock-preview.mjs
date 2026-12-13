@@ -3,8 +3,10 @@ import { googleMock } from "./mock-google.mjs";
 import { startMockRuntime } from "./mock-runtime.mjs";
 
 const google = await googleMock();
+const https = process.argv.includes("--https");
 const runtime = startMockRuntime(google, {
   port: 8765,
+  https,
   assets: {
     directory: "_site-worker", binding: "ASSETS", run_worker_first: ["/api", "/api/*", "/learning", "/learning/"],
     routerConfig: { has_user_worker: true },
@@ -30,7 +32,9 @@ const testGoogle = createServer(async (request, response) => {
     } } };
   }`);
 });
-testGoogle.listen(8767, "127.0.0.1", () => console.log("Local worker on :8765, signed mock Google callback on :8767"));
+testGoogle.listen(8767, "127.0.0.1", () => console.log(
+  `Local worker on ${https ? "https" : "http"}://127.0.0.1:8765, signed mock Google callback on :8767`,
+));
 
 async function stop() {
   testGoogle.close();

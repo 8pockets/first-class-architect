@@ -1,5 +1,6 @@
 import json
 import re
+import struct
 from pathlib import Path
 
 import pytest
@@ -51,6 +52,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
         "assets/study-session.js", "assets/study-navigation.js", "assets/study-ui.js",
         "assets/practice-ui.js", "assets/research.js",
         "assets/styles.css", "assets/og.png",
+        "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png",
         "history-transfer/index.html", "assets/history-transfer.js", "assets/history-transfer-ui.js",
         "assets/steel-app.js", "assets/steel-journal.js", "assets/steel-store.js",
     }
@@ -64,6 +66,30 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     assert not (pages / "learning").exists()
     assert not (pages / "assets/adaptive-learning.js").exists()
     assert not (pages / "history-transfer").exists()
+    assert not (pages / "manifest.webmanifest").exists()
+    for path in ("index.html", "chapters/steel/index.html", "chapters/rc/index.html"):
+        assert 'rel="manifest"' not in (pages / path).read_text()
+        page = (worker / path).read_text()
+        assert '<link rel="manifest" href="/manifest.webmanifest">' in page
+        assert '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">' in page
+        assert 'name="apple-mobile-web-app-title" content="一級建築士"' in page
+
+
+def test_installable_study_app_opens_at_chapter_home(tmp_path):
+    site.build_site(tmp_path / "app", "https://worker.example.invalid/", worker=True)
+    root = tmp_path / "app"
+    manifest = json.loads((root / "manifest.webmanifest").read_text())
+    assert manifest["name"] == manifest["short_name"] == "一級建築士"
+    assert manifest["display"] == "standalone"
+    assert manifest["id"] == manifest["start_url"] == manifest["scope"] == "/"
+    assert manifest["icons"] == [
+        {"src": f"/icon-{size}.png", "sizes": f"{size}x{size}", "type": "image/png"}
+        for size in (192, 512)
+    ]
+    for filename, size in (("apple-touch-icon.png", 180), ("icon-192.png", 192), ("icon-512.png", 512)):
+        png = (root / filename).read_bytes()
+        assert png.startswith(b"\x89PNG\r\n\x1a\n")
+        assert struct.unpack(">II", png[16:24]) == (size, size)
 
 
 def test_pages_can_opt_into_transfer_without_changing_the_catalog(tmp_path):

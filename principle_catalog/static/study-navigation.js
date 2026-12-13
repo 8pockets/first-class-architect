@@ -82,7 +82,8 @@
     browser.addEventListener("popstate", traverse);
     browser.addEventListener("hashchange", traverse);
     browser.addEventListener("pageshow", (event) => {
-      if (event.persisted) display({ restored: true, scroll: positions.get(page()?.id) ?? browser.scrollY });
+      // A cached document already has its scroll position, open answers and draft notes.
+      if (event.persisted) traverse();
     });
 
     return {
