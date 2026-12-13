@@ -109,11 +109,29 @@ def test_rc_floor_slabs_keep_their_numbers_and_learning_links(catalog):
         ("K7-R1 Q006", "slab-diaphragm-stiffness", "骨格", "A"),
         ("K7-R1 Q007", "slab-thickness-short-span", "標準", "B"),
         ("K7-R1 Q008", "cantilever-slab-support-thickness", "標準", "A"),
+        ("K7-R1 Q009", "secondary-beam-deflection", "骨格", "B"),
+        ("K7-R1 Q010", "slab-depth-deflection", "標準", "A"),
+        ("K7-R1 Q011", "slab-serviceability", "発展", "A"),
+        ("K7-R1 Q012", "slab-bar-spacing", "標準", "A"),
+        ("K7-R1 Q013", "slab-shrinkage-steel", "発展", "B"),
+        ("K7-R1 Q014", "cantilever-vertical-motion", "骨格", "A"),
     ]
     for row, (number, slug, tier, answer) in zip(slabs, expected, strict=True):
         assert (row[0], row[3], row[7]) == (number, tier, answer)
         assert row[11] == f"{BASE_URL}chapters/rc/#structure.rc.{slug}"
         assert row[12] == f"RC-K7-{slug.upper()}"
+
+
+def test_rc_published_numbers_sources_and_learning_keys(catalog):
+    rows = question_sheet_rows(catalog, "rc", BASE_URL)
+    assert sorted(row[0] for row in rows) == [f"K7-R1 Q{n:03d}" for n in range(1, 181)]
+    assert len({row[12] for row in rows}) == len(rows)
+    assert len({row[4] for row in rows}) == len(rows)
+    for row in rows:
+        assert row[8] and row[9]
+        assert row[12].startswith("RC-K7-")
+        slug = row[12].removeprefix("RC-K7-").lower()
+        assert row[11] == f"{BASE_URL}chapters/rc/#structure.rc.{slug}"
 
 
 def test_export_question_sheet_cli(catalog, monkeypatch, capsys):
@@ -135,7 +153,8 @@ def test_new_chapter_number_is_independent_of_its_display_order(catalog, tmp_pat
     original_rows = question_sheet_rows(catalog, "rc", BASE_URL)
     chapter = yaml.safe_load(Path("data/principles/chapters/rc.yaml").read_text())
     sections = chapter["sections"]
-    sections.insert(0, sections.pop())
+    slabs = next(i for i, section in enumerate(sections) if section["id"] == "floor-slabs")
+    sections.insert(0, sections.pop(slabs))
     path = tmp_path / "rc.yaml"
     path.write_text(yaml.safe_dump(chapter, allow_unicode=True))
     monkeypatch.setattr("principle_catalog.question_sheet.load_chapters", lambda schema: load_chapters(schema, tmp_path))
