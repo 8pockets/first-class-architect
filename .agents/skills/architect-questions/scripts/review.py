@@ -80,13 +80,48 @@ def check_plan(index, plan, existing):
             require(status != "未確認" and source and d["item"] not in proposed,
                     f"{label} の出典、確認状態、候補IDを確認してください")
             proposed[d["item"]] = set(source)
+        # These are leads for the editor, never counts of direct exam appearances.
         summary.append({"judgment": label, "coverage": status,
-                        "years": sorted({years[c] for c in group if years[c] is not None}),
-                        "year_unknown": sorted(c for c in group if years[c] is None),
+                        "years": sorted({years[c] for c in source if years[c] is not None}),
+                        "year_unknown": sorted(c for c in source if years[c] is None),
                         "item": d.get("item"), "reserved": len(hold)})
     require(not study & reserved, "初見用と作問用に同じ原典を使用しています")
     require(study | reserved == codes, f"判断に未割り当てのコード {sorted(codes - study - reserved)}")
     return {"codes": len(codes), "judgments": summary, "reserved": len(reserved)}, proposed, reserved
+
+
+def priority_template(plan, index, existing, items):
+    """作問資料の所在だけを移し、本試験での対応は別途判定する。"""
+    if plan is None:
+        plan = {"subject": "構造", "decisions": [
+            {"judgment": item["principle"], "item": slug, "sources": []}
+            for slug, item in items.items()]}
+    locations = defaultdict(set)
+    for entry in (index or {}).get("rows", []):
+        if entry.get("page"):
+            locations[entry["code"]].add(str(entry["page"]))
+    tiers = {r[12]: {"骨格": 1, "標準": 2, "発展": 3}.get(r[3]) for r in existing}
+    rows = []
+    for d in plan["decisions"]:
+        row = {"judgment": d["judgment"]}
+        if "item" in d:
+            row["item"] = d["item"]
+            if d["item"] in items:
+                row["tier"] = items[d["item"]]["tier"]
+        elif d["coverage"] == "直接":
+            row["existing_ids"] = d["existing_ids"]
+            values = {tiers[k] for k in d["existing_ids"]}
+            if len(values) == 1 and None not in values:
+                row["tier"] = values.pop()
+        row["evidence"] = []
+        for code in dict.fromkeys(d["sources"]):
+            pages = "・".join(sorted(locations[code]))
+            ref = f"教材 {code}" + (f" PDF p.{pages}" if pages else "")
+            row["evidence"].append({"year": plan["years"][code], "ref": ref, "match": "未確認"})
+        row.update(necessity="", application="", trial_priority=None, rationale="")
+        rows.append(row)
+    meta = {k: plan[k] for k in ("subject", "sha256") if k in plan}
+    return {**meta, "decisions": rows}
 
 
 def stage(draft, proposed, reserved, load_yaml):
@@ -147,6 +182,7 @@ def review(args):
     require(all(normalized(w) for w in args.cue), "空の点検語は使えません")
     cues = list(dict.fromkeys(["だけ", *args.cue]))
     draft = _load_yaml(args.draft) if args.draft else None
+    plan, index, items = None, None, {}
     proposed, reserved = None, set()
     export, blind = None, []
     base = "https://preview.invalid/"
@@ -201,6 +237,11 @@ def review(args):
             (args.out / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if blind:
         (args.out / "questions.md").write_text("# 試作問題\n\n" + "\n".join(blind), encoding="utf-8")
+    if args.plan or draft is not None:
+        (args.out / "priority.yaml").write_text(
+            yaml.safe_dump(priority_template(plan, index, all_rows, items),
+                           allow_unicode=True, sort_keys=False), encoding="utf-8")
+        print("priority.yaml に照合表を保存しました。本試験での直接出題は未判定です。")
     print("形式検証済み", report["chapters"], "番号なし・集計外", report["excluded_unnumbered"])
     for word, entry in report["existing"]["cues"].items():
         print(f"既存の「{word}」片側 {entry['one_side']}問、うち誤答側 {entry['incorrect']}問")

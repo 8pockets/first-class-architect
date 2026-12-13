@@ -1,4 +1,4 @@
 interface:
   display_name: "一級建築士の作問"
-  short_description: "過去問の出典を整理し、初見の応用力を確かめる自作2択を設計・検証"
-  default_prompt: "$architect-questions で、教材から未出題の判断を抽出し、出典付きの自作2択と初見確認の計画をローカルで試作してください。"
+  short_description: "過去問の出題頻度と理解への必要度を調べ、優先度付きの自作2択を設計・検証"
+  default_prompt: "$architect-questions で、教材から未出題の判断を選び、導入層とは別に試験対策の優先度と根拠を示し、出典付きの自作2択と初見確認の計画をローカルで試作してください。"

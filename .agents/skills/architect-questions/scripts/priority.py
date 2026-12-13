@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""本試験の照合表から判断別に直接出題の年度を集計する。根拠と配点が揃った判断を仮採点する。"""
+import argparse
+import json
+import re
+import unicodedata
+from copy import deepcopy
+from fractions import Fraction
+from pathlib import Path
+
+import yaml
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def is_text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def check_reserves(data, plans):
+    """章や掲載媒体が異なっても、同じ科目・年度・問・肢は初見用から外さない。"""
+    reserved = set()
+    for plan in plans:
+        require(isinstance(plan, dict) and plan.get("subject") == data["subject"],
+                "初見用の計画は同じ科目のものを指定してください")
+        for row in plan["decisions"]:
+            for code in row.get("reserve", []):
+                require(is_text(code) and re.fullmatch(r"[0-9]{5}", code), "初見用コードを確認してください")
+                year = plan["years"][code]
+                require(type(year) is int and 1000 <= year <= 9999, "初見用の出題年度を確認してください")
+                reserved.add((year, int(code[2:4]), int(code[4])))
+    if not reserved:
+        return
+    for row in data["decisions"]:
+        for e in row["evidence"]:
+            ref = unicodedata.normalize("NFKC", e["ref"])
+            question = re.search(r"問\s*([0-9]+)", ref)
+            choice = re.search(r"肢\s*([0-9]+)", ref)
+            code = re.search(r"(?:教材|コード)\s*[0-9]{2}([0-9]{2})([0-9])(?![0-9])", ref)
+            q = int(question[1]) if question else int(code[1]) if code else e.get("question")
+            k = int(choice[1]) if choice else int(code[2]) if code else e.get("choice")
+            require(e["match"] != "直接" or (type(q) is int and q > 0),
+                    f"{row['judgment']} の問番号を明記してください")
+            if q is None:
+                continue
+            require(type(q) is int and (k is None or type(k) is int), "問番号と肢番号は整数です")
+            # 肢を特定しない図問題は設問全体と照合する。
+            overlap = any(e["year"] in (None, year) and q == n and k in (None, i)
+                          for year, n, i in reserved)
+            require(not overlap, f"{row['judgment']} に初見用と重なる出典があります。除外して再集計してください")
+
+
+def grade(points):
+    if points >= 75:
+        return "S"
+    if points >= 55:
+        return "A"
+    return "B" if points >= 30 else "C"
+
+
+def score(rows, shift=0):
+    """Two passes: only independently qualified judgments can justify an exception."""
+    ids = {}
+    for i, d in enumerate(rows):
+        keys = d.get("existing_ids", [])
+        require(isinstance(keys, list), "existing_ids はリストで指定してください")
+        for key in [*keys, *([d["item"]] if "item" in d else [])]:
+            require(is_text(key) and key not in ids, f"同一IDの判断を統合してください {key}")
+            ids[key] = i
+        if "assessment" not in d:
+            continue
+        a = d["assessment"]
+        label = d["judgment"]
+        require(isinstance(a, dict), f"{label} の評価欄を確認してください")
+        need, use = a.get("necessity"), a.get("application")
+        require(type(need) is int and need in (0, 10, 25, 35)
+                and type(use) is int and use in (0, 8, 15), f"{label} の理解・応用の配点が不正です")
+        require(all(is_text(d.get(k)) for k in ("necessity", "application", "rationale")),
+                f"{label} の理解・応用・判断の理由を記載してください")
+        recent, older = (len(d[k]["direct_years"]) for k in ("recent", "older"))
+        r = (0, 15, 30, 40)[min(3, recent)]
+        o = min(2, older) * 5
+        # Missing years imply a lower bound. Never infer absence from a blank bibliography.
+        incomplete = any(d[k]["unknown_years"] for k in ("recent", "older"))
+        total = Fraction((r + o) * (50 + shift), 50) + Fraction(need * (35 - shift), 35) + use
+        base = grade(total) if recent or older or not incomplete else None
+        d.update(points={"recent": r, "older": o, "necessity": need, "application": use},
+                 score_floor=round(float(total), 2), incomplete=incomplete,
+                 base_priority=base, trial_priority=base, promoted=False, qualified_supports=[])
+
+    graph = {}
+    for i, d in enumerate(rows):
+        if "assessment" not in d:
+            continue
+        links = d["assessment"].get("supports", [])
+        require(isinstance(links, list), "supports はリストです")
+        graph[i] = set()
+        for link in links:
+            require(isinstance(link, dict) and is_text(link.get("id")) and link["id"] in ids
+                    and is_text(link.get("why")), f"{d['judgment']} が支えるIDと理由を確認してください")
+            j = ids[link["id"]]
+            require(i != j and j not in graph[i], "自身または重複した判断を前提の根拠にできません")
+            graph[i].add(j)
+            if rows[j].get("base_priority") in ("S", "A"):
+                d["qualified_supports"].append(link["id"])
+        if d["points"]["necessity"] == 35 and len(d["qualified_supports"]) >= 2:
+            d["promoted"] = d["base_priority"] != "S"
+            d["trial_priority"] = "S"
+
+    checked, path = set(), set()
+
+    def visit(i):
+        require(i not in path, f"前提関係が循環しています {rows[i]['judgment']}")
+        if i in checked:
+            return
+        path.add(i)
+        for j in graph.get(i, ()):
+            visit(j)
+        path.remove(i)
+        checked.add(i)
+
+    for i in graph:
+        visit(i)
+
+
+def frequency_only(rows, actual, size):
+    """同じ件数を出題点だけで選ぶ場合の捕捉期待数。同点の候補を等確率で扱う。"""
+    groups = {}
+    for i, row in enumerate(rows):
+        points = row["points"]
+        groups.setdefault(points["recent"] + points["older"], set()).add(i)
+    expected = Fraction()
+    for points in sorted(groups, reverse=True):
+        group = groups[points]
+        n = min(size, len(group))
+        expected += Fraction(n * len(group & actual), len(group))
+        size -= n
+        if not size:
+            break
+    return round(float(expected), 3)
+
+
+def evaluate(data, through, start):
+    """固定した現行の判断集合で、出題履歴だけを各試験の前年末までに制限する。"""
+    require(1021 <= start <= through, "検証の開始年度を確認してください")
+    ds = data["decisions"]
+    require(all("assessment" in d for d in ds), "検証には全判断の評価が必要です")
+    results = []
+    for year in range(start, through + 1):
+        past = {"subject": data["subject"], "decisions": []}
+        actual = set()
+        for i, d in enumerate(ds):
+            if any(e["year"] == year and e["match"] == "直接" for e in d["evidence"]):
+                actual.add(i)
+            earlier = [e for e in d["evidence"] if e["year"] is None or e["year"] < year]
+            checked = [y for y in d.get("checked_years", data.get("checked_years", [])) if y < year]
+            past["decisions"].append({**d, "evidence": earlier, "checked_years": checked})
+        snapshot = summarize(past, year - 1)["decisions"]
+        chosen = {i for i, r in enumerate(snapshot) if r["trial_priority"] in ("S", "A")}
+        seen = {i for i, r in enumerate(snapshot) if any(r[k]["direct_years"] for k in ("recent", "older"))}
+        pending = {i for i, r in enumerate(snapshot) if r["trial_priority"] is None}
+        prerequisites = {i for i in pending if snapshot[i]["points"]["necessity"] == 35}
+        results.append({"year": year, "eligible": len(ds), "selected": len(chosen),
+                        "observed": len(actual), "captured": len(actual & chosen),
+                        "repeat": len(actual & seen), "repeat_captured": len(actual & seen & chosen),
+                        "pending_observed": len(actual & pending),
+                        "extra_prerequisites": len(prerequisites),
+                        "extra_captured": len(actual & prerequisites),
+                        "frequency_only_expected": frequency_only(snapshot, actual, len(chosen)),
+                        "missed": [ds[i]["judgment"] for i in sorted(actual - chosen)]})
+    return results
+
+
+def summarize(data, through):
+    require(type(through) is int and 1020 <= through <= 9999, "基準年度は西暦で指定してください")
+    require(isinstance(data, dict) and is_text(data.get("subject")), "科目を指定してください")
+    require(isinstance(data.get("decisions"), list) and data["decisions"], "判断がありません")
+    recent = set(range(through - 9, through + 1))
+    older = set(range(through - 19, through - 9))
+    result, seen = [], set()
+    for d in data["decisions"]:
+        require(isinstance(d, dict) and is_text(d.get("judgment")), "判断名が必要です")
+        label = d["judgment"]
+        key = "".join(unicodedata.normalize("NFKC", label).split())
+        require(key not in seen, f"同じ判断を一行にまとめてください {label}")
+        seen.add(key)
+        require(isinstance(d.get("evidence"), list), f"{label} の evidence はリストです")
+        direct, unresolved, refs = set(), set(), {}
+        for e in d["evidence"]:
+            require(isinstance(e, dict) and is_text(e.get("ref")), f"{label} の出典を確認してください")
+            y, match, ref = e["year"], e["match"], e["ref"].strip()
+            require(y is None or (type(y) is int and 1000 <= y <= through), f"{label} の年度が不正です")
+            require(match in ("直接", "関連", "対象外", "未確認"), f"{label} の対応区分を確認してください")
+            require(refs.setdefault((y, ref), match) == match, f"{label} の同一出典で対応区分が矛盾します")
+            if match == "直接":
+                require(y is not None and is_text(e.get("why")), f"{label} の直接出題に年度と対応理由が必要です")
+                direct.add(y)
+            elif match == "未確認":
+                unresolved.add(y)
+        # A positive example proves an appearance. Absence requires an exhaustive check.
+        checked = d.get("checked_years", data.get("checked_years", []))
+        require(isinstance(checked, list) and all(type(y) is int and 1000 <= y <= through for y in checked),
+                f"{label} の照合済み年度を確認してください")
+        known = set(checked) - unresolved if None not in unresolved else set()
+        known |= direct
+        require(d.get("trial_priority") is None,
+                f"{label} の trial_priority は計算結果です。assessment に配点を記してください")
+        row = {k: d[k] for k in ("judgment", "item", "existing_ids", "tier", "necessity",
+               "application", "rationale", "number", "section", "assessment") if k in d}
+        row.update(trial_priority=None, pending_sources=sum(m == "未確認" for m in refs.values()))
+        for name, window in (("recent", recent), ("older", older)):
+            hits, missing = sorted(direct & window), sorted(window - known)
+            row[name] = {"direct_years": hits, "unknown_years": missing,
+                         "count": len(hits) if not missing else None}
+        result.append(row)
+    if any("assessment" in d for d in result):
+        score(result)
+    return {"subject": data["subject"], "through": through, "decisions": result}
+
+
+def sensitivity(rows):
+    changes = {}
+    for delta in (-5, 5):
+        altered = deepcopy(rows)
+        score(altered, shift=delta)
+        changes[str(50 + delta)] = [
+            {"judgment": r["judgment"], "from": r["trial_priority"], "to": s["trial_priority"]}
+            for r, s in zip(rows, altered, strict=True) if r["trial_priority"] != s["trial_priority"]
+        ]
+    return changes
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--input", type=Path, required=True)
+    p.add_argument("--through", type=int, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--validate-from", type=int, help="指定年度から各前年の履歴でS・Aを検証")
+    p.add_argument("--reserve-plan", type=Path, action="append", default=[],
+                   help="同じ科目の作問計画を章ごとに追加し、初見用の肢との重複を検査")
+    args = p.parse_args()
+    try:
+        data = yaml.safe_load(args.input.read_text(encoding="utf-8"))
+        report = summarize(data, args.through)
+        check_reserves(data, [yaml.safe_load(path.read_text(encoding="utf-8")) for path in args.reserve_plan])
+        if args.validate_from is not None:
+            report["yearly"] = evaluate(data, args.through, args.validate_from)
+            report["sensitivity"] = sensitivity(report["decisions"])
+        with args.out.open("x", encoding="utf-8") as f:
+            json.dump(report, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+    except (OSError, TypeError, KeyError, ValueError, yaml.YAMLError) as exc:
+        p.error(str(exc))
+    rows = report["decisions"]
+    if any("assessment" in r for r in rows):
+        print("仮判定", {g or "保留": sum(r["trial_priority"] == g for r in rows)
+                       for g in ("S", "A", "B", "C", None)})
+    print(f"判断 {len(rows)}件、直近10年で直接出題を確認した判断 {sum(bool(r['recent']['direct_years']) for r in rows)}件")
+    print(f"2期間のいずれかに未確認年度あり {sum(any(r[k]['unknown_years'] for k in ('recent','older')) for r in rows)}件")
+
+
+if __name__ == "__main__":
+    main()
