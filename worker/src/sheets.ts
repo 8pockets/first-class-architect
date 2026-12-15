@@ -158,16 +158,22 @@ export function createSheetsClient(fetcher: typeof fetch) {
     return sheets.map(sheet => object(object(sheet).properties));
   }
 
-  async function readRanges(accountJson: string, spreadsheet: string, ranges: string[]) {
+  async function readRanges(accountJson: string, spreadsheet: string, ranges: string[], render = "UNFORMATTED_VALUE") {
     const url = new URL(`${spreadsheet}/values:batchGet`);
     for (const range of ranges) url.searchParams.append("ranges", range);
-    url.searchParams.set("valueRenderOption", "UNFORMATTED_VALUE");
+    url.searchParams.set("valueRenderOption", render);
     const { valueRanges } = await call(accountJson, url, {}, READ_SCOPE, MAX_SHEET_BYTES);
     if (!Array.isArray(valueRanges) || valueRanges.length !== ranges.length) throw new SheetsError(502);
     return valueRanges.map(object);
   }
 
   return {
+    async explanationImageRows(accountJson: string, sheetId: string, title: string) {
+      const tab = quotedTab(title);
+      // Keep notes and progress out of the request. Never evaluate cross-column formulas.
+      return readRanges(accountJson, `${SHEETS_URL}/${encodeURIComponent(sheetId)}`,
+        [`${tab}!M1:M`, `${tab}!R1:W`], "FORMULA");
+    },
     async batchGet(accountJson: string, sheetId: string, tabs: readonly string[]) {
       const spreadsheet = `${SHEETS_URL}/${encodeURIComponent(sheetId)}`;
       return withSheetTitles(accountJson, spreadsheet, tabs, async (titles) => {

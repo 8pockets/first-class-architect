@@ -122,7 +122,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
     const link = new FakeElement({ dataset: { researchSearch: "explanation" } });
     link.href = googleSearch;
     link.target = "_blank";
-    link.textContent = "解説を見る";
+    link.textContent = "さらに調べる";
     card.elements.set(searchSelector, link);
   });
   const disclosures = cards.map(
@@ -627,7 +627,7 @@ function iosSearch(browser = { userAgent: "iPhone" }) {
 test("iPhone and desktop-mode iPad fall back to the same Google search once if Brave doesn't open", () => {
   for (const browser of [{ userAgent: "iPhone CriOS/128" }, { platform: "MacIntel", maxTouchPoints: 5 }]) {
     const { app, link, navigations, expire } = iosSearch(browser);
-    assert.equal(link.textContent, "解説を見る");
+    assert.equal(link.textContent, "さらに調べる");
     assert.equal(link.href, `brave://open-url?url=${encodeURIComponent(googleSearch)}`);
     assert.equal(link.target, "_self");
     assert.match(link.getAttribute("aria-label"), /Brave/);
@@ -665,7 +665,7 @@ test("Android directs the same search to Brave with the original URL as Chrome's
   const [url, intent] = link.href.split("#Intent;");
   assert.equal(url.replace(/^intent:/, "https:"), googleSearch);
   assert.equal(intent, `scheme=https;package=com.brave.browser;S.browser_fallback_url=${encodeURIComponent(googleSearch)};end`);
-  assert.equal(link.textContent, "解説を見る");
+  assert.equal(link.textContent, "さらに調べる");
 });
 
 test("desktop and Brave itself keep normal Google links", () => {
@@ -675,7 +675,7 @@ test("desktop and Brave itself keep normal Google links", () => {
     const link = app.cards[0].querySelector(searchSelector);
     assert.equal(link.href, googleSearch);
     assert.equal(link.target, "_blank");
-    assert.equal(link.textContent, "解説を見る");
+    assert.equal(link.textContent, "さらに調べる");
   }
 });
 

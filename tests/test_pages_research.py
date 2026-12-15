@@ -1233,9 +1233,9 @@ def test_confirmed_card_with_queries_adds_one_explanation_button_inside_answer(
         "noreferrer",
     }
     assert unescape(accessible_name) == (
-        f"{catalog.question_editions.editions[catalog.question_editions.current].reference(item.id)}：解説を見る（Google検索・別タブ）"
+        f"{catalog.question_editions.editions[catalog.question_editions.current].reference(item.id)}：さらに調べる（Google検索・別タブ）"
     )
-    assert visible_label == "解説を見る"
+    assert visible_label == "さらに調べる"
 
     print_rules = (output / "assets/styles.css").read_text(
         encoding="utf-8"
@@ -1255,7 +1255,7 @@ def test_added_chapters_search_by_public_topic_inside_each_answer(tmp_path: Path
             answer = card.split('class="answer-content">', 1)[1].split("</details>", 1)[0]
             _assert_explanation_beside_answer(answer)
             [(href, _, label, text)] = _explanation_search_links(answer)
-            assert text == "解説を見る"
+            assert text == "さらに調べる"
             assert display_question_reference(chapter, item, None) in label
             query = f"{chapter.title} {item.section_title} {item.principle} 解説"
             assert unescape(href) == google_search_url(query)
@@ -1288,7 +1288,7 @@ def test_every_card_has_one_direct_explanation_search_and_no_visible_search_trai
     }
     expected_accessible_names = {
         record.explanation: (
-            f"{catalog.question_editions.editions[catalog.question_editions.current].reference(key) if key in confirmed_records else by_key[key].principle}：解説を見る（Google検索・別タブ）"
+            f"{catalog.question_editions.editions[catalog.question_editions.current].reference(key) if key in confirmed_records else by_key[key].principle}：さらに調べる（Google検索・別タブ）"
         )
         for key, record in registry.items.items()
         if key in by_key
@@ -1333,7 +1333,7 @@ def test_every_card_has_one_direct_explanation_search_and_no_visible_search_trai
         assert accessible_name == expected_accessible_names[query]
         assert href == f"https://www.google.com/search?{urlencode({'q': query})}"
         assert href == google_search_url(query)
-        assert visible_label == "解説を見る"
+        assert visible_label == "さらに調べる"
         parsed = urlsplit(href)
         assert (parsed.scheme, parsed.netloc, parsed.path) == (
             "https",
@@ -1357,7 +1357,7 @@ def test_every_card_has_one_direct_explanation_search_and_no_visible_search_trai
         assert escape(record.explanation) not in research
 
     disclosure = (
-        "「解説を見る」を開くと、項目ごとの解説向け検索語がGoogleへ"
+        "「さらに調べる」を開くと、項目ごとの解説向け検索語がGoogleへ"
         "送信されます。Googleの検索結果は台帳の根拠ではありません。"
     )
     assert root.count(disclosure) == 1

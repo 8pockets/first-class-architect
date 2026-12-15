@@ -70,6 +70,7 @@ def test_steel_sheet_preserves_number_key_and_public_link(catalog):
         "問題番号", "分野", "小項目", "学習範囲", "問題文", "選択肢A", "選択肢B", "正答",
         "解説", "出典", "図", "台帳リンク", "問題ID", "理解メモ", "学習優先度",
         "前提問題", "新規導入順（全層）",
+        "画像URL①", "出典記事URL①", "画像の着目点①", "画像URL②", "出典記事URL②", "画像の着目点②",
     )
     assert len(rows) == len(items)
     assert len({row[12] for row in rows}) == len(rows)
@@ -270,7 +271,7 @@ def test_unassessed_draft_can_be_reviewed_before_publication(tmp_path):
     subprocess.run([sys.executable, str(script), "--repo", str(root),
                     "--draft", str(source), "--out", str(out)], check=True)
     preview = json.loads((out / "export.json").read_text())
-    assert preview["headers"][-4:] == ["理解メモ", "学習優先度", "前提問題", "新規導入順（全層）"]
+    assert preview["headers"][13:17] == ["理解メモ", "学習優先度", "前提問題", "新規導入順（全層）"]
     assert preview["prerequisites"] == {"RC-K7-REVIEW-SAMPLE": []}
     report = json.loads((out / "report.json").read_text())
     assert report["study_order"]["rc"]["links"] >= 77

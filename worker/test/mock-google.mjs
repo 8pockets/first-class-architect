@@ -16,7 +16,7 @@ const keys = Promise.all([
 
 export async function googleMock({ rows = catalogRows(), sheetStatuses = [], failedJwks = false,
   learning = learningRows(), steel = [[...STEEL_HEADERS.SteelJournal]], appendOutcomes = [], beforeAppend,
-  sharedSpreadsheet = false, japaneseTabs = [], journalStatuses = [] } = {}) {
+  imageRows = {}, sharedSpreadsheet = false, japaneseTabs = [], journalStatuses = [] } = {}) {
   if (sharedSpreadsheet) learning = { ...learning, Meta: rows.Meta };
   const [googleKey, serviceKey] = await keys;
   const jwk = { ...await exportJWK(googleKey.publicKey), alg: "RS256", kid: keyId, use: "sig" };
@@ -116,6 +116,19 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
       return Response.json({ replies: batch.requests.map(() => ({})) });
     }
     const ranges = url.searchParams.getAll("ranges");
+    if (request.method === "GET" && url.origin === "https://sheets.googleapis.com"
+        && url.pathname === `${learningUrl}/values:batchGet` && url.searchParams.get("valueRenderOption") === "FORMULA") {
+      assert.equal(scopes.get(request.headers.get("Authorization")), readScope);
+      const tab = ranges[0].split("!")[0].slice(1, -1);
+      assert.ok(tab.endsWith("の問題一覧"));
+      assert.deepEqual(ranges, [`'${tab}'!M1:M`, `'${tab}'!R1:W`]);
+      const data = imageRows[tab] || [];
+      const headers = ["画像URL①", "出典記事URL①", "画像の着目点①", "画像URL②", "出典記事URL②", "画像の着目点②"];
+      return Response.json({ valueRanges: [
+        { values: [["問題ID"], ...data.map(r => [r[0]])] },
+        { values: [headers, ...data.map(r => r.slice(1))] },
+      ] });
+    }
     const tabs = ranges.map(value => logicalTab.get(value.split("!")[0].slice(1, -1)));
     if (tabs.includes(undefined)) return unavailableRange();
     if (request.method === "GET" && url.origin === "https://sheets.googleapis.com"

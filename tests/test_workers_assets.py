@@ -35,6 +35,8 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
                 assert 'id="steel-sync-status"' in content
                 assert 'id="steel-conflicts"' in content
             if path.startswith("chapters/"):
+                for asset in ("explanation-images.js", "explanation-images.css"):
+                    assert (f"/assets/{asset}?v=" in content) == (build == worker)
                 assert 'id="priority-filter"' in content
                 assert content.count('class="priority-badge"') == content.count('class="principle-card"')
                 assert content.count('class="card-priority"') == content.count('class="principle-card"')
@@ -60,11 +62,15 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
         "assets/styles.css", "assets/og.png",
         "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png",
         "history-transfer/index.html", "assets/history-transfer.js", "assets/history-transfer-ui.js",
+        "assets/explanation-images.js", "assets/explanation-images.css",
         "assets/steel-app.js", "assets/steel-journal.js", "assets/steel-store.js",
     }
     manifest = json.loads((worker / "assets/review-items.json").read_text())
     rc_html = (worker / "chapters/rc/index.html").read_text()
-    assert len(manifest) == 491
+    assert len(manifest) == len({q["questionId"] for q in manifest}) == 491
+    for q in manifest:
+        assert q["questionId"] == (q["itemId"] if q["chapter"] == "steel"
+                                   else "RC-K7-" + q["anchor"].split(".")[-1].upper())
     assert sum(item["chapter"] == "rc" for item in manifest) == 180
     assert {(x["itemId"], x["revision"]) for x in manifest} == set(re.findall(pattern, html + rc_html))
     assert all(x["sectionTitle"] and f'id="{x["anchor"]}"' in (html if x["chapter"] == "steel" else rc_html)
@@ -150,9 +156,12 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
     assert 'data-study-id="structure.example.beam-flexure-shear"' in chapter
     assert '<p class="card-id">K13-R1 Q001</p>' in chapter
     assert 'data-chapter="example"' in chapter
+    assert '/assets/explanation-images.js?v=' in chapter
+    manifest = json.loads((output / "assets/review-items.json").read_text())
+    assert [q["questionId"] for q in manifest if q["chapter"] == "example"] == ["EXAMPLE-K13-BEAM-FLEXURE-SHEAR"]
     assert 'data-learning-priority=' not in chapter
     assert 'id="priority-filter"' not in chapter
     assert "今日の学習（1問）" in chapter
-    assert chapter.count('data-research-search="explanation">解説を見る</a>') == 1
+    assert chapter.count('data-research-search="explanation">さらに調べる</a>') == 1
     query = f"追加章 {first_section['title']} {first_section['principles'][0]['principle']} 解説"
     assert f'href="{google_search_url(query)}"' in chapter
