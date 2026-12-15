@@ -1,3 +1,4 @@
+import { explanationImages } from "./explanation-images.ts";
 import { AuthError, createOwnerVerifier } from "./google-auth.ts";
 import { InputError, OWNER_ID } from "./learning-data.ts";
 import { createLearningService, PayloadTooLarge } from "./learning.ts";
@@ -51,7 +52,8 @@ export function createWorker(fetcher: typeof fetch = fetch) {
       }
       if (pathname !== "/api" && !pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
       const endpoint = pathname.startsWith(API_BASE + "/") ? pathname.slice(API_BASE.length) : "";
-      const allowed = METHODS.get(endpoint);
+      const chapter = /^\/explanation-images\/([a-z][a-z0-9-]{0,39})$/.exec(endpoint)?.[1];
+      const allowed = chapter ? "GET" : METHODS.get(endpoint);
       const method = request.method;
       if (!allowed) return failure(404);
       if (!allowed.split(", ").includes(method)) return failure(405, { Allow: allowed });
@@ -69,6 +71,7 @@ export function createWorker(fetcher: typeof fetch = fetch) {
           && (suppliedOrigin !== origin || (configured?.length && !configured.includes(suppliedOrigin)))) return failure(403);
 
       try {
+        if (chapter) return await explanationImages(env, sheets, origin, chapter, ctx) ?? failure(404);
         if (sessionEndpoint && method === "DELETE") {
           return json({}, 200, signOutHeaders());
         }

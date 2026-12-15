@@ -261,7 +261,7 @@
     if (!tryBrave) return;
 
     const reference = card.querySelector(".card-header > .card-id").textContent;
-    link.setAttribute("aria-label", `${reference}：解説を見る（BraveでGoogle検索）`);
+    link.setAttribute("aria-label", `${reference}：さらに調べる（BraveでGoogle検索）`);
     const google = link.href;
     const encoded = encodeURIComponent(google);
     if (ios) {

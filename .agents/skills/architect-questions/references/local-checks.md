@@ -64,7 +64,7 @@ uv run --locked python "$SKILL/scripts/review.py" --repo "$PWD" \
 ```
 
 - 計画のみ調べる場合は `--draft` を外す。5桁コードの索引を持たない教材は `--index` と `--plan` の両方を外し、対応と初見用の分離を手作業で照合する。この場合も `--draft` の全問が `priority.yaml` に入るので、公式問題の対応を別に調べて記入する。
-- 読み取ったリポジトリの一時コピーで既存データを `principle_catalog validate` で検証する。候補を加えた章は共通出力で再検証し、既存行を照合して候補だけを `export.json` に保存する。見出しはA〜Q、各行はA〜M。前提は `prerequisites` に出す。N列は本登録先で計算し、O・Q列は試作後の採点を経て確定する。台帳のURLは未公開を示す `preview.invalid`。
+- 読み取ったリポジトリの一時コピーで既存データを `principle_catalog validate` で検証する。候補を加えた章は共通出力で再検証し、既存行を照合して候補だけを `export.json` に保存する。見出しはA〜W、各行はA〜M。解説画像はM列の問題IDと対応させて別に選定し、試作ではURL・出典記事・着目点をローカルに保存する。正式登録ではR〜W列の既存入力を保護する。前提は `prerequisites` に出す。N列は本登録先で計算し、O・Q列は試作後の採点を経て確定する。台帳のURLは未公開を示す `preview.invalid`。
 - 本登録時は章全体の `export-question-sheet` を使う。P列は同じ章・版の直接の前提番号を `Q001、Q074` のように記入する。指定がない場合は空欄。Q列は `introduction_order` が示す全層・未着手の通し順を数値で入れる。復習と本人の履歴は含めない。変更した問以外の順位も照合し、保存後にM列のIDごとにP・Q列を再読する。
 - 正式登録時は `data/principles/learning-priorities/<章ID>.yaml` に学習キーごとの `rank`、`basis`、`direct` を記す。採点結果の `learning_priority`、`priority_basis`、対象期間内に直接出題を確認したかを使う。全件検証後に本番用の正規出力を取り直す。O列は `priorities` をM列の問題IDで照合し、値とセルのメモを反映する。N列の数式を保つ。
 - `questions.md` は正答なし。`report.json` には監査結果・計画・試作分の件数が入る。確認者には先に設問だけを渡す。内容の重複、原典の正しさ、出題条件の十分性は機械検査では確定しない。

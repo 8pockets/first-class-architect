@@ -16,6 +16,7 @@ import principle_catalog.catalog as catalog_module
 from principle_catalog.chapters import ChapterCatalog, load_chapters
 from principle_catalog.figures import question_figure
 from principle_catalog.learning_priority import LearningPriority, RANK_LABELS, load_priorities
+from principle_catalog.question_sheet import question_sheet_id
 from principle_catalog.practice import load_practice, render_practice
 from principle_catalog.exam_coverage import ExamCoverageAudit, load_exam_coverage
 from principle_catalog.catalog import (
@@ -65,7 +66,7 @@ _PUBLIC_ASSETS = (
     "study-navigation.js", "study-ui.js", "practice-ui.js", "research.js", "chapter-home.js",
     "chapter-legacy.js", "og.png",
 )
-_STEEL_ASSETS = ("steel-app.js", "steel-store.js", "steel-journal.js")
+_STEEL_ASSETS = ("steel-app.js", "steel-store.js", "steel-journal.js", "explanation-images.js", "explanation-images.css")
 _APP_FILES = ("manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png")
 _APP_HEAD = """
   <link rel="manifest" href="/manifest.webmanifest">
@@ -253,13 +254,13 @@ def _action_icon(name: str) -> str:
 
 
 def _explanation_search_action(query: str, reference: str) -> str:
-    accessible_name = f"{reference}：解説を見る（Google検索・別タブ）"
+    accessible_name = f"{reference}：さらに調べる（Google検索・別タブ）"
     return f"""
 <div class="explanation-search-action">
   <a class="explanation-search-button" href="{escape(google_search_url(query))}" target="_blank"
     rel="external nofollow noopener noreferrer" referrerpolicy="no-referrer"
     aria-label="{escape(accessible_name)}"
-    data-research-search="explanation">解説を見る</a>
+    data-research-search="explanation">さらに調べる</a>
 </div>""".strip()
 
 
@@ -1197,7 +1198,7 @@ def _research_page(
       <p>PROVISIONAL CONTENT</p>
       <h2 id="research-warning-title">ここは確認済み学習カードではありません</h2>
       <p>掲載内容は根拠確認前の暫定情報です。誤り、条件不足、複数の論点の混同を含む可能性があります。試験知識として確定せず、リンク先の一次資料や信頼できる解説で該当箇所を確認してください。</p>
-      <p class="search-disclosure">「解説を見る」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
+      <p class="search-disclosure">「さらに調べる」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
       <p>検索語はCodexによる調査結果を反映した監査スナップショットです。検索や内容更新を自動実行する仕組みではありません。</p>
     </section>
 
@@ -1319,12 +1320,19 @@ def _page(
     navigation_script_url = urljoin(link_base, "assets/study-navigation.js")
     study_script_url = urljoin(link_base, "assets/study-ui.js")
     practice_script_url = _versioned_asset_url(link_base, "practice-ui.js")
-    scripts = _app_script() if worker else "\n  ".join(
-        f'<script defer src="{escape(url)}"></script>' for url in (
-            history_script_url, session_script_url, script_url, navigation_script_url,
-            study_script_url, practice_script_url,
+    if worker:
+        image_css = _versioned_asset_url(link_base, "explanation-images.css")
+        image_js = _versioned_asset_url(link_base, "explanation-images.js")
+        scripts = f"""{_app_script()}
+  <link rel="stylesheet" href="{escape(image_css)}">
+  <script defer src="{escape(image_js)}"></script>"""
+    else:
+        scripts = "\n  ".join(
+            f'<script defer src="{escape(url)}"></script>' for url in (
+                history_script_url, session_script_url, script_url, navigation_script_url,
+                study_script_url, practice_script_url,
+            )
         )
-    )
     account, sync_controls = _account_controls(worker)
     history_storage = (
         "学習記録はログイン後にGoogle Sheetsと同期"
@@ -1379,7 +1387,8 @@ def _page(
       <summary>台帳について</summary>
     <p class="lead">2択から結論を選び、<strong>理由・条件</strong>までつなげて理解する。</p>
     {f'<div class="scope-note">{escape(scope_note)}</div>' if scope_note else ''}
-    <p class="search-disclosure">「解説を見る」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
+    {'<p class="search-disclosure">解説に図や写真がある場合は、解説を開くと外部の配信元から読み込みます。</p>' if worker else ''}
+    <p class="search-disclosure">「さらに調べる」を開くと、項目ごとの解説向け検索語がGoogleへ送信されます。Googleの検索結果は台帳の根拠ではありません。</p>
     <div class="hero-stats" aria-label="台帳の収録範囲">
       <div><strong>{len(published)}</strong><span>公開項目</span></div>
       <div><strong>{group_count}</strong><span>大項目</span></div>
@@ -1427,7 +1436,7 @@ def _page(
       <div>
         <p class="section-kicker">EVIDENCE REVIEW</p>
         <h2 id="research-entry-title">根拠確認中の項目を調べる</h2>
-        <p>根拠確認中の{research_count}件について、暫定内容と「解説を見る」ボタンを別ページに分けました。</p>
+        <p>根拠確認中の{research_count}件について、暫定内容と「さらに調べる」ボタンを別ページに分けました。</p>
       </div>
       <a href="{escape(research_url)}">根拠確認中の項目を見る <span aria-hidden="true">→</span></a>
     </section>''' if research_count else ''}
@@ -1592,6 +1601,7 @@ def _review_items(chapters: list[tuple[str, str, Catalog | ChapterCatalog, tuple
                 "chapter": chapter_id, "title": title, "section": section, "sectionTitle": names[section],
                 "itemId": item.id, "revision": _question_revision(item, display_facets(catalog, item)),
                 "number": display_question_reference(catalog, item, edition), "anchor": item.code,
+                "questionId": question_sheet_id(catalog, item),
             })
     return result
 

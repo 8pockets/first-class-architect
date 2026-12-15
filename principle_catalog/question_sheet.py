@@ -17,14 +17,24 @@ from principle_catalog.catalog import (
 )
 from principle_catalog.chapters import ChapterCatalog, load_chapters
 from principle_catalog.learning_priority import load_priorities
-from principle_catalog.models import Catalog
+from principle_catalog.models import Catalog, Principle
 
 
 QUESTION_SHEET_HEADERS = (
     "問題番号", "分野", "小項目", "学習範囲", "問題文", "選択肢A", "選択肢B", "正答",
     "解説", "出典", "図", "台帳リンク", "問題ID", "理解メモ", "学習優先度",
     "前提問題", "新規導入順（全層）",
+    "画像URL①", "出典記事URL①", "画像の着目点①", "画像URL②", "出典記事URL②", "画像の着目点②",
 )
+
+
+def question_sheet_id(catalog: Catalog | ChapterCatalog, item: Principle) -> str | None:
+    """Column M is stable across row moves and independent of display numbering."""
+    if isinstance(catalog, Catalog):
+        return item.id
+    if not catalog.question_series:
+        return None
+    return f"{catalog.id.upper()}-{catalog.question_series}-{item.code.rsplit('.', 1)[-1].upper()}"
 
 
 def _introduction_order(pool: list[dict]) -> dict[str, int]:
@@ -69,7 +79,6 @@ def export_question_sheet(
         view = catalog
         items = display_principles(catalog, published_only=True)
         edition = catalog.question_editions.editions[catalog.question_editions.current]
-        sheet_ids = {item.id: item.id for item in items}
     else:
         chapters = load_chapters(catalog.taxonomy.display_schema)
         chapter = next((entry for entry in chapters if entry.id == chapter_id), None)
@@ -80,8 +89,8 @@ def export_question_sheet(
         view = chapter
         items = chapter.principles
         edition = None
-        prefix = f"{chapter.id.upper()}-{chapter.question_series}-"
-        sheet_ids = {item.id: f"{prefix}{item.code.rsplit('.', 1)[-1].upper()}" for item in items}
+
+    sheet_ids = {item.id: question_sheet_id(view, item) for item in items}
 
     selected = set(question_ids)
     missing = selected.difference(sheet_ids, sheet_ids.values())

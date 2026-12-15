@@ -237,7 +237,9 @@ def review(args):
                 require(tuple(r for r in after if r in before[cid]) == before[cid],
                         "既存の問題一覧に差分が出ました")
                 require(len(new) == len(items) and QUESTION_SHEET_HEADERS[12:14] == ("問題ID", "理解メモ")
-                        and QUESTION_SHEET_HEADERS[14:] == ("学習優先度", "前提問題", "新規導入順（全層）"),
+                        and QUESTION_SHEET_HEADERS[14:17] == ("学習優先度", "前提問題", "新規導入順（全層）")
+                        and QUESTION_SHEET_HEADERS[17:] == ("画像URL①", "出典記事URL①", "画像の着目点①",
+                                                           "画像URL②", "出典記事URL②", "画像の着目点②"),
                         "試作件数または列定義が一致しません")
                 for r in new:
                     slug = r[11].split("#")[-1].rsplit(".", 1)[-1]

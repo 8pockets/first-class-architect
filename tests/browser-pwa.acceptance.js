@@ -11,7 +11,10 @@ const phone = { width: 390, height: 844 };
 for (const engine of [webkit, chromium]) describe(engine.name(), () => {
   let browser, runtime, base, loginScript;
   before(async () => {
-    const google = await googleMock();
+    const google = await googleMock({ imageRows: {
+      RC造の問題一覧: [["RC-K7-BEAM-FLEXURE-SHEAR", "https://image.test/beam", "https://source.test/beam",
+        "梁端のひび割れを確認。", "https://image.test/missing", "https://source.test/other", "表示できない図"]],
+    } });
     runtime = startMockSite(google, { https: true });
     base = (await runtime.ready).origin;
     loginScript = mockLoginScript(await google.sign());
@@ -51,6 +54,43 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       { exact: true }).waitFor({ state: "attached" });
     return { page, context, login, retry, synced, blocked, requests };
   }
+
+  it("reveals images when a guest opens the explanation, opens the viewer and keeps sources on failure", async (t) => {
+    const { context, page, login, requests } = await open(t);
+    const path = "/api/v1/explanation-images/rc";
+    let sentReferrer;
+    await context.route("https://image.test/beam", route => {
+      sentReferrer = route.request().headers().referer;
+      return route.fulfill({ contentType: "image/svg+xml",
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><rect width="100" height="100"/></svg>' });
+    });
+    await page.goto("/chapters/rc/#structure.rc.beam-flexure-shear");
+    await login.waitFor();
+    const card = page.locator('[data-study-id="structure.rc.beam-flexure-shear"]');
+    await card.waitFor();
+    assert.ok(!requests.includes(path));
+    assert.equal(await card.locator("figure.explanation-image").count(), 0);
+    await card.locator("[data-answer-disclosure] summary").click();
+    const image = card.locator(".answer-row + figure img");
+    await image.scrollIntoViewIfNeeded();
+    await card.locator("figure + figure a").scrollIntoViewIfNeeded();
+    await card.locator("figure + figure button").first().waitFor({ state: "detached" });
+    assert.equal(await card.locator("figure + figure a").getAttribute("href"), "https://source.test/other");
+    assert.equal(await image.getAttribute("alt"), "梁端のひび割れを確認。");
+    await image.tap();
+    const dialog = page.locator(".image-viewer[open]");
+    await dialog.getByLabel("拡大").tap();
+    assert.equal(await dialog.getByLabel("全体を表示").textContent(), "150%");
+    await dialog.getByLabel("閉じる").tap();
+    await dialog.waitFor({ state: "detached" });
+    assert.equal(sentReferrer, undefined);
+    assert.ok(await card.locator(".three-point").isVisible());
+    const eye = card.locator("[data-answer-disclosure] summary");
+    await eye.click();
+    await eye.click();
+    await image.waitFor();
+    assert.equal(requests.filter(p => p === path).length, 1);
+  });
 
   it("serves the manifest and icons and recovers Google sign-in manually and automatically", async (t) => {
     const { page, blocked, retry, login, synced } = await open(t);
