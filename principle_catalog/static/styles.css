@@ -952,19 +952,19 @@ a:focus-visible {
   min-height: 44px;
   align-items: center;
   justify-content: center;
+  color: white;
   text-decoration: none;
 }
 
 .research-card .explanation-search-button {
   padding: 8px 16px;
-  color: white;
-  background: var(--blue);
   border-radius: 8px;
   font-size: 0.8rem;
   font-weight: 800;
 }
 
-.research-card .explanation-search-button:hover {
+.research-card .explanation-search-button,
+.answer-row .explanation-search-button::before {
   background: var(--blue-dark);
 }
 
@@ -1951,6 +1951,7 @@ a:focus-visible {
   padding-block: 10px;
   overflow-wrap: anywhere;
 }
+.unknown-choice { color: var(--blue-dark); }
 .unknown-choice,
 .answer-row .explanation-search-button {
   position: relative;
@@ -1959,30 +1960,30 @@ a:focus-visible {
   min-height: 44px;
   padding: 6px 11px;
   border: 0;
-  color: var(--blue-dark);
   background: transparent;
   font-size: 0.875rem;
   line-height: 1.7;
   cursor: pointer;
 }
+.unknown-choice::before { border: 1px solid var(--line); }
 .unknown-choice::before,
 .answer-row .explanation-search-button::before {
   position: absolute;
   inset: 6px 0;
   z-index: -1;
-  border: 1px solid var(--line);
   border-radius: 8px;
   pointer-events: none;
   content: "";
 }
 @media (hover: hover) and (pointer: fine) {
-  .unknown-choice:hover::before,
-  .answer-row .explanation-search-button:hover::before { background: #edf2f4; }
+  .unknown-choice:hover::before { background: #edf2f4; }
+  .research-card .explanation-search-button:hover,
+  .answer-row .explanation-search-button:hover::before { background: var(--blue); }
 }
 .unknown-choice:focus-visible,
 .answer-row .explanation-search-button:focus-visible { outline: none; }
-.unknown-choice:focus-visible::before,
-.answer-row .explanation-search-button:focus-visible::before { outline: 3px solid var(--blue); outline-offset: -3px; }
+.unknown-choice:focus-visible::before { outline: 3px solid var(--blue); outline-offset: -3px; }
+.answer-row .explanation-search-button:focus-visible::before { outline: 3px solid var(--blue-dark); outline-offset: 2px; }
 .unknown-choice:disabled { display: none; }
 .answer-retry { align-self: flex-start; margin: 0 var(--card-inset-end) 12px var(--card-inset-start); max-width: calc(100% - var(--card-inset-start) - var(--card-inset-end)); }
 .answer-history { margin: 14px var(--card-inset-end) 0 var(--card-inset-start); padding-top: 12px; border-top: 1px solid #d9ded8; font-size: .85rem; }
