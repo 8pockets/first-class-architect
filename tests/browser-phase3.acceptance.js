@@ -100,7 +100,7 @@ async (page) => {
     assertion(await other.getByRole("heading", { name: "演習", exact: true }).isVisible(), "Normal practice is unavailable");
     await other.getByRole("link", { name: "鉄骨構造 原理台帳", exact: true }).click();
     await other.getByRole("heading", { name: "鉄骨構造 原理台帳", exact: true }).waitFor();
-    await other.getByRole("button", { name: "今日の10問", exact: true }).waitFor();
+    await other.locator("#study-start").waitFor();
     await other.goBack();
     const logout = other.getByRole("button", { name: "ログアウト", exact: true });
     if (!await logout.isVisible()) await login(other);

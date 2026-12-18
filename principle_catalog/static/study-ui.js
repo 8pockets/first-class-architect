@@ -18,6 +18,9 @@
   const maxTier = Number(tier.options[tier.options.length - 1].value);
   const chapter = document.body.dataset.chapter ?? "steel";
   const startButton = $("study-start");
+  const nextButton = $("study-next-set");
+  const toggleAnswers = $("study-toggle-answers");
+  const plan = $("study-plan");
   const mix = $("study-mix");
   const status = $("study-status");
   const bar = $("study-session");
@@ -37,7 +40,7 @@
   const prerequisiteLinks = [...document.querySelectorAll("[data-prerequisite-link]")];
   const notice = $("study-route-notice");
   const noticeMessage = $("study-route-message");
-  const labels = { 1: "骨格", 2: "骨格＋標準", 3: "骨格＋標準＋発展" };
+  const labels = { 1: "骨格のみ", 2: "骨格＋標準", 3: "全層" };
   const items = catalog.cards.map((card) => ({
     itemId: card.dataset.studyId, revision: card.dataset.questionRevision,
     tier: Number(card.dataset.coverageTier), order: Number(card.dataset.introductionOrder),
@@ -45,7 +48,6 @@
     prerequisites: card.dataset.prerequisites.split(" ").filter(Boolean),
     group: card.dataset.group, section: card.dataset.section,
   }));
-  const smallChapter = items.length < engine.MAX_ITEMS;
   const byId = new Map(catalog.cards.map((card) => [card.dataset.studyId, card]));
   let store = null;
   let state = null;
@@ -81,13 +83,26 @@
     const count = selection.filter(({ kind }) => kind === "review").length;
     return `復習${count}問・新規${selection.length - count}問`;
   };
-  let preview = [];
+  let daily;
+  let nextItems = [];
+  let planDay;
+  const nextLabel = () => daily.remaining ? `次の${nextItems.length}問へ` : `追加で${nextItems.length}問解く`;
   const syncResume = () => {
     resume.hidden = !canResume() || !!activeSet;
-    const resuming = cloud && canResume();
-    const selection = resuming ? state.items : preview;
-    mix.hidden = !selection.length || Boolean(cloud && (!cloud.signedIn || cloud.hasSessionConflict));
-    mix.textContent = mix.hidden ? "" : (resuming ? "途中のセット　" : "今日の内訳　") + mixLabel(selection);
+    startButton.hidden = !resume.hidden;
+    plan.hidden = !daily || Boolean(cloud && (!cloud.signedIn || cloud.hasSessionConflict));
+    startButton.disabled = blocked || (!plan.hidden && !nextItems.length);
+    if (plan.hidden) {
+      startButton.textContent = "今日の学習を始める";
+      return;
+    }
+    const { total, remaining, reviews, fresh, extra } = daily;
+    $("study-goal").textContent = total ? `今日の学習　全${total}問` : "今日の学習";
+    mix.textContent = total ? `復習${reviews}問・新規${fresh}問` + (extra ? `・追加${extra}問` : "") :
+      "この範囲で今日出題できる問題はありません。";
+    $("study-remaining").textContent = !total ? "" : remaining ? `残り${remaining}問` : "完了";
+    startButton.textContent = !nextItems.length ? (total ? "今日の学習は完了しました" : "今日の出題はありません") :
+      remaining === total ? `${nextItems.length}問を始める` : nextLabel();
   };
   const clearSetLabels = () => {
     for (const card of catalog.cards) {
@@ -127,10 +142,16 @@
   const updateSessionText = () => {
     if (!state) return;
     const done = finished();
-    title.textContent = done ? "今回のセットを終了しました" :
-      `${labels[state.tier]} · ${state.mode === "review" ? "今日の復習" : "今日の学習セット"}`;
+    title.textContent = done ? "今回のセットを終了しました" : `${labels[state.tier]} · 今日の学習`;
     progress.textContent = done ? `終了 ${state.done.length}/${state.items.length}` : `${state.done.length} / ${state.items.length}問`;
     $("study-session-mix").textContent = mixLabel(state.items);
+    $("study-session-daily").textContent = daily.remaining ? `今日 残り${daily.remaining}問` :
+      daily.total ? `今日の${daily.total}問 完了` : "今日の出題なし";
+    nextButton.hidden = !done || state.done.length !== state.items.length || !nextItems.length || plan.hidden;
+    if (!nextButton.hidden) nextButton.textContent = nextLabel();
+    // Keep the sticky bar the same height when the last explanation opens.
+    const beside = nextButton.hidden ? nextButton : $("study-finish");
+    if (toggleAnswers.parentNode !== beside.parentNode) beside.before(toggleAnswers);
     progress.setAttribute("aria-label", `${done ? "今回の学習を終了。" : ""}完了 ${state.done.length} / ${state.items.length}問 · 残り ${state.items.length - state.done.length}問`);
     $("study-finish").disabled = done;
     $("study-finish").hidden = done;
@@ -264,19 +285,16 @@
   const refreshDashboard = () => {
     const events = catalog.readEvents();
     const day = localDay();
-    const totals = engine.summarizeProgress({ items, events, day, tier: Number(tier.value) });
-    preview = totals.nextItems;
+    const totals = engine.summarizeProgress({ items, events, day, tier: Number(tier.value), session: state });
+    engine.renderProgress($("study-progress"), cloud && !cloud.signedIn ? null : totals);
+    daily = totals.daily;
+    planDay = day;
+    nextItems = totals.nextItems;
     syncResume();
-    if (smallChapter && (!cloud || cloud.signedIn)) {
-      const available = preview.length;
-      startButton.textContent = available ? `今日の学習（${available}問）` : "今日の学習";
-    } else if (smallChapter) {
-      startButton.textContent = `今日の学習（最大${items.length}問）`;
-    }
     const metrics = $("study-metrics");
     const cells = [
       [totals.unanswered, "未回答"], [totals.review, "要復習"],
-      [totals.todayAnswered, "今日の回答"], [totals.todayReview, "今日の復習"],
+      [totals.todayAnswered, "今日の回答"], [totals.todayReview, "復習期限到来"],
     ].map(([count, label]) => {
       const cell = document.createElement("div");
       const number = document.createElement("strong");
@@ -348,34 +366,35 @@
       suggestion.addEventListener("click", protect(() => {
         tier.value = String(Number(tier.value) + 1);
         if (cloud?.signedIn) cloud.storage.setItem(cloud.tierKey, tier.value);
-        requestStart("mixed");
+        requestStart();
       }));
       dashboard.append(suggestion);
     }
     const currentTier = Number(tier.value);
-    const layerComplete = items.filter((item) => item.tier <= currentTier)
-      .every((item) => !history.summarize(events, item.itemId, item.revision).unanswered);
+    const layerComplete = Object.entries(totals.byTier)
+      .every(([level, counts]) => Number(level) > currentTier || !counts.unanswered);
     suggestion.hidden = currentTier >= maxTier || !layerComplete;
     suggestion.textContent = currentTier === 1 ? "骨格を一周しました。標準へ進む" : "標準まで一周しました。発展へ進む";
   };
-  function start(mode) {
+  function start(allowExtra) {
     if (blocked) throw new Error("保存済みの学習セットを読み取れません。データは変更していません。");
-    const chosen = engine.selectItems({ items, events: catalog.readEvents(), tier: Number(tier.value), mode, day: localDay() });
-    if (!chosen.length) {
-      message(mode === "review" ? "この範囲で今日できる復習はありません。同日の練習は一覧からできます。" :
-        `${smallChapter ? "今日の学習" : "今日の10問"}で出せる問題はありません。期限が来た問題は「今日の復習」から追加できます。`);
-      refreshDashboard();
+    // Another device may have finished today's goal during the pre-start sync.
+    if (!nextItems.length || (!daily.remaining && !allowExtra)) {
+      if (activeSet) updateSessionText();
       return;
     }
-    state = engine.createSession({ items: chosen, tier: Number(tier.value), mode, day: cloud?.day });
+    state = engine.createSession({ items: nextItems, tier: Number(tier.value), day: cloud?.day });
     persist();
-    if (!unsaved) message(`${chosen.length}問を1ページにまとめました。上下にスクロールして、自分のペースで回答できます。途中で離れても、未完了の先頭から再開できます。`);
-    navigation.go(sessionRoute("study"));
+    if (!unsaved) message("");
+    // Only the latest set can be restored. Back should return to the chapter.
+    navigation.go(sessionRoute("study"), { replace: !!activeSet });
   }
   function loadSession() {
     const stored = store.read();
-    const savedTier = cloud?.storage.getItem(cloud.tierKey);
-    tier.value = String(Math.min(maxTier, Number(savedTier ?? stored?.tier ?? 1)));
+    // A previous set can predate the all-tier default. Only an explicit preference
+    // determines the next set on the signed-in site. Resuming uses the set's own tier.
+    const savedTier = cloud ? cloud.storage.getItem(cloud.tierKey) : stored?.tier;
+    tier.value = String(Math.min(maxTier, Number(savedTier ?? maxTier)));
     if (stored) {
       const reconciled = engine.reconcileSession(stored, items);
       state = reconciled;
@@ -396,22 +415,28 @@
           : "保存済みの問題と回答を保持し、未完了の先頭から再開できるようにしました。");
       }
     } else state = null;
-    refreshDashboard(); syncResume();
+    refreshDashboard();
   }
   function resumeSession() {
     if (!canResume()) return;
     state = normalizePosition(engine.reconcileSession(state, items));
     navigation.go(sessionRoute("study"));
   }
-  function requestStart(mode) {
-    if (!cloud) return start(mode);
+  function requestStart() {
+    const allowExtra = !plan.hidden && !daily.remaining;
+    if (!cloud) {
+      refreshDashboard();
+      return canResume() ? resumeSession() : start(allowExtra);
+    }
     const entry = navigation.key;
+    nextButton.disabled = true;
     void cloud.start(() => {
       if (entry !== navigation.key) return;
       loadSession();
       if (canResume()) resumeSession();
-      else start(mode);
-    }).catch((error) => { if (entry === navigation.key) message(error.message, true); });
+      else start(allowExtra);
+    }).catch((error) => { if (entry === navigation.key) message(error.message, true); })
+      .finally(() => { nextButton.disabled = false; });
   }
   dashboard.hidden = false;
   try {
@@ -419,12 +444,14 @@
     loadSession();
   } catch (error) {
     blocked = true;
-    $("study-start").disabled = true; $("study-review").disabled = true; resume.disabled = true;
+    startButton.disabled = true; resume.disabled = true;
     message(`${error.message} 保存済みデータは削除していません。一覧での閲覧は続けられます。`, true);
   }
   navigation.display({ keepFocus: !window.location.search && !window.location.hash });
-  $("study-start").addEventListener("click", protect(() => requestStart("mixed")));
-  $("study-review").addEventListener("click", protect(() => requestStart("review")));
+  startButton.addEventListener("click", protect(requestStart));
+  nextButton.addEventListener("click", protect(() => {
+    if (activeSet && finished() && !nextButton.hidden) requestStart();
+  }));
   resume.addEventListener("click", protect(() => {
     if (cloud) {
       if (cloud.hasSessionConflict) throw new Error("先に途中セットの競合を選んでください。");
@@ -438,19 +465,17 @@
         if (!cloud.hasSessionConflict && canResume()) resumeSession();
         message(error.message, true);
       });
-    } else {
-      if (state) tier.value = String(Math.min(maxTier, state.tier));
-      resumeSession();
-    }
+    } else resumeSession();
   }));
   $("study-finish").addEventListener("click", protect(() => {
     if (!state) return;
     state = engine.setIndex(state, state.items.length);
     persist();
+    refreshDashboard();
     navigation.go(sessionRoute("result"));
   }));
   $("study-open-result").addEventListener("click", () => {
-    if (finished()) navigation.go(sessionRoute("result"));
+    if (finished()) navigation.go(sessionRoute("result"), { replace: view === "study" });
   });
   reviewSkipped.addEventListener("click", protect(() => {
     if (result.hidden || !skippedIds.length) return;
@@ -459,10 +484,6 @@
   }));
   $("study-pause").addEventListener("click", protect(() => {
     navigation.go(catalogRoute);
-  }));
-  $("study-browse").addEventListener("click", protect(() => {
-    navigation.go({ view: "list", scope: navigation.current().scope, filters: catalog.readFilters() });
-    $("catalog-search").focus({ preventScroll: true });
   }));
   browser?.querySelector("summary")?.addEventListener("click", (event) => {
     if (browser.open || view === "list") return;
@@ -492,6 +513,12 @@
     if (cloud?.signedIn) cloud.storage.setItem(cloud.tierKey, tier.value);
     refreshDashboard();
   }));
+  document.addEventListener("visibilitychange", protect(() => {
+    if (document.visibilityState === "visible" && planDay !== localDay()) {
+      refreshDashboard();
+      if (activeSet) updateSessionText();
+    }
+  }));
   document.addEventListener("architect:steel-state", protect(() => {
     if (!cloud) return;
     const previous = state;
@@ -517,7 +544,7 @@
     state = normalizePosition(engine.markDone(state, itemId));
     persist();
     if (activeSet && !wasFinished && finished() && answer.choice !== history.UNKNOWN_CHOICE) {
-      navigation.go(sessionRoute("result"), { keepScroll: true });
+      navigation.go(sessionRoute("result"), { keepScroll: true, replace: true });
       return;
     }
     updateSessionText();

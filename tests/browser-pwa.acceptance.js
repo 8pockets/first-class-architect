@@ -70,7 +70,11 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await card.waitFor();
     assert.ok(!requests.includes(path));
     assert.equal(await card.locator("figure.explanation-image").count(), 0);
-    await card.locator("[data-answer-disclosure] summary").click();
+    const eye = card.locator("[data-answer-disclosure] > summary");
+    await eye.evaluate(button => button.scrollIntoView({ block: "center", behavior: "instant" }));
+    const [metadata] = await Promise.all([page.waitForResponse(path), eye.click()]);
+    assert.equal(metadata.status(), 200);
+    assert.ok(await card.locator("[data-answer-disclosure][open]").isVisible());
     const image = card.locator(".answer-row + figure img");
     await image.scrollIntoViewIfNeeded();
     await card.locator("figure + figure a").scrollIntoViewIfNeeded();
@@ -85,7 +89,6 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await dialog.waitFor({ state: "detached" });
     assert.equal(sentReferrer, undefined);
     assert.ok(await card.locator(".three-point").isVisible());
-    const eye = card.locator("[data-answer-disclosure] summary");
     await eye.click();
     await eye.click();
     await image.waitFor();
@@ -134,6 +137,52 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await retry.click();
     await login.waitFor();
     await page.locator("#study-start").waitFor();
+  });
+
+  it("keeps home and info icons on the right and opens the introduction below the navigation", async (t) => {
+    const { page, login, synced } = await open(t);
+    const logout = page.getByRole("button", { name: "ログアウト", exact: true });
+    const about = page.locator(".catalog-about > summary");
+    await page.goto("/chapters/rc/");
+    await login.waitFor();
+    const guestIcon = await about.boundingBox();
+    assert.ok(phone.width - guestIcon.x - guestIcon.width <= 16);
+    await login.click();
+    for (const chapter of ["rc", "steel"]) {
+      if (chapter === "steel") await page.goto("/chapters/steel/");
+      await synced();
+      await logout.waitFor();
+      assert.equal(await page.locator("#steel-account-status").textContent(), "");
+      for (const width of [320, 360, 390, 681, 768, 1280]) {
+        await page.setViewportSize({ width, height: 844 });
+        const fits = await page.locator(".site-header").evaluate(header => {
+          const elements = ["h1", ".chapter-back", ".catalog-about > summary", "#steel-logout"]
+            .map(selector => header.querySelector(selector));
+          const boxes = elements.map(el => el.getBoundingClientRect());
+          const center = box => box.y + box.height / 2;
+          return header.clientHeight <= 60 && elements[0].scrollWidth <= elements[0].clientWidth + 1 &&
+            boxes[3].left - boxes[2].right <= parseFloat(getComputedStyle(header).columnGap) + 1 &&
+            boxes.every((box, i) => box.left >= 0 && box.right <= innerWidth &&
+              Math.abs(center(box) - center(boxes[0])) <= 1 &&
+              (!i || (box.height >= 44 && box.width >= 44 && boxes[i - 1].right <= box.left)));
+        });
+        assert.ok(fits, `${chapter} header at ${width}px`);
+      }
+      await page.setViewportSize(phone);
+      const home = page.locator(".site-header").getByRole("link", { name: "ホームに戻る", exact: true });
+      assert.equal((await home.textContent()).trim(), "");
+      assert.ok(await home.locator('svg[data-icon="home"]').isVisible());
+      assert.equal(await about.getAttribute("aria-label"), "台帳について");
+      assert.equal((await about.textContent()).trim(), "");
+      assert.ok(await about.locator('svg[data-icon="info"]').isVisible());
+      await about.click();
+      const content = await page.locator(".catalog-about-content").boundingBox();
+      assert.ok(content.width >= phone.width - 32 && content.y >= 44);
+      await about.press("Enter");
+      assert.ok(await page.locator(".catalog-about-content").isHidden());
+    }
+    await logout.click();
+    await login.waitFor();
   });
 
   it("keeps the retry button tappable at 449, 450, 451px and in landscape", async (t) => {
@@ -335,7 +384,8 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.deepEqual(answers.map(e => [e.choice, e.independent]), [["unknown", true]]);
     await page.goto("/chapters/rc/");
     await synced();
-    assert.match(await page.locator("#study-mix").textContent(), /新規9問/);
+    assert.match(await page.locator("#study-mix").textContent(), /新規10問/);
+    assert.equal(await page.locator("#study-remaining").textContent(), "残り9問");
     await entry.click();
     await page.locator("#empty-state").waitFor();
     await tab("").click();

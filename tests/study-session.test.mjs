@@ -43,6 +43,15 @@ test("new sets use ten existing introduction-order items and cumulative tier sco
   assert.equal(select().every((value) => value.kind === "new"), true);
 });
 
+test("all tiers are eligible by default, while explicitly chosen scopes still limit new sets", () => {
+  const pool = [ranked(1, 1, "S"), ranked(2, 2, "A"), ranked(3, 3, "S"), ranked(4, 1, "B")];
+  const chosen = sessions.selectItems({ items: pool, events: [], day: DAY });
+  assert.deepEqual(ids(chosen), [1, 2, 3, 4]);
+  assert.equal(sessions.createSession({ items: chosen }).tier, 3);
+  assert.deepEqual(ids(select({ items: pool, tier: 1 })), [1, 4]);
+  assert.deepEqual(ids(select({ items: pool, tier: 2 })), [1, 2, 4]);
+});
+
 test("missing introduction order and tied order have a stable input-order fallback", () => {
   const unordered = [item(9, { order: undefined }), item(8, { order: undefined }), item(7, { order: undefined })];
   assert.deepEqual(clean(select({ items: unordered })).map((value) => value.itemId), unordered.map((value) => value.itemId));
@@ -120,7 +129,7 @@ test("a mixed set with three due reviews fills the remaining seven slots with ne
   assert.deepEqual(clean(selected.slice(3)).map((value) => value.itemId), items.slice(3, 10).map((value) => value.itemId));
 });
 
-test("ten due reviews use all daily slots and additional review includes only the remaining due questions", () => {
+test("after ten reviews a second set contains the remaining reviews and any available new questions", () => {
   const due = items.slice(0, 12);
   const events = due.map((value) => event(value));
   const selected = select({ events });
@@ -128,10 +137,44 @@ test("ten due reviews use all daily slots and additional review includes only th
   assert.equal(selected.every((value) => value.kind === "review"), true);
   const afterSet = [...events, ...due.slice(0, 10).map((value, index) => event(value,
     index === 0 ? { day: DAY, choice: "unknown", correct: null } : { day: DAY, correct: true }))];
-  assert.equal(select({ events: afterSet }).length, 0);
+  const next = sessions.summarizeProgress({ items, events: afterSet, day: DAY, tier: 3 });
+  assert.deepEqual(clean(next.daily), { total: 20, remaining: 10, reviews: 12, fresh: 8, extra: 0 });
+  assert.deepEqual(ids(next.nextItems), [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
+  assert.equal(next.nextItems.filter(({ kind }) => kind === "new").length, 8);
   assert.deepEqual(Array.from(select({ events: afterSet, mode: "review" }), ({ itemId }) => itemId), due.slice(10).map(({ itemId }) => itemId));
   const tomorrow = select({ events: afterSet, mode: "review", day: "2026-10-16" });
   assert.deepEqual(Array.from(tomorrow, ({ itemId }) => itemId), [due[0], ...due.slice(10)].map(({ itemId }) => itemId));
+});
+
+test("fifteen due reviews and ten new questions take 10 + 10 + 5, then extras leave the goal unchanged", () => {
+  const pool = Array.from({ length: 38 }, (_, i) => item(i + 1));
+  const events = pool.slice(0, 15).map(it => event(it));
+  const plan = () => sessions.summarizeProgress({ items: pool, events, day: DAY, tier: 3 });
+  const done = new Set();
+  for (const [remaining, reviews, fresh, extra] of [[25, 10, 0, 0], [15, 5, 5, 0], [5, 0, 5, 0],
+    [0, 0, 10, 0], [0, 0, 3, 10], [0, 0, 0, 13]]) {
+    const { daily, nextItems } = plan();
+    assert.deepEqual(clean(daily), { total: 25, remaining, reviews: 15, fresh: 10, extra });
+    assert.deepEqual(Array.from(nextItems, it => it.kind), [...Array(reviews).fill("review"), ...Array(fresh).fill("new")]);
+    for (const it of nextItems) {
+      assert.ok(!done.has(it.itemId));
+      done.add(it.itemId);
+      events.push(event(it, { day: DAY, choice: "unknown", correct: null }));
+      events.push(event(it, { day: DAY, independent: false, correct: true }));
+    }
+  }
+  assert.equal(done.size, pool.length);
+});
+
+test("only current questions count, with no credit for early reviews, retired editions or viewed answers", () => {
+  const pool = [item(1), item(2), item(3), item(4), item(5, { tier: 3 }), item(6)];
+  const events = [event(pool[0], { correct: true }), event(pool[0], { day: DAY }),
+    event(pool[1], { day: DAY, revision: "old" }), event(pool[2], { day: DAY, type: "view" }),
+    event(pool[3], { day: DAY, choice: "unknown", correct: null }), event(pool[4]), event(pool[5])];
+  const plan = sessions.summarizeProgress({ items: pool, events, day: DAY, tier: 1 });
+  assert.deepEqual(clean(plan.daily), { total: 3, remaining: 2, reviews: 1, fresh: 2, extra: 0 });
+  assert.deepEqual(ids(plan.nextItems), [6, 2]);
+  assert.equal(sessions.summarizeProgress({ items: pool, events, day: DAY, tier: 3 }).daily.total, 4);
 });
 
 test("review-only sets contain at most ten eligible reviews and never new items", () => {
@@ -313,7 +356,8 @@ test("personal counts exclude variants and retired cards, count each main questi
     event(item(99), { day: DAY })];
   const result = sessions.summarizeProgress({ items: values, events, day: DAY });
   assert.deepEqual(clean({ ...result, byTier: undefined, bySection: undefined }),
-    { total: 3, unanswered: 1, review: 1, priority: 1, tried: 2, improving: 0, recovered: 0, todayAnswered: 2, todayReview: 1 });
+    { total: 3, unanswered: 1, importantTotal: 0, importantStarted: 0, review: 1, priority: 1,
+      tried: 2, improving: 0, recovered: 0, todayAnswered: 2, todayReview: 1 });
   assert.equal(result.byTier[1].priority, 1);
   assert.equal(result.byTier[2].todayAnswered, 1);
   assert.equal(result.byTier[3].unanswered, 1);
@@ -323,6 +367,20 @@ test("personal counts exclude variants and retired cards, count each main questi
   assert.equal(exposed.review, 1);
   assert.equal(exposed.todayReview, 0);
   assert.equal(exposed.todayAnswered, 2);
+});
+
+test("S and A progress spans all tiers and counts current attempted questions, independently of weakness", () => {
+  const pool = [ranked(1, 1, "S", "steel"), ranked(2, 3, "A", "steel"), ranked(3, 1, "B", "steel"),
+    ranked(4, 2, "S", "rc"), ranked(5, 1, "C", "rc"), ranked(6, 1, "A", "rc")];
+  const events = [event(pool[0], { choice: "unknown", correct: null }), event(pool[0], { day: DAY }),
+    event(pool[1], { independent: false }), event(pool[2]), event(pool[3], { type: "view" }),
+    event({ ...pool[5], revision: "previous" })];
+  const totals = sessions.summarizeProgress({ items: pool, events, tier: 1, day: DAY });
+  const counts = (c) => [c.total - c.unanswered, c.total, c.importantStarted, c.importantTotal];
+  assert.deepEqual(counts(totals), [3, 6, 2, 4]);
+  assert.deepEqual(counts(totals.bySection.steel), [3, 3, 2, 2]);
+  assert.deepEqual(counts(totals.bySection.rc), [0, 3, 0, 2]);
+  assert.equal(totals.priority, 1);
 });
 
 test("invalid input history is not silently ignored and duplicate catalog ids are rejected", () => {
@@ -348,7 +406,7 @@ test("reserve one assisted question per day, then all dated reviews, waiting que
   assert.equal(first.length, 10);
   assert.deepEqual(clean(first).map(x => x.itemId), [items[15], ...items.slice(0, 9)].map(x => x.itemId));
   const after = [...events, event(items[15], { day: DAY, correct: true })];
-  assert.deepEqual(clean(select({ events: after })).map(x => x.itemId), items.slice(0, 9).map(x => x.itemId));
+  assert.deepEqual(clean(select({ events: after })).map(x => x.itemId), items.slice(0, 10).map(x => x.itemId));
   const short = select({ events: [...due.slice(0, 3), ...pending] });
   assert.equal(short.filter(x => x.kind === "review").length, 5);
   assert.equal(short.filter(x => x.kind === "new").length, 5);

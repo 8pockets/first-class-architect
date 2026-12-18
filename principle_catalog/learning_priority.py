@@ -19,9 +19,13 @@ class LearningPriority:
 
     @property
     def description(self) -> str:
+        return f"学習優先度 {self.detail}"
+
+    @property
+    def detail(self) -> str:
         evidence = "直接出題を確認" if self.direct else "直接出題は未確認"
         basis = "理解と応用で暫定評価" if self.basis == "理解と応用" else self.basis
-        return f"学習優先度 {self.rank}（{RANK_LABELS[self.rank]}）・{basis}・{evidence}"
+        return f"{self.rank}（{RANK_LABELS[self.rank]}）・{basis}・{evidence}"
 
 
 def load_priorities(

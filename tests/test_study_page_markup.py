@@ -52,12 +52,15 @@ def test_entry_is_progressively_enhanced_and_keeps_existing_cards(page):
     assert any(node["tag"] == "main" for node in dashboard["parents"])
     assert html.index('id="study-dashboard"') < html.index('id="catalog-controls"')
     assert html.index('id="study-session"') < html.index('id="catalog"')
-    for identifier in ("study-start", "study-resume", "study-review", "study-browse", "study-toggle-answers", "study-finish", "study-pause", "study-return"):
+    for identifier in ("study-start", "study-resume", "study-next-set", "study-toggle-answers", "study-finish", "study-pause", "study-return"):
         assert markup.by_id(identifier)["attrs"]["type"] == "button"
-    for identifier in ("study-resume", "study-session", "study-return", "study-card-list"):
+    for identifier in ("study-plan", "study-resume", "study-next-set", "study-session", "study-return", "study-card-list"):
         assert "hidden" in markup.by_id(identifier)["attrs"]
     assert 'id="study-prev"' not in html
     assert 'id="study-next"' not in html
+    assert 'id="study-review"' not in html
+    assert markup.by_id("study-start")["attrs"]["aria-describedby"] == "study-plan"
+    assert markup.by_id("study-next-set")["attrs"]["aria-describedby"] == "study-session-daily"
     assert markup.by_id("study-status")["attrs"]["role"] == "status"
     assert markup.by_id("study-session-progress")["attrs"]["aria-live"] == "polite"
     assert markup.by_id("study-map")["tag"] == "details"
@@ -105,7 +108,13 @@ def test_prerequisite_links_stay_inside_answer_and_have_public_targets(page):
 
 
 def test_search_and_progress_fold_without_hiding_save_status(page):
-    _, _, markup = page
+    _, html, markup = page
+    assert 'id="study-browse"' not in html
+    assert "一覧・検索" not in html
+    assert html.count("問題を検索・絞り込む") == 1
+    title = markup.by_id("filter-title")
+    assert title["tag"] == "summary" and title["parents"][-1] == markup.by_id("catalog-browser")
+    assert markup.by_id("catalog-controls")["attrs"]["aria-labelledby"] == "filter-title"
     for identifier in ("progress-filter", "source-kind-filter"):
         assert any(parent["attrs"].get("class") == "advanced-filters" for parent in markup.by_id(identifier)["parents"])
     for identifier in ("catalog-search", "review-filter", "coverage-filter"):

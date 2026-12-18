@@ -135,8 +135,8 @@ async (page) => {
         const home = document.querySelector(".chapter-back");
         const header = home.closest("header");
         const rect = home.getBoundingClientRect();
-        fail(home.textContent === "ホームに戻る", "Incorrect home link text");
-        fail(rect.height >= 44 && within(rect, 0, innerWidth), "Home link is clipped or too small");
+        fail(home.getAttribute("aria-label") === "ホームに戻る", "Incorrect home link label");
+        fail(rect.width >= 44 && rect.height >= 44 && within(rect, 0, innerWidth), "Home link is clipped or too small");
         fail(getComputedStyle(home).color === getComputedStyle(header).color, "Home link lost the header text color");
 
         const controls = document.querySelector(".controls");

@@ -43,8 +43,9 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
                 assert 'value="SA"' in content
                 assert "確認問題（自作・2択）" not in content
                 assert content.count("2択問題は台帳の内容から作成した自作です。") == 1
-                for name in ("chapter-back", "chapter-menu-link"):
-                    assert f'<a class="{name}" href="{home}">ホームに戻る</a>' in content
+                assert f'<a class="chapter-back" href="{home}" aria-label="ホームに戻る"' in content
+                assert 'data-icon="home"' in content
+                assert f'<a class="chapter-menu-link" href="{home}">ホームに戻る</a>' in content
     assert html.count("追加資料：") == 6
     assert "data-practice-choice" not in html
     assert (worker / "404.html").read_text() == top
@@ -68,6 +69,20 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     }
     manifest = json.loads((worker / "assets/review-items.json").read_text())
     rc_html = (worker / "chapters/rc/index.html").read_text()
+    home_items = json.loads(re.search(r'id="chapter-items">(.+?)</script>', top).group(1))
+    for chapter_id, chapter_html in (("rc", rc_html), ("steel", html)):
+        cards = re.findall(
+            pattern + r'[^>]*data-section="([^"]+)"[^>]*data-introduction-order="(\d+)"'
+            r'[^>]*data-prerequisites="([^"]*)"[^>]*data-coverage-tier="(\d)"[^>]*data-learning-priority="([SABC])"',
+            chapter_html,
+        )
+        assert [
+            (q["itemId"], q["revision"], q["section"], str(q["order"]), " ".join(q["prerequisites"]),
+             str(q["tier"]), q["learningPriority"])
+            for q in home_items[chapter_id]
+        ] == cards
+        assert 'id="study-progress"' in chapter_html
+    assert 'id="overall-progress"' in top
     assert len(manifest) == len({q["questionId"] for q in manifest}) == 491
     for q in manifest:
         assert q["questionId"] == (q["itemId"] if q["chapter"] == "steel"
@@ -77,7 +92,8 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
         assert f'href="{home}favorites/"' in (build / "index.html").read_text()
         assert f'href="{home}favorites/?chapter=rc"' in (build / "chapters/rc/index.html").read_text()
         favorites = (build / "favorites/index.html").read_text()
-        assert f'href="{home}">ホームに戻る' in favorites
+        assert f'<a class="chapter-back" href="{home}" aria-label="ホームに戻る"' in favorites
+        assert 'data-icon="home"' in favorites
         assert 'id="understanding-note-editor"' in favorites
         assert 'id="toggle-visible-answers"' in favorites
         assert 'class="principle-card"' not in favorites
@@ -166,6 +182,9 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
     assert 'href="/favorites/?chapter=example"' in chapter
     assert 'href="/chapters/example/"' in top
     assert '"itemId":"structure.example.beam-flexure-shear"' in top
+    items = json.loads(re.search(r'id="chapter-items">(.+?)</script>', top).group(1))
+    assert items["example"][0]["learningPriority"] is None
+    assert '<option value="1" selected>骨格のみ</option>' in chapter
     assert chapter.count('class="principle-card"') == 1
     assert "確認問題（自作・2択）" not in chapter
     assert 'data-study-id="structure.example.beam-flexure-shear"' in chapter
@@ -176,7 +195,8 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
     assert [q["questionId"] for q in manifest if q["chapter"] == "example"] == ["EXAMPLE-K13-BEAM-FLEXURE-SHEAR"]
     assert 'data-learning-priority=' not in chapter
     assert 'id="priority-filter"' not in chapter
-    assert "今日の学習（1問）" in chapter
+    assert 'id="study-plan"' in chapter and 'id="study-next-set"' in chapter
+    assert items["example"][0]["tier"] == 1
     assert chapter.count('data-research-search="explanation">さらに調べる</a>') == 1
     query = f"追加章 {first_section['title']} {first_section['principles'][0]['principle']} 解説"
     assert f'href="{google_search_url(query)}"' in chapter

@@ -31,7 +31,9 @@ def test_pages_default_to_all_cards_and_expose_single_and_cumulative_coverage_fi
     cards = _card_openings(html)
 
     assert '<select id="coverage-filter">' in html
-    assert '<span>導入層</span>' in html
+    assert '<span>学習段階</span>' in html
+    assert '<span>重要度</span>' in html
+    assert '<option value="3" selected>全層（おすすめ）</option>' in html
     all_option = '<option value="all">全て</option>'
     options = (
         '<option value="all">全て</option>',
@@ -71,13 +73,13 @@ def test_pages_default_to_all_cards_and_expose_single_and_cumulative_coverage_fi
     for tier, count in tiers.items():
         badge = (
             f'<span class="coverage-badge coverage-{expected_slugs[tier]}">'
-            f"{expected_labels[tier]}</span>"
+            f'<span class="visually-hidden">学習段階 </span>{expected_labels[tier]}</span>'
         )
         assert html.count(badge) == count
 
     scheme = re.search(r'data-coverage-scheme="([^"]+)"', html)
     assert scheme is not None
-    assert f"導入層版：{scheme.group(1)}" in html
+    assert f"学習段階の版：{scheme.group(1)}" in html
     assert f'<div><strong>{len(cards)}</strong><span>公開項目</span></div>' in html
     assert html.count(f"{catalog.question_editions.current} Q") >= len(cards)
 

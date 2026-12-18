@@ -17,6 +17,17 @@ async (page) => {
     await locator.getByText(expected, { exact: true }).waitFor();
   }
 
+  async function expectProgress(container, all, important) {
+    for (const [key, [value, max]] of [["all", all], ["important", important]]) {
+      const row = container.locator(`[data-${key}]`);
+      await row.locator("progress").waitFor();
+      check(await row.locator("progress").evaluate(bar => bar.value + "/" + bar.max) === value + "/" + max,
+        `Unexpected ${key} progress`);
+      check(await row.locator("strong").textContent() === String(value)
+        && await row.locator("[data-total]").textContent() === String(max), "Progress label and bar disagree");
+    }
+  }
+
   async function returnToChapters(view) {
     await view.locator("#study-session-menu > summary").click();
     await view.getByRole("link", { name: "ホームに戻る", exact: true }).click();
@@ -63,13 +74,22 @@ async (page) => {
     await expectText(chapter(phone, "rc"), "全180問");
     check(await noOverflow(phone), "Chapter TOP overflowed on a 320 px viewport");
     check(await phone.locator("[data-chapter-progress]:visible").count() === 0, "Private progress is visible to a guest");
+    check(await phone.locator("#overall-progress").isHidden(), "Guest saw overall progress");
 
     await phone.getByRole("button", { name: "モックでログイン" }).click();
     await synced(phone);
     check(await phone.locator("#steel-transfer").count() === 0, "Home still has transfer controls");
     await expectText(chapter(phone, "steel").locator("[data-chapter-started]"), "0");
+    await expectProgress(phone.locator("#overall-progress"), [0, 491], [0, 179]);
+    await expectProgress(chapter(phone, "steel"), [0, 311], [0, 110]);
+    await expectProgress(chapter(phone, "rc"), [0, 180], [0, 69]);
+    check(await noOverflow(phone), "Signed-in progress overflowed at 320px");
     await chapter(phone, "steel").click();
     await synced(phone);
+    await expectProgress(phone.locator("#study-progress"), [0, 311], [0, 110]);
+    check(await phone.locator("#study-tier").inputValue() === "3", "First steel visit did not use all tiers");
+    check(await phone.locator("#study-tier").evaluate(el => el.getBoundingClientRect().height >= 44),
+      "Study scope lost its tap area");
     check(await phone.locator("#steel-transfer, .study-history-controls").count() === 0, "Chapter still has management controls");
     const homeLink = phone.getByRole("link", { name: "ホームに戻る", exact: true });
     check(await homeLink.evaluate((link) => getComputedStyle(link).color === getComputedStyle(link.closest("header")).color
@@ -88,10 +108,11 @@ async (page) => {
     await synced(phone);
     await returnToChapters(phone);
     await expectText(chapter(phone, "steel").locator("[data-chapter-started]"), "1");
+    await expectProgress(phone.locator("#overall-progress"), [1, 491], [1, 179]);
 
     await chapter(phone, "rc").click();
     await synced(phone);
-    await phone.getByRole("button", { name: "今日の10問", exact: true }).waitFor();
+    await phone.getByRole("button", { name: "10問を始める", exact: true }).waitFor();
     const rcCards = phone.locator(".principle-card[data-study-id^='structure.rc.']");
     check(await rcCards.count() === 180, "Incomplete RC chapter");
     for (const id of ["slab-diaphragm-stiffness", "slab-thickness-short-span", "cantilever-slab-support-thickness",
@@ -99,8 +120,10 @@ async (page) => {
       check(await rcCards.and(phone.locator(`[data-study-id="structure.rc.${id}"]`)).count() === 1,
         `Missing or duplicated RC question: ${id}`);
     }
+    check(await phone.locator("#study-tier").inputValue() === "3", "First RC visit did not use all tiers");
     await phone.locator("#study-tier").selectOption("2");
-    await expectText(phone.locator("#study-mix"), "今日の内訳　復習0問・新規10問");
+    await expectProgress(phone.locator("#study-progress"), [0, 180], [0, 69]);
+    await expectText(phone.locator("#study-mix"), "復習0問・新規10問");
     await phone.locator("#study-start").click();
     await active(phone).nth(9).waitFor();
     check(await active(phone).count() === 10, "RC did not start a ten-question set");
@@ -123,10 +146,13 @@ async (page) => {
     check(await active(phone).first().getAttribute("data-study-id") === firstSteelId, "Steel order changed on resume");
     await expectText(phone.locator("#study-session-progress"), "1 / 10問");
     for (let index = 1; index < 10; index++) {
-      await active(phone).nth(index).locator('[data-answer-choice="A"]').click();
+      const choice = active(phone).nth(index).locator('[data-answer-choice="A"]');
+      await choice.evaluate(button => button.scrollIntoView({ block: "center", behavior: "instant" }));
+      await choice.click();
     }
     await returnToChapters(phone);
     await expectText(chapter(phone, "steel").locator("[data-chapter-started]"), "10");
+    await expectText(chapter(phone, "steel").locator("[data-chapter-plan]"), "全10問 完了");
     await chapter(phone, "rc").click();
     await phone.locator("#study-resume").click();
     await active(phone).first().waitFor();
@@ -138,10 +164,11 @@ async (page) => {
     await synced(phone);
     await returnToChapters(phone);
     await expectText(chapter(phone, "rc").locator("[data-chapter-started]"), "1");
-    await expectText(chapter(phone, "rc").locator("[data-chapter-review]"), "0");
+    await expectProgress(phone.locator("#overall-progress"), [11, 491], [11, 179]);
+    await expectText(chapter(phone, "rc").locator("[data-chapter-plan]"), "残り9問 / 全10問");
     await phone.evaluate(() => sessionStorage.setItem("chapter-test-clock", String(Date.now() + 86_400_000)));
     await phone.reload();
-    await expectText(chapter(phone, "rc").locator("[data-chapter-review]"), "1");
+    await expectText(chapter(phone, "rc").locator("[data-chapter-plan]"), "残り11問 / 全11問");
     const { operations } = await phone.evaluate(async () => {
       const state = await fetch("/api/v1/steel/state");
       if (!state.ok) throw new Error("Could not inspect the local mock journal: " + state.status);
@@ -158,22 +185,28 @@ async (page) => {
     const desktop = local.view;
     await desktop.goto(pages);
     await expectText(chapter(desktop, "rc").locator("[data-chapter-started]"), "0");
+    await expectProgress(chapter(desktop, "rc"), [0, 180], [0, 69]);
     check(await noOverflow(desktop), "Chapter TOP overflowed on desktop");
     await chapter(desktop, "rc").click();
-    await desktop.locator("#study-browse").click();
+    const searchPanel = desktop.getByText("問題を検索・絞り込む", { exact: true });
+    await searchPanel.click();
+    await desktop.locator("#catalog-search").waitFor();
     const card = desktop.locator('[data-study-id="structure.rc.beam-flexure-shear"]:visible');
     await card.locator("[data-answer-disclosure] > summary").click();
     await desktop.getByRole("link", { name: "ホームに戻る", exact: true }).click();
     await expectText(chapter(desktop, "rc").locator("[data-chapter-started]"), "0");
     await chapter(desktop, "rc").click();
-    await desktop.locator("#study-browse").click();
+    await searchPanel.click();
     await card.locator('[data-answer-choice="A"]').click();
+    await desktop.locator('[data-study-id="structure.rc.slab-thickness-short-span"] [data-answer-skip]').click();
+    await expectProgress(desktop.locator("#study-progress"), [2, 180], [1, 69]);
     await desktop.getByRole("link", { name: "ホームに戻る", exact: true }).click();
-    await expectText(chapter(desktop, "rc").locator("[data-chapter-started]"), "1");
+    await expectProgress(chapter(desktop, "rc"), [2, 180], [1, 69]);
+    await expectProgress(desktop.locator("#overall-progress"), [2, 491], [1, 179]);
     await expectText(chapter(desktop, "steel").locator("[data-chapter-started]"), "0");
     // Device-only favorites work under a subdirectory, including pre-timestamp entries.
     await desktop.goto(pages + "chapters/rc/");
-    await desktop.locator("#study-browse").click();
+    await searchPanel.click();
     await desktop.locator("[data-favorite-toggle]").evaluateAll(buttons => {
       for (const button of buttons.slice(0, 11)) button.click();
       localStorage.setItem("architect-steel-favorites:v1:item:" + buttons[11].closest("article").dataset.studyId, "true");

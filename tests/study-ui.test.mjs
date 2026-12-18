@@ -87,9 +87,9 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
   const add = (tag, options, parent = document.body) => { const node = new Element(tag, options); parent.append(node); return node; };
   const ids = ["study-dashboard", "study-tier", "study-status", "study-session", "study-session-title", "study-session-progress",
     "study-session-result", "study-session-summary", "study-review-skipped", "study-open-result", "study-resume",
-    "study-mix", "study-session-mix",
+    "study-plan", "study-goal", "study-remaining", "study-mix", "study-session-mix", "study-session-daily", "study-next-set",
     "catalog-controls", "study-return", "study-finish", "study-toggle-answers", "study-metrics",
-    "study-weakness", "study-map-content", "study-start", "study-review", "study-pause", "study-browse", "catalog-search", "progress-filter",
+    "study-weakness", "study-map-content", "study-start", "study-pause", "catalog-search", "progress-filter",
     "source-kind-filter", "coverage-filter", "review-filter", "history-status",
     "toggle-visible-answers", "reset-filters", "visible-count", "empty-state", "catalog-browser", "study-session-menu",
     "favorite-count", "favorite-status", "study-route-notice", "study-route-message", "study-route-home"];
@@ -97,7 +97,16 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
     { id, value: id === "study-tier" ? "1" : id.endsWith("-filter") ? "all" : "" });
   const $ = (id) => document.getElementById(id);
   $("study-tier").options = [{ value: "1" }, { value: "2" }, { value: "3" }];
+  const progress = add("div", { id: "study-progress" }, $("study-dashboard"));
+  for (const key of ["all", "important"]) {
+    const row = add("div", { dataset: { [key]: "" } }, progress);
+    add("strong", {}, row);
+    add("span", { dataset: { total: "" } }, row);
+    add("progress", {}, row);
+  }
   add("summary", {}, $("study-session-menu"));
+  add("summary", {}, $("catalog-browser"));
+  $("study-session-menu").append($("study-finish"));
   $("study-resume").hidden = true; $("study-return").hidden = true; $("study-session").hidden = true;
   const nav = add("nav"); nav.setAttribute("aria-label", "分野から探す");
   const root = add("div", { dataset: { catalogRoot: "" } });
@@ -202,6 +211,40 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
   return app;
 }
 
+test("the full chapter and S/A bars stay in sync when changing scope and answering", () => {
+  const app = boot({ count: 4, beforeUI(app) {
+    app.cards[0].dataset.learningPriority = "B";
+    app.cards[1].dataset.learningPriority = "S";
+    app.cards[2].dataset.learningPriority = "A";
+    app.cards[2].dataset.coverageTier = "3";
+    app.fixtureAnswer(2);
+    app.fixtureView(1);
+  } });
+  const tier = app.$("study-tier");
+  const bars = () => app.$("study-progress").querySelectorAll("progress").map(bar => [bar.value, bar.max]);
+  assert.equal(tier.value, "3");
+  assert.deepEqual(bars(), [[1, 4], [1, 2]]);
+  tier.value = "1";
+  tier.dispatchEvent(new Event("change"));
+  assert.deepEqual(bars(), [[1, 4], [1, 2]]);
+  app.answer(0);
+  assert.deepEqual(bars(), [[2, 4], [1, 2]]);
+  app.answer(1, "unknown");
+  assert.deepEqual(bars(), [[3, 4], [2, 2]]);
+});
+
+test("a short chapter defaults to the highest available tier and omits an empty S/A bar", () => {
+  const app = boot({ count: 2, beforeUI(app) {
+    app.$("study-tier").options.pop();
+    app.cards[1].dataset.coverageTier = "2";
+  } });
+  assert.equal(app.$("study-tier").value, "2");
+  assert.equal(app.$("study-progress").querySelector("[data-important]").hidden, true);
+  app.$("study-start").click();
+  assert.equal(app.state().tier, 2);
+  assert.equal(app.state().items.length, 2);
+});
+
 test("today's ten questions show the saved set together without moving cards when answering", () => {
   const app = boot();
   app.$("study-start").click();
@@ -236,12 +279,14 @@ test("the dashboard and saved session show their mix and use rank plus prerequis
     app.cards[8].dataset.learningPriority = "C";
     app.cards[4].dataset.learningPriority = "A";
   } });
-  assert.equal(app.$("study-mix").textContent, "今日の内訳　復習1問・新規9問");
+  assert.equal(app.$("study-goal").textContent, "今日の学習　全11問");
+  assert.equal(app.$("study-mix").textContent, "復習1問・新規10問");
   app.$("study-start").click();
   assert.deepEqual(app.shown().slice(0, 4), ["steel.item-2", "steel.item-8", "steel.item-7", "steel.item-4"]);
   assert.equal(app.$("study-session-mix").textContent, "復習1問・新規9問");
   app.answer(2);
   assert.equal(app.$("study-session-mix").textContent, "復習1問・新規9問");
+  assert.equal(app.$("study-session-daily").textContent, "今日 残り10問");
 });
 
 test("review starts with priority errors and excludes questions disclosed earlier today", () => {
@@ -250,12 +295,60 @@ test("review starts with priority errors and excludes questions disclosed earlie
     app.day(14); app.fixtureAnswer(2); app.fixtureAnswer(0); app.fixtureAnswer(1);
     app.day(15); app.fixtureView(0);
   } });
-  app.$("study-review").click();
-  assert.deepEqual(Array.from(app.state().items, (item) => item.itemId), ["steel.item-2", "steel.item-1"]);
-  assert.deepEqual(app.shown(), ["steel.item-2", "steel.item-1"]);
+  app.$("study-start").click();
+  assert.deepEqual(app.shown().slice(0, 2), ["steel.item-2", "steel.item-1"]);
+  assert.ok(!app.shown().includes("steel.item-0"));
   assert.match(app.cards[2].querySelector(".study-set-position").textContent, /第1問 · 復習/);
-  assert.equal(app.state().mode, "review");
-  assert.equal(app.state().items.every((item) => item.kind === "review"), true);
+  assert.equal(app.state().mode, "mixed");
+  assert.equal(app.$("study-session-mix").textContent, "復習2問・新規8問");
+});
+
+test("the sticky bar keeps the last unknown in place, continues in tens and stops at the daily goal", () => {
+  const app = boot({ count: 37, beforeUI(app) {
+    app.day(14);
+    for (let i = 0; i < 15; i++) app.fixtureAnswer(i);
+    app.day(15);
+  } });
+  const next = app.$("study-next-set");
+  assert.equal(app.$("study-goal").textContent, "今日の学習　全25問");
+  assert.equal(app.$("study-mix").textContent, "復習15問・新規10問");
+  assert.equal(app.$("study-remaining").textContent, "残り25問");
+  app.$("study-start").click();
+  for (let i = 0; i < 9; i++) app.answer(i);
+  assert.equal(next.hidden, true);
+  app.window.scrollY = 9876;
+  app.answer(9, "unknown");
+  assert.equal(app.window.scrollY, 9876);
+  assert.equal(app.cards[9].querySelector("[data-answer-disclosure]").open, true);
+  assert.equal(next.hidden, false);
+  assert.equal(next.textContent, "次の10問へ");
+  assert.equal(app.$("study-session-daily").textContent, "今日 残り15問");
+  assert.equal(app.$("study-toggle-answers").parentNode, app.$("study-session-menu"));
+  next.click();
+  assert.equal(next.hidden, true);
+  assert.equal(app.$("study-toggle-answers").parentNode, next.parentNode);
+  assert.equal(app.$("study-session-mix").textContent, "復習5問・新規5問");
+  assert.equal(app.cards[10].scrolled, true);
+  for (let i = 10; i < 20; i++) app.answer(i);
+  assert.equal(next.textContent, "次の5問へ");
+  app.$("study-pause").click();
+  const reload = boot({ count: 37, storage: app.storage });
+  assert.equal(reload.$("study-start").textContent, "次の5問へ");
+  assert.equal(reload.$("study-remaining").textContent, "残り5問");
+  reload.$("study-start").click();
+  assert.equal(reload.shown().length, 5);
+  for (let i = 20; i < 25; i++) reload.answer(i);
+  assert.equal(reload.$("study-session-daily").textContent, "今日の25問 完了");
+  assert.equal(reload.$("study-next-set").textContent, "追加で10問解く");
+  reload.$("study-next-set").click();
+  assert.equal(reload.shown().length, 10);
+  reload.answer(25);
+  reload.$("study-pause").click();
+  assert.equal(reload.$("study-goal").textContent, "今日の学習　全25問");
+  assert.equal(reload.$("study-mix").textContent, "復習15問・新規10問・追加1問");
+  assert.equal(reload.$("study-remaining").textContent, "完了");
+  assert.equal(reload.$("study-start").hidden, true);
+  assert.equal(reload.$("study-resume").hidden, false);
 });
 
 test("pause and reload resume saved order, done state, and position rather than generating another queue", () => {
@@ -272,6 +365,51 @@ test("pause and reload resume saved order, done state, and position rather than 
   assert.equal(JSON.stringify(reload.state()), original);
 });
 
+test("old review-only sessions resume in place and lead into the unified new questions", () => {
+  const app = boot({ beforeUI(app) {
+    app.day(14);
+    app.fixtureAnswer(2);
+    app.fixtureAnswer(5);
+    app.day(15);
+    const items = [5, 2].map(i => ({ itemId: `steel.item-${i}`, revision: "rev1", kind: "review" }));
+    const set = app.engine.createSession({ items, tier: 1, mode: "review", now: new Date(2026, 9, 15, 10) });
+    app.engine.createStore({ storage: app.storage }).write(set);
+    app.fixtureAnswer(5);
+    app.fixtureView(2);
+  } });
+  assert.equal(app.$("study-remaining").textContent, "残り11問");
+  assert.equal(app.$("study-goal").textContent, "今日の学習　全12問");
+  app.$("study-resume").click();
+  assert.deepEqual(app.shown(), ["steel.item-5", "steel.item-2"]);
+  assert.equal(app.cards[2].scrolled, true);
+  app.answer(2);
+  assert.equal(app.$("study-next-set").textContent, "次の10問へ");
+  app.$("study-next-set").click();
+  assert.equal(app.state().mode, "mixed");
+  assert.equal(app.$("study-session-mix").textContent, "復習0問・新規10問");
+  assert.equal(app.$("study-session-daily").textContent, "今日 残り10問");
+  app.window.history.back();
+  assert.equal(app.$("study-route-notice").hidden, true);
+  assert.equal(app.$("study-resume").hidden, false);
+});
+
+test("a one-question chapter ends without a next action and refreshes its due count on the following day", () => {
+  const app = boot({ count: 1 });
+  assert.equal(app.$("study-start").textContent, "1問を始める");
+  app.$("study-start").click();
+  app.answer(0, "unknown");
+  assert.equal(app.$("study-next-set").hidden, true);
+  assert.equal(app.$("study-session-daily").textContent, "今日の1問 完了");
+  app.$("study-pause").click();
+  assert.equal(app.$("study-start").disabled, true);
+  app.day(16);
+  app.document.visibilityState = "visible";
+  app.document.dispatchEvent(new Event("visibilitychange"));
+  assert.equal(app.$("study-start").disabled, false);
+  assert.equal(app.$("study-mix").textContent, "復習1問・新規0問");
+  assert.equal(app.$("study-remaining").textContent, "残り1問");
+});
+
 test("finishing with skipped questions persists the terminal position and does not show a filter error", () => {
   const app = boot({ count: 2 });
   app.$("study-start").click(); app.answer(0); app.$("study-finish").click();
@@ -280,6 +418,7 @@ test("finishing with skipped questions persists the terminal position and does n
   assert.equal(app.$("empty-state").hidden, true);
   assert.match(app.$("study-session-summary").textContent, /今回の回答 1 \/ 2問/);
   assert.equal(app.$("study-session-progress").textContent, "終了 1/2");
+  assert.equal(app.$("study-next-set").hidden, true);
   assert.equal(app.$("study-finish").disabled, true);
   assert.deepEqual(app.shown(), ["steel.item-0", "steel.item-1"]);
   assert.equal(app.cards[0].querySelector("[data-answer-disclosure]").open, true);
@@ -302,7 +441,7 @@ test("corrupt saved sets disable session controls without deleting the data or b
   const storage = new Storage(); storage.setItem("architect-steel-study-session:v1", "{broken");
   const app = boot({ storage });
   assert.equal(app.$("study-start").disabled, true);
-  assert.equal(app.$("study-review").disabled, true);
+  assert.equal(app.$("study-resume").disabled, true);
   assert.match(app.$("study-status").textContent, /削除していません/);
   app.answer(0);
   assert.equal(app.events().filter((event) => event.type === "answer").length, 1);
@@ -405,7 +544,9 @@ test("an unknown answer that fails to save leaves the current question available
 
 test("unknown in the catalog reveals the current explanation without moving to the next card", () => {
   const app = boot({ count: 2 });
-  app.$("study-browse").click();
+  app.$("catalog-browser").querySelector("summary").click();
+  assert.equal(app.$("catalog-browser").open, true);
+  assert.equal(app.window.location.searchParams.get("view"), "list");
   app.answer(0, "unknown");
   assert.equal(app.cards[0].querySelector("[data-answer-disclosure]").open, true);
   assert.equal(app.cards[1].querySelector("[data-answer-disclosure]").open, false);
@@ -491,9 +632,12 @@ test("compact review status retains priority and separate-day recovery details",
 });
 
 test("next-day review in the same tab records a fresh independent answer", () => {
-  const app = boot({ count: 2 });
+  const app = boot({ count: 1 });
   app.$("study-start").click(); app.answer(0, "B"); app.$("study-pause").click();
-  app.day(16); app.$("study-review").click();
+  app.day(16);
+  app.document.visibilityState = "visible";
+  app.document.dispatchEvent(new Event("visibilitychange"));
+  app.$("study-start").click();
   assert.equal(app.cards[0].querySelector('[data-answer-choice="A"]').dataset.answerFeedback, "");
   assert.equal(app.cards[0].querySelector('[data-answer-choice="B"]').dataset.answerFeedback, "");
   assert.deepEqual(app.shown(), ["steel.item-0"]);
@@ -586,6 +730,7 @@ test("the set bulk toggle opens only the displayed questions and does not count 
   assert.equal(app.cards.slice(10).some((card) => card.querySelector("[data-answer-disclosure]").open), false);
   assert.equal(app.state().done.length, 0);
   assert.equal(app.events().filter((event) => event.type === "answer").length, 0);
+  assert.equal(app.$("study-session-daily").textContent, "今日 残り10問");
   app.$("study-toggle-answers").click();
   assert.equal(app.cards.every((card) => !card.querySelector("[data-answer-disclosure]").open), true);
 });

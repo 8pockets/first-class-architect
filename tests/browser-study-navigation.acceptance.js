@@ -37,7 +37,7 @@ async (page) => {
   }
   async function login(view) {
     await view.getByRole("button", { name: "モックでログイン" }).click();
-    await view.getByText("Google ログイン済み", { exact: true }).waitFor();
+    await view.locator("#steel-logout").waitFor();
   }
   async function journal(view) {
     return view.evaluate(async () => {
@@ -95,7 +95,7 @@ async (page) => {
     await open(pc);
     await login(pc);
     check(await journal(pc) === "[]", "Opening today's home created a session");
-    await pc.locator("#study-browse").click();
+    await pc.getByText("問題を検索・絞り込む", { exact: true }).click();
     const listUrl = pc.url();
     const search = pc.locator("#catalog-search");
     await search.fill("座");
@@ -196,7 +196,7 @@ async (page) => {
     await guest.locator('[data-favorite-chapter="steel"][aria-pressed="true"]').waitFor();
 
     await open(pc);
-    await pc.getByText("Google ログイン済み", { exact: true }).waitFor();
+    await pc.locator("#steel-logout").waitFor();
     check(await journal(pc) === reviewed, "Opening the home page mutated the finished set");
     await pc.locator("#study-start").click();
     await pc.waitForURL((url) => url.searchParams.has("set") && url.searchParams.get("set") !== setId);
@@ -208,7 +208,7 @@ async (page) => {
       "A replaced URL opened or created a different set");
     await phone.locator("#study-route-home").click();
     await phone.waitForURL(steel);
-    check(await phone.locator("#study-start").isVisible() && await phone.locator("#study-resume").isVisible(), "Missing set link did not lead home");
+    check(await phone.locator("#study-start").isHidden() && await phone.locator("#study-resume").isVisible(), "Missing set link did not lead back to the saved set");
     results.push("個人の絞り込みはログイン後に復元、置き換わったセットのURLから学習トップへ戻れる");
 
     check(errors.length === 0, errors.join("\n"));
