@@ -146,7 +146,9 @@ async (page) => {
     check(await active(phone).first().getAttribute("data-study-id") === firstSteelId, "Steel order changed on resume");
     await expectText(phone.locator("#study-session-progress"), "1 / 10問");
     for (let index = 1; index < 10; index++) {
-      await active(phone).nth(index).locator('[data-answer-choice="A"]').click();
+      const choice = active(phone).nth(index).locator('[data-answer-choice="A"]');
+      await choice.evaluate(button => button.scrollIntoView({ block: "center", behavior: "instant" }));
+      await choice.click();
     }
     await returnToChapters(phone);
     await expectText(chapter(phone, "steel").locator("[data-chapter-started]"), "10");

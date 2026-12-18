@@ -70,7 +70,11 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await card.waitFor();
     assert.ok(!requests.includes(path));
     assert.equal(await card.locator("figure.explanation-image").count(), 0);
-    await card.locator("[data-answer-disclosure] summary").click();
+    const eye = card.locator("[data-answer-disclosure] > summary");
+    await eye.evaluate(button => button.scrollIntoView({ block: "center", behavior: "instant" }));
+    const [metadata] = await Promise.all([page.waitForResponse(path), eye.click()]);
+    assert.equal(metadata.status(), 200);
+    assert.ok(await card.locator("[data-answer-disclosure][open]").isVisible());
     const image = card.locator(".answer-row + figure img");
     await image.scrollIntoViewIfNeeded();
     await card.locator("figure + figure a").scrollIntoViewIfNeeded();
@@ -85,7 +89,6 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await dialog.waitFor({ state: "detached" });
     assert.equal(sentReferrer, undefined);
     assert.ok(await card.locator(".three-point").isVisible());
-    const eye = card.locator("[data-answer-disclosure] summary");
     await eye.click();
     await eye.click();
     await image.waitFor();
