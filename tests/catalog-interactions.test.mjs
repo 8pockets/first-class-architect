@@ -200,8 +200,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
   const coverage = new FakeElement({ value: "all" });
   const priority = new FakeElement({ value: "all" });
   const reviewFilter = new FakeElement({ value: "all" });
-  const favoriteFilter = new FakeElement();
-  favoriteFilter.checked = false;
+  const favoriteCount = new FakeElement();
   const favoriteStatus = new FakeElement();
   const historyStatus = new FakeElement();
   const toggleVisibleAnswers = new FakeElement();
@@ -219,7 +218,6 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
     ["#source-kind-filter", sourceKind],
     ["#coverage-filter", coverage],
     ["#priority-filter", priority],
-    ["#favorite-filter", favoriteFilter],
     ["#favorite-status", favoriteStatus],
     ["#toggle-visible-answers", toggleVisibleAnswers],
     ["#reset-filters", reset],
@@ -235,6 +233,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
   });
   const canonicalCard = new FakeElement();
   const elementsById = new Map([
+    ["favorite-count", favoriteCount],
     ["S-K6-18-SLENDERNESS", legacyAnchor],
     ["structure.steel.compression-member-slenderness", canonicalCard],
     ...disclosures.map((disclosure) => [disclosure.id, disclosure]),
@@ -292,7 +291,7 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
     canonicalCard,
     coverage,
     priority,
-    favoriteFilter,
+    favoriteCount,
     favoriteStatus,
     reviewFilter,
     historyStatus,
@@ -1101,45 +1100,31 @@ test("favorites persist by stable item ID without recording or revealing an answ
   assert.equal(favoriteButton(bootCatalog({ storage: app.window.localStorage }), 0).getAttribute("aria-pressed"), "false");
 });
 
-test("favorite filtering intersects with coverage, search and review, and reset retains saved favorites", () => {
+test("the chapter count is independent of search, coverage, review and reset", () => {
   const app = bootCatalog({ withHistory: true });
-  favoriteButton(app, 0).dispatchEvent(new Event("click"));
-  favoriteButton(app, 1).dispatchEvent(new Event("click"));
-  app.favoriteFilter.checked = true;
-  app.favoriteFilter.dispatchEvent(new Event("change"));
-  assert.deepEqual(app.cards.map(card => card.hidden), [false, false, true]);
-  assert.equal(app.visibleCount.textContent, "2");
+  for (const index of [0, 1]) favoriteButton(app, index).dispatchEvent(new Event("click"));
+  assert.equal(app.favoriteCount.textContent, "（2問）");
   app.coverage.value = "standard-only";
   app.coverage.dispatchEvent(new Event("change"));
   assert.deepEqual(app.cards.map(card => card.hidden), [true, false, true]);
   app.search.value = "存在しない語";
   app.search.dispatchEvent(new Event("input"));
   assert.equal(app.visibleCount.textContent, "0");
+  assert.equal(app.favoriteCount.textContent, "（2問）");
   app.search.value = "";
   app.coverage.value = "all";
   app.answerChoices[0].dispatchEvent(new Event("click"));
   app.reviewFilter.value = "unanswered";
   app.reviewFilter.dispatchEvent(new Event("change"));
-  assert.deepEqual(app.cards.map(card => card.hidden), [true, false, true]);
+  assert.deepEqual(app.cards.map(card => card.hidden), [true, false, false]);
   app.reset.dispatchEvent(new Event("click"));
-  assert.equal(app.favoriteFilter.checked, false);
   assert.equal(favoriteButton(app, 0).getAttribute("aria-pressed"), "true");
   assert.equal(app.cards.every(card => !card.hidden), true);
-});
-
-test("removing a filtered favorite preserves other open answers and updates counts", () => {
-  const app = bootCatalog();
-  for (const index of [0, 1]) favoriteButton(app, index).dispatchEvent(new Event("click"));
-  app.favoriteFilter.checked = true;
-  app.favoriteFilter.dispatchEvent(new Event("change"));
   openAnswer(app.disclosures[1]);
   favoriteButton(app, 0).dispatchEvent(new Event("click"));
-  assert.equal(app.cards[0].hidden, true);
-  assert.equal(app.cards[1].hidden, false);
+  assert.equal(app.cards[0].hidden, false);
   assert.equal(app.disclosures[1].open, true);
-  assert.equal(app.visibleCount.textContent, "1");
-  favoriteButton(app, 1).dispatchEvent(new Event("click"));
-  assert.equal(app.visibleCount.textContent, "0");
+  assert.equal(app.favoriteCount.textContent, "（1問）");
 });
 
 test("favorite write and read failures are explicit without pretending a save or breaking answers", () => {

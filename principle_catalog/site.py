@@ -64,7 +64,7 @@ _BASE_URL = re.compile(r"^https://[A-Za-z0-9.-]+/(?:[A-Za-z0-9._~-]+/)*$")
 _PUBLIC_ASSETS = (
     "styles.css", "catalog.js", "answer-history.js", "study-session.js",
     "study-navigation.js", "study-ui.js", "practice-ui.js", "research.js", "chapter-home.js",
-    "chapter-legacy.js", "og.png",
+    "chapter-legacy.js", "favorites.js", "favorite-page.js", "og.png",
 )
 _STEEL_ASSETS = ("steel-app.js", "steel-store.js", "steel-journal.js", "explanation-images.js", "explanation-images.css")
 _APP_FILES = ("manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png")
@@ -432,6 +432,7 @@ def _card(
 <article class="principle-card" id="{escape(item.code)}"
   data-study-id="{escape(item.id)}"
   data-question-revision="{revision}"
+  data-chapter-title="{escape(chapter_title)}"
   data-correct-choice="{item.question.correct}"
   data-type="{escape(item.type)}"
   data-section="{escape(section_id)}"
@@ -1258,6 +1259,33 @@ def _account_controls(worker: bool) -> tuple[str, str]:
     return account, sync_controls
 
 
+_NOTE_EDITOR = """<template id="understanding-note-editor">
+    <form class="understanding-note">
+      <label>理解メモ
+        <textarea rows="3" autocomplete="off" placeholder="なぜそうなるかを、自分の言葉で"></textarea>
+      </label>
+      <div class="understanding-note-actions">
+        <button type="submit">メモを保存</button>
+        <span role="status"></span>
+      </div>
+    </form>
+  </template>"""
+_BULK_ANSWER_BUTTON = (
+    '<button class="answer-toggle-button" id="toggle-visible-answers" type="button" '
+    'data-toggle-visible-answers aria-controls="catalog" aria-pressed="false">表示中の答えをすべて開く</button>'
+)
+
+
+def _favorite_link(base: str, chapter: str = "") -> str:
+    url = urljoin(base, "favorites/") + (f"?chapter={chapter}" if chapter else "")
+    arrow = "" if chapter else '<span class="chapter-arrow" aria-hidden="true">→</span>'
+    return (
+        f'<a class="favorite-link" id="study-favorites" href="{escape(url)}">'
+        '<span><span aria-hidden="true">★</span> お気に入り<span id="favorite-count"></span></span>'
+        f'{arrow}</a>'
+    )
+
+
 def _page(
     base_url: str,
     catalog: Catalog | ChapterCatalog,
@@ -1418,6 +1446,7 @@ def _page(
         <button type="button" id="study-resume" hidden>続きから</button>
         <button type="button" id="study-review">今日の復習</button>
         <button type="button" id="study-browse" aria-label="一覧から探す">一覧・検索</button>
+        {_favorite_link(link_base, chapter_id)}
       </div>
       <p id="study-mix" role="status" hidden></p>
       <details class="study-progress-summary">
@@ -1505,9 +1534,8 @@ def _page(
           </label>
         </div>
       </details>
-      <label class="favorite-filter-field"><input type="checkbox" id="favorite-filter">お気に入りのみ</label>
       <p class="result-summary" aria-live="polite"><strong id="visible-count">{len(published)}</strong>件を表示</p>
-      <button class="answer-toggle-button" id="toggle-visible-answers" type="button" data-toggle-visible-answers aria-controls="catalog" aria-pressed="false">表示中の答えをすべて開く</button>
+      {_BULK_ANSWER_BUTTON}
       <button class="reset-button" id="reset-filters" type="button">条件をリセット</button>
     </section>
 
@@ -1572,17 +1600,7 @@ def _page(
     <p>2択問題は台帳の内容から作成した自作です。原典の問題文・図版・PDFは掲載していません。</p>
     <p>{history_storage} / 導入層版：{escape(scheme)}</p>
   </footer>
-  <template id="understanding-note-editor">
-    <form class="understanding-note">
-      <label>理解メモ
-        <textarea rows="3" autocomplete="off" placeholder="なぜそうなるかを、自分の言葉で"></textarea>
-      </label>
-      <div class="understanding-note-actions">
-        <button type="submit">メモを保存</button>
-        <span role="status"></span>
-      </div>
-    </form>
-  </template>
+  {_NOTE_EDITOR}
   <script type="application/json" id="catalog-stats">{stats}</script>
 </body>
 </html>
@@ -1601,7 +1619,7 @@ def _review_items(chapters: list[tuple[str, str, Catalog | ChapterCatalog, tuple
                 "chapter": chapter_id, "title": title, "section": section, "sectionTitle": names[section],
                 "itemId": item.id, "revision": _question_revision(item, display_facets(catalog, item)),
                 "number": display_question_reference(catalog, item, edition), "anchor": item.code,
-                "questionId": question_sheet_id(catalog, item),
+                "questionId": question_sheet_id(catalog, item), "prompt": item.question.prompt,
             })
     return result
 
@@ -1660,12 +1678,78 @@ def _chapter_home(
   </header>
   <main>
     <p id="chapter-progress-status" role="status"></p>
+    {_favorite_link(link_base)}
     <ul class="chapter-list" id="chapter-list" aria-label="構造のチャプター">
       {"".join(cards)}
     </ul>
     {sync_controls}
   </main>
   <script type="application/json" id="chapter-items">{catalog_data}</script>
+</body>
+</html>
+"""
+
+
+def _favorites_page(
+    base_url: str,
+    chapters: list[tuple[str, str, Catalog | ChapterCatalog, tuple[Principle, ...]]],
+    *,
+    worker: bool,
+) -> str:
+    # Only publish the question index here. The browser reuses the rendered
+    # chapter cards for the signed-in user's selection.
+    base = "/" if worker else base_url
+    account, sync_controls = _account_controls(worker)
+    scripts = _app_script() if worker else (
+        f'<script type="module" src="{escape(_versioned_asset_url(base, "favorite-page.js"))}"></script>'
+    )
+    if worker:
+        scripts += f'''
+  <link rel="stylesheet" href="{escape(_versioned_asset_url(base, "explanation-images.css"))}">
+  <script defer src="{escape(_versioned_asset_url(base, "explanation-images.js"))}"></script>'''
+    tabs = []
+    items = {}
+    for chapter, title, _, questions in chapters:
+        items[chapter] = [item.id for item in questions]
+        label = "RC造" if chapter == "rc" else title
+        tabs.append(
+            f'<button type="button" data-favorite-chapter="{escape(chapter)}" data-label="{escape(label)}" aria-pressed="false">'
+            f'{escape(label)} <span></span></button>'
+        )
+    index = json.dumps(items, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return f"""<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>お気に入り | 一級建築士</title>{_APP_HEAD if worker else ""}
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="{escape(_stylesheet_url(base))}">
+  {scripts}
+</head>
+<body class="study-page favorites-page{' steel-cloud' if worker else ''}">
+  <header class="site-header">
+    <h1>お気に入り<span id="favorite-count"></span></h1>{account}
+    <a class="chapter-back" href="{escape(base)}">ホームに戻る</a>
+  </header>
+  <main>
+    <div id="favorite-chapters" role="group" aria-label="チャプター" hidden>
+      <button type="button" data-favorite-chapter="" aria-pressed="true">すべて <span></span></button>
+      {"".join(tabs)}
+    </div>
+    <div class="study-notices">
+      <p id="favorite-page-status" role="status"></p>
+      <button type="button" id="favorite-retry" hidden>再読み込み</button>
+      <p id="history-status" role="status"></p>
+      <p id="favorite-status" role="status"></p>{sync_controls}
+    </div>
+    <div id="favorite-actions" hidden>{_BULK_ANSWER_BUTTON}</div>
+    <div id="catalog" class="catalog study-card-list" data-catalog-root hidden></div>
+    <p class="empty-state" id="empty-state" hidden>お気に入りはまだありません。問題の☆を押すと、ここに追加されます。</p>
+    <noscript>お気に入りの表示にはJavaScriptが必要です。</noscript>
+  </main>
+  {_NOTE_EDITOR}
+  <script type="application/json" id="favorite-items">{index}</script>
 </body>
 </html>
 """
@@ -1713,6 +1797,7 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
         )}
         for chapter in chapters:
             chapter_pages[f"chapters/{chapter.id}/index.html"] = _page(base_url, chapter, worker=worker)
+        chapter_pages["favorites/index.html"] = _favorites_page(base_url, index_chapters, worker=worker)
         for name, html in chapter_pages.items():
             page_path = temp / name
             page_path.parent.mkdir(parents=True)

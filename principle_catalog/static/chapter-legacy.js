@@ -1,6 +1,13 @@
 (() => {
   function redirectLegacyLink() {
     const url = new URL(window.location.href);
+    if (url.searchParams.get("favorite") === "1") {
+      const link = document.getElementById("study-favorites");
+      if (link) {
+        window.location.replace(link.href + "?chapter=steel");
+        return;
+      }
+    }
     const hasStudyRoute = url.searchParams.has("view") || url.searchParams.has("prerequisite") ||
       (url.hash && url.hash !== "#chapter-list");
     if (!hasStudyRoute) return;

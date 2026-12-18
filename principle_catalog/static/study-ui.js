@@ -9,6 +9,11 @@
   const dashboard = document.getElementById("study-dashboard");
   if (!catalog || !engine || !history || !routes || !dashboard) return;
   const $ = (id) => document.getElementById(id);
+  const favorites = $("study-favorites");
+  if (favorites && new URL(location.href).searchParams.get("favorite") === "1") {
+    location.replace(favorites.href);
+    return;
+  }
   const tier = $("study-tier");
   const maxTier = Number(tier.options[tier.options.length - 1].value);
   const chapter = document.body.dataset.chapter ?? "steel";
@@ -169,7 +174,7 @@
   };
   const sessionRoute = (screen) => ({ view: screen, set: engine.sessionIdentity(state) });
   const isPrivate = (route) => routes.sessionView(route.view) ||
-    Boolean(route.filters?.favorite === "1" || (route.filters?.review && route.filters.review !== "all"));
+    Boolean(route.filters?.review && route.filters.review !== "all");
   const plainClick = (event) => !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0);
 
   function linkTo(link, route, options) {

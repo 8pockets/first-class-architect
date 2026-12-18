@@ -2125,6 +2125,7 @@ a:focus-visible {
 }
 
 .study-actions button,
+.study-actions .favorite-link,
 .study-session-actions button,
 #study-toggle-answers,
 #study-review-skipped,
@@ -2617,8 +2618,60 @@ a:focus-visible {
 .favorite-button { grid-column: 3; grid-row: 1 / 3; align-self: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--ink-soft); font-size: 1rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
 .favorite-button[aria-pressed="true"] { color: #875500; }
 .favorite-button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.favorite-filter-field { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
-.favorite-filter-field input { width: 20px; height: 20px; accent-color: var(--blue); }
+.favorite-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.favorite-link > span > [aria-hidden] { color: #875500; }
+.chapter-home .favorite-link {
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 12px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-weight: 700;
+}
+.chapter-home .favorite-link:hover { border-color: var(--ink); }
+.favorites-page main { max-width: 780px; }
+.favorites-page .card-id span, .favorite-link #favorite-count { white-space: nowrap; }
+.study-actions #favorite-count { font-size: .9em; }
+.favorites-page #favorite-count { font-size: .8em; white-space: nowrap; }
+#favorite-chapters { display: flex; flex-wrap: wrap; gap: 8px; }
+#favorite-chapters button, #favorite-retry {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--blue-dark);
+  font-weight: 700;
+  font-size: .9rem;
+  cursor: pointer;
+}
+#favorite-chapters button[aria-pressed="true"] {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+  color: white;
+}
+#favorite-chapters button span { margin-inline-start: 2px; font-variant-numeric: tabular-nums; }
+.favorites-page .study-notices { margin: 8px 0 12px; }
+.favorites-page .study-notices > p:empty { display: none; }
+#favorite-actions .answer-toggle-button { font-size: .875rem; }
+@media (max-width: 960px) {
+  .study-dashboard .study-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+  .study-actions #study-resume { grid-column: 1 / -1; grid-row: 1; }
+}
+@media (max-width: 760px) {
+  #favorite-chapters { gap: 5px; }
+  #favorite-chapters button { flex: 1 1 auto; padding-inline: 7px; font-size: .85rem; }
+}
+
 
 .card-tools { border-top: 1px solid var(--line); }
 .card-tools > summary { padding: 10px var(--card-inset-end) 10px var(--card-inset-start); color: var(--blue-dark); font-size: 0.8rem; }
@@ -2735,11 +2788,13 @@ a:focus-visible {
     gap: 12px;
   }
 
-  .study-actions button {
-    flex: 1 1 auto;
-    padding: 10px 12px;
+  .study-actions button,
+  .study-actions .favorite-link {
+    padding: 8px 6px;
     font-size: 0.85rem;
+    text-align: center;
   }
+  .study-actions .favorite-link { padding-inline: 3px; }
 
   .study-session-actions button {
     flex: 1 1 auto;
@@ -3020,7 +3075,7 @@ a:focus-visible {
 .steel-cloud.is-studying .site-header .catalog-about,
 .steel-cloud:not(.steel-signed-in) [data-favorite-toggle],
 .steel-cloud:not(.steel-signed-in) [data-answer-history],
-.steel-cloud:not(.steel-signed-in) label:has(#review-filter, #favorite-filter),
+.steel-cloud:not(.steel-signed-in) label:has(#review-filter),
 .steel-cloud:not(.steel-signed-in) .understanding-note { display: none; }
 .steel-sync:not(:has(#steel-sync-status:not(:empty))) { display: none; }
 .steel-sync { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .8rem; }
@@ -3056,7 +3111,8 @@ a:focus-visible {
   .steel-cloud .site-header { padding-inline: 10px; column-gap: 6px; }
 }
 @media print {
-  .steel-cloud .site-header, .steel-account, .steel-sync, .steel-conflicts { display: none !important; }
+  .steel-cloud .site-header, .steel-account, .steel-sync, .steel-conflicts,
+  .favorite-link, #favorite-chapters, #favorite-actions { display: none !important; }
 }
 
 .study-page .chapter-back {

@@ -1,17 +1,19 @@
-import { analyzeItems, jstDay, recordKind } from "../../principle_catalog/static/steel-journal.js";
+import { analyzeItems, jstDay, NOTE, projectJournal, recordKind } from "../../principle_catalog/static/steel-journal.js";
+import { sortedFavorites } from "../../principle_catalog/static/favorites.js";
 import { SheetsError, type Report, type SheetsClient } from "./sheets.ts";
 
 type Question = {
   chapter: string; title: string; section: string; sectionTitle: string;
-  itemId: string; revision: string; number: string; anchor: string;
+  itemId: string; revision: string; number: string; anchor: string; prompt: string;
 };
-type Operation = { key: string; value: string | null };
+type Operation = { id: string; key: string; value: string | null; at: string; parents: string[] };
+const inJapan = (date: Date) => new Date(date.getTime() + 9 * 3600000).toISOString().slice(0, 19).replace("T", " ");
 type Counts = { chapter: string; section: string; tried: number; weak: number; improving: number; recovered: number };
 
 export function reviewReports(questions: Question[], operations: Operation[], now: Date, origin: string): Report[] {
   if (!Array.isArray(questions) || !questions.length) throw new Error("Missing question metadata");
   const day = jstDay(now);
-  const timestamp = new Date(now.getTime() + 9 * 3600000).toISOString().slice(0, 19).replace("T", " ");
+  const timestamp = inJapan(now);
   const events = operations.filter(op => recordKind(op.key) === "history").map(op => JSON.parse(op.value!));
   const items = questions.map(q => ({ ...q, group: q.chapter, tier: 1 }));
   const entries = analyzeItems(items, events, day);
@@ -56,7 +58,20 @@ export function reviewReports(questions: Question[], operations: Operation[], no
   }
   const [header, ...scheduled] = plan.rows;
   plan.rows = [header, ...scheduled.sort((a, b) => String(a[0]).localeCompare(String(b[0])))];
-  return [performance, groups, plan];
+  const favorites: Report = {
+    id: 152400004, title: "お気に入り", columnWidths: [164, 148, 126, 176, 360, 320, 228], linkColumn: 6,
+    rows: [["登録日時", "チャプター", "問題番号", "小項目", "問題文", "理解メモ", "問題リンク"]],
+  };
+  const { favoriteDates, values } = projectJournal(operations.filter(op =>
+    ["favorite", "note"].includes(recordKind(op.key))));
+  const byId = new Map(questions.map(q => [q.itemId, q]));
+  for (const [itemId, at] of sortedFavorites(favoriteDates)) {
+    const q = byId.get(itemId);
+    if (!q) continue;
+    const link = new URL(`/chapters/${q.chapter}/#${q.anchor}`, origin).href;
+    favorites.rows.push([inJapan(new Date(at)), q.title, q.number, q.sectionTitle, q.prompt, values.get(NOTE + itemId) ?? "", link]);
+  }
+  return [performance, groups, plan, favorites];
 }
 
 // A slow write from another device can land after a newer one. Check the
@@ -78,8 +93,9 @@ export async function refreshReports(env: Env, origin: string, sheets: SheetsCli
       continue;
     }
     const latest = await readLatest();
-    const known = new Set(operations.map(op => op.key));
-    if (!latest.some(op => recordKind(op.key) === "history" && !known.has(op.key))) return;
+    // Favorites and notes reuse their keys on every edit, but each operation has its own ID.
+    const known = new Set(operations.map(op => op.id));
+    if (!latest.some(op => !known.has(op.id) && ["history", "favorite", "note"].includes(recordKind(op.key)))) return;
     operations = latest;
   }
   throw new Error("History changed while updating review reports");

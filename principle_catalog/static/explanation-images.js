@@ -73,8 +73,8 @@
     return frame;
   }
 
-  const chapter = document.body.dataset.chapter;
-  for (const panel of document.querySelectorAll(".principle-card[data-study-id]")) {
+  function bindImages(panel) {
+    const chapter = panel.dataset.chapter ?? document.body.dataset.chapter;
     const answer = panel.querySelector("[data-answer-disclosure]");
     const after = answer.querySelector(".answer-row");
     const title = answer.querySelector("h4").textContent;
@@ -90,6 +90,10 @@
     answer.addEventListener("toggle", render);
     if (answer.open) render();
   }
+
+  const attach = root => root.querySelectorAll(".principle-card[data-study-id]").forEach(bindImages);
+  attach(document);
+  document.addEventListener("architect:cards", event => attach(event.detail));
 
   // A single native dialog keeps focus and dismissal independent of quiz actions.
   const modal = document.createElement("dialog");

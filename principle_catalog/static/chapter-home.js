@@ -1,5 +1,6 @@
 import "./answer-history.js";
 import "./study-session.js";
+import { favoriteDates } from "./favorites.js";
 
 const history = globalThis.ArchitectAnswerHistory;
 const engine = globalThis.ArchitectStudySession;
@@ -15,6 +16,8 @@ const store = history.createStore({
 
 function render() {
   let counts;
+  const favoriteCount = document.getElementById("favorite-count");
+  favoriteCount.textContent = "";
   if (cloud && !cloud.signedIn) {
     status.textContent = "Googleでログインすると学習状況を表示できます。";
   } else {
@@ -22,6 +25,7 @@ function render() {
       const now = new Date();
       const day = (cloud?.day ?? history.localDay)(now);
       counts = engine.summarizeProgress({ items, events: store.read(), day }).bySection;
+      favoriteCount.textContent = `（${favoriteDates(items).size}問）`;
       status.textContent = "";
     } catch (error) {
       status.textContent = `学習状況を読み込めませんでした。${error.message}`;

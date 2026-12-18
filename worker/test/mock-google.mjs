@@ -104,12 +104,24 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
           next.get(sheetId).properties.gridProperties[dimension === "ROWS" ? "rowCount" : "columnCount"] += length;
         } else if (entry.updateCells) {
           const { range, fields, rows } = entry.updateCells;
-          assert.equal(fields, "userEnteredValue");
+          if (range.sheetId === 152400004) {
+            assert.equal(fields, "userEnteredValue,userEnteredFormat.textFormat.link");
+            for (const { values } of rows.slice(1)) {
+              assert.equal(values[6].userEnteredFormat.textFormat.link.uri, values[6].userEnteredValue.stringValue);
+              assert.ok(values.slice(0, 6).every(cell => !cell.userEnteredFormat?.textFormat?.link));
+            }
+          } else assert.equal(fields, "userEnteredValue");
           assert.ok(next.has(range.sheetId));
           next.get(range.sheetId).rows = rows.map(row => row.values.map(({ userEnteredValue: cell }) => {
             assert.ok(!("formulaValue" in cell));
             return cell.numberValue ?? cell.stringValue;
           }));
+        } else if (entry.updateDimensionProperties) {
+          const { range, properties, fields } = entry.updateDimensionProperties;
+          assert.equal(range.dimension, "COLUMNS");
+          assert.equal(fields, "pixelSize");
+          const tab = next.get(range.sheetId);
+          (tab.widths ??= [])[range.startIndex] = properties.pixelSize;
         } else assert.ok(entry.repeatCell || entry.autoResizeDimensions);
       }
       for (const [id, tab] of next) reports.set(id, tab);

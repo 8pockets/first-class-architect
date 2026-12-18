@@ -55,6 +55,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     assert {file.relative_to(worker).as_posix() for file in worker.rglob("*") if file.is_file()} == {
         "index.html", "404.html", "research/index.html", ".assetsignore",
         "chapters/steel/index.html", "chapters/rc/index.html",
+        "favorites/index.html", "assets/favorites.js", "assets/favorite-page.js",
         "assets/chapter-legacy.js", "assets/chapter-home.js", "assets/review-items.json",
         ".principle-catalog-output", "assets/answer-history.js", "assets/catalog.js",
         "assets/study-session.js", "assets/study-navigation.js", "assets/study-ui.js",
@@ -71,6 +72,16 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     for q in manifest:
         assert q["questionId"] == (q["itemId"] if q["chapter"] == "steel"
                                    else "RC-K7-" + q["anchor"].split(".")[-1].upper())
+    assert all(item["prompt"] for item in manifest)
+    for build, home in ((worker, "/"), (pages, "https://example.invalid/first-class-architect/")):
+        assert f'href="{home}favorites/"' in (build / "index.html").read_text()
+        assert f'href="{home}favorites/?chapter=rc"' in (build / "chapters/rc/index.html").read_text()
+        favorites = (build / "favorites/index.html").read_text()
+        assert f'href="{home}">ホームに戻る' in favorites
+        assert 'id="understanding-note-editor"' in favorites
+        assert 'id="toggle-visible-answers"' in favorites
+        assert 'class="principle-card"' not in favorites
+        assert ('id="steel-login"' in favorites) == (build == worker)
     assert sum(item["chapter"] == "rc" for item in manifest) == 180
     assert {(x["itemId"], x["revision"]) for x in manifest} == set(re.findall(pattern, html + rc_html))
     assert all(x["sectionTitle"] and f'id="{x["anchor"]}"' in (html if x["chapter"] == "steel" else rc_html)
@@ -149,6 +160,10 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
     site.build_site(output, "https://worker.example.invalid/", worker=True)
     top = (output / "index.html").read_text()
     chapter = (output / "chapters/example/index.html").read_text()
+    favorites = (output / "favorites/index.html").read_text()
+    assert 'data-favorite-chapter="example"' in favorites
+    assert '"example":["structure.example.beam-flexure-shear"]' in favorites
+    assert 'href="/favorites/?chapter=example"' in chapter
     assert 'href="/chapters/example/"' in top
     assert '"itemId":"structure.example.beam-flexure-shear"' in top
     assert chapter.count('class="principle-card"') == 1
