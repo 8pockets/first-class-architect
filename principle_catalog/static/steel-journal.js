@@ -1,11 +1,11 @@
 import "./answer-history.js";
 import "./study-session.js";
+import { FAVORITE } from "./favorites.js";
 
 const history = globalThis.ArchitectAnswerHistory;
 const sessions = globalThis.ArchitectStudySession;
 export const analyzeItems = sessions.analyze;
-const NOTE = "architect-steel-notes:v1:item:";
-const FAVORITE = "architect-steel-favorites:v1:item:";
+export const NOTE = "architect-steel-notes:v1:item:";
 export const TIER_KEY = "architect-steel-tier:v1";
 export const SESSION_KEY = sessions.STORAGE_KEY;
 const CHAPTER_TIER_PREFIX = "architect-structure-tier:v1:";
@@ -96,6 +96,7 @@ export function projectJournal(operations) {
   const values = new Map();
   const parents = new Map();
   const conflicts = new Map();
+  const favoriteDates = new Map();
   for (const [key, group] of byKey) {
     const records = [...group.values()];
     const kind = recordKind(key);
@@ -127,6 +128,10 @@ export function projectJournal(operations) {
       value = alternatives[0].value;
     }
     if (value !== null) values.set(key, value);
+    // Use the winning edit, even if a parent arrived later or its clock was ahead.
+    if (kind === "favorite" && value === "true") {
+      favoriteDates.set(key.slice(FAVORITE.length), heads.at(-1).at);
+    }
   }
-  return { values, parents, conflicts };
+  return { values, parents, conflicts, favoriteDates };
 }

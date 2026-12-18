@@ -47,7 +47,7 @@ export function createSteelStore({ request, notify, device = {
   function rebuild(session, reason) {
     const pending = session ? queued(session) : [];
     const next = session ? projectJournal([...session.operations, ...pending]) : empty();
-    const valuesChanged = changed(projection.values, next.values);
+    const valuesChanged = changed(projection.values, next.values) || changed(projection.favoriteDates, next.favoriteDates);
     projection = next;
     keys = [...next.values.keys()];
     notify({ reason, valuesChanged, pending: pending.length, conflicts: projection.conflicts, connected: !!session });
@@ -164,6 +164,7 @@ export function createSteelStore({ request, notify, device = {
   return {
     storage,
     get signedIn() { return !!active; },
+    get favoriteDates() { return projection.favoriteDates; },
     get conflicts() { return projection.conflicts; },
     parents(key) { return projection.parents.get(key) ?? []; },
     write, enqueue, refresh,

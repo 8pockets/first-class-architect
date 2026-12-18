@@ -171,6 +171,22 @@ async (page) => {
     await desktop.getByRole("link", { name: "ホームに戻る", exact: true }).click();
     await expectText(chapter(desktop, "rc").locator("[data-chapter-started]"), "1");
     await expectText(chapter(desktop, "steel").locator("[data-chapter-started]"), "0");
+    // Device-only favorites work under a subdirectory, including pre-timestamp entries.
+    await desktop.goto(pages + "chapters/rc/");
+    await desktop.locator("#study-browse").click();
+    await desktop.locator("[data-favorite-toggle]").evaluateAll(buttons => {
+      for (const button of buttons.slice(0, 11)) button.click();
+      localStorage.setItem("architect-steel-favorites:v1:item:" + buttons[11].closest("article").dataset.studyId, "true");
+    });
+    await desktop.locator("#study-favorites").click();
+    const starred = desktop.locator(".principle-card:visible");
+    await starred.nth(11).waitFor();
+    check(await starred.count() === 12 && await starred.last().locator(".favorite-button").innerText() === "★",
+      "Device favorites were capped or lost during navigation");
+    await desktop.locator('[data-favorite-chapter="steel"]').click();
+    await desktop.locator("#empty-state").waitFor();
+    await desktop.locator('[data-favorite-chapter=""]').click();
+    await starred.nth(11).waitFor();
     const oldAnchor = "#structure.steel.fire-strength-fireproofing";
     await desktop.goto(pages + oldAnchor);
     await desktop.waitForURL(pages + "chapters/steel/" + oldAnchor);

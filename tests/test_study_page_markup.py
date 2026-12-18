@@ -187,7 +187,8 @@ def test_favorites_are_question_controls_separate_from_answers(page):
         assert "お気に入り：K6-R3 Q" in button["attrs"]["aria-label"]
         assert any(parent["attrs"].get("class") == "card-header" for parent in button["parents"])
         assert not any("data-answer-disclosure" in parent["attrs"] for parent in button["parents"])
-    assert markup.by_id("favorite-filter")["attrs"]["type"] == "checkbox"
+    assert not any(node["attrs"].get("id") == "favorite-filter" for node in markup.elements)
+    assert markup.by_id("study-favorites")["attrs"]["href"] == BASE_URL + "favorites/?chapter=steel"
     assert markup.by_id("favorite-status")["attrs"]["role"] == "status"
 
 

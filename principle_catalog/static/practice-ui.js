@@ -2,8 +2,8 @@
 (() => {
   "use strict";
   const history = globalThis.ArchitectAnswerHistory;
-  const panels = [...document.querySelectorAll("[data-practice-panel]")];
-  if (!history || !panels.length) return;
+  const panels = [];
+  if (!history) return;
   let store;
   const uuid = () => globalThis.crypto.randomUUID();
   try { store = history.createStore({ storage: window.localStorage, uuid, sessionId: uuid() }); }
@@ -29,7 +29,8 @@
       panel.querySelector("[data-practice-result]").textContent = `追加確認の履歴を読み取れません。${error.message}`;
     }
   };
-  for (const panel of panels) {
+  function bindPractice(panel) {
+    panels.push(panel);
     const answer = panel.querySelector("[data-practice-answer]");
     const result = panel.querySelector("[data-practice-result]");
     const choices = [...panel.querySelectorAll("[data-practice-choice]")];
@@ -76,5 +77,8 @@
     });
     render(panel);
   }
+  const attach = root => root.querySelectorAll("[data-practice-panel]").forEach(bindPractice);
+  attach(document);
+  document.addEventListener("architect:cards", event => attach(event.detail));
   document.addEventListener("architect:history", () => panels.forEach(render));
 })();

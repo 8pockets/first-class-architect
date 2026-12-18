@@ -92,7 +92,7 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
     "study-weakness", "study-map-content", "study-start", "study-review", "study-pause", "study-browse", "catalog-search", "progress-filter",
     "source-kind-filter", "coverage-filter", "review-filter", "history-status",
     "toggle-visible-answers", "reset-filters", "visible-count", "empty-state", "catalog-browser", "study-session-menu",
-    "favorite-filter", "favorite-status", "study-route-notice", "study-route-message", "study-route-home"];
+    "favorite-count", "favorite-status", "study-route-notice", "study-route-message", "study-route-home"];
   for (const id of ids) add(["catalog-browser", "study-session-menu"].includes(id) ? "details" : "div",
     { id, value: id === "study-tier" ? "1" : id.endsWith("-filter") ? "all" : "" });
   const $ = (id) => document.getElementById(id);
@@ -623,9 +623,8 @@ test("answers after explicit finish update history without reopening the finishe
 test("favorites never remove or reorder an active study set and survive content revisions", () => {
   const app = boot();
   app.cards[0].querySelector("[data-favorite-toggle]").click();
-  app.$("favorite-filter").checked = true;
-  app.$("favorite-filter").dispatchEvent(new Event("change"));
-  assert.deepEqual(app.shown(), ["steel.item-0"]);
+  assert.equal(app.$("favorite-count").textContent, "（1問）");
+  assert.equal(app.shown().length, app.cards.length);
   app.$("study-start").click();
   const ids = app.shown();
   app.answer(0);
@@ -639,5 +638,6 @@ test("favorites never remove or reorder an active study set and survive content 
   const reload = boot({ storage: app.storage, revision: "rev2" });
   assert.equal(reload.cards[1].querySelector("[data-favorite-toggle]").getAttribute("aria-pressed"), "true");
   app.$("study-pause").click();
-  assert.deepEqual(app.shown(), ["steel.item-1"]);
+  assert.equal(app.shown().length, app.cards.length);
+  assert.equal(app.$("favorite-count").textContent, "（1問）");
 });

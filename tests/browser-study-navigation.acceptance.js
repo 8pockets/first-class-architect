@@ -185,12 +185,15 @@ async (page) => {
     check(await journal(pc) === reviewed, "History navigation duplicated an answer, exposure, or completion write");
     results.push("結果・飛ばした解説・問題を往復し、再読込しても回答・閲覧・終了の記録が重複しない");
 
-    await open(guest, base + "?view=list&q=座屈&review=review&favorite=1");
+    await open(guest, base + "?view=list&q=座屈&review=review");
     const privateList = guest.url();
     check(/Googleでログイン/.test(await notice(guest).innerText()), "Private filters were not gated");
     await login(guest);
     check(guest.url() === privateList && await guest.locator("#review-filter").inputValue() === "review" &&
-      await guest.locator("#favorite-filter").isChecked(), "Login lost the private filter URL");
+      await guest.locator("#favorite-filter").count() === 0, "Login lost the private filter URL");
+    await guest.goto(base + "?view=list&q=座屈&favorite=1");
+    await guest.waitForURL(base + "favorites/?chapter=steel");
+    await guest.locator('[data-favorite-chapter="steel"][aria-pressed="true"]').waitFor();
 
     await open(pc);
     await pc.getByText("Google ログイン済み", { exact: true }).waitFor();

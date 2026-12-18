@@ -433,7 +433,7 @@ def test_learning_pages_allow_zoom_for_readability(
     expected = (
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
     )
-    pages = [output / name for name in ("index.html", "404.html", "chapters/steel/index.html", "chapters/rc/index.html")]
+    pages = [output / name for name in ("index.html", "404.html", "chapters/steel/index.html", "chapters/rc/index.html", "favorites/index.html")]
     for page in pages:
         html = page.read_text(encoding="utf-8")
         assert html.count('name="viewport"') == 1

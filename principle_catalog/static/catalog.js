@@ -11,7 +11,8 @@
   const coverage = document.querySelector("#coverage-filter");
   const priority = document.querySelector("#priority-filter");
   const reviewFilter = document.querySelector("#review-filter");
-  const favoriteFilter = document.querySelector("#favorite-filter");
+  const favoritePage = document.getElementById("favorite-chapters");
+  const favoriteCount = document.getElementById("favorite-count");
   const favoriteStatus = document.querySelector("#favorite-status");
   const historyStatus = document.querySelector("#history-status");
   const toggleVisibleAnswers = document.querySelector("#toggle-visible-answers");
@@ -21,36 +22,18 @@
   const visibleCount = document.querySelector("#visible-count");
   const empty = document.querySelector("#empty-state");
 
-  if (
-    !root ||
-    !search ||
-    !progress ||
-    !sourceKind ||
-    !coverage ||
-    !reset ||
-    !visibleCount ||
-    !empty
-  ) {
-    return;
-  }
+  if (!root || !empty || (!favoritePage && !(search && progress && sourceKind && coverage && reset && visibleCount))) return;
 
-  const cards = [...root.querySelectorAll(".principle-card")];
+  const cards = [];
   const sections = [...root.querySelectorAll("[data-catalog-section]")];
   const groups = [...root.querySelectorAll("[data-catalog-group]")];
-  const disclosures = [...root.querySelectorAll("[data-answer-disclosure]")];
-  const answerChoices = [...root.querySelectorAll("[data-answer-choice]")];
+  const disclosures = [];
   const choicesByCard = new Map();
-  for (const choice of answerChoices) {
-    const card = choice.closest(".principle-card");
-    if (!choicesByCard.has(card)) choicesByCard.set(card, []);
-    choicesByCard.get(card).push(choice);
-  }
-  const principleLinks = [...root.querySelectorAll("[data-principle-link]")];
   const studyCardList = document.getElementById("study-card-list");
   const cardLocations = new Map();
   const FAVORITE_PREFIX = "architect-steel-favorites:v1:item:";
   const favorites = new Map();
-  let catalogProjection = true;
+  let catalogProjection = !favoritePage;
   let catalogScope = "";
   const reportFavorite = (message, failure = false) => {
     if (!favoriteStatus) return;
@@ -67,6 +50,11 @@
     button.setAttribute("aria-pressed", String(selected));
     button.setAttribute("title", selected ? "お気に入りを解除" : "お気に入りに追加");
   };
+  const updateFavoriteCount = () => {
+    if (favoritePage || !favoriteCount) return;
+    const total = [...favorites.values()].filter(Boolean).length;
+    favoriteCount.textContent = cloud && !cloud.signedIn ? "" : `（${total}問）`;
+  };
   const refreshFavorites = () => {
     try {
       // Per-item keys avoid overwriting unrelated favorites from another tab.
@@ -80,6 +68,7 @@
       favorites.clear();
       for (const [id, selected] of next) favorites.set(id, selected);
       for (const card of cards) renderFavorite(card);
+      updateFavoriteCount();
       reportFavorite("");
       return true;
     } catch {
@@ -222,7 +211,6 @@
   if (historyAPI) {
     try {
       historyStore = historyAPI.createStore({ storage: storage(), uuid, sessionId: uuid(), offset: cloud ? () => cloud.offset : undefined });
-      refreshHistory();
     } catch (error) { reportHistory(`回答履歴を利用できません。${error.message}`, true); }
   } else if (reviewFilter) {
     reportHistory("回答履歴の機能を読み込めませんでした。再読み込みしてください。", true);
@@ -306,7 +294,7 @@
     const origin = text(".source-provenance > span");
     if (origin) sources.unshift(origin);
     return [
-      "一級建築士試験の鉄骨構造を勉強しています。以下の学習問題を日本語で詳しく解説してください。",
+      `一級建築士試験の${card.dataset.chapterTitle ?? "鉄骨構造"}を勉強しています。以下の学習問題を日本語で詳しく解説してください。`,
       "", "【問題】", text(".card-header > .card-id"), text(".practice-question-text"),
       ...(figure ? [`図の説明：${figure}`] : []),
       ...(choicesByCard.get(card) ?? []).map((choice) =>
@@ -395,7 +383,7 @@
 
   const syncChoiceExpansion = (disclosure) => {
     const expanded = String(disclosure.open);
-    for (const choice of answerChoices) {
+    for (const choice of choicesByCard.get(disclosure.closest(".principle-card")) ?? []) {
       if (choice.getAttribute("aria-controls") === disclosure.id) {
         choice.setAttribute("aria-expanded", expanded);
       }
@@ -462,9 +450,7 @@
     document.getElementById(canonical)?.scrollIntoView();
   };
 
-  closeAnswers();
-
-  for (const disclosure of disclosures) {
+  function bindDisclosure(disclosure) {
     disclosure.querySelector("summary")?.addEventListener("click", () => {
       if (!disclosure.open) markViewed(disclosure.closest(".principle-card"));
     });
@@ -476,9 +462,10 @@
   }
 
   const noteTemplate = document.getElementById("understanding-note-editor");
-  if (noteTemplate) {
-    const noteReaders = new Map();
-    for (const slot of root.querySelectorAll("[data-understanding-note]")) {
+  const noteReaders = new Map();
+  function bindNotes(scope) {
+    if (!noteTemplate) return;
+    for (const slot of scope.querySelectorAll("[data-understanding-note]")) {
       const disclosure = slot.closest("details");
       const mountEditor = () => {
         if (!disclosure.open) return;
@@ -534,6 +521,8 @@
       };
       disclosure.addEventListener("toggle", mountEditor);
     }
+  }
+  if (noteTemplate) {
     if (cloud) document.addEventListener("architect:steel-state", (event) => {
       for (const read of noteReaders.values()) read(event.detail.reason === "logout");
     });
@@ -546,12 +535,7 @@
     });
   }
 
-  for (const choice of answerChoices) {
-    choice.addEventListener("click", () => openAnswerForChoice(choice.closest(".principle-card"), choice.dataset.answerChoice));
-    // Native buttons synthesize click for Enter/Space. A keydown handler double-counts.
-  }
-
-  for (const card of cards) {
+  function bindCard(card) {
     card.querySelector("[data-answer-skip]")?.addEventListener("click", () => openAnswerForChoice(card, historyAPI?.UNKNOWN_CHOICE));
     const copy = card.querySelector("[data-prompt-copy]");
     if (copy) {
@@ -620,7 +604,7 @@
 
   const filterSelects = { coverage, priority, progress, source: sourceKind, review: reviewFilter };
   const readFilters = () => {
-    const filters = { q: search.value, type: activeType, favorite: favoriteFilter?.checked ? "1" : "" };
+    const filters = { q: search.value, type: activeType };
     for (const [key, select] of Object.entries(filterSelects)) filters[key] = select?.value;
     return Object.fromEntries(Object.entries(filters).filter(([key, value]) => value && (key === "q" || value !== "all")));
   };
@@ -640,7 +624,6 @@
       select.value = value;
       if (!select.value) select.value = "all";
     }
-    if (favoriteFilter) favoriteFilter.checked = filters.favorite === "1";
     setType(filters.type);
   };
   const applyFilters = ({ preserveAnswers = false, scope = catalogScope } = {}) => {
@@ -675,7 +658,6 @@
         matchesSourceKind &&
         matchesCoverage &&
         (activePriority === "all" || activePriority.includes(card.dataset.learningPriority)) &&
-        (!favoriteFilter?.checked || favorites.get(card.dataset.studyId) === true) &&
         (!reviewFilter || reviewFilter.value === "all" ||
           (summaries.has(card) && historyAPI.matchesFilter(summaries.get(card), reviewFilter.value)));
       card.hidden = !visible;
@@ -705,7 +687,7 @@
       label.textContent = shown === total ? `${total}件` : `${shown} / 全${total}件`;
     }
     updatePrintPositions();
-    visibleCount.textContent = String(count);
+    if (visibleCount) visibleCount.textContent = String(count);
     empty.hidden = count !== 0;
     syncBulkAnswerButton();
   };
@@ -723,17 +705,13 @@
   // The print stylesheet includes questions only, never the answer content.
   window.addEventListener("beforeprint", updatePrintPositions);
 
-  for (const link of principleLinks) {
-    link.addEventListener("click", closeAnswers);
-  }
-
-  search.addEventListener("input", (event) => { if (!event.isComposing) changeFilters("search"); });
-  search.addEventListener("compositionend", () => changeFilters("search"));
-  search.addEventListener("blur", () => publish("architect:search-commit", null));
-  search.addEventListener("keydown", (event) => {
+  search?.addEventListener("input", (event) => { if (!event.isComposing) changeFilters("search"); });
+  search?.addEventListener("compositionend", () => changeFilters("search"));
+  search?.addEventListener("blur", () => publish("architect:search-commit", null));
+  search?.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.isComposing) publish("architect:search-commit", null);
   });
-  for (const control of [progress, sourceKind, coverage, priority, favoriteFilter]) {
+  for (const control of [progress, sourceKind, coverage, priority]) {
     control?.addEventListener("change", () => changeFilters("filter"));
   }
   reviewFilter?.addEventListener("change", () => { refreshHistory(); changeFilters("filter"); });
@@ -762,7 +740,6 @@
       attempts.clear();
       viewedDays.clear();
       if (reviewFilter) reviewFilter.value = "all";
-      if (favoriteFilter) favoriteFilter.checked = false;
       closeAnswers();
       for (const card of cards) {
         const panel = card.querySelector("[data-answer-history]");
@@ -775,14 +752,9 @@
     if (event?.detail.reason === "logout" && catalogProjection) applyFilters();
   }
 
-  if (cloud) {
-    document.addEventListener("architect:steel-state", refreshPrivateControls);
-    refreshPrivateControls();
-  }
-  else refreshFavorites();
-  for (const card of cards) {
+  function bindFavorite(card) {
     const button = card.querySelector("[data-favorite-toggle]");
-    if (!button || !card.dataset.studyId) continue;
+    if (!button || !card.dataset.studyId) return;
     button.addEventListener("click", () => {
       if (cloud && !cloud.signedIn) return;
       // Read before toggling so another tab's most recent value is respected.
@@ -791,18 +763,54 @@
       const selected = favorites.get(id) !== true;
       try {
         storage().setItem(FAVORITE_PREFIX + id, String(selected));
+        if (!cloud && selected) {
+          // Timestamps are optional on older device-only builds.
+          try { storage().setItem("architect-favorite-dates:v1:item:" + id, new Date().toISOString()); } catch {}
+        }
         favorites.set(id, selected);
         renderFavorite(card);
         reportFavorite(selected ? "お気に入りに追加しました。" : "お気に入りを解除しました。");
-        // An explicit removal may update a filtered catalogue, but never a study set.
-        if (catalogProjection && favoriteFilter?.checked) {
-          applyFilters({ preserveAnswers: true });
-          if (card.hidden) favoriteFilter.focus({ preventScroll: true });
-        }
+        updateFavoriteCount();
+        publish("architect:favorite", { id, selected });
       } catch {
         reportFavorite("お気に入りを保存できませんでした。ブラウザの保存設定を確認してください。", true);
       }
     });
+  }
+
+  // Both chapter pages and the favorites list bind the same card controls.
+  function registerCards(scope) {
+    const added = [...scope.querySelectorAll(".principle-card")];
+    cards.push(...added);
+    for (const choice of scope.querySelectorAll("[data-answer-choice]")) {
+      const card = choice.closest(".principle-card");
+      if (!choicesByCard.has(card)) choicesByCard.set(card, []);
+      choicesByCard.get(card).push(choice);
+      choice.addEventListener("click", () => openAnswerForChoice(card, choice.dataset.answerChoice));
+    }
+    for (const disclosure of scope.querySelectorAll("[data-answer-disclosure]")) {
+      disclosures.push(disclosure);
+      setAnswerOpen(disclosure, false);
+      bindDisclosure(disclosure);
+    }
+    bindNotes(scope);
+    for (const card of added) {
+      bindCard(card);
+      bindFavorite(card);
+    }
+    for (const link of scope.querySelectorAll("[data-principle-link]")) {
+      link.addEventListener("click", closeAnswers);
+    }
+  }
+
+  registerCards(root);
+  updateBulkAnswerButton(false);
+  if (cloud) {
+    document.addEventListener("architect:steel-state", refreshPrivateControls);
+    refreshPrivateControls();
+  } else {
+    refreshHistory();
+    refreshFavorites();
   }
 
   for (const button of typeButtons) {
@@ -812,7 +820,7 @@
     });
   }
 
-  reset.addEventListener("click", () => {
+  reset?.addEventListener("click", () => {
     restoreFilters();
     changeFilters("reset");
     search.focus();
@@ -820,6 +828,12 @@
 
   globalThis.ArchitectCatalog = {
     cards, root, closeAnswers, refreshHistory, applyFilters, setVisibleAnswers, readFilters, restoreFilters,
+    addCards(fragment) {
+      registerCards(fragment);
+      publish("architect:cards", fragment);
+      root.append(fragment);
+      refreshFavorites();
+    },
     readEvents() {
       if (!historyStore) throw new Error("回答履歴を利用できません。保存設定を確認してください。");
       return historyStore.read();

@@ -10,7 +10,11 @@ const TAB_NAMES = Object.keys(CATALOG_HEADERS) as (keyof CatalogRows)[];
 const MAX_SHEET_BYTES = 8 * 1024 * 1024;
 const JOURNAL_PAGE_ROWS = 2000;
 type SheetCell = string | number | boolean;
-export type Report = { id: number; title: string; rows: SheetCell[][] };
+export type Report = {
+  id: number; title: string; rows: SheetCell[][];
+  columnWidths?: number[];
+  linkColumn?: number;
+};
 const quotedTab = (title: string) => `'${title.replaceAll("'", "''")}'`;
 
 export class SheetsError extends Error {
@@ -214,7 +218,7 @@ export function createSheetsClient(fetcher: typeof fetch) {
       const spreadsheet = `${SHEETS_URL}/${encodeURIComponent(sheetId)}`;
       const tabs = await sheetProperties(accountJson, spreadsheet);
       const requests: unknown[] = [];
-      for (const { id, title, rows } of reports) {
+      for (const { id, title, rows, columnWidths, linkColumn } of reports) {
         const existing = tabs.find(tab => tab.sheetId === id || tab.title === title);
         if (existing && (existing.title !== title || existing.sheetId !== id)) throw new SheetsError(502);
         if (!existing) {
@@ -231,18 +235,32 @@ export function createSheetsClient(fetcher: typeof fetch) {
         // The open-ended range also clears rows no longer in the report.
         requests.push({ updateCells: {
           range: { sheetId: id, startColumnIndex: 0, endColumnIndex: rows[0].length },
-          fields: "userEnteredValue",
-          rows: rows.map(row => ({ values: row.map(cell => ({
+          fields: linkColumn === undefined ? "userEnteredValue" : "userEnteredValue,userEnteredFormat.textFormat.link",
+          rows: rows.map((row, i) => ({ values: row.map((cell, j) => ({
             userEnteredValue: typeof cell === "number" ? { numberValue: cell } : { stringValue: String(cell) },
+            ...(i > 0 && j === linkColumn ? { userEnteredFormat: { textFormat: { link: { uri: cell } } } } : {}),
           })) })),
         } });
         if (!existing) {
           requests.push({ repeatCell: { range: { sheetId: id, endRowIndex: 1 },
             cell: { userEnteredFormat: { textFormat: { bold: true }, backgroundColor: { red: 0.85, green: 0.91, blue: 0.95 } } },
             fields: "userEnteredFormat(textFormat,backgroundColor)" } });
-          requests.push({ autoResizeDimensions: { dimensions: {
-            sheetId: id, dimension: "COLUMNS", startIndex: 0, endIndex: rows[0].length,
-          } } });
+          if (columnWidths) {
+            // Bound long prompts and notes on creation. Keep later manual width adjustments.
+            columnWidths.forEach((pixelSize, index) => requests.push({ updateDimensionProperties: {
+              range: { sheetId: id, dimension: "COLUMNS", startIndex: index, endIndex: index + 1 },
+              properties: { pixelSize }, fields: "pixelSize",
+            } }));
+            requests.push({ repeatCell: {
+              range: { sheetId: id, startRowIndex: 1, endColumnIndex: columnWidths.length },
+              cell: { userEnteredFormat: { wrapStrategy: "WRAP", verticalAlignment: "TOP" } },
+              fields: "userEnteredFormat(wrapStrategy,verticalAlignment)",
+            } });
+          } else {
+            requests.push({ autoResizeDimensions: { dimensions: {
+              sheetId: id, dimension: "COLUMNS", startIndex: 0, endIndex: rows[0].length,
+            } } });
+          }
         }
       }
       await call(accountJson, new URL(spreadsheet + ":batchUpdate"), {

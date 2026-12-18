@@ -7,7 +7,7 @@ import { googleMock } from "./mock-google.mjs";
 const origin = "https://fixture.invalid";
 const questions = ["steel", "rc"].map((chapter, index) => ({
   chapter, title: ["鉄骨構造", "RC造"][index], section: "beam", sectionTitle: "梁",
-  itemId: index ? "structure.rc.beam" : "S-K6-BEAM", revision: "v1", number: "Q00" + (index + 1), anchor: "structure." + chapter + ".beam",
+  prompt: `問題${index}`, itemId: index ? "structure.rc.beam" : "S-K6-BEAM", revision: "v1", number: "Q00" + (index + 1), anchor: "structure." + chapter + ".beam",
 }));
 function attempt(id, day, choice, item = questions[0], independent = true) {
   const at = day + "T03:00:00.000Z";
@@ -65,7 +65,7 @@ test("sync refreshes only managed sheets, excludes other owners, and replaces pr
   const { google, sync } = await setup();
   await sync(wrong, skip);
   const rows = title => [...google.reports.values()].find(tab => tab.properties.title === title).rows;
-  assert.equal(google.reports.size, 3);
+  assert.equal(google.reports.size, 4);
   assert.equal(rows("問題別成績")[1][3], "苦手");
   const other = [...google.steel[1]];
   other[0] = "a-different-owner";
@@ -96,7 +96,7 @@ test("a colliding user tab blocks the report batch without blocking or repeating
   assert.deepEqual(google.reports.get(17).rows, [["preserve"]]);
   google.reports.delete(17);
   await sync(wrong);
-  assert.equal(google.reports.size, 3);
+  assert.equal(google.reports.size, 4);
   assert.equal(google.steel.length, 2);
 });
 
@@ -120,4 +120,48 @@ test("a slow sheet update rechecks the journal and catches up with another devic
   const sheets = { replaceReports: async (_account, _sheet, tabs) => saved.push(tabs[0].rows[1][3]) };
   await refreshReports(env, origin, sheets, [wrong], async () => [wrong, skip]);
   assert.deepEqual(saved, ["要復習", "苦手"]);
+});
+
+const edit = (id, index, value, at, parents = [], kind = "favorite") => ({
+  key: `architect-steel-${kind}s:v1:item:${questions[index].itemId}`,
+  id, value, at: "2026-10-20T" + at + ".000Z", parents,
+});
+
+test("favorites project the active registrations newest first with current notes, JST and chapter links", async () => {
+  const { google, sync } = await setup();
+  const tab = () => google.reports.get(152400004);
+  const first = edit("f1", 0, "true", "15:01:00");
+  const second = edit("f2", 1, "true", "15:02:00");
+  const note = edit("n1", 0, "=メモ\n2行目", "15:03:00", [], "note");
+  await sync(first, second, note);
+  assert.equal(tab().properties.title, "お気に入り");
+  assert.equal(tab().widths.length, 7);
+  tab().widths[4] = 500;
+  assert.deepEqual(tab().rows, [
+    ["登録日時", "チャプター", "問題番号", "小項目", "問題文", "理解メモ", "問題リンク"],
+    ["2026-10-21 00:02:00", "RC造", "Q002", "梁", "問題1", "", origin + "/chapters/rc/#structure.rc.beam"],
+    ["2026-10-21 00:01:00", "鉄骨構造", "Q001", "梁", "問題0", "=メモ\n2行目", origin + "/chapters/steel/#structure.steel.beam"],
+  ]);
+  // A newer edit can have an earlier clock time. Only the causal head counts.
+  await sync(edit("off", 0, "false", "15:00:00", ["f1"]));
+  assert.equal(tab().rows.length, 2);
+  assert.equal(tab().widths[4], 500);
+  await sync(edit("on", 0, "true", "15:04:00", ["off"]));
+  assert.equal(tab().rows[1][2], "Q001");
+  assert.equal(tab().rows[1][5], note.value);
+  await sync(edit("n2", 0, null, "15:05:00", ["n1"], "note"));
+  assert.equal(tab().rows[1][5], "");
+  await sync(edit("off2", 0, "false", "15:06:00", ["on"]), edit("off3", 1, "false", "15:07:00", ["f2"]));
+  assert.equal(tab().rows.length, 1);
+});
+
+test("a write racing another edit of the same note or star catches up by operation ID", async () => {
+  const saved = [];
+  const env = { ASSETS: { fetch: async () => Response.json(questions) } };
+  const sheets = { replaceReports: async (_account, _sheet, tabs) => saved.push(tabs[3].rows[1]?.[5]) };
+  const ops = [edit("a", 0, "true", "00:00:01"), edit("n", 0, "メモ", "00:00:02", [], "note")];
+  const changed = [...ops, edit("n2", 0, "編集後", "00:00:03", ["n"], "note")];
+  const removed = [...changed, edit("b", 0, "false", "00:00:04", ["a"])];
+  await refreshReports(env, origin, sheets, ops, async () => saved.length === 1 ? changed : removed);
+  assert.deepEqual(saved, ["メモ", "編集後", undefined]);
 });

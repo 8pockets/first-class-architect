@@ -145,6 +145,7 @@ const store = createSteelStore({
 
 globalThis.ArchitectSteel = {
   storage: store.storage, day: jstDay, offset: JST_OFFSET, tierKey: tierKey(chapter),
+  get favoriteDates() { return store.favoriteDates; },
   get signedIn() { return store.signedIn; },
   get hasSessionConflict() { return store.conflicts.has(sessionKey); },
   parents: store.parents,
@@ -238,6 +239,7 @@ window.addEventListener("pageshow", (event) => {
 });
 
 if ($("chapter-list")) await import("./chapter-home.js");
+else if ($("favorite-chapters")) await import("./favorite-page.js");
 else {
   await import("./catalog.js");
   await import("./study-navigation.js");
