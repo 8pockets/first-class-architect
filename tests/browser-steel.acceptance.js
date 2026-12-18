@@ -51,7 +51,8 @@ async (page) => {
   }
   async function login(p) {
     await p.getByRole("button", { name: "モックでログイン" }).click();
-    await p.getByText("Google ログイン済み", { exact: true }).waitFor();
+    await p.getByRole("button", { name: "ログアウト", exact: true }).waitFor();
+    check(await p.locator("#steel-account-status").textContent() === "", "Login left a redundant status label");
   }
   function activeCard(p, index) {
     return p.locator("#study-card-list > .principle-card").nth(index);
@@ -110,10 +111,10 @@ async (page) => {
     await login(pc);
     await pc.locator("#study-start").waitFor();
     check(await pc.locator("#study-session").isHidden(), "Header login unexpectedly started a set");
-    check(await pc.locator("#study-tier").inputValue() === "1", "Default wasn't core");
+    check(await pc.locator("#study-tier").inputValue() === "3", "A fresh account did not default to all tiers");
     check((await state()).length === 0, "Initial sheet wasn't empty");
     await pc.reload();
-    await pc.getByText("Google ログイン済み", { exact: true }).waitFor({ timeout: 5000 });
+    await pc.locator("#steel-logout").waitFor({ timeout: 5000 });
     check(await pc.locator("#steel-login").isHidden(), "A refresh asked for Google login again");
     check(!(await pc.evaluate(() => document.cookie)).includes("__Host-architect-session"), "JavaScript could read the session cookie");
     results.push("Googleログインを再読み込み後も維持・CookieはJavaScriptからアクセス不可");
@@ -149,6 +150,7 @@ async (page) => {
       check(response.ok(), "Could not seed the mock journal");
     }
     await refresh(pc);
+    check(await pc.locator("#study-tier").inputValue() === "3", "A legacy set replaced the new default");
     check(await pc.locator("#steel-transfer, .study-history-controls").count() === 0, "Management controls remain");
     const records = await state();
     check(records.length === 56, "Existing row count changed");
@@ -236,11 +238,11 @@ async (page) => {
 
     await pc.locator("#study-session-menu > summary").click();
     await pc.locator("#study-pause").click();
-    await pc.locator("#study-tier").selectOption("3");
+    await pc.locator("#study-tier").selectOption("2");
     await synced(pc);
     await phone.reload();
-    await phone.getByText("Google ログイン済み", { exact: true }).waitFor({ timeout: 5000 });
-    check(await phone.locator("#study-tier").inputValue() === "3", "Second device didn't restore the scope");
+    await phone.locator("#steel-logout").waitFor({ timeout: 5000 });
+    check(await phone.locator("#study-tier").inputValue() === "2", "Second device didn't restore the scope");
     await phone.waitForURL(savedSetUrl);
     await waitProgress(phone, 3);
 
@@ -317,6 +319,10 @@ async (page) => {
     await phone.locator("#study-start").click();
     await waitProgress(phone, 0);
     const selectedIds = () => studyCards.evaluateAll((cards) => cards.map((card) => card.dataset.studyId));
+    const daily = phone.locator("#study-session-daily");
+    const nextSet = phone.locator("#study-next-set");
+    await daily.getByText("今日 残り22問", { exact: true }).waitFor();
+    check(await nextSet.isHidden(), "Next set appeared before completing the current one");
     check(await phone.locator("#study-session-mix").textContent() === "復習10問・新規0問", "Incorrect review mix");
     check(JSON.stringify(await selectedIds()) === JSON.stringify(expectedOrder.slice(0, 10)),
       "A mixed set with twelve due reviews did not select the first ten in priority order");
@@ -324,15 +330,31 @@ async (page) => {
       "The mixed set used a slot for a new card while twelve reviews were due");
     for (let index = 0; index < 10; index++) await answer(phone, index);
     await phone.locator("#study-session-progress").getByText("終了 10/10", { exact: true }).waitFor();
+    check(await daily.textContent() === "今日 残り12問", "Ten reviews reduced the new-question allowance");
+    await phone.clock.setFixedTime(new Date(studyDate.getTime() + 1000));
+    await phone.getByRole("button", { name: "次の10問へ" }).click();
+    await waitProgress(phone, 0);
+    const second = await selectedIds();
+    check(JSON.stringify(second.slice(0, 2)) === JSON.stringify(expectedOrder.slice(10)), "Remaining reviews did not come first");
+    check(await phone.locator("#study-session-mix").textContent() === "復習2問・新規8問", "Incorrect second mix");
+    for (let index = 0; index < 9; index++) await answer(phone, index);
+    await activeCard(phone, 9).locator("[data-answer-skip]").click();
+    await nextSet.getByText("次の2問へ", { exact: true }).waitFor();
+    check(await activeCard(phone, 9).locator("[data-answer-disclosure]").evaluate(el => el.open),
+      "The final skipped explanation was lost");
+    await phone.clock.setFixedTime(new Date(studyDate.getTime() + 2000));
+    await nextSet.click();
+    await phone.locator("#study-session-progress").getByText("0 / 2問", { exact: true }).waitFor();
+    const last = await selectedIds();
+    check(last.length === 2 && new Set([...expectedOrder, ...second.slice(2), ...last]).size === 22,
+      "The short final batch was padded or repeated cards");
+    await answer(phone, 0);
+    await answer(phone, 1);
+    await daily.getByText("今日の22問 完了", { exact: true }).waitFor();
+    await nextSet.getByText("追加で10問解く", { exact: true }).waitFor();
     await pauseSet(phone);
-    await phone.locator("#study-start").click();
-    await phone.getByText(/今日の10問で出せる問題はありません/).waitFor();
-    check(await phone.locator("#study-session").isHidden(), "A second daily set exceeded ten cards");
-    await phone.locator("#study-review").click();
-    await phone.getByText("2問を1ページにまとめました。", { exact: false }).waitFor({ state: "attached" });
-    check(JSON.stringify(await selectedIds()) === JSON.stringify(expectedOrder.slice(10)), "Extra review did not offer the two remaining due cards");
-    check(await phone.locator("#study-card-list .study-set-position").filter({ hasText: "新規" }).count() === 0, "Review included fresh cards");
-    results.push("FSRSの想起確率順で復習10問・閲覧済みを除外・日次10問の後に残り2問を追加復習");
+    check(await phone.locator("#study-remaining").textContent() === "完了", "Daily completion was lost on returning home");
+    results.push("期限到来の復習12問と新規10問を10・10・2問で完了し、追加は任意");
 
     check(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Mobile viewport overflowed");
     check(await guest.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "320px viewport overflowed");

@@ -71,7 +71,7 @@ function describeValue(key, value) {
   const kind = recordKind(key);
   if (kind === "session") {
     const set = JSON.parse(value);
-    return `${set.day} · ${set.mode === "review" ? "今日の復習" : "今日の10問"} · ${set.done.length}/${set.items.length}問 · ${set.items.map(({ itemId }) => itemId).join("、")}`;
+    return `${set.day} · 今日の学習 · ${set.done.length}/${set.items.length}問 · ${set.items.map(({ itemId }) => itemId).join("、")}`;
   }
   if (kind === "favorite") return value === "true" ? "登録" : "解除";
   return value || "メモなし";
@@ -145,6 +145,7 @@ const store = createSteelStore({
 
 globalThis.ArchitectSteel = {
   storage: store.storage, day: jstDay, offset: JST_OFFSET, tierKey: tierKey(chapter),
+  savedTier: (id) => store.storage.getItem(tierKey(id)),
   get favoriteDates() { return store.favoriteDates; },
   get signedIn() { return store.signedIn; },
   get hasSessionConflict() { return store.conflicts.has(sessionKey); },
@@ -189,7 +190,7 @@ async function connect(credential, attempt = 0) {
     const data = await request("steel/state", { signal });
     if (auth !== session) return;
     store.connect(data, session.controller.signal);
-    accountStatus.textContent = "Google ログイン済み";
+    accountStatus.textContent = "";
     const action = afterLogin;
     afterLogin = undefined;
     if (action) await globalThis.ArchitectSteel.start(action, { justConnected: true });

@@ -6,6 +6,7 @@
   const CHAPTER_SESSION_PREFIX = "architect-structure-study-session:v1:";
   const CHAPTER_ID = /^[a-z][a-z0-9-]{0,39}$/;
   const MAX_ITEMS = 10;
+  const DAILY_NEW = 10;
   const MODES = ["mixed", "review"];
   const validToken = (value) => typeof value === "string" && /^[a-zA-Z0-9._:-]{1,200}$/.test(value);
   const validLabel = (value) => typeof value === "string" && value.length > 0 && value.length <= 200;
@@ -81,13 +82,20 @@
     const related = events.get(item.itemId) ?? [];
     const summary = historyApi().summarize(related, item.itemId, item.revision, day);
     const exposedToday = related.some((event) => event.revision === item.revision && event.day === day);
-    const todayAnswers = related.filter((event) => event.type === "answer" && event.day === day);
+    const completedToday = summary.answers.some((answer) => answer.day === day);
+    // An answer reschedules its card. Rebuild the earlier deadline to distinguish
+    // today's reviews from early practice, including after a reload or sync.
+    const deadline = completedToday && summary.answers[0].day < day
+      ? historyApi().summarize(related.filter(event => event.day < day), item.itemId, item.revision, day).nextReviewDay
+      : summary.nextReviewDay;
+    const dueAtStart = deadline !== null && deadline <= day;
     return {
       ...summary,
       exposedToday,
-      due: summary.nextReviewDay !== null && summary.nextReviewDay <= day && !exposedToday,
-      completedToday: todayAnswers.length > 0,
-      answeredToday: todayAnswers.some((event) => event.correct !== null),
+      dueAtStart,
+      due: dueAtStart && !exposedToday,
+      completedToday,
+      answeredToday: related.some(event => event.type === "answer" && event.day === day && event.correct !== null),
     };
   }
 
@@ -150,36 +158,56 @@
     return result;
   }
 
-  function selectItems({ items, events, tier = 1, mode = "mixed", day = historyApi().localDay(new Date()) }) {
-    return selectFromStatuses(analyze(items, events, day), tier, mode, day);
-  }
-
-  function selectFromStatuses(statuses, tier, mode, day) {
-    checkSettings(tier, mode);
+  function dailyPlan(statuses, tier, day, session) {
+    checkSettings(tier, "mixed");
     statuses.sort((a, b) => a.item.order - b.item.order || a.item.inputIndex - b.item.inputIndex);
-    const completed = statuses.filter(({ status }) => status.completedToday).length;
-    const limit = mode === "review" ? MAX_ITEMS : MAX_ITEMS - completed;
-    if (limit <= 0) return [];
-    const eligible = statuses.filter(({ item, status }) => item.tier <= tier && !status.exposedToday);
-    const due = eligible.filter(({ status }) => status.due);
+    // A saved set stays answerable even if its explanations have been opened.
+    const pending = new Set(session && session.index < session.items.length
+      ? session.items.filter(({ itemId }) => !session.done.includes(itemId)).map(({ itemId }) => itemId) : []);
+    const due = [];
+    const pool = [];
+    let newDone = 0;
+    let reviewDone = 0;
+    for (const { item, status } of statuses) {
+      const reserved = pending.has(item.itemId);
+      if (item.tier <= tier || reserved) {
+        pool.push({ ...item, attempted: !status.unanswered, unavailable: status.exposedToday && !reserved });
+      }
+      if (status.completedToday) {
+        if (status.answers[0].day === day) newDone++;
+        else if (status.dueAtStart) reviewDone++;
+      } else if ((item.tier <= tier && status.due) || (reserved && status.dueAtStart)) {
+        due.push({ item, status });
+      }
+    }
     const ranked = due.filter(({ status }) => !status.awaitingFirst).sort((a, b) =>
       a.status.retrievability - b.status.retrievability || compareDue(a, b));
     const waiting = due.filter(({ status }) => status.awaitingFirst).sort(compareDue);
     // Reconstruct today's allocation even after reloading or switching devices.
-    const used = statuses.some(({ status }) => status.answers[0]?.day < day &&
-      (!status.latestIndependent || status.independentAnswers[0].day === day) &&
-      status.answers.some((answer) => answer.day === day));
+    const used = statuses.some(({ status }) => status.completedToday && status.answers[0].day < day &&
+      (!status.latestIndependent || status.independentAnswers[0].day === day));
     const reserveCount = used ? 0 : 1;
     const reviews = [...waiting.slice(0, reserveCount), ...ranked, ...waiting.slice(reserveCount)]
-      .slice(0, limit)
+      .slice(0, MAX_ITEMS)
       .map(({ item }) => ({ itemId: item.itemId, revision: item.revision, kind: "review" }));
-    if (mode === "review" || reviews.length === limit) return reviews;
-    const pool = statuses.filter(({ item }) => item.tier <= tier).map(({ item, status }) => ({
-      ...item, attempted: !status.unanswered, unavailable: status.exposedToday,
-    }));
-    const fresh = newQuestionOrder(pool, limit - reviews.length)
+    const fresh = newQuestionOrder(pool, Math.max(DAILY_NEW, MAX_ITEMS))
       .map(({ itemId, revision }) => ({ itemId, revision, kind: "new" }));
-    return [...reviews, ...fresh];
+    const newLeft = Math.min(fresh.length, Math.max(0, DAILY_NEW - newDone));
+    const remaining = due.length + newLeft;
+    const reviewTotal = reviewDone + due.length;
+    const newTotal = Math.min(DAILY_NEW, newDone + newLeft);
+    return {
+      daily: { total: reviewTotal + newTotal, remaining, reviews: reviewTotal, fresh: newTotal,
+        extra: Math.max(0, newDone - DAILY_NEW) },
+      // Only offer an optional set after the last (possibly short) required set.
+      nextItems: remaining ? [...reviews, ...fresh.slice(0, newLeft)].slice(0, MAX_ITEMS) : fresh.slice(0, MAX_ITEMS),
+    };
+  }
+
+  function selectItems({ items, events, tier = 3, mode = "mixed", day = historyApi().localDay(new Date()) }) {
+    checkSettings(tier, mode);
+    const { nextItems } = dailyPlan(analyze(items, events, day), tier, day);
+    return mode === "review" ? nextItems.filter(({ kind }) => kind === "review") : nextItems;
   }
 
   function validateSelection(items) {
@@ -214,7 +242,7 @@
     return { ...state, items, done: [...state.done] };
   }
 
-  function createSession({ items, tier = 1, mode = "mixed", now = () => new Date(), day = historyApi().localDay }) {
+  function createSession({ items, tier = 3, mode = "mixed", now = () => new Date(), day = historyApi().localDay }) {
     const date = new Date(typeof now === "function" ? now() : now);
     if (!Number.isFinite(date.getTime())) throw new Error("学習セットの作成日時が不正です。");
     return validateSession({ version: 1, tier, mode, createdAt: date.toISOString(),
@@ -258,17 +286,20 @@
     return validateSession({ ...value, items: selected, done: [...done], index });
   }
 
-  function summarizeProgress({ items, events, tier, day = historyApi().localDay(new Date()) }) {
+  function summarizeProgress({ items, events, tier, session, day = historyApi().localDay(new Date()) }) {
     const entries = analyze(items, events, day);
-    const emptyCounts = () => ({ total: 0, unanswered: 0, review: 0, priority: 0,
+    const emptyCounts = () => ({ total: 0, unanswered: 0, importantTotal: 0, importantStarted: 0, review: 0, priority: 0,
       tried: 0, improving: 0, recovered: 0, todayAnswered: 0, todayReview: 0 });
     const result = { ...emptyCounts(), byTier: { 1: emptyCounts(), 2: emptyCounts(), 3: emptyCounts() },
       bySection: Object.create(null) };
     for (const { item, status } of entries) {
+      const important = item.learningPriority === "S" || item.learningPriority === "A";
       if (!result.bySection[item.section]) result.bySection[item.section] = { ...emptyCounts(), group: item.group };
       for (const counts of [result, result.byTier[item.tier], result.bySection[item.section]]) {
         counts.total += 1;
         counts.unanswered += Number(status.unanswered);
+        counts.importantTotal += Number(important);
+        counts.importantStarted += Number(important && !status.unanswered);
         counts.tried += Number(!!status.latestIndependent);
         counts.improving += Number(status.improving);
         counts.recovered += Number(status.recovered);
@@ -278,8 +309,24 @@
         counts.todayReview += Number(status.due);
       }
     }
-    if (tier !== undefined) result.nextItems = selectFromStatuses(entries, tier, "mixed", day);
+    if (tier !== undefined) Object.assign(result, dailyPlan(entries, tier, day, session));
     return result;
+  }
+
+  function renderProgress(container, counts) {
+    container.hidden = !counts;
+    if (!counts) return;
+    function update(row, started, total) {
+      row.hidden = total === 0;
+      if (!total) return;
+      row.querySelector("strong").textContent = started;
+      row.querySelector("[data-total]").textContent = total;
+      const bar = row.querySelector("progress");
+      bar.max = total;
+      bar.value = started;
+    }
+    update(container.querySelector("[data-all]"), counts.total - counts.unanswered, counts.total);
+    update(container.querySelector("[data-important]"), counts.importantStarted, counts.importantTotal);
   }
 
   function createStore({ storage, chapter = "steel" }) {
@@ -308,7 +355,7 @@
 
   const api = Object.freeze({ STORAGE_KEY, MAX_ITEMS, newQuestionOrder, selectItems, createSession, validateSession,
     sessionIdentity, sessionKey, sessionChapter, validateChapterSession, setIndex, markDone, reconcileSession,
-    analyze, summarizeProgress, createStore });
+    analyze, summarizeProgress, renderProgress, createStore });
   scope.ArchitectStudySession = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(globalThis);
