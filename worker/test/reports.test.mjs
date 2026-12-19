@@ -23,7 +23,7 @@ const right = attempt("third", "2026-10-03", "A");
 const recovered = attempt("fourth", "2026-10-04", "A");
 
 test("reports separate chapter summaries from numeric detail, and retain assisted practice", async () => {
-  const [performance, groups, plan] = await reviewReports(questions, [
+  const [performance, groups, plan, mastery] = await reviewReports(questions, [
     wrong, wrong, skip, right, attempt("same", "2026-10-03", "B", questions[0], false),
     attempt("old", "2026-09-01", "A", { ...questions[0], revision: "old" }),
     attempt("assisted", "2026-10-01", "A", questions[1], false),
@@ -32,12 +32,16 @@ test("reports separate chapter summaries from numeric detail, and retain assiste
   assert.equal(performance.rows[2][3], "独力で未挑戦");
   const question = { text: "Q002", uri: origin + "/chapters/rc/#structure.rc.beam" };
   assert.deepEqual(performance.rows[2][0], question);
-  for (const report of [performance, groups, plan]) {
+  for (const report of [performance, groups, plan, mastery]) {
     assert.equal(report.timestamp, "2026-10-05 00:01:00");
     assert.ok(report.rows.every(row => row.length === report.columnWidths.length && !row.includes(report.timestamp)));
   }
-  assert.deepEqual(performance.rows[0].slice(11), ["学習ID", "問題の版"]);
-  assert.deepEqual(performance.rows[2].slice(11), [questions[1].itemId, questions[1].revision]);
+  assert.deepEqual(performance.rows[0].slice(11), ["学習ID", "問題の版", "習熟度レベル", "習熟度名"]);
+  assert.deepEqual(performance.rows[2].slice(11), [questions[1].itemId, questions[1].revision, 0, "未判定"]);
+  assert.deepEqual(plan.rows[1].slice(-2), [0, "未判定"]);
+  assert.deepEqual(plan.rows[2].slice(-2), performance.rows[1].slice(-2));
+  assert.deepEqual(mastery.rows[3], ["RC造", 1, 0, "", 1, 0, 0, 0, 0, 0]);
+  assert.deepEqual(mastery.rows[1].slice(0, 5), ["全章", 2, 1, performance.rows[1][13], 1]);
   assert.equal(groups.detailHeader, 3);
   assert.deepEqual(groups.rows.slice(1, 3).map(row => row.slice(0, 6)), [
     ["鉄骨構造", "章全体", "1問", "1問", "1問", "0問"], ["RC造", "章全体", "0問", "0問", "0問", "0問"],
@@ -50,6 +54,19 @@ test("reports separate chapter summaries from numeric detail, and retain assiste
   assert.deepEqual(totals, [1, 1, 1, 0]);
   assert.deepEqual(plan.rows[1].slice(0, 8), ["2026-10-02", "RC造", "梁", question, "独力で未挑戦", "", "", ""]);
   assert.equal(typeof plan.rows[2][5], "number");
+});
+
+test("mastery weights individual questions equally across chapters and excludes unmeasured items", async () => {
+  const extra = { ...questions[0], itemId: "S-K6-EXTRA" };
+  const unseen = { ...questions[1], itemId: "structure.rc.unseen" };
+  const [, , , mastery] = await reviewReports([...questions, extra, unseen], [
+    wrong, attempt("other", "2026-10-01", "unknown", extra), attempt("rc", "2026-10-01", "A", questions[1]),
+  ], new Date("2026-10-02T03:00:00Z"), origin);
+  assert.deepEqual(mastery.rows.slice(1), [
+    ["全章", 4, 3, 1.3, 1, 2, 1, 0, 0, 0],
+    ["鉄骨構造", 2, 2, 1, 0, 2, 0, 0, 0, 0],
+    ["RC造", 2, 1, 2, 1, 0, 1, 0, 0, 0],
+  ]);
 });
 
 async function setup(options) {
@@ -78,7 +95,7 @@ test("sync refreshes only managed sheets, excludes other owners, and replaces pr
   const { google, sync } = await setup();
   await sync(wrong, skip);
   const rows = title => [...google.reports.values()].find(tab => tab.properties.title === title).rows;
-  assert.equal(google.reports.size, 4);
+  assert.equal(google.reports.size, 5);
   assert.equal(rows("問題別成績")[2][3], "苦手");
   const other = [...google.steel[1]];
   other[0] = "a-different-owner";
@@ -120,8 +137,12 @@ test("rating edits refresh the study reports without adding trials or replacing 
   assert.deepEqual(row("問題別成績").slice(3, 11), ["苦手", 3, 1, 1, 1, 0, "2026-10-03", "正解"]);
   assert.equal(row("苦手分野")[4], "0問");
   const guessed = row("復習予定")[6];
+  assert.deepEqual(row("問題別成績").slice(-2), [1, "学習開始"]);
+  assert.deepEqual(row("習熟度").slice(0, 6), ["全章", 2, 1, 1, 1, 1]);
   await sync(editRating(2, 4));
   assert.ok(row("復習予定")[6] > guessed);
+  assert.deepEqual(row("復習予定").slice(-2), row("問題別成績").slice(-2));
+  assert.equal(row("習熟度")[3], row("問題別成績")[13]);
   assert.equal(row("問題別成績")[3], "改善中");
   assert.equal(row("苦手分野")[4], "1問");
   assert.deepEqual(google.reportBatches.slice(1), [study, study]);
@@ -139,11 +160,11 @@ test("a colliding user tab blocks the report batch without blocking or repeating
   assert.deepEqual(google.reports.get(17).rows, [["preserve"]]);
   google.reports.delete(17);
   await sync(wrong);
-  assert.equal(google.reports.size, 4);
+  assert.equal(google.reports.size, 5);
   assert.equal(google.steel.length, 2);
 });
 
-test("answers across journal pages contribute once to FSRS and all three reports", async () => {
+test("answers across journal pages contribute once to FSRS and study reports", async () => {
   const { google, sync } = await setup();
   await sync(wrong, skip);
   const second = google.steel.pop();
@@ -170,7 +191,7 @@ const edit = (id, index, value, at, parents = [], kind = "favorite") => ({
   id, value, at: "2026-10-20T" + at + ".000Z", parents,
 });
 
-const study = [152400001, 152400002, 152400003];
+const study = [152400001, 152400002, 152400003, 152400005];
 const favorites = 152400004;
 const tier = { id: "tier", key: "architect-steel-tier:v1", at: wrong.at, parents: [], value: "2" };
 const progress = { id: "set", key: "architect-steel-study-session:v1", at: wrong.at, parents: [],
@@ -221,26 +242,48 @@ test("old report layouts upgrade once, including unchanged tabs, with links only
     const header = id === favorites ? 0 : 1;
     assert.equal(tab.properties.gridProperties.frozenRowCount, header + 1);
     assert.equal(tab.properties.gridProperties.rowCount, tab.rows.length);
-    assert.equal(tab.clearWidth, [15, 7, 10, 7][i]);
-    assert.equal(tab.rows[header].length, [13, 6, 8, 6][i]);
+    assert.equal(tab.clearWidth, [15, 7, 10, 10, 7][i]);
+    assert.equal(tab.rows[header].length, [15, 6, 10, 10, 6][i]);
     assert.ok(!tab.rows.flat().some(cell => String(cell).includes("https://") || cell === "問題リンク"));
     if (header) {
       assert.equal(tab.rows[0][0], "最終集計日時（JST）");
       assert.equal(tab.rows.flat().filter(cell => cell === tab.rows[0][1]).length, 1);
     }
     const column = tab.rows[header].indexOf("問題番号");
-    assert.equal(column, [0, -1, 3, 2][i]);
+    assert.equal(column, [0, -1, 3, -1, 2][i]);
     assert.equal(tab.links.flat().filter(Boolean).length, column < 0 ? 0 : tab.rows.length - header - 1);
     if (column >= 0) assert.equal(tab.links[header + 1][column], origin + "/chapters/steel/#structure.steel.beam");
-    assert.match(tab.developerMetadata[0].metadataValue, /^v2:/);
+    assert.match(tab.developerMetadata[0].metadataValue, /^v3:/);
     tab.widths[0] = 211;
   }
   await sync(progress);
   assert.equal(google.reportBatches.length, 2);
   await sync(skip, edit("off", 0, "false", "10:00:01", ["star"]));
-  assert.deepEqual(tabs.map(id => google.reports.get(id).clearWidth), [13, 6, 8, 6]);
+  assert.deepEqual(tabs.map(id => google.reports.get(id).clearWidth), [15, 6, 10, 10, 6]);
   assert.ok(tabs.every(id => google.reports.get(id).widths[0] === 211));
   assert.equal(google.reports.get(favorites).links.flat().filter(Boolean).length, 0);
+});
+
+test("upgrading v2 inserts level fields once and preserves adjacent manual cells", async () => {
+  const { google, sync } = await setup();
+  await sync(wrong);
+  const widths = [[study[0], 13], [study[2], 8]];
+  for (const [id, width] of widths) {
+    const tab = google.reports.get(id);
+    tab.developerMetadata[0].metadataValue = "v2:old";
+    tab.rows[2].splice(width, 2, "個人のメモ", "残す");
+    tab.widths[0] = 210;
+  }
+  google.reports.delete(study[3]);
+  await sync(tier);
+  await sync(skip);
+  for (const [id, width] of widths) {
+    const tab = google.reports.get(id);
+    assert.equal(tab.properties.gridProperties.columnCount, 28);
+    assert.deepEqual(tab.rows[2].slice(width), [1, "学習開始", "個人のメモ", "残す"]);
+    assert.equal(tab.widths[0], 210);
+  }
+  assert.equal(google.reports.get(study[3]).properties.title, "習熟度");
 });
 
 test("a failed batch retries on unrelated progress and a missing tab is rebuilt alone", async () => {
@@ -303,7 +346,7 @@ test("favorites project the active registrations newest first with current notes
 test("a write racing another edit of the same note or star catches up by operation ID", async () => {
   const saved = [];
   const env = { ASSETS: { fetch: async () => Response.json(questions) } };
-  const sheets = { replaceReports: async (_account, _sheet, build) => saved.push((await build())[3].rows[1]?.[5]) };
+  const sheets = { replaceReports: async (_account, _sheet, build) => saved.push((await build()).find(r => r.id === favorites).rows[1]?.[5]) };
   const ops = [edit("a", 0, "true", "00:00:01"), edit("n", 0, "メモ", "00:00:02", [], "note")];
   const changed = [...ops, edit("n2", 0, "編集後", "00:00:03", ["n"], "note")];
   const removed = [...changed, edit("b", 0, "false", "00:00:04", ["a"])];

@@ -20,6 +20,7 @@ const store = history.createStore({
 
 function render() {
   let counts;
+  const levels = history.masteryNames.map(() => 0);
   const byChapter = new Map();
   const favoriteCount = document.getElementById("favorite-count");
   favoriteCount.textContent = "";
@@ -37,6 +38,7 @@ function render() {
         const tier = Number((cloud ? cloud.savedTier(chapter) : session?.tier) ?? 3);
         const totals = engine.summarizeProgress({ items: questions, events: events.get(chapter), tier, session, day });
         byChapter.set(chapter, totals);
+        totals.levels.forEach((count, i) => { levels[i] += count; });
         for (const key of Object.keys(overall)) overall[key] += totals[key];
       }
       counts = overall;
@@ -47,10 +49,14 @@ function render() {
     }
   }
   engine.renderProgress(document.getElementById("overall-progress"), counts);
+  engine.renderMastery(document.getElementById("overall-mastery"), counts && levels, (link, level) => {
+    link.href = document.getElementById("mastery-list-link").href + "?levels=" + level;
+  });
   for (const link of links) {
     const totals = byChapter.get(link.dataset.chapterLink);
     link.querySelector("[data-chapter-count]").hidden = !!totals;
     link.querySelector("[data-chapter-progress]").hidden = !totals;
+    link.querySelector("[data-chapter-mastery]").textContent = totals ? engine.masteryCaption(totals.levels) : "";
     if (totals) {
       engine.renderProgress(link.querySelector(".progress-pair"), totals);
       const { remaining, total } = totals.daily;

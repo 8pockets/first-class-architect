@@ -120,9 +120,35 @@
   }
 
   const interval = (memory) => Math.max(1, Math.round(memory.stability));
+  // Use the same rounded stability as the card. Elapsed time affects recall and
+  // review priority, but never changes the level between independent answers.
+  const masteryNames = Object.freeze(["未判定", "学習開始", "定着し始め", "定着中", "定着", "長期定着"]);
+  function masteryLevel(memory) {
+    if (!memory) return 0;
+    const days = interval(memory);
+    return days >= 90 ? 5 : days >= 30 ? 4 : days >= 7 ? 3 : days >= 2 ? 2 : 1;
+  }
+
+  function masteryStats(counts) {
+    const total = counts.reduce((sum, n) => sum + n, 0);
+    const measured = total - counts[0];
+    const sum = counts.reduce((score, n, level) => score + n * level, 0);
+    return { total, measured, average: measured ? Math.round(sum * 10 / measured) / 10 : null };
+  }
+
   function ratingIntervals({ previousMemory, latestIndependent }) {
     if (!latestIndependent?.correct) return [];
     return ratings.map(rating => interval(updateMemory(previousMemory, latestIndependent.day, rating)));
+  }
+
+  // Group an already validated journal once for all cards in a list.
+  function groupByItem(events) {
+    const byItem = new Map();
+    for (const event of events) {
+      if (!byItem.has(event.itemId)) byItem.set(event.itemId, []);
+      byItem.get(event.itemId).push(event);
+    }
+    return byItem;
   }
 
   function summarize(events, itemId, revision, day = localDay(new Date())) {
@@ -183,6 +209,7 @@
     return {
       answers, oldAnswers, independentAnswers, ratingByAnswer, previousMemory, guesses,
       latest, latestIndependent, rateableAnswer,
+      level: masteryLevel(memory), previousLevel: masteryLevel(previousMemory),
       nextReviewDay, memory, retrievability: memory ? recall(memory, day) : null,
       unanswered: answers.length === 0,
       hasHistory: answers.length + oldAnswers.length > 0,
@@ -296,5 +323,6 @@
   }
 
   scope.ArchitectAnswerHistory = Object.freeze({ PREFIX, MAX_IMPORT_BYTES, UNKNOWN_CHOICE, GOOD, createStore, validateEvent,
+    masteryNames, masteryLevel, masteryStats, groupByItem,
     parseBackup, mergeEvents, summarize, ratingIntervals, matchesFilter, localDay, compareEvents: order });
 })(globalThis);

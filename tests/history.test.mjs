@@ -29,6 +29,42 @@ function boot({ storage = new MemoryStorage(), sessionId = "session1" } = {}) {
   };
 }
 
+test("mastery follows displayed stability, including day rounding and overdue answers", () => {
+  assert.equal(history.masteryLevel(null), 0);
+  for (const [stability, expected] of [[0.212, 1], [1.49, 1], [1.5, 2], [1.89, 2], [6.49, 2],
+    [6.5, 3], [29.49, 3], [29.5, 4], [89.49, 4], [89.5, 5], [36500, 5]]) {
+    assert.equal(history.masteryLevel({ stability }), expected);
+  }
+  const app = boot();
+  for (const [day, level] of [[1, 2], [3, 3], [14, 4], [60, 5]]) {
+    app.day(day);
+    app.answer("A");
+    assert.equal(app.summary().level, level);
+  }
+  assert.equal(history.summarize(app.store.read(), "structure.steel.test", "rev1", "2030-01-01").level, 5);
+  app.day(223);
+  app.answer("B");
+  assert.equal(app.summary().previousLevel, 5);
+  assert.equal(app.summary().level, 2);
+  assert.equal(app.summary("rev2").level, 0);
+});
+
+test("all four first ratings take full effect and practice never creates a level", () => {
+  const app = boot();
+  const answer = app.answer("A");
+  for (const [rating, expected] of [[4, 3], [1, 1], [2, 1], [3, 2]]) {
+    app.store.rate({ ...answer, answerId: answer.id, rating });
+    assert.equal(app.summary().level, expected);
+    assert.equal(app.summary().previousLevel, 0);
+  }
+  const practice = boot();
+  practice.store.view("structure.steel.test", "rev1");
+  practice.answer("A");
+  assert.equal(practice.summary().level, 0);
+  assert.deepEqual(clean(history.masteryStats([180, 0, 0, 0, 0, 0])), { total: 180, measured: 0, average: null });
+  assert.deepEqual(clean(history.masteryStats([162, 0, 0, 0, 18, 0])), { total: 180, measured: 18, average: 4 });
+});
+
 test("first choice is immutable for its attempt and repeated clicks do not count", () => {
   const app = boot();
   const first = app.answer("B", "attempt1");

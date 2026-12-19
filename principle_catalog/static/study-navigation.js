@@ -3,7 +3,7 @@
 
   const PAGE_KEY = "architectStudyPage";
   const SESSION_VIEWS = ["study", "result", "skipped"];
-  const FILTER_KEYS = ["q", "type", "progress", "source", "coverage", "priority", "review"];
+  const FILTER_KEYS = ["q", "type", "progress", "source", "coverage", "priority", "review", "levels"];
 
   function readRoute(url) {
     const params = url.searchParams;

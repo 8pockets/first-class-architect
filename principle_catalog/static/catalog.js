@@ -11,6 +11,7 @@
   const coverage = document.querySelector("#coverage-filter");
   const priority = document.querySelector("#priority-filter");
   const reviewFilter = document.querySelector("#review-filter");
+  const levelFilter = document.getElementById("mastery-filter");
   const favoritePage = document.getElementById("favorite-chapters");
   const favoriteCount = document.getElementById("favorite-count");
   const favoriteStatus = document.querySelector("#favorite-status");
@@ -111,6 +112,19 @@
   const eventTime = (event) =>
     `${new Date(Date.parse(event.at) - event.offsetMinutes * 60000).toISOString().slice(0, 16).replace("T", " ")}（${cloud && event.offsetMinutes === cloud.offset ? "日本時間" : "回答時の現地日時"}）`;
   const answerLabel = (event) => event.correct === null ? "分からない" : event.correct ? "正解" : "不正解";
+  function renderResult(result, summary, answer) {
+    const { level, previousLevel, latestIndependent } = summary;
+    const changed = answer && answer.id === latestIndependent?.id && previousLevel !== level;
+    const grade = answer ? answerLabel(answer) + (answer.id === latestIndependent?.id ? "" : " · 同日の練習") + " " : "";
+    const label = (changed ? `Lv.${previousLevel} → ` : "") + `Lv.${level} ${historyAPI.masteryNames[level]}`;
+    if (result.textContent === grade + label) return;
+    const badge = document.createElement("span");
+    badge.className = "mastery-badge";
+    badge.dataset.level = String(level);
+    badge.textContent = label;
+    result.dataset.grade = !answer ? "" : answer.correct === null ? "unknown" : answer.correct ? "correct" : "incorrect";
+    result.replaceChildren(...(grade ? [grade, badge] : [badge]));
+  }
   const ratingTemplate = document.getElementById("recall-rating-controls");
   const ratingLabel = (rating) => ratingTemplate?.content.querySelector(`[data-rating="${rating}"] span:not(.rating-short)`)?.textContent;
   const stabilityLabel = ({ stability }) => stability < 1 ? "1日未満" : `約${Math.round(stability)}日`;
@@ -219,16 +233,7 @@
     if (retry) retry.hidden = !attempt?.answered;
     if (result || details) {
       const state = summary.statusLabel;
-      if (result) {
-        const labels = answer
-          ? [answerLabel(answer),
-            ...(!answer.independent ? ["同日の練習"] : []),
-            ...(summary.review || summary.recovered || summary.awaitingFirst ? [state] : [])]
-          : summary.latest?.correct === null ? ["分からない", ...(summary.review ? [state] : [])] : [state];
-        result.textContent = labels.join(" · ");
-        result.dataset.grade = !answer ? "" : answer.correct === null ? "unknown" : answer.correct ? "correct" : "incorrect";
-        result.dataset.reviewState = summary.priority ? "priority" : summary.review ? "review" : "none";
-      }
+      if (result) renderResult(result, summary, answer);
       const latest = summary.latest;
       const latestText = latest
         ? ` 最終回答：${eventTime(latest)}・${answerLabel(latest)}（${latest.independent ? "独力" : "同日の練習"}）。`
@@ -283,9 +288,9 @@
   const refreshHistory = () => {
     if (!historyStore) return false;
     try {
-      const events = historyStore.read();
+      const events = historyAPI.groupByItem(historyStore.read());
       resetStaleAttempts();
-      for (const card of cards) renderHistory(card, events);
+      for (const card of cards) renderHistory(card, events.get(card.dataset.studyId) ?? []);
       publish("architect:history", null);
       return true;
     } catch (error) { reportHistory(error.message, true); return false; }
@@ -736,8 +741,44 @@
   });
 
   const filterSelects = { coverage, priority, progress, source: sourceKind, review: reviewFilter };
+  const selectedLevels = new Set();
+  const levelButtons = [];
+  function setLevels(value = "") {
+    const incoming = value.split(",");
+    selectedLevels.clear();
+    for (const button of levelButtons) {
+      const level = button.dataset.level;
+      const active = incoming.includes(level);
+      if (active) selectedLevels.add(level);
+      button.setAttribute("aria-pressed", String(active));
+    }
+  }
+  if (levelFilter && historyAPI) {
+    levelFilter.hidden = false;
+    for (const [level, name] of historyAPI.masteryNames.entries()) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.level = String(level);
+      const number = document.createElement("strong");
+      number.textContent = `Lv.${level}`;
+      button.append(number, name);
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => {
+        const key = button.dataset.level;
+        if (!selectedLevels.delete(key)) selectedLevels.add(key);
+        button.setAttribute("aria-pressed", String(selectedLevels.has(key)));
+        changeFilters("filter");
+      });
+      levelButtons.push(button);
+      levelFilter.append(button);
+    }
+  }
+  const matchesStudyFilters = (summary, rank) =>
+    (!selectedLevels.size || (summary && selectedLevels.has(String(summary.level)))) &&
+    (!priority || priority.value === "all" || (rank && priority.value.includes(rank))) &&
+    (!reviewFilter || reviewFilter.value === "all" || (summary && historyAPI.matchesFilter(summary, reviewFilter.value)));
   const readFilters = () => {
-    const filters = { q: search.value, type: activeType };
+    const filters = { q: search?.value, type: activeType, levels: [...selectedLevels].sort().join(",") };
     for (const [key, select] of Object.entries(filterSelects)) filters[key] = select?.value;
     return Object.fromEntries(Object.entries(filters).filter(([key, value]) => value && (key === "q" || value !== "all")));
   };
@@ -750,7 +791,8 @@
     }
   };
   const restoreFilters = (filters = {}) => {
-    search.value = filters.q ?? "";
+    if (search) search.value = filters.q ?? "";
+    setLevels(filters.levels);
     for (const [key, select] of Object.entries(filterSelects)) {
       if (!select) continue;
       const value = filters[key] || "all";
@@ -768,7 +810,6 @@
     const activeProgress = progress.value;
     const activeSourceKind = sourceKind.value;
     const activeCoverage = coverage.value;
-    const activePriority = priority?.value ?? "all";
     let count = 0;
 
     for (const card of cards) {
@@ -790,9 +831,7 @@
         matchesProgress &&
         matchesSourceKind &&
         matchesCoverage &&
-        (activePriority === "all" || activePriority.includes(card.dataset.learningPriority)) &&
-        (!reviewFilter || reviewFilter.value === "all" ||
-          (summaries.has(card) && historyAPI.matchesFilter(summaries.get(card), reviewFilter.value)));
+        matchesStudyFilters(summaries.get(card), card.dataset.learningPriority);
       card.hidden = !visible;
       count += visible ? 1 : 0;
     }
@@ -873,6 +912,7 @@
       attempts.clear();
       viewedDays.clear();
       if (reviewFilter) reviewFilter.value = "all";
+      setLevels();
       closeAnswers();
       for (const card of cards) {
         const panel = card.querySelector("[data-answer-history]");
@@ -966,11 +1006,11 @@
   reset?.addEventListener("click", () => {
     restoreFilters();
     changeFilters("reset");
-    search.focus();
+    search?.focus();
   });
 
   globalThis.ArchitectCatalog = {
-    cards, root, closeAnswers, refreshHistory, applyFilters, setVisibleAnswers, readFilters, restoreFilters,
+    cards, root, closeAnswers, refreshHistory, applyFilters, setVisibleAnswers, readFilters, restoreFilters, matchesStudyFilters,
     addCards(fragment) {
       registerCards(fragment);
       publish("architect:cards", fragment);

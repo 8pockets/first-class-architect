@@ -247,7 +247,7 @@
   };
   const sessionRoute = (screen) => ({ view: screen, set: engine.sessionIdentity(state) });
   const isPrivate = (route) => routes.sessionView(route.view) ||
-    Boolean(route.filters?.review && route.filters.review !== "all");
+    Boolean(route.filters?.levels || (route.filters?.review && route.filters.review !== "all"));
   const plainClick = (event) => !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0);
 
   function linkTo(link, route, options) {
@@ -320,6 +320,8 @@
         field => field.value && field.value !== "all"
       ).map(field => field.selectedOptions[0]?.textContent);
       if (route.filters?.q) selected.unshift(`「${route.filters.q}」`);
+      const levels = catalog.readFilters().levels;
+      if (levels) selected.push(levels.split(",").map(level => "Lv." + level).join("・"));
       if (route.filters?.type && route.filters.type !== "all") {
         selected.push(controls.querySelector('[data-filter-type][aria-pressed="true"]')?.textContent);
       }
@@ -356,6 +358,8 @@
     const day = localDay();
     const totals = engine.summarizeProgress({ items, events, day, tier: Number(tier.value), session: state });
     engine.renderProgress($("study-progress"), cloud && !cloud.signedIn ? null : totals);
+    engine.renderMastery($("study-mastery"), cloud && !cloud.signedIn ? null : totals.levels,
+      (link, level) => linkTo(link, { view: "list", filters: { levels: String(level) } }));
     daily = totals.daily;
     planDay = day;
     nextItems = totals.nextItems;
@@ -627,7 +631,9 @@
           wasFinished !== finished() || JSON.stringify(previous.items) !== JSON.stringify(state.items)) {
         navigation.display({ scroll: activeSet ? window.scrollY : undefined });
       } else updateSessionText();
-    } else if (isPrivate(route)) {
+    } else if (isPrivate(route) && (!cloud.signedIn || !notice.hidden)) {
+      // Login can unlock a private filter. A background sync must not
+      // remove the card the learner is still grading or reading.
       navigation.display({ scroll: notice.hidden ? window.scrollY : undefined, preserve: true });
     }
   }));

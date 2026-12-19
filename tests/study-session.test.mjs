@@ -364,7 +364,7 @@ test("personal counts exclude variants and retired cards, count each main questi
   const result = sessions.summarizeProgress({ items: values, events, day: DAY });
   assert.deepEqual(clean({ ...result, byTier: undefined, bySection: undefined }),
     { total: 3, unanswered: 1, importantTotal: 0, importantStarted: 0, review: 1, priority: 1,
-      tried: 2, improving: 0, recovered: 0, todayAnswered: 2, todayReview: 1 });
+      tried: 2, improving: 0, recovered: 0, todayAnswered: 2, todayReview: 1, levels: [1, 1, 1, 0, 0, 0] });
   assert.equal(result.byTier[1].priority, 1);
   assert.equal(result.byTier[2].todayAnswered, 1);
   assert.equal(result.byTier[3].unanswered, 1);

@@ -83,7 +83,7 @@ async (page) => {
       await choose(first, false);
       let log = await answers(first);
       check(log.length === 1 && log[0].choice === wrong && log[0].independent, "First choice or keyboard was double-counted");
-      check((await cardFor(first).locator("[data-answer-result]").innerText()).includes("要復習"), "First independent error should require review");
+      check((await cardFor(first).locator("[data-answer-status-details]").textContent()).includes("要復習"), "First independent error should require review");
       await cardFor(first).locator("[data-answer-retry]").click();
       await choose(first, true);
       log = await answers(first);
@@ -100,7 +100,7 @@ async (page) => {
           String(Date.parse(`2026-10-${String(day).padStart(2, "0")}T03:00:00.000Z`))), day);
         await view.reload({ waitUntil: "networkidle" });
         await choose(first, right);
-        const result = await cardFor(first).locator("[data-answer-result]").innerText();
+        const result = await cardFor(first).locator("[data-answer-status-details]").textContent();
         check(result.includes(expected), `Day ${day} review status incorrect: ${result}`);
       }
 
@@ -171,7 +171,7 @@ async (page) => {
       const revisedResult = await cardFor(first).locator("[data-answer-result]").innerText();
       await cardFor(first).locator(".card-tools > summary").click();
       const revisedDetails = await cardFor(first).locator("[data-answer-status-details]").innerText();
-      check(revisedResult === "未回答" && revisedDetails.includes("旧版の回答"), "Old revision answers contaminated current grading");
+      check(revisedResult === "Lv.0 未判定" && revisedDetails.includes("旧版の回答"), "Old revision answers contaminated current grading");
       await choose(first, true);
       const afterRevision = await answers(first);
       check(afterRevision.length === countBeforeRevision + 1, "Revision lost historical records");

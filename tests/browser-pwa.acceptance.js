@@ -876,6 +876,91 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.ok(await login.isHidden() && await retry.isHidden());
   });
 
+  it("shows mastery by chapter and overall, opens multiple levels and holds a newly promoted card until refiltering", async t => {
+    const { page, login, synced } = await open(t);
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto("/");
+    const panel = page.locator("#overall-mastery");
+    assert.ok(await panel.isHidden());
+    await login.click();
+    await synced();
+    assert.equal(await panel.locator("summary strong").innerText(), "平均習熟度 —");
+    const seed = await page.evaluate(() => {
+      const chapters = JSON.parse(document.querySelector("#chapter-items").textContent);
+      const cloud = window.ArchitectSteel;
+      const day = cloud.day(new Date(Date.now() - 2 * 86400000));
+      const answers = [chapters.rc[0], chapters.steel[0], chapters.rc[1]];
+      answers.forEach(({ itemId, revision }, i) => {
+        const id = "mastery-" + i;
+        cloud.storage.setItem(window.ArchitectAnswerHistory.PREFIX + id, JSON.stringify({
+          version: 1, type: "answer", id, itemId, revision, day, at: day + "T01:00:00.000Z",
+          offsetMinutes: -540, sessionId: "mock", attemptId: id, correctChoice: "A",
+          choice: i === 2 ? "B" : "A", correct: i !== 2, independent: true,
+        }));
+      });
+      return { target: answers[0].itemId, total: Object.values(chapters).flat().length };
+    });
+    await synced();
+    await page.reload();
+    await synced();
+    assert.equal(await panel.locator("summary strong").innerText(), "平均習熟度 Lv.1.7");
+    assert.equal(await panel.locator("[data-measured]").textContent(), `判定済み 3 / ${seed.total}問`);
+    assert.equal(await page.locator('[data-chapter-link="rc"] [data-chapter-mastery]').innerText(), "平均習熟度 Lv.1.5");
+    assert.equal(await panel.getAttribute("open"), null);
+    await panel.locator("summary").click();
+    assert.equal(await panel.locator(".mastery-row").count(), 6);
+    assert.equal(await panel.locator('[data-level="0"] strong').innerText(), `${seed.total - 3}問`);
+    await panel.locator('a[data-level="2"]').click();
+    const cards = page.locator(".principle-card:visible");
+    const target = page.locator(`[data-study-id="${seed.target}"]`);
+    await target.waitFor();
+    assert.equal(new URL(page.url()).pathname, "/mastery/");
+    assert.equal(await cards.count(), 2);
+    const filter = level => page.locator(`#mastery-filter [data-level="${level}"]`);
+    assert.equal(await filter(2).getAttribute("aria-pressed"), "true");
+    await filter(1).click();
+    await cards.nth(2).waitFor();
+    assert.equal(new URL(page.url()).searchParams.get("levels"), "1,2");
+    await page.locator("#review-filter").selectOption("review");
+    await target.waitFor({ state: "hidden" });
+    assert.equal(await cards.count(), 1);
+    await page.goBack();
+    await target.waitFor();
+    await page.locator('[data-favorite-chapter="rc"]').click();
+    await cards.nth(2).waitFor({ state: "hidden" });
+    assert.equal(await cards.count(), 2);
+    const grade = async card => {
+      const correct = await card.getAttribute("data-correct-choice");
+      await card.locator(`[data-answer-choice="${correct}"]`).click();
+      await synced();
+    };
+    await grade(target);
+    assert.equal(await target.locator(".mastery-badge").innerText(), "Lv.2 → Lv.3 定着中");
+    assert.ok(await target.locator("[data-recall-rating]").isVisible());
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await filter(2).click();
+    await target.waitFor({ state: "hidden" });
+    assert.equal(await cards.count(), 1);
+    await page.goto("/chapters/rc/");
+    await synced();
+    await page.locator("#study-mastery summary").click();
+    await page.locator('#study-mastery [data-level="1"]').click();
+    assert.equal(await cards.count(), 1);
+    assert.equal(await filter(1).getAttribute("aria-pressed"), "true");
+    await filter(3).click();
+    assert.equal(await cards.count(), 2);
+    await page.locator("#review-filter").selectOption("review");
+    assert.equal(await cards.count(), 1);
+    await grade(cards.first());
+    assert.equal(await cards.first().locator(".mastery-badge").innerText(), "Lv.1 → Lv.2 定着し始め");
+    assert.ok(await cards.first().locator("[data-recall-rating]").isVisible());
+    await filter(3).click();
+    assert.equal(await cards.count(), 0);
+    await page.locator("#reset-filters").click();
+    assert.equal(await page.locator('#mastery-filter [aria-pressed="true"]').count(), 0);
+    assert.ok(await cards.count() > 2);
+  });
+
   it("keeps one scored answer when changing the recall rating offline, in a study set and in favorites", async t => {
     const { page, login, synced, context } = await open(t);
     await page.goto("/chapters/rc/");
@@ -937,7 +1022,12 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       if (value === 2) assert.match(await card.locator("[data-answer-history-list]").textContent(), /手応え：迷って解けた/);
       assert.ok(await card.evaluate(node => node.scrollWidth <= node.clientWidth));
       assert.equal(await page.locator("#study-set-progress").evaluate(node => node.value), 1);
-      assert.equal(await card.locator("[data-answer-result]").innerText(), "正解 · 要復習");
+      const level = value === 1 ? 1 : value === 4 ? 3 : 2;
+      assert.equal(await card.locator(".mastery-badge").getAttribute("data-level"), String(level));
+      const outcome = await card.locator("[data-answer-result]").textContent();
+      assert.ok(outcome.startsWith("正解 ") && !outcome.includes("要復習"));
+      assert.equal(outcome.includes("→"), level !== 2);
+      assert.match(await card.locator("[data-answer-status-details]").textContent(), /要復習/);
     }
     await rating.locator('[data-rating="1"]').click();
     assert.equal(await days.locator("[data-after]").textContent(), "1日未満");
@@ -972,7 +1062,8 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.equal(await fresh.locator("[data-retention] [data-before]").textContent(), "");
     assert.equal(await fresh.locator("[data-retention] [data-after]").textContent(), "約2日");
     await fresh.locator('[data-rating="1"]').click();
-    assert.equal(await fresh.locator("[data-answer-result]").innerText(), "正解 · 要復習");
+    assert.equal(await fresh.locator("[data-answer-result]").textContent(), "正解 Lv.0 → Lv.1 学習開始");
+    assert.match(await fresh.locator("[data-answer-status-details]").textContent(), /要復習/);
     await synced();
     await page.locator("#steel-logout").click();
     await login.waitFor();
