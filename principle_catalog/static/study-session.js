@@ -81,7 +81,7 @@
   function itemStatus(item, events, day) {
     const related = events.get(item.itemId) ?? [];
     const summary = historyApi().summarize(related, item.itemId, item.revision, day);
-    const exposedToday = related.some((event) => event.revision === item.revision && event.day === day);
+    const exposedToday = related.some((event) => event.type !== "rating" && event.revision === item.revision && event.day === day);
     const completedToday = summary.answers.some((answer) => answer.day === day);
     // An answer reschedules its card. Rebuild the earlier deadline to distinguish
     // today's reviews from early practice, including after a reload or sync.

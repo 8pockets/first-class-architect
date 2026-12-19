@@ -587,6 +587,11 @@ def _card(
     <button class="unknown-choice" type="button" data-answer-skip hidden>分からない</button>
     <button class="answer-retry card-action" type="button" data-answer-retry title="もう一度解く" aria-label="もう一度解く：{escape(question_reference)}" hidden>{_action_icon('retry')}</button>
   </div>
+  <div class="retention" data-retention hidden>
+    <span>定着の目安</span>
+    <span class="retention-days"><span data-before></span><strong data-after></strong></span>
+    <time></time>
+  </div>
   <div class="card-disclosures">
   <button class="prompt-copy card-action" type="button" data-prompt-copy title="ChatGPTへの解説依頼文をコピー（正解・解説を含む）" aria-label="解説依頼文をコピー：{escape(question_reference)}（正解・解説を含む）" hidden>{_action_icon('copy')}{_action_icon('check')}</button>
   <span class="visually-hidden" data-prompt-copy-status role="status" aria-live="polite"></span>
@@ -601,6 +606,7 @@ def _card(
         <p class="answer-key"><span>正解</span><strong>{escape(item.question.correct)}</strong></p>
         {_explanation_search_action(explanation_query, question_reference)}
       </div>
+      <div class="recall-rating" data-recall-rating hidden></div>
       {_explanation(catalog, item, facets)}
       <div data-understanding-note="{escape(item.id)}"></div>
 
@@ -1395,6 +1401,16 @@ def _account_controls(worker: bool, *, home: bool = False) -> tuple[str, str]:
     return account, sync_controls
 
 
+_RECALL_RATING = """<template id="recall-rating-controls">
+    <div class="rating-heading"><strong>答えを選んだときの手応え</strong><span>任意</span></div>
+    <div class="rating-options" role="group" aria-label="答えを選んだときの手応え（任意）">
+      <button type="button" data-rating="1"><span>勘だった</span><small></small></button>
+      <button type="button" data-rating="2"><span>迷って解けた</span><small></small></button>
+      <button type="button" data-rating="3"><span>解けた</span><small></small></button>
+      <button type="button" data-rating="4"><span>余裕で解けた</span><small></small></button>
+    </div>
+    <p data-rating-hint role="status"></p>
+  </template>"""
 _NOTE_EDITOR = """<template id="understanding-note-editor">
     <form class="understanding-note">
       <label>理解メモ
@@ -1835,6 +1851,7 @@ def _page(
     <p>2択問題は台帳の内容から作成した自作です。原典の問題文・図版・PDFは掲載していません。</p>
     <p>{history_storage} / 学習段階の版：{escape(scheme)}</p>
   </footer>
+  {_RECALL_RATING}
   {_NOTE_EDITOR}
   <script type="application/json" id="catalog-stats">{stats}</script>
 </body>
@@ -2020,6 +2037,7 @@ def _favorites_page(
     </section>
     <noscript>お気に入りの表示にはJavaScriptが必要です。</noscript>
   </main>
+  {_RECALL_RATING}
   {_NOTE_EDITOR}
   <script type="application/json" id="favorite-items">{index}</script>
 </body>

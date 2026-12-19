@@ -43,6 +43,13 @@ test("new sets use ten existing introduction-order items and cumulative tier sco
   assert.equal(select().every((value) => value.kind === "new"), true);
 });
 
+test("a rating synced ahead of its answer does not hide today's new or due items", () => {
+  const earlier = event(items[0]);
+  const rating = event(items[0], { day: DAY, type: "rating", answerId: "pending", rating: 4, sequence: 1 });
+  assert.deepEqual(select({ events: [rating] }), select());
+  assert.deepEqual(select({ events: [earlier, rating] }), select({ events: [earlier] }));
+});
+
 test("all tiers are eligible by default, while explicitly chosen scopes still limit new sets", () => {
   const pool = [ranked(1, 1, "S"), ranked(2, 2, "A"), ranked(3, 3, "S"), ranked(4, 1, "B")];
   const chosen = sessions.selectItems({ items: pool, events: [], day: DAY });

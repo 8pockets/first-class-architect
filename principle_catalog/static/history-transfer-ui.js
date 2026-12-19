@@ -10,7 +10,7 @@ let pending;
 let fileSelection = 0;
 
 function previewText({ counts, conflicts }) {
-  return `追加予定。回答・閲覧履歴 ${counts.history}件、理解メモ ${counts.notes}件、お気に入り ${counts.favorites}件、途中セット ${counts.session}件。競合 ${conflicts.length}件。`;
+  return `追加予定。回答・閲覧・手応えの履歴 ${counts.history}件、理解メモ ${counts.notes}件、お気に入り ${counts.favorites}件、途中セット ${counts.session}件。競合 ${conflicts.length}件。`;
 }
 
 function clearPreview() {

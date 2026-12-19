@@ -379,7 +379,7 @@
       const title = document.createElement("h3");
       title.textContent = `苦手 ${totals.priority}問 ／ 独力で試した ${totals.tried}問`;
       const description = document.createElement("p");
-      description.textContent = "誤答と「分からない」が別の日に計2回で苦手。別の日に独力で1回正解すると改善中、2回続けば克服です。";
+      description.textContent = "誤答と「分からない」が別の日に計2回で苦手。別の日に独力で1回正解すると改善中、2回続けば克服です。「勘だった」を選ぶと連続正解は0回に戻ります。";
       const actions = document.createElement("div");
       for (const [review, label, count] of [
         ["priority", "苦手すべて", totals.priority], ["improving", "うち改善中", totals.improving],

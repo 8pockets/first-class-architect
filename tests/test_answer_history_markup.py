@@ -159,15 +159,19 @@ def test_browser_history_keeps_local_records_without_manual_controls_or_outbound
         select = html.split('<select id="review-filter">', 1)[1].split("</select>", 1)[0]
         assert f'value="{value}"' in select
     published_count = len(display_principles(load_catalog(), published_only=True))
-    for marker in ('data-study-id="', 'data-question-revision="', "data-answer-result", "data-answer-status-details", "data-answer-retry", "data-answer-history-list"):
+    for marker in ('data-study-id="', 'data-question-revision="', "data-answer-result", "data-answer-status-details",
+                   "data-answer-retry", "data-answer-history-list", "data-retention hidden", "data-recall-rating hidden"):
         assert html.count(marker) == published_count
+    assert html.count('id="recall-rating-controls"') == 1
+    assert re.findall(r'data-rating="(\d)"', html) == ["1", "2", "3", "4"]
 
 
 def test_print_sheet_hides_history_result_retry_and_answers_without_choice_scoring_colors(tmp_path: Path):
     build_site(tmp_path / "site", BASE_URL)
     css = (tmp_path / "site/assets/styles.css").read_text(encoding="utf-8")
     print_css = css.split("@media print", 1)[1]
-    for selector in (".answer-feedback", ".answer-history", ".answer-retry", ".study-history-controls", ".answer-disclosure"):
+    for selector in (".answer-feedback", ".answer-history", ".answer-retry", ".study-history-controls",
+                     ".answer-disclosure", ".retention", ".recall-rating"):
         rule = re.search(rf"{re.escape(selector)}(?:\s*,[^{{]*)?\s*\{{([^}}]*)\}}", print_css)
         assert rule is not None, selector
         assert "display: none !important" in rule.group(1), selector

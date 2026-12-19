@@ -111,6 +111,80 @@
   const eventTime = (event) =>
     `${new Date(Date.parse(event.at) - event.offsetMinutes * 60000).toISOString().slice(0, 16).replace("T", " ")}（${cloud && event.offsetMinutes === cloud.offset ? "日本時間" : "回答時の現地日時"}）`;
   const answerLabel = (event) => event.correct === null ? "分からない" : event.correct ? "正解" : "不正解";
+  const ratingTemplate = document.getElementById("recall-rating-controls");
+  const ratingLabel = (rating) => ratingTemplate?.content.querySelector(`[data-rating="${rating}"] span`)?.textContent;
+  const stabilityLabel = ({ stability }) => stability < 1 ? "1日未満" : `約${Math.round(stability)}日`;
+
+  function renderRetention(card, summary, today) {
+    const row = card.querySelector("[data-retention]");
+    if (!row) return;
+    const { memory, previousMemory, nextReviewDay, latest, latestIndependent } = summary;
+    if (!memory && row.hidden) return;
+    row.hidden = !memory;
+    const time = row.querySelector("time");
+    if (!memory) {
+      row.querySelector("[data-before]").textContent = "";
+      row.querySelector("[data-after]").textContent = "";
+      time.textContent = "";
+      time.removeAttribute("datetime");
+      return;
+    }
+    const compare = previousMemory && latest === latestIndependent && memory.day === today;
+    row.querySelector("[data-before]").textContent = compare ? stabilityLabel(previousMemory) + " → " : "";
+    row.querySelector("[data-after]").textContent = stabilityLabel(memory);
+    const [year, month, day] = nextReviewDay.split("-");
+    const date = `${year === today.slice(0, 4) ? "" : year + "/"}${Number(month)}/${Number(day)}`;
+    time.dateTime = nextReviewDay;
+    time.textContent = nextReviewDay === today ? "今日復習" :
+      nextReviewDay < today ? `復習日 ${date}` : `次回 ${date}`;
+  }
+
+  function renderRating(card, summary, attempt) {
+    const slot = card.querySelector("[data-recall-rating]");
+    if (!slot || !ratingTemplate) return;
+    const target = summary.rateableAnswer;
+    slot.hidden = !target || !canRecord(card) || Boolean(attempt && attempt.answer?.id !== target.id);
+    if (slot.hidden) {
+      if (slot.firstElementChild) {
+        slot.replaceChildren();
+        delete slot.dataset.answerId;
+      }
+      return;
+    }
+    if (!slot.firstElementChild) {
+      slot.append(ratingTemplate.content.cloneNode(true));
+      for (const button of slot.querySelectorAll("[data-rating]")) {
+        button.addEventListener("click", () => {
+          if (slot.hidden || !canRecord(card)) return;
+          try {
+            historyStore.rate({ ...metadata(card), answerId: slot.dataset.answerId, rating: Number(button.dataset.rating) });
+            // Updating the assessment never completes another question or changes the active set.
+            if (refreshHistory()) reportHistory("");
+          } catch (error) {
+            const hint = slot.querySelector("[data-rating-hint]");
+            hint.dataset.error = "true";
+            hint.textContent = "手応えを保存できませんでした。" + error.message;
+            reportHistory(hint.textContent, true);
+          }
+        });
+      }
+    }
+    slot.dataset.answerId = target.id;
+    const edit = summary.ratingByAnswer.get(target.id);
+    const selected = edit?.rating ?? historyAPI.GOOD;
+    const intervals = historyAPI.ratingIntervals(summary);
+    for (const button of slot.querySelectorAll("[data-rating]")) {
+      const value = Number(button.dataset.rating);
+      const days = intervals[value - 1];
+      button.setAttribute("aria-pressed", String(selected === value));
+      button.querySelector("small").textContent = days === 1 ? "明日" : `${days}日後`;
+    }
+    const hint = slot.querySelector("[data-rating-hint]");
+    hint.dataset.error = "false";
+    hint.textContent = !edit ? "選ばなければ「解けた」で記録します。" :
+      selected === 1 ? "採点は正解のまま、連続正解は0回に戻ります。" :
+      `「${ratingLabel(selected)}」で記録しました。`;
+  }
 
   const renderChoiceFeedback = (card, selected) => {
     const skipped = Boolean(selected) && selected === historyAPI?.UNKNOWN_CHOICE;
@@ -131,13 +205,16 @@
   const renderHistory = (card, events) => {
     const { itemId, revision } = metadata(card);
     if (!itemId || !revision) return;
-    const summary = historyAPI.summarize(events, itemId, revision);
+    const today = studyDay();
+    const summary = historyAPI.summarize(events, itemId, revision, today);
     summaries.set(card, summary);
     const result = card.querySelector("[data-answer-result]");
     const details = card.querySelector("[data-answer-status-details]");
     const attempt = attempts.get(card);
     const answer = attempt?.answer;
     renderChoiceFeedback(card, attempt?.choice);
+    renderRetention(card, summary, today);
+    renderRating(card, summary, attempt);
     const retry = card.querySelector("[data-answer-retry]");
     if (retry) retry.hidden = !attempt?.answered;
     if (result || details) {
@@ -165,11 +242,14 @@
       const nextReview = summary.nextReviewDay
         ? ` 次回の復習：${summary.nextReviewDay}。`
         : "";
+      const retention = summary.memory
+        ? ` 定着の目安は${stabilityLabel(summary.memory)}（思い出せる確率が90%になるまでの推定期間）。` : "";
       const oldText = summary.oldAnswers.length
         ? ` 旧版の回答${summary.oldAnswers.length}件は今回の判定に含めません。`
         : "";
-      const breakdown = !summary.latestIndependent ? "" : `独力で正解 ${summary.correct}回・誤答 ${summary.wrong}回・分からない ${summary.unknown}回。`;
-      if (details) details.textContent = `${outcome}${state}。${breakdown}独力の連続誤答：${summary.wrongStreak}回。${summary.review ? `要復習を外すまで独力正解：${summary.recoveryDays}/2回。` : ""}${nextReview}${latestText}${oldText}`;
+      const guesses = summary.guesses ? `（うち勘で正解 ${summary.guesses}回）` : "";
+      const breakdown = !summary.latestIndependent ? "" : `独力で正解 ${summary.correct}回${guesses}・誤答 ${summary.wrong}回・分からない ${summary.unknown}回。`;
+      if (details) details.textContent = `${outcome}${state}。${breakdown}独力の連続誤答：${summary.wrongStreak}回。${summary.review ? `要復習を外すまで独力正解：${summary.recoveryDays}/2回。` : ""}${retention}${nextReview}${latestText}${oldText}`;
     }
     const list = card.querySelector("[data-answer-history-list]");
     if (list) {
@@ -178,7 +258,9 @@
         const row = document.createElement("li");
         const version = event.revision === revision ? "現在版" : "旧版・集計対象外";
         const outcome = event.correct === null ? answerLabel(event) : `${event.choice} → ${answerLabel(event)}`;
-        row.textContent = `${eventTime(event)}｜${outcome}（当時の正解：${event.correctChoice}）｜${event.independent ? "独力" : "同日の練習"}｜${version}`;
+        const edit = summary.ratingByAnswer.get(event.id);
+        const assessment = edit ? `｜手応え：${ratingLabel(edit.rating)}` : "";
+        row.textContent = `${eventTime(event)}｜${outcome}（当時の正解：${event.correctChoice}）｜${event.independent ? "独力" : "同日の練習"}${assessment}｜${version}`;
         return row;
       });
       if (!rows.length || entries.length > 100) {

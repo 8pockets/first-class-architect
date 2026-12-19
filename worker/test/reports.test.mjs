@@ -100,6 +100,36 @@ test("sync refreshes only managed sheets, excludes other owners, and replaces pr
   assert.equal(google.steel[0].length, 15);
 });
 
+test("rating edits refresh the study reports without adding trials or replacing answer rows", async () => {
+  const { google, sync } = await setup();
+  const row = title => [...google.reports.values()].find(tab => tab.properties.title === title).rows[2];
+  const editRating = (sequence, rating) => {
+    const id = "hand-" + sequence;
+    const { version, itemId, revision, at, day, offsetMinutes, sessionId } = JSON.parse(right.value);
+    return { id, key: "architect-steel-history:v1:event:" + id, at, parents: [], value: JSON.stringify({
+      version, type: "rating", id, itemId, revision, at, day, offsetMinutes, sessionId, answerId: right.id, rating, sequence,
+    }) };
+  };
+  await sync(wrong, skip, right);
+  const answerRow = [...google.steel.at(-1)];
+  assert.equal(row("問題別成績")[3], "改善中");
+  const first = editRating(1, 1);
+  await sync(first);
+  assert.deepEqual(google.steel.at(-2), answerRow);
+  assert.equal(google.steel.at(-1)[2], "rating");
+  assert.deepEqual(row("問題別成績").slice(3, 11), ["苦手", 3, 1, 1, 1, 0, "2026-10-03", "正解"]);
+  assert.equal(row("苦手分野")[4], "0問");
+  const guessed = row("復習予定")[6];
+  await sync(editRating(2, 4));
+  assert.ok(row("復習予定")[6] > guessed);
+  assert.equal(row("問題別成績")[3], "改善中");
+  assert.equal(row("苦手分野")[4], "1問");
+  assert.deepEqual(google.reportBatches.slice(1), [study, study]);
+  await sync(first);
+  assert.equal(google.reportBatches.length, 3);
+  assert.equal(google.steel.length, 6);
+});
+
 test("a colliding user tab blocks the report batch without blocking or repeating an answer", async () => {
   const { google, sync } = await setup();
   google.reports.set(17, { properties: { title: "苦手分野", sheetId: 17 }, rows: [["preserve"]] });

@@ -876,6 +876,101 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.ok(await login.isHidden() && await retry.isHidden());
   });
 
+  it("keeps one scored answer when changing the recall rating offline, in a study set and in favorites", async t => {
+    const { page, login, synced, context } = await open(t);
+    await page.goto("/chapters/rc/");
+    await login.click();
+    await synced();
+    const first = page.locator(".principle-card:visible").first();
+    await first.locator("[data-favorite-toggle]").click();
+    // Two successes and one miss, due again today. Use the same dates relative to JST in both engines.
+    const item = await first.evaluate(card => {
+      const { studyId: itemId, questionRevision: revision, correctChoice } = card.dataset;
+      const cloud = window.ArchitectSteel;
+      for (const age of [15, 13, 2]) {
+        const day = cloud.day(new Date(Date.now() - age * 86400000));
+        const correct = age !== 2;
+        const id = "seed-" + age;
+        const choice = correct ? correctChoice : correctChoice === "A" ? "B" : "A";
+        cloud.storage.setItem(window.ArchitectAnswerHistory.PREFIX + id, JSON.stringify({
+          version: 1, type: "answer", id, itemId, revision, day, at: day + "T03:00:00.000Z",
+          offsetMinutes: -540, sessionId: "mock", attemptId: id, correctChoice, choice, correct, independent: true,
+        }));
+      }
+      return { itemId, correctChoice, today: cloud.day(new Date()) };
+    });
+    await synced();
+    await page.reload();
+    await synced();
+    await page.locator("#study-start").click();
+    const card = page.locator(`#study-card-list > [data-study-id="${item.itemId}"]`);
+    await card.waitFor();
+    await synced();
+    const rating = card.locator("[data-recall-rating]");
+    const days = card.locator("[data-retention]");
+    const choice = card.locator(`[data-answer-choice="${item.correctChoice}"]`);
+    assert.ok(await rating.isHidden());
+    await context.setOffline(true);
+    await choice.click();
+    await rating.waitFor();
+    assert.equal(await days.locator("[data-before]").textContent(), "約2日 → ");
+    assert.equal(await days.locator("[data-after]").textContent(), "約5日");
+    assert.deepEqual(await rating.locator("small").allTextContents(), ["明日", "4日後", "5日後", "8日後"]);
+    assert.equal(await rating.locator('[aria-pressed="true"]').getAttribute("data-rating"), "3");
+    const next = n => new Date(Date.parse(item.today) + n * 86400000).toISOString().slice(0, 10);
+    for (const [width, value, interval] of [[320, 1, 1], [390, 2, 4], [768, 4, 8], [390, 3, 5]]) {
+      await page.setViewportSize({width, height: 844});
+      const button = rating.locator(`[data-rating="${value}"]`);
+      await button.click();
+      assert.equal(await button.getAttribute("aria-pressed"), "true");
+      assert.equal(await days.locator("time").getAttribute("datetime"), next(interval));
+      assert.ok((await button.boundingBox()).height >= 44);
+      assert.ok(await card.evaluate(node => node.scrollWidth <= node.clientWidth));
+      assert.equal(await page.locator("#study-set-progress").evaluate(node => node.value), 1);
+      assert.equal(await card.locator("[data-answer-result]").innerText(), "正解 · 要復習");
+    }
+    await rating.locator('[data-rating="1"]').click();
+    assert.equal(await days.locator("[data-after]").textContent(), "1日未満");
+    await context.setOffline(false);
+    await synced();
+    await page.goto("/favorites/");
+    await first.waitFor();
+    await first.locator("[data-answer-disclosure] > summary").click();
+    const selected = first.locator('[data-recall-rating] [aria-pressed="true"]');
+    assert.equal(await selected.getAttribute("data-rating"), "1");
+    assert.match(await first.locator("[data-answer-status-details]").textContent(), /独力正解：0\/2回/);
+    assert.match(await first.locator("[data-answer-history-list]").textContent(), /手応え：勘だった/);
+    await first.locator('[data-rating="4"]').click();
+    await synced();
+    await page.reload();
+    await first.waitFor();
+    assert.equal(await first.locator("[data-retention] time").getAttribute("datetime"), next(8));
+    assert.match(await first.locator("[data-answer-status-details]").textContent(), /独力正解：1\/2回/);
+    await first.locator(`[data-answer-choice="${item.correctChoice}"]`).click();
+    assert.ok(await first.locator("[data-recall-rating]").isHidden());
+    assert.match(await first.locator("[data-answer-result]").innerText(), /同日の練習/);
+    assert.equal(await first.locator("[data-retention] time").getAttribute("datetime"), next(8));
+    await synced();
+    const rows = google.steel.filter(row => row[3] === item.itemId);
+    assert.equal(rows.filter(row => row[2] === "answer").length, 5);
+    assert.equal(rows.filter(row => row[2] === "rating").length, 6);
+    await page.goto("/chapters/rc/");
+    await synced();
+    const fresh = page.locator(".principle-card:visible").nth(1);
+    const correct = await fresh.getAttribute("data-correct-choice");
+    await fresh.locator(`[data-answer-choice="${correct}"]`).click();
+    assert.equal(await fresh.locator("[data-retention] [data-before]").textContent(), "");
+    assert.equal(await fresh.locator("[data-retention] [data-after]").textContent(), "約2日");
+    await fresh.locator('[data-rating="1"]').click();
+    assert.equal(await fresh.locator("[data-answer-result]").innerText(), "正解 · 要復習");
+    await synced();
+    await page.locator("#steel-logout").click();
+    await login.waitFor();
+    assert.equal(await page.locator("[data-rating], [data-recall-rating][data-answer-id], [data-retention] time[datetime]").count(), 0);
+    assert.ok(await fresh.locator("[data-retention]").isHidden());
+    assert.equal(await fresh.locator("[data-retention] [data-after]").textContent(), "");
+  });
+
   it("syncs one offline answer and preserves the draft and scroll through theme changes and recovery", async (t) => {
     const { page, context, login, synced } = await open(t);
     const cards = page.locator("#study-card-list > .principle-card");

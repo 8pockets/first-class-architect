@@ -7,6 +7,8 @@
   const MAX_EVENTS = 100000;
   const MAX_IMPORT_BYTES = 20 * 1024 * 1024;
   const UNKNOWN_CHOICE = "unknown";
+  const AGAIN = 1, HARD = 2, GOOD = 3, EASY = 4;
+  const ratings = [AGAIN, HARD, GOOD, EASY];
   const DAY_MS = 86_400_000;
   const validToken = (value) =>
     typeof value === "string" && /^[a-zA-Z0-9._:-]{1,200}$/.test(value);
@@ -30,13 +32,14 @@
     }
     const baseKeys = ["version", "type", "id", "itemId", "revision", "at", "day", "offsetMinutes", "sessionId"];
     const answerKeys = ["attemptId", "choice", "correctChoice", "correct", "independent"];
-    const keys = value.type === "answer" ? [...baseKeys, ...answerKeys] : baseKeys;
+    const keys = value.type === "answer" ? [...baseKeys, ...answerKeys] :
+      value.type === "rating" ? [...baseKeys, "answerId", "rating", "sequence"] : baseKeys;
     const date = new Date(value.at);
     const offsetValid = Number.isInteger(value.offsetMinutes) && Math.abs(value.offsetMinutes) <= 840;
     const recordedDay = offsetValid && Number.isFinite(date.getTime())
       ? new Date(date.getTime() - value.offsetMinutes * 60000).toISOString().slice(0, 10)
       : null;
-    if (value.version !== 1 || !["view", "answer"].includes(value.type) ||
+    if (value.version !== 1 || !["view", "answer", "rating"].includes(value.type) ||
         ![value.id, value.itemId, value.revision, value.sessionId].every(validToken) ||
         typeof value.at !== "string" || !Number.isFinite(date.getTime()) || date.toISOString() !== value.at ||
         !offsetValid || value.day !== recordedDay ||
@@ -48,6 +51,11 @@
          !["A", "B"].includes(value.correctChoice) || typeof value.independent !== "boolean" ||
          value.correct !== grade(value.choice, value.correctChoice))) {
       throw new Error("回答履歴の採点データが不正です。");
+    }
+    if (value.type === "rating" &&
+        (!validToken(value.answerId) || value.answerId === value.id || !ratings.includes(value.rating) ||
+         !Number.isSafeInteger(value.sequence) || value.sequence < 1 || value.sequence > MAX_EVENTS)) {
+      throw new Error("回答の手応えの記録が不正です。");
     }
     return { ...value };
   }
@@ -84,7 +92,7 @@
   }
 
   // FSRS-6, default parameters and 90% retention. Both clients run this
-  // day-based subset (Again/Good, no short-term steps or random fuzz).
+  // day-based subset (no short-term steps or random fuzz).
   // See docs/adr/0002-review-history-and-fsrs.md for the equations and reference version.
   const weights = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001,
     1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542];
@@ -97,18 +105,24 @@
     return round((1 + factor * elapsed / memory.stability) ** -weights[20]);
   }
 
-  function updateMemory(previous, { day, correct }) {
+  function updateMemory(previous, day, rating) {
     const w = weights;
-    const rating = correct === true ? 3 : 1;
     if (!previous) return { day, stability: w[rating - 1], difficulty: clamp(initialDifficulty(rating), 1, 10) };
     const { stability: s, difficulty: d } = previous;
     const forgotten = 1 - recall(previous, day);
     const adjusted = d + round(w[6] * (3 - rating) * (10 - d) / 9);
     const difficulty = clamp(round(w[7] * initialDifficulty(4) + (1 - w[7]) * adjusted), 1, 10);
-    const stability = correct === true
-      ? s * (1 + Math.exp(w[8]) * (11 - d) * s ** -w[9] * (Math.exp(w[10] * forgotten) - 1))
+    const bonus = rating === HARD ? w[15] : rating === EASY ? w[16] : 1;
+    const stability = rating !== AGAIN
+      ? s * (1 + Math.exp(w[8]) * (11 - d) * s ** -w[9] * (Math.exp(w[10] * forgotten) - 1) * bonus)
       : Math.min(s, w[11] * d ** -w[12] * ((s + 1) ** w[13] - 1) * Math.exp(w[14] * forgotten));
     return { day, difficulty, stability: round(clamp(stability, 0.001, 36500)) };
+  }
+
+  const interval = (memory) => Math.max(1, Math.round(memory.stability));
+  function ratingIntervals({ previousMemory, latestIndependent }) {
+    if (!latestIndependent?.correct) return [];
+    return ratings.map(rating => interval(updateMemory(previousMemory, latestIndependent.day, rating)));
   }
 
   function summarize(events, itemId, revision, day = localDay(new Date())) {
@@ -118,37 +132,57 @@
     const oldAnswers = related.filter((event) => event.type === "answer" && event.revision !== revision).sort(order);
     const exposedDays = new Set();
     const independentAnswers = [];
+    const edits = new Map();
     for (const event of current) {
+      // Edits can arrive before their answers. They never expose a question.
+      // For concurrent edits of the same sequence, fall back to event order.
+      if (event.type === "rating") {
+        const key = event.day + "/" + event.answerId;
+        if (event.sequence >= (edits.get(key)?.sequence ?? 0)) edits.set(key, event);
+        continue;
+      }
       if (event.type === "answer" && event.independent && !exposedDays.has(event.day)) independentAnswers.push(event);
       exposedDays.add(event.day);
     }
+    const ratingByAnswer = new Map();
     let memory = null;
+    let previousMemory = null;
     let wrongStreak = 0;
     let recoveryDays = 0;
     let wrong = 0;
     let unknown = 0;
+    let guesses = 0;
     for (const answer of independentAnswers) {
-      memory = updateMemory(memory, answer);
+      const edit = answer.correct && edits.get(answer.day + "/" + answer.id);
+      if (edit) ratingByAnswer.set(answer.id, edit);
+      const rating = answer.correct ? edit?.rating ?? GOOD : AGAIN;
+      previousMemory = memory;
+      memory = updateMemory(previousMemory, answer.day, rating);
       wrongStreak = answer.correct === false ? wrongStreak + 1 : 0;
       if (answer.correct === false) wrong++;
       if (answer.correct === null) unknown++;
-      recoveryDays = answer.correct === true ? recoveryDays + 1 : 0;
+      if (answer.correct && rating === AGAIN) guesses++;
+      recoveryDays = rating === AGAIN ? 0 : recoveryDays + 1;
     }
     const failures = wrong + unknown;
-    const review = failures > 0 && recoveryDays < 2;
+    // A lucky guess needs review without adding a wrong answer to the
+    // score or an extra day of errors to the 苦手 threshold.
+    const review = failures + guesses > 0 && recoveryDays < 2;
     const priority = review && failures >= 2;
     const improving = priority && recoveryDays === 1;
     const recovered = failures >= 2 && !review;
     const awaitingFirst = !memory && answers.length > 0;
     // Stability is the interval in days at the target retention of 90%.
-    const nextReviewDay = memory ? daysAfter(memory.day, Math.max(1, Math.round(memory.stability)))
+    const nextReviewDay = memory ? daysAfter(memory.day, interval(memory))
       : awaitingFirst ? daysAfter(answers[0].day, 1) : null;
     const statusLabel = improving ? "改善中" : priority ? "苦手" : review ? "要復習" :
       recovered ? "克服" : awaitingFirst ? "独力で未挑戦" : memory ? "回答済み" : "未回答";
+    const latest = answers.at(-1) ?? null;
+    const latestIndependent = independentAnswers.at(-1) ?? null;
+    const rateableAnswer = latest?.correct && latest === latestIndependent && latest.day === day ? latest : null;
     return {
-      answers, oldAnswers, independentAnswers,
-      latest: answers.at(-1) ?? null,
-      latestIndependent: independentAnswers.at(-1) ?? null,
+      answers, oldAnswers, independentAnswers, ratingByAnswer, previousMemory, guesses,
+      latest, latestIndependent, rateableAnswer,
       nextReviewDay, memory, retrievability: memory ? recall(memory, day) : null,
       unanswered: answers.length === 0,
       hasHistory: answers.length + oldAnswers.length > 0,
@@ -204,9 +238,11 @@
       return { version: 1, type, id: makeId(), itemId, revision, at: date.toISOString(),
         day: new Date(date.getTime() - offsetMinutes * 60_000).toISOString().slice(0, 10), offsetMinutes, sessionId };
     }
+    const exposure = (event) => entry => entry.type !== "rating" && entry.itemId === event.itemId &&
+      entry.revision === event.revision && entry.day === event.day;
     function view(itemId, revision) {
       const event = base("view", itemId, revision);
-      const existing = read().find((entry) => entry.itemId === itemId && entry.revision === revision && entry.day === event.day);
+      const existing = read().find(exposure(event));
       return existing ?? save(event);
     }
     function answer({ itemId, revision, attemptId, choice, correctChoice }) {
@@ -217,8 +253,18 @@
         if (existing.itemId !== itemId || existing.revision !== revision) throw new Error("回答試行IDが競合しています。");
         return existing;
       }
-      const independent = !events.some((entry) => entry.itemId === itemId && entry.revision === revision && entry.day === event.day);
+      const independent = !events.some(exposure(event));
       return save({ ...event, attemptId, choice, correctChoice, correct: grade(choice, correctChoice), independent });
+    }
+    function rate({ itemId, revision, answerId, rating }) {
+      const event = base("rating", itemId, revision);
+      const summary = summarize(read(), itemId, revision, event.day);
+      if (!summary.rateableAnswer || summary.rateableAnswer.id !== answerId) {
+        throw new Error("手応えは自力で正解した当日、解き直す前まで変更できます。");
+      }
+      const prior = summary.ratingByAnswer.get(answerId);
+      if ((prior?.rating ?? GOOD) === rating) return;
+      return save({ ...event, answerId, rating, sequence: (prior?.sequence ?? 0) + 1 });
     }
     function importBackup(json) {
       const incoming = parseBackup(json);
@@ -244,11 +290,11 @@
       return added;
     }
     return {
-      read, view, answer, importBackup,
+      read, view, answer, rate, importBackup,
       exportBackup: () => JSON.stringify({ format: FORMAT, version: 1, exportedAt: now().toISOString(), events: read() }, null, 2),
     };
   }
 
-  scope.ArchitectAnswerHistory = Object.freeze({ PREFIX, MAX_IMPORT_BYTES, UNKNOWN_CHOICE, createStore, validateEvent,
-    parseBackup, mergeEvents, summarize, matchesFilter, localDay, compareEvents: order });
+  scope.ArchitectAnswerHistory = Object.freeze({ PREFIX, MAX_IMPORT_BYTES, UNKNOWN_CHOICE, GOOD, createStore, validateEvent,
+    parseBackup, mergeEvents, summarize, ratingIntervals, matchesFilter, localDay, compareEvents: order });
 })(globalThis);

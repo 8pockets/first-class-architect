@@ -23,10 +23,12 @@ function answerInputs(events: HistoryEvent[]) {
   const first = new Map<string, HistoryEvent>();
   const key = (e: HistoryEvent) => [e.itemId, e.revision, e.day].join("|");
   for (const e of events) {
+    if (e.type === "rating") continue;
     const prior = first.get(key(e));
     if (!prior || e.at < prior.at || (e.at === prior.at && e.type === "view")) first.set(key(e), e);
   }
-  return events.filter(e => e.type === "answer").map(e => [e.id, e.independent && first.get(key(e))?.type === "view"]);
+  return events.filter(e => e.type !== "view").map(e =>
+    e.type === "rating" ? [e.id] : [e.id, e.independent && first.get(key(e))?.type === "view"]);
 }
 
 export async function reviewReports(questions: Question[], operations: Operation[], now: Date, origin: string,

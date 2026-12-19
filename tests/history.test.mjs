@@ -138,6 +138,94 @@ test("FSRS-6 replays elapsed days, including early reviews, late reviews and a l
   }
 });
 
+test("the four previews and edits use the same pre-answer state (ts-fsrs 5.4.2, no fuzz or short steps)", () => {
+  const app = boot();
+  app.day(1); app.answer("A");
+  app.day(3); app.answer("A");
+  app.day(14); app.answer("B");
+  app.day(16);
+  const answer = app.answer("A");
+  const rate = rating => app.store.rate({ ...answer, answerId: answer.id, rating });
+  const original = app.summary();
+  assert.equal(rate(3), undefined);
+  assert.equal(app.store.read().length, 4);
+  assert.equal(original.previousMemory.stability, 1.5383372);
+  for (const [grade, difficulty, stability, due] of [
+    [1, 9.12807478, 0.44298041, "2026-10-17"],
+    [2, 8.25407453, 3.54576395, "2026-10-20"],
+    [4, 6.50607402, 7.78993274, "2026-10-24"],
+    [3, 7.38007427, 4.87625996, "2026-10-21"],
+  ]) {
+    rate(grade);
+    assert.equal(rate(grade), undefined);
+    const summary = app.summary();
+    assert.equal(summary.ratingByAnswer.get(answer.id).rating, grade);
+    assert.deepEqual(clean(history.ratingIntervals(summary)), [1, 4, 5, 8]);
+    assert.equal(summary.memory.stability, stability);
+    assert.equal(summary.memory.difficulty, difficulty);
+    assert.equal(summary.nextReviewDay, due);
+    assert.equal(summary.statusLabel, "要復習");
+    assert.equal(summary.recoveryDays, grade === 1 ? 0 : 1);
+    assert.deepEqual(summary.answers, original.answers);
+    assert.equal(summary.correct, 3);
+    assert.equal(summary.wrong, 1);
+  }
+  assert.deepEqual(app.summary().memory, original.memory);
+});
+
+test("a lucky guess stays correct but interrupts recovery and survives a history transfer", () => {
+  const app = boot();
+  app.answer("B");
+  app.day(7); app.answer("unknown");
+  app.day(8); app.answer("A");
+  app.day(9);
+  const answer = app.answer("A");
+  assert.equal(app.summary().statusLabel, "克服");
+  app.store.rate({ ...answer, answerId: answer.id, rating: 1 });
+  const reload = boot({ sessionId: "restore" });
+  const backup = app.store.exportBackup();
+  assert.equal(reload.store.importBackup(backup), 5);
+  assert.equal(reload.store.importBackup(backup), 0);
+  assert.equal(reload.summary().statusLabel, "苦手");
+  assert.equal(reload.summary().guesses, 1);
+  assert.equal(reload.summary().correct, 2);
+  assert.equal(reload.summary().latest.correct, true);
+  assert.equal(reload.summary().independentAnswers.length, 4);
+  assert.equal(reload.summary("rev2").memory, null);
+  reload.day(10); reload.answer("A");
+  assert.equal(reload.summary().statusLabel, "改善中");
+  reload.day(11); reload.answer("A");
+  assert.equal(reload.summary().statusLabel, "克服");
+});
+
+test("only today's independent correct answer can be rated, even after late sync", () => {
+  const app = boot();
+  const rate = (answer, rating) => app.store.rate({ ...answer, answerId: answer.id, rating });
+  assert.throws(() => rate(app.answer("B"), 4), /手応え/);
+  app.day(7);
+  assert.throws(() => rate(app.answer("unknown"), 3), /手応え/);
+  app.day(8);
+  const correct = app.answer("A");
+  assert.throws(() => rate(correct, 0), /手応え/);
+  assert.throws(() => rate(correct, "4"), /手応え/);
+  const edit = rate(correct, 4);
+  const practice = app.answer("A");
+  assert.throws(() => rate(practice, 4), /手応え/);
+  assert.throws(() => rate(correct, 2), /手応え/);
+  app.day(9);
+  const next = app.answer("A");
+  app.day(10);
+  assert.throws(() => rate(next, 2), /手応え/);
+  const replay = events => history.summarize(events, correct.itemId, correct.revision);
+  assert.equal(replay([edit]).memory, null);
+  assert.equal(replay([edit, correct]).memory.stability, 8.2956);
+  assert.equal(replay([correct, { ...edit, revision: "rev2" }]).memory.stability, 2.3065);
+  assert.equal(replay([correct, { ...edit, day: next.day }]).memory.stability, 2.3065);
+  const view = { ...edit, type: "view", id: "late-view" };
+  assert.equal(replay([correct, edit, view]).memory, null);
+  assert.equal(replay([correct, edit, view]).ratingByAnswer.size, 0);
+});
+
 test("non-consecutive failures, improvement, recovery and relapse use only independent days", () => {
   const app = boot();
   for (const [day, choice, label] of [
