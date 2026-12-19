@@ -486,16 +486,54 @@ test("choice feedback also grades a B answer and preserves colors when explanati
   assert.deepEqual(app.answerChoices.slice(0, 2).map((choice) => choice.dataset.answerFeedback), ["", "correct"]);
 });
 
-test("individual and bulk answer viewing never counts as answering and later answers are assisted", () => {
+function catalogWithAnswerPositions(tops) {
   const app = bootCatalog({ withHistory: true });
+  Object.assign(app.window, { innerHeight: 640, innerWidth: 390 });
+  app.disclosures.forEach((disclosure, index) => {
+    disclosure.collections.set(".answer-key, .answer-content > h4, .three-point", [{
+      getBoundingClientRect: () => ({ top: tops[index], bottom: tops[index] + 400, left: 8, right: 382 }),
+    }]);
+  });
+  return app;
+}
+
+test("individual views and bulk-open bodies in the viewport make later answers assisted", () => {
+  const tops = [0, 639, 640];
+  const app = catalogWithAnswerPositions(tops);
   app.disclosures[0].summary.dispatchEvent(new Event("click"));
-  assert.equal(app.storedEvents().filter((event) => event.type === "answer").length, 0);
-  app.answerChoices[0].dispatchEvent(new Event("click"));
+  openAnswer(app.disclosures[0]);
   app.toggleVisibleAnswers.dispatchEvent(new Event("click"));
+  for (const disclosure of app.disclosures) disclosure.dispatchEvent(new Event("toggle"));
+  app.window.dispatchEvent(new Event("focus"));
+  assert.deepEqual(app.storedEvents().map(event => [event.type, event.itemId]),
+    [["view", "steel.test-0"], ["view", "steel.test-1"]]);
+  tops[1] = -500;
+  app.answerChoices[0].dispatchEvent(new Event("click"));
   app.answerChoices[2].dispatchEvent(new Event("click"));
+  app.answerChoices[4].dispatchEvent(new Event("click"));
   const answers = app.storedEvents().filter((event) => event.type === "answer");
-  assert.equal(answers.length, 2);
-  assert.equal(answers.every((event) => !event.independent), true);
+  assert.deepEqual(answers.map(event => event.independent), [false, false, true]);
+});
+
+test("bulk views wait for a visible tab, stop on close and check the screen before grading", () => {
+  const tops = [300, 700, 900];
+  const app = catalogWithAnswerPositions(tops);
+  app.document.hidden = true;
+  app.toggleVisibleAnswers.dispatchEvent(new Event("click"));
+  app.window.dispatchEvent(new Event("scroll"));
+  assert.equal(app.storedEvents().length, 0);
+  app.document.hidden = false;
+  app.document.dispatchEvent(new Event("visibilitychange"));
+  assert.deepEqual(app.storedEvents().map(event => event.itemId), ["steel.test-0"]);
+  tops[1] = 200;
+  app.answerChoices[2].dispatchEvent(new Event("click"));
+  assert.equal(app.storedEvents().find(event => event.type === "answer").independent, false);
+  app.toggleVisibleAnswers.dispatchEvent(new Event("click"));
+  tops[2] = 100;
+  app.window.dispatchEvent(new Event("scroll"));
+  assert.ok(!app.storedEvents().some(event => event.itemId === "steel.test-2"));
+  openAnswer(app.disclosures[2]);
+  assert.equal(app.storedEvents().at(-1).itemId, "steel.test-2");
 });
 
 test("explicit retry records a new assisted attempt without erasing the first answer", () => {

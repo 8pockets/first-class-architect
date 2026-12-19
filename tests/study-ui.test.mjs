@@ -740,7 +740,7 @@ test("the set bulk toggle opens only the displayed questions and does not count 
   assert.equal(app.cards.slice(0, 10).every((card) => card.querySelector("[data-answer-disclosure]").open), true);
   assert.equal(app.cards.slice(10).some((card) => card.querySelector("[data-answer-disclosure]").open), false);
   assert.equal(app.state().done.length, 0);
-  assert.equal(app.events().filter((event) => event.type === "answer").length, 0);
+  assert.equal(app.events().length, 0, "opening the set without displaying any answer bodies records nothing");
   assert.equal(app.$("study-session-daily").textContent, "今日 残り10問");
   app.$("study-toggle-answers").click();
   assert.equal(app.cards.every((card) => !card.querySelector("[data-answer-disclosure]").open), true);
