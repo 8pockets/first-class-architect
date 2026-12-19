@@ -162,6 +162,107 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     }
   });
 
+  it("fits wrapped understanding notes on input, opening favorites and rotating the phone", async t => {
+    const { page, login, synced } = await open(t);
+    await page.goto("/chapters/rc/");
+    await login.click();
+    await synced();
+    const card = page.locator(".principle-card:visible").first();
+    const toggle = card.locator("[data-answer-disclosure] > summary");
+    const field = card.locator(".understanding-note textarea");
+    const height = async () => {
+      const [visible, content, top] = await field.evaluate(el => [el.clientHeight, el.scrollHeight, el.scrollTop]);
+      assert.equal(visible, content);
+      assert.equal(top, 0);
+      return visible;
+    };
+    await card.locator("[data-favorite-toggle]").click();
+    await synced();
+    await toggle.click();
+    const empty = await height();
+    await field.fill("一行目\n二行目\n三行目");
+    assert.equal(await height(), empty);
+    await field.press("End");
+    await field.press("Enter");
+    assert.ok(await height() > empty);
+    const note = "コンクリートは圧縮力を、鉄筋は引張力を負担する。".repeat(40);
+    await field.fill(note);
+    assert.ok(await height() > phone.height);
+    await card.getByText("メモを保存").click();
+    await synced();
+    await page.goto("/favorites/");
+    await toggle.click();
+    assert.equal(await field.inputValue(), note);
+    const portrait = await height();
+    assert.ok(portrait > phone.height);
+    await page.setViewportSize({ width: phone.height, height: phone.width });
+    await page.waitForFunction(h => document.querySelector(".understanding-note textarea").clientHeight < h, portrait);
+    assert.ok(await height() < portrait);
+    await page.setViewportSize(phone);
+    await page.waitForFunction(h => document.querySelector(".understanding-note textarea").clientHeight === h, portrait);
+    assert.equal(await height(), portrait);
+    // Measuring a long note at the end of the page must not move the caret off screen.
+    const position = await field.evaluate(el => {
+      el.focus();
+      el.setSelectionRange(el.value.length, el.value.length);
+      el.scrollIntoView({ block: "end", behavior: "instant" });
+      window.scrollBy({ top: 180, behavior: "instant" });
+      return scrollY;
+    });
+    await page.keyboard.press("Enter");
+    assert.ok(await height() > portrait);
+    assert.ok(Math.abs(await page.evaluate(() => scrollY) - position) <= 1);
+    await field.fill("短いメモ");
+    assert.equal(await height(), empty);
+  });
+
+  it("keeps a manually enlarged note until clearing or reopening, with its text as the minimum", async t => {
+    const { page, login, synced } = await open(t, { isMobile: false });
+    await page.setViewportSize({ width: 1200, height: 900 });
+    await page.goto("/chapters/steel/");
+    await login.click();
+    await synced();
+    const card = page.locator(".principle-card:visible").first();
+    const toggle = card.locator("[data-answer-disclosure] > summary");
+    const field = card.locator(".understanding-note textarea");
+    const drag = async distance => {
+      await field.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+      const box = await field.boundingBox();
+      const x = box.x + box.width - 5, y = box.y + box.height - 5;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x, y + distance, { steps: 5 });
+      await page.mouse.up();
+    };
+    await toggle.click();
+    const height = () => field.evaluate(el => el.clientHeight);
+    const empty = await height();
+    const lines = count => Array(count).fill("梁の曲げ").join("\n");
+    await field.fill(lines(8));
+    const eight = await height();
+    assert.ok(eight > empty);
+    await drag(96);
+    const manual = await height();
+    assert.ok(manual > eight);
+    await field.fill(lines(9));
+    assert.equal(await height(), manual);
+    await field.fill(lines(14));
+    assert.ok(await height() > manual);
+    await field.fill(lines(8));
+    assert.equal(await height(), manual);
+    await drag(-180);
+    assert.equal(await height(), eight);
+    assert.equal(await field.evaluate(el => el.scrollHeight), eight);
+    await drag(96);
+    await toggle.click();
+    await toggle.click();
+    assert.equal(await field.inputValue(), lines(8));
+    assert.equal(await height(), eight);
+    await drag(96);
+    await field.fill("");
+    assert.equal(await height(), empty);
+  });
+
   it("keeps the draft in place when another tab adds a newer favorite", async t => {
     const { context, page, login, synced } = await open(t);
     await page.goto("/chapters/rc/");
