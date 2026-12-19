@@ -61,4 +61,3 @@
   text-underline-offset: 4px;
 }
 .explanation-image + .explanation-image { margin-top: 6px; }
-.explanation-image + .three-point { border-top: 1px solid var(--line); }
