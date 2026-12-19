@@ -165,8 +165,9 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.ok(Math.abs((await field.boundingBox()).y - y) < 1);
   });
 
-  it("reserves space for a delayed Google button on guest pages", async t => {
+  it("keeps the Google button in place and its frame transparent in dark mode", async t => {
     const { page, retry, login } = await open(t);
+    await page.emulateMedia({ colorScheme: "dark" });
     await page.clock.install();
     for (const [path, selector] of [["/", ".chapter-card"], ["/chapters/rc/", ".principle-card"],
       ["/favorites/", "#favorite-page-status"]]) {
@@ -196,6 +197,9 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       });
       assert.equal(positions[0][0], before.y, path);
       assert.deepEqual(positions[1], positions[0], path);
+      assert.equal(await page.locator("#steel-login").getAttribute("data-theme"), "filled_black", path);
+      const frame = page.locator("#steel-login iframe");
+      assert.equal(await frame.evaluate(el => getComputedStyle(el).colorScheme), "light", path);
     }
     const config = await hold(page, "**/api/v1/auth-config");
     await page.goto("/chapters/rc/");
