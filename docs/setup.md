@@ -34,7 +34,9 @@ uv run --locked python -m http.server 8766 --bind 127.0.0.1 --directory tmp/page
 
 ### 学習画面のスタイル
 
-Workers版とPages版は同じHTMLとCSSを使う。`@heroui/styles` のライトテーマとボタン、カード、チップのスタイルを `principle_catalog/static/heroui.css` に収録し、問題文の組版や学習画面の配置は `styles.css` で調整する。配信時は自サイトから読み込み、Python単独でもビルドできる。
+Workers版とPages版は同じHTMLとCSSを使う。`@heroui/styles` のライトテーマとボタン、カード、チップを `principle_catalog/static/heroui.css` に収録し、ダーク配色と画面の配置は `styles.css` で調整する。配信時は自サイトから読み込み、Python単独でもビルドできる。
+
+右上の設定から「自動」「ライト」「ダーク」を選べる。初期値の「自動」は端末の配色変更に追従する。`appearance.js` は描画前にこのブラウザの設定（`localStorage` の `architect-appearance:v1`）を読み込む。「自動」に戻すと設定を削除する。学習記録の同期や引き継ぎには含めない。印刷は白地を保つ。
 
 HeroUIのバージョンを更新するときは、`npm ci` の後に `npm run ui:styles` でCSSを再生成する。抽出箇所が変わった場合は `scripts/vendor-heroui.mjs` を確認する。サイトを再ビルドし、`npm run test:pwa` で選択肢の幅、小項目の絞り込み、図の拡大と解説を開いたときの位置を確認する。
 
