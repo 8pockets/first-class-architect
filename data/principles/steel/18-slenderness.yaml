@@ -108,12 +108,26 @@ principles:
       B: 柱の上限250以内に収まる
     correct: A
   display_content:
-    rule: 圧縮材の有効細長比は、主要な柱を200以下、柱以外を250以下とする。220は主要な柱の上限200を超える。ラチス材の上限160とは区別する。
+    rule: 主要な柱の上限は200です。有効細長比220は、上限を20超えています。
     applicability:
-    - 圧縮力を負担する構造耐力上主要な部材
-    - 柱・柱以外の上限は施行令第65条
-    - 有効細長比の制限と圧縮耐力の照査は別に行う
-    numbers_exceptions: []
+    - 有効細長比は、座屈しやすさを表す指標です。同じ断面なら、横から支えられずに曲がれる長さが長いほど大きくなります。
+    numbers_exceptions:
+    - 施行令第65条の「以下」には上限そのものも含みます。200ならこの条件を満たし、201なら超過です。
+    lesson:
+      heading: 220を比べる相手は200か250か
+      mistake: 250は柱以外の圧縮材に使う上限です。220が250以下でも、主要な柱の条件は満たしません。
+      takeaway: まず柱かどうかを確認する。柱なら200以下。
+      table:
+      - - 圧縮材の種類
+        - 上限
+        - 220の判定
+      - - 主要な柱
+        - '200'
+        - 超える
+      - - 柱以外
+        - '250'
+        - 範囲内
+      related: S-K6-TRUSS-MEMBER-IN-OUT-PLANE-BUCKLING-LENGTH
   verification:
     statement_source: verified
     explanation_completeness: complete

@@ -88,10 +88,24 @@ principles:
       B: 応力を検討し、たわみは省く
     correct: A
   display_content:
-    rule: 鉄骨梁は応力だけでなく、たわみも検討する。
+    rule: たわみの検討を省略できない鉄骨梁では、応力とたわみの両方を確かめます。
     applicability:
-    - たわみ検討を省略できる条件に該当しない鉄骨梁
-    numbers_exceptions: []
+    - 床を支える梁を思い浮かべてください。応力の検討では、荷重を受けた梁の中にどれだけの力が生じるかを調べます。たわみの検討では、梁が何mm下がるかを調べます。
+    - 応力が許容範囲でも、たわみが大きいと床の使い勝手や仕上げに支障が出ることがあります。そこで変形量にも別の上限を設けます。
+    numbers_exceptions:
+    - 例えば、たわみの上限を15mmとした梁で計算値が18mmなら、18−15＝3mmの超過です。応力の検討に通っていても、このたわみは認められません。
+    lesson:
+      heading: 壊れなくても使いにくくなるのはなぜ？
+      mistake: 「応力を検討し、たわみは省く」とすると、例の3mmの超過を見逃します。設問では省略条件に当てはまりません。
+      takeaway: 梁に生じる力と、梁が下がる量を別々に確かめます。
+      table:
+      - - 検討
+        - 確かめる量の例
+      - - 応力
+        - 曲げモーメント・せん断力
+      - - たわみ
+        - 荷重で生じる変位（mm）
+      related: S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -122,12 +136,32 @@ principles:
       B: たわみの検討を省略する条件を満たす
     correct: A
   display_content:
-    rule: 有効長さ6mは6,000mmで、その1/15は400mm。梁せい400mmはこの値と等しく、「超える」という条件を満たさないため、たわみの検討は省略できない。
+    rule: 梁せい400mmは有効長さの1/15とちょうど等しいため、この条件ではたわみの検討を省略できません。
     applicability:
-    - 鉄骨梁のたわみの検討
-    - 梁せい>有効長さ/15
-    - 振動や仕上げなどの使用性は別途確認する
-    numbers_exceptions: []
+    - 梁せいは、梁の断面の上端から下端までの高さです。これを、梁に沿って測る有効長さの1/15と比べます。
+    numbers_exceptions:
+    - 有効長さは6m＝6,000mmです。6,000mm÷15＝400mmが境目です。
+    - 設問の条件は「梁せいが400mmを超える」です。400mmちょうどは含みません。
+    lesson:
+      heading: 「超える」と「等しい」を分ける
+      mistake: 「400mm以上」と読めば400mmでも省略できますが、「超える」ときに省略できるのは400mmより大きい側だけです。
+      takeaway: 長さの単位をそろえ、「超える」なら等しい場合を除きます。
+      table:
+      - - 梁せい
+        - 400mmとの差
+        - 省略
+      - - 399mm
+        - −1mm
+        - 不可
+      - - 400mm
+        - 0mm
+        - 不可
+      - - 401mm
+        - ＋1mm
+        - 可
+      more: この比較は、設問の条件でたわみの検討を省けるかを決めるものです。振動や仕上げについては、必要な確認を別に行います。
+      related: S-K6-STEEL-BEAM-DEFLECTION-LIMITS
+      more_title: 省略できないときの次の手順
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -157,12 +191,28 @@ principles:
       B: 24mm
     correct: A
   display_content:
-    rule: 長期荷重時のたわみの目安は、通常の両端支持梁でL/300以下、片持ち梁でL/250以下である。Lはスパンで、両端支持梁のスパンが6mなら6,000÷300＝20mmとなる。別途の振動・仕上げ等の条件も確認する。
+    rule: 両端で支える梁にL/300の制限を使うと、スパン6mで許されるたわみは20mmまでです。
     applicability:
-    - 一般的な鉄骨梁
-    - 長期荷重に対するたわみ
-    - 両端支持と片持ちを区別する
-    numbers_exceptions: []
+    - Lはスパンで、この梁では左右の支点間の長さです。たわみは荷重を受けて梁が下がる量です。ここでは長期荷重に対するたわみの上限を求めます。
+    numbers_exceptions:
+    - 6mを6,000mmに直し、L÷300＝6,000mm÷300＝20mmと計算します。20mmちょうどは上限内で、21mmなら超過です。
+    lesson:
+      heading: 6mの300分の1をmmで求める
+      mistake: 24mmは6,000mm÷250の答えです。これは同じ長さの片持ち梁にL/250の目安を使った場合で、支え方が違います。
+      takeaway: 支え方から分母を選び、スパンをmmに直して割ります。
+      table:
+      - - 支え方
+        - 目安
+        - L＝6mの上限
+      - - 両端支持
+        - L/300以下
+        - 20mm
+      - - 片持ち
+        - L/250以下
+        - 24mm
+      more: 片持ち梁は一端を固定し、反対側が自由な梁です。ここでは固定端から先端までの長さをLとします。仕上げや振動に個別の条件がある場合は、それも確認します。
+      related: S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION
+      more_title: 片持ち梁ではどう考える？
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -189,10 +239,18 @@ principles:
       B: 300〜600mm程度
     correct: B
   display_content:
-    rule: 一般的な鉄骨構造の梁せいは、スパンの1/30〜1/15程度である。9mは9,000mmなので、9,000÷30＝300mmから9,000÷15＝600mmが目安となる。
+    rule: 一般的な鉄骨梁のせいはスパンの1/30〜1/15程度なので、スパン9mなら300〜600mmが目安です。
     applicability:
-    - 一般的な鉄骨構造の概略寸法
-    numbers_exceptions: []
+    - スパンは梁を支える位置どうしの距離、梁せいは断面の上端から下端までの高さです。最初にスパン9mを9,000mmに直します。
+    numbers_exceptions:
+    - 小さい方の目安は9,000mm÷30＝300mmです。大きい方は9,000mm÷15＝600mmです。
+    lesson:
+      heading: スパン9mをmmにそろえる
+      mistake: 900〜1,800mmを9,000mmで割ると1/10〜1/5です。これは一般的な鉄骨梁のせいを見積もる割合より大きくなります。
+      takeaway: 計画時の目安は、スパンを30で割った値から15で割った値までです。
+      more: この範囲は梁の寸法を仮に決めるために使います。荷重や支え方によって必要な断面は変わるため、範囲内に収まっても、それだけで応力やたわみの検討を終えることはできません。
+      related: S-K6-STEEL-BEAM-DEFLECTION-CHECK
+      more_title: 目安で梁せいを選んだ後は？
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -221,11 +279,25 @@ principles:
       B: 軸方向力とねじりモーメント
     correct: A
   display_content:
-    rule: 通常の鉛直荷重を受ける鉄骨梁では、曲げモーメントとせん断力を基本の設計応力として検討する。軸力・ねじりが生じる条件では、それらも無視しない。
+    rule: 床の重さなどを鉛直に受ける一般的な鉄骨梁では、曲げモーメントとせん断力を基本に計算します。
     applicability:
-    - 通常の鉛直荷重を受ける梁の基本計算
-    - 軸力・ねじりを伴う特殊な荷重条件は別途加味する
+    - 両端で支えた梁の中央を真下に押す場面を考えます。梁を弓なりに曲げる作用が曲げモーメントです。
+    - 次に、支点と荷重点の間で梁を切ったと想像します。切り口の両側を上下にずらそうとする力がせん断力です。
     numbers_exceptions: []
+    lesson:
+      heading: 上から荷重を受ける梁に生じる力
+      mistake: 軸方向力は梁の長さ方向に押す・引く力、ねじりモーメントは長さ方向の軸のまわりにひねる作用です。この二つだけでは、中央を押したときの曲げとずれを説明できません。
+      takeaway: 荷重の向きを見て、梁がどこで曲がり、どの切り口がずれようとするかを考えます。
+      table:
+      - - H形鋼梁の部分
+        - 主に負担する作用
+      - - 上下の板（フランジ）
+        - 曲げモーメント
+      - - 上下の板をつなぐ板（ウェブ）
+        - せん断力
+      more: 梁に沿って押す力が加わる場合は軸方向力も調べます。荷重の作用線が断面のせん断中心から横に外れる場合は、ねじりも検討します。
+      related: S-K6-STEEL-BEAM-DEFLECTION-CHECK
+      more_title: 軸方向力やねじりも生じる場合
   verification:
     statement_source: verified
     explanation_completeness: complete

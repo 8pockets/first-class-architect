@@ -66,6 +66,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
         "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png",
         "history-transfer/index.html", "assets/history-transfer.js", "assets/history-transfer-ui.js",
         "assets/explanation-images.js", "assets/explanation-images.css",
+        "assets/rule-demos.js", "assets/rule-lessons.css",
         "assets/steel-app.js", "assets/steel-journal.js", "assets/steel-store.js",
     }
     manifest = json.loads((worker / "assets/review-items.json").read_text())

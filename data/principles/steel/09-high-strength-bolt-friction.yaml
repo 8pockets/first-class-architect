@@ -169,11 +169,18 @@ principles:
       B: 約2.5倍
     correct: B
   display_content:
-    rule: この組合せでは1,000÷400＝2.5なので、高力ボルトの引張強さは普通ボルトの約2.5倍になる。一般的な目安は2〜3倍で、比較する強度区分によって変わる。
+    rule: この2種類の引張強さを比べると、高力ボルトは普通ボルトの約2.5倍です。
     applicability:
-    - 代表的な強度区分による概略比較
-    - 高力ボルトと普通ボルトの全製品で一定倍率とはしない
-    numbers_exceptions: []
+    - 引張強さは、引っ張ったときの最大荷重を元の断面積で割った値です。今回はどちらもN/mm²で示されているので、値どうしをそのまま割れます。
+    numbers_exceptions:
+    - 高力ボルトの1,000N/mm² ÷ 普通ボルトの400N/mm² ＝ 2.5。強度区分の組合せが変われば比も変わります。
+    lesson:
+      heading: 強さの比と増えた分の比を区別する
+      mistake: 1.5は、差の600を400で割った増加分の比です。元の強さ1倍を含めると、全体は1＋1.5＝2.5倍です。
+      takeaway: 何倍かを聞かれたら、比べる値を基準の値で割る。
+      more: ここで比べたのは材料の引張強さです。ボルト1本で伝えられる力を比べるには、断面積や接合の仕組みも確認します。
+      related: S-K6-HIGH-STRENGTH-BOLT-ALLOWABLE-SHEAR-TABLE
+      more_title: ボルト1本の耐力も2.5倍？
   verification:
     statement_source: verified
     explanation_completeness: complete

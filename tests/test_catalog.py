@@ -1199,14 +1199,15 @@ def test_study_brief_always_shows_answer_and_three_points() -> None:
     assert "## 結論を左右する条件" in brief
 
 
-def test_study_brief_keeps_an_empty_typed_third_facet_visible() -> None:
+def test_study_brief_keeps_an_empty_typed_third_facet_visible(monkeypatch) -> None:
     catalog = load_catalog()
-    item = next(
-        candidate
-        for candidate in catalog.principles
-        if candidate.editorial_status == "source_checked"
-        and not display_facets(catalog, candidate).tertiary.values
-    )
+    # Current steel rules all have a lesson. Older chapters can still omit qualifiers.
+    item = next(candidate for candidate in catalog.principles if candidate.type == "rule")
+    item = replace(item, display_content=replace(item.display_content, lesson=None, numbers_exceptions=()))
+    catalog = replace(catalog, principles=tuple(
+        item if candidate.id == item.id else candidate for candidate in catalog.principles
+    ))
+    monkeypatch.setattr("principle_catalog.study.load_catalog", lambda: catalog)
     tertiary = display_facets(catalog, item).tertiary
 
     brief = study_brief(item.id)

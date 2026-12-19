@@ -36,12 +36,16 @@ principles:
       B: 17mm
     correct: B
   display_content:
-    rule: 普通ボルト孔径はボルト径より1mmを超えて大きくできない。ただし径20mm以上で構造耐力上支障がなければ1.5mmまで大きくできる。
+    rule: 軸径16mmの普通ボルトは、施行令の原則では孔径17mmまでです。
     applicability:
-    - 建築基準法施行令第68条の普通ボルト
-    - 1.5mmの例外は軸径20mm以上かつ構造耐力上支障がない場合
+    - 孔径はボルトを通す穴の直径です。施行令第68条第4項では、普通ボルトの軸径に足せる寸法は原則1mmまでです。
     numbers_exceptions:
-    - 1.5mmの例外は軸径20mm以上かつ構造耐力上支障がない場合
+    - 16mm＋1mm＝17mm。軸径20mm以上で構造耐力上支障がない場合の「＋1.5mm」は、軸径16mmには使えません。
+    lesson:
+      heading: 軸径16mmに足せるのは何mm？
+      mistake: 18mmにするには2mmの余裕が必要です。これは高力ボルトの原則と取り違えた値です。
+      takeaway: 普通ボルトの法令上の原則は、直径に1mmを足す。
+      related: S-K6-ORDINARY-BOLT-HOLE-DIAMETER-AIJ
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -114,11 +118,25 @@ principles:
       B: 20.5mm
     correct: B
   display_content:
-    rule: 日本建築学会の「鋼構造設計規準」では、普通ボルトの軸径に0.5mmを加える。軸径20mmなら孔径は20.5mmとなる。
+    rule: 日本建築学会の「鋼構造設計規準」に従うので、孔径は20.5mmです。
     applicability:
-    - 普通ボルトの孔径を日本建築学会の規準で決める場合
+    - 最初に、どの規定の値を問われているかを確認します。この規準で普通ボルトの孔径を求めるときは、軸径に0.5mmを足します。
     numbers_exceptions:
-    - 施行令による原則の上限（軸径＋1mm）と区別する
+    - 軸径20mm＋0.5mm＝20.5mmです。
+    lesson:
+      heading: 問われたのは学会の規準か施行令か
+      mistake: 21.5mmは、施行令で軸径20mm以上かつ構造耐力上支障がない場合に認める上限です。今回指定された規準の寸法とは違います。
+      takeaway: 「学会の規準」と読んだら、普通ボルトは＋0.5mm。
+      table:
+      - - 普通ボルトの孔
+        - 軸径20mmの場合
+      - - 学会の設計規準
+        - 20.5mm
+      - - 施行令の原則上限
+        - 21mm
+      - - 施行令の例外上限
+        - 21.5mm
+      related: S-K6-ORDINARY-BOLT-HOLE-CLEARANCE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -166,10 +184,16 @@ principles:
       B: ナット外へ5〜6山出す
     correct: A
   display_content:
-    rule: ねじ部はナットより外へ2〜3山程度出す。
+    rule: 普通ボルトのねじ山は、締付け後にナットの外へ2〜3山出すのが目安です。
     applicability:
-    - 普通ボルトのせん断接合
+    - ナットの外側の面からボルトの先端を見ます。その面より先に見えるねじ山が、ここで数える山数です。ナットの中でかみ合う部分は数に含めません。
     numbers_exceptions: []
+    lesson:
+      heading: どこからねじ山を数える？
+      mistake: 5〜6山というのは、目安を超えて先端が長く出た状態です。外に余るねじを増やしても、ナットの中でかみ合う長さは増えません。
+      takeaway: 締めた後、ナットの先に見える山を2つか3つ数える。
+      related: S-K6-ORDINARY-BOLT-WASHER-UNDER-NUT
+      diagram: nut
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -195,10 +219,16 @@ principles:
       B: ボルト頭側だけに座金を置く
     correct: A
   display_content:
-    rule: 普通ボルト接合では、ナット側に必ず座金を用いる。
+    rule: 普通ボルト接合では、ナットと鋼板の間に座金を入れます。
     applicability:
-    - 普通ボルトのせん断接合
+    - 座金は中央に孔のある薄い板です。ナットを締めると、その押付け力を座金が受け、鋼板へ伝えます。ボルトの頭と反対の端を見てください。
     numbers_exceptions: []
+    lesson:
+      heading: 座金は何と何の間に挟む？
+      mistake: 頭側だけに置くと、締め付けるナットが直接鋼板に当たります。ナット側に座金を用いる条件を満たしません。
+      takeaway: 鋼板から外へ、座金、ナット、余ったねじ山の順。
+      related: S-K6-ORDINARY-BOLT-THREAD-PROJECTION
+      diagram: nut
   verification:
     statement_source: verified
     explanation_completeness: complete

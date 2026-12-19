@@ -1,0 +1,161 @@
+/* A rule is readable without a diagram, JavaScript or remote images. */
+.rule-lesson { min-width: 0; overflow-wrap: anywhere; }
+.rule-lesson .three-point dt { margin-top: 20px; font-size: .875rem; }
+.rule-lesson .three-point dd { margin: 0; }
+.rule-lesson .three-point > div:first-child dt { margin-top: 10px; }
+.rule-lesson .three-point > div:first-child dd:first-of-type {
+  font-weight: 620;
+  font-size: 1.03rem;
+  line-height: 1.7;
+}
+.rule-lesson .three-point > div:last-child {
+  padding: 12px 14px;
+  background: var(--wash);
+  border-radius: 12px;
+  margin: 18px 0;
+  font-weight: 550;
+}
+.rule-lesson .three-point > div:last-child dt { margin-top: 0; }
+.rule-lesson .three-point > div:nth-last-child(2) dt { color: var(--notice-ink); }
+.rule-lesson p + p { margin-top: .65em; }
+.rule-lesson > details, .rule-lesson > .lesson-related { border-top: 1px solid var(--line); }
+.rule-lesson > details > summary, .rule-lesson > .lesson-related {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 0;
+  font-size: .9rem;
+}
+.rule-lesson > details[open] { padding-bottom: 12px; }
+.rule-lesson > details > summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border: solid var(--ink-soft);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  margin-right: 6px;
+}
+.rule-lesson > details[open] > summary::after { transform: rotate(225deg); }
+.lesson-sources p, .lesson-sources .authority-sources { font-size: .83rem; color: var(--ink-soft); }
+.lesson-related::after { content: "→"; }
+.rule-lesson .three-point .lesson-figure { margin-top: 14px; }
+.lesson-figure .figure-zoom { background: #f8fbff; padding: 6px 0 10px; }
+.lesson-figure svg { display: block; width: min(100%, 510px); height: auto; margin: auto; }
+.image-picture svg:is(.lesson-diagram, .draft) { background: #f8fbff !important; }
+.rule-lesson table {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: .875rem;
+  line-height: 1.55;
+}
+.rule-lesson :is(th, td) {
+  padding: 9px 8px;
+  text-align: start;
+  vertical-align: middle;
+  line-break: strict;
+}
+.rule-lesson th { font-weight: 600; }
+.rule-lesson thead th { color: var(--ink-soft); background: var(--paper); }
+.rule-lesson thead th:first-child { border-top-left-radius: 9px; }
+.rule-lesson thead th:last-child { border-top-right-radius: 9px; }
+.rule-lesson tbody :is(th, td) { border-top: 1px solid var(--line); }
+.rule-lesson tr > * + * { border-left: 1px solid var(--line); }
+
+/* Isolated controls for the five optional worked examples. */
+.rule-demo {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 15px;
+  font-size: .875rem;
+  line-height: 1.6;
+}
+.rule-lesson .three-point .rule-demo { margin-top: 14px; }
+.rule-demo h5 { font-size: 1rem; margin: 0 0 6px; }
+.demo-instructions, .demo-footer { color: var(--ink-soft); }
+.rule-demo button, .rule-demo select { font-size: .875rem; }
+.demo-controls { display: grid; gap: 8px; margin: 12px 0; }
+.rule-demo .ctrl, .rule-demo .rangeControl label, .demo-footer, .demo-result > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.rule-demo .ctrl, .rule-demo .rangeControl label { font-weight: 570; }
+.rule-demo .paired { display: grid; gap: 8px; }
+.rule-demo .options, .rule-demo .stops {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.rule-demo select, .rule-demo button[data-param] {
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  min-width: 48px;
+  padding: 6px 12px;
+}
+.rule-demo select { width: 145px; }
+.rule-demo .options button { min-width: 70px; }
+.rule-demo button[aria-pressed="true"] {
+  background: var(--main);
+  color: var(--on-main);
+  border-color: var(--main);
+}
+.rule-demo .stops button { padding: 4px; flex: 1 1 auto; min-width: 44px; font-size: .8125rem; }
+.rule-demo output { font-size: 1.12rem; color: var(--blue); }
+.rule-demo input[type=range] {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--main);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.demo-drawing { display: grid; gap: 8px; }
+.demo-drawing button {
+  background: #f8fbff;
+  width: 100%;
+  padding: 4px 0;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+.demo-drawing svg { display: block; width: min(100%, 510px); height: auto; margin: auto; }
+.rule-demo .matrix { background: var(--card); }
+.rule-demo .matrix :is(th,td) { text-align: center; }
+.rule-demo .matrix .mark, .lesson-table .mark {
+  background: var(--notice-bg);
+  color: var(--notice-ink);
+  box-shadow: inset 0 0 0 2px #e58c33;
+  font-weight: 650;
+}
+.demo-result {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card);
+}
+.demo-result strong { font-size: 1.4rem; color: var(--blue); line-height: 1.4; }
+.demo-result small { margin-left: 4px; font-size: .9rem; }
+.demo-result p { margin-top: 4px; }
+.demo-comparison { margin-top: 8px; }
+.demo-footer { font-size: .8rem; margin-top: 6px; }
+.demo-footer button { background: transparent; padding: 6px 2px; font-size: .82rem; }
+@container question (max-width: 440px) {
+  .rule-lesson :is(th, td) { padding: 8px 5px; font-size: .8125rem; }
+  .rule-lesson .three-point .rule-demo { padding: 10px; }
+  .rule-demo .options button { padding: 5px 8px; min-width: 58px; }
+}
+@media print {
+  .rule-demo, .rule-lesson > details, .lesson-related { display: none !important; }
+}

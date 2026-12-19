@@ -45,12 +45,24 @@ principles:
       B: 600mm以上
     correct: A
   display_content:
-    rule: 所定の構造計算を行わない場合、鉄骨柱の埋込み深さを柱の大きい見付け幅の2倍以上とする。
+    rule: 柱幅400mmなら、埋込み柱脚の深さは800mm以上です。
     applicability:
-    - 通常の埋込み形式柱脚
-    - 告示の所定の構造計算による適用除外を用いない場合
+    - 埋込み柱脚では鉄骨柱を基礎の中に入れて、周囲のコンクリートに力を伝えます。所定の計算による除外を使わないので、実際に埋める深さは大きい方の見付け幅の2倍以上必要です。
     numbers_exceptions:
-    - 告示の所定の構造計算による適用除外を用いない場合
+    - 400mm×2＝800mm。これより浅い600mmでは200mm不足します。
+    lesson:
+      heading: 実際にコンクリートの中へ入れる長さ
+      mistake: 600mmは400mmの1.5倍です。これは応力解析で固定点の位置を仮定するときの目安で、実際に埋める深さの下限には使えません。
+      takeaway: 実物の埋込みは2倍、計算上の固定点は1.5倍。
+      table:
+      - - 幅400mmの柱
+        - 基礎上端からの距離
+      - - 埋込み深さの下限
+        - 下へ800mm
+      - - 解析用の固定点の目安
+        - 下へ600mm
+      related: S-K6-EMBEDDED-BASE-EFFECTIVE-FIXED-POINT
+      diagram: embedment
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -97,12 +109,16 @@ principles:
       B: 2000mm²以上
     correct: B
   display_content:
-    rule: 所定の構造計算を行わない場合、アンカーボルト全断面積を柱最下端断面積の20%以上とする。
+    rule: 露出柱脚のアンカーボルトは、全本の断面積を合わせて2,000mm²以上必要です。
     applicability:
-    - 通常の露出形式柱脚
-    - 所定の構造計算による当該仕様の適用除外を用いない場合
+    - 基準にするのは柱の最下端の断面積です。今回は構造計算による除外を使わないので、アンカーボルト全体でその20％以上を確保します。
     numbers_exceptions:
-    - 所定の構造計算による当該仕様の適用除外を用いない場合
+    - 10,000mm²×0.20＝2,000mm²。例えば同じ断面積のボルト4本で均等に確保するなら、1本当たり500mm²以上が必要です。
+    lesson:
+      heading: 20％を掛けるのはどの断面積？
+      mistake: 1,000mm²は柱断面積の10％です。必要な割合の半分しかありません。1本ずつの値と、全本を足した値の違いにも注意します。
+      takeaway: 柱の一番下の面積の5分の1を、全ボルトで確保する。
+      related: S-K6-EXPOSED-BASE-PLATE-MINIMUM-THICKNESS
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -111,14 +127,18 @@ principles:
   order: 3
   type: rule
   display_content:
-    rule: 所定の構造計算を行わない場合、定着長さはアンカーボルト径の20倍以上とし、先端をかぎ状に折り曲げるか定着金物を設ける。
+    rule: 露出柱脚のアンカーボルトは、設問の条件では基礎に径の20倍以上定着させます。
     applicability:
-    - 露出形式柱脚
-    - 付着力を考慮した安全確認を別途行わない場合
-    - 露出柱脚
-    - 露出形式柱脚のアンカーボルト
+    - 定着長さは、引張力を基礎へ伝えるためにアンカーボルトをコンクリートの中に入れる長さです。長さを確保したうえで、先端をかぎ状に曲げるか定着金物などを設けます。
     numbers_exceptions:
-    - 所定の構造計算を行わない場合、定着長さはアンカーボルト径の20倍以上とし、先端をかぎ状に折り曲げるか定着金物を設ける。
+    - 例えば径24mmなら、24mm×20＝480mm以上です。20倍ちょうどは下限を満たします。
+    lesson:
+      heading: 基礎の中でボルトが抜けないようにする
+      mistake: 20倍未満にできるかは、付着力を考慮し、ボルトの抜け出しとコンクリートの破壊に対して安全かを確かめて判断します。今回はその確認をしていません。
+      takeaway: 基礎の中に20径。先端の定着方法も確かめる。
+      more: この定着の条項は、告示冒頭の構造計算による適用除外の対象から外れています。定着の項目自身にある安全確認の条件を読みます。
+      related: S-K6-COLUMN-BASE-NOTIFICATION-1456
+      more_title: 安全確認と適用除外の関係
   principle: 露出柱脚アンカーボルトの定着長さ
   question:
     prompt: 付着力を考慮した安全確認を別途行わない露出柱脚で、アンカーボルトの定着長さについて、正しい結論はどちらか。
@@ -142,6 +162,14 @@ principles:
     - '23161'
     - '23162'
     - '28163'
+    authoritative_sources:
+    - kind: notification
+      title: 平成12年建設省告示第1456号（平成19年改正を含む公表本文）
+      locator: 第一号ハ・同ただし書
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+      supports:
+      - statement
+      - conditions
   prerequisites:
   - S-K6-EXPOSED-BASE-MODEL-BY-DESIGN-TARGET
   editorial_status: source_checked
@@ -162,6 +190,14 @@ principles:
     question_codes:
     - '24163'
     - '28163'
+    authoritative_sources:
+    - kind: notification
+      title: 平成12年建設省告示第1456号（平成19年改正を含む公表本文）
+      locator: 第一号ヘ
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+      supports:
+      - statement
+      - conditions
   prerequisites:
   - S-K6-EXPOSED-BASE-MODEL-BY-DESIGN-TARGET
   editorial_status: source_checked
@@ -172,12 +208,16 @@ principles:
       B: 29mm
     correct: B
   display_content:
-    rule: アンカーボルト孔径は、公称軸径に5mm以下を加えた大きさとする。
+    rule: 露出柱脚のベースプレートに開ける孔は、軸径24mmなら直径29mmまでです。
     applicability:
-    - 通常の露出柱脚のベースプレートのアンカーボルト孔
-    - 公称軸径に対する孔径の上限
+    - ベースプレートは鉄骨柱の下に取り付ける鋼板です。そこに基礎から出たアンカーボルトを通します。孔の直径に認められる余裕は、ボルトの公称軸径に対して最大5mmです。
     numbers_exceptions:
-    - 上限は24＋5＝29mm。26mmは上限の範囲内だが、最大の孔径ではない。
+    - 24mm＋5mm＝29mm。左右それぞれに5mmを足すわけではありません。
+    lesson:
+      heading: 孔の直径に見込める余裕は何mm？
+      mistake: 26mmなら余裕は2mmで、上限の範囲内です。ただし、設問で求めているのは認められる最大の孔径です。
+      takeaway: アンカーボルト孔の上限は、直径に5mmを一度だけ足す。
+      related: S-K6-HIGH-STRENGTH-BOLT-HOLE-CLEARANCE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -186,11 +226,16 @@ principles:
   order: 5
   type: rule
   display_content:
-    rule: ベースプレート厚さはアンカーボルト径の1.3倍以上とする。
+    rule: 露出柱脚でアンカーボルトが径24mmなら、ベースプレートの厚さは31.2mm以上です。
     applicability:
-    - 露出柱脚でベースプレート厚さの仕様規定を適用する場合
+    - 柱の足元で力を伝える鋼板がベースプレートです。板の曲がりを抑えられるよう、仕様規定ではアンカーボルトの径を基準に板厚の下限を決めます。
     numbers_exceptions:
-    - 下限は24×1.3＝31.2mm。28.8mmは径の1.2倍にしかならない。
+    - 下限は24mm×1.3＝31.2mmです。31mmに切り下げると下限を割り込みます。
+    lesson:
+      heading: 24mmの1.3倍を求める
+      mistake: 28.8mmを24mmで割ると1.2倍です。必要な1.3倍に届かず、厚さが2.4mm足りません。
+      takeaway: 板の厚さは径の1.3倍以上。孔の直径と取り違えない。
+      related: S-K6-EXPOSED-BASE-ANCHOR-HOLE-CLEARANCE
   principle: 露出柱脚ベースプレートの厚さ
   question:
     prompt: 鉄骨造の露出柱脚を仕様規定に従って設計する。アンカーボルトの径が24mmのとき、ベースプレートの厚さの下限として、正しい結論はどちらか。
@@ -211,6 +256,14 @@ principles:
     question_codes:
     - 施工30141
     - '28163'
+    authoritative_sources:
+    - kind: notification
+      title: 平成12年建設省告示第1456号（平成19年改正を含む公表本文）
+      locator: 第一号ホ
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+      supports:
+      - statement
+      - conditions
   prerequisites:
   - S-K6-EXPOSED-BASE-MODEL-BY-DESIGN-TARGET
   editorial_status: source_checked
@@ -246,12 +299,16 @@ principles:
       B: 130kNを採用する
     correct: A
   display_content:
-    rule: 露出柱脚のせん断耐力は、ベースプレート下面の摩擦耐力とアンカーボルトせん断耐力のうち大きい方とし、両者を加算しない。
+    rule: 露出柱脚のせん断耐力には、摩擦とアンカーボルトの耐力を比べて大きい方の80kNを使います。
     applicability:
-    - 通常の露出柱脚の最大又は降伏せん断耐力
-    - 摩擦耐力とアンカーボルトせん断耐力の同時加算を見込まない評価
+    - 柱の足元を横にずらそうとする力に対し、まずベースプレートの下面で摩擦が働きます。孔に余裕があると、ボルト軸が孔の縁に当たって抵抗するまでにずれが生じます。
     numbers_exceptions:
-    - 80kNと50kNの大きい方は80kN。130kNは両者の合計なので採用しない。
+    - 80kN＞50kNなので、今回は摩擦耐力で決まります。逆に摩擦耐力が40kNなら、ボルト側の50kNで決まります。
+    lesson:
+      heading: 摩擦とボルトが効き始める時点を比べる
+      mistake: 130kNは80kNと50kNの合計です。両方が同じずれの時点で最大の抵抗を発揮するとは限らないので、全量を同時には見込みません。
+      takeaway: 摩擦とボルトは、足し算をする前に大きさを比べる。
+      related: S-K6-EXPOSED-BASE-ANCHOR-HOLE-CLEARANCE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -260,11 +317,18 @@ principles:
   order: 7
   type: rule
   display_content:
-    rule: 根巻き高さは柱の大きい見付け幅の2.5倍以上とし、上端部の帯筋を密に配置する。
+    rule: 柱の裾をコンクリートで覆う根巻き柱脚では、幅400mmなら根巻き高さが1,000mm以上必要です。
     applicability:
-    - 根巻き柱脚で根巻き高さの仕様規定を適用する場合
+    - 柱を正面と側面から見た幅のうち、大きい方を使います。根巻きは、基礎から上に立ち上げた鉄筋コンクリートで柱の足元を包む形式です。測るのはその立上りの高さです。
     numbers_exceptions:
-    - 高さの下限は400×2.5＝1,000mm。800mmは柱幅の2倍で不足する。
+    - 400mm×2.5＝1,000mmです。
+    lesson:
+      heading: 基礎の上からどこまで覆う？
+      mistake: 800mmは柱幅の2倍です。柱を基礎の中に埋め込むときの深さと取り違えると、根巻きの高さが200mm不足します。
+      takeaway: 基礎の上に巻く高さは、柱幅の2.5倍以上。
+      more: 根巻きの上端は、鉄骨柱からコンクリートへ力が集中して伝わる場所です。上端付近では帯筋を密に配置し、コンクリートを外側から拘束します。
+      related: S-K6-EMBEDDED-BASE-MINIMUM-DEPTH
+      more_title: 根巻き上端に帯筋を多く入れる理由
   principle: 根巻き柱脚の高さと上端拘束
   question:
     prompt: 鉄骨造の根巻き柱脚を仕様規定に従って設計する。柱の見付け幅の大きい方が400mmのとき、根巻き部分の高さの下限として、正しい結論はどちらか。
@@ -286,6 +350,14 @@ principles:
     - '20173'
     - '23163'
     - '29163'
+    authoritative_sources:
+    - kind: notification
+      title: 平成12年建設省告示第1456号（平成19年改正を含む公表本文）
+      locator: 第二号イ
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+      supports:
+      - statement
+      - conditions
   prerequisites: []
   editorial_status: source_checked
   verification:
@@ -319,12 +391,17 @@ principles:
       B: 基礎上端から600mm下
     correct: B
   display_content:
-    rule: 埋込み柱脚は、ベースプレート位置ではなく、基礎コンクリートまたは地中梁上端から柱幅の1.5倍下がった位置を固定点として計算する。
+    rule: 応力解析で仮定する固定点は、基礎コンクリートの上端から600mm下です。
     applicability:
-    - 埋込み形式柱脚の応力解析
-    - 柱脚の剛性を個別に検討しない場合の簡略なモデル
+    - 固定点は、計算上、柱の移動と回転を止めるとみなす位置です。埋め込まれた柱は周囲のコンクリートから少しずつ抵抗を受けるので、実物の先端と計算上の固定点が一致するとは限りません。
     numbers_exceptions:
-    - 柱幅400mmの1.5倍は600mmなので、固定点は基礎上端から600mm下となる。
+    - 剛性を個別に検討しないときは柱幅の1.5倍を使います。400mm×1.5＝600mmです。
+    lesson:
+      heading: 計算で柱の動きを止める位置
+      mistake: 800mmは柱幅の2倍で、仕様規定による埋込み深さの下限です。柱の先端にそのまま固定点を置くと、計算する柱の長さも変わります。
+      takeaway: 解析の固定点は、基礎の上から柱幅1.5個分だけ下がる。
+      related: S-K6-EMBEDDED-BASE-MINIMUM-DEPTH
+      diagram: embedment
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -397,11 +474,15 @@ principles:
       B: ナットを二重にして締め付ける
     correct: B
   display_content:
-    rule: アンカーボルトには座金を用い、ナットは二重使用または同等以上の効力を持つ戻り止めを行う。
+    rule: ほかの戻り止めを併用しないので、座金を入れたうえでナットを二重にします。
     applicability:
-    - 露出形式柱脚
-    - 露出柱脚
+    - 座金はナットの押付け力を受ける板です。戻り止めは、締めたナットが逆に回って緩むのを防ぐ処置です。露出柱脚ではこの2つの役割をそれぞれ満たします。
     numbers_exceptions: []
+    lesson:
+      heading: 座金と戻り止めの役割を分ける
+      mistake: 座金と通常のナット1個だけでは、戻り止めの条件が残ります。今回はナットの溶接や、同等以上の効力がある別の方法を使えません。
+      takeaway: 座金を確認したら、緩みを何で止めるかも確認する。
+      related: S-K6-COLUMN-BASE-NOTIFICATION-1456
   verification:
     statement_source: verified
     explanation_completeness: complete

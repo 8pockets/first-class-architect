@@ -15,6 +15,7 @@ from urllib.parse import urljoin, urlsplit
 import principle_catalog.catalog as catalog_module
 from principle_catalog.chapters import ChapterCatalog, load_chapters
 from principle_catalog.figures import question_figure
+from principle_catalog.lesson_diagrams import render_diagram
 from principle_catalog.learning_priority import LearningPriority, RANK_LABELS, load_priorities
 from principle_catalog.question_sheet import question_sheet_id
 from principle_catalog.practice import load_practice, render_practice
@@ -62,6 +63,7 @@ _OUTPUT_MARKER = ".principle-catalog-output"
 _OUTPUT_MARKER_CONTENT = "first-class-architect-principle-catalog:v1\n"
 _BASE_URL = re.compile(r"^https://[A-Za-z0-9.-]+/(?:[A-Za-z0-9._~-]+/)*$")
 _PUBLIC_ASSETS = (
+    "rule-lessons.css", "rule-demos.js",
     "heroui.css", "styles.css", "figure-viewer.js", "catalog.js", "answer-history.js", "study-session.js",
     "study-navigation.js", "study-ui.js", "practice-ui.js", "research.js", "chapter-home.js",
     "chapter-legacy.js", "favorites.js", "favorite-page.js", "og.png",
@@ -169,6 +171,12 @@ def _loading_placeholder(page: str) -> str:
   <div class="loading-retry" role="status">読み込みに時間がかかっています。<button type="button">再試行</button></div>"""
 
 
+def _lesson_assets(base_url: str) -> str:
+    css = escape(_versioned_asset_url(base_url, "rule-lessons.css"))
+    js = escape(_versioned_asset_url(base_url, "rule-demos.js"))
+    return f'<link rel="stylesheet" href="{css}">\n  <script defer src="{js}"></script>'
+
+
 def _page_styles(base_url: str) -> str:
     # Resolve the local preference before the first paint, independently of login.
     return f"""<meta name="theme-color" content="#ffffff">
@@ -256,11 +264,62 @@ def _facet_value(values: tuple[str, ...]) -> str:
     return "<ul>" + "".join(f"<li>{escape(value)}</li>" for value in values) + "</ul>"
 
 
-def _facet_list(facets: CardDisplayFacets) -> str:
-    return "".join(
-        f"<div><dt>{escape(facet.label)}</dt><dd>{_facet_value(facet.values)}</dd></div>"
-        for facet in (facets.primary, facets.secondary, facets.tertiary)
+def _lesson_table(table: tuple[tuple[str, ...], ...]) -> str:
+    headings = "".join(f'<th scope="col">{escape(cell)}</th>' for cell in table[0])
+    rows = []
+    for name, *cells in table[1:]:
+        data = "".join(f"<td>{escape(cell)}</td>" for cell in cells)
+        rows.append(f'<tr><th scope="row">{escape(name)}</th>{data}</tr>')
+    return (
+        f'<table class="lesson-table"><thead><tr>{headings}</tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table>'
     )
+
+
+def _explanation(catalog: Catalog | ChapterCatalog, item: Principle, facets: CardDisplayFacets) -> str:
+    lesson = facets.lesson
+    sections = []
+    extra = ""
+    for facet in facets.sections:
+        label = escape(facet.label)
+        if not lesson:
+            value = _facet_value(facet.values)
+        elif facet.kind == "table":
+            value = _lesson_table(lesson.table)
+        elif facet.kind == "detail":
+            extra = (
+                f'<details class="lesson-more"><summary>{label}</summary>'
+                f'<p>{escape(facet.values[0])}</p></details>'
+            )
+            continue
+        else:
+            value = "".join(f"<p>{escape(line)}</p>" for line in facet.values)
+        demo = ""
+        if lesson and lesson.demo and facet is facets.primary:
+            demo = f'<dd class="rule-demo" data-demo="{escape(lesson.demo)}" hidden></dd>'
+        if lesson and lesson.diagram and facet is facets.primary:
+            demo = f'<dd class="lesson-figure">{render_diagram(lesson.diagram)}</dd>'
+        sections.append(f"<div><dt>{label}</dt><dd>{value}</dd>{demo}</div>")
+    main = '<dl class="three-point">' + "".join(sections) + "</dl>"
+    if not lesson:
+        return main
+    # The old edge-distance illustration shows minimum values only.
+    if lesson.demo != "edge-max":
+        extra += '<details class="lesson-images" hidden><summary>参考画像を見る</summary></details>'
+    origin = _source_label(catalog, item)
+    source_label = f"{catalog.manifest.source_title}　" if origin and isinstance(catalog, Catalog) else ""
+    sources = (f"<p>{escape(source_label + origin)}</p>" if origin else "") + _authoritative_sources(item)
+    if sources:
+        extra += f'<details class="lesson-sources"><summary>根拠・出典</summary>{sources}</details>'
+    if lesson.related and lesson.related not in item.prerequisites:
+        target = next((entry for entry in catalog.principles if entry.id == lesson.related
+                       and entry.editorial_status == "source_checked"), None)
+        if target:
+            extra += (
+                f'<a class="lesson-related" href="#{escape(target.code)}" '
+                f'data-prerequisite-link="{escape(target.id)}">関連問題　{escape(target.principle)}</a>'
+            )
+    return f'<div class="rule-lesson">{main}{extra}</div>'
 
 
 def _action_icon(name: str) -> str:
@@ -361,7 +420,7 @@ def _content_revision(item: Principle, facets: CardDisplayFacets) -> str:
         "choices": [item.question.choice_a, item.question.choice_b],
         "correct": item.question.correct,
         "figure": item.question.figure,
-        "content": [facets.primary.values, facets.secondary.values, facets.tertiary.values],
+        "content": [facet.values for facet in facets.sections],
     }, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
@@ -446,12 +505,12 @@ def _card(
             item.question.choice_b,
             *(
                 value
-                for facet in (facets.primary, facets.secondary, facets.tertiary)
+                for facet in facets.sections
                 for value in facet.values
             ),
             *(
                 facet.label
-                for facet in (facets.primary, facets.secondary, facets.tertiary)
+                for facet in facets.sections
             ),
             *taxonomy_context,
             *(f"P{page}" for page in item.source.pages),
@@ -542,10 +601,10 @@ def _card(
         <p class="answer-key"><span>正解</span><strong>{escape(item.question.correct)}</strong></p>
         {_explanation_search_action(explanation_query, question_reference)}
       </div>
-      <dl class="three-point">{_facet_list(facets)}</dl>
+      {_explanation(catalog, item, facets)}
       <div data-understanding-note="{escape(item.id)}"></div>
 
-      {_authoritative_sources(item)}
+      {"" if facets.lesson else _authoritative_sources(item)}
       {_prerequisite_links(catalog, item)}
       {practice_html}
     </div>
@@ -1466,7 +1525,7 @@ def _page(
     )
     status_text = "" if worker else "履歴はこのブラウザに保存します。"
     metrics_label = "学習アカウントの回答状況" if worker else "この端末の回答状況"
-    summary = f"{title}を、自作2択問題・正解・内容別の三点で整理した原理台帳。"
+    summary = f"{title}を、自作2択問題と解説で学べる原理台帳。"
     top_url = urljoin(link_base, "./")
     # Leave the abbreviation visible on narrow screens, e.g. RC造.
     heading = re.sub(
@@ -1506,6 +1565,7 @@ def _page(
   <meta property="og:image" content="{escape(og_url)}">
   <meta name="twitter:card" content="summary_large_image">
   {_page_styles(link_base)}
+  {_lesson_assets(link_base)}
   {_LOADING_SCRIPT}
   <script defer src="{escape(_versioned_asset_url(link_base, "figure-viewer.js"))}"></script>
   {scripts}
@@ -1926,6 +1986,7 @@ def _favorites_page(
   <title>お気に入り | 一級建築士</title>{_APP_HEAD if worker else ""}
   <meta name="robots" content="noindex">
   {_page_styles(base)}
+  {_lesson_assets(base)}
   {_LOADING_SCRIPT}
   <script defer src="{escape(_versioned_asset_url(base, "figure-viewer.js"))}"></script>
   {scripts}

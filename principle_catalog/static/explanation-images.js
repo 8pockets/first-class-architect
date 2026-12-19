@@ -79,17 +79,28 @@
     const chapter = panel.dataset.chapter ?? document.body.dataset.chapter;
     const answer = panel.querySelector("[data-answer-disclosure]");
     const explanation = answer.querySelector(".three-point");
+    const supplement = answer.querySelector(".lesson-images");
+    if (!supplement && answer.querySelector(".rule-lesson")) return;
     const title = answer.querySelector("h4").textContent;
     let rendered;
     async function render() {
       if (!answer.open) return;
       const images = (await chapterImages(chapter))[panel.dataset.studyId];
-      if (!answer.open || rendered === images) return;
+      if (!answer.open) return;
+      if (supplement) {
+        supplement.hidden = !images?.length;
+        if (!supplement.open) return;
+      }
+      if (rendered === images) return;
       rendered = images;
       answer.querySelectorAll(".explanation-image").forEach(node => node.remove());
-      if (images?.length) explanation.after(...images.map((entry, i) => figure(entry, title, i + 1)));
+      if (!images?.length) return;
+      const frames = images.map((entry, i) => figure(entry, title, i + 1));
+      if (supplement) supplement.append(...frames);
+      else explanation.after(...frames);
     }
     answer.addEventListener("toggle", render);
+    supplement?.addEventListener("toggle", render);
     if (answer.open) render();
   }
 

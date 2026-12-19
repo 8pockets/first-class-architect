@@ -6,7 +6,7 @@ import hashlib
 import json
 import re
 import unicodedata
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Never, cast
 from urllib.parse import urlparse
@@ -15,6 +15,8 @@ import yaml
 from yaml.constructor import ConstructorError
 from yaml.nodes import MappingNode
 from yaml.resolver import BaseResolver
+
+from principle_catalog.lesson_diagrams import DIAGRAMS
 
 from principle_catalog.models import (
     AuthoritativeSource,
@@ -54,6 +56,7 @@ from principle_catalog.models import (
     QuestionEditionStatus,
     ReviewRevision,
     RuleDisplayContent,
+    RuleLesson,
     SourceSupport,
     SourceAudit,
     SourceRef,
@@ -870,6 +873,41 @@ def _load_verification(
     )
 
 
+def _load_rule_lesson(value: Any, path: Path, label: str) -> RuleLesson:
+    data = _mapping(value, path, label)
+    optional = {"more", "more_title", "table", "demo", "diagram", "related"}
+    _exact_keys(data, {"heading", "mistake", "takeaway"} | (data.keys() & optional), path, label)
+    if ("more" in data) != ("more_title" in data):
+        _fail(path, f"{label} needs both more_title and more for a disclosure")
+
+    def field(key: str) -> str:
+        return _str(data[key], path, f"{label}.{key}")
+
+    table = tuple(
+        tuple(_str(cell, path, f"{label}.table cell") for cell in _list(row, path, label))
+        for row in _list(data.get("table", []), path, f"{label}.table")
+    )
+    if "table" in data and (
+        len(table) < 3 or not 2 <= len(table[0]) <= 4
+        or any(len(row) != len(table[0]) for row in table)
+    ):
+        _fail(path, f"{label}.table needs 2–4 columns, a header and at least two rows")
+    demo = field("demo") if "demo" in data else None
+    if demo and demo not in {"slip", "bolts", "edge-min", "edge-max", "brace"}:
+        _fail(path, f"{label}.demo is unknown")
+    diagram = field("diagram") if "diagram" in data else None
+    if diagram and (diagram not in DIAGRAMS or demo):
+        _fail(path, f"{label}.diagram must be known and cannot be used with demo")
+    return RuleLesson(
+        heading=field("heading"), mistake=field("mistake"), takeaway=field("takeaway"),
+        table=table, demo=demo,
+        diagram=diagram,
+        more=field("more") if "more" in data else None,
+        more_title=field("more_title") if "more_title" in data else None,
+        related=field("related") if "related" in data else None,
+    )
+
+
 def _load_display_content(
     value: Any,
     item_type: str,
@@ -880,7 +918,7 @@ def _load_display_content(
     if item_type == "rule":
         _exact_keys(
             content,
-            {"rule", "applicability", "numbers_exceptions"},
+            {"rule", "applicability", "numbers_exceptions"} | (content.keys() & {"lesson"}),
             path,
             label,
         )
@@ -897,6 +935,8 @@ def _load_display_content(
                 path,
                 f"{label}.numbers_exceptions",
             ),
+            lesson=_load_rule_lesson(content["lesson"], path, f"{label}.lesson")
+            if "lesson" in content else None,
         )
     if item_type == "identification":
         _exact_keys(
@@ -1905,6 +1945,7 @@ def _display_content_payload(item: Principle) -> dict[str, Any] | None:
             "rule": item.display_content.rule,
             "applicability": item.display_content.applicability,
             "numbers_exceptions": item.display_content.numbers_exceptions,
+            **({"lesson": asdict(item.display_content.lesson)} if item.display_content.lesson else {}),
         }
     if isinstance(item.display_content, IdentificationDisplayContent):
         return {
@@ -2259,6 +2300,14 @@ def display_facets(catalog: Catalog | ChapterCatalog, item: Principle) -> CardDi
 
     typed = item.display_content
     if isinstance(typed, RuleDisplayContent):
+        if typed.lesson:
+            return CardDisplayFacets(
+                primary=DisplayFacet("答えの決め手", (typed.rule,)),
+                secondary=DisplayFacet(typed.lesson.heading, (*typed.applicability, *typed.numbers_exceptions)),
+                tertiary=DisplayFacet("間違えやすい点", (typed.lesson.mistake,)),
+                typed=True,
+                lesson=typed.lesson,
+            )
         labels = catalog.taxonomy.display_schema.types["rule"]
         return CardDisplayFacets(
             primary=DisplayFacet(labels.primary_label, (typed.rule,)),
@@ -2291,13 +2340,22 @@ def display_facets(catalog: Catalog | ChapterCatalog, item: Principle) -> CardDi
 def _check_explanations(catalog: Catalog | ChapterCatalog, path: Path) -> None:
     # Only validate the fields actually shown. Source locators and legacy
     # placeholders such as the unused reason of a rule are not lesson text.
+    ids = {entry.id for entry in catalog.principles}
     for item in catalog.principles:
         if item.editorial_status != "source_checked" or item.question is None:
             continue
         facets = display_facets(catalog, item)
         has_figure = item.question.figure is not None
         _check_study_text(item.principle, path, item.id, has_figure=has_figure)
-        for facet in (facets.primary, facets.secondary, facets.tertiary):
+        if facets.lesson:
+            related = facets.lesson.related
+            if related and (related == item.id or related not in ids):
+                _fail(path, f"{item.id}.lesson.related needs another item in this chapter")
+            texts = [text for facet in facets.sections for text in facet.values]
+            if any(_GAP in text for text in texts) or len(texts) != len(set(texts)):
+                _fail(path, f"{item.id}.lesson contains missing evidence or duplicate text")
+        for facet in facets.sections:
+            _check_study_text(facet.label, path, f"{item.id}.label", has_figure=has_figure)
             for value in facet.values:
                 _check_study_text(value, path, f"{item.id}.{facet.label}", has_figure=has_figure)
 

@@ -308,11 +308,14 @@ def test_every_published_rule_and_identification_has_typed_display_content() -> 
         assert facets.secondary.values
         if item.type == "rule":
             assert isinstance(item.display_content, RuleDisplayContent)
+            expected = ("答えの決め手", facets.lesson.heading, "間違えやすい点") if facets.lesson else (
+                "規定", "適用範囲", "数値・例外"
+            )
             assert (
                 facets.primary.label,
                 facets.secondary.label,
                 facets.tertiary.label,
-            ) == ("規定", "適用範囲", "数値・例外")
+            ) == expected
         else:
             assert isinstance(item.display_content, IdentificationDisplayContent)
             assert (
