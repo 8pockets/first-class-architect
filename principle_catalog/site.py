@@ -1402,12 +1402,12 @@ def _account_controls(worker: bool, *, home: bool = False) -> tuple[str, str]:
 
 
 _RECALL_RATING = """<template id="recall-rating-controls">
-    <div class="rating-heading"><strong>答えを選んだときの手応え</strong><span>任意</span></div>
+    <div class="rating-heading" aria-hidden="true"><strong>手応え</strong><span>任意</span></div>
     <div class="rating-options" role="group" aria-label="答えを選んだときの手応え（任意）">
-      <button type="button" data-rating="1"><span>勘だった</span><small></small></button>
-      <button type="button" data-rating="2"><span>迷って解けた</span><small></small></button>
-      <button type="button" data-rating="3"><span>解けた</span><small></small></button>
-      <button type="button" data-rating="4"><span>余裕で解けた</span><small></small></button>
+      <button type="button" data-rating="1" title="採点は正解のまま、連続正解は0回に戻ります。"><span>勘だった</span><small></small></button>
+      <button type="button" data-rating="2"><span class="rating-full">迷って解けた</span><span class="rating-short">迷った</span><small></small></button>
+      <button type="button" data-rating="3" title="選ばなければ「解けた」で記録します。"><span>解けた</span><small></small></button>
+      <button type="button" data-rating="4"><span class="rating-full">余裕で解けた</span><span class="rating-short">余裕</span><small></small></button>
     </div>
     <p data-rating-hint role="status"></p>
   </template>"""

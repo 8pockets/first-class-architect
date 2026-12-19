@@ -112,7 +112,7 @@
     `${new Date(Date.parse(event.at) - event.offsetMinutes * 60000).toISOString().slice(0, 16).replace("T", " ")}（${cloud && event.offsetMinutes === cloud.offset ? "日本時間" : "回答時の現地日時"}）`;
   const answerLabel = (event) => event.correct === null ? "分からない" : event.correct ? "正解" : "不正解";
   const ratingTemplate = document.getElementById("recall-rating-controls");
-  const ratingLabel = (rating) => ratingTemplate?.content.querySelector(`[data-rating="${rating}"] span`)?.textContent;
+  const ratingLabel = (rating) => ratingTemplate?.content.querySelector(`[data-rating="${rating}"] span:not(.rating-short)`)?.textContent;
   const stabilityLabel = ({ stability }) => stability < 1 ? "1日未満" : `約${Math.round(stability)}日`;
 
   function renderRetention(card, summary, today) {
@@ -181,9 +181,9 @@
     }
     const hint = slot.querySelector("[data-rating-hint]");
     hint.dataset.error = "false";
-    hint.textContent = !edit ? "選ばなければ「解けた」で記録します。" :
-      selected === 1 ? "採点は正解のまま、連続正解は0回に戻ります。" :
-      `「${ratingLabel(selected)}」で記録しました。`;
+    hint.textContent = !edit || selected === 1
+      ? slot.querySelector('[aria-pressed="true"]').title
+      : `「${ratingLabel(selected)}」で記録しました。`;
   }
 
   const renderChoiceFeedback = (card, selected) => {

@@ -924,7 +924,17 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       await button.click();
       assert.equal(await button.getAttribute("aria-pressed"), "true");
       assert.equal(await days.locator("time").getAttribute("datetime"), next(interval));
-      assert.ok((await button.boundingBox()).height >= 44);
+      const buttons = await rating.locator("[data-rating]").evaluateAll(nodes =>
+        nodes.map(node => node.getBoundingClientRect().toJSON()));
+      assert.equal(buttons.length, 4);
+      assert.ok(buttons.every(rect => rect.top === buttons[0].top && rect.width >= 44 && rect.height >= 44));
+      const heading = await rating.locator(".rating-heading").boundingBox();
+      assert.ok(heading.x + heading.width <= buttons[0].left && heading.y < buttons[0].bottom);
+      assert.ok((await rating.boundingBox()).height <= 64, `Compact rating row at ${width}px`);
+      if (width === 320) {
+        assert.deepEqual(await rating.locator("button span:visible").allTextContents(), ["勘だった", "迷った", "解けた", "余裕"]);
+      }
+      if (value === 2) assert.match(await card.locator("[data-answer-history-list]").textContent(), /手応え：迷って解けた/);
       assert.ok(await card.evaluate(node => node.scrollWidth <= node.clientWidth));
       assert.equal(await page.locator("#study-set-progress").evaluate(node => node.value), 1);
       assert.equal(await card.locator("[data-answer-result]").innerText(), "正解 · 要復習");
