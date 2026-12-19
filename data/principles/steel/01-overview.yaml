@@ -28,12 +28,24 @@ principles:
       B: 根巻き≧露出＞埋込み
     correct: A
   display_content:
-    definition: 通常の柱脚形式を概略比較すると、固定度は埋込み形式≧根巻き形式＞露出形式となる。実際の固定度は接合部の剛性に応じて評価する。
+    definition: 一般的な回転の拘束は、埋込み形式が根巻き形式と同等以上で、露出形式が最も小さくなります。
     distinguishing_conditions:
-    - 同程度の柱・基礎を用いた通常の柱脚形式の概略比較
-    - 露出柱脚にも回転剛性があり、常に完全なピンではない
-    confusable_points:
-    - 本問では「根巻き≧露出＞埋込み」と区別する。
+    - 埋込みでは基礎の中で柱の側面を支え、根巻きでは柱の根元を鉄筋コンクリートで囲んで支えます。露出では主に底板とアンカーボルトが回転に抵抗します。
+    lesson:
+      heading: 柱の傾きを何が止める？
+      mistake: 露出型にも回転への抵抗はありますが、柱の側面を深い位置まで押さえる埋込み型より大きいとはいえません。実際の拘束は各部の寸法や剛性にもよります。
+      takeaway: 柱の側面をどの深さまで支えているかを見る。
+      diagram: bases
+      table:
+      - - 形式
+        - 回転を抑える部分
+      - - 埋込み
+        - 基礎に埋まった側面
+      - - 根巻き
+        - 柱脚を囲む鉄筋コンクリート
+      - - 露出
+        - 底板とアンカーボルト
+      related: S-K6-EXPOSED-BASE-MODEL-BY-DESIGN-TARGET
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -42,8 +54,15 @@ principles:
   order: 2
   type: principle
   principle: H形鋼フランジの役割
-  conclusion: 強軸曲げを受けるH形鋼梁では、上下フランジが曲げによる引張・圧縮の主な負担部となる。
-  reason: 曲げでは中立軸から遠い部分に大きな軸方向応力が生じ、上下フランジの引張力と圧縮力が対となって曲げモーメントに抵抗するため。
+  conclusion: 中央が下がる正曲げでは、上のフランジが圧縮、下のフランジが引張です。
+  reason: 梁の両端を支え、中央を下に押す様子を想像してください。曲がった梁の上側は弧の内側に入り、元より短くなります。外側を回る下側は長くなります。
+  display_content:
+    lesson:
+      heading: 曲がった梁の内側を探す
+      mistake: 上が引張になるのは、固定端付近などで曲げの向きが逆になる場合です。荷重が下向きでも場所によって曲げの向きは変わります。
+      takeaway: 曲げの内側は縮み、外側は伸びる。
+      diagram: h-beam
+      related: S-K6-H-SECTION-WEB-SHEAR
   conditions:
   - H形鋼梁の強軸曲げ
   - フランジが曲げ、ウェブがせん断を主に負担する近似
@@ -97,12 +116,21 @@ principles:
       B: ウェブ側の継手
     correct: B
   display_content:
-    definition: H形鋼梁の簡略計算では、フランジに曲げ、ウェブにせん断力を負担させる。
+    definition: 上下にずれようとする力を主に伝えるのは、中央の縦板であるウェブの継手です。
     distinguishing_conditions:
-    - H形鋼梁のフランジ・ウェブの役割を区別する簡略計算
-    - 実際の応力分布を各部分で完全に分離するものではない
-    confusable_points:
-    - 本問では「フランジ側の継手」と区別する。
+    - 切り口の左右を上下にずらす力がせん断力です。H形鋼では断面の高さにわたるウェブがその大部分を受けるので、継手でもウェブ同士をつないで伝えます。
+    lesson:
+      heading: 梁を継手の位置で切って考える
+      mistake: 上下のフランジは離れた位置で一方が引張、もう一方が圧縮を受けます。この一組の力が主に伝えるのは曲げモーメントです。
+      takeaway: 上下のずれはウェブ、離れた一対の力はフランジ。
+      table:
+      - - つなぐ板
+        - 主に伝える力
+      - - ウェブ
+        - せん断力
+      - - 上下のフランジ
+        - 曲げによる引張力と圧縮力
+      related: S-K6-H-SECTION-FLANGE-BENDING
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -131,11 +159,21 @@ principles:
       B: 引張接合
     correct: B
   display_content:
-    definition: 高力ボルト接合には摩擦接合と引張接合があり、多くは摩擦接合である。
+    definition: ボルトを長手方向に引き伸ばし、その引張抵抗で力を渡す形式は引張接合です。
     distinguishing_conditions:
-    - 高力ボルト接合の形式を識別する場合
-    confusable_points:
-    - 本問では「摩擦接合」と区別する。
+    - 重ねた板を面に垂直に引き離すと、頭とナットの間隔を広げようとする力が働きます。これに抵抗するのがボルト軸の引張力です。
+    lesson:
+      heading: 鋼板を引き離す力の向きを見る
+      mistake: 摩擦接合でも締付けによってボルトに張力は生じます。区別する手がかりは、外力が板同士をずらすのか、引き離すのかです。
+      takeaway: 面に沿えば摩擦、面から離せば引張を考える。
+      table:
+      - - 外力の向き
+        - 接合形式
+      - - 板を面に沿ってずらす
+        - 摩擦接合
+      - - 板を面から引き離す
+        - 引張接合
+      related: S-K6-FRICTION-JOINT-PRE-SLIP-FORCE-TRANSFER
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -144,11 +182,14 @@ principles:
   order: 5
   type: identification
   display_content:
-    definition: 鋼材同士をつなぐ接合には、リベット接合・ボルト接合・高力ボルト接合・溶接接合などがある。
+    definition: 鉄骨部材をつなぐ方法には、リベットやボルトを使う方法のほか、溶接も含まれます。
     distinguishing_conditions:
-    - 鉄骨部材同士を接合する場合
-    confusable_points:
-    - 「リベット・ボルト・高力ボルトだけで、溶接は含まれない」とは区別する。
+    - リベット・普通ボルト・高力ボルトは、板に孔を設けて接合具を通します。溶接では、継ぎ目で金属を一体にして、部材の間に力の通り道を作ります。
+    lesson:
+      heading: 継ぎ目に何を使うかで分ける
+      mistake: 接合具を数えると溶接が抜け落ちます。問われているのは金物の種類より広い、力を伝える方法の種類です。
+      takeaway: 孔を通してつなぐ方法と、金属をつなぐ方法を思い出す。
+      related: S-K6-STEEL-STRUCTURE-DEFINITION
   principle: 鋼材の接合方法
   question:
     prompt: 鉄骨部材同士をつなぐ接合方法の種類について、正しい結論はどちらか。
@@ -178,8 +219,14 @@ principles:
       A: 必要な靭性を確保すること
       B: ヤング係数を大きくすること
     correct: A
-  conclusion: 必要な靭性が確保された鋼材・溶接部は、塑性変形を発揮しやすく脆性破断を起こしにくい。鋼材であることだけでは脆性破断しないとはいえない。
-  reason: 靭性は破断までにエネルギーを吸収する能力に関係し、不足すると大きな変形を発揮する前に脆性破断するおそれがあるため。
+  conclusion: 同じ強度なら、急な割れを防ぐために鋼材の靭性を確かめます。
+  reason: 溶接部付近に力が集中したとき、十分に変形する前に割れが一気に進むのが脆性破断です。靭性は、破壊までにエネルギーを吸収して粘る性質です。
+  display_content:
+    lesson:
+      heading: 割れが広がる前に変形できるか
+      mistake: ヤング係数が表すのは弾性範囲での伸びにくさです。変形が小さい段階の傾きから、割れるまでの粘りは分かりません。
+      takeaway: 割れにくさを問われたら靭性に注目する。
+      related: S-K6-EXAM-CHARPY-ENERGY
   conditions:
   - 鋼材と溶接部の必要靭性が確保されていること
   - 材料強度と靭性は別の特性として評価する

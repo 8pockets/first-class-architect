@@ -35,12 +35,21 @@ principles:
       B: 耐火材吹付け
     correct: A
   display_content:
-    definition: 耐火板張りは、けい酸カルシウム板やALC板などの成形板を用いて鉄骨を覆う工法である。材料・厚さ・取付け方法は要求性能を満たす法定仕様又は認定仕様等に従う。
+    definition: 成形済みのけい酸カルシウム板を鉄骨の周りに取り付ける工法は、耐火板張りです。
     distinguishing_conditions:
-    - 成形板による耐火被覆
-    - 材料名だけで所要耐火時間を保証しない
-    confusable_points:
-    - 本問では「耐火材吹付け」と区別する。
+    - あらかじめ板の形と厚さができている材料を使い、柱や梁を箱のように囲って熱を遮ります。板を部材の寸法に合わせて取り付けるのが目印です。
+    lesson:
+      heading: 現場に届く時点の形を見る
+      mistake: 吹付けでは、材料をノズルから吹き付けてその場で被覆層を作ります。耐火材の名称より、どの状態で取り付けたかを見ます。
+      takeaway: すでに形のある板を取り付ければ板張り。
+      table:
+      - - 現場での作業
+        - 工法
+      - - 成形板を取り付ける
+        - 耐火板張り
+      - - 材料を噴き付ける
+        - 耐火材吹付け
+      related: S-K6-FIREPROOFING-SPRAY-APPLIED
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -67,12 +76,14 @@ principles:
       B: 塗仕上げ
     correct: A
   display_content:
-    definition: 打込み工法は、鉄骨の周囲に型枠を設け、軽量コンクリートなどを打設して耐火被覆をつくる工法である。
+    definition: 型枠の中に軽量コンクリートを流し入れて鉄骨を包むのは、打込みによる耐火被覆です。
     distinguishing_conditions:
-    - 型枠の中に被覆材料を打ち込む場合
-    - 必要な被覆厚・材料・耐火性能は採用仕様ごとに確認する
-    confusable_points:
-    - 鉄骨の表面に被覆材料を塗り付ける塗仕上げとは、材料の施工方法が異なる。
+    - 柱の周りに型枠を立て、その中にまだ流動性のあるコンクリートを充填します。硬化すると型枠で決めた厚さの被覆が残ります。
+    lesson:
+      heading: 材料が固まるまで何で支える？
+      mistake: 塗仕上げでは材料を下地に付着させながら塗り重ねます。型枠で囲った空間に充填するという施工の違いを見ます。
+      takeaway: 型枠を作って中を満たす動作が打込みの目印。
+      related: S-K6-FIREPROOFING-PLASTER-FINISH
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -108,12 +119,14 @@ principles:
       B: 耐火板張り
     correct: A
   display_content:
-    definition: ラス張りモルタル塗りは、ラス下地にモルタルを塗って鉄骨を覆う耐火被覆工法である。塗厚は要求される耐火性能に対応させる。
+    definition: 金網状のラスを下地にし、そこへモルタルを塗るのがラス張りモルタル塗りです。
     distinguishing_conditions:
-    - ラス下地を用いたモルタル塗り耐火被覆
-    - 材料・工法・塗厚は所定仕様に従う
-    confusable_points:
-    - 本問では「耐火板張り」と区別する。
+    - ラスは、まだ固まっていないモルタルを受け止める網です。網に材料を絡ませながら塗り、必要な厚さの被覆を現場で作ります。
+    lesson:
+      heading: 先に張るものが仕上げか下地か
+      mistake: 「張る」という言葉があっても、取り付けているのは完成した耐火板ではなく、塗り材を支える下地です。
+      takeaway: 網を張ってから塗るか、板そのものを張るかで分ける。
+      related: S-K6-FIREPROOFING-BOARD-ATTACHMENT
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -122,8 +135,21 @@ principles:
   order: 4
   type: principle
   principle: 鋼材の高温強度低下と耐火被覆
-  conclusion: 鋼材が燃えないことと、火災時に部材が荷重を支え続けられることは別である。高温時の強度・剛性と荷重条件を考慮して耐火性能を確保する。
-  reason: 鋼材は不燃でも高温で強度・剛性が低下し、柱や梁の耐力を失うことがあるため。
+  conclusion: 鋼材が燃えなくても、加熱されると荷重を支える能力が低下するので、火災時の確認は必要です。
+  reason: 不燃性は、材料そのものが燃焼するかどうかに関わる性質です。鉄骨は燃料にならなくても、周囲の火から熱を受け、軟らかくなって大きくたわんだり座屈したりします。
+  display_content:
+    lesson:
+      heading: 燃えることと変形することを分ける
+      mistake: 火災時に柱や梁が荷重を支え続けられるかは、部材温度や荷重、被覆の条件によって変わります。不燃という一語では決まりません。
+      takeaway: 材料が燃えるかと、部材が支え続けるかを別々に問う。
+      table:
+      - - 確認する性能
+        - 対象
+      - - 不燃性
+        - 材料の燃えにくさ
+      - - 火災時の荷重支持能力
+        - 加熱された部材の強さや変形
+      related: S-K6-STEEL-FIRE-STRENGTH-FIREPROOFING
   conditions:
   - 火災時の鋼部材の構造安全性
   - 鋼種・部材・荷重比・加熱条件により性能は異なる
@@ -185,12 +211,14 @@ principles:
       B: 飛散防止の養生を行う
     correct: B
   display_content:
-    definition: 耐火材吹付けはロックウール等の耐火材を吹き付けて鉄骨を覆う工法である。所定の認定工法に従い、周辺への飛散を防ぐ養生を行う。
+    definition: 耐火材を吹き付ける前に、周囲へ材料が飛び散らないよう養生します。
     distinguishing_conditions:
-    - 鉄骨の耐火材吹付け
-    - 下地・材料・厚さ・使用環境は採用する認定仕様に従う
-    confusable_points:
-    - 本問では「乾燥後に清掃する前提で養生を省く」と区別する。
+    - ノズルから出た材料の一部は、鉄骨に付く前に周囲へ広がります。吹付けを始める前に作業範囲を囲い、汚したくない仕上げや設備を覆う必要があります。
+    lesson:
+      heading: 材料が飛ぶのはいつか
+      mistake: 乾いてから掃除しても、作業中に隣の区画へ飛散したり、設備に入り込んだりするのは防げません。
+      takeaway: 飛散を止める準備は、材料を噴き出す前に行う。
+      related: S-K6-FIREPROOFING-BOARD-ATTACHMENT
   verification:
     statement_source: verified
     explanation_completeness: complete

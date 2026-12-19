@@ -622,9 +622,8 @@ def test_build_is_public_read_only_and_privacy_bounded(tmp_path: Path) -> None:
     script = (output / "assets/catalog.js").read_text(encoding="utf-8")
     css = (output / "assets/styles.css").read_text(encoding="utf-8")
 
-    assert "結論" in html
-    assert "理由" in html
-    assert "結論を左右する条件" in html
+    for label in ("答えの決め手", "間違えやすい点", "覚え方"):
+        assert html.count(f"<dt>{label}</dt>") == 311
     assert "Cookie・外部解析なし" in html
     assert "/Users/" not in html
     assert ".study" not in html
@@ -1183,8 +1182,9 @@ def test_public_progress_rejects_duplicate_local_ids(tmp_path: Path) -> None:
 
 
 def test_study_brief_always_shows_answer_and_three_points() -> None:
+    catalog = load_catalog()
     item = next(
-        item for item in load_catalog().principles if item.editorial_status == "source_checked" and item.type == "principle"
+        item for item in catalog.principles if item.editorial_status == "source_checked" and item.type == "principle"
     )
     brief = study_brief(item.id)
 
@@ -1194,9 +1194,9 @@ def test_study_brief_always_shows_answer_and_three_points() -> None:
     assert f"A. {item.question.choice_a}" in brief
     assert f"B. {item.question.choice_b}" in brief
     assert f"正解: **{item.question.correct}**" in brief
-    assert "## 結論" in brief
-    assert "## 理由" in brief
-    assert "## 結論を左右する条件" in brief
+    for facet in display_facets(catalog, item).sections:
+        assert f"## {facet.label}" in brief
+        assert all(part in brief for part in facet.values)
 
 
 def test_study_brief_keeps_an_empty_typed_third_facet_visible(monkeypatch) -> None:
@@ -1216,25 +1216,26 @@ def test_study_brief_keeps_an_empty_typed_third_facet_visible(monkeypatch) -> No
 
 
 def test_study_brief_reveal_is_a_backward_compatible_noop() -> None:
+    catalog = load_catalog()
     item = next(
-        item for item in load_catalog().principles if item.editorial_status == "source_checked" and item.type == "principle"
+        item for item in catalog.principles if item.editorial_status == "source_checked" and item.type == "principle"
     )
     brief = study_brief(item.id, reveal=True)
     default = study_brief(item.id)
 
     assert brief == default
-    assert "## 結論" in brief
-    assert "## 理由" in brief
-    assert "## 結論を左右する条件" in brief
+    for facet in display_facets(catalog, item).sections:
+        assert f"## {facet.label}" in brief
+        assert all(part in brief for part in facet.values)
     assert brief.index("## 確認問題（自作・2択）") < brief.index("正解:")
-    assert brief.index("正解:") < brief.index("## 結論")
+    assert brief.index("正解:") < brief.index("## 答えの決め手")
     assert item.question is not None
     assert item.question.prompt in brief
     assert f"A. {item.question.choice_a}" in brief
     assert f"B. {item.question.choice_b}" in brief
     assert f"正解: **{item.question.correct}**" in brief
     assert item.conclusion in brief
-    assert item.reason in brief
+    assert all(line in brief for line in item.reason.splitlines())
 
 
 def test_study_brief_cli_reveal_flag_keeps_the_same_visible_content() -> None:
@@ -1263,9 +1264,9 @@ def test_study_brief_cli_reveal_flag_keeps_the_same_visible_content() -> None:
 
     assert hidden == revealed
     assert f"正解: **{item.question.correct}**" in hidden
-    assert "## 結論" in hidden
+    assert "## 答えの決め手" in hidden
     assert f"正解: **{item.question.correct}**" in revealed
-    assert "## 結論" in revealed
+    assert "## 答えの決め手" in revealed
 
 
 def test_study_brief_rejects_items_without_a_source_checked_question(monkeypatch: pytest.MonkeyPatch) -> None:

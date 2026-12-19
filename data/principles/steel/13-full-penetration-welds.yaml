@@ -14,8 +14,15 @@ principles:
       A: 開先の両端にエンドタブを用いない
       B: 開先の両端にエンドタブを用いる
     correct: B
-  conclusion: 開先溶接の両端には、健全な完全溶込み溶接断面を確保するためエンドタブを用いる。
-  reason: 突合せ溶接の始点と終点での欠陥発生を避けるため。
+  conclusion: 溶接の開始と終了を本体の外で行えるよう、開先の両端にエンドタブを設けます。
+  reason: エンドタブは溶接線を延長するための部材です。片方のタブ上で溶接を始め、安定した状態で本体を通過し、反対側のタブ上で終えます。
+  display_content:
+    lesson:
+      heading: 不安定になりやすい位置を外へ出す
+      mistake: 始端だけに付けても、溶接を止めるときのくぼみや欠陥が本体に残るおそれがあります。両端で健全な断面が必要です。
+      takeaway: 始める場所と止める場所を、ともに本体の外に置く。
+      diagram: end-tabs
+      related: S-K6-STEEL-END-TAB-TACK-WELD-TO-BACKING
   conditions:
   - 完全溶込み溶接
   - 開先の始端・終端
@@ -109,11 +116,15 @@ principles:
       B: ルート面
     correct: A
   display_content:
-    definition: 完全溶込み溶接の開先は溶接のため設ける溝で、ルート間隔は向かい合う母材のルート部間の隙間、ルート面は開先底部に残る面をいう。
+    definition: 開先の底で、向かい合う二枚の鋼板の間に残すすき間がルート間隔です。
     distinguishing_conditions:
-    - 開先を設けた突合せ継手の断面を読む場合
-    confusable_points:
-    - 本問では「ルート面」と区別する。
+    - 突合せ継手の断面を見て、左の板の端から右の板の端までの空いた距離を測ります。これが溶接の根元に設ける間隔です。
+    lesson:
+      heading: 測る両端は同じ板にある？
+      mistake: ルート面は、開先の底に残した板端の平らな面です。面そのものと、向かい合う面の間の空間を区別します。
+      takeaway: すき間なら間隔、鋼板側に残る平らな部分なら面。
+      diagram: root-gap
+      related: S-K6-WELD-BACK-GOUGING-PURPOSE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -141,12 +152,14 @@ principles:
       B: 完全溶込みなら疲労検討を常に省ける
     correct: A
   display_content:
-    definition: 完全溶込み溶接は接合部の全厚にわたり溶け込ませる溶接で、繰返し応力を伝える部分にも用いられる。使用できることと疲労検討が不要であることは別である。
+    definition: 繰返し応力を受ける継手にも完全溶込み溶接を使えますが、必要な疲労の検討は残ります。
     distinguishing_conditions:
-    - 所要の溶込み・品質を確保した完全溶込み溶接
-    - 繰返し応力の回数・応力範囲に応じた疲労検討を別途行う
-    confusable_points:
-    - 本問では「完全溶込みなら疲労検討を常に省ける」と区別する。
+    - 板厚全体を一体につなげても、溶接部の形が急に変わる止端などには応力が集中します。小さなき裂が繰返し荷重のたびに少しずつ進むことがあります。
+    lesson:
+      heading: 一度の大きな力と繰返しを分ける
+      mistake: 完全溶込みという言葉が保証するのは接合面の溶込みの範囲です。繰返しの回数や応力の変動幅まで含めて安全と判断することはできません。
+      takeaway: 断面のつながりと、繰返しに対する寿命を別に見る。
+      related: S-K6-WELD-CONTINUOUS-STRESS-FLOW
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -229,8 +242,14 @@ principles:
       A: 裏面溶接を終えてから第一層の欠陥を除去する
       B: 第一層の欠陥を除去してから裏面溶接する
     correct: B
-  conclusion: 裏はつりは第一層の溶込み不足やスラグ巻込みを除去する作業で、その後に裏面から溶接する。
-  reason: 第一層に残った欠陥を除去してから裏面溶接するため。
+  conclusion: 先に裏はつりで第一層の不健全な部分を取り除き、その後で裏面から溶接します。
+  reason: 表から溶接した第一層の根元には、十分に溶け合っていない部分が残ることがあります。裏からそこを削り、健全な金属が出たところで清掃して、改めて溶接します。
+  display_content:
+    lesson:
+      heading: 裏から根元に届くのはいつか
+      mistake: 先に裏側を埋めると、取り除きたい欠陥が内側に閉じ込められます。後から削るには、新しい溶接金属まで除去することになります。
+      takeaway: 裏から根元を出す、清掃する、健全な面から埋め直す。
+      related: S-K6-FULL-PENETRATION-WELD-ANATOMY
   conditions:
   - 裏面からも溶接する突合せ溶接
   source:

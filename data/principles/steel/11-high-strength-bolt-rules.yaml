@@ -187,12 +187,14 @@ principles:
   order: 4
   type: identification
   display_content:
-    definition: F10Tの引張強さは1,000-1,200N/mm²で、記号中の10は引張強さ約10tf/cm²を表し、せん断強さではない。
+    definition: F10Tの10は、引張強さが約10tf/cm²の等級であることを表します。
     distinguishing_conditions:
-    - F10T高力ボルト
-    - F10Tの等級表示を読む場合
-    confusable_points:
-    - 「せん断強さ約10tf/cm²を示す」とは区別する。
+    - 1tfは約9800N、1cm²は100mm²です。10tf/cm²は約98000N÷100mm²＝980N/mm²で、およそ1000N/mm²の強度に相当します。
+    lesson:
+      heading: 数字を今の単位に読み替える
+      mistake: 継手がせん断力を受ける場面でも、ボルトの等級表示がせん断強さを表すわけではありません。規格の引張強さの範囲は1000～1200N/mm²です。
+      takeaway: 接合部に働く力と、等級を決める試験の力を分ける。
+      related: S-K6-F14T-CLAMPING-FORCE-REDUCES-BOLT-COUNT
   principle: F10Tの記号と引張強さ
   question:
     prompt: F10T高力ボルトの等級表示に含まれる「10」が示す強度として正しい結論はどちらか。
@@ -333,11 +335,15 @@ principles:
       B: はしあき距離
     correct: B
   display_content:
-    definition: ボルト中心から荷重方向に測った材端までの距離を「はしあき距離」、荷重と直交する方向に測った材縁までの距離を「へりあき距離」という。
+    definition: 荷重の向きに沿って、ボルト中心から材端まで測るのが、はしあき距離です。
     distinguishing_conditions:
-    - 引張力を受けるボルト接合板の縁端距離を読む場合
-    confusable_points:
-    - 本問では「へりあき距離」と区別する。
+    - 長方形の鋼板を長手方向に引く例では、孔の中心から引張方向に進んだ先が板の端です。そこまでがはしあき、直角方向に進んで側縁まで測るのがへりあきです。
+    lesson:
+      heading: 力の矢印に合わせて測る
+      mistake: 図を回転させると紙面の上下左右は変わります。横に描かれた寸法をいつもへりあきと決めると、荷重方向を見失います。
+      takeaway: 荷重に沿って端へ、直角に進んでへりへ。
+      diagram: edge
+      related: S-K6-BOLT-MINIMUM-EDGE-DISTANCE
   verification:
     statement_source: verified
     explanation_completeness: complete

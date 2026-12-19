@@ -40,10 +40,14 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    definition: SN400Aは降伏後の変形能力を保証する材料ではなく、弾性範囲で使う部位を基本とする。 降伏点は下限のみが規定される。
-    distinguishing_conditions: *id001
-    confusable_points:
-    - A種は、塑性変形性能を保証するB種・C種と区別する。
+    definition: SN400Aは、通常は降伏させず、力を除いたときに元へ戻る範囲で使う部位に選びます。
+    distinguishing_conditions:
+    - 地震時に部材を塑性変形させてエネルギーを吸収する設計では、どの部分がどれだけの力で降伏し、その後どこまで粘るかが重要です。SN400Aは、そのための降伏点の上限や降伏比を管理する鋼種ではありません。
+    lesson:
+      heading: 降伏した後の働きまで求めるか
+      mistake: 400という強度の表示だけで、降伏後の変形能力まで保証されたとは判断できません。
+      takeaway: 塑性化を見込む部位では末尾の種別まで見る。
+      related: S-K6-EXAM-SN-YIELD-RANGE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -77,10 +81,16 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    definition: SN材C種はB種の性能に加えて板厚方向の絞り値が規定され、板厚方向に引張力を受ける部材に適する。
-    distinguishing_conditions: *id002
-    confusable_points:
-    - B種に板厚方向の性能を追加したものがC種である。
+    definition: 板厚方向に大きな引張力を受ける通しダイアフラムには、板厚方向の絞り値を規定したC種を選びます。
+    distinguishing_conditions:
+    - 通しダイアフラムは柱を上下に分けて間に挟む鋼板です。板の厚みを貫く向きに力がかかると、板の中で層が離れるように割れるおそれがあります。
+    - 絞り値は引張試験で破断した部分の断面積がどれだけ小さくなったかを示し、その方向への粘りを判断する目安です。
+    lesson:
+      heading: 板の表と裏を引き離す力に注目する
+      mistake: B種にも溶接に適した性能がありますが、板厚方向の絞り値まで求める条件を満たすのはC種です。
+      takeaway: 板を表と裏から引き離す場面ではC種を確認する。
+      diagram: through
+      related: S-K6-EXAM-SN-A-USE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -95,8 +105,23 @@ principles:
       A: 上限値は規定されていない
       B: 上限値も規定されている
     correct: B
-  conclusion: SN490B鋼板の板厚12mm以上40mm以下では、降伏点又は耐力に下限・上限がある。設計で想定した降伏メカニズムの実現に関係する。 SN材B種・C種では、適用板厚等の条件の下で降伏比や降伏点レンジを管理し、想定した降伏順序の実現確度を高める。12mm以上40mm以下の鋼板の例に対し、板厚40mm超100mm以下のSN490B鋼板では降伏点の下限295N/mm²・上限415N/mm²を用いる。
-  reason: 降伏点のばらつきを制限することにより、設計で想定した順序で部材を降伏させやすくするため。
+  conclusion: 板厚12mm以上40mm以下のSN490B鋼板は、降伏点又は耐力の下限と上限の両方が決まっています。
+  reason: |-
+    梁を先に降伏させて柱を守る設計を考えます。梁の降伏点が想定よりも高いと、梁が粘り始める前に柱や接合部に大きな力がかかります。
+    この板厚区分では325N/mm²以上445N/mm²以下です。12mmちょうども40mmちょうどもこの範囲に含みます。
+  display_content:
+    lesson:
+      heading: なぜ強すぎても困るのか
+      mistake: 下限だけを決めても、予定した順序で降伏するかは管理できません。鋼種記号の490は引張強さの下限です。
+      takeaway: どこを先に降伏させるかを考えると上限の役割が分かる。
+      table:
+      - - SN490Bの板厚
+        - 降伏点又は耐力
+      - - 12mm以上40mm以下
+        - 325～445N/mm²
+      - - 40mm超100mm以下
+        - 295～415N/mm²
+      related: S-K6-EXAM-SN490-SYMBOL
   conditions:
   - 板厚12mm以上40mm以下のSN490B鋼板
   - 引張強さの規定と降伏点の規定を区別する
@@ -212,10 +237,21 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    definition: SN490Bの490は引張強さの下限値490N/mm²を表す。降伏点又は耐力の下限値そのものではない。
-    distinguishing_conditions: *id004
-    confusable_points:
-    - SN490の数字は引張強さ。BCR295やBCP325の数字は降伏点又は耐力に関係する。
+    definition: SN490Bの490は、引張強さの下限が490N/mm²であることを示します。
+    distinguishing_conditions:
+    - 鋼材を引っ張ると、先に大きな永久変形を生じ始め、その後さらに荷重が増えて最大に達します。この最大荷重を元の断面積で割った値が引張強さです。
+    lesson:
+      heading: 引張試験のどの段階か
+      mistake: 降伏点や耐力は、永久変形が生じ始める目安です。SN材の数字をそのまま降伏点として使うと、降伏までの余裕を過大に見積もります。
+      takeaway: SNの数字は引張強さの下限として読む。
+      table:
+      - - 鋼材記号
+        - 数字が表す下限
+      - - SN490B
+        - 引張強さ
+      - - BCR295
+        - 降伏点又は耐力
+      related: S-K6-EXAM-BCR295-SYMBOL
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -482,10 +518,14 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    definition: シャルピー吸収エネルギーは切欠き試験片の破壊に要したエネルギーであり、大きいほど衝撃的な脆性破壊に抵抗する能力が高い。
-    distinguishing_conditions: *id008
-    confusable_points:
-    - 吸収エネルギーは、引張強さ・降伏点・硬さとは異なる指標である。
+    definition: 同じ温度、同じ形の試験片なら、シャルピー吸収エネルギーが大きい鋼材ほど急な破壊に抵抗しやすいと判断します。
+    distinguishing_conditions:
+    - 切欠きのある試験片を振り子で打って破断させます。振り子が打った後に低い位置までしか戻らなければ、その分だけ試験片を壊すのに多くのエネルギーを使ったことになります。
+    lesson:
+      heading: 振り子が失ったエネルギーを読む
+      mistake: 値が小さいのは、小さなエネルギーで壊れたという意味です。壊れにくいほど吸収量が少ないと読むと逆になります。
+      takeaway: 壊すのに必要なエネルギーが大きいほど粘りがある。
+      related: S-K6-STEEL-DUCTILITY-PREVENTS-BRITTLE-FRACTURE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -717,8 +757,14 @@ principles:
       A: 強度も変形能力も向上する
       B: 強度は増すが変形能力は低下する
     correct: B
-  conclusion: 小さな曲げ半径での冷間曲げは加工硬化を生じ、強度を高める一方で変形能力を低下させる。
-  reason: 小さな曲げ半径による冷間加工で加工硬化が生じるため。
+  conclusion: 小さな半径で冷間曲げすると、曲げた部分は強くなりますが、さらに変形できる余地は減ります。
+  reason: 曲げの外側は引き伸ばされ、内側は縮みます。常温で形が残るところまで変形させた部分は、さらに変形させるのに大きな力が必要になります。これが加工硬化です。
+  display_content:
+    lesson:
+      heading: 曲げ加工ですでに何が起きた？
+      mistake: 強度の増加を、破断までに伸びられる量の増加と結び付けると逆になります。加工の段階ですでに塑性変形を経験しています。
+      takeaway: きつく曲げた角では、強度の増加と残りの伸びを分けて考える。
+      related: S-K6-EXAM-BCR-BCP-PROCESS
   conditions:
   - 冷間成形角形鋼管の角部など
   - 十分大きな曲げ半径の場合を一律に扱わない
@@ -767,10 +813,21 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    definition: BCRは冷間ロール成形、BCPは冷間プレス成形による角形鋼管である。
-    distinguishing_conditions: *id012
-    confusable_points:
-    - BCRのRはロール成形、BCPのPはプレス成形に対応する。
+    definition: BCRはロール成形、BCPはプレス成形で作る建築構造用の角形鋼管です。
+    distinguishing_conditions:
+    - ロール成形では鋼板を次々にローラーへ通して形を変えます。プレス成形では鋼板を金型で押して曲げ、角形に組み立てます。
+    lesson:
+      heading: 板をどうやって角形にする？
+      mistake: 出来上がった四角い断面を見ただけでは、どちらの成形法かは決まりません。末尾の文字を入れ替えないようにします。
+      takeaway: RはRoll、PはPressの頭文字。
+      table:
+      - - 記号
+        - 成形する道具
+      - - BCR
+        - 回転するロール
+      - - BCP
+        - 押し曲げる金型
+      related: S-K6-EXAM-BCR295-SYMBOL
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -803,10 +860,21 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    definition: BCR295の295は降伏点又は耐力の下限値295N/mm²を表す。SN490Bの490と同じ意味で読まない。
-    distinguishing_conditions: *id013
-    confusable_points:
-    - SN490Bの490を読む場合と区別する。
+    definition: BCR295の295は、降伏点又は耐力の下限295N/mm²を示します。
+    distinguishing_conditions:
+    - BCRは建築構造用の冷間ロール成形角形鋼管です。数字が示すのは、引っ張ったときに永久変形が生じ始める目安の強さです。
+    lesson:
+      heading: 先に記号の文字を読む
+      mistake: SN材では数字が引張強さの下限を表します。その読み方をBCRにも当てはめると、強さを測る段階が違ってしまいます。
+      takeaway: BCRは降伏の目安、SNは引張強さ。
+      table:
+      - - 記号
+        - 下限の意味
+      - - BCR295
+        - 降伏点又は耐力が295N/mm²
+      - - SN490B
+        - 引張強さが490N/mm²
+      related: S-K6-EXAM-SN490-SYMBOL
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -981,10 +1049,14 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    definition: 建築構造用TMCP鋼は熱加工制御により、所定の製品範囲では板厚40mm超100mm以下でも40mm以下と同じ基準強度Fを確保できる。通常のSN材の厚板におけるF値の低減と区別する。
-    distinguishing_conditions: *id014
-    confusable_points:
-    - 厚板用の材料性能の特徴であり、すべての製品で板厚制限がなくなるという意味ではない。
+    definition: 認定された製品範囲内の建築構造用TMCP鋼なら、40mmを超えて100mm以下の厚板でも40mm以下と同じ基準強度Fを確保できます。
+    distinguishing_conditions:
+    - TMCP鋼は、鋼材を圧延するときの温度やその後の冷却を制御して、必要な強度を確保します。まず鋼種と認定の範囲を確かめ、その中に使う板厚が含まれるかを見ます。
+    lesson:
+      heading: 厚板でも同じFを使える条件
+      mistake: 通常のSN材で板厚40mmを超えるとFを下げる扱いを、そのまま当てはめるのは誤りです。一方で、TMCPという名前だけで100mm超まで広げることもできません。
+      takeaway: 板厚の境目を見たら、先に鋼種と認定範囲を確かめる。
+      related: S-K6-EXAM-SN-YIELD-RANGE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1823,10 +1895,21 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    definition: 剛性率は高さ方向の剛性の不均衡に関係する。偏心率は平面的な重心と剛心の偏りに関係する。
-    distinguishing_conditions: *id027
-    confusable_points:
-    - 剛性率は高さ方向、偏心率は平面内の剛性の偏りと関係する。
+    definition: 上下の階と比べて特定の階だけ変形しやすいかを調べる指標は剛性率です。
+    distinguishing_conditions:
+    - 例えば壁が少ない一階だけが大きく横にずれるなら、問題は高さ方向の硬さの偏りです。各階の層間変形角の逆数を全体の平均と比べる剛性率で、その階の柔らかさを調べます。
+    lesson:
+      heading: 建物を横から見るか、上から見るか
+      mistake: 偏心率で見るのは、同じ階の平面内で重さの中心と水平力に抵抗する中心がずれ、ねじれやすくなる問題です。
+      takeaway: 階を上下に比べるなら剛性率、平面のねじれなら偏心率。
+      diagram: imbalance
+      table:
+      - - 着目する偏り
+        - 指標
+      - - 特定階への変形の集中
+        - 剛性率
+      - - 平面内の重心と剛心のずれ
+        - 偏心率
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2229,8 +2312,15 @@ principles:
       A: 床の鉛直せん断力だけを直接伝える
       B: 鉄骨とスラブ間の水平せん断力を伝える
     correct: B
-  conclusion: スタッド等のシアコネクターは鉄骨梁とRC床スラブの間でせん断力を伝え、一体として曲げに抵抗させる。
-  reason: 曲げを受ける鉄骨梁と床スラブの間に生じる相対的なずれをシアコネクターが抑え、力を伝えるため。
+  conclusion: 合成梁のスタッドは、鉄骨梁と鉄筋コンクリート床の境目で、水平方向のずれを止めるせん断力を伝えます。
+  reason: 板を重ねただけで曲げると、上下の板は長さ方向にずれて端がそろわなくなります。鉄骨梁と床にも同じずれが起きようとするので、境目を貫くスタッドで互いに力を渡します。
+  display_content:
+    lesson:
+      heading: 上下に重ねた二枚の板を曲げてみる
+      mistake: 床にかかる荷重は鉛直でも、曲がったときに境目に沿って生じるずれは水平です。荷重の向きと接合材が止める向きは一致しません。
+      takeaway: 床と梁の境目に沿って指を滑らせ、止めるべきずれを考える。
+      diagram: stud
+      related: S-K6-EXAM-COMPOSITE-FULL
   conditions:
   - 鉄骨梁とRC床スラブからなる合成梁
   source:
@@ -2279,10 +2369,14 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    definition: 完全合成梁では合成断面が全塑性曲げ耐力に達するまで一体に働くよう、十分なシアコネクターを設ける。
-    distinguishing_conditions: *id033
-    confusable_points:
-    - シアコネクターが存在するだけで完全合成梁とはいえない。
+    definition: 完全合成梁では、床と鉄骨を合わせた断面が全塑性モーメントに達するまで、スタッドに力を伝えさせます。
+    distinguishing_conditions:
+    - 曲げを強めると、まず鉄骨の縁など応力の大きい部分が降伏します。その後も断面のほかの部分が力を負担し、合成断面としてさらに大きな曲げに抵抗できます。
+    lesson:
+      heading: 最初の降伏から断面全体の耐力まで
+      mistake: 縁が降伏した時点でスタッドが壊れれば、その先で床と鉄骨がずれてしまいます。スタッドが付いているだけでは完全合成と判断できません。
+      takeaway: 「完全」は合成断面の曲げ耐力を使い切れるところまで。
+      related: S-K6-EXAM-COMPOSITE-STUD
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2342,8 +2436,15 @@ principles:
       A: 上フランジの局部座屈を抑制できる
       B: 上フランジの局部座屈は促進される
     correct: A
-  conclusion: 十分に緊結されたRCスラブは圧縮側上フランジの変形を拘束し、局部座屈や横座屈を抑制する。
-  reason: RCスラブとの緊結によって圧縮側上フランジの変形が拘束されるため。
+  conclusion: 正曲げで圧縮される上フランジを床スラブが十分に押さえているので、局部座屈を抑えられます。
+  reason: 梁が中央で下がる向きに曲がると、上側が縮みます。圧縮される上の鋼板は波を打とうとしますが、そのすぐ上に一体となった鉄筋コンクリート床があり、板の変形を抑えます。
+  display_content:
+    lesson:
+      heading: 圧縮側と床がある側を重ねる
+      mistake: 圧縮は座屈を起こす原因ですが、床による拘束は逆に波打ちを抑える働きです。圧縮力の有無と、板の動きやすさを区別します。
+      takeaway: 圧縮される板と床の位置が同じ側かを確かめる。
+      diagram: composite
+      related: S-K6-EXAM-COMPOSITE-BOTTOM-FLANGE
   conditions:
   - 正曲げで上フランジが圧縮側
   - RCスラブと鉄骨梁の一体性が確保される場合
@@ -2374,8 +2475,25 @@ principles:
       A: 下フランジの局部座屈を検討する
       B: 床スラブがあるので局部座屈を省く
     correct: A
-  conclusion: 負曲げで圧縮側となる下フランジは上面のスラブで直接拘束されず、局部座屈等の検討が必要である。
-  reason: 負曲げで圧縮側となる下フランジは、上面にあるRCスラブによって直接拘束されないため。
+  conclusion: 負曲げでは下フランジが圧縮され、上面のスラブから直接押さえられないので、下フランジの局部座屈を検討します。
+  reason: 連続梁の中間支点付近のように、上側が引き伸ばされる曲げを考えます。下側は縮んで波打ちやすくなります。曲げが逆転しても、床スラブは上側に残ったままです。
+  display_content:
+    lesson:
+      heading: 曲げが反転すると移るものは？
+      mistake: 床が付いているという理由で下側の検討まで省くと、圧縮される板が床から離れていることを見落とします。
+      takeaway: 曲げが反転したら、圧縮側を選び直す。
+      diagram: composite
+      table:
+      - - 曲げ
+        - 圧縮側
+        - 上面の床との位置
+      - - 正曲げ
+        - 上フランジ
+        - 床に接する
+      - - 負曲げ
+        - 下フランジ
+        - 床から離れる
+      related: S-K6-EXAM-COMPOSITE-TOP-FLANGE
   conditions:
   - 上面にRCスラブがある合成梁
   - 負曲げで下フランジが圧縮側
@@ -2406,8 +2524,14 @@ principles:
       A: 面内せん断力の伝達も期待できる
       B: 面内せん断力の伝達は期待できない
     correct: A
-  conclusion: 鋼製デッキプレートとコンクリートが一体に働く合成スラブでは、面内せん断力の伝達も期待できる。
-  reason: デッキプレートとコンクリートを一体の床スラブとして設計するため。
+  conclusion: デッキプレートとコンクリートを一体にした合成スラブでは、床面に沿うせん断力の伝達も期待できます。
+  reason: 地震で各部分に働く水平力を、床が柱や耐震要素まで運びます。デッキとコンクリートがずれずに働き、支持部まで力を伝えられるように設計すれば、床面の形が崩れるのにも抵抗できます。
+  display_content:
+    lesson:
+      heading: 地震時の床を上から見る
+      mistake: デッキをコンクリート打設時の型枠としてだけ使う場合とは、完成後に期待する働きが違います。合成させる条件を確かめます。
+      takeaway: 完成後も二つの材料が協力し、床から骨組まで力を渡せるかを見る。
+      related: S-K6-FLOOR-HORIZONTAL-TRUSS-SECONDARY-BEAM-AXIAL-FORCE
   conditions:
   - デッキプレートを単なる型枠とする方式とは区別する
   - 合成スラブとしての設計と支持部の力伝達を満たす
@@ -2438,8 +2562,15 @@ principles:
       A: CFT柱の方が局部座屈しにくい
       B: CFT柱の方が局部座屈しやすい
     correct: A
-  conclusion: CFT柱では充填コンクリートが鋼管の局部座屈を抑え、一般に中空鋼管柱より塑性変形能力を高める。 同じ断面の中空鋼管柱と比べて、一般に剛性も高くなる。
-  reason: 充填コンクリートが鋼管の内側への局部変形を拘束するため。
+  conclusion: 同じ径・板厚なら、中が詰まったCFT柱の方が、中空鋼管柱より鋼管の局部座屈を起こしにくくなります。
+  reason: CFT柱は鋼管の中にコンクリートを充填した柱です。圧縮された鋼管の壁が内側へへこもうとすると、すぐ後ろのコンクリートが支えになります。
+  display_content:
+    lesson:
+      heading: 鋼管の壁が内側へ曲がれるか
+      mistake: 中身が増えても、比べるのは自重の差ではなく、同じ形の鋼管の壁が波打ちやすいかです。外側への変形までなくなるわけではありません。
+      takeaway: 内側のコンクリートが薄い鋼管の壁を支える。
+      diagram: cft
+      related: S-K6-EXAM-CFT-WIDTH-THICKNESS
   conditions:
   - 鋼管の径・板厚など同じ条件で比較
   - 充填や接合など所定の条件を満たすCFT柱
@@ -2530,8 +2661,17 @@ principles:
       A: 一般に角形鋼管の方が大きい
       B: 一般に円形鋼管の方が大きい
     correct: B
-  conclusion: 一般にCFT短柱では、円形鋼管の方が角形鋼管よりコンクリートを均等に拘束でき、コンファインド効果が大きい。
-  reason: 円形鋼管はコンクリートを周囲から均等に拘束しやすいため。
+  conclusion: CFT短柱で、中のコンクリートの横膨張を抑える効果は、一般に円形鋼管の方が大きくなります。
+  reason: |-
+    コンクリートは縦に圧縮されると横に膨らもうとします。鋼管がその膨張を拘束して圧縮に対する強さや粘りを高めるのがコンファインド効果です。
+    円形なら周囲が輪のように引っ張られて全周で押さえられます。角形では平らな辺の中央が外へ曲がりやすく、拘束が均一になりません。
+  display_content:
+    lesson:
+      heading: 内側から膨らむ力をどう受ける？
+      mistake: 角が硬いことだけを見ても、辺の中央まで同じ強さで押さえられるとは限りません。
+      takeaway: 中身を周囲から均一に締めやすいのは円形。
+      diagram: confinement
+      related: S-K6-EXAM-CFT-BUCKLING
   conditions:
   - 短柱での一般的比較
   - 断面形以外の条件を考慮し、全てのCFT柱に同一効果を仮定しない
@@ -2562,8 +2702,14 @@ principles:
       A: 緩和できる場合がある
       B: 同じ制限をそのまま適用する
     correct: A
-  conclusion: CFT柱では充填コンクリートによる局部座屈抑制等を踏まえて、鋼管の幅厚比や軸力比の制限を緩和できる場合がある。
-  reason: 充填コンクリートによって鋼管の局部座屈が抑えられ、塑性変形能力が向上するため。
+  conclusion: CFT柱では鋼管の内側をコンクリートが支えるので、所定の条件を満たせば幅厚比の制限を緩和できる場合があります。
+  reason: 幅の割に薄い鋼板は、圧縮されたときに波打ちやすくなります。CFT柱では充填したコンクリートが内側への変形を抑えるため、中空の場合より大きい幅厚比を許せることがあります。
+  display_content:
+    lesson:
+      heading: 幅厚比が制限される理由に戻る
+      mistake: 鋼管の材質が同じでも、板を支える条件が異なります。一方、充填すればどんなに薄くてもよいという意味でもありません。
+      takeaway: 鋼板の薄さと、内側からの支えを組み合わせて考える。
+      related: S-K6-EXAM-CFT-BUCKLING
   conditions:
   - 所定のCFT設計条件を満たす
   - 無条件に幅厚比制限がなくなるという意味ではない
@@ -2594,8 +2740,14 @@ principles:
       A: 充填コンクリートによる違いはない
       B: 充填コンクリートによる向上を期待できる
     correct: B
-  conclusion: CFT柱は、内部コンクリートの温度上昇が抑えられること等により、中空鋼管柱に比べ耐火性能の向上を期待できる。
-  reason: コンクリートは熱容量が大きく内部の温度上昇が抑えられるため、鋼管の耐力低下後も内部コンクリートに耐荷重を期待できるため。
+  conclusion: 断面が同じなら、中空鋼管よりもコンクリートを充填したCFT柱の方が、火災時の荷重支持能力を長く保てることが期待できます。
+  reason: 火を受けるのは外側の鋼管です。内部のコンクリートは熱を蓄え、中心まで温度が上がるのに時間がかかります。鋼管の強度が下がった後も、内部で圧縮力を負担できます。
+  display_content:
+    lesson:
+      heading: 外側の鋼管が先に熱くなったら？
+      mistake: 外から見える鋼管が同じでも、中空の柱には内側で荷重を受け持つ材料がありません。実際に必要な耐火時間や被覆の有無は別に検討します。
+      takeaway: 火災時は、温度の上がりにくい部分が荷重を支えられるかを見る。
+      related: S-K6-STEEL-FIRE-STRENGTH-FIREPROOFING
   conditions:
   - 一般的な性能の比較
   - 耐火被覆の省略可否は個別の耐火設計・認定条件に従う
@@ -2626,8 +2778,14 @@ principles:
       A: 充填してあれば応力伝達は検討不要
       B: 鋼管との間の応力伝達を設計する
     correct: B
-  conclusion: 充填コンクリートに力を負担させるには、鋼管との間で応力が伝わるよう設計する。ダイアフラム、シアコネクター、付着等を所定の条件で評価する。
-  reason: 鋼管と充填コンクリートが一体として働くには、両者の間で力を受け渡せなければならないため。
+  conclusion: 梁のせん断力をCFT柱の中のコンクリートにも負担させるには、鋼管から中へ力を渡す仕組みを設計します。
+  reason: 外から取り付けた梁の力は、まず外側の鋼管や接合部に入ります。補強板のダイアフラムやずれ止め、鋼管内面との付着などで、想定した力がコンクリートまで届くかを確かめます。
+  display_content:
+    lesson:
+      heading: 梁の力は最初にどこへ入る？
+      mistake: コンクリートが隙間なく入っていても、境目でずれようとする力を必要なだけ伝えられるとは限りません。
+      takeaway: 負担を見込む材料まで、途中の境界を一つずつたどる。
+      related: S-K6-EXAM-COMPOSITE-STUD
   conditions:
   - 梁からのせん断力を充填コンクリートにも負担させる場合
   - 充填の有無だけで必要な応力伝達性能を判断しない
@@ -2758,8 +2916,14 @@ principles:
       A: RC部分の剛性低下と鉄骨の寄与を考慮する
       B: 鉄骨があるのでRC部分の剛性低下を無視する
     correct: A
-  conclusion: SRC部材のひび割れ後は、RC部分の剛性低下を考慮し、鉄骨部分の寄与を併せて評価する。
-  reason: RC部分はひび割れによって剛性が低下する一方、鉄骨部分にも剛性を負担させる複合構造であるため。
+  conclusion: SRC部材に曲げひび割れが入った後は、鉄筋コンクリート部分の剛性低下と、内部の鉄骨の働きを合わせて評価します。
+  reason: 鉄骨鉄筋コンクリート造では、鉄筋コンクリートの中に鉄骨も入っています。曲げで引張側にひび割れが入ると、その部分のコンクリートは引張を受け持ちにくくなり、同じ力でも曲がりやすくなります。
+  display_content:
+    lesson:
+      heading: ひび割れで何が変わり、何が残る？
+      mistake: 鉄骨が引き続き働くことは、コンクリートがひび割れ前と同じように働くことを意味しません。逆に鉄骨の抵抗まで失ったとも考えません。
+      takeaway: ひび割れた部分の剛性を見直し、残る鉄骨の抵抗を加える。
+      related: S-K6-EXAM-SRC-ELASTIC-STIFFNESS
   conditions:
   - SRC部材の曲げひび割れ後
   - 弾性初期剛性とひび割れ後の剛性を区別する
@@ -2790,8 +2954,14 @@ principles:
       A: 格子形の方が常にせん断抵抗に有利である
       B: 充腹形の方がせん断抵抗を確保しやすい
     correct: B
-  conclusion: 充腹形の鉄骨はウェブがせん断に抵抗し、格子形に比べて、ひび割れ後の剛性や靱性の確保に有利である。
-  reason: 充腹形は連続した鉄骨ウェブがせん断に抵抗し、ひび割れ後の剛性の急激な低下を抑えるため。
+  conclusion: SRC柱では、連続した鋼板のウェブをもつ充腹形の方が、格子形よりせん断抵抗を確保しやすくなります。
+  reason: 柱の上下を横にずらす力に対し、充腹形では縦に連続する鋼板が面全体で抵抗します。格子形では、離れた鋼材を斜材などでつなぎ、その部材と接合部を経由して力を渡します。
+  display_content:
+    lesson:
+      heading: 柱の中の鉄骨に空きがあるか
+      mistake: 格子の斜材が力を伝えられても、隙間のある組立材が連続したウェブより常に有利とはいえません。
+      takeaway: せん断を渡す縦板が連続しているかを見る。
+      related: S-K6-H-SECTION-WEB-SHEAR
   conditions:
   - SRC部材の一般的な鉄骨形式の比較
   - 具体的な性能は配筋・寸法・材料等も確認する
@@ -2822,8 +2992,14 @@ principles:
       A: 原則として埋込み形式を選ぶ
       B: 原則として非埋込み形式を選ぶ
     correct: A
-  conclusion: 地震時に引張軸力が生じるSRC造の最下階柱脚は、原則として埋込み形式とする。
-  reason: 引張軸力が生じる非埋込み柱脚は、曲げで破壊する場合でも変形能力を確保しにくいため。
+  conclusion: 地震で大きな引張軸力が生じる最下階のSRC柱脚には、原則として鉄骨を基礎に埋め込む形式を選びます。
+  reason: 地震で建物が転倒しようとすると、片側の柱が基礎から持ち上がる向きに引かれます。非埋込み形式では、柱脚の限られた部分に引張と曲げが集中し、十分な変形能力を確保しにくくなります。
+  display_content:
+    lesson:
+      heading: 柱の根元が引き上げられるとどうなる？
+      mistake: 圧縮で基礎に押し付けられる場合の納まりを、大きく引かれる側にそのまま使えません。鉄骨を基礎内まで連続させ、引張力を渡せるようにします。
+      takeaway: SRCの最下階柱脚では、地震で引抜きが生じるかを先に確認する。
+      related: S-K6-EMBEDDED-BASE-FORCE-TRANSFER
   conditions:
   - 地震時に引張軸力が生じるSRC造の最下階柱脚
   - 鉄骨造単独の露出柱脚の一般論と区別する
@@ -2999,8 +3175,14 @@ principles:
       A: 異種部材間の応力伝達を確認する
       B: 各部材の単独検討だけで十分とする
     correct: A
-  conclusion: RC柱・S梁の混合構造では、異種部材間の応力伝達を確認し、接合部のせん断、支圧、付着・定着等の破壊を防止する。
-  reason: 部材が異なる構造形式でも、接合部を介して力を連続して伝達しなければ架構として抵抗できないため。
+  conclusion: 鉄筋コンクリート柱と鉄骨梁を組み合わせるときは、異なる材料の間で力を渡せるかを仕口で確かめます。
+  reason: 鉄骨梁からは曲げによる押し引きやせん断力が柱に入ります。柱のコンクリートが局所的に押しつぶされないか、接合部のせん断や鉄筋の定着に無理がないかを調べます。
+  display_content:
+    lesson:
+      heading: 梁の端に届いた力の行き先を探す
+      mistake: 柱と梁が別々に十分強くても、間で力が渡らなければ骨組全体では抵抗できません。大きな空間を支える梁の端ほど、受け取る側まで追います。
+      takeaway: 部材を二つ確かめた後、境目をもう一か所確かめる。
+      related: S-K6-EXAM-CFT-TRANSFER
   conditions:
   - RC柱とS梁の混合構造
   - 部材単体の断面算定だけでは接合部の安全性は確認できない
@@ -3107,10 +3289,15 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    definition: 鋼材履歴型ダンパーは繰返し塑性変形による履歴エネルギー吸収を利用する。 天然ゴム系積層ゴムアイソレータを用いる免震構造では、それだけでは減衰能力が不足するため、鋼材ダンパー等を組み合わせてエネルギーを吸収させる。
-    distinguishing_conditions: *id041
-    confusable_points:
-    - 鋼材の履歴型と、速度依存型のオイルダンパーを区別する。
+    definition: 鋼材履歴型ダンパーは、降伏した後の塑性変形を繰り返して地震のエネルギーを吸収します。
+    distinguishing_conditions:
+    - 塑性変形すると、力を抜いても変形の一部が残ります。押し引きを繰り返すと、力と変形のグラフで行きと帰りが違う経路を通り、囲んだ面積分のエネルギーが消費されます。
+    lesson:
+      heading: 押してから戻すと同じ経路を通る？
+      mistake: 理想的な弾性変形だけなら元の経路を戻り、蓄えたエネルギーを返します。これでは履歴の面積を使った吸収は得られません。
+      takeaway: 往復の経路に囲まれた面積が、揺れを吸収した分。
+      diagram: loop
+      related: S-K6-HYSTERESIS-LOOP-AREA-ENERGY-ABSORPTION
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -3125,8 +3312,14 @@ principles:
       A: 主架構より先に塑性化させる
       B: 主架構より後に塑性化させる
     correct: A
-  conclusion: 鋼材ダンパーを小さな層間変形から主架構に先行して塑性化させることで、主架構の損傷を抑えながらエネルギーを吸収させる。
-  reason: エネルギーをダンパーの塑性変形で吸収させ、柱梁などの重要な主架構部分の塑性化を抑えるため。
+  conclusion: 主架構の柱や梁を守るには、鋼材ダンパーが先に降伏して塑性変形を始めるようにします。
+  reason: 小さな揺れでは主架構もダンパーも弾性的に動きます。揺れが増したとき、ダンパーが先に降伏すれば、主架構がまだ元に戻れるうちからエネルギーを吸収できます。
+  display_content:
+    lesson:
+      heading: 揺れが大きくなる順に考える
+      mistake: 主架構が先に降伏すると、ダンパーが本格的に働く前に柱や梁へ永久変形が残り得ます。守りたい部分と先に変形させる部分が逆です。
+      takeaway: 先に粘らせるのはダンパー、弾性に保ちたいのは主架構。
+      related: S-K6-EXAM-DAMPER-HIGH-STRENGTH-FRAME
   conditions:
   - 主架構の損傷低減を目的とする制振構造
   - 全ての部材を無条件に弾性に保つ設計とは異なる
@@ -3157,8 +3350,21 @@ principles:
       A: 高い降伏点と小さな伸び能力を利用する
       B: 低い降伏点と大きな伸び能力を利用する
     correct: B
-  conclusion: 低降伏点鋼LY225は、低い降伏点と優れた伸び能力を生かして履歴型ダンパーに用いられる。
-  reason: 低い降伏点により主架構に先行して塑性化させやすく、大きな伸び能力を履歴エネルギー吸収に利用できるため。
+  conclusion: LY225は比較的小さい応力で降伏し、その後も大きく伸びられるので、鋼材ダンパーに向きます。
+  reason: 低い降伏点は、柱や梁が損傷する前からダンパーが塑性変形を始めるのに役立ちます。大きな伸び能力は、降伏後もすぐに切れずに変形を続けるために必要です。
+  display_content:
+    lesson:
+      heading: 働き始めと働き続ける能力を分ける
+      mistake: 降伏点が高いと働き始めが遅く、伸びが小さいと変形の余裕も不足します。SN400の400は引張強さの下限で、225とそのまま大小を比べられません。
+      takeaway: 早く降伏して長く粘る材料を選ぶ。
+      table:
+      - - 必要な働き
+        - 利用する性質
+      - - 主架構より先に働く
+        - 低い降伏点
+      - - 降伏後も粘る
+        - 大きな伸び能力
+      related: S-K6-EXAM-DAMPER-YIELD-SEQUENCE
   conditions:
   - 鋼材履歴型ダンパーの材料選定
   - 主架構用の高強度鋼と役割を区別する
@@ -3189,8 +3395,14 @@ principles:
       A: 主架構をダンパーより先に降伏させる
       B: 主架構の弾性変形の範囲を広げる
     correct: B
-  conclusion: 主架構を弾性に保つ目的では、SN490より基準強度が高い鋼材の利用が有効となる場合がある。その一例がSA440である。
-  reason: 主架構の基準強度を高くすると、ダンパーが塑性化する間も主架構を弾性に保ちやすくなるため。
+  conclusion: 主架構に高い基準強度の鋼材を使う狙いは、ダンパーが降伏して働く間も、柱や梁を弾性範囲に保つことです。
+  reason: 鋼材のヤング係数が同じなら、降伏点が高いほど降伏するまでに許されるひずみは大きくなります。ダンパーを先に塑性化させ、主架構には元の形に戻れる余裕を持たせます。
+  display_content:
+    lesson:
+      heading: 同じ変形でどちらを先に降伏させる？
+      mistake: 強度を上げても弾性範囲の傾きが急になるわけではありません。また主架構が先に降伏すると、守りたい柱や梁に損傷が生じます。
+      takeaway: 主架構の弾性範囲を広げ、ダンパーに変形を引き受けさせる。
+      related: S-K6-EXAM-DAMPER-LY225
   conditions:
   - 鋼材ダンパーを主架構より先に塑性化させる計画
   - 材料の現在の供給規格・認定・座屈・接合条件は別途確認する
@@ -3221,8 +3433,17 @@ principles:
       A: 層間変位をそのまま用いた10mmである
       B: 支持部変形を差し引いた7mmである
     correct: B
-  conclusion: 取付部・支持部材の剛性を確保すると、層間変位をダンパーの有効変形として伝えやすくなる。支持部変形が無視できない場合は解析モデルに考慮する。例の直列変形モデルでは10−3=7mmがダンパー変形となる。
-  reason: 取付部・支持部の変形を小さくすることで、層間変位をダンパー自身の変形として利用しやすくなるため。
+  conclusion: ダンパーに伝わる変形は、層間変位10mmから支持部が動いた3mmを引いた7mmです。
+  reason: |-
+    ここでは、上下階のずれが同じ方向の二つの変形の和になると仮定しています。支持部が動いた分とダンパー自体が伸び縮みした分を足すと、全体の10mmです。
+    ダンパー変形＝10mm−3mm＝7mm。全体の7÷10＝70％がダンパーに伝わります。
+  display_content:
+    lesson:
+      heading: 上下の階のずれを二つに分ける
+      mistake: 10mmを全部使えるのは、このモデルで支持部が変形しない場合です。支持部が柔らかいほどダンパー自身の変形は小さくなります。
+      takeaway: 全体のずれから、支持部で使った分を差し引く。
+      demo: damper
+      related: S-K6-EXAM-DAMPER-BRACE-STUD
   conditions:
   - 鋼材ダンパーと主架構を接続する部分
   - 強度も確保し、接合部が先に損傷しないようにする
@@ -3439,8 +3660,18 @@ principles:
       A: 低くなる傾向がある
       B: 高くなる傾向がある
     correct: A
-  conclusion: 梁の曲げ剛性が小さくなると、床の鉛直方向の固有周期が長くなり、固有振動数は低くなる。
-  reason: 梁の曲げ剛性を小さくすると床が揺れやすくなって固有周期が長くなり、その逆数である固有振動数が低くなるため。
+  conclusion: 梁の断面二次モーメントを小さくすると、床が上下にゆっくり揺れるようになり、固有振動数は低くなります。
+  reason: |-
+    床を支える梁をばねに見立てます。材料が同じなら、水平軸まわりの断面二次モーメントIが小さいほど、床を押し下げた後に元へ戻そうとする力が弱くなります。
+    床の質量が同じなら一往復にかかる時間が長くなるので、1秒あたりの往復回数が減ります。
+  display_content:
+    lesson:
+      heading: 一往復の時間を考える
+      mistake: 揺れが大きくなりやすいことから、回数も増えるとはいえません。振幅は動く幅、振動数は1秒の回数です。
+      takeaway: 戻す力が弱いと周期は長く、振動数は低くなる。
+      more_title: 秒をHzに直してみる
+      more: 一往復が0.1秒なら1÷0.1＝10Hz、0.2秒なら1÷0.2＝5Hzです。周期が2倍になると振動数は半分になります。
+      related: S-K6-HIGH-STRENGTH-STEEL-BEAM-DEFLECTION-CHECK
   conditions:
   - 質量・支持条件など他の条件を同じとして比較
   - 固有周期と固有振動数は逆数の関係
@@ -3471,8 +3702,17 @@ principles:
       A: 積載荷重を除く組合せも確認する
       B: 積載荷重を除く組合せは省略できる
     correct: A
-  conclusion: 軽量建物の柱継手・柱脚では、積載荷重を除くと引張り・引抜きに不利になる場合があるため、その荷重組合せも確認する。
-  reason: 積載荷重が引抜きに抵抗する側に働く場合、その荷重がない方が柱継手や柱脚の引張力は大きくなるため。
+  conclusion: 積載荷重が風による浮き上がりを抑えているなら、積載荷重がない場合の柱脚引張力も確認します。
+  reason: |-
+    例として風による上向きの力を80kN、固定荷重による下向きの力を50kNとします。積載荷重がさらに20kNあれば、引抜きは80−50−20＝10kNです。
+    空のときは80−50＝30kNとなり、柱脚にはより大きな引張力が働きます。
+  display_content:
+    lesson:
+      heading: 下向きの重さを引いてみる
+      mistake: 重い場合が常に厳しいとは限りません。人や荷物は減ることがあるため、浮き上がりを抑える重さが常にあるとは見込めません。
+      takeaway: 引抜きを調べるときは、押さえになる重さを減らした場合も計算する。
+      demo: uplift
+      related: S-K6-EXPOSED-BASE-RC-ANALOGY-FOR-AXIAL-AND-BENDING
   conditions:
   - 工場・体育館等の軽量な建物
   - 積載荷重が引抜きへの抵抗側に働く場合
@@ -3843,8 +4083,14 @@ principles:
       A: どの場合も鋼材分を個別に換算する必要がある
       B: 全断面をコンクリートとして剛性評価できる
     correct: B
-  conclusion: SRC架構の応力計算で鋼材の剛比への影響が小さい場合は、全断面にコンクリートのヤング係数を用いて部材剛性を評価できる。
-  reason: 架構内の応力分布には剛性の絶対値だけでなく部材相互の剛比が関係するため、鋼材比がほぼ均等ならその影響を省略できる場合がある。
+  conclusion: 鋼材の割合が部材間でほぼ同じで、剛性の比への影響が小さければ、全断面をコンクリートとして剛性を求められます。
+  reason: 架構の中でどの部材がどれだけ力を受け持つかには、部材同士の剛性の比が関係します。例として二つの剛性が2と1で、鋼材を考慮して両方が1.2倍になっても、2.4対1.2で比は2対1のままです。
+  display_content:
+    lesson:
+      heading: 力の分担に効くのは比か、絶対値か
+      mistake: 鋼材比が大きく違う場合や、ひび割れ後の変形を直接調べる場合まで、一律に鋼材の影響を省けるわけではありません。
+      takeaway: 剛比の近似が目的なら、各部材への影響がそろっているかを見る。
+      related: S-K6-EXAM-SRC-CRACK-STIFFNESS
   conditions:
   - 鋼材の影響が小さく、部材間の鋼材比がほぼ均等
   - ひび割れ後の剛性を一律に無視する規則ではない
@@ -3994,10 +4240,15 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    definition: 枠付き鉄骨ブレースの増設は建物の水平耐力を高める補強方法である。既存柱の曲げ耐力だけを直接高める方法ではない。
-    distinguishing_conditions: *id055
-    confusable_points:
-    - 建物の水平耐力の増加と、既存柱自体の曲げ耐力の増加は同じではない。
+    definition: 枠付き鉄骨ブレースを増設すると、建物全体で横からの力に抵抗できる上限が高まります。
+    distinguishing_conditions:
+    - 既存の鉄筋コンクリートの柱と梁で囲まれた部分に、鋼製の枠と斜材を取り付けます。枠を既存の骨組に確実につなぐと、地震時の水平力を新しい斜材の軸力でも負担できます。
+    lesson:
+      heading: 新しく増える力の通り道を追う
+      mistake: 既存柱の断面そのものを太くしたり、曲げに抵抗する鉄筋を増やしたりする工法とは、直接強くする対象が異なります。
+      takeaway: 斜材で水平力の通り道を増やす補強は、建物全体の耐力を高める。
+      diagram: brace-force
+      related: S-K6-BRACE-HORIZONTAL-LOAD-AXIAL-FORCE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -4205,8 +4456,14 @@ principles:
       A: ブレース型の方が変形を伝えやすい
       B: 間柱型の方が常に変形を伝えやすい
     correct: A
-  conclusion: 一般にブレース型は層間変位をダンパーへ直接伝えやすく、間柱型より効率よく働かせやすい。個別の取付部・支持部の変形も考慮する。
-  reason: ブレース型は層間変位を直接ダンパーに伝えやすい一方、間柱型では支持部材の曲げ変形の影響を受けるため。
+  conclusion: 一般には、斜材に沿って力を伝えるブレース型の方が、上下階のずれをダンパーの変形に変えやすくなります。
+  reason: ブレース型では、階がずれると斜材の両端の距離が変わり、その伸び縮みを利用できます。間柱型では、上下の支持部材も曲がって動き、ダンパー自体に伝わる変形が減る場合があります。
+  display_content:
+    lesson:
+      heading: ダンパーまでの途中で何が変形する？
+      mistake: 間柱型の方が常に有利とはいえません。実際にどれだけ変形が伝わるかは、支持部の剛性や取付け位置にも左右されます。
+      takeaway: 取付けの名前より、途中の部材に取られる変形を見る。
+      related: S-K6-EXAM-DAMPER-CONNECTION
   conditions:
   - 一般的なブレース型と間柱型の比較
   - 実際の効果は支持剛性や配置等にも依存する

@@ -8,12 +8,14 @@ principles:
   order: 1
   type: identification
   display_content:
-    definition: 梁継手には高力ボルト継手、高力ボルトと溶接の併用継手、溶接継手があり、現場継手は高力ボルト接合、工場仕口は溶接接合とすることが多い。
+    definition: 一般には工場で柱と梁の仕口を溶接し、現場の梁継手を高力ボルトでつなぎます。
     distinguishing_conditions:
-    - 鉄骨梁の継手・仕口
-    - 現場接合か工場製作かを区別する
-    confusable_points:
-    - 「現場は溶接、工場は高力ボルトを用いる」とは区別する。
+    - 工場では部材の姿勢や溶接環境を整えやすく、柱に短い梁を付けた状態で搬出できます。現場では、その先と中央の梁を添え板と高力ボルトでつなぎます。
+    lesson:
+      heading: 製作から建方までをたどる
+      mistake: 現場溶接も可能ですが、風雨対策や溶接姿勢の管理が必要です。一般的な分担を逆にすると、工場で条件をそろえられる利点が生きません。
+      takeaway: 工場で仕口を作り、現場で運べる長さに分けた梁を継ぐ。
+      related: S-K6-JOINT-SPLICE-LOCATION-FABRICATION
   principle: 現場継手と工場仕口の接合方法
   question:
     prompt: 鉄骨梁の現場継手と工場仕口について、一般的な接合方法の組合せとして正しい結論はどちらか。
@@ -55,11 +57,21 @@ principles:
       B: 圧延形鋼梁
     correct: A
   display_content:
-    definition: 圧延H形鋼・I形鋼を用いる梁を形鋼梁、鋼板や複数部材を組み立てる梁を組立梁という。組立H形鋼もあるのでH形という断面形状だけでは製作形式を決めない。
+    definition: 別々の鋼板を溶接してH形にした梁は、組立梁です。
     distinguishing_conditions:
-    - 断面形状と製作方法を区別する場合
-    confusable_points:
-    - 本問では「圧延形鋼梁」と区別する。
+    - 上下にフランジ用の板を置き、その間にウェブ用の板を立て、板同士を溶接します。必要な寸法の板を組み合わせて断面を作る方法です。
+    lesson:
+      heading: H形になるまでをたどる
+      mistake: 圧延形鋼梁は、工場のロールで一体の形鋼として作ったものを使います。完成した断面の輪郭だけでは両者を区別できません。
+      takeaway: 断面の名前と作り方の名前を分けて読む。
+      table:
+      - - H形にする工程
+        - 梁の分類
+      - - 板を溶接
+        - 組立梁
+      - - 一体に圧延
+        - 圧延形鋼梁
+      related: S-K6-STEEL-BEAM-COMMON-SECTIONS
   verification:
     statement_source: verified
     explanation_completeness: complete

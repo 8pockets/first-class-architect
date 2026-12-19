@@ -14,8 +14,17 @@ principles:
       A: 板厚差6mmがあるため位置をそのままとする
       B: フランジが板厚内部に納まるよう位置を是正する
     correct: B
-  conclusion: 梁フランジは通しダイアフラムの板厚内部に納めて突合せ溶接する。板厚を梁フランジより1〜2サイズ大きくするだけでなく、実際の上下位置を確認する。
-  reason: 鋼材許容誤差の累積や溶接変形があっても梁フランジをダイアフラム板厚内へ納め、補修困難な食い違いを防ぐため。
+  conclusion: 上面が1mmでもはみ出しているので、別途補強しないこの納まりでは梁フランジの位置を是正します。
+  reason: |-
+    板厚の差は25mm−19mm＝6mmです。両板の中心をそろえれば、上下それぞれに6mm÷2＝3mmの余裕があります。
+    実際は上面が1mm外へ出ているため、上側の余裕は負、下側には7mmの余裕があります。上下とも相手の板厚内に入る位置に直します。
+  display_content:
+    lesson:
+      heading: 板の厚さと上下の位置を別々に確認する
+      mistake: 6mmは上下の余裕を足した値で、はみ出してよい量ではありません。板厚差だけでは、どちらか一方が外へ出ていないか分かりません。
+      takeaway: 厚さを引き算したら、上端と下端を別々に見る。
+      diagram: alignment
+      related: S-K6-THROUGH-DIAPHRAGM-CONSTRUCTION-AND-WELD
   conditions:
   - 通しダイアフラムと梁フランジの完全溶込み溶接
   - 一般的な鋼板寸法は3mm刻み
@@ -52,12 +61,14 @@ principles:
   order: 2
   type: identification
   display_content:
-    definition: 内ダイアフラムは柱内部の梁上下フランジ位置へ設ける。この製作方法では、柱を切断して管の内側に溶接できるようにし、取り付け後に柱を再接合する。全ての箱形柱の製作法をこの手順に限定しない。
+    definition: この製作方法で柱を切る目的は、鋼管の内側に手が届くようにして内ダイアフラムを溶接することです。
     distinguishing_conditions:
-    - 既成角形鋼管柱を切断して再接合する場合
-    - 内ダイアフラムを柱内部の梁上下フランジ位置に設ける
-    confusable_points:
-    - 内ダイアフラムの配置位置と、鋼板から組み立てる箱形柱などの別の製作手順を区別する。
+    - 既成の角形鋼管は四方が板で閉じています。柱の途中に補強板を入れて内面に溶接するため、一度切って作業口を作り、取付け後に柱をつなぎ直します。
+    lesson:
+      heading: 閉じた鋼管の内側へどう入る？
+      mistake: 外側に板を突き出すためなら、内側での作業を前提とした説明に合いません。柱を切ったという事実だけで通し形式と決めないことが大切です。
+      takeaway: 内ダイアフラムでは、柱を切っても完成後の補強板は内側にある。
+      related: S-K6-THROUGH-DIAPHRAGM-CONSTRUCTION-AND-WELD
   principle: 内ダイアフラム形式の製作手順
   question:
     prompt: 既成の角形鋼管柱をいったん切断し、内ダイアフラムを取り付けてから柱を再接合する。この製作方法で柱を切断する目的として、正しい結論はどちらか。
@@ -102,11 +113,15 @@ principles:
       B: 梁フランジ位置で柱を切断する
     correct: B
   display_content:
-    definition: 通しダイアフラム形式は柱を梁の上下フランジ位置で切断し、上下柱とダイアフラムを完全溶込み溶接する。
+    definition: 通しダイアフラムを挟むために柱を切るのは、梁の上と下のフランジの高さです。
     distinguishing_conditions:
-    - 角形鋼管柱の通しダイアフラム形式
-    confusable_points:
-    - 本問では「梁ウェブ中央位置で柱を切断する」と区別する。
+    - 梁が曲がると、上下のフランジが柱を押したり引いたりします。各フランジと同じ高さで鋼管を切り、間に水平の補強板を挟めば、その力をまっすぐ柱へ渡せます。
+    lesson:
+      heading: 梁から大きな力が入る高さを追う
+      mistake: ウェブ中央に一枚だけ置くと、曲げを伝える二つの力が入る位置から離れ、鋼管の壁が局所的に曲がりやすくなります。
+      takeaway: 梁の上下の板を柱の中まで延ばして位置を決める。
+      diagram: diaphragm
+      related: S-K6-SQUARE-TUBE-COLUMN-DIAPHRAGM-TYPES
   verification:
     statement_source: verified
     explanation_completeness: complete

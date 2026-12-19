@@ -459,7 +459,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     const initial = await readOriginal();
     const checks = await page.evaluate(() => {
       const results = {};
-      for (const panel of document.querySelectorAll(".rule-demo")) {
+      for (const panel of document.querySelectorAll(".rule-demo:not([hidden])")) {
         const kind = panel.dataset.demo;
         const select = (key, value) => panel.querySelector(`[data-param="${key}"][data-value="${value}"]`).click();
         const value = () => panel.querySelector(".demo-result strong").textContent.replace(/\s/g, "");
@@ -517,6 +517,64 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await page.waitForFunction(() => !document.querySelector(".lesson-images img"));
     assert.ok(requests.includes("/minimum"));
     assert.ok(await demo("edge-min").isVisible());
+  });
+
+  it("runs all principle experiments in isolation and leaves answers and storage untouched", async t => {
+    const { page, login } = await open(t);
+    await page.goto("/chapters/steel/?view=list&type=principle");
+    await login.waitFor();
+    const cards = page.locator(".principle-card:visible");
+    assert.equal(await cards.count(), 104);
+    const experiments = cards.locator(".rule-demo");
+    assert.equal(await experiments.count(), 6);
+    assert.equal(await experiments.locator("svg").count(), 0);
+    const snapshot = () => page.evaluate(() => ({
+      answers: [...document.querySelectorAll(".answer-key, [data-answer-result]")].map(el => el.textContent),
+      stored: { ...localStorage },
+    }));
+    await cards.filter({ has: page.locator(".rule-demo") }).locator("[data-answer-disclosure]")
+      .evaluateAll(nodes => nodes.forEach(node => { node.open = true; }));
+    await page.waitForFunction(() => document.querySelectorAll(".rule-demo .demo-result").length === 6);
+    const before = await snapshot();
+    const results = await experiments.evaluateAll(panels => panels.map(panel => {
+      const result = () => panel.querySelector(".demo-result strong").textContent.replace(/\s/g, "");
+      const first = result(), samples = [];
+      const read = () => samples.push(result());
+      const slider = panel.querySelector("input");
+      if (slider) {
+        for (let i = +slider.min; i <= +slider.max; i += +slider.step) {
+          slider.value = i;
+          slider.dispatchEvent(new Event("input"));
+          read();
+        }
+      } else {
+        for (const button of panel.querySelectorAll("[data-value]")) {
+          button.click();
+          read();
+        }
+      }
+      const compared = !panel.querySelector(".demo-comparison").hidden;
+      panel.querySelector("[data-demo-reset]").click();
+      return { kind: panel.dataset.demo, samples, first, compared, reset: result() === first &&
+        panel.querySelector(".demo-comparison").hidden && panel.querySelector("[data-demo-reset]").disabled };
+    }));
+    const expected = {
+      "yield-ratio": ["65％", ["65％", "90％"]],
+      slenderness: ["100", Array.from({ length: 26 }, (_, i) => String(25 + i * 5))],
+      plate: ["10", ["30", "24", "20", "約17.143", "15", "約13.333", "12", "約10.909", "10", "約9.231", "約8.571", "8", "7.5"]],
+      uplift: ["10kN", Array.from({ length: 31 }, (_, i) => (30 - i) + "kN")],
+      damper: ["7mm", Array.from({ length: 11 }, (_, i) => (10 - i) + "mm")],
+    };
+    assert.deepEqual(results.map(row => row.kind).sort(), [...Object.keys(expected), "plate"].sort());
+    for (const row of results) {
+      assert.deepEqual([row.first, row.samples], expected[row.kind], row.kind);
+      assert.ok(row.compared && row.reset, row.kind);
+    }
+    const plates = experiments.and(page.locator('[data-demo="plate"]'));
+    await plates.first().locator('button[data-value="6"]').click();
+    assert.equal(await plates.first().locator(".demo-result strong").textContent(), "20");
+    assert.equal(await plates.last().locator(".demo-result strong").textContent(), "10");
+    assert.deepEqual(await snapshot(), before);
   });
 
   it("shows images below the explanation text, opens the viewer and keeps sources on failure", async (t) => {

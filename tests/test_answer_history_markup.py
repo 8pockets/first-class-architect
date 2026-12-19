@@ -130,7 +130,8 @@ def test_answer_title_and_semantic_code_do_not_leak_via_initial_text_or_accessib
     assert item.id not in initially_accessible
     assert "ANSWER_TITLE_SENTINEL" in html
     assert "ANSWER_CONTENT_SENTINEL" in html
-    answer = html.split('<div class="answer-content">', 1)[1].split("</details>", 1)[0]
+    answer = html.split('<div class="answer-content">', 1)[1].split("<div data-understanding-note", 1)[0]
+    assert '<details class="lesson-sources">' in answer
     assert "ANSWER_SOURCE_TITLE_SENTINEL" in answer
     assert "ANSWER_SOURCE_LOCATION_SENTINEL" in answer
     assert 'data-answer-choice="A"' in html and 'data-answer-choice="B"' in html

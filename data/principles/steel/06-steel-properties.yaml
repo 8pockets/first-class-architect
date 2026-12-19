@@ -26,12 +26,15 @@ principles:
       B: 局部座屈
     correct: B
   display_content:
-    definition: 部材全体が横に曲がる曲げ座屈、断面を構成する板がはらみ出す局部座屈、梁の横移動とねじれが連成する横座屈を区別する。
+    definition: フランジの板の一部分だけが波打つので、局部座屈です。
     distinguishing_conditions:
-    - 鋼部材で代表的な三つの座屈形式を識別する場合
-    - 全ての座屈形式を三つに限定する分類ではない
-    confusable_points:
-    - 本問では「部材全体の曲げ座屈」と区別する。
+    - H形鋼は薄い板を組み合わせた断面です。圧縮を受けた一枚の板が、部材全体の軸線はほぼ真っすぐなまま、板の面から膨らみ出すことがあります。
+    lesson:
+      heading: 変形が及ぶ範囲を見る
+      mistake: 曲げ座屈では柱の中心を結ぶ線が弓のように曲がります。板の一部にだけ生じた波とは変形の範囲が違います。
+      takeaway: 板の波か、部材全体の曲がりかを見分ける。
+      diagram: buckling
+      related: S-K6-20-LOCAL-BUCKLING
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -46,8 +49,20 @@ principles:
       A: 一般の露出面と同じ範囲で塗装する
       B: 原則の塗装範囲から除く
     correct: B
-  conclusion: 一般的な鋼材は環境に応じて塗装・めっきなどで防錆する。ただし錆止め塗装の範囲は一律ではなく、コンクリートに密着する部分や摩擦接合面などには別の扱いがある。
-  reason: 鋼材は錆びやすいため。
+  conclusion: 特記がなければ、コンクリートに密着する鉄骨面は錆止め塗装の範囲から外します。
+  reason: 柱の一部がコンクリートで覆われる例で考えます。公共建築工事標準仕様書では、コンクリートに密着する部分や埋め込まれる部分を、原則として塗らない部分に挙げています。
+  display_content:
+    lesson:
+      heading: 仕上がった後の接触面を見分ける
+      mistake: 同じ柱でも、外気に触れる面とコンクリートに密着する面は扱いが違います。部材全体を一つの塗装範囲と考えると、除外部分を見落とします。
+      takeaway: 特記を見た上で、面ごとに何と接するかを確かめる。
+      table:
+      - - 部位
+        - 特記がない場合
+      - - 一般の露出面
+        - 塗装対象
+      - - コンクリートとの密着面
+        - 塗装から除外
   conditions:
   - 一般的な鋼材の防錆
   - 塗装範囲と接合面・コンクリート接触面の条件を区別する
@@ -73,8 +88,14 @@ principles:
   order: 3
   type: principle
   principle: 鋼材の高温強度と耐火被覆
-  conclusion: 耐火被覆は鋼部材への熱伝達を遅らせ、火災時の鋼材温度上昇と耐力低下を抑える。
-  reason: 鋼材は不燃でも高温では耐力が低下するため、断熱性を持つ被覆によって温度上昇を遅らせる。
+  conclusion: 耐火被覆は火災の熱が鉄骨に届くのを遅らせ、鋼材の温度上昇を抑えます。
+  reason: 鋼材は高温になると強度や剛性が下がり、同じ荷重でも支えにくくなります。火と鉄骨の間に熱を伝えにくい層を入れることで、荷重を支えられる時間を延ばします。
+  display_content:
+    lesson:
+      heading: 火から鋼材までの順をたどる
+      mistake: 被覆を施しても、常温で鋼材が降伏し始める応力度は上がりません。変わるのは火災時の温まり方です。
+      takeaway: 被覆は熱の到達を遅らせて、耐力の低下を遅らせる。
+      related: S-K6-FIREPROOFING-REQUIRED-ABOVE-250C
   conditions:
   - 火災時の鉄骨部材
   - 必要な耐火性能と採用する仕様・検証方法に応じて対策する
@@ -125,11 +146,14 @@ principles:
       B: 高力ボルト接合・溶接接合
     correct: B
   display_content:
-    definition: 形鋼や角形鋼管などの鋼材を、高力ボルトや溶接で接合して組み立てる構造を鉄骨構造という。
+    definition: 鋼材同士をつないで力を渡す代表的な方法は、高力ボルト接合と溶接接合です。
     distinguishing_conditions:
-    - 鋼材で造られた形鋼・角形鋼管などを用いる場合
-    confusable_points:
-    - 本問では「重ね継手・付着による定着」と区別する。
+    - 高力ボルトの摩擦接合は、板を強く締め付けて接触面の摩擦でずれを抑えます。溶接接合では、鋼材同士を金属で一体につないで力を渡します。
+    lesson:
+      heading: 継ぎ目で力が渡る仕組みを比べる
+      mistake: 鉄筋をコンクリートの中で重ね、付着を通じて力を伝えるのは鉄筋コンクリート造で使う方法です。鋼板を重ねるだけで付着が生まれるわけではありません。
+      takeaway: 接合する材料と、間で力を渡すものを一緒に見る。
+      related: S-K6-FRICTION-JOINT-SLIP-COEFFICIENT
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -144,8 +168,15 @@ principles:
       A: 局部座屈しやすくなる
       B: 局部座屈しにくくなる
     correct: A
-  conclusion: 圧縮を受ける鋼材の板要素は、幅に対して薄いほど局部座屈に注意を要する。鋼材強度だけでなく断面形状も安定性を左右する。
-  reason: 薄い板要素は圧縮によって面外に変形しやすく、断面が材料強度を十分発揮する前に局部座屈することがあるため。
+  conclusion: 同じ幅で板厚だけを薄くすると、圧縮したときに板が波打ちやすくなります。
+  reason: 例として幅120mmの板を考えます。厚さ12mmなら幅厚比は120÷12＝10、6mmなら120÷6＝20です。厚さに対して幅が広くなり、面の外への曲がりを抑えにくくなります。
+  display_content:
+    lesson:
+      heading: 板厚を半分にして比べる
+      mistake: 薄くすると軽くなっても、圧縮に対して安定するわけではありません。ここで比べるのは板の自重よりも、圧縮を受けた板の変形です。
+      takeaway: 板厚を半分にすると幅厚比は2倍になる。
+      demo: plate
+      related: S-K6-20-LOCAL-BUCKLING
   conditions:
   - 圧縮を受ける板要素
   - 材料・板幅などを同じにして板厚の影響を比較

@@ -69,14 +69,20 @@
 
 ## 原理台帳に書き込むとき
 
-`type: rule` の新しい解説は `display_content` に置く。`reason` だけを書き換えても表示されない。原理・識別はそれぞれの表示項目で同じ学習目標を満たす。
+新しい解説はどの型にも `display_content.lesson` を置く。型ごとにカードが読む本文は異なる。
 
-- `rule` は答えと決め手を含む短い文。答えの記号は画面が表示する。
-- `applicability` は1つ以上の文章の配列。なぜその規定を使うのか、何をどの順に確認するのか、必要な用語をかみ砕いて説明する。
-- `numbers_exceptions` は本文に続けて表示する計算過程・数値の読み方・例外の配列。ない場合は `[]`。前の文の繰り返しは省く。
+- `principle` は `conclusion` が決め手、`reason` が本文。複数段落は `|-` の中で一段落ずつ改行する。`conditions` のうち結論に必要な条件を本文にも入れる。例はQ045で、同じ断面のまま鋼種を替え、変わる強度と変わらない曲げ剛性を分ける。
+- `identification` は `display_content.definition` が決め手、`distinguishing_conditions` が見分ける手順の配列。旧形式の `confusable_points` は `lesson.mistake` へ移し、誤答の用語が正しくなる状況も説明する。Q149・151のように同じ原因の欠陥は、位置や形をそろえた図で比べる。
+- `rule` は次の3項目を `display_content` に置く。`reason` だけを書き換えても表示されない。
+  - `rule` は答えと決め手を含む短い文。答えの記号は画面が表示する。
+  - `applicability` は1つ以上の文章の配列。なぜその規定を使うのか、何をどの順に確認するのか、必要な用語をかみ砕いて説明する。
+  - `numbers_exceptions` は本文に続けて表示する計算過程・数値の読み方・例外の配列。ない場合は `[]`。前の文の繰り返しは省く。
+
+### 3つの型に共通する項目
+
 - `lesson.heading` は学習者が抱く具体的な疑問や、最初の動作を表す小見出し。`lesson.mistake` は誤答が成り立たない理由を、選択肢の具体的な数値や語句とともに示す。`lesson.takeaway` は復習で思い出す短い一文。3つとも必須の文字列。
 - 補足が必要なら `lesson.more_title` と `lesson.more` を対で置く。見出しを読むだけで何が分かるかを伝える。比較が必要なら `lesson.table` に見出し1行とデータ2行以上、各行同じ2〜4列の文字列配列を置く。各行の先頭は行見出し。数値も単位付きの文字列にする。
-- `lesson.diagram` には `principle_catalog/lesson_diagrams.py` に登録した自作模式図を指定できる。`lesson.demo` は設問の値と初期条件が一致する操作例に限る。`slip`、`bolts`、`edge-min`、`edge-max`、`brace` はそれぞれ Q102・103・107・108・191。新しい条件には別の例と計算テストを追加する。図と操作例はどちらか一方を選ぶ。自由記述のHTMLや外部スクリプトは入れない。
+- `lesson.diagram` には `principle_catalog/lesson_diagrams.py` に登録した自作模式図を指定できる。`lesson.demo` は設問の値と初期条件が一致する操作例に限る。`slip`、`bolts`、`edge-min`、`edge-max`、`brace` はそれぞれ Q102・103・107・108・191。原理では `yield-ratio`（Q007）、`slenderness`（Q053）、`plate`（Q076・084）、`uplift`（Q249）、`damper`（Q303）がある。具体的な入力を設問が与えていない場合は、初期値、リセット、比較表で例と明示する。新しい条件には別の例と計算テストを追加する。図と操作例はどちらか一方を選ぶ。自由記述のHTMLや外部スクリプトは入れない。
 - `lesson.related` には同じ章の別の問題の学習IDを1つ指定できる。鉄骨は `S-K6-...`、追加章は `structure.章ID.問題ID`。同じ問題が前提にあれば前提だけを表示する。学習順には影響させない。
 - 表示順は「答えの決め手 → 図または操作例 → 個別の小見出しと本文 → 比較表 → 間違えやすい点 → 覚え方 → 補足や参考画像 → 根拠・出典 → 関連問題」。空の項目は置かない。補足に加えた数値も根拠を記録する。鉄骨なら `source.authoritative_sources`、追加章なら `sources` に資料名・条項やページ・HTTPSの参照先・支える範囲を書く。
 - 出典を照合して台帳の監査値を更新し、同じ判断を保つ改訂は公開中の学習版と新しい内容の対応を確認する。設問や正答に疑義があるときは説明文で隠さず報告する。問題一覧の出力、検索、コピー、実際のカードで同じ説明が見えることを検証する。
@@ -111,7 +117,7 @@ save_lesson_snapshot() {
 save_lesson_snapshot before
 ```
 
-改訂後は `validate` とビルドを通し、同じシェルで次を実行する。章の規定全問が対象の場合に限り `--all-rules` を使う。変更を許すのは解説列・出典列だけで、個人の学習データは読み込まない。復習データの不一致は、問題の判断が変わったのかを確認して解決する。
+改訂後は `validate` とビルドを通し、同じシェルで次を実行する。章の規定全問が対象の場合に限り `--all-rules` を使う。原理・識別全問を改訂するときは、代わりに `--types principle identification` を指定する。変更を許すのは解説列・出典列だけで、個人の学習データは読み込まない。復習データの不一致は、問題の判断が変わったのかを確認して解決する。
 
 ```sh
 uv run --locked python -m principle_catalog validate
@@ -121,4 +127,4 @@ uv run --locked python .agents/skills/architect-questions/scripts/check_lessons.
   --reviews "$WORK/before/assets/review-items.json" "$WORK/after/assets/review-items.json" --all-rules
 ```
 
-画面は公開用とWorkers用の共通カードで確認する。ローカルのWorkers環境はCIの手順に沿って通常の出力先にビルドし、`wrangler deploy --dry-run` でモック用バンドルを作る。`npm run test:pwa` でWebKitとChromiumの操作を点検し、`npm run dev:mock` の `/chapters/steel/?view=list&type=rule` で例を読む。個人のアカウントで一括閲覧しない。
+画面は公開用とWorkers用の共通カードで確認する。ローカルのWorkers環境はCIの手順に沿って通常の出力先にビルドし、`wrangler deploy --dry-run` でモック用バンドルを作る。`npm run test:pwa` でWebKitとChromiumの操作を点検し、`npm run dev:mock` の `/chapters/steel/?view=list` で例を読む。型別に確認するときは `&type=principle`、`&type=identification`、`&type=rule` のいずれかを付ける。個人のアカウントで一括閲覧しない。

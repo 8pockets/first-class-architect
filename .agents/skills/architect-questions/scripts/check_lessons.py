@@ -40,7 +40,10 @@ def main():
     parser.add_argument("--after", type=Path, required=True, help="改訂後の同じ出力")
     parser.add_argument("--reviews", type=Path, nargs=2, metavar=("PRE", "POST"),
                         help="改訂前後のビルドから得たassets/review-items.json")
-    parser.add_argument("--all-rules", action="store_true", help="解説の変更対象が章の規定全問と一致するかも確認")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--types", nargs="+", choices=("principle", "identification", "rule"),
+                           help="指定した型の公開問題すべてと改訂範囲が一致するか確認")
+    selection.add_argument("--all-rules", action="store_true", help="解説の変更対象が章の規定全問と一致するかも確認")
     args = parser.parse_args()
     sys.path.insert(0, str(Path.cwd()))
     from principle_catalog.catalog import load_catalog, display_facets
@@ -53,16 +56,19 @@ def main():
     chapters = {c.id: c for c in load_chapters(catalog.taxonomy.display_schema)}
     chapter = {"steel": catalog, **chapters}[args.chapter]
     rows = {row[12]: row for row in after["rows"]}
-    rules, counts = set(), Counter()
+    types = set(args.types or ["rule"])
+    exact = args.all_rules or bool(args.types)
+    selected, counts, by_type = set(), Counter(), Counter()
     for item in chapter.principles:
-        if item.editorial_status != "source_checked" or item.type != "rule":
+        if item.editorial_status != "source_checked" or item.type not in types:
             continue
         key = question_sheet_id(chapter, item)
-        rules.add(key)
+        selected.add(key)
+        by_type[item.type] += 1
         require(key in rows, f"{key} が問題一覧にありません")
         facets = display_facets(chapter, item)
         if not facets.lesson:
-            require(not args.all_rules, f"{key} が旧形式です")
+            require(not exact, f"{key} が旧形式です")
             continue
         counts["lessons"] += 1
         for field in ("table", "diagram", "demo", "more", "related"):
@@ -70,9 +76,11 @@ def main():
         for section in facets.sections:
             require(section.label in rows[key][8] and all(x in rows[key][8] for x in section.values),
                     f"{key} の解説に欠落があります。{section.label}")
-    if args.all_rules:
-        require(rules and changed == rules, f"規定全問と変更対象に差分があります。{sorted(rules ^ changed)}")
-    report = {"chapter": args.chapter, "questions": len(rows), "rules": len(rules),
+    if exact:
+        require(set(by_type) == types, f"対象問題のない型があります。{sorted(types - set(by_type))}")
+        require(changed == selected, f"指定した型と変更対象に差分があります。{sorted(selected ^ changed)}")
+        require(sources <= selected, f"対象外の出典が変更されています。{sorted(sources - selected)}")
+    report = {"chapter": args.chapter, "questions": len(rows), "types": by_type, "rules": by_type["rule"],
               "changed": len(changed), "sources": len(sources), **counts}
     if args.reviews:
         pre, post = map(load, args.reviews)

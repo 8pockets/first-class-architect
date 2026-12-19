@@ -322,7 +322,8 @@ def test_every_published_rule_and_identification_has_typed_display_content() -> 
                 facets.primary.label,
                 facets.secondary.label,
                 facets.tertiary.label,
-            ) == ("定義", "識別条件", "混同注意")
+            ) == (("答えの決め手", facets.lesson.heading, "間違えやすい点")
+                  if facets.lesson else ("定義", "識別条件", "混同注意"))
 
 
 def test_unpublished_untyped_item_keeps_generic_labels() -> None:
