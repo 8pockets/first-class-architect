@@ -272,7 +272,16 @@ async function loadLogin(attempt = 0) {
       document.head.append(script);
     });
     globalThis.google.accounts.id.initialize({ client_id: googleClientId, callback: onCredential, auto_select: false });
-    globalThis.google.accounts.id.renderButton(login, { theme: "outline", size: "medium", locale: "ja" });
+    function renderLogin() {
+      const theme = document.documentElement.dataset.theme === "dark" ? "filled_black" : "outline";
+      if (login.hidden || login.dataset.theme === theme) return;
+      login.replaceChildren();
+      globalThis.google.accounts.id.renderButton(login, { theme, size: "medium", locale: "ja" });
+      login.dataset.theme = theme;
+    }
+    renderLogin();
+    document.addEventListener("architect:appearance", renderLogin);
+    document.addEventListener("architect:steel-state", renderLogin);
   } catch (error) {
     loginFailed = true;
     showStartupError();

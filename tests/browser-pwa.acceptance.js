@@ -92,6 +92,8 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await page.locator("h1").waitFor();
     await expectPending(page);
     const heading = await page.locator("h1").boundingBox();
+    const settings = page.locator(".site-header .appearance-button");
+    const gear = await settings.boundingBox();
     const session = await hold(page, "**" + state);
     module.release();
     await session.started;
@@ -107,6 +109,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await synced();
     assert.ok(await page.locator("#study-progress").isVisible());
     assert.equal((await page.locator("h1").boundingBox()).y, heading.y);
+    assert.deepEqual(await settings.boundingBox(), gear);
     assert.equal((await first.boundingBox()).y, top);
     await first.locator("[data-favorite-toggle]").click();
     await synced();
@@ -359,14 +362,66 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await page.locator("#study-start").waitFor();
   });
 
-  it("keeps home and info icons on the right and opens the introduction below the navigation", async (t) => {
+  it("follows system appearance until overridden and shares the preference across pages", async (t) => {
+    const { page, login } = await open(t);
+    const gear = page.getByRole("button", { name: "設定", exact: true });
+    const dialog = page.getByRole("dialog", { name: "設定" });
+    const theme = value => page.locator(`html[data-theme="${value}"]`).waitFor();
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/");
+    await login.waitFor();
+    await theme("dark");
+    await gear.click();
+    assert.equal(await dialog.locator('[aria-pressed="true"]').textContent(), "自動");
+    await page.emulateMedia({ colorScheme: "light" });
+    await theme("light");
+    await dialog.getByRole("button", { name: "ダーク" }).click();
+    await theme("dark");
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+    for (const path of ["/chapters/rc/", "/favorites/", "/research/", "/history-transfer/"]) {
+      await page.goto(path);
+      await theme("dark");
+      await gear.waitFor();
+      assert.equal(await page.locator(".site-header").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(34, 36, 40)");
+      assert.equal(await page.locator('meta[name="theme-color"]').getAttribute("content"), "#222428");
+    }
+    await page.emulateMedia({ media: "print" });
+    assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(255, 255, 255)");
+    await page.emulateMedia({ media: "screen", colorScheme: "dark" });
+    await gear.click();
+    await dialog.getByRole("button", { name: "ライト" }).click();
+    await page.reload();
+    await theme("light");
+    await gear.click();
+    await dialog.getByRole("button", { name: "自動" }).click();
+    await theme("dark");
+    await dialog.getByRole("button", { name: "閉じる" }).click();
+    assert.equal(await page.evaluate(() => localStorage.getItem("architect-appearance:v1")), null);
+  });
+
+  it("still switches appearance when browser storage is blocked", async (t) => {
+    const { page } = await open(t);
+    await page.addInitScript(() => {
+      Object.defineProperty(window, "localStorage", { get() { throw new DOMException("blocked"); } });
+    });
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/research/");
+    await page.locator(".appearance-button").click();
+    await page.locator('[data-mode="dark"]').click();
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+    await page.getByText(/設定を保存できない/).waitFor();
+  });
+
+  it("keeps settings at the right of the header and opens the introduction below the navigation", async (t) => {
     const { page, login, synced } = await open(t);
     const logout = page.getByRole("button", { name: "ログアウト", exact: true });
     const about = page.locator(".catalog-about > summary");
     await page.goto("/chapters/rc/");
     await login.waitFor();
-    const guestIcon = await about.boundingBox();
+    const guestIcon = await page.locator(".site-header .appearance-button").boundingBox();
     assert.ok(phone.width - guestIcon.x - guestIcon.width <= 16);
+    assert.ok((await about.boundingBox()).x + 44 <= guestIcon.x);
     await login.click();
     for (const chapter of ["rc", "steel"]) {
       if (chapter === "steel") await page.goto("/chapters/steel/");
@@ -376,7 +431,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       for (const width of [320, 360, 390, 681, 768, 1280]) {
         await page.setViewportSize({ width, height: 844 });
         const fits = await page.locator(".site-header").evaluate(header => {
-          const elements = ["h1", ".chapter-back", ".catalog-about > summary", "#steel-logout"]
+          const elements = ["h1", ".chapter-back", ".catalog-about > summary", "#steel-logout", ".appearance-button"]
             .map(selector => header.querySelector(selector));
           const boxes = elements.map(el => el.getBoundingClientRect());
           const center = box => box.y + box.height / 2;
@@ -456,7 +511,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.ok(await login.isHidden() && await retry.isHidden());
   });
 
-  it("syncs exactly one offline answer, blocks taps through the notice and restores the draft", async (t) => {
+  it("syncs one offline answer and preserves the draft and scroll through theme changes and recovery", async (t) => {
     const { page, context, login, synced } = await open(t);
     const cards = page.locator("#study-card-list > .principle-card");
     await page.goto("/");
@@ -498,6 +553,16 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       field.scrollIntoView({ block: "center", behavior: "instant" });
       await new Promise(requestAnimationFrame);
     });
+    const readingPosition = await page.evaluate(() => scrollY);
+    const gear = await page.locator(".study-session-toolbar .appearance-button").boundingBox();
+    assert.ok(readingPosition > 0 && gear.width >= 44 && gear.height >= 44 && gear.x + gear.width <= phone.width);
+    await page.touchscreen.tap(gear.x + 22, gear.y + 22);
+    await page.locator('[data-mode="dark"]').click();
+    await page.locator('.appearance-settings [aria-label="閉じる"]').click();
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+    assert.equal(await memo.inputValue(), "入力中");
+    assert.equal(await page.locator("#study-set-progress").evaluate(el => el.value), 1);
+    assert.ok(Math.abs(await page.evaluate(() => scrollY) - readingPosition) <= 1);
     const refreshed = page.waitForResponse(base + state);
     const scroll = await page.evaluate(() => {
       const y = window.scrollY;
@@ -521,6 +586,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await page.reload();
     await session.started;
     await expectPending(page);
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     session.release();
     await cards.nth(1).waitFor();
     assert.ok(await page.locator("#study-route-notice").isHidden());
@@ -528,6 +594,11 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.equal(await cards.nth(1).evaluate(card => card === document.activeElement), true);
     const yAfterReload = (await cards.nth(1).boundingBox()).y;
     assert.ok(yAfterReload >= (await page.locator("#study-session").boundingBox()).height && yAfterReload < phone.height);
+
+    await page.locator("#study-session-menu > summary").tap();
+    await page.locator("#study-finish").tap();
+    await page.locator("#result-heading").waitFor();
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   });
 
   it("uses the same cards for cross-chapter favorites and retains a removed card until reopening", async (t) => {

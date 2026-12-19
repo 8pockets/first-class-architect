@@ -71,8 +71,7 @@ _APP_FILES = ("manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "i
 _APP_HEAD = """
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-title" content="一級建築士">
-  <meta name="theme-color" content="#ffffff">"""
+  <meta name="apple-mobile-web-app-title" content="一級建築士">"""
 _TRANSFER_ASSETS = ("history-transfer.js", "history-transfer-ui.js")
 _TIERS = {
     1: CoverageTierDefinition(1, "core", "骨格"),
@@ -170,6 +169,14 @@ def _loading_placeholder(page: str) -> str:
   <div class="loading-retry" role="status">読み込みに時間がかかっています。<button type="button">再試行</button></div>"""
 
 
+def _page_styles(base_url: str) -> str:
+    # Resolve the local preference before the first paint, independently of login.
+    return f"""<meta name="theme-color" content="#ffffff">
+  <script id="appearance">{_asset_text("appearance.js")}</script>
+  <link rel="stylesheet" href="{escape(_versioned_asset_url(base_url, "heroui.css"))}">
+  <link rel="stylesheet" href="{escape(_stylesheet_url(base_url))}">"""
+
+
 def _app_script() -> str:
     # Keep recovery in the document so it works even if the first script fails.
     url = _versioned_asset_url("/", "steel-app.js")
@@ -260,6 +267,11 @@ def _action_icon(name: str) -> str:
     shapes = {
         "star": '<path d="M12 2.7 14.96 8.76 21.67 9.73 16.8 14.46 17.96 21.16 12 17.98 6.04 21.16 7.2 14.46 2.33 9.73 9.04 8.76Z"/>',
         "close": '<path d="M6 6l12 12M6 18 18 6"/>',
+        "settings": (
+            '<path d="M9.7 2.4h4.6l.65 2.47 1.77 1.04 2.48-.69 2.3 3.95-1.83 1.79v2.08l1.83 1.79'
+            '-2.3 3.95-2.48-.69-1.77 1.04-.65 2.47H9.7l-.65-2.47-1.77-1.04-2.48.69-2.3-3.95'
+            ' 1.83-1.79v-2.08L2.5 9.17l2.3-3.95 2.48.69 1.77-1.04Z"/><circle cx="12" cy="12" r="3.25"/>'
+        ),
         "list": '<path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2" stroke-width="2"/>',
         "flag": '<path d="M5 21V3m0 1C11 0 13 7 20 4v11c-7 3-9-4-15 0"/>',
         "more": '<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></g>',
@@ -283,6 +295,13 @@ def _action_icon(name: str) -> str:
         'width="18" height="18" fill="none" stroke="currentColor" '
         'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" '
         f'aria-hidden="true" focusable="false">{shapes[name]}</svg>'
+    )
+
+
+def _settings_button() -> str:
+    return (
+        '<button class="appearance-button" type="button" aria-haspopup="dialog" '
+        f'aria-label="設定" title="設定">{_action_icon("settings")}</button>'
     )
 
 
@@ -1182,7 +1201,6 @@ def _research_page(
         candidate_coverage.items[item.id].current.tier for item in visible
     )
     canonical_url = urljoin(base_url, "research/")
-    stylesheet_url = _stylesheet_url(link_base)
     script_url = urljoin(link_base, "assets/research.js")
     home_url = urljoin(link_base, "./")
     if not visible:
@@ -1194,13 +1212,13 @@ def _research_page(
   <meta name="robots" content="noindex,follow">
   <title>確認済みカードへの移行案内 — 鉄骨構造 原理台帳</title>
   <link rel="canonical" href="{escape(canonical_url)}">
-  <link rel="stylesheet" href="{escape(_versioned_asset_url(link_base, "heroui.css"))}">
-  <link rel="stylesheet" href="{escape(stylesheet_url)}">
+  {_page_styles(link_base)}
 </head>
 <body class="study-page migration-page">
   <header class="site-header">
     <h1>確認済みの学習カードへ</h1>
     {_header_home_link(home_url)}
+    {_settings_button()}
   </header>
   <main id="research-items" data-research-catalog-root>
     <section class="card card--default">
@@ -1227,12 +1245,12 @@ def _research_page(
   <meta name="description" content="{escape(summary)}">
   <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="{escape(canonical_url)}">
-  <link rel="stylesheet" href="{escape(_versioned_asset_url(link_base, "heroui.css"))}">
-  <link rel="stylesheet" href="{escape(stylesheet_url)}">
+  {_page_styles(link_base)}
 </head>
 <body class="research-page">
   <a class="skip-link" href="#research-items">調査項目へ移動</a>
   <header class="site-header research-header">
+    {_settings_button()}
     <div class="eyebrow">FIRST-CLASS ARCHITECT / EVIDENCE REVIEW</div>
     <p class="research-back-link"><a href="{escape(home_url)}">← 確認済みの原理台帳へ</a></p>
     <h1>根拠を<br><span>調べる</span></h1>
@@ -1421,7 +1439,6 @@ def _page(
     canonical_url = urljoin(base_url, f"chapters/{chapter_id}/")
     og_url = urljoin(base_url, "assets/og.png")
     link_base = "/" if worker else base_url
-    stylesheet_url = _stylesheet_url(link_base)
     script_url = _versioned_asset_url(link_base, "catalog.js")
     research_url = urljoin(link_base, "research/")
     history_script_url = urljoin(link_base, "assets/answer-history.js")
@@ -1488,8 +1505,7 @@ def _page(
   <meta property="og:url" content="{escape(canonical_url)}">
   <meta property="og:image" content="{escape(og_url)}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{escape(_versioned_asset_url(link_base, "heroui.css"))}">
-  <link rel="stylesheet" href="{escape(stylesheet_url)}">
+  {_page_styles(link_base)}
   {_LOADING_SCRIPT}
   <script defer src="{escape(_versioned_asset_url(link_base, "figure-viewer.js"))}"></script>
   {scripts}
@@ -1524,6 +1540,7 @@ def _page(
       </div>
     </details>
     {account}
+    {_settings_button()}
   </header>
 
   {_loading_placeholder("chapter")}
@@ -1700,6 +1717,7 @@ def _page(
             <a class="chapter-menu-link" href="{escape(top_url)}">{_action_icon("home")}ホームに戻る</a>
           </div>
         </details>
+        {_settings_button()}
       </div>
       <progress id="study-set-progress" aria-label="セットの進捗" value="0"></progress>
     </section>
@@ -1840,8 +1858,7 @@ def _chapter_home(
   <title>構造の学習 | 一級建築士</title>{_APP_HEAD if worker else ""}
   <meta name="description" content="一級建築士の構造をチャプター別の2択問題で学ぶ。">
   <link rel="canonical" href="{escape(base_url)}">
-  <link rel="stylesheet" href="{escape(_versioned_asset_url(link_base, "heroui.css"))}">
-  <link rel="stylesheet" href="{escape(_stylesheet_url(link_base))}">
+  {_page_styles(link_base)}
   {_LOADING_SCRIPT}
   <script src="{escape(legacy_url)}" defer></script>
   {script}
@@ -1850,6 +1867,7 @@ def _chapter_home(
   <a class="skip-link" href="#chapter-list">チャプター一覧へ移動</a>
   <header class="site-header">
     <h1>{_action_icon("logo")}構造の学習</h1>{account}
+    {_settings_button()}
   </header>
   {_loading_placeholder("home")}
   <main>
@@ -1907,8 +1925,7 @@ def _favorites_page(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>お気に入り | 一級建築士</title>{_APP_HEAD if worker else ""}
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="{escape(_versioned_asset_url(base, "heroui.css"))}">
-  <link rel="stylesheet" href="{escape(_stylesheet_url(base))}">
+  {_page_styles(base)}
   {_LOADING_SCRIPT}
   <script defer src="{escape(_versioned_asset_url(base, "figure-viewer.js"))}"></script>
   {scripts}
@@ -1918,6 +1935,7 @@ def _favorites_page(
     <h1>お気に入り<span id="favorite-count"></span></h1>
     {_header_home_link(base)}
     {account}
+    {_settings_button()}
   </header>
   {_loading_placeholder("favorites")}
   <main>
@@ -2021,7 +2039,10 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
         if worker or include_history_transfer:
             transfer = temp / "history-transfer"
             transfer.mkdir()
-            (transfer / "index.html").write_text(_asset_text("history-transfer.html"), encoding="utf-8")
+            transfer_html = _asset_text("history-transfer.html").replace(
+                "<!-- page-styles -->", _page_styles("/" if worker else base_url)
+            ).replace("<!-- appearance-button -->", _settings_button())
+            (transfer / "index.html").write_text(transfer_html, encoding="utf-8")
             for asset in _TRANSFER_ASSETS:
                 (assets / asset).write_text(_asset_text(asset), encoding="utf-8")
         if worker:

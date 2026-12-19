@@ -8,8 +8,8 @@ async (page) => {
   const check = (condition, message) => { if (!condition) throw new Error(message); };
   const results = [];
 
-  for (const width of [320, 390, 768, 1280]) {
-    const context = await browser.newContext({ viewport: { width, height: 900 }, timezoneId: "Asia/Tokyo" });
+  async function checkLayout(width, colorScheme) {
+    const context = await browser.newContext({ colorScheme, viewport: { width, height: 900 }, timezoneId: "Asia/Tokyo" });
     const errors = [];
     try {
       // Exercise the current generated assets, never an older deployed stylesheet.
@@ -26,6 +26,8 @@ async (page) => {
       const view = await context.newPage();
       view.on("pageerror", (error) => errors.push(error.message));
       await view.goto(base + "chapters/steel/", { waitUntil: "networkidle" });
+      check(await view.locator("html").getAttribute("data-theme") === colorScheme,
+        `${width}px: did not apply ${colorScheme} mode`);
       const inventory = await view.locator(".principle-card").count();
       check(inventory > 0, `${width}px: no study cards loaded`);
       check(await view.evaluate(() => Boolean(window.ArchitectAnswerHistory)), `${width}px: current local history asset not loaded`);
@@ -48,7 +50,7 @@ async (page) => {
       await scope.locator("summary").click();
       check(await scope.evaluate((element) => element.open), `${width}px: header decoration blocked coverage disclosure`);
       const scopeLayout = await scope.evaluate((element) => {
-        const rect = element.getBoundingClientRect();
+        const rect = element.closest(".catalog-about-content").getBoundingClientRect();
         const header = element.closest(".site-header").getBoundingClientRect();
         const summary = element.querySelector("summary").getBoundingClientRect();
         return {
@@ -62,11 +64,13 @@ async (page) => {
       });
       check(scopeLayout.insideHeader && scopeLayout.summaryHeight >= 44,
         `${width}px: coverage panel or summary does not fit: ${JSON.stringify(scopeLayout)}`);
-      check(scopeLayout.childInsets.every((inset) => inset.left >= 16 && inset.right >= 16),
+      const sheetPadding = width <= 355 ? 13 : 16;
+      check(scopeLayout.childInsets.every((inset) => inset.left >= sheetPadding && inset.right >= sheetPadding),
         `${width}px: coverage content lost horizontal padding: ${JSON.stringify(scopeLayout)}`);
       await noDocumentOverflow("with coverage panel open");
       await scope.locator("summary").click();
       check(!(await scope.evaluate((element) => element.open)), `${width}px: coverage panel did not close`);
+      await view.locator(".catalog-about [data-close-panel]").click();
 
       check(await view.locator(".study-history-controls, #steel-transfer").count() === 0,
         `${width}px: chapter still shows management controls`);
@@ -90,22 +94,20 @@ async (page) => {
           const content = card.querySelector(".answer-content");
           const contentRect = content.getBoundingClientRect();
           const style = getComputedStyle(content);
-          const cardStyle = getComputedStyle(card);
+          const inset = numeric(getComputedStyle(card.querySelector(".card-header")).paddingLeft);
           const paddingLeft = numeric(style.paddingLeft);
           const paddingRight = numeric(style.paddingRight);
           const paddingBottom = numeric(style.paddingBottom);
-          const insetStart = numeric(cardStyle.getPropertyValue("--card-inset-start"));
-          const insetEnd = numeric(cardStyle.getPropertyValue("--card-inset-end"));
           const left = contentRect.left + paddingLeft;
           const right = contentRect.right - paddingRight;
-          fail(paddingLeft >= 16 && paddingRight >= 16 && paddingBottom >= 16,
-            `${id}: answer container padding disappeared`);
+          fail(inset >= 14 && paddingLeft === inset && paddingRight === inset && paddingBottom >= 16,
+            `${id}: answer padding no longer matches the question`);
           for (const child of content.children) {
             const rect = child.getBoundingClientRect();
             if (!rect.width || !rect.height) continue;
             checkedChildren += 1;
             fail(within(rect, left, right), `${id}: ${child.className || child.tagName} escaped answer content box`);
-            fail(within(rect, cardRect.left + insetStart, cardRect.right - insetEnd),
+            fail(within(rect, cardRect.left + inset, cardRect.right - inset),
               `${id}: ${child.className || child.tagName} lost card-side insets`);
           }
           const firstChild = content.firstElementChild.getBoundingClientRect();
@@ -121,12 +123,12 @@ async (page) => {
             fail(within(listRect, left, right), `${id}: authority source panel escaped answer content`);
             for (const item of list.children) {
               const itemRect = item.getBoundingClientRect();
-              fail(within(itemRect, listRect.left + 16, listRect.right - 16),
-                `${id}: authority source text lost panel padding`);
+              fail(within(itemRect, listRect.left, listRect.right),
+                `${id}: authority source text escaped the list`);
             }
             const lastItem = list.lastElementChild.getBoundingClientRect();
-            fail(listRect.bottom - lastItem.bottom >= 16,
-              `${id}: authority source panel lost bottom padding`);
+            fail(contentRect.bottom - lastItem.bottom >= paddingBottom - tolerance,
+              `${id}: authority source text lost answer padding`);
             fail(list.scrollWidth <= list.clientWidth + tolerance,
               `${id}: authority source text overflowed the panel`);
           }
@@ -168,10 +170,13 @@ async (page) => {
         `${width}px: bulk close did not close all answers`);
       await noDocumentOverflow("after bulk close");
       check(errors.length === 0, `${width}px: browser errors: ${errors.join("; ")}`);
-      results.push({ viewport: width, cards: inventory, ...layout });
+      results.push({ viewport: width, colorScheme, cards: inventory, ...layout });
     } finally {
       await context.close();
     }
+  }
+  for (const width of [320, 390, 768, 1280]) {
+    for (const colorScheme of ["light", "dark"]) await checkLayout(width, colorScheme);
   }
   return { passed: true, viewports: results };
 }

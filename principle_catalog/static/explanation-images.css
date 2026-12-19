@@ -7,7 +7,7 @@
   width: 100%;
   padding: 0;
   overflow: hidden;
-  background: white;
+  background: var(--diagram);
   border: 1px solid var(--line);
   border-radius: 14px;
   cursor: zoom-in;
