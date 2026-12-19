@@ -595,6 +595,8 @@
       if (event.key === "Escape") { event.preventDefault(); close(); }
     });
     panel.addEventListener("focusout", event => {
+      // WebKit can focus the toolbar between pointerdown and click on a menu button.
+      if (panel === menu && event.relatedTarget === bar) return;
       if (event.relatedTarget && !panel.contains(event.relatedTarget)) panel.open = false;
     });
     document.addEventListener("click", event => {

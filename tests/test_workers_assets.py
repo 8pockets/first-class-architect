@@ -90,6 +90,11 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
                                    else "RC-K7-" + q["anchor"].split(".")[-1].upper())
     assert all(item["prompt"] for item in manifest)
     for build, home in ((worker, "/"), (pages, "https://example.invalid/first-class-architect/")):
+        for path in build.rglob("*.html"):
+            page = path.read_text()
+            assert page.index('<script id="appearance">') < page.index('rel="stylesheet"')
+            assert page.count('<meta name="theme-color"') == 1
+            assert page.count('class="appearance-button"') == (2 if "chapters" in path.relative_to(build).parts else 1)
         assert f'href="{home}favorites/"' in (build / "index.html").read_text()
         assert f'href="{home}favorites/?chapter=rc"' in (build / "chapters/rc/index.html").read_text()
         favorites = (build / "favorites/index.html").read_text()
@@ -144,6 +149,7 @@ def test_pages_can_opt_into_transfer_without_changing_the_catalog(tmp_path):
     for name in ("index.html", "chapters/steel/index.html", "chapters/rc/index.html"):
         assert (old / name).read_bytes() == (preview / name).read_bytes()
     assert 'src="../assets/history-transfer-ui.js"' in (preview / "history-transfer/index.html").read_text()
+    assert 'class="appearance-button"' in (preview / "history-transfer/index.html").read_text()
 
 
 def test_worker_build_rejects_provisional_research_before_replacing_assets(tmp_path, monkeypatch):

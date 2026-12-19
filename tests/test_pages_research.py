@@ -1423,7 +1423,8 @@ def test_research_page_excludes_learning_and_private_state_features(
         "<form",
     )
     assert not any(marker in research for marker in forbidden_research_markup)
-    assert research.count("<script") == 1
+    assert research.count("<script") == 2
+    assert '<script id="appearance">' in research
     assert f'src="{BASE_URL}assets/research.js"' in research
     assert "assets/catalog.js" not in research
     for page in output.rglob("*.html"):
