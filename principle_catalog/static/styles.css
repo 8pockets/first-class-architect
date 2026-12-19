@@ -272,6 +272,8 @@ main > *, .catalog, .study-card-list, .card-grid, .principle-card { min-width: 0
    Keep both in one row so the frame and the content below stay in place. */
 #steel-login > div { display: grid; }
 #steel-login > div > * { grid-area: 1 / 1; }
+/* Match Google's frame scheme so its margins stay transparent. The button has its own dark theme. */
+#steel-login iframe { color-scheme: light; }
 #steel-login[aria-busy]:empty::before {
   content: "";
   display: block;
