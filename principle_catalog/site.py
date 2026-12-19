@@ -62,7 +62,7 @@ _OUTPUT_MARKER = ".principle-catalog-output"
 _OUTPUT_MARKER_CONTENT = "first-class-architect-principle-catalog:v1\n"
 _BASE_URL = re.compile(r"^https://[A-Za-z0-9.-]+/(?:[A-Za-z0-9._~-]+/)*$")
 _PUBLIC_ASSETS = (
-    "styles.css", "catalog.js", "answer-history.js", "study-session.js",
+    "heroui.css", "styles.css", "figure-viewer.js", "catalog.js", "answer-history.js", "study-session.js",
     "study-navigation.js", "study-ui.js", "practice-ui.js", "research.js", "chapter-home.js",
     "chapter-legacy.js", "favorites.js", "favorite-page.js", "og.png",
 )
@@ -72,7 +72,7 @@ _APP_HEAD = """
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="一級建築士">
-  <meta name="theme-color" content="#172133">"""
+  <meta name="theme-color" content="#ffffff">"""
 _TRANSFER_ASSETS = ("history-transfer.js", "history-transfer-ui.js")
 _TIERS = {
     1: CoverageTierDefinition(1, "core", "骨格"),
@@ -238,6 +238,18 @@ def _facet_list(facets: CardDisplayFacets) -> str:
 
 def _action_icon(name: str) -> str:
     shapes = {
+        "star": '<path d="M12 2.7 14.96 8.76 21.67 9.73 16.8 14.46 17.96 21.16 12 17.98 6.04 21.16 7.2 14.46 2.33 9.73 9.04 8.76Z"/>',
+        "close": '<path d="M6 6l12 12M6 18 18 6"/>',
+        "list": '<path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2" stroke-width="2"/>',
+        "flag": '<path d="M5 21V3m0 1C11 0 13 7 20 4v11c-7 3-9-4-15 0"/>',
+        "more": '<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></g>',
+        "right": '<path d="m9 5 7 7-7 7"/>',
+        "search": '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+        "chart": '<path d="M5 20v-7m7 7V4m7 16V9" stroke-width="2.5"/>',
+        "date": '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>',
+        "rc": '<g transform="scale(0.5)"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="m8 18 16-8 16 8-16 9Z" fill="#fff"/><path d="m8 18 16 9v16L8 34Z" fill="#e6f1ff"/><path d="m40 18-16 9v16l16-9Z" fill="#bfdcff"/><path d="M14 18V8m10 5V3m10 15V8M24 23V13m-10 1 10-5 10 5-10 5Z"/><path d="M12 25h.2M19 31h.2m-5 2h.2m15-2h.2m5-4h.2m-1 6h.2" stroke-width="2"/></g></g>',
+        "steel": '<g transform="scale(0.5)"><g stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="m6 29 17-10 18 8-17 11Z" fill="#e0edff"/><path d="m24 38 17-11v4L24 42Z" fill="#9bc6fd"/><path d="m17 34 17-10V10L17 20Z" fill="#a8d0ff"/><path d="M6 16 23 6l18 8-17 10Z" fill="#f1f7ff"/><path d="m24 24 17-10v4L24 28Z" fill="#b1d2fa"/><path d="m6 16 18 8v4l-7-3v10l7 3v4L6 34v-4l7 3V23l-7-3Z" fill="#fff"/></g></g>',
+        "logo": '<g transform="scale(0.75)"><g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"><path d="M3 25V10l13-7 13 7v15L16 31ZM3 10l13 7 13-7M16 17v14M9.5 28V14l13-7m0 21V14l-13-7"/></g></g>',
         "eye": '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
         "eye-off": '<path d="m3 3 18 18M10.6 5.1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.1 3.9M6.2 6.2A21 21 0 0 0 2 12s3.5 7 10 7a13 13 0 0 0 5.8-1.8M10 10a3 3 0 0 0 4 4"/>',
         "home": '<path d="M3 10 12 2.5 21 10v9a2 2 0 0 1-2 2h-4v-8H9v8H5a2 2 0 0 1-2-2Z"/>',
@@ -436,6 +448,7 @@ def _card(
         priority_attribute = f' data-learning-priority="{priority.rank}"'
         priority_badge = f'<span class="priority-badge" title="{description}">重要度 {priority.rank}</span>'
         priority_details = f'<p class="card-priority">{description}</p>'
+    chapter_label = "RC造" if chapter_title.endswith("（RC造）") else chapter_title
     return f"""
 <article class="principle-card" id="{escape(item.code)}"
   data-study-id="{escape(item.id)}"
@@ -457,12 +470,13 @@ def _card(
   {legacy_anchors}
   <header class="card-header">
     <div class="badge-row">
-      <span class="coverage-badge coverage-{escape(coverage_tier.slug)}"><span class="visually-hidden">学習段階 </span>{escape(coverage_tier.label)}</span>
+      <strong class="question-number" aria-hidden="true">{escape(question_reference.split()[-1])}</strong>
+      <span class="chip chip--sm chip--accent chip--soft"><span class="coverage-badge coverage-{escape(coverage_tier.slug)}"><span class="visually-hidden">学習段階 </span>{escape(coverage_tier.label)}</span></span>
       {priority_badge}
     </div>
     <p class="card-id">{escape(question_reference)}</p>
-    <h3>{escape(section_title)}</h3>
-    <button class="favorite-button" type="button" data-favorite-toggle aria-pressed="false" aria-label="お気に入り：{escape(question_reference)}" title="お気に入りに追加" hidden>☆</button>
+    <div class="card-topic">{escape(chapter_label)} <span>/</span> <h3>{escape(section_title)}</h3></div>
+    <button class="favorite-button" type="button" data-favorite-toggle aria-pressed="false" aria-label="お気に入り：{escape(question_reference)}" title="お気に入りに追加" hidden>{_action_icon('star')}</button>
   </header>
   <div class="practice-question">
     <p class="print-question-number" aria-hidden="true"><span data-print-position>問{print_position}</span> [{escape(question_reference)}]</p>
@@ -473,15 +487,15 @@ def _card(
   <div class="answer-feedback">
     <div data-answer-result role="status" aria-live="polite">未回答</div>
     <button class="unknown-choice" type="button" data-answer-skip hidden>分からない</button>
+    <button class="answer-retry card-action" type="button" data-answer-retry title="もう一度解く" aria-label="もう一度解く：{escape(question_reference)}" hidden>{_action_icon('retry')}</button>
   </div>
   <div class="card-disclosures">
   <button class="prompt-copy card-action" type="button" data-prompt-copy title="ChatGPTへの解説依頼文をコピー（正解・解説を含む）" aria-label="解説依頼文をコピー：{escape(question_reference)}（正解・解説を含む）" hidden>{_action_icon('copy')}{_action_icon('check')}</button>
   <span class="visually-hidden" data-prompt-copy-status role="status" aria-live="polite"></span>
-  <button class="answer-retry card-action" type="button" data-answer-retry title="もう一度解く" aria-label="もう一度解く：{escape(question_reference)}" hidden>{_action_icon('retry')}</button>
   <details id="answer-{escape(item.code)}" class="answer-disclosure" data-answer-disclosure>
     <summary class="card-action" title="正解と解説を開閉">
-      <span class="disclosure-label-closed">{_action_icon('eye')}<span class="visually-hidden">正解と解説を見る</span><span class="visually-hidden">：{escape(question_reference)}</span></span>
-      <span class="disclosure-label-open">{_action_icon('eye-off')}<span class="visually-hidden">正解と解説を閉じる</span><span class="visually-hidden">：{escape(question_reference)}</span></span>
+      <span class="disclosure-label-closed">{_action_icon('eye')}<span aria-hidden="true">解説を見る</span><span class="visually-hidden">正解と解説を見る</span><span class="visually-hidden">：{escape(question_reference)}</span></span>
+      <span class="disclosure-label-open">{_action_icon('eye-off')}<span aria-hidden="true">解説を閉じる</span><span class="visually-hidden">正解と解説を閉じる</span><span class="visually-hidden">：{escape(question_reference)}</span></span>
     </summary>
     <div class="answer-content">
       <h4>{escape(item.principle)}</h4>
@@ -491,7 +505,7 @@ def _card(
       </div>
       <dl class="three-point">{_facet_list(facets)}</dl>
       <div data-understanding-note="{escape(item.id)}"></div>
-      <p class="card-id">{escape(item.code)}</p>
+
       {_authoritative_sources(item)}
       {_prerequisite_links(catalog, item)}
       {practice_html}
@@ -500,6 +514,8 @@ def _card(
   <details class="card-tools">
     <summary class="card-action" title="補助情報（回答状況・種類・履歴・出典）">{_action_icon('info')}<span class="visually-hidden">補助情報：{escape(question_reference)}</span></summary>
     <div class="card-tools-content">
+    <h4>問題情報</h4>
+    <p class="card-id">{escape(question_reference)}</p>
     <p class="answer-status-details" data-answer-status-details>未回答</p>
     {priority_details}
     <p class="card-content-type">内容の種類 <span class="type-badge type-{escape(item.type)}">{_TYPE_LABELS[item.type]}</span></p>
@@ -508,6 +524,7 @@ def _card(
       <ul data-answer-history-list><li>この端末にはまだ履歴がありません。</li></ul>
     </details>
     <footer class="card-source">
+      <p class="card-id">{escape(item.code)}</p>
       <details class="source-provenance">
         <summary>出典・確認状況</summary>
         <span>{escape(_source_label(catalog, item))}</span>
@@ -1157,17 +1174,21 @@ def _research_page(
   <meta name="robots" content="noindex,follow">
   <title>確認済みカードへの移行案内 — 鉄骨構造 原理台帳</title>
   <link rel="canonical" href="{escape(canonical_url)}">
+  <link rel="stylesheet" href="{escape(_versioned_asset_url(link_base, "heroui.css"))}">
   <link rel="stylesheet" href="{escape(stylesheet_url)}">
 </head>
-<body class="research-page">
-  <header class="site-header research-header">
-    <div class="eyebrow">EVIDENCE REVIEW COMPLETED</div>
-    <h1>確認済みの<br><span>学習カードへ</span></h1>
-    <p class="lead">旧調査ページの確認待ち項目は、出典と適用条件を確認・修正し、学習カードへ移しました。現在、根拠確認中のカードはありません。</p>
-    <p><a href="{escape(home_url)}">鉄骨構造の問題を解く →</a></p>
+<body class="study-page migration-page">
+  <header class="site-header">
+    <h1>確認済みの学習カードへ</h1>
+    {_header_home_link(home_url)}
   </header>
   <main id="research-items" data-research-catalog-root>
-    <h2>以前の固定リンクから探す</h2>
+    <section class="card card--default">
+      <h2>{_action_icon("check")} 根拠の確認が完了しました</h2>
+      <p class="lead">旧調査ページの確認待ち項目は、出典と適用条件を確認・修正し、学習カードへ移しました。現在、根拠確認中のカードはありません。</p>
+      <a class="button button--primary" href="{escape(urljoin(home_url, 'chapters/steel/'))}">鉄骨構造の問題を解く</a>
+      <a class="button button--secondary" href="{escape(urljoin(home_url, 'chapters/steel/?view=list'))}">以前の固定リンクから探す</a>
+    </section>
     {sections}
   </main>
   <script src="{escape(script_url)}" defer></script>
@@ -1186,6 +1207,7 @@ def _research_page(
   <meta name="description" content="{escape(summary)}">
   <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="{escape(canonical_url)}">
+  <link rel="stylesheet" href="{escape(_versioned_asset_url(link_base, "heroui.css"))}">
   <link rel="stylesheet" href="{escape(stylesheet_url)}">
 </head>
 <body class="research-page">
@@ -1245,12 +1267,15 @@ def _research_page(
 """
 
 
-def _account_controls(worker: bool) -> tuple[str, str]:
+_LOGIN_SLOT = '<div id="steel-login"></div>'
+
+
+def _account_controls(worker: bool, *, home: bool = False) -> tuple[str, str]:
     if not worker:
         return "", ""
-    account = """
+    account = f"""
     <div class="steel-account">
-      <div id="steel-login"></div>
+      {"" if home else _LOGIN_SLOT}
       <button type="button" id="steel-logout" aria-label="ログアウト" title="ログアウト" hidden>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1279,7 +1304,7 @@ _NOTE_EDITOR = """<template id="understanding-note-editor">
         <textarea rows="3" autocomplete="off" placeholder="なぜそうなるかを、自分の言葉で"></textarea>
       </label>
       <div class="understanding-note-actions">
-        <button type="submit">メモを保存</button>
+        <button type="submit" class="button button--secondary">メモを保存</button>
         <span role="status"></span>
       </div>
     </form>
@@ -1292,11 +1317,9 @@ _BULK_ANSWER_BUTTON = (
 
 def _favorite_link(base: str, chapter: str = "") -> str:
     url = urljoin(base, "favorites/") + (f"?chapter={chapter}" if chapter else "")
-    arrow = "" if chapter else '<span class="chapter-arrow" aria-hidden="true">→</span>'
     return (
         f'<a class="favorite-link" id="study-favorites" href="{escape(url)}">'
-        '<span><span aria-hidden="true">★</span> お気に入り<span id="favorite-count"></span></span>'
-        f'{arrow}</a>'
+        f'{_action_icon("star")}<span>お気に入り<span id="favorite-count"></span></span></a>'
     )
 
 
@@ -1304,14 +1327,14 @@ _PROGRESS_ROWS = """
         <div data-all>
           <div class="progress-caption">
             <span>全問題</span>
-            <span>着手 <strong data-chapter-started></strong> / <span data-total></span>問</span>
+            <span><span class="visually-hidden">着手 </span><strong data-chapter-started></strong> / <span data-total></span>問</span>
           </div>
           <progress aria-label="全問題の着手数" value="0"></progress>
         </div>
         <div data-important>
           <div class="progress-caption">
             <span>重要度 S・A</span>
-            <span>着手 <strong data-important-started></strong> / <span data-total></span>問</span>
+            <span><span class="visually-hidden">着手 </span><strong data-important-started></strong> / <span data-total></span>問</span>
           </div>
           <progress aria-label="重要度S・Aの着手数" value="0"></progress>
         </div>"""
@@ -1368,6 +1391,13 @@ def _page(
     )
     group_count = len(catalog.taxonomy.groups)
     subtopic_count = sum(len(group.subtopics) for group in catalog.taxonomy.groups)
+    subtopics = {catalog.taxonomy.assignments[item.id] for item in published}
+    subtopic_options = "".join(
+        f'<option value="subtopic-{escape(topic.id)}">{escape(topic.title)}</option>'
+        for group in sorted(catalog.taxonomy.groups, key=lambda group: group.order)
+        for topic in sorted(group.subtopics, key=lambda topic: topic.order)
+        if topic.id in subtopics
+    )
     canonical_url = urljoin(base_url, f"chapters/{chapter_id}/")
     og_url = urljoin(base_url, "assets/og.png")
     link_base = "/" if worker else base_url
@@ -1438,7 +1468,9 @@ def _page(
   <meta property="og:url" content="{escape(canonical_url)}">
   <meta property="og:image" content="{escape(og_url)}">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="{escape(_versioned_asset_url(link_base, "heroui.css"))}">
   <link rel="stylesheet" href="{escape(stylesheet_url)}">
+  <script defer src="{escape(_versioned_asset_url(link_base, "figure-viewer.js"))}"></script>
   {scripts}
 </head>
 <body class="study-page{' steel-cloud' if worker else ''}" data-chapter="{escape(chapter_id)}">
@@ -1448,7 +1480,12 @@ def _page(
     {_header_home_link(top_url)}
     <details class="catalog-about">
       <summary aria-label="台帳について" title="台帳について">{_action_icon('info')}</summary>
-      <div class="catalog-about-content">
+      <div class="sheet-shade" aria-hidden="true"></div>
+      <div class="catalog-about-content sheet">
+        <div class="sheet-heading">
+          <h2>台帳について</h2>
+          <button type="button" data-close-panel aria-label="閉じる">{_action_icon("close")}</button>
+        </div>
     <p class="lead">2択から結論を選び、<strong>理由・条件</strong>までつなげて理解する。</p>
     {f'<div class="scope-note">{escape(scope_note)}</div>' if scope_note else ''}
     {'<p class="search-disclosure">解説に図や写真がある場合は、解説を開くと外部の配信元から読み込みます。</p>' if worker else ''}
@@ -1470,41 +1507,53 @@ def _page(
 
   <main>
     <section id="study-dashboard" class="study-dashboard" aria-labelledby="study-dashboard-title" hidden>
-      <h2 id="study-dashboard-title" class="visually-hidden">今日の学習</h2>
-      <div class="study-dashboard-heading"{' hidden' if max_tier == 1 else ''}>
-        <label class="select-field">
-          <span>学習範囲</span>
+      <div class="daily-card card card--default">
+      <div class="study-dashboard-heading">
+        <h2 id="study-dashboard-title">{_action_icon("date")}今日の学習</h2>
+        <label class="select-field"{' hidden' if max_tier == 1 else ''}>
+          <span class="visually-hidden">学習範囲</span>
           <select id="study-tier">
             {tier_options}
           </select>
         </label>
       </div>
       <div id="study-plan" role="status" hidden>
-        <strong id="study-goal"></strong>
-        <span id="study-mix"></span>
-        <strong id="study-remaining"></strong>
+        <strong id="study-goal" class="visually-hidden"></strong>
+        <div class="plan-count">
+          <strong id="study-remaining"></strong>
+          <span id="study-total"></span>
+        </div>
+        <div class="plan-mix"><span id="study-mix"></span><strong id="study-done"></strong></div>
+        <progress id="study-day-progress" aria-label="今日の学習の進捗" value="0"></progress>
       </div>
       <div class="study-actions">
-        <button type="button" class="study-primary" id="study-start" aria-describedby="study-plan">今日の学習を始める</button>
-        <button type="button" class="study-primary" id="study-resume" aria-describedby="study-plan" hidden>続きから</button>
+        <button type="button" class="study-primary button button--primary" id="study-start" aria-describedby="study-plan">今日の学習を始める</button>
+        <button type="button" class="study-primary button button--primary" id="study-resume" aria-describedby="study-plan" hidden>続きから</button>
         {_favorite_link(link_base, chapter_id)}
       </div>
+      </div>
+      <div class="progress-card card card--default">
+      <h2>この章の進捗</h2>
       <div class="progress-pair" id="study-progress" role="group" aria-label="この章の進捗" hidden>
         {_PROGRESS_ROWS}
       </div>
       <details class="study-progress-summary">
-        <summary>成績・苦手な問題</summary>
+        <summary>{_action_icon("chart")}<span class="personal-stats">成績・苦手な問題</span><span class="guest-guide">学習ガイド・小項目一覧</span></summary>
+        <div id="study-metrics" class="study-metrics" aria-label="{metrics_label}"></div>
+        <div id="study-weakness" class="study-weakness" hidden></div>
+        <details class="guide-details">
+          <summary>出題の順序と進捗の数え方</summary>
         <p class="study-guide">今日の目標は、この章で期限が来た復習すべてと新規10問です。新規が10問未満なら、出題できる分までです。復習から順に1セット最大10問ずつ進めます。</p>
         <p class="study-guide">新規は選んだ範囲の重要度S・Aから、理解に必要な前提を先に出します。</p>
         <p class="study-guide">学習段階は骨格・標準・発展の順です。進捗は章全体が対象です。選択肢か「分からない」を押した問題は、何度解いても1問と数えます。</p>
-        <div id="study-metrics" class="study-metrics" aria-label="{metrics_label}"></div>
-        <div id="study-weakness" class="study-weakness" hidden></div>
+        </details>
         <details id="study-map" class="study-map">
           <summary>小項目ごとの現在地を見る</summary>
           <p>同じ問題は何度解いても1問です。苦手な問題数には改善中も含みます。</p>
           <div id="study-map-content"></div>
         </details>
       </details>
+      </div>
     </section>
     {f'''<section class="research-entry" aria-labelledby="research-entry-title">
       <div>
@@ -1518,7 +1567,7 @@ def _page(
     <noscript><p>回答の採点・保存・絞込みにはJavaScriptが必要です。正解と解説は各カードで開けます。</p></noscript>
 
     <details id="catalog-browser" class="catalog-browser">
-      <summary id="filter-title">問題を検索・絞り込む</summary>
+      <summary id="filter-title">{_action_icon("search")}問題を検索・絞り込む</summary>
     <section id="catalog-controls" class="controls" aria-labelledby="filter-title" tabindex="-1">
       <label class="search-field">
         <span>キーワード検索</span>
@@ -1547,6 +1596,13 @@ def _page(
         </select>
       </label>
       {_priority_filter(priorities)}
+      <label class="select-field">
+        <span>小項目</span>
+        <select id="subtopic-filter">
+          <option value="">すべて</option>
+          {subtopic_options}
+        </select>
+      </label>
       <details class="advanced-filters">
         <summary>詳細条件：種類・学習計画・出典</summary>
         <div class="advanced-filter-fields">
@@ -1576,9 +1632,10 @@ def _page(
           </label>
         </div>
       </details>
-      <p class="result-summary" aria-live="polite"><strong id="visible-count">{len(published)}</strong>件を表示</p>
-      {_BULK_ANSWER_BUTTON}
-      <button class="reset-button" id="reset-filters" type="button">条件をリセット</button>
+      <div class="filter-actions">
+        <button class="reset-button" id="reset-filters" type="button">条件をリセット</button>
+        <button class="button button--primary" id="to-results" type="button" aria-controls="catalog">問題を見る</button>
+      </div>
     </section>
 
     <nav class="section-nav" aria-label="分野から探す">{_taxonomy_nav(catalog, published)}</nav>
@@ -1608,21 +1665,52 @@ def _page(
         <button type="button" id="study-toggle-answers" data-toggle-visible-answers aria-label="表示中の答えをすべて開く" aria-controls="catalog" aria-pressed="false">答えを開く</button>
         <button type="button" id="study-next-set" aria-describedby="study-session-daily" hidden>次の10問へ</button>
         <details id="study-session-menu" class="study-session-menu">
-          <summary>その他</summary>
-          <div class="study-session-actions">
-            <button type="button" id="study-finish">このセットを終える</button>
-            <button type="button" id="study-open-result" hidden>今回の結果を見る</button>
-            <button type="button" id="study-pause">一覧へ戻る</button>
-            <a class="chapter-menu-link" href="{escape(top_url)}">ホームに戻る</a>
+          <summary aria-label="その他">{_action_icon("more")}</summary>
+          <div class="sheet-shade" aria-hidden="true"></div>
+          <div class="study-session-actions sheet">
+            <div class="sheet-heading">
+              <h2>その他</h2>
+              <button type="button" data-close-panel aria-label="閉じる">{_action_icon("close")}</button>
+            </div>
+            <button type="button" id="study-finish">{_action_icon('flag')}このセットを終える</button>
+            <button type="button" id="study-open-result" hidden>{_action_icon('chart')}今回の結果を見る</button>
+            <button type="button" id="study-pause">{_action_icon('list')}一覧へ戻る</button>
+            <a class="chapter-menu-link" href="{escape(top_url)}">{_action_icon("home")}ホームに戻る</a>
           </div>
         </details>
       </div>
+      <progress id="study-set-progress" aria-label="セットの進捗" value="0"></progress>
     </section>
     <div id="study-session-result" class="study-session-result" hidden>
-      <p id="study-session-summary" role="status" aria-live="polite"></p>
+      <h2 id="result-title">今回の結果</h2>
+      <p class="visually-hidden" id="study-session-summary" role="status" aria-live="polite"></p>
+      <div class="result-score">
+        <div class="round-icon">{_action_icon("check")}</div>
+        <h2 id="result-heading">今回の結果</h2>
+        <p>A・B で回答　<strong id="result-answered"></strong> / <span id="result-total"></span>問</p>
+        <dl>
+          <div><dt>正解</dt><dd id="result-right"></dd></div>
+          <div><dt>不正解</dt><dd id="result-wrong"></dd></div>
+          <div><dt>分からない</dt><dd id="result-unknown"></dd></div>
+        </dl>
+        <p class="result-review">要復習 <strong id="result-pending"></strong></p>
+        <p id="result-unfinished" hidden>未完了の問題は、出題条件を満たすと次のセットにも出ます。</p>
+      </div>
       <button type="button" id="study-review-skipped" aria-controls="study-card-list" hidden>「分からない」の解説を見直す</button>
+      <button class="button button--primary" type="button" id="result-next" hidden></button>
+      <button type="button" id="result-back">一覧へ戻る</button>
     </div>
     <button type="button" id="study-return" class="study-return" hidden>元の問題へ戻る</button>
+    <div class="catalog-heading" id="catalog-heading" tabindex="-1">
+      <div id="filter-summary" hidden>
+        <span id="applied-filters"></span>
+        <button type="button" id="change-filters">条件を変更</button>
+      </div>
+      <div class="list-heading">
+        <p class="result-summary" aria-live="polite"><strong id="visible-count">{len(published)}</strong>問</p>
+        {_BULK_ANSWER_BUTTON}
+      </div>
+    </div>
     <div id="catalog" class="catalog" data-catalog-root
       data-coverage-scheme="{escape(scheme)}">
       <div id="study-card-list" class="study-card-list" hidden></div>
@@ -1640,6 +1728,7 @@ def _page(
       )}
       <p class="empty-state" id="empty-state" hidden>条件に一致する原理がありません。</p>
     </div>
+    <button type="button" id="study-end-action" hidden>このセットを終える</button>
   </main>
 
   <footer class="site-footer">
@@ -1677,7 +1766,15 @@ def _chapter_home(
     worker: bool,
 ) -> str:
     link_base = "/" if worker else base_url
-    account, sync_controls = _account_controls(worker)
+    account, sync_controls = _account_controls(worker, home=True)
+    status = '<p id="chapter-progress-status" role="status"></p>'
+    if worker:
+        status = f"""
+    <div class="home-login card card--default">
+      <h2>学習の続きから始める</h2>
+      {status}
+      {_LOGIN_SLOT}
+    </div>"""
     script = _app_script() if worker else (
         f'<script type="module" src="{escape(_versioned_asset_url(link_base, "chapter-home.js"))}"></script>'
     )
@@ -1689,13 +1786,16 @@ def _chapter_home(
         priorities = load_priorities(chapter_id, items, published_subset=True)
         cards.append(f"""
         <li>
-          <a class="chapter-card" href="{href}" data-chapter-link="{chapter_id}">
-            <h2>{escape(title)}</h2>
-            <span class="chapter-arrow" aria-hidden="true">→</span>
+          <a class="chapter-card card card--default" href="{href}" data-chapter-link="{chapter_id}">
+            <div class="chapter-title">
+              <span class="chapter-icon">{_action_icon(chapter_id if chapter_id in ("steel", "rc") else "logo")}</span>
+              <h2>{escape(title)}</h2>
+              {_action_icon("right")}
+            </div>
             <p data-chapter-count>全{len(items)}問</p>
             <div class="chapter-progress" data-chapter-progress hidden>
+              <p class="chapter-plan">今日の学習 <strong data-chapter-plan></strong></p>
               <div class="progress-pair">{_PROGRESS_ROWS}</div>
-              <p>今日の学習　<strong data-chapter-plan></strong></p>
               <p data-chapter-weakness></p>
             </div>
           </a>
@@ -1718,6 +1818,7 @@ def _chapter_home(
   <title>構造の学習 | 一級建築士</title>{_APP_HEAD if worker else ""}
   <meta name="description" content="一級建築士の構造をチャプター別の2択問題で学ぶ。">
   <link rel="canonical" href="{escape(base_url)}">
+  <link rel="stylesheet" href="{escape(_versioned_asset_url(link_base, "heroui.css"))}">
   <link rel="stylesheet" href="{escape(_stylesheet_url(link_base))}">
   <script src="{escape(legacy_url)}" defer></script>
   {script}
@@ -1725,15 +1826,18 @@ def _chapter_home(
 <body class="study-page chapter-home{' steel-cloud' if worker else ''}">
   <a class="skip-link" href="#chapter-list">チャプター一覧へ移動</a>
   <header class="site-header">
-    <h1>構造の学習</h1>{account}
+    <h1>{_action_icon("logo")}構造の学習</h1>{account}
   </header>
   <main>
-    <p id="chapter-progress-status" role="status"></p>
+    {status}
     <section id="overall-progress" aria-labelledby="overall-heading" hidden>
-      <h2 id="overall-heading">全章の進捗</h2>
-      <div class="progress-pair">{_PROGRESS_ROWS}</div>
+      <div class="list-heading">
+        <h2 id="overall-heading">全章の進捗</h2>
+        {_favorite_link(link_base)}
+      </div>
+      <div class="progress-pair card card--default">{_PROGRESS_ROWS}</div>
     </section>
-    {_favorite_link(link_base)}
+    <h2 class="chapter-heading">チャプター</h2>
     <ul class="chapter-list" id="chapter-list" aria-label="構造のチャプター">
       {"".join(cards)}
     </ul>
@@ -1779,7 +1883,9 @@ def _favorites_page(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>お気に入り | 一級建築士</title>{_APP_HEAD if worker else ""}
   <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="{escape(_versioned_asset_url(base, "heroui.css"))}">
   <link rel="stylesheet" href="{escape(_stylesheet_url(base))}">
+  <script defer src="{escape(_versioned_asset_url(base, "figure-viewer.js"))}"></script>
   {scripts}
 </head>
 <body class="study-page favorites-page{' steel-cloud' if worker else ''}">
@@ -1799,9 +1905,14 @@ def _favorites_page(
       <p id="history-status" role="status"></p>
       <p id="favorite-status" role="status"></p>{sync_controls}
     </div>
-    <div id="favorite-actions" hidden>{_BULK_ANSWER_BUTTON}</div>
+    <div id="favorite-actions" class="list-heading" hidden><span>登録が新しい順</span>{_BULK_ANSWER_BUTTON}</div>
     <div id="catalog" class="catalog study-card-list" data-catalog-root hidden></div>
-    <p class="empty-state" id="empty-state" hidden>お気に入りはまだありません。問題の☆を押すと、ここに追加されます。</p>
+    <section class="empty-state" id="empty-state" hidden>
+      <div class="round-icon">{_action_icon("star")}</div>
+      <h2 id="empty-favorites-title">お気に入りはまだありません。</h2>
+      <p>問題の☆を押すと、ここに追加されます。</p>
+      <a href="{escape(base)}">チャプターを選ぶ</a>
+    </section>
     <noscript>お気に入りの表示にはJavaScriptが必要です。</noscript>
   </main>
   {_NOTE_EDITOR}

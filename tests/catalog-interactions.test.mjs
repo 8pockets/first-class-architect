@@ -769,13 +769,15 @@ test("the bulk answer button opens and closes only answers on visible cards", ()
   }
 
   assert.deepEqual(disclosures.map(({ open }) => open), [true, true, false]);
-  assert.equal(toggleVisibleAnswers.textContent, "表示中の答えをすべて閉じる");
+  assert.equal(toggleVisibleAnswers.textContent, "答えを閉じる");
+  assert.equal(toggleVisibleAnswers.getAttribute("aria-label"), "表示中の答えをすべて閉じる");
   assert.equal(toggleVisibleAnswers.attributes.get("aria-pressed"), "true");
 
   toggleVisibleAnswers.dispatchEvent(new Event("click"));
 
   assert.deepEqual(disclosures.map(({ open }) => open), [false, false, false]);
-  assert.equal(toggleVisibleAnswers.textContent, "表示中の答えをすべて開く");
+  assert.equal(toggleVisibleAnswers.textContent, "答えを開く");
+  assert.equal(toggleVisibleAnswers.getAttribute("aria-label"), "表示中の答えをすべて開く");
   assert.equal(toggleVisibleAnswers.attributes.get("aria-pressed"), "false");
 });
 
@@ -787,7 +789,8 @@ test("choosing A or B preserves an explicitly opened bulk answer view", () => {
   answerChoices[2].dispatchEvent(new Event("click"));
 
   assert.deepEqual(disclosures.map(({ open }) => open), [true, true, true]);
-  assert.equal(toggleVisibleAnswers.textContent, "表示中の答えをすべて閉じる");
+  assert.equal(toggleVisibleAnswers.textContent, "答えを閉じる");
+  assert.equal(toggleVisibleAnswers.getAttribute("aria-label"), "表示中の答えをすべて閉じる");
   assert.equal(toggleVisibleAnswers.attributes.get("aria-pressed"), "true");
 });
 
@@ -804,7 +807,8 @@ test("using an individual answer after bulk open leaves unrelated answers in pla
   disclosures[1].dispatchEvent(new Event("toggle"));
 
   assert.deepEqual(disclosures.map(({ open }) => open), [true, false, true]);
-  assert.equal(toggleVisibleAnswers.textContent, "表示中の答えをすべて開く");
+  assert.equal(toggleVisibleAnswers.textContent, "答えを開く");
+  assert.equal(toggleVisibleAnswers.getAttribute("aria-label"), "表示中の答えをすべて開く");
   assert.equal(toggleVisibleAnswers.attributes.get("aria-pressed"), "false");
 
   openAnswer(disclosures[2]);
@@ -818,12 +822,14 @@ test("the bulk button reflects whether every visible answer is currently open", 
   cards[2].hidden = true;
 
   openAnswer(disclosures[0]);
-  assert.equal(toggleVisibleAnswers.textContent, "表示中の答えをすべて閉じる");
+  assert.equal(toggleVisibleAnswers.textContent, "答えを閉じる");
+  assert.equal(toggleVisibleAnswers.getAttribute("aria-label"), "表示中の答えをすべて閉じる");
   assert.equal(toggleVisibleAnswers.attributes.get("aria-pressed"), "true");
 
   disclosures[0].open = false;
   disclosures[0].dispatchEvent(new Event("toggle"));
-  assert.equal(toggleVisibleAnswers.textContent, "表示中の答えをすべて開く");
+  assert.equal(toggleVisibleAnswers.textContent, "答えを開く");
+  assert.equal(toggleVisibleAnswers.getAttribute("aria-label"), "表示中の答えをすべて開く");
   assert.equal(toggleVisibleAnswers.attributes.get("aria-pressed"), "false");
 });
 
@@ -851,7 +857,8 @@ test("changing any search or filter control closes answers and resets the bulk b
     openAnswer(disclosures[0]);
     control.dispatchEvent(new Event(eventName));
     assert.equal(disclosures[0].open, false, `${eventName} must close answers`);
-    assert.equal(toggleVisibleAnswers.textContent, "表示中の答えをすべて開く");
+    assert.equal(toggleVisibleAnswers.textContent, "答えを開く");
+    assert.equal(toggleVisibleAnswers.getAttribute("aria-label"), "表示中の答えをすべて開く");
     assert.equal(toggleVisibleAnswers.attributes.get("aria-pressed"), "false");
   }
 });

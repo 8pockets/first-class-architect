@@ -95,6 +95,53 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.equal(requests.filter(p => p === path).length, 1);
   });
 
+  it("filters by subtopic and zooms an inline diagram without loading explanation images", async (t) => {
+    const { page, login, requests } = await open(t);
+    await page.goto("/chapters/steel/");
+    await login.waitFor();
+    await page.locator("#filter-title").click();
+    const topic = page.locator("#subtopic-filter");
+    const [value] = await topic.selectOption({ index: 1 });
+    await page.locator("#to-results").click();
+    const visible = page.locator(".principle-card:visible");
+    const count = await visible.count();
+    assert.ok(count > 0 && count < await page.locator(".principle-card").count());
+    assert.equal(await page.locator("#visible-count").textContent(), String(count));
+    assert.ok(await visible.evaluateAll((cards, scope) =>
+      cards.every(card => "subtopic-" + card.dataset.section === scope), value));
+    await page.locator("#change-filters").click();
+    assert.equal(await topic.inputValue(), value);
+    await page.locator("#reset-filters").click();
+    assert.equal(await topic.inputValue(), "");
+    const zoom = page.locator(".question-figure .figure-zoom").first();
+    await zoom.click();
+    const dialog = page.locator(".image-viewer[open]");
+    await dialog.locator("svg").waitFor();
+    await dialog.getByLabel("拡大").click();
+    assert.equal(await dialog.getByLabel("全体を表示").textContent(), "150%");
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "detached" });
+    assert.ok(!requests.some(path => path.startsWith("/api/v1/explanation-images/")));
+    for (const width of [320, 390, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      const card = visible.first();
+      const a = await card.locator('[data-answer-choice="A"]').boundingBox();
+      const b = await card.locator('[data-answer-choice="B"]').boundingBox();
+      assert.ok(a.height >= 44 && b.height >= 44 && a.y + a.height <= b.y + 1);
+      assert.equal(a.width, b.width);
+      assert.ok(a.width >= (await card.boundingBox()).width - 2);
+    }
+    const supplement = visible.filter({ has: page.locator(".practice-figure") }).first();
+    await supplement.locator("[data-answer-disclosure] > summary").click();
+    await supplement.locator(".practice-panel > summary").first().click();
+    await supplement.locator(".practice-figure .figure-zoom").first().click();
+    const title = await supplement.locator(".practice-figure title").first().textContent();
+    assert.equal(await dialog.locator("svg").getAttribute("aria-label"), title);
+    assert.equal(await dialog.locator("svg [id]").count(), 0);
+    await dialog.getByLabel("閉じる").click();
+  });
+
   it("serves the manifest and icons and recovers Google sign-in manually and automatically", async (t) => {
     const { page, blocked, retry, login, synced } = await open(t);
     blocked.add("/api/v1/auth-config");
@@ -247,8 +294,14 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await page.locator("#study-start").click();
     await cards.nth(9).waitFor();
     await synced();
+    const skip = cards.first().locator("[data-answer-skip]");
+    assert.ok((await skip.boundingBox()).height >= 44);
+    const before = await cards.first().boundingBox();
     await context.setOffline(true);
-    await cards.first().locator("[data-answer-skip]").click();
+    await skip.click();
+    await cards.first().locator("[data-answer-disclosure][open]").waitFor();
+    assert.ok(Math.abs((await cards.first().boundingBox()).y - before.y) < 1);
+    assert.equal(await page.locator("#study-set-progress").evaluate(node => node.value), 1);
     const notice = page.locator("#steel-sync-status");
     await page.getByText(/^未同期 /).waitFor();
     const box = await notice.boundingBox();

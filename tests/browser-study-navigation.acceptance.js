@@ -37,7 +37,7 @@ async (page) => {
   }
   async function login(view) {
     await view.getByRole("button", { name: "モックでログイン" }).click();
-    await view.locator("#steel-logout").waitFor();
+    await view.locator("#steel-logout:not([hidden])").waitFor({ state: "attached" });
   }
   async function journal(view) {
     return view.evaluate(async () => {
@@ -109,7 +109,8 @@ async (page) => {
     const filteredIds = await ids(pc);
     const start = pc.locator("#study-start");
     const scroll = await start.evaluate((button) => {
-      window.scrollBy({ top: button.getBoundingClientRect().top - 12, behavior: "instant" });
+      const header = document.querySelector(".site-header").getBoundingClientRect();
+      window.scrollBy({ top: button.getBoundingClientRect().top - header.bottom - 12, behavior: "instant" });
       return window.scrollY;
     });
     check(scroll > 0, "The scroll restoration scenario must begin below the top");

@@ -214,7 +214,8 @@ async (page) => {
     await desktop.locator("#study-favorites").click();
     const starred = desktop.locator(".principle-card:visible");
     await starred.nth(11).waitFor();
-    check(await starred.count() === 12 && await starred.last().locator(".favorite-button").innerText() === "★",
+    check(await starred.count() === 12 &&
+      await starred.locator('.favorite-button[aria-pressed="true"] svg[data-icon="star"]').count() === 12,
       "Device favorites were capped or lost during navigation");
     await desktop.locator('[data-favorite-chapter="steel"]').click();
     await desktop.locator("#empty-state").waitFor();

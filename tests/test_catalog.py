@@ -590,18 +590,18 @@ def test_confirmed_choice_buttons_preserve_screen_and_print_design(
 
     button = _css_declarations(css, ".choice-button")
     assert button["display"] == "grid"
-    assert button["grid-template-columns"] == "2rem minmax(0, 1fr)"
+    assert button["grid-template-columns"] == "26px minmax(0, 1fr)"
     assert button["width"] == "100%"
-    assert button["min-height"] == "44px"
-    assert button["padding"] == "10px 12px"
+    assert button["min-height"] == "56px"
+    assert button["padding"] == "15px var(--inset)"
     assert button["color"] == "var(--ink)"
-    assert button["background"] == "#fffdf8"
-    assert button["border-radius"] == "8px"
+    assert button["background"] == "var(--card)"
+    assert button["border-radius"] == "0"
     assert button["font"] == "inherit"
     assert button["text-align"] == "left"
     assert button["cursor"] == "pointer"
     focus = _css_declarations(css, ".choice-button:focus-visible")
-    assert focus["outline"] == "3px solid #ef9e6f"
+    assert focus["outline"] == "3px solid var(--main)"
 
     print_rules = css.split("@media print", maxsplit=1)[1]
     printed_button = _css_declarations(print_rules, ".choice-button")
@@ -675,10 +675,10 @@ def test_answer_disclosure_is_closed_by_default_and_accessible_on_screen(
     answer = _css_declarations(css, ".answer-disclosure")
     assert answer["background"] == "var(--card)"
     summary = _css_declarations(css, ".answer-disclosure > summary")
-    assert summary["min-height"] == "52px"
+    assert summary["min-height"] == "58px"
     assert summary["cursor"] == "pointer"
     focus = _css_declarations(css, ".answer-disclosure > summary:focus-visible")
-    assert focus["outline"] == "3px solid var(--orange)"
+    assert focus["outline"] == "3px solid var(--main)"
     assert focus["outline-offset"] == "-3px"
     labels = _css_declarations(
         css,
@@ -689,14 +689,11 @@ def test_answer_disclosure_is_closed_by_default_and_accessible_on_screen(
     visually_hidden = _css_declarations(css, ".visually-hidden")
     assert visually_hidden["position"] == "absolute"
     assert visually_hidden["clip"] == "rect(0 0 0 0)"
-    mobile_rules = css.split("@media (max-width: 760px)", maxsplit=1)[1].split(
-        "@media (prefers-reduced-motion: reduce)", maxsplit=1
-    )[0]
-    mobile_summary = _css_declarations(
-        mobile_rules, ".answer-disclosure > summary"
-    )
-    assert mobile_summary["padding-right"] == "18px"
-    assert mobile_summary["padding-left"] == "23px"
+    # A content-width disclosure shares the row with the info/copy controls.
+    assert summary["width"] == "fit-content"
+    assert _css_declarations(css, ".card-action")["min-width"] == "44px"
+    assert '<span aria-hidden="true">解説を見る</span>' in html
+    assert '<span aria-hidden="true">解説を閉じる</span>' in html
 
 
 def test_controls_expose_one_accessible_visible_answer_bulk_toggle(
@@ -717,13 +714,9 @@ def test_controls_expose_one_accessible_visible_answer_bulk_toggle(
     button = _css_declarations(css, ".answer-toggle-button")
     assert button["min-height"] == "44px"
     assert button["cursor"] == "pointer"
-    mobile_rules = css.split("@media (max-width: 760px)", maxsplit=1)[1].split(
-        "@media (prefers-reduced-motion: reduce)", maxsplit=1
-    )[0]
-    mobile_button_rules = re.findall(
-        r"\.answer-toggle-button\s*\{([^}]*)\}", mobile_rules
-    )
-    assert any("width: 100%" in rule for rule in mobile_button_rules)
+    # The count and action must stay visible even with filters collapsed.
+    assert html.index(opening) > html.index("</details>", html.index("分野から探す"))
+    assert 'id="catalog-heading"' in html and 'id="to-results"' in html
 
 
 def test_screen_typography_prioritizes_the_practice_question(
@@ -736,8 +729,9 @@ def test_screen_typography_prioritizes_the_practice_question(
     title = _css_declarations(css, ".card-header h3")
     question = _css_declarations(css, ".practice-question-text")
 
-    assert title["font-size"] == "clamp(0.6rem, 1.4vw, 1rem)"
-    assert question["font-size"] == "clamp(1.08rem, 1.7vw, 1.18rem)"
+    assert title["font-size"] == ".75rem"
+    assert question["font-size"] == "1.0625rem"
+    assert question["line-height"] == "1.8"
 
 
 def test_print_styles_make_a_compact_a4_two_column_question_sheet(

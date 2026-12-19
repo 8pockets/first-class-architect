@@ -33,6 +33,10 @@
   const controls = $("catalog-controls");
   const browser = $("catalog-browser");
   const menu = $("study-session-menu");
+  const logout = $("steel-logout");
+  const account = logout?.parentNode;
+  const topic = $("subtopic-filter");
+  const resultNext = $("result-next");
   const nav = document.querySelector('nav[aria-label="分野から探す"]');
   const groupLinks = [...(nav?.querySelectorAll("a") ?? [])]
     .map((link) => ({ link, scope: link.getAttribute("href").slice(1) }));
@@ -100,7 +104,17 @@
     $("study-goal").textContent = total ? `今日の学習　全${total}問` : "今日の学習";
     mix.textContent = total ? `復習${reviews}問・新規${fresh}問` + (extra ? `・追加${extra}問` : "") :
       "この範囲で今日出題できる問題はありません。";
-    $("study-remaining").textContent = !total ? "" : remaining ? `残り${remaining}問` : "完了";
+    const count = $("study-remaining");
+    if (remaining) {
+      const value = document.createElement("b");
+      value.textContent = String(remaining);
+      count.replaceChildren("残り", value, "問");
+    } else count.textContent = total ? "完了" : "";
+    $("study-total").textContent = total ? `/ 全${total}問` : "";
+    $("study-done").textContent = total ? `${total - remaining}問 完了` : "";
+    $("study-day-progress").max = total || 1;
+    $("study-day-progress").value = total - remaining;
+    $("study-day-progress").hidden = !total;
     startButton.textContent = !nextItems.length ? (total ? "今日の学習は完了しました" : "今日の出題はありません") :
       remaining === total ? `${nextItems.length}問を始める` : nextLabel();
   };
@@ -118,7 +132,14 @@
     document.body.classList.toggle("is-studying", enabled);
     bar.hidden = !enabled;
     if (!enabled) result.hidden = true;
+    $("catalog-heading").hidden = enabled;
+    $("study-end-action").hidden = !enabled || view !== "study";
     if (menu) menu.open = false;
+    // Keep the same signed-in control available when the chapter header is hidden.
+    if (logout) {
+      const owner = enabled ? menu.querySelector(".study-session-actions") : account;
+      if (logout.parentNode !== owner) owner.append(logout);
+    }
     if (browser) browser.hidden = enabled;
     controls.hidden = enabled;
     if (nav) nav.hidden = enabled;
@@ -139,37 +160,68 @@
   // saved set at its first unanswered card, while keeping deliberate endings.
   const normalizePosition = (value) => engine.setIndex(value,
     value.index >= value.items.length ? value.items.length : nextUnansweredIndex(value));
+  // Keep one next-set action in view. When the learner scrolls past the
+  // result, the sticky toolbar takes over without moving the current card.
+  let resultActionInView = false;
+  const updateToolbar = () => {
+    nextButton.hidden = !finished() || state.done.length !== state.items.length ||
+      !nextItems.length || plan.hidden || view === "skipped" || (view === "result" && resultActionInView);
+    if (!nextButton.hidden) nextButton.textContent = nextLabel();
+    const beside = nextButton.hidden ? nextButton : $("study-finish");
+    if (toggleAnswers.parentNode !== beside.parentNode) beside.before(toggleAnswers);
+  };
+  if (typeof IntersectionObserver !== "undefined") {
+    new IntersectionObserver(([entry]) => {
+      resultActionInView = entry.isIntersecting;
+      if (activeSet) updateToolbar();
+    }, { rootMargin: "-74px 0px 0px" }).observe(resultNext);
+  }
   const updateSessionText = () => {
     if (!state) return;
     const done = finished();
     title.textContent = done ? "今回のセットを終了しました" : `${labels[state.tier]} · 今日の学習`;
     progress.textContent = done ? `終了 ${state.done.length}/${state.items.length}` : `${state.done.length} / ${state.items.length}問`;
+    $("study-set-progress").max = state.items.length;
+    $("study-set-progress").value = state.done.length;
     $("study-session-mix").textContent = mixLabel(state.items);
     $("study-session-daily").textContent = daily.remaining ? `今日 残り${daily.remaining}問` :
       daily.total ? `今日の${daily.total}問 完了` : "今日の出題なし";
-    nextButton.hidden = !done || state.done.length !== state.items.length || !nextItems.length || plan.hidden;
-    if (!nextButton.hidden) nextButton.textContent = nextLabel();
-    // Keep the sticky bar the same height when the last explanation opens.
-    const beside = nextButton.hidden ? nextButton : $("study-finish");
-    if (toggleAnswers.parentNode !== beside.parentNode) beside.before(toggleAnswers);
+    updateToolbar();
     progress.setAttribute("aria-label", `${done ? "今回の学習を終了。" : ""}完了 ${state.done.length} / ${state.items.length}問 · 残り ${state.items.length - state.done.length}問`);
     $("study-finish").disabled = done;
     $("study-finish").hidden = done;
     $("study-open-result").hidden = !done;
+    $("study-end-action").textContent = done ? "今回の結果を見る" : "このセットを終える";
     result.hidden = !activeSet || !done || view === "study";
     if (!result.hidden) {
       const events = catalog.readEvents();
-      let pending = 0;
+      let pending = 0, right = 0, wrong = 0;
       skippedIds = [];
       for (const item of state.items) {
         const summary = history.summarize(events, item.itemId, item.revision);
         pending += Number(summary.review);
-        if (state.done.includes(item.itemId) &&
-            summary.answers.find((answer) => answer.at >= state.createdAt)?.choice === history.UNKNOWN_CHOICE) {
-          skippedIds.push(item.itemId);
-        }
+        if (!state.done.includes(item.itemId)) continue;
+        const answer = summary.answers.find(entry => entry.at >= state.createdAt);
+        if (!answer) continue;
+        if (answer.choice === history.UNKNOWN_CHOICE) skippedIds.push(item.itemId);
+        else if (answer.correct) right++;
+        else wrong++;
       }
       const skipped = skippedIds.length;
+      const incomplete = state.done.length < state.items.length;
+      result.classList.toggle("reviewing-skips", view === "skipped");
+      $("result-title").textContent = view === "skipped" ? "「分からない」の見直し" : "今回の結果";
+      $("result-heading").textContent = incomplete ? "セットを終了しました" : "セット完了";
+      $("result-answered").textContent = right + wrong;
+      $("result-total").textContent = state.items.length;
+      $("result-right").textContent = right;
+      $("result-wrong").textContent = wrong;
+      $("result-unknown").textContent = skipped;
+      $("result-pending").textContent = `${pending}問`;
+      $("result-unfinished").hidden = !incomplete;
+      resultNext.hidden = !nextItems.length || plan.hidden || view === "skipped";
+      resultNext.textContent = incomplete ? nextLabel() :
+        `${daily.remaining ? "次のセットへ" : "追加で解く"}（${nextItems.length}問）`;
       resultSummary.textContent = `今回の回答 ${state.done.length - skipped} / ${state.items.length}問。` +
         (skipped ? `分からない ${skipped}問。` : "") + `要復習 ${pending}問。` +
         (state.done.length < state.items.length ? "未完了の問題は、出題条件を満たせば次のセットにも出ます。" : "");
@@ -226,6 +278,7 @@
       setMode(null);
       if (browser) browser.hidden = true;
       catalog.root.hidden = true;
+      $("catalog-heading").hidden = true;
       returnButton.hidden = true;
       notice.hidden = false;
       noticeMessage.textContent = needsLogin ? "このページを表示するにはGoogleでログインしてください。" :
@@ -252,8 +305,8 @@
       labelSetCards(itemIds);
       $("empty-state").hidden = true;
       if (view === "skipped" && !prerequisite) catalog.setVisibleAnswers(true);
-      target = view === "result" ? result :
-        byId.get(view === "skipped" ? skippedIds[0] : (state.items[state.index] ?? state.items[0]).itemId);
+      target = view === "study"
+        ? byId.get((state.items[state.index] ?? state.items[0]).itemId) : result;
     } else {
       const preserveAnswers = preserve || (!activeSet && !route.hash && previousView === view && (restored || !!prerequisite));
       setMode(null);
@@ -262,6 +315,20 @@
       catalog.applyFilters({ scope: route.scope ?? "", preserveAnswers });
       if (prerequisite) catalog.showCards([prerequisite.dataset.studyId], { preserveAnswers });
       else catalogRoute = route;
+      topic.value = route.scope || "";
+      const selected = [...controls.querySelectorAll("select")].filter(
+        field => field.value && field.value !== "all"
+      ).map(field => field.selectedOptions[0]?.textContent);
+      if (route.filters?.q) selected.unshift(`「${route.filters.q}」`);
+      if (route.filters?.type && route.filters.type !== "all") {
+        selected.push(controls.querySelector('[data-filter-type][aria-pressed="true"]')?.textContent);
+      }
+      if (route.scope?.startsWith("group-")) {
+        selected.push(document.getElementById(route.scope)?.querySelector("h2")?.textContent);
+      }
+      $("applied-filters").textContent = selected.filter(Boolean).join(" ・ ");
+      $("filter-summary").hidden = !$("applied-filters").textContent;
+      $("to-results").textContent = `${$("visible-count").textContent}問を見る`;
       const scope = route.scope && document.getElementById(route.scope);
       target = view === "list" ? (scope && !scope.hidden ? scope : controls) : dashboard;
     }
@@ -429,14 +496,15 @@
       return canResume() ? resumeSession() : start(allowExtra);
     }
     const entry = navigation.key;
-    nextButton.disabled = true;
+    if (nextButton.disabled) return;
+    nextButton.disabled = resultNext.disabled = true;
     void cloud.start(() => {
       if (entry !== navigation.key) return;
       loadSession();
       if (canResume()) resumeSession();
       else start(allowExtra);
     }).catch((error) => { if (entry === navigation.key) message(error.message, true); })
-      .finally(() => { nextButton.disabled = false; });
+      .finally(() => { nextButton.disabled = resultNext.disabled = false; });
   }
   dashboard.hidden = false;
   try {
@@ -482,6 +550,20 @@
     if (view === "skipped") navigation.back(sessionRoute("result"));
     else navigation.go(sessionRoute("skipped"), { returnable: true });
   }));
+  $("study-end-action").addEventListener("click", () => {
+    $(finished() ? "study-open-result" : "study-finish").click();
+  });
+  resultNext.addEventListener("click", protect(requestStart));
+  $("result-back").addEventListener("click", () => navigation.go(catalogRoute));
+  topic.addEventListener("change", () => {
+    navigation.go({ view: "list", scope: topic.value, filters: catalog.readFilters() },
+      { keepScroll: true, keepFocus: true });
+  });
+  $("to-results").addEventListener("click", () => focusAndScroll($("catalog-heading")));
+  $("change-filters").addEventListener("click", () => {
+    browser.open = true;
+    focusAndScroll(browser);
+  });
   $("study-pause").addEventListener("click", protect(() => {
     navigation.go(catalogRoute);
   }));
@@ -501,14 +583,24 @@
   for (const link of catalog.root.querySelectorAll("[data-principle-link]")) {
     linkTo(link, { view: "home", hash: link.getAttribute("href") });
   }
-  menu?.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    event.preventDefault(); menu.open = false;
-    menu.querySelector("summary")?.focus({ preventScroll: true });
-  });
-  document.addEventListener("click", (event) => {
-    if (menu?.open && !event.target.closest?.("#study-session-menu")) menu.open = false;
-  });
+  for (const panel of [menu, document.querySelector(".catalog-about")]) {
+    if (!panel) continue;
+    const close = () => {
+      panel.open = false;
+      panel.querySelector("summary").focus({ preventScroll: true });
+    };
+    panel.querySelector("[data-close-panel]")?.addEventListener("click", close);
+    panel.querySelector(".sheet-shade")?.addEventListener("click", close);
+    panel.addEventListener("keydown", event => {
+      if (event.key === "Escape") { event.preventDefault(); close(); }
+    });
+    panel.addEventListener("focusout", event => {
+      if (event.relatedTarget && !panel.contains(event.relatedTarget)) panel.open = false;
+    });
+    document.addEventListener("click", event => {
+      if (panel.open && !panel.contains(event.target)) panel.open = false;
+    });
+  }
   tier.addEventListener("change", protect(() => {
     if (cloud?.signedIn) cloud.storage.setItem(cloud.tierKey, tier.value);
     refreshDashboard();

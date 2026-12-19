@@ -863,7 +863,7 @@ def test_research_choices_are_buttons_that_control_their_answer() -> None:
         assert "data-correct" not in card
 
 
-def test_research_choice_buttons_preserve_the_existing_design(tmp_path: Path) -> None:
+def test_research_choices_use_the_shared_palette_and_touch_targets(tmp_path: Path) -> None:
     _, _, output = _build(tmp_path)
     css = (output / "assets/styles.css").read_text(encoding="utf-8")
 
@@ -875,8 +875,8 @@ def test_research_choice_buttons_preserve_the_existing_design(tmp_path: Path) ->
     assert "width: 100%" in declarations
     assert "min-height: 44px" in declarations
     assert "padding: 10px 12px" in declarations
-    assert "background: #f5f1e9" in declarations
-    assert "border: 1px solid #d8cec2" in declarations
+    assert "background: var(--paper)" in declarations
+    assert "border: 1px solid var(--line)" in declarations
     assert "border-radius: 8px" in declarations
     assert "font: inherit" in declarations
     assert "text-align: left" in declarations
