@@ -1,12 +1,12 @@
 import { DurableObject } from "cloudflare:workers";
-import { createJournalQueue } from "./steel.ts";
+import { createJournalQueue, type JournalWrite } from "./steel.ts";
 
 export { default } from "./index.ts";
 
 export class JournalLock extends DurableObject<Env> {
-  #enqueue = createJournalQueue();
+  #enqueue = createJournalQueue(this.ctx.storage.kv);
 
-  run(write: () => Promise<void>) {
-    return this.#enqueue(write);
+  run(write: JournalWrite, ids: string[]) {
+    return this.#enqueue(write, ids);
   }
 }

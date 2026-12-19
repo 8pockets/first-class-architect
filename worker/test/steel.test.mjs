@@ -125,6 +125,61 @@ test("two concurrent syncs acknowledge one shared operation and save both distin
   assert.equal((await (await state()).json()).operations.length, 3);
 });
 
+test("identical progress from two tabs coalesces, and the offline child and its retry keep the stored parent", async () => {
+  const { google, sync, state } = await fixture();
+  const first = operation("first", SESSION_KEY, session());
+  const copy = { ...first, id: "copy", at: "2026-11-29T15:00:00.019Z" };
+  const child = operation("continued", SESSION_KEY, session(["Q1"]), ["copy", "first"]);
+  assert.equal((await sync([first])).status, 200);
+  const response = await sync([copy, child]);
+  assert.equal(response.status, 200);
+  assert.deepEqual((await response.json()).acknowledged, ["copy", "continued"]);
+  assert.equal((await sync([copy, child])).status, 200);
+  assert.equal((await sync([{ ...child, parents: [] }])).status, 400);
+  assert.equal((await sync([{ ...copy, value: child.value }])).status, 400);
+  assert.equal((await sync([operation("copy", note, "unrelated")])).status, 400);
+  const later = operation("later", SESSION_KEY, first.value, ["continued"]);
+  assert.equal((await sync([later])).status, 200);
+  const { operations } = await (await state()).json();
+  assert.deepEqual(operations.map(op => [op.id, op.parents]), [
+    ["first", []], ["continued", ["first"]], ["later", ["continued"]],
+  ]);
+  assert.equal(projectJournal(operations).values.get(SESSION_KEY), first.value);
+  assert.equal(google.steel.length, 4);
+});
+
+test("legacy duplicate rows remain addressable and parent order does not create a new session", async () => {
+  const { google, sync, state } = await fixture();
+  const root = operation("old-a", SESSION_KEY, session());
+  await sync([root]);
+  const copy = [...google.steel[1]];
+  copy[1] = "old-b";
+  google.steel.push(copy);
+  const original = structuredClone(google.steel);
+  const first = operation("new-a", SESSION_KEY, session(["Q1"]), ["old-a", "old-b"]);
+  const duplicate = { ...first, id: "new-b", parents: ["old-b", "old-a"] };
+  const branch = { ...first, id: "branch", parents: ["old-b"] };
+  assert.equal((await sync([first, duplicate, branch])).status, 200);
+  assert.deepEqual(google.steel.slice(0, 3), original);
+  const { operations } = await (await state()).json();
+  assert.deepEqual(operations.map(op => op.id), ["old-a", "old-b", "new-a", "branch"]);
+  assert.deepEqual(projectJournal(operations).parents.get(SESSION_KEY), ["branch", "new-a"]);
+});
+
+test("a rejected batch publishes no alias and a lost append reply can be retried", async () => {
+  const outcomes = ["throttled", "timeout"];
+  const { google, sync } = await fixture({ appendOutcomes: outcomes });
+  const first = operation("one", SESSION_KEY, session());
+  const copy = { ...first, id: "two" };
+  const child = operation("child", SESSION_KEY, session(["Q1"]), ["two"]);
+  assert.equal((await sync([first, copy])).status, 503);
+  assert.equal(google.steel.length, 1);
+  assert.equal((await sync([first, copy, child])).status, 503);
+  assert.equal((await sync([copy, child])).status, 200);
+  assert.equal(google.steel.length, 3);
+  assert.deepEqual(JSON.parse(google.steel[2][14]), ["one"]);
+});
+
 test("a simultaneous edit cannot reuse an operation ID with a different value", async () => {
   const { google, sync } = await fixture();
   const results = await Promise.all(["first", "second"].map(value => sync([operation("same", note, value)])));

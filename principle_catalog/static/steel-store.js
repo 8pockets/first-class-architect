@@ -64,7 +64,14 @@ export function createSteelStore({ request, notify, device = {
       for (const record of records) {
         const stored = received.get(record.id);
         if (stored && JSON.stringify(stored) !== JSON.stringify(record)) {
-          throw new Error("同じ操作IDで内容が異なるため、端末の記録を残しました。");
+          // A saved session may refer to the first copy of an identical parent.
+          // After a lost response, let the server verify the original parent IDs
+          // again before removing the local operation.
+          if (recordKind(record.key) !== "session" ||
+              JSON.stringify({ ...stored, parents: record.parents }) !== JSON.stringify(record)) {
+            throw new Error("同じ操作IDで内容が異なるため、端末の記録を残しました。");
+          }
+          if (!acknowledged.has(record.id)) continue;
         }
         if (stored || acknowledged.has(record.id)) session.acknowledged.add(record.id);
       }

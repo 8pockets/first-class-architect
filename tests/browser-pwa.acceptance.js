@@ -202,6 +202,31 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.equal(google.steel.filter(row => row[2] === "favorite").length, 1);
   });
 
+  it("saves identical session edits made in two offline tabs only once", async t => {
+    const { context, page, login, synced } = await open(t);
+    // Both tabs save before either receives the other's storage event.
+    await context.addInitScript(() => addEventListener("storage", event => event.stopImmediatePropagation()));
+    await page.goto("/");
+    await login.click();
+    await synced();
+    const other = await context.newPage();
+    await other.goto("/");
+    await other.locator("#steel-sync-status").getByText("Sheetsと同期済み", { exact: true }).waitFor({ state: "attached" });
+    const key = "architect-steel-study-session:v1";
+    const value = JSON.stringify({ version: 1, createdAt: "2026-12-01T12:00:00.000Z", day: "2026-12-01",
+      tier: 1, mode: "mixed", index: 0, items: [{ itemId: "Q1", revision: "v1", kind: "new" }], done: [] });
+    await context.setOffline(true);
+    await Promise.all([page, other].map(tab => tab.evaluate(([k, v]) => window.ArchitectSteel.storage.setItem(k, v), [key, value])));
+    const pending = await page.evaluate(() => Object.keys(localStorage)
+      .filter(k => k.startsWith("architect-steel-sync:")).flatMap(k => JSON.parse(localStorage[k])));
+    assert.equal(new Set(pending.map(op => op.id)).size, 2);
+    assert.deepEqual(pending.map(op => op.parents), [[], []]);
+    await context.setOffline(false);
+    await page.waitForFunction(() => !Object.keys(localStorage).some(k => k.startsWith("architect-steel-sync:")));
+    await synced();
+    assert.deepEqual(google.steel.slice(1).map(row => [row[2], row[11]]), [["session", value]]);
+  });
+
   it("fits wrapped understanding notes on input, opening favorites and rotating the phone", async t => {
     const { page, login, synced } = await open(t);
     await page.goto("/chapters/rc/");

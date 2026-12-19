@@ -28,7 +28,10 @@ export async function googleMock({ failedJwks = false, steel = [[...JOURNAL_HEAD
   const locks = new Map();
   const env = {
     JOURNAL_LOCK: { getByName(owner) {
-      if (!locks.has(owner)) locks.set(owner, { run: createJournalQueue() });
+      if (!locks.has(owner)) {
+        const aliases = new Map();
+        locks.set(owner, { run: createJournalQueue({ get: id => aliases.get(id), put: (id, saved) => aliases.set(id, saved) }) });
+      }
       return locks.get(owner);
     } },
     GOOGLE_OAUTH_CLIENT_ID: clientId,
@@ -101,7 +104,7 @@ export async function googleMock({ failedJwks = false, steel = [[...JOURNAL_HEAD
           const tab = next.get(tag.location.sheetId);
           if (tab.developerMetadata?.length) return unavailableRange();
           assert.equal(tag.metadataId, tag.location.sheetId);
-          assert.match(tag.metadataValue, /^[a-f0-9]{64}$/);
+          assert.match(tag.metadataValue, /^v2:[a-f0-9]{64}$/);
           tab.developerMetadata = [tag];
         } else if (entry.updateDeveloperMetadata) {
           const { dataFilters, developerMetadata, fields } = entry.updateDeveloperMetadata;
@@ -113,17 +116,19 @@ export async function googleMock({ failedJwks = false, steel = [[...JOURNAL_HEAD
         } else if (entry.appendDimension) {
           const { sheetId, dimension, length } = entry.appendDimension;
           next.get(sheetId).properties.gridProperties[dimension === "ROWS" ? "rowCount" : "columnCount"] += length;
+        } else if (entry.updateSheetProperties) {
+          const { properties, fields } = entry.updateSheetProperties;
+          assert.equal(fields, "gridProperties.frozenRowCount");
+          next.get(properties.sheetId).properties.gridProperties.frozenRowCount = properties.gridProperties.frozenRowCount;
         } else if (entry.updateCells) {
           const { range, fields, rows } = entry.updateCells;
-          if (range.sheetId === 152400004) {
-            assert.equal(fields, "userEnteredValue,userEnteredFormat.textFormat.link");
-            for (const { values } of rows.slice(1)) {
-              assert.equal(values[6].userEnteredFormat.textFormat.link.uri, values[6].userEnteredValue.stringValue);
-              assert.ok(values.slice(0, 6).every(cell => !cell.userEnteredFormat?.textFormat?.link));
-            }
-          } else assert.equal(fields, "userEnteredValue");
-          assert.ok(next.has(range.sheetId));
-          next.get(range.sheetId).rows = rows.map(row => row.values.map(({ userEnteredValue: cell }) => {
+          assert.equal(fields, "userEnteredValue,userEnteredFormat.textFormat.link");
+          assert.equal(range.startColumnIndex, 0);
+          assert.equal(range.endRowIndex, undefined);
+          const tab = next.get(range.sheetId);
+          tab.clearWidth = range.endColumnIndex;
+          tab.links = rows.map(row => row.values.map(cell => cell.userEnteredFormat?.textFormat?.link?.uri));
+          tab.rows = rows.map(row => row.values.map(({ userEnteredValue: cell }) => {
             assert.ok(!("formulaValue" in cell));
             return cell.numberValue ?? cell.stringValue;
           }));

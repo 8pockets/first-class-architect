@@ -9,11 +9,13 @@ const MAX_SHEET_BYTES = 8 * 1024 * 1024;
 const JOURNAL_PAGE_ROWS = 2000;
 type SheetCell = string | number | boolean;
 const REPORT_KEY = "architect-study.report.v1";
+export const REPORT_LAYOUT = "v2:";
 export type Report = {
-  id: number; title: string; version: string; rows: SheetCell[][];
+  id: number; title: string; version: string; rows: (SheetCell | { text: string; uri: string })[][];
   detailHeader?: number;
-  columnWidths?: number[];
-  linkColumn?: number;
+  timestamp?: string;
+  columnWidths: number[];
+  legacyWidth: number;
 };
 const quotedTab = (title: string) => `'${title.replaceAll("'", "''")}'`;
 
@@ -205,37 +207,48 @@ export function createSheetsClient(fetcher: typeof fetch) {
       const reports = await build(versions);
       if (!reports.length) return false;
       const requests: unknown[] = [];
-      for (const { id, title, rows, columnWidths, linkColumn, detailHeader, version } of reports) {
+      for (const { id, title, rows, columnWidths, timestamp, legacyWidth, detailHeader, version } of reports) {
         const existing = tabs.find(tab => tab.sheetId === id || tab.title === title);
         if (existing && (existing.title !== title || existing.sheetId !== id)) throw new SheetsError(502);
+        const upgrade = existing && !versions.get(id)?.startsWith(REPORT_LAYOUT);
+        const output = timestamp ? [["最終集計日時（JST）", timestamp], ...rows] : rows;
+        const frozenRowCount = timestamp ? 2 : 1;
+        const width = rows[0].length;
+        let clearWidth = width;
         if (!existing) {
           requests.push({ addSheet: { properties: { sheetId: id, title, gridProperties: {
-            rowCount: Math.max(1000, rows.length), columnCount: 26, frozenRowCount: 1, frozenColumnCount: 1,
+            rowCount: Math.max(1000, output.length), columnCount: 26, frozenRowCount, frozenColumnCount: 1,
           } } } });
         } else {
           const grid = object(existing.gridProperties);
-          for (const [dimension, extra] of [["ROWS", rows.length - Number(grid.rowCount)],
-            ["COLUMNS", rows[0].length - Number(grid.columnCount)]] as const) {
+          for (const [dimension, extra] of [["ROWS", output.length - Number(grid.rowCount)],
+            ["COLUMNS", width - Number(grid.columnCount)]] as const) {
             if (extra > 0) requests.push({ appendDimension: { sheetId: id, dimension, length: extra } });
           }
+          if (upgrade) {
+            clearWidth = Math.max(width, Math.min(legacyWidth, Number(grid.columnCount)));
+            if (timestamp) requests.push({ updateSheetProperties: {
+              properties: { sheetId: id, gridProperties: { frozenRowCount } }, fields: "gridProperties.frozenRowCount",
+            } });
+          }
         }
-        // The open-ended range also clears rows no longer in the report.
+        // The open-ended range clears stale rows and, once, the old link/time columns.
         requests.push({ updateCells: {
-          range: { sheetId: id, startColumnIndex: 0, endColumnIndex: rows[0].length },
-          fields: linkColumn === undefined ? "userEnteredValue" : "userEnteredValue,userEnteredFormat.textFormat.link",
-          rows: rows.map((row, i) => ({ values: row.map((cell, j) => ({
-            userEnteredValue: typeof cell === "number" ? { numberValue: cell } : { stringValue: String(cell) },
-            ...(i > 0 && j === linkColumn ? { userEnteredFormat: { textFormat: { link: { uri: cell } } } } : {}),
-          })) })),
+          range: { sheetId: id, startColumnIndex: 0, endColumnIndex: clearWidth },
+          fields: "userEnteredValue,userEnteredFormat.textFormat.link",
+          rows: output.map(row => ({ values: row.map(cell => typeof cell === "object" ? {
+            userEnteredValue: { stringValue: cell.text }, userEnteredFormat: { textFormat: { link: { uri: cell.uri } } },
+          } : { userEnteredValue: typeof cell === "number" ? { numberValue: cell } : { stringValue: String(cell) } }) })),
         } });
         if (detailHeader !== undefined) {
+          const detail = detailHeader + frozenRowCount - 1;
           requests.push({ repeatCell: {
-            range: { sheetId: id, startRowIndex: 1, endRowIndex: detailHeader + 1, endColumnIndex: rows[0].length },
+            range: { sheetId: id, startRowIndex: frozenRowCount, endRowIndex: detail + 1, endColumnIndex: width },
             cell: { userEnteredFormat: { textFormat: { bold: true },
               backgroundColorStyle: { rgbColor: { red: 0.94, green: 0.97, blue: 0.99 } } } },
             fields: "userEnteredFormat(textFormat.bold,backgroundColorStyle)",
           } }, { repeatCell: {
-            range: { sheetId: id, startRowIndex: detailHeader, endRowIndex: detailHeader + 1, endColumnIndex: rows[0].length },
+            range: { sheetId: id, startRowIndex: detail, endRowIndex: detail + 1, endColumnIndex: width },
             cell: { userEnteredFormat: { backgroundColorStyle: { rgbColor: { red: 0.85, green: 0.91, blue: 0.95 } } } },
             fields: "userEnteredFormat.backgroundColorStyle",
           } });
@@ -248,26 +261,26 @@ export function createSheetsClient(fetcher: typeof fetch) {
         } } : { createDeveloperMetadata: { developerMetadata: {
           metadataKey: REPORT_KEY, metadataId: id, metadataValue: version, visibility: "DOCUMENT", location: { sheetId: id },
         } } });
-        if (!existing) {
-          requests.push({ repeatCell: { range: { sheetId: id, endRowIndex: 1 },
-            cell: { userEnteredFormat: { textFormat: { bold: true }, backgroundColor: { red: 0.85, green: 0.91, blue: 0.95 } } },
-            fields: "userEnteredFormat(textFormat,backgroundColor)" } });
-          if (columnWidths) {
-            // Bound long prompts and notes on creation. Keep later manual width adjustments.
-            columnWidths.forEach((pixelSize, index) => requests.push({ updateDimensionProperties: {
+        if (!existing || upgrade) {
+          const band = (startRowIndex: number, rgbColor: object) => ({ repeatCell: {
+            range: { sheetId: id, startRowIndex, endRowIndex: startRowIndex + 1, endColumnIndex: width },
+            cell: { userEnteredFormat: { textFormat: { bold: true }, backgroundColorStyle: { rgbColor } } },
+            fields: "userEnteredFormat(textFormat.bold,backgroundColorStyle)",
+          } });
+          if (timestamp) requests.push(band(0, { red: 0.94, green: 0.97, blue: 0.99 }));
+          requests.push(band(frozenRowCount - 1, { red: 0.85, green: 0.91, blue: 0.95 }));
+          // Bound long text and reset oversized legacy URL columns once. Keep later manual adjustments.
+          for (let index = 0; index < clearWidth; index++) {
+            requests.push({ updateDimensionProperties: {
               range: { sheetId: id, dimension: "COLUMNS", startIndex: index, endIndex: index + 1 },
-              properties: { pixelSize }, fields: "pixelSize",
-            } }));
-            requests.push({ repeatCell: {
-              range: { sheetId: id, startRowIndex: 1, endColumnIndex: columnWidths.length },
-              cell: { userEnteredFormat: { wrapStrategy: "WRAP", verticalAlignment: "TOP" } },
-              fields: "userEnteredFormat(wrapStrategy,verticalAlignment)",
+              properties: { pixelSize: columnWidths[index] ?? 100 }, fields: "pixelSize",
             } });
-          } else {
-            requests.push({ autoResizeDimensions: { dimensions: {
-              sheetId: id, dimension: "COLUMNS", startIndex: 0, endIndex: rows[0].length,
-            } } });
           }
+          requests.push({ repeatCell: {
+            range: { sheetId: id, startRowIndex: frozenRowCount, endColumnIndex: width },
+            cell: { userEnteredFormat: { wrapStrategy: "WRAP", verticalAlignment: "TOP" } },
+            fields: "userEnteredFormat(wrapStrategy,verticalAlignment)",
+          } });
         }
       }
       await call(accountJson, new URL(spreadsheet + ":batchUpdate"), {

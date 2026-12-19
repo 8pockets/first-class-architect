@@ -4,6 +4,9 @@ import { JOURNAL_HEADERS as HEADERS } from "./sheet-schema.ts";
 import { SheetsError, type SheetsClient } from "./sheets.ts";
 
 type Operation = { id: string; key: string; value: string | null; at: string; parents: string[]; revision?: string };
+type Alias = [string, string];
+export type JournalWrite = (known: Alias[]) => Promise<Alias[]>;
+const sessionKey = (op: Operation) => JSON.stringify([op.key, op.parents, op.value]);
 
 function parseOperation(input: unknown): Operation {
   try { return validateOperation(input); }
@@ -19,31 +22,47 @@ function rowFor(owner: string, record: Operation) {
 
 // Instantiated once per owner's Durable Object. Network awaits in one write
 // must not let the next writer read the old sheet before the append lands.
-export function createJournalQueue() {
+export function createJournalQueue(storage: Pick<SyncKvStorage, "get" | "put">) {
   let tail = Promise.resolve();
-  return (write: () => Promise<void>) => {
-    const current = tail.then(() => write());
+  return (write: JournalWrite, ids: string[]) => {
+    const current = tail.then(async () => {
+      // A later offline batch can name a coalesced operation as its parent.
+      // Only ID pairs cross into storage, and only after a successful append.
+      const known: Alias[] = [];
+      for (const id of new Set(ids)) {
+        const saved = storage.get<string>(id);
+        if (saved) known.push([id, saved]);
+      }
+      for (const [id, saved] of await write(known)) storage.put(id, saved);
+    });
     tail = current.catch(() => {});
     return current;
   };
 }
 
 export function createSteelService(sheets: SheetsClient) {
-  async function journal(env: Env, owner: string, batch?: Operation[]) {
+  async function journal(env: Env, owner: string, batch?: Operation[], aliases = new Map<string, string>()) {
     const account = env.GOOGLE_SERVICE_ACCOUNT_JSON;
     const sheet = env.LEARNING_SPREADSHEET_ID;
     if (!account || !sheet) throw new SheetsError(503);
     const operations = new Map<string, Operation>();
     const histories = new Map<string, string>();
     const attempts = new Map<string, string>();
+    const sessions = new Map<string, string>();
+    const checkSessions = batch?.some(op => recordKind(op.key) === "session");
     function remember(record: Operation) {
       if (operations.has(record.id)) return;
-      if (recordKind(record.key) === "history") {
+      const kind = recordKind(record.key);
+      if (kind === "history") {
         if (histories.has(record.key)) return;
         const { event } = inspectValue(record.key, record.value);
         if (event?.attemptId && attempts.has(event.attemptId)) return;
         histories.set(record.key, record.value!);
         if (event?.attemptId) attempts.set(event.attemptId, record.key);
+      } else if (checkSessions && kind === "session") {
+        // Index the first copy without dropping legacy rows or their references.
+        const key = sessionKey(record);
+        if (!sessions.has(key)) sessions.set(key, record.id);
       }
       operations.set(record.id, record);
     }
@@ -69,15 +88,29 @@ export function createSteelService(sheets: SheetsClient) {
 
     const added: Operation[] = [];
     const acknowledged: string[] = [];
-    for (const record of batch) {
+    for (const input of batch) {
+      const kind = recordKind(input.key);
+      const isSession = kind === "session";
+      const record = isSession && aliases.size ? { ...input,
+        parents: [...new Set(input.parents.map(id => aliases.get(id) ?? id))].sort() } : input;
       const existing = operations.get(record.id);
+      const alias = aliases.get(record.id);
       if (existing) {
         if (JSON.stringify(existing) !== JSON.stringify(record)) throw new InputError("Journal ID reused");
+      } else if (alias) {
+        const saved = operations.get(alias);
+        if (!isSession || !saved || sessionKey(saved) !== sessionKey(record)) throw new InputError("Journal ID reused");
       } else {
         if (record.parents.some((id) => operations.get(id)?.key !== record.key)) {
           throw new InputError("Invalid journal parent");
         }
-        if (recordKind(record.key) === "history") {
+        const duplicate = isSession && sessions.get(sessionKey(record));
+        if (duplicate) {
+          aliases.set(record.id, duplicate);
+          acknowledged.push(record.id);
+          continue;
+        }
+        if (kind === "history") {
           const prior = histories.get(record.key);
           if (prior !== undefined) {
             if (prior !== record.value) throw new InputError("History ID reused");
@@ -104,12 +137,14 @@ export function createSteelService(sheets: SheetsClient) {
     const batch = body.operations.map(parseOperation);
 
     // Keep the full history and typed validation/Sheets errors in this Worker.
-    // Only the completion of the read/check/append crosses the RPC boundary.
+    // Resolve aliases inside the queue so concurrent requests see the previous write.
     let result: ReturnType<typeof journal> | undefined;
-    await env.JOURNAL_LOCK.getByName(owner).run(async () => {
-      result = journal(env, owner, batch);
-      await result.catch(() => {});
-    });
+    const ids = batch.flatMap(op => recordKind(op.key) === "session" ? [op.id, ...op.parents] : [op.id]);
+    await env.JOURNAL_LOCK.getByName(owner).run(async known => {
+      const aliases = new Map(known);
+      result = journal(env, owner, batch, aliases);
+      return result.then(() => [...aliases].slice(known.length), () => []);
+    }, ids);
     if (!result) throw new SheetsError(503);
     return result;
   };
