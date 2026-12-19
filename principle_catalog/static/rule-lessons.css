@@ -1,4 +1,4 @@
-/* A rule is readable without a diagram, JavaScript or remote images. */
+/* Each lesson is readable without a diagram, JavaScript or remote images. */
 .rule-lesson { min-width: 0; overflow-wrap: anywhere; }
 .rule-lesson .three-point dt { margin-top: 20px; font-size: .875rem; }
 .rule-lesson .three-point dd { margin: 0; }
@@ -68,7 +68,7 @@
 .rule-lesson tbody :is(th, td) { border-top: 1px solid var(--line); }
 .rule-lesson tr > * + * { border-left: 1px solid var(--line); }
 
-/* Isolated controls for the five optional worked examples. */
+/* Isolated controls for the optional worked examples. */
 .rule-demo {
   background: var(--paper);
   border: 1px solid var(--line);

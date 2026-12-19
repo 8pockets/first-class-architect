@@ -3,6 +3,11 @@
 
   // Pure calculations. The values used by the question stay separate from the experiment.
   const baseline = {
+    "yield-ratio": { stress: 325 },
+    slenderness: { length: 4000 },
+    plate: { thickness: 12 },
+    uplift: { load: 20 },
+    damper: { support: 3 },
     slip: { faces: 2 },
     bolts: { faces: 2, period: "long" },
     "edge-min": { diameter: 20, finish: "cut" },
@@ -37,9 +42,9 @@
     return `<table class="matrix ${extra}"><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead>
     <tbody>${rows.map(([key, ...cells]) => `<tr><th scope="row">${key}</th>${cells.map((cell) => (Array.isArray(cell) ? td(...cell) : td(cell))).join("")}</tr>`).join("")}</tbody></table>`;
   }
-  function comparison(rows) {
+  function comparison(rows, original = "今回の問題") {
     return dataTable(
-      ["項目", "今回の問題", "試した条件"],
+      ["項目", original, "試した条件"],
       rows.map((r, i) => (i === rows.length - 1 ? [r[0], strong(r[1]), [strong(r[2]), true]] : r)),
       "compareTable",
     );
@@ -71,6 +76,16 @@
         s,
       );
     switch (kind) {
+      case "yield-ratio":
+        return control("stress", "鋼材", [[325, "X"], [450, "Y"]], s);
+      case "slenderness":
+        return track("length", "座屈長さ Lk", 1000, 6000, 200, [1000, 2000, 4000, 6000], s, v => v + " mm");
+      case "plate":
+        return track("thickness", "板厚 t", 4, 16, 1, [4, 6, 8, 12, 16], s, v => v + " mm");
+      case "uplift":
+        return track("load", "積載荷重", 0, 30, 1, [0, 10, 20, 30], s, v => v + " kN");
+      case "damper":
+        return track("support", "支持部の変形", 0, 10, 1, [0, 3, 5, 7, 10], s, v => v + " mm");
       case "slip":
         return friction();
       case "bolts":
@@ -306,7 +321,103 @@
     );
   }
 
+  // Quantities partitioned along the same axis. Keep labels outside short segments.
+  function splitBar(title, total, first, unit, left, right) {
+    const x = 18 + (318 * first) / total;
+    return drawing("split", title, 111,
+      words(177, 19, title, ink, "middle", 15, 650) +
+      box(18, 34, 318, 22, "#ffcc81") + box(18, 34, x - 18, 22, blue) +
+      stroke(x, 28, x, 62, ink, 2) +
+      words(18, 81, left, blue, "start") + words(336, 81, right, accent, "end") +
+      words(18, 102, first + unit, blue, "start", 16, 650) +
+      words(336, 102, (total - first) + unit, accent, "end", 16, 650));
+  }
+
+  // Examples that vary a single quantity. The marked point uses the same function
+  // as the answer box and comparison table. The horizontal scale starts at min.
+  function plot({ horizontal, vertical, ticks, ceiling, value, result, format = n => digit(result(n)) }) {
+    const min = ticks[0], max = ticks.at(-1);
+    const x = (n) => 44 + ((n - min) / (max - min)) * 274;
+    const y = (n) => 147 - (n / ceiling) * 107;
+    const points = Array.from({ length: 121 }, (_, i) => {
+      const n = min + (max - min) * i / 120;
+      return (i ? "L" : "M") + x(n).toFixed(2) + " " + y(result(n)).toFixed(2);
+    });
+    const px = x(value), py = y(result(value));
+    return drawing("trial", `${horizontal}が${value}のとき、${vertical}は${format(value)}`, 201,
+      words(18, 19, vertical, ink, "start", 14, 650) +
+      [0, ceiling / 2, ceiling].map(n => words(36, y(n) + 4, n, secondary, "end") +
+        stroke(44, y(n), 318, y(n), "#c8d3e1")).join("") +
+      ticks.map(n => words(x(n), 166, n, secondary) + stroke(x(n), 147, x(n), 151, ink)).join("") +
+      path("M44 34V147H324") + words(184, 191, horizontal) +
+      path(points.join(""), blue, 3) + path(`M44 ${py}H${px}V147`, accent, 1.6, "none", dash) +
+      dot(px, py, 5, orange, ink) + words(318, 19, "現在 " + format(value), accent, "end", 15, 650));
+  }
+
+  const slenderness = length => length / 40;
+  const widthRatio = thickness => 120 / thickness;
+  const roundedRatio = t => Number(digit(widthRatio(t))) !== widthRatio(t);
+  const ratioText = t => (roundedRatio(t) ? "約" : "") + digit(widthRatio(t));
+  const uplift = load => 80 - 50 - load;
+  const damper = support => 10 - support;
+
   const lessons = {
+    "yield-ratio": {
+      lab: "降伏点から引張強さまでの差を比べる",
+      prompt: "XとYを切り替えます。引張強さは同じ500 N/mm²です。",
+      art: ({ stress }) => splitBar("引張強さ 500 N/mm²", 500, stress, " N/mm²", "降伏点", "強さの差"),
+      result: ({ stress }) => ["降伏比", measure(stress / 5, "％"),
+        `${stress} ÷ 500 × 100 ＝ ${stress / 5}％。降伏点が低いXの方が、降伏後の強さの差が大きくなります。`],
+      table: ({ stress }) => comparison([
+        ["鋼材", "X", "Y"], ["降伏点", "325 N/mm²", stress + " N/mm²"], ["降伏比", "65％", stress / 5 + "％"],
+      ], "初期表示"),
+    },
+    slenderness: {
+      lab: "曲がれる長さを変えてみる",
+      prompt: "例として断面二次半径 i を40 mmに固定します。",
+      example: "例　座屈長さ 4000 mm",
+      art: ({ length }) => plot({ horizontal: "座屈長さ Lk（mm）", vertical: "細長比 λ",
+        ticks: [1000, 2000, 3000, 4000, 5000, 6000], ceiling: 150, value: length, result: slenderness }),
+      result: ({ length }) => ["細長比 λ", slenderness(length),
+        `${length} mm ÷ 40 mm ＝ ${slenderness(length)}。長さが半分なら、細長比も半分です。`],
+      table: ({ length }) => comparison([
+        ["座屈長さ", "4000 mm", length + " mm"], ["細長比", "100", slenderness(length)],
+      ], "最初の例"),
+    },
+    plate: {
+      lab: "同じ幅で板を薄くすると？",
+      prompt: "例として板幅 b を120 mmに固定します。板厚を変えて比を読みましょう。",
+      example: "例　板厚 12 mm",
+      art: ({ thickness }) => plot({ horizontal: "板厚 t（mm）", vertical: "幅厚比 b/t",
+        ticks: [4, 6, 8, 10, 12, 14, 16], ceiling: 30, value: thickness, result: widthRatio, format: ratioText }),
+      result: ({ thickness }) => ["幅厚比 b/t", ratioText(thickness),
+        `120 mm ÷ ${thickness} mm ${roundedRatio(thickness) ? "≒" : "＝"} ${digit(widthRatio(thickness))}。板厚が小さいほど、幅厚比が大きくなります。`],
+      table: ({ thickness }) => comparison([
+        ["板厚", "12 mm", thickness + " mm"], ["幅厚比", "10", ratioText(thickness)],
+      ], "最初の例"),
+    },
+    uplift: {
+      lab: "荷物がなくなると引抜きはどう変わる？",
+      prompt: "1本の柱脚で考える例です。風による上向きの力80 kN、固定荷重による下向きの力50 kNは一定です。",
+      example: "例　積載荷重 20 kN",
+      unit: "kN",
+      art: ({ load }) => splitBar("上向きの力 80 kN", 80, 50 + load, " kN", "押さえる重さ", "柱脚の引抜き"),
+      result: ({ load }) => ["引抜き力", measure(uplift(load), "kN"),
+        `80 − 50 − ${load} ＝ ${uplift(load)} kN。積載荷重が0 kNのとき、引抜き力は最大の30 kNになります。`],
+      table: ({ load }) => comparison([
+        ["積載荷重", "20 kN", load + " kN"], ["引抜き力", "10 kN", uplift(load) + " kN"],
+      ], "最初の例"),
+    },
+    damper: {
+      lab: "10 mmのずれをどこで使う？",
+      prompt: "層間変位は10 mmのまま、支持部の変形を変えてみましょう。",
+      art: ({ support }) => splitBar("層間変位 10 mm", 10, support, " mm", "支持部の変形", "ダンパーの変形"),
+      result: ({ support }) => ["有効変形", measure(damper(support), "mm"),
+        `10 − ${support} ＝ ${damper(support)} mm。全体の${damper(support) * 10}％がダンパー自身の変形です。`],
+      table: ({ support }) => comparison([
+        ["支持部", "3 mm", support + " mm"], ["ダンパー", "7 mm", damper(support) + " mm"],
+      ]),
+    },
     slip: {
       lab: "摩擦面を数えてみよう",
       prompt: "オレンジの線が摩擦面です。一面と二面を切り替えて、線の数と係数を比べましょう。",
@@ -429,6 +540,7 @@
     const state = { ...initial };
     const prefix = "lesson-" + ++serial + "-";
     const brace = kind === "brace";
+    const example = brace ? "例　β ＝ 6/7" : lesson.example;
     const inputs = controls(kind, state).replaceAll('"demo-', '"' + prefix);
     root.innerHTML = `
       <h5>${lesson.lab}</h5>
@@ -439,7 +551,7 @@
       <div class="demo-comparison" hidden></div>
       <div class="demo-footer">
         <span></span>
-        <button type="button" data-demo-reset>${brace ? "最初の例に戻す" : "元の条件に戻す"}</button>
+        <button type="button" data-demo-reset>${example ? "最初の例に戻す" : "元の条件に戻す"}</button>
       </div>`;
     const drawing = root.querySelector(".demo-drawing");
     const compare = root.querySelector(".demo-comparison");
@@ -466,7 +578,7 @@
       if (track) {
         const value = state[track.dataset.param];
         track.value = value;
-        const label = brace ? fraction(value) : value + " mm";
+        const label = brace ? fraction(value) : value + " " + (lesson.unit || "mm");
         track.setAttribute("aria-valuetext", label);
         root.querySelector("output").textContent = label;
       }
@@ -491,9 +603,7 @@
       reset.disabled = !changed;
       root.querySelector(".demo-footer span").textContent = changed
         ? "条件を変更中"
-        : brace
-          ? "例　β ＝ 6/7"
-          : "今回の問題と同じ条件";
+        : example || "今回の問題と同じ条件";
     }
     function change(input) {
       const key = input.dataset.param;

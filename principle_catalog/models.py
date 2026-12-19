@@ -77,7 +77,7 @@ class ContentVerification:
 
 
 @dataclass(frozen=True)
-class RuleLesson:
+class Lesson:
     heading: str
     mistake: str
     takeaway: str
@@ -90,11 +90,17 @@ class RuleLesson:
 
 
 @dataclass(frozen=True)
+class PrincipleDisplayContent:
+    # A principle already has a conclusion and a reason on the question.
+    lesson: Lesson
+
+
+@dataclass(frozen=True)
 class RuleDisplayContent:
     rule: str
     applicability: tuple[str, ...]
     numbers_exceptions: tuple[str, ...]
-    lesson: RuleLesson | None = None
+    lesson: Lesson | None = None
 
 
 @dataclass(frozen=True)
@@ -102,9 +108,10 @@ class IdentificationDisplayContent:
     definition: str
     distinguishing_conditions: tuple[str, ...]
     confusable_points: tuple[str, ...]
+    lesson: Lesson | None = None
 
 
-TypedDisplayContent = RuleDisplayContent | IdentificationDisplayContent
+TypedDisplayContent = PrincipleDisplayContent | RuleDisplayContent | IdentificationDisplayContent
 
 
 @dataclass(frozen=True)
@@ -120,7 +127,7 @@ class CardDisplayFacets:
     secondary: DisplayFacet
     tertiary: DisplayFacet
     typed: bool
-    lesson: RuleLesson | None = None
+    lesson: Lesson | None = None
 
     @property
     def sections(self) -> tuple[DisplayFacet, ...]:

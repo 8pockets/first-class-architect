@@ -14,8 +14,15 @@ principles:
       A: 締付け力による接触面の摩擦で伝える
       B: ボルト軸部のせん断と母材支圧で伝える
     correct: A
-  conclusion: すべりが生じるまでは、締付け力による接触面の摩擦で応力を伝え、ボルト軸部のせん断や母材支圧には期待しない。
-  reason: ボルト締付け力が接合面を圧着し、材間の摩擦力が外力に抵抗するため。
+  conclusion: 高力ボルト摩擦接合ですべりが起きる前は、強く押し付けた鋼板の接触面で力を伝えます。
+  reason: ナットを締めるとボルトが引き伸ばされ、元に戻ろうとして鋼板を挟み付けます。板に沿ってずらそうとする力には、その押付けで生じる摩擦が抵抗します。
+  display_content:
+    lesson:
+      heading: 締める向きと力を渡す向きを分ける
+      mistake: ボルト軸がせん断を受け、孔の縁が支圧を受けるのは、板がすべって軸と孔の縁が当たった後の仕組みです。
+      takeaway: すべる前は接触面、すべって当たった後は孔と軸を見る。
+      diagram: bearing
+      related: S-K6-FRICTION-JOINT-POST-SLIP-RUPTURE-MODEL
   conditions:
   - 高力ボルト摩擦接合
   - すべり発生前
@@ -125,12 +132,15 @@ principles:
   order: 4
   type: identification
   display_content:
-    definition: 梁が取り付く柱部分には仕口剛性を高めるダイアフラムを設け、角形鋼管柱の形式は外ダイアフラム、通しダイアフラム、内ダイアフラムの3種類である。
+    definition: ダイアフラムは梁からの力を柱のほかの面にも広げ、柱と梁が出会う仕口の剛性を高めます。
     distinguishing_conditions:
-    - 角形鋼管柱と梁の仕口
-    - 柱梁接合部の図を識別する場合
-    confusable_points:
-    - 「仕口剛性を低くする」とは区別する。
+    - 中空の角形鋼管に梁フランジを直接取り付けると、梁が押し引きするたびに柱の一面がへこんだり膨らんだりします。水平な補強板で周囲の面を結ぶと、この変形が抑えられます。
+    lesson:
+      heading: 柱の一面だけが押されたら？
+      mistake: 剛性が低いとは同じ力で大きく変形することです。補強で局所の変形が減るので、仕口の剛性は上がります。
+      takeaway: 同じ力でへこみにくくなれば、剛性は高い。
+      diagram: diaphragm
+      related: S-K6-THROUGH-DIAPHRAGM-CONSTRUCTION-AND-WELD
   principle: 柱梁仕口のダイアフラムの役割と形式
   question:
     prompt: 角形鋼管柱と梁の仕口に設けるダイアフラムの役割について、正しい結論はどちらか。
@@ -163,12 +173,14 @@ principles:
   order: 5
   type: identification
   display_content:
-    definition: ガセットプレートは、柱梁の隅角部やトラス節点などに集まる部材を接合するための鋼板である。
+    definition: ガセットプレートは、節点に集まる筋かいやトラス材を一枚の鋼板でつなぐ部品です。
     distinguishing_conditions:
-    - ブレース納まり・トラス節点など複数部材の接合部
-    - 柱と筋かい、またはトラス部材などが一点付近へ集まる接合部
-    confusable_points:
-    - 「集まる部材を接合せず個別に支持する」とは区別する。
+    - 柱と梁の隅に鋼板を取り付け、そこに斜材の端をボルトや溶接でつなぎます。斜材の軸力は鋼板を介して柱や梁へ流れます。
+    lesson:
+      heading: 斜材の先で力が渡る相手を探す
+      mistake: 各部材をばらばらに支えるだけでは、節点で部材から部材へ力が渡りません。共通の鋼板に集めることに意味があります。
+      takeaway: 複数の部材の端を節点でつなぐ鋼板がガセットプレート。
+      related: S-K6-SPLICE-PLATE-TRANSFERS-FORCE
   principle: ガセットプレートの用途
   question:
     prompt: 柱梁の隅角部やトラス節点に用いるガセットプレートの用途について、正しい結論はどちらか。
@@ -193,8 +205,14 @@ principles:
   order: 6
   type: principle
   principle: 溶接接合の断面欠損と剛性
-  conclusion: 溶接だけで接合する部分ではボルト孔による母材の断面欠損がなく、部材の連続性を確保しやすい。接合部の剛性が常に他形式より最大になるとは限らない。
-  reason: ボルト軸を通す孔を設けずに、溶着金属で母材同士を連続して接合するため。
+  conclusion: 溶接だけでつなぎ、ボルト孔を設けないので、孔の分だけ断面積を差し引く必要はありません。
+  reason: ボルト継手では孔を横切る断面に鋼材がない部分があり、その分だけ力を伝える面積が減ります。溶接のみで板をつなげば、同じ断面にその穴はありません。
+  display_content:
+    lesson:
+      heading: 引張力を運ぶ断面を切ってみる
+      mistake: ボルト継手と同じ控除をすると、残っている鋼板まで差し引くことになります。溶接部自体が力を伝えられるかは別に確認します。
+      takeaway: 断面を横切る実際の欠損だけを見つける。
+      related: S-K6-ANGLE-CHANNEL-BRACE-EFFECTIVE-AREA
   conditions:
   - ボルト孔を設けない溶接継手と孔を設けるボルト継手の比較
   - スカラップ等の切欠きや溶接欠陥は別に検討する
@@ -240,11 +258,14 @@ principles:
       B: 部分溶込み溶接
     correct: B
   display_content:
-    definition: 建築鉄骨の溶接では、接合部全厚まで溶け込ませる完全溶込み、母材の隅角部に盛るすみ肉、全厚まで溶け込ませない部分溶込みを区別する。
+    definition: 開先を設けても、接合する板の厚さ全体まで溶け込ませない形式は部分溶込み溶接です。
     distinguishing_conditions:
-    - 継手の外形だけでなく溶込み範囲を識別する場合
-    confusable_points:
-    - 本問では「完全溶込み溶接」と区別する。
+    - 開先は、溶接のために板の縁を加工して作る溝です。溝の表面が埋まって見えても、接合面の奥まで一体になっているとは限りません。
+    lesson:
+      heading: 断面の奥に溶けていない部分が残るか
+      mistake: 完全溶込み溶接は接合部の全厚を溶かし合わせます。完全溶込みを指定したのに奥まで届かなかった場合は、設計した部分溶込みとは違い、溶込み不足です。
+      takeaway: 開先の有無より、意図した溶込みの深さで判定する。
+      related: S-K6-WELD-INSPECTION-DIFFICULTY
   verification:
     statement_source: verified
     explanation_completeness: complete

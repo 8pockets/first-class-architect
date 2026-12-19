@@ -8,11 +8,14 @@ principles:
   order: 1
   type: identification
   display_content:
-    definition: 熱影響部は母材と溶接金属の中間にあり、溶接熱で組織・冶金的性質・機械的性質が変化した母材部分である。
+    definition: 溶けてはいないものの、熱によって性質が変わった母材の部分を熱影響部と呼びます。
     distinguishing_conditions:
-    - 溶接部断面の母材近傍
-    confusable_points:
-    - 「溶接金属」とは区別する。
+    - 中心には一度溶けて固まった溶接金属があります。そのすぐ外側では、鋼板が固体のまま高温になり、冷える過程で組織や硬さが変化します。ここが熱影響部です。
+    lesson:
+      heading: 継ぎ目の中心から外へたどる
+      mistake: 溶接金属も熱を受けますが、こちらは金属が溶けた領域です。温度が上がったという情報だけでは区別できません。
+      takeaway: 一度溶けたか、固体のまま変化したかで分ける。
+      diagram: weld-zone
   principle: 熱影響部の位置と性質
   question:
     prompt: 母材と溶接金属の中間にあり、溶接熱で性質が変化した母材部分の名称として正しい結論はどちらか。
@@ -55,11 +58,15 @@ principles:
       B: 直角三角形
     correct: B
   display_content:
-    definition: JISの基本記号は、すみ肉溶接を直角三角形、V形突合せ溶接をV形、U形突合せ溶接をU形で表し、すみ肉・V形記号の角度は90度とする。
+    definition: すみ肉溶接の基本記号は、直角の隅に置く溶接金属を表した直角三角形です。
     distinguishing_conditions:
-    - JIS Z 3021の溶接記号を識別する場合
-    confusable_points:
-    - 本問では「V形」と区別する。
+    - 直角に交わる鋼板の二面と、その間に渡る溶接表面を線でたどります。三辺で囲まれた形を簡略化したものが、すみ肉の基本記号です。
+    lesson:
+      heading: 断面の輪郭を記号に置き換える
+      mistake: V形は、向かい合う二枚の端を斜めに削って作った開先の形です。すみ肉の斜めの一辺だけを見てV形を選ばないようにします。
+      takeaway: 隅に足す三角形と、板の間に開けるV字を描き分ける。
+      diagram: joint
+      related: S-K6-WELD-SYMBOL-ARROW-SIDE-POSITION
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -68,11 +75,21 @@ principles:
   order: 3
   type: identification
   display_content:
-    definition: 溶着金属は溶接材料から溶接部へ移行した金属で、溶接金属は溶融した母材と溶着金属が融合・凝固した部分である。
+    definition: 母材の溶けた部分と溶接材料から来た金属が混ざり、固まった部分全体が溶接金属です。
     distinguishing_conditions:
-    - 溶融溶接部の断面を識別する場合
-    confusable_points:
-    - 「溶着金属」とは区別する。
+    - 接合する鋼板を母材と呼びます。鋼板の縁も溶けるので、固まった継ぎ目には鋼板に由来する金属と、外から加えた金属が含まれます。
+    lesson:
+      heading: 金属がどこから来たかを見る
+      mistake: 溶着金属は、溶接材料から移ってきた分を指します。母材から溶け出した分まで含めると、指す範囲が広がります。
+      takeaway: 外から足した分が溶着、混ざって固まった全体が溶接金属。
+      table:
+      - - 用語
+        - どの金属か
+      - - 溶着金属
+        - 溶接材料から移った分
+      - - 溶接金属
+        - 母材の溶融分を含む全体
+      related: S-K6-HEAT-AFFECTED-ZONE-IDENTIFICATION
   principle: 溶着金属と溶接金属の構成
   question:
     prompt: 溶融した母材と溶接材料から移行した金属が融合・凝固した部分の名称として、正しい結論はどちらか。

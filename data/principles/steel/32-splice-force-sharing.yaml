@@ -26,12 +26,14 @@ principles:
       B: 普通ボルトへ無条件で置き換える
     correct: A
   display_content:
-    definition: 継手は高力ボルト二面摩擦接合が一般的で、部材が小さい場合やボルトの張出しが支障になる場合は、一面摩擦接合または高力ボルト・溶接併用を用いることがある。
+    definition: 両側に添え板を付ける余裕がなければ、一面摩擦接合や溶接を併用する方法を検討します。
     distinguishing_conditions:
-    - 鉄骨部材の現場継手
-    - 部材寸法とボルト張出しの制約を考慮
-    confusable_points:
-    - 本問では「普通ボルトへ無条件で置き換える」と区別する。
+    - 二面摩擦では部材を両側から挟むので、添え板やボルトの頭、ナットが出る空間が必要です。片側の納まりを変えれば干渉を避けられる場合があります。
+    lesson:
+      heading: 狭い場所で何が干渉する？
+      mistake: 普通ボルトに替えると、力を伝える仕組みも剛性も変わります。一面摩擦にする場合も摩擦面が減るため、必要本数や耐力を再計算します。
+      takeaway: 納まりを変えたら、残る力の通り道で再検討する。
+      related: S-K6-HIGH-STRENGTH-BOLT-ALLOWABLE-SHEAR-TABLE
   verification:
     statement_source: verified
     explanation_completeness: complete

@@ -48,6 +48,8 @@ from principle_catalog.models import (
     MigrationRegistry,
     Principle,
     PrincipleIdentity,
+    PrincipleDisplayContent,
+    TypedDisplayContent,
     PrincipleType,
     PublicProgress,
     PublicProgressProjection,
@@ -56,7 +58,7 @@ from principle_catalog.models import (
     QuestionEditionStatus,
     ReviewRevision,
     RuleDisplayContent,
-    RuleLesson,
+    Lesson,
     SourceSupport,
     SourceAudit,
     SourceRef,
@@ -873,7 +875,7 @@ def _load_verification(
     )
 
 
-def _load_rule_lesson(value: Any, path: Path, label: str) -> RuleLesson:
+def _load_lesson(value: Any, path: Path, label: str) -> Lesson:
     data = _mapping(value, path, label)
     optional = {"more", "more_title", "table", "demo", "diagram", "related"}
     _exact_keys(data, {"heading", "mistake", "takeaway"} | (data.keys() & optional), path, label)
@@ -893,12 +895,15 @@ def _load_rule_lesson(value: Any, path: Path, label: str) -> RuleLesson:
     ):
         _fail(path, f"{label}.table needs 2–4 columns, a header and at least two rows")
     demo = field("demo") if "demo" in data else None
-    if demo and demo not in {"slip", "bolts", "edge-min", "edge-max", "brace"}:
+    if demo and demo not in {
+        "slip", "bolts", "edge-min", "edge-max", "brace",
+        "yield-ratio", "slenderness", "plate", "uplift", "damper",
+    }:
         _fail(path, f"{label}.demo is unknown")
     diagram = field("diagram") if "diagram" in data else None
     if diagram and (diagram not in DIAGRAMS or demo):
         _fail(path, f"{label}.diagram must be known and cannot be used with demo")
-    return RuleLesson(
+    return Lesson(
         heading=field("heading"), mistake=field("mistake"), takeaway=field("takeaway"),
         table=table, demo=demo,
         diagram=diagram,
@@ -913,8 +918,13 @@ def _load_display_content(
     item_type: str,
     path: Path,
     label: str,
-) -> RuleDisplayContent | IdentificationDisplayContent:
+) -> TypedDisplayContent:
     content = _mapping(value, path, label)
+    lesson = _load_lesson(content["lesson"], path, f"{label}.lesson") if "lesson" in content else None
+    if item_type == "principle":
+        _exact_keys(content, {"lesson"}, path, label)
+        assert lesson is not None
+        return PrincipleDisplayContent(lesson)
     if item_type == "rule":
         _exact_keys(
             content,
@@ -935,13 +945,12 @@ def _load_display_content(
                 path,
                 f"{label}.numbers_exceptions",
             ),
-            lesson=_load_rule_lesson(content["lesson"], path, f"{label}.lesson")
-            if "lesson" in content else None,
+            lesson=lesson,
         )
     if item_type == "identification":
         _exact_keys(
             content,
-            {"definition", "distinguishing_conditions", "confusable_points"},
+            {"definition", "distinguishing_conditions", "lesson" if lesson else "confusable_points"},
             path,
             label,
         )
@@ -955,13 +964,14 @@ def _load_display_content(
         return IdentificationDisplayContent(
             definition=_str(content["definition"], path, f"{label}.definition"),
             distinguishing_conditions=distinguishing,
-            confusable_points=_string_list(
+            confusable_points=(lesson.mistake,) if lesson else _string_list(
                 content["confusable_points"],
                 path,
                 f"{label}.confusable_points",
             ),
+            lesson=lesson,
         )
-    _fail(path, f"{label} is only allowed for rule or identification entries")
+    _fail(path, f"{label} has unsupported type: {item_type}")
 
 
 def _check_study_text(text: str, path: Path, label: str, *, has_figure: bool) -> None:
@@ -1186,7 +1196,9 @@ def _load_section(path: Path, manifest: CatalogManifest) -> tuple[Principle, ...
                 path,
                 f"{item_id}.display_content is required for published {item_type}",
             )
-        if status == "source_checked" and display_content is not None:
+        if status == "source_checked" and isinstance(
+            display_content, (RuleDisplayContent, IdentificationDisplayContent)
+        ):
             # Publication verifies the fields actually taught. A regulation needs
             # its applicability, not an invented causal explanation in legacy reason.
             if isinstance(display_content, RuleDisplayContent):
@@ -1940,22 +1952,17 @@ def _load_coverage_registry(path: Path) -> CoverageRegistry:
 
 
 def _display_content_payload(item: Principle) -> dict[str, Any] | None:
-    if isinstance(item.display_content, RuleDisplayContent):
-        return {
-            "rule": item.display_content.rule,
-            "applicability": item.display_content.applicability,
-            "numbers_exceptions": item.display_content.numbers_exceptions,
-            **({"lesson": asdict(item.display_content.lesson)} if item.display_content.lesson else {}),
-        }
-    if isinstance(item.display_content, IdentificationDisplayContent):
-        return {
-            "definition": item.display_content.definition,
-            "distinguishing_conditions": (
-                item.display_content.distinguishing_conditions
-            ),
-            "confusable_points": item.display_content.confusable_points,
-        }
-    return None
+    content = item.display_content
+    if content is None:
+        return None
+    payload = asdict(content)
+    if not content.lesson:
+        # Preserve the audit format of existing chapters without lessons.
+        payload.pop("lesson")
+    elif isinstance(content, IdentificationDisplayContent):
+        # In a lesson the misconception is authored once, in lesson.mistake.
+        payload.pop("confusable_points")
+    return payload
 
 
 def _question_audit_sha256(principles: tuple[Principle, ...]) -> str:
@@ -2299,15 +2306,24 @@ def display_facets(catalog: Catalog | ChapterCatalog, item: Principle) -> CardDi
     """
 
     typed = item.display_content
+    if typed and typed.lesson:
+        if isinstance(typed, RuleDisplayContent):
+            answer = typed.rule
+            explanation = (*typed.applicability, *typed.numbers_exceptions)
+        elif isinstance(typed, IdentificationDisplayContent):
+            answer = typed.definition
+            explanation = typed.distinguishing_conditions
+        else:
+            answer = item.conclusion
+            explanation = tuple(item.reason.splitlines())
+        return CardDisplayFacets(
+            primary=DisplayFacet("答えの決め手", (answer,)),
+            secondary=DisplayFacet(typed.lesson.heading, explanation),
+            tertiary=DisplayFacet("間違えやすい点", (typed.lesson.mistake,)),
+            typed=True,
+            lesson=typed.lesson,
+        )
     if isinstance(typed, RuleDisplayContent):
-        if typed.lesson:
-            return CardDisplayFacets(
-                primary=DisplayFacet("答えの決め手", (typed.rule,)),
-                secondary=DisplayFacet(typed.lesson.heading, (*typed.applicability, *typed.numbers_exceptions)),
-                tertiary=DisplayFacet("間違えやすい点", (typed.lesson.mistake,)),
-                typed=True,
-                lesson=typed.lesson,
-            )
         labels = catalog.taxonomy.display_schema.types["rule"]
         return CardDisplayFacets(
             primary=DisplayFacet(labels.primary_label, (typed.rule,)),
@@ -2352,7 +2368,7 @@ def _check_explanations(catalog: Catalog | ChapterCatalog, path: Path) -> None:
             if related and (related == item.id or related not in ids):
                 _fail(path, f"{item.id}.lesson.related needs another item in this chapter")
             texts = [text for facet in facets.sections for text in facet.values]
-            if any(_GAP in text for text in texts) or len(texts) != len(set(texts)):
+            if any(not text.strip() or _GAP in text for text in texts) or len(texts) != len(set(texts)):
                 _fail(path, f"{item.id}.lesson contains missing evidence or duplicate text")
         for facet in facets.sections:
             _check_study_text(facet.label, path, f"{item.id}.label", has_figure=has_figure)

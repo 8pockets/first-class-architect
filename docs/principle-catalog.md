@@ -26,11 +26,11 @@
 
 | 内容の型 | 解説の組み立て |
 | --- | --- |
-| 原理 `principle` | 結論・理由・結論を左右する条件 |
-| 規定 `rule` | 決め手・問題ごとの考え方と計算・誤答の理由・覚え方。旧形式は規定・適用範囲・数値と例外 |
-| 識別 `identification` | 定義・識別条件・混同注意 |
+| 原理 `principle` | 結論を先に示し、なぜそうなるかを説明する。比較するときは固定する条件と変える量を分ける。 |
+| 規定 `rule` | 適用する規定とその条件を示し、数値の読み方や計算、例外を説明する。 |
+| 識別 `identification` | 用語の意味と見分ける場所や順番を示し、混同しやすい相手と比べる。 |
 
-規定の新しい解説は [作問スキルの記入例と照合手順](../.agents/skills/architect-questions/references/explanations.md) に沿って `display_content.lesson` を加える。`heading`、`mistake`、`takeaway` を記載し、必要な場合に比較表、模式図または操作例、補足、関連問題を付ける。参照画像は解説内の折りたたみを開いてから取得する。操作例の入力値と判定はそのカード内の試算として扱い、採点・保存・コピー用の解答には使わない。
+どの型でも、新しい解説には「答えの決め手」「問題ごとの小見出しと本文」「間違えやすい点」「覚え方」を置く。 [作問スキルの記入例と照合手順](../.agents/skills/architect-questions/references/explanations.md) に沿って `display_content.lesson` を加える。`heading`、`mistake`、`takeaway` を記載し、必要な場合に比較表、模式図または操作例、補足、関連問題を付ける。参照画像は解説内の折りたたみを開いてから取得する。操作例の入力値と判定はそのカード内の試算として扱い、採点・保存・コピー用の解答には使わない。
 
 既存の鉄骨の解説を改訂する場合は、`manifest.yaml` の設問監査と `exam-coverage.yaml` の該当カードの監査をやり直す。同一の判断を問う表現改善なら、`review-revisions.yaml` で改訂後の内容に対して改訂前の公開学習版を対応させる。問題一覧のI・J列以外に意図しない変更がなく、`review-items.json` に差分がないことを確かめる。
 
@@ -47,7 +47,8 @@
 | `question` | 設問を `prompt`、選択肢を `choices.A` と `choices.B`、正解の記号を `correct` に記載する。 |
 | `tier` | 骨格が `1`、標準が `2`、発展が `3`。骨格から使用する最高の層まで、各層に問題を置く。 |
 | `prerequisites` | 判断に必要な前提がある場合だけ、同じ章の問題の `id` を配列で指定する。RC造Q002なら `[beam-flexure-shear, beam-clear-span]` と書く。重複、未知のID、上の層への依存、自分自身を含む循環はエラー。番号の大小は問わない。 |
-| `display_content` | `rule` は `rule`、`applicability`、`numbers_exceptions`。`identification` は `definition`、`distinguishing_conditions`、`confusable_points`。どちらも二つ目は空でないリストとし、三つ目は該当がなければ空リストを使う。 |
+| `display_content` | 原理には `lesson` だけを入れ、本文には `conclusion` と `reason` を使う。規定は `rule`、空でない配列 `applicability`、配列 `numbers_exceptions`。識別は `definition` と空でない配列 `distinguishing_conditions`。規定と識別にも `lesson` を加える。 |
+| 旧形式の解説 | `lesson` がない場合も読み込める。旧形式の原理は `display_content` を省き、識別は `confusable_points` の配列を使う。識別を改訂するときは `confusable_points` を `lesson.mistake` に移す。 |
 | `sources` | 各出典に `kind`、`title`、`locator`、`supports` を記載する。複数の出典を合わせて `statement`、`explanation`、`conditions` の3つを支える。必要に応じて `url` にHTTPSの参照先を記載する。 |
 
 ビルドするとTOPにチャプターが並び、`/chapters/<チャプターID>/` に学習ページが生成される。出題・復習・途中セットはチャプター単位で使える。追加チャプターの学習キーと固定リンクには `structure.<チャプターID>.<問題のid>` を使う。公開後は両方の `id` を維持する。問題版のある章では、チャプターと問題の `id` の単語を1つのハイフンで区切る。

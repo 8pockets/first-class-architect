@@ -113,11 +113,14 @@ principles:
       B: トルシア形高力ボルト
     correct: B
   display_content:
-    definition: 締付け時にピンテールが破断するのはトルシア形高力ボルトである。六角頭のJIS形高力ボルトと区別する。トルシア形でもピンテール破断だけで共回りの有無を判定しない。
+    definition: 締付けの目安に先端のピンテールをねじ切るのは、トルシア形高力ボルトです。
     distinguishing_conditions:
-    - 建築鉄骨の高力ボルト製品形式を識別する場合
-    confusable_points:
-    - 本問では「六角頭のJIS形高力ボルト」と区別する。
+    - ナットから突き出した軸の先に、くびれを介してピンテールがあります。専用のレンチで締めると、所定のトルクに達したところでくびれが破断します。
+    lesson:
+      heading: ボルトのねじ側の先を見る
+      mistake: 六角頭のJIS形高力ボルトは、この先端をねじ切って管理する形式ではありません。ナットが六角形かどうかだけで判定しないようにします。
+      takeaway: ねじ側の先端を切り離す仕組みがトルシア形の目印。
+      related: S-K6-TORSHEAR-BOLT-PINTAIL-SECONDARY-TIGHTENING
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -132,8 +135,21 @@ principles:
       A: 一次締めのマークで別途確認する
       B: 破断をもって確認を省略できる
     correct: A
-  conclusion: 適切な施工条件でのピンテール破断は、所定の締付けトルクに達した目安となる。ただし、締付け後は破断だけでなくマークによる共回り・軸回り、ナット回転量、ボルト余長も確認する。
-  reason: 所定の締付けで破断溝が切れる仕組みだが、破断の確認だけでは共回りなどを判別できないため。
+  conclusion: ピンテールが全部切れていても、共回りの有無は一次締め後に付けたマークで確かめます。
+  reason: 一次締め後にボルト、ナット、座金、部材にまたがる線を引きます。本締め後に線の位置を比べると、ナットと一緒に回ってはいけない部分まで動いていないかが分かります。
+  display_content:
+    lesson:
+      heading: 切れた先端と残った線を見比べる
+      mistake: ピンテールの破断が示すのは締付け時のトルクです。途中でどの部品が回転したかまでは、切れた先端から読み取れません。
+      takeaway: 破断で締付け、マークで回転を確認する。
+      table:
+      - - 確認するもの
+        - 見る箇所
+      - - 所定の締付けトルク
+        - ピンテールの破断
+      - - 共回りの有無
+        - 一次締め後のマーク
+      related: S-K6-HIGH-STRENGTH-BOLT-PRODUCT-TYPES
   conditions:
   - トルシア形高力ボルト
   - 適切な施工条件で本締めした後の確認

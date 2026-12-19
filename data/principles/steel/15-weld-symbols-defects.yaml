@@ -8,11 +8,15 @@ principles:
   order: 1
   type: identification
   display_content:
-    definition: ブローホールは、溶着金属中にガスが残ってできる内部の空洞である。
+    definition: ガスの空洞が溶接金属の内部に閉じているので、ブローホールです。
     distinguishing_conditions:
-    - 空洞が溶接金属内部に閉じている場合
-    confusable_points:
-    - ガスによる空洞が内部に閉じていればブローホール、表面へ開口していればピット。識別点は空洞の開口位置である。
+    - 金属が溶けている間にガスが外へ逃げ切れず、気泡を囲んだまま固まると、外から見えない空洞が残ります。
+    lesson:
+      heading: 空洞から外へ抜けられるか
+      mistake: ピットもガスによってできますが、表面に開口しています。内部で閉じた穴か、表面から穴が見えるかで区別します。
+      takeaway: 気泡の原因が同じなら、穴の出口を探す。
+      diagram: pores
+      related: S-K6-WELD-DEFECT-PIT
   principle: ブローホールの識別
   question:
     prompt: 溶着金属中にガスが残り、空洞が溶接金属内部に閉じている欠陥の名称として正しい結論はどちらか。
@@ -52,11 +56,15 @@ principles:
       B: 母材に融合せず表面で重なる欠陥
     correct: B
   display_content:
-    definition: オーバーラップは、溶接金属の端部が母材に融合しないまま表面へ重なった欠陥である。母材側に溝が残るアンダーカットと区別する。
+    definition: 溶接金属が母材の上にかぶさり、その下で溶け合っていない状態がオーバーラップです。
     distinguishing_conditions:
-    - 溶接部表面の欠陥を識別する場合
-    confusable_points:
-    - 本問では「母材表面が溝状にえぐれる欠陥」と区別する。
+    - 溶けた金属の先端が鋼板の表面に流れ出し、重なっただけで固まっています。外から盛り上がって見えても、下に力を伝えられない境界が残ります。
+    lesson:
+      heading: 溶接の縁を横から見る
+      mistake: 母材側が溝のようにえぐれているのはアンダーカットです。かぶさって余ったように見えるか、削れて不足して見えるかを比べます。
+      takeaway: 重なったまま融合していないのがオーバーラップ。
+      diagram: toe
+      related: S-K6-WELD-DEFECT-UNDERCUT
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -65,11 +73,15 @@ principles:
   order: 3
   type: identification
   display_content:
-    definition: ピットは、ブローホールと同じ現象が表面に開口した表面欠陥である。
+    definition: ガスの空洞が溶接部の表面に開いている欠陥はピットです。
     distinguishing_conditions:
-    - ガスによる空洞が溶接部表面に開口している場合
-    confusable_points:
-    - ピットはガスによる空洞が表面へ開口したもの。内部に閉じたブローホールと、表面に開いているかどうかで見分ける。
+    - 溶けた金属からガスが抜ける途中で表面が固まると、小さな穴が口を開けた形で残ります。外観を調べるときにも見つけられる欠陥です。
+    lesson:
+      heading: 表面から見える穴の形を確認する
+      mistake: ブローホールは内部に閉じた空洞です。表面に開口しているかが、二つを区別する決め手になります。
+      takeaway: 表面に点状の穴が開けばピット。
+      diagram: pores
+      related: S-K6-WELD-DEFECT-UNDERCUT
   principle: ピットの識別
   question:
     prompt: ガスによる空洞が溶接部表面に開口している欠陥の名称として、正しい結論はどちらか。
@@ -92,11 +104,14 @@ principles:
   order: 4
   type: identification
   display_content:
-    definition: スラグ巻込みは、非金属物質のスラグが溶接金属内部に残る内部欠陥である。
+    definition: 金属の中に取り残されたものがスラグなので、スラグ巻込みです。
     distinguishing_conditions:
-    - 溶接金属内部にスラグが残る場合
-    confusable_points:
-    - 「ブローホール」とは区別する。
+    - 溶接中にできる非金属の物質がスラグです。溶けた金属の表面に浮き上がれず、そのまま金属に包まれて固まると、内部に異物が残ります。
+    lesson:
+      heading: 空洞なのか、異物なのか
+      mistake: ブローホールも内部にできますが、中に残るのはガスによる空洞です。内部という場所だけで決めず、何が残ったかを読み取ります。
+      takeaway: 非金属の異物なら巻込み、気泡ならブローホール。
+      related: S-K6-WELD-DEFECT-BLOWHOLE
   principle: スラグ巻込みの識別
   question:
     prompt: 非金属物質のスラグが浮上せず溶接金属内部に残る欠陥の名称として、正しい結論はどちらか。
@@ -118,11 +133,15 @@ principles:
   order: 5
   type: identification
   display_content:
-    definition: アンダーカットは、母材側に溶接金属が満たされず溝として残る表面欠陥である。
+    definition: 母材側に沿って、溶接金属で埋まらなかった溝が残るのがアンダーカットです。
     distinguishing_conditions:
-    - 溶接部表面の母材側に溝が残る場合
-    confusable_points:
-    - 「ピット」とは区別する。
+    - 溶接の熱で母材の表面が溶けた後、そこが十分に埋まらずに固まると、溶接と母材の境目に細いくぼみが続きます。断面が急に変わるので力が集中しやすい場所です。
+    lesson:
+      heading: 溶接の端に沿ってたどる
+      mistake: ピットはガスによる点状の穴が表面に開いたものです。表面にあるという点は同じでも、穴と溝では成り立ちが異なります。
+      takeaway: 止端の溝はアンダーカット、ガスの穴はピット。
+      diagram: toe
+      related: S-K6-WELD-DEFECT-PIT
   principle: アンダーカットの識別
   question:
     prompt: 母材側に溶接金属が満たされず、溶接部表面に溝が残る欠陥の名称として正しい結論はどちらか。
@@ -144,11 +163,15 @@ principles:
   order: 6
   type: identification
   display_content:
-    definition: スカラップは溶接線の交差を避けるための扇状切欠きで、切欠きのないノンスカラップ工法を用いる場合もある。
+    definition: 溶接線が交わるのを避けるため、板の端に設ける扇形の切欠きがスカラップです。
     distinguishing_conditions:
-    - 複数の溶接線が交差する部材接合部
-    confusable_points:
-    - 「ノンスカラップ」とは区別する。
+    - H形鋼のウェブがフランジと出会う隅を切り欠くと、ウェブに遮られずにフランジを溶接できます。溶接線同士をそのまま交差させずに済みます。
+    lesson:
+      heading: 梁端で溶接線の通り道を探す
+      mistake: ノンスカラップは、この切欠きを設けない納まりです。切欠きの有無と、溶接をするかどうかを混同しないようにします。
+      takeaway: ウェブの端に弧を描く切欠きがあればスカラップ。
+      diagram: scallop
+      related: S-K6-THROUGH-DIAPHRAGM-THICKNESS-MISMATCH-PREVENTION
   principle: スカラップとノンスカラップ
   question:
     prompt: 複数の溶接線の交差を避けるために設ける扇状切欠きの名称として、正しい結論はどちらか。
@@ -197,12 +220,14 @@ principles:
       B: 基本記号を基準線の上側に描く
     correct: A
   display_content:
-    definition: 溶接箇所が矢印側・手前側なら基本記号を基準線の下側に、反対側・向こう側なら上側に描く。
+    definition: 矢印が指す側を溶接するときは、基本記号を基準線の下側に描きます。
     distinguishing_conditions:
-    - 溶接記号の施工側を読み取る場合
-    - JIS溶接記号の基線と矢の側を読む場合
-    confusable_points:
-    - 本問では「基本記号を基準線の上側に描く」と区別する。
+    - まず引出線の矢印が示す継手を見つけます。次に水平の基準線を見て、溶接の種類を示す記号が上下どちらに付いているかを読みます。
+    lesson:
+      heading: 基準線から記号までの位置を読む
+      mistake: 基準線の上側に記号がある場合は、矢印が指す側の反対側に施工します。矢印自体が上向きか下向きかで判断しません。
+      takeaway: 基準線の下は矢の側、上は反対側。
+      diagram: symbol
   verification:
     statement_source: verified
     explanation_completeness: complete

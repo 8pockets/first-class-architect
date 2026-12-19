@@ -113,12 +113,16 @@ principles:
       B: 最も盛り上がった表面までをのど厚とする
     correct: A
   display_content:
-    definition: すみ肉溶接では、母材面に沿った長さが脚長、断面内に収まる基準三角形の脚がサイズで、有効のど厚はルートから有効断面の表面までの最短距離である。
+    definition: 表面に膨らんだ余盛を除き、基準となる三角形の斜辺までの最短距離を有効のど厚に使います。
     distinguishing_conditions:
-    - 脚長が等しく、基準三角形の底角が45度のすみ肉溶接
-    - 余盛を有効のど厚へそのまま加えない
-    confusable_points:
-    - 本問では「最も盛り上がった表面までをのど厚とする」と区別する。
+    - 等脚45度なら、板に沿う二辺が等しい直角三角形を考えます。二枚の板が出会う根元から、斜辺に直角に引いた線が有効のど厚です。
+    - 例えばサイズ6mmなら、設計上の係数0.7を使って6mm×0.7＝4.2mmです。
+    lesson:
+      heading: 直角の頂点から垂線を下ろす
+      mistake: 表面の最も高い点まで測ると、余盛まで耐力に含め、力を伝える断面を大きく見積もってしまいます。
+      takeaway: 盛り上がりを取り除いた三角形に垂線を引く。
+      diagram: fillet
+      related: S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -146,12 +150,15 @@ principles:
       B: すみ肉溶接
     correct: B
   display_content:
-    definition: すみ肉溶接は母材の隅角部に溶着金属を置いて接合する溶接で、繰返し応力を伝える部分にも適用できる。疲労検討の要否は別に判断する。
+    definition: T字の隅を三角形の溶接金属でつないでいるので、すみ肉溶接です。
     distinguishing_conditions:
-    - 所定品質・有効断面を確保したすみ肉溶接
-    - 繰返し応力の場合は応力範囲・回数を確認
-    confusable_points:
-    - 本問では「完全溶込み溶接」と区別する。
+    - 片方の板の面と、もう一方の板の面に沿って二辺を取り、その間を斜めの面で結ぶ断面になります。三角形の二辺がそれぞれの板に接して力を渡します。
+    lesson:
+      heading: 二枚の板が作る角を探す
+      mistake: T字の継手でも、立っている板の端を加工し、全厚を溶け込ませることがあります。T字という配置だけで完全溶込みとは決められません。
+      takeaway: 板の隅を埋める三角形がすみ肉の目印。
+      diagram: joint
+      related: S-K6-WELD-BASIC-SYMBOL-SHAPES
   verification:
     statement_source: verified
     explanation_completeness: complete

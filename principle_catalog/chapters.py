@@ -103,7 +103,7 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
             keys = {"id", "type", "tier", "principle", "question", "conclusion", "reason", "conditions", "sources"}
             if "prerequisites" in item:
                 keys.add("prerequisites")
-            if item_type != "principle":
+            if item_type != "principle" or "display_content" in item:
                 keys.add("display_content")
             if question_edition:
                 keys.add("number")

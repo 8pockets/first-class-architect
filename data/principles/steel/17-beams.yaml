@@ -14,8 +14,17 @@ principles:
       A: 弾性たわみは小さくなる
       B: 弾性たわみは小さくならない
     correct: B
-  conclusion: 同一断面・同一材長ならSN400からSN490へ替えても弾性たわみは小さくならない。たわみを小さくするには断面を大きくするか材長を短くする。
-  reason: 弾性たわみはヤング係数Eと断面剛性に支配され、SN400とSN490のEは同じため。
+  conclusion: 同じ断面のままSN490に替えても、弾性範囲のたわみは小さくなりません。
+  reason: |-
+    梁の曲げにくさは、材料の伸びにくさを表すヤング係数Eと、断面の形で決まる断面二次モーメントIの積EIで決まります。
+    SN400とSN490のEは同じです。断面も同じなのでIも変わらず、同じ支え方と荷重ならたわみは同じです。
+  display_content:
+    lesson:
+      heading: たわみを決める二つの量を見る
+      mistake: 490の方が大きいのは強度です。より大きな力に耐えられることと、同じ力で生じる変形が小さいことは別です。
+      takeaway: 弾性たわみを比べるときは、EとIのどちらが変わるかを見る。
+      diagram: elastic-slope
+      related: S-K6-HIGHER-STRENGTH-STEEL-REDUCES-DEPTH-ONLY-STRENGTH-GOVERNS
   conditions:
   - 弾性範囲
   - 断面・材長・荷重条件が同じ
@@ -56,12 +65,15 @@ principles:
       B: 溝形鋼
     correct: A
   display_content:
-    definition: 梁に使う代表的な開断面形鋼にはH形鋼、溝形鋼、山形鋼がある。上下フランジと中央ウェブを持つH形と、ウェブが片側にある溝形を区別する。
+    definition: 縦板が中央にあり、上下の板が左右に張り出すのがH形鋼です。
     distinguishing_conditions:
-    - 代表的な梁断面の形状識別
-    - 使用できる断面を列挙した三種類だけに限定しない
-    confusable_points:
-    - 本問では「溝形鋼」と区別する。
+    - 縦板をウェブ、上下の板をフランジと呼びます。H形鋼の断面をウェブで左右に分けると、どちら側にもフランジが出ています。
+    lesson:
+      heading: 縦板を境に左右を見比べる
+      mistake: 溝形鋼にもウェブとフランジがあります。違いはウェブが片側に寄り、上下のフランジが同じ側にだけ出ることです。
+      takeaway: ウェブの両側に張り出せばH形、片側だけなら溝形。
+      diagram: sections
+      related: S-K6-BEAM-TYPES-ROLLED-BUILT-UP
   verification:
     statement_source: verified
     explanation_completeness: complete

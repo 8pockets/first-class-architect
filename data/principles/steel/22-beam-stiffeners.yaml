@@ -28,11 +28,15 @@ principles:
       B: 板厚差の隙間を埋める鋼板
     correct: B
   display_content:
-    definition: フィラープレートは、ボルト・高力ボルト接合で接合板厚が異なるとき、板厚をそろえるため隙間へ入れる鋼板である。
+    definition: 厚さの異なる鋼板の段差を埋めるのがフィラープレートです。
     distinguishing_conditions:
-    - 接合する鋼板の板厚が異なるボルト接合部
-    confusable_points:
-    - 本問では「部材応力を直接伝える添え板」と区別する。
+    - 板厚の違う二枚を継ぐと、添え板を渡しても薄い方にすき間が残ります。そこに厚さを合わせた鋼板を挟み、接触面をそろえます。
+    lesson:
+      heading: 薄い板と添え板の間を見る
+      mistake: 継ぎ目をまたいで部材の力を伝える板はスプライスプレートです。フィラーはその下のすき間を埋めるために入れます。
+      takeaway: 段差の中に入って厚さを補うのがフィラー。
+      diagram: filler
+      related: S-K6-SPLICE-PLATE-TRANSFERS-FORCE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -59,11 +63,15 @@ principles:
       B: 板厚差の隙間を埋める鋼板
     correct: A
   display_content:
-    definition: スプライスプレートは、H形鋼などの柱・梁をボルト接合するとき、応力を伝達するため部材に添える接合用鋼板である。
+    definition: スプライスプレートは継ぎ目をまたいで両側の部材に添え、片方の力をもう片方に渡す鋼板です。
     distinguishing_conditions:
-    - 柱・梁などのボルト継手
-    confusable_points:
-    - 本問では「板厚差の隙間を埋める鋼板」と区別する。
+    - 例えば摩擦接合では、左側の梁から接触面を介して添え板に力が入り、切れ目を越えて右側の梁に戻ります。両側にまたがって付くことが重要です。
+    lesson:
+      heading: 切れ目を越える力の経路を追う
+      mistake: 板厚差でできたすき間にだけ挟むのはフィラープレートです。どちらも板ですが、切れ目を橋渡しする役割で区別できます。
+      takeaway: 継ぎ目をまたぐ添え板がスプライスプレート。
+      diagram: filler
+      related: S-K6-FILLER-PLATE-EQUALIZES-THICKNESS
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -72,12 +80,15 @@ principles:
   order: 3
   type: identification
   display_content:
-    definition: スチフナはウェブの座屈を防ぐ補強材で、荷重点・支持点や中間部に材軸直角方向へ設ける。中間スチフナはせん断力によるウェブのせん断座屈、水平スチフナは曲げ圧縮によるウェブの局部座屈を抑える。
+    definition: ウェブの途中に立てる中間スチフナは、せん断力でウェブが斜めに波打つのを抑えます。
     distinguishing_conditions:
-    - H形鋼梁・柱のウェブ補強
-    - 荷重点・支持点・中間部・曲げ圧縮域で役割を識別
-    confusable_points:
-    - 「曲げ圧縮によるウェブの局部座屈を抑える」とは区別する。
+    - スチフナは薄い板を支える補強板です。せん断力を受けるとウェブには斜めに縮む方向ができます。途中に縦の補強板を入れると、ウェブが一度に大きくはらめる範囲が狭くなります。
+    lesson:
+      heading: 広い縦板を小さな区画に分ける
+      mistake: 曲げで圧縮される側のウェブを、梁の長さに沿って補強するのは水平スチフナです。補強板の向きと位置を見分けます。
+      takeaway: 途中の縦板でせん断、圧縮側の水平板で曲げに備える。
+      diagram: stiffener
+      related: S-K6-STEEL-BUCKLING-MODE-IDENTIFICATION
   principle: スチフナの配置と局部座屈防止の役割
   question:
     prompt: H形鋼梁・柱のウェブへ設ける中間スチフナについて、抑える座屈として正しい結論はどちらか。

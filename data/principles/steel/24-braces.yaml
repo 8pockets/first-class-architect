@@ -101,8 +101,15 @@ principles:
       A: 斜材の引張・圧縮の軸力へ変換して負担する。
       B: 斜材の曲げモーメントだけで負担する。
     correct: A
-  conclusion: ブレースは風圧力・地震力などの水平力を引張・圧縮の軸力へ変えて柱・梁の応力を低減する。
-  reason: 斜材が水平力の成分を材軸方向力として負担するため。
+  conclusion: 横からの力は、斜めのブレースを伸ばす力や縮める力に変わって伝わります。
+  reason: 柱と梁で囲んだ長方形の上辺を右へ動かすと、左下から右上への対角線は長くなり、反対の対角線は短くなります。斜材にはその長さの変化を抑える軸力が生じます。
+  display_content:
+    lesson:
+      heading: 長方形を横に押してみる
+      mistake: 曲げだけで抵抗すると考えると、両端をピンでつないだ斜材でも横揺れを抑えられる理由を説明できません。
+      takeaway: 対角線が長くなれば引張、短くなれば圧縮。
+      diagram: brace-force
+      related: S-K6-VERTICAL-HORIZONTAL-BRACE-ROLES
   conditions:
   - 鉄骨造へ斜材を設けて水平力へ抵抗する場合
   source:
@@ -115,12 +122,15 @@ principles:
   order: 103
   type: identification
   display_content:
-    definition: 鉛直ブレースは壁面の水平変形を抑え、水平ブレースは水平面の剛性を高めて水平面の変形を抑える。
+    definition: 柱と梁が作る鉛直面のブレースは、その壁面が横に傾く変形を抑えます。
     distinguishing_conditions:
-    - 鉄骨造の鉛直面または水平面へ斜材を設ける場合
-    - 鉛直ブレースと水平ブレースを区別する場合
-    confusable_points:
-    - 「水平面の変形を抑える」とは区別する。
+    - 鉛直なのはブレースを入れる面です。建物を正面から見ると、壁の四隅を結ぶ長方形が水平力で平行四辺形になろうとします。その変形を対角線上の斜材が抑えます。
+    lesson:
+      heading: 「鉛直」は何の向き？
+      mistake: 床や屋根を上から見たときの形の崩れを抑えるのは水平ブレースです。力が水平方向だから水平ブレースと決めると逆になります。
+      takeaway: 壁の中は鉛直ブレース、床や屋根の面内は水平ブレース。
+      diagram: brace-force
+      related: S-K6-FLOOR-HORIZONTAL-TRUSS-SECONDARY-BEAM-AXIAL-FORCE
   principle: 鉛直ブレースと水平ブレースの配置面別役割
   question:
     prompt: 鉄骨造の鉛直面に設ける鉛直ブレースについて、主に抑える変形として正しい結論はどちらか。
@@ -161,11 +171,14 @@ principles:
       B: H形鋼
     correct: B
   display_content:
-    definition: 圧縮力も負担させる高層建築の筋かいには、H形鋼を用いる例がある。細い鉄筋バーは圧縮時に座屈しやすく、主に引張力を負担させる場合に使う。
+    definition: 引張も圧縮も負担させる筋かいには、細い鉄筋バーより座屈しにくいH形鋼を選びます。
     distinguishing_conditions:
-    - 建物の高さだけで断面が決まるわけではなく、筋かいに負担させる力を考慮する
-    confusable_points:
-    - 一般的な建築物には鋼管や山形鋼、軽微な建築物には鉄筋バーを用いる例もある。
+    - 細い棒は引っ張ると力を伝えられますが、押すと横にたわんでしまいます。H形鋼は断面の外側にも鋼材が広がるため、適切な断面を選べば圧縮にも抵抗させられます。
+    lesson:
+      heading: 押されたときの姿を考える
+      mistake: 鉄筋バーがよく引張力を負担できても、圧縮になった瞬間の安定性までは保証しません。H形鋼でも弱い方向の座屈を確認します。
+      takeaway: 力の向きが逆になるなら、押す側でも働ける断面を選ぶ。
+      related: S-K6-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING
   verification:
     statement_source: verified
     explanation_completeness: complete
