@@ -46,7 +46,6 @@
     if (!button || !card.dataset.studyId) return;
     const selected = favorites.get(card.dataset.studyId) === true;
     button.hidden = false;
-    button.textContent = selected ? "★" : "☆";
     button.setAttribute("aria-pressed", String(selected));
     button.setAttribute("title", selected ? "お気に入りを解除" : "お気に入りに追加");
   };
@@ -122,6 +121,7 @@
     }
     for (const choice of choicesByCard.get(card) ?? []) {
       choice.disabled = skipped;
+      choice.dataset.solution = String(skipped && choice.dataset.answerChoice === card.dataset.correctChoice);
       choice.dataset.answerFeedback = !selected || skipped ? ""
         : choice.dataset.answerChoice === card.dataset.correctChoice ? "correct"
         : choice.dataset.answerChoice === selected ? "incorrect" : "";
@@ -149,6 +149,7 @@
             ...(summary.review || summary.recovered || summary.awaitingFirst ? [state] : [])]
           : summary.latest?.correct === null ? ["分からない", ...(summary.review ? [state] : [])] : [state];
         result.textContent = labels.join(" · ");
+        result.dataset.grade = !answer ? "" : answer.correct === null ? "unknown" : answer.correct ? "correct" : "incorrect";
         result.dataset.reviewState = summary.priority ? "priority" : summary.review ? "review" : "none";
       }
       const latest = summary.latest;
@@ -368,9 +369,8 @@
       const label = answersOpen
         ? "表示中の答えをすべて閉じる"
         : "表示中の答えをすべて開く";
-      button.textContent = button.id === "study-toggle-answers"
-        ? (answersOpen ? "答えを閉じる" : "答えを開く") : label;
-      if (button.id === "study-toggle-answers") button.setAttribute("aria-label", label);
+      button.textContent = answersOpen ? "答えを閉じる" : "答えを開く";
+      button.setAttribute("aria-label", label);
       button.setAttribute("aria-pressed", String(answersOpen));
     }
   };
@@ -398,10 +398,17 @@
   const openAnswerForChoice = (card, selected) => {
     const disclosure = card?.querySelector("[data-answer-disclosure]");
     if (!disclosure) return;
+    // Completing a set may insert the results above the active card. Keep
+    // this card at the same spot, including on browsers without anchoring.
+    const top = card.getBoundingClientRect?.().top;
     const recorded = recordChoice(card, selected);
     if (!recorded && selected === historyAPI?.UNKNOWN_CHOICE) return;
     setAnswerOpen(disclosure, true);
     syncBulkAnswerButton();
+    if (top != null && !card.hidden) {
+      const shift = card.getBoundingClientRect().top - top;
+      if (Math.abs(shift) > 0.5) window.scrollBy({ top: shift, behavior: "instant" });
+    }
   };
 
   const syncBulkAnswerButton = () => {
@@ -786,6 +793,16 @@
       const card = choice.closest(".principle-card");
       if (!choicesByCard.has(card)) choicesByCard.set(card, []);
       choicesByCard.get(card).push(choice);
+      // Keep comparable phrases together without altering the copied wording.
+      const text = choice.querySelector(".choice-text");
+      if (text?.textContent.includes("、")) {
+        text.replaceChildren(...text.textContent.split(/(?<=、)/u).map(phrase => {
+          const span = document.createElement("span");
+          span.className = "choice-phrase";
+          span.textContent = phrase;
+          return span;
+        }));
+      }
       choice.addEventListener("click", () => openAnswerForChoice(card, choice.dataset.answerChoice));
     }
     for (const disclosure of scope.querySelectorAll("[data-answer-disclosure]")) {

@@ -45,7 +45,8 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
                 assert content.count("2択問題は台帳の内容から作成した自作です。") == 1
                 assert f'<a class="chapter-back" href="{home}" aria-label="ホームに戻る"' in content
                 assert 'data-icon="home"' in content
-                assert f'<a class="chapter-menu-link" href="{home}">ホームに戻る</a>' in content
+                assert f'<a class="chapter-menu-link" href="{home}"><svg' in content
+                assert '</svg>ホームに戻る</a>' in content
     assert html.count("追加資料：") == 6
     assert "data-practice-choice" not in html
     assert (worker / "404.html").read_text() == top
@@ -61,7 +62,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
         ".principle-catalog-output", "assets/answer-history.js", "assets/catalog.js",
         "assets/study-session.js", "assets/study-navigation.js", "assets/study-ui.js",
         "assets/practice-ui.js", "assets/research.js",
-        "assets/styles.css", "assets/og.png",
+        "assets/heroui.css", "assets/styles.css", "assets/figure-viewer.js", "assets/og.png",
         "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png",
         "history-transfer/index.html", "assets/history-transfer.js", "assets/history-transfer-ui.js",
         "assets/explanation-images.js", "assets/explanation-images.css",

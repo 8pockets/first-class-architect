@@ -51,7 +51,7 @@ async (page) => {
   }
   async function login(p) {
     await p.getByRole("button", { name: "モックでログイン" }).click();
-    await p.getByRole("button", { name: "ログアウト", exact: true }).waitFor();
+    await p.locator("#steel-logout:not([hidden])").waitFor({ state: "attached" });
     check(await p.locator("#steel-account-status").textContent() === "", "Login left a redundant status label");
   }
   function activeCard(p, index) {
@@ -188,7 +188,8 @@ async (page) => {
     await pc.getByText(/^未同期 /).waitFor();
     const savedSetUrl = pc.url();
     blockLogout = true;
-    await pc.locator("#steel-logout").click();
+    await pc.locator("#study-session-menu > summary").click();
+    await pc.getByRole("button", { name: "ログアウト", exact: true }).click();
     await pc.getByText(/未同期の記録は再ログイン後に送信/).waitFor();
     check(await pc.locator("#study-resume").isHidden(), "Logged-out page displayed a private set");
     check(await pc.locator(".understanding-note textarea").first().inputValue() === "", "Private note was left in the logged-out DOM");
@@ -241,7 +242,7 @@ async (page) => {
     await pc.locator("#study-tier").selectOption("2");
     await synced(pc);
     await phone.reload();
-    await phone.locator("#steel-logout").waitFor({ timeout: 5000 });
+    await phone.locator("#steel-logout:not([hidden])").waitFor({ state: "attached", timeout: 5000 });
     check(await phone.locator("#study-tier").inputValue() === "2", "Second device didn't restore the scope");
     await phone.waitForURL(savedSetUrl);
     await waitProgress(phone, 3);
@@ -331,6 +332,12 @@ async (page) => {
     for (let index = 0; index < 10; index++) await answer(phone, index);
     await phone.locator("#study-session-progress").getByText("終了 10/10", { exact: true }).waitFor();
     check(await daily.textContent() === "今日 残り12問", "Ten reviews reduced the new-question allowance");
+    await nextSet.waitFor();
+    await phone.locator("#result-next").scrollIntoViewIfNeeded();
+    await nextSet.waitFor({ state: "hidden" });
+    check(await phone.locator("#study-toggle-answers").isVisible(), "The result has no bulk answer action");
+    await activeCard(phone, 9).scrollIntoViewIfNeeded();
+    await nextSet.waitFor();
     await phone.clock.setFixedTime(new Date(studyDate.getTime() + 1000));
     await phone.getByRole("button", { name: "次の10問へ" }).click();
     await waitProgress(phone, 0);

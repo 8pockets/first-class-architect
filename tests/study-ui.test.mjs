@@ -37,7 +37,12 @@ class Element extends EventTarget {
     nodes.forEach((node) => { node.parent = this; });
     this.children.unshift(...nodes);
   }
-  replaceChildren(...nodes) { this.children.forEach((node) => { node.parent = null; }); this.children = []; this.append(...nodes); }
+  replaceChildren(...nodes) {
+    this.children.forEach((node) => { node.parent = null; });
+    this.children = [];
+    this.append(...nodes.map(node => typeof node === "string" ? new Element("#text", { text: node }) : node));
+    this.textContent = this.children.map(node => node.textContent).join("");
+  }
   before(node) { node.remove(); const index = this.parent.children.indexOf(this); node.parent = this.parent; this.parent.children.splice(index, 0, node); }
   after(node) { node.remove(); const index = this.parent.children.indexOf(this); node.parent = this.parent; this.parent.children.splice(index + 1, 0, node); }
   replaceWith(node) { node.remove(); const index = this.parent.children.indexOf(this); node.parent = this.parent; this.parent.children.splice(index, 1, node); this.parent = null; }
@@ -87,6 +92,10 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
   const add = (tag, options, parent = document.body) => { const node = new Element(tag, options); parent.append(node); return node; };
   const ids = ["study-dashboard", "study-tier", "study-status", "study-session", "study-session-title", "study-session-progress",
     "study-session-result", "study-session-summary", "study-review-skipped", "study-open-result", "study-resume",
+    "study-day-progress", "study-set-progress", "study-done", "study-total", "catalog-heading", "result-next",
+    "result-back", "result-title", "study-end-action", "subtopic-filter", "applied-filters", "filter-summary", "to-results", "change-filters",
+    "result-heading", "result-answered", "result-total", "result-right", "result-wrong", "result-unknown",
+    "result-pending", "result-unfinished",
     "study-plan", "study-goal", "study-remaining", "study-mix", "study-session-mix", "study-session-daily", "study-next-set",
     "catalog-controls", "study-return", "study-finish", "study-toggle-answers", "study-metrics",
     "study-weakness", "study-map-content", "study-start", "study-pause", "catalog-search", "progress-filter",
@@ -751,6 +760,28 @@ test("returning to the catalogue restores its original filter, card locations, a
   assert.equal(app.document.querySelectorAll(".study-set-position").length, 0);
   app.$("reset-filters").click();
   assert.deepEqual(app.shown(), app.cards.map((card) => card.dataset.studyId));
+});
+
+test("the end action reports three outcomes, allows a review and returns to the same set", () => {
+  const app = boot({ count: 12 });
+  app.$("study-start").click();
+  app.answer(0, "A");
+  app.answer(1, "B");
+  app.answer(2, "unknown");
+  assert.equal(app.$("study-set-progress").value, 3);
+  assert.equal(app.$("study-set-progress").max, 10);
+  app.$("study-end-action").click();
+  for (const [key, value] of Object.entries({ right: 1, wrong: 1, unknown: 1, answered: 2, total: 10 })) {
+    assert.equal(Number(app.$("result-" + key).textContent), value);
+  }
+  assert.equal(app.$("result-unfinished").hidden, false);
+  app.$("study-review-skipped").click();
+  assert.deepEqual(app.shown(), ["steel.item-2"]);
+  app.$("study-review-skipped").click();
+  assert.equal(app.shown().length, 10);
+  app.$("result-back").click();
+  assert.equal(app.shown().length, 12);
+  assert.equal(app.$("study-day-progress").value, 3);
 });
 
 test("answers after explicit finish update history without reopening the finished set", () => {

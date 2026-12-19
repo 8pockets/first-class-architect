@@ -96,7 +96,7 @@ async function render() {
       catalog.showCards([], { preserveAnswers: true });
       catalog.root.hidden = actions.hidden = true;
       empty.hidden = false;
-      empty.textContent = (chapter ? "このチャプターの" : "") + "お気に入りはまだありません。問題の☆を押すと、ここに追加されます。";
+      $("empty-favorites-title").textContent = (chapter ? "このチャプターの" : "") + "お気に入りはまだありません。";
       return;
     }
     if (visible.length === ids.length && ids.every((id, i) => id === visible[i])) return;

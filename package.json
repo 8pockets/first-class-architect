@@ -12,12 +12,14 @@
     "test:pwa": "node --experimental-strip-types --test tests/browser-pwa.acceptance.js",
     "dev:mock": "node --experimental-strip-types worker/test/mock-preview.mjs",
     "google:owner-sub": "node --experimental-strip-types scripts/google-owner-sub.mjs",
-    "sheets:plan": "node --experimental-strip-types scripts/init-sheets.mjs"
+    "sheets:plan": "node --experimental-strip-types scripts/init-sheets.mjs",
+    "ui:styles": "node scripts/vendor-heroui.mjs"
   },
   "dependencies": {
     "jose": "6.2.18"
   },
   "devDependencies": {
+    "@heroui/styles": "3.2.9",
     "miniflare": "5.20261127.0-beta",
     "playwright": "1.62.1",
     "typescript": "6.0.3",

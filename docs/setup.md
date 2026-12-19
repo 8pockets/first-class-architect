@@ -32,6 +32,12 @@ uv run --locked python -m principle_catalog build --output tmp/pages-root/first-
 uv run --locked python -m http.server 8766 --bind 127.0.0.1 --directory tmp/pages-root
 ```
 
+### 学習画面のスタイル
+
+Workers版とPages版は同じHTMLとCSSを使う。`@heroui/styles` のライトテーマとボタン、カード、チップのスタイルを `principle_catalog/static/heroui.css` に収録し、問題文の組版や学習画面の配置は `styles.css` で調整する。配信時は自サイトから読み込み、Python単独でもビルドできる。
+
+HeroUIのバージョンを更新するときは、`npm ci` の後に `npm run ui:styles` でCSSを再生成する。抽出箇所が変わった場合は `scripts/vendor-heroui.mjs` を確認する。サイトを再ビルドし、`npm run test:pwa` で選択肢の幅、小項目の絞り込み、図の拡大と解説を開いたときの位置を確認する。
+
 ### 復習と分析のモック検証
 
 新しいモックで [苦手な問題の受け入れ試験](../tests/browser-review.acceptance.js) を実行する。RC造の合成履歴を使い、小項目からの絞り込み、正解直後の改善中表示、TOPの集計を確認できる。Workerの `npm run test:worker` はモック上の分析タブへの書き込みと、同名タブがある場合の保護も確認する。

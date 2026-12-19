@@ -1,0 +1,123 @@
+(() => {
+  "use strict";
+
+  // A single native dialog keeps focus and dismissal independent of quiz actions.
+  const modal = document.createElement("dialog");
+  modal.className = "image-viewer";
+  modal.setAttribute("aria-labelledby", "image-title");
+  modal.innerHTML = `
+    <header><strong id="image-title"></strong>
+      <button type="button" aria-label="閉じる" autofocus>×</button></header>
+    <div class="image-stage"><div class="image-picture"></div></div>
+    <footer>
+      <button type="button" aria-label="縮小">−</button>
+      <button type="button" aria-label="全体を表示">100%</button>
+      <button type="button" aria-label="拡大">＋</button>
+    </footer>`;
+  document.body.append(modal);
+  const stage = modal.querySelector(".image-stage");
+  const picture = stage.querySelector(".image-picture");
+  const [close, minus, reset, plus] = modal.querySelectorAll("button");
+  const pointers = new Map();
+  let scale = 1, x = 0, y = 0;
+  const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+  function paint() {
+    x = clamp(x, Math.max(0, (picture.offsetWidth * scale - stage.clientWidth) / 2));
+    y = clamp(y, Math.max(0, (picture.offsetHeight * scale - stage.clientHeight) / 2));
+    picture.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    reset.textContent = Math.round(scale * 100) + "%";
+    minus.disabled = scale <= 1;
+    plus.disabled = scale >= 6;
+    stage.style.cursor = scale > 1 ? "grab" : "zoom-in";
+  }
+  function zoom(target, focusX = 0, focusY = 0) {
+    const next = Math.max(1, Math.min(6, target));
+    x = focusX - (focusX - x) * (next / scale);
+    y = focusY - (focusY - y) * (next / scale);
+    scale = next;
+    paint();
+  }
+  function fit() {
+    if (!modal.open) return;
+    const img = picture.firstElementChild;
+    const size = img.viewBox?.baseVal;
+    const width = size?.width || img.naturalWidth;
+    const height = size?.height || img.naturalHeight;
+    if (!width || !height) return;
+    picture.style.width = Math.min(stage.clientWidth, stage.clientHeight * width / height) + "px";
+    paint();
+  }
+  function view(img, title) {
+    modal.querySelector("strong").textContent = title;
+    const copy = img.cloneNode(true);
+    if (copy instanceof HTMLImageElement) {
+      copy.loading = "eager";
+      copy.onload = fit;
+    } else if (copy.hasAttribute("aria-labelledby")) {
+      // Supplemental diagrams use a named title in the original card.
+      copy.querySelector("title")?.removeAttribute("id");
+      copy.removeAttribute("aria-labelledby");
+      copy.setAttribute("aria-label", diagramLabel(img));
+    }
+    picture.replaceChildren(copy);
+    modal.showModal();
+    fit();
+    zoom(1);
+  }
+
+  document.addEventListener("architect:zoom", ({ detail }) => view(detail.img, detail.title));
+  function diagramLabel(svg) {
+    return svg.getAttribute("aria-label") || svg.querySelector("title")?.textContent || "問題の図";
+  }
+  function bindDiagrams(root) {
+    for (const svg of root.querySelectorAll(".question-figure > svg, .practice-figure > svg")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "figure-zoom";
+      button.setAttribute("aria-label", "図を拡大　" + diagramLabel(svg));
+      button.setAttribute("aria-haspopup", "dialog");
+      button.onclick = () => view(svg, svg.closest(".practice-figure") ? "追加資料の図" : "問題の図");
+      svg.replaceWith(button);
+      button.append(svg);
+    }
+  }
+  bindDiagrams(document);
+  document.addEventListener("architect:cards", event => bindDiagrams(event.detail));
+  close.onclick = () => modal.close();
+  window.addEventListener("hashchange", () => { if (modal.open) modal.close(); });
+  modal.onclose = () => {
+    pointers.clear();
+    picture.replaceChildren();
+  };
+  minus.onclick = () => zoom(scale / 1.5);
+  plus.onclick = () => zoom(scale * 1.5);
+  reset.onclick = () => zoom(1);
+  window.addEventListener("resize", fit);
+  function gesture() {
+    const [a, b = a] = pointers.values();
+    const box = stage.getBoundingClientRect();
+    return {
+      x: (a.clientX + b.clientX - box.left - box.right) / 2,
+      y: (a.clientY + b.clientY - box.top - box.bottom) / 2,
+      distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY),
+    };
+  }
+  stage.onpointerdown = event => {
+    stage.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, event);
+  };
+  stage.onpointermove = event => {
+    if (!pointers.has(event.pointerId)) return;
+    const before = gesture();
+    pointers.set(event.pointerId, event);
+    const after = gesture();
+    x += after.x - before.x;
+    y += after.y - before.y;
+    zoom(before.distance ? scale * after.distance / before.distance : scale, after.x, after.y);
+  };
+  stage.onpointerup = stage.onpointercancel = stage.onlostpointercapture = event => pointers.delete(event.pointerId);
+  stage.ondblclick = event => {
+    const box = stage.getBoundingClientRect();
+    zoom(scale > 1 ? 1 : 2, event.clientX - box.left - box.width / 2, event.clientY - box.top - box.height / 2);
+  };
+})();

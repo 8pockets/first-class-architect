@@ -179,7 +179,7 @@ def test_study_set_is_one_column_with_readable_gaps():
     css = Path("principle_catalog/static/styles.css").read_text(encoding="utf-8")
     list_rule = re.search(r"\.study-card-list\s*\{([^}]*)\}", css)
     assert list_rule is not None
-    for declaration in ("grid-template-columns: minmax(0, 1fr)", "gap: 24px", "max-width: 780px"):
+    for declaration in ("grid-template-columns: minmax(0, 1fr)", "gap: var(--gap)", "max-width: 740px"):
         assert declaration in list_rule.group(1)
     assert ".study-set-position" in css
     assert ".study-set-supplement .study-set-position" in css
@@ -262,7 +262,8 @@ def test_card_action_icons_keep_accessible_names_and_native_disclosures(page):
     for action in actions:
         assert action["attrs"].get("title")
         assert id(action) in with_icon
-        assert any(parent["attrs"].get("class") == "card-disclosures" for parent in action["parents"])
+        row = "answer-feedback" if "data-answer-retry" in action["attrs"] else "card-disclosures"
+        assert any(parent["attrs"].get("class") == row for parent in action["parents"])
         if action["tag"] == "summary":
             assert action["parents"][-1]["tag"] == "details"
             assert id(action) in with_name

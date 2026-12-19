@@ -132,7 +132,9 @@ const store = createSteelStore({
     login.hidden = connected;
     logout.hidden = !connected;
     showStartupError();
-    retry.hidden = !connected || reason !== "error" && !pending;
+    // The normal write queue flushes automatically. Keep the retry notice
+    // out of the answer area until a sync fails or the device goes offline.
+    retry.hidden = !connected || (reason !== "error" && (!pending || navigator.onLine));
     syncStatus.textContent = !connected ? "" : pending ? `未同期 ${pending}件` :
       reason === "error" || !navigator.onLine ? "Sheetsに未接続" : "Sheetsと同期済み";
     showConflictOptions(conflicts);
