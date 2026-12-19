@@ -697,6 +697,7 @@ figcaption { font-size: .75rem; color: var(--ink-soft); }
 }
 [data-understanding-note] { order: 1; }
 .understanding-note label { font-weight: 550; }
+.understanding-note textarea { overflow-y: hidden; }
 .understanding-note textarea, .prompt-copy-fallback textarea {
   display: block;
   width: 100%;
