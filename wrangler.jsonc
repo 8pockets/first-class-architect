@@ -1,7 +1,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "architect-study-local",
-  "main": "worker/src/index.ts",
+  "main": "worker/src/entry.ts",
+  "exports": {
+    "JournalLock": { "type": "durable-object", "storage": "sqlite" }
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "JOURNAL_LOCK", "class_name": "JournalLock" }]
+  },
   "compatibility_date": "2026-11-29",
   "workers_dev": false,
   "preview_urls": false,
@@ -16,6 +22,9 @@
   "env": {
     "production": {
       "name": "architect-study",
+      "durable_objects": {
+        "bindings": [{ "name": "JOURNAL_LOCK", "class_name": "JournalLock" }]
+      },
       "workers_dev": true,
       "preview_urls": false
     }

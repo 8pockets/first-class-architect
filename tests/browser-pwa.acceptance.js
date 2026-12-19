@@ -162,6 +162,46 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     }
   });
 
+  it("sends a shared pending edit only once when two tabs sync together", async t => {
+    const { context, page, login, synced } = await open(t);
+    await page.goto("/chapters/rc/");
+    await login.click();
+    await synced();
+    const other = await context.newPage();
+    await other.goto("/");
+    const otherStatus = other.locator("#steel-sync-status").getByText("Sheetsと同期済み", { exact: true });
+    await otherStatus.waitFor({ state: "attached" });
+
+    // Hold the first POST until both tabs have tried to flush the same localStorage queue.
+    const release = Promise.withResolvers();
+    const posts = [];
+    await context.route("**/api/v1/steel/sync", async route => {
+      posts.push(route.request().postDataJSON().operations.map(op => op.id));
+      await release.promise;
+      await route.continue();
+    });
+    try {
+      await Promise.all([
+        context.waitForEvent("request", req => new URL(req.url()).pathname === "/api/v1/steel/sync"),
+        page.locator(".principle-card:visible [data-favorite-toggle]").first().click(),
+      ]);
+      await Promise.all([page, other].map(tab => tab.evaluate(() => window.dispatchEvent(new Event("focus")))));
+      await page.waitForFunction(async () =>
+        (await navigator.locks.query()).pending.some(lock => lock.name.startsWith("architect-steel-sync:")));
+    } finally {
+      release.resolve();
+    }
+    await page.waitForFunction(async () => {
+      const { held, pending } = await navigator.locks.query();
+      return ![...held, ...pending].some(lock => lock.name.startsWith("architect-steel-sync:"));
+    });
+    await synced();
+    await otherStatus.waitFor({ state: "attached" });
+    await other.waitForFunction(() => window.ArchitectSteel.favoriteDates.size === 1);
+    assert.deepEqual(posts, [[google.steel[1][1]]]);
+    assert.equal(google.steel.filter(row => row[2] === "favorite").length, 1);
+  });
+
   it("fits wrapped understanding notes on input, opening favorites and rotating the phone", async t => {
     const { page, login, synced } = await open(t);
     await page.goto("/chapters/rc/");

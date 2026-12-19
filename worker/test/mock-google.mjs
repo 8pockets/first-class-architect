@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { exportJWK, exportPKCS8, generateKeyPair, jwtVerify, SignJWT } from "jose";
 import { catalogRows, learningRows } from "./fixture.mjs";
 import { STEEL_HEADERS, japaneseSheetTitle } from "../src/sheet-schema.ts";
+import { createJournalQueue } from "../src/steel.ts";
 
 const clientId = "fixture.apps.googleusercontent.com";
 const member = "123456789012345678901";
@@ -26,7 +27,12 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
   const scopes = new Map();
   const readScope = "https://www.googleapis.com/auth/spreadsheets.readonly";
   const writeScope = "https://www.googleapis.com/auth/spreadsheets";
+  const locks = new Map();
   const env = {
+    JOURNAL_LOCK: { getByName(owner) {
+      if (!locks.has(owner)) locks.set(owner, { run: createJournalQueue() });
+      return locks.get(owner);
+    } },
     GOOGLE_OAUTH_CLIENT_ID: clientId,
     ALLOWED_GOOGLE_SUB: member,
     SESSION_SIGNING_KEY: "a1".repeat(32),

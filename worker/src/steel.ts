@@ -20,8 +20,19 @@ function rowFor(owner: string, record: Operation) {
     record.key, record.value ?? "", record.value === null, record.at, JSON.stringify(record.parents)];
 }
 
+// Instantiated once per owner's Durable Object. Network awaits in one write
+// must not let the next writer read the old sheet before the append lands.
+export function createJournalQueue() {
+  let tail = Promise.resolve();
+  return (write: () => Promise<void>) => {
+    const current = tail.then(() => write());
+    tail = current.catch(() => {});
+    return current;
+  };
+}
+
 export function createSteelService(sheets: SheetsClient) {
-  return async function steel(endpoint: string, request: Request, env: Env, owner: string) {
+  async function journal(env: Env, owner: string, batch?: Operation[]) {
     const account = env.GOOGLE_SERVICE_ACCOUNT_JSON;
     const sheet = env.LEARNING_SPREADSHEET_ID;
     if (!account || !sheet) throw new SheetsError(503);
@@ -56,15 +67,11 @@ export function createSteelService(sheets: SheetsClient) {
       } catch { throw new SheetsError(502); }
     }
 
-    if (endpoint === "/steel/state") return { operations: [...operations.values()] };
-    const body = await readRequestBody(request);
-    if (!body || typeof body !== "object" || !("operations" in body) || !Array.isArray(body.operations) ||
-        body.operations.length === 0 || body.operations.length > 40) throw new InputError("Invalid steel journal batch");
+    if (!batch) return { operations: [...operations.values()] };
 
     const added: Operation[] = [];
     const acknowledged: string[] = [];
-    for (const raw of body.operations) {
-      const record = parseOperation(raw);
+    for (const record of batch) {
       const existing = operations.get(record.id);
       if (existing) {
         if (JSON.stringify(existing) !== JSON.stringify(record)) throw new InputError("Journal ID reused");
@@ -89,5 +96,23 @@ export function createSteelService(sheets: SheetsClient) {
     }
     if (added.length) await sheets.write(account, sheet, TAB, "A:O", added.map((record) => rowFor(owner, record)), "append");
     return { acknowledged, operations: [...operations.values()] };
+  }
+
+  return async function steel(endpoint: string, request: Request, env: Env, owner: string) {
+    if (endpoint === "/steel/state") return journal(env, owner);
+    const body = await readRequestBody(request);
+    if (!body || typeof body !== "object" || !("operations" in body) || !Array.isArray(body.operations) ||
+        body.operations.length === 0 || body.operations.length > 40) throw new InputError("Invalid steel journal batch");
+    const batch = body.operations.map(parseOperation);
+
+    // Keep the full history and typed validation/Sheets errors in this Worker.
+    // Only the completion of the read/check/append crosses the RPC boundary.
+    let result: ReturnType<typeof journal> | undefined;
+    await env.JOURNAL_LOCK.getByName(owner).run(async () => {
+      result = journal(env, owner, batch);
+      await result.catch(() => {});
+    });
+    if (!result) throw new SheetsError(503);
+    return result;
   };
 }

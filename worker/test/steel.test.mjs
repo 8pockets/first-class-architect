@@ -110,6 +110,29 @@ test("Japan study day crosses midnight regardless of host timezone", () => {
   assert.equal(jstDay(new Date(at)), "2026-11-30");
 });
 
+test("two concurrent syncs acknowledge one shared operation and save both distinct edits", async () => {
+  const { google, sync, state } = await fixture({ japaneseTabs: ["SteelJournal"] });
+  const shared = operation("one", note, "shared");
+  const responses = await Promise.all([
+    sync([shared, operation("star", favorite, "true")]),
+    sync([shared, operation("scope", TIER_KEY, "2")]),
+  ]);
+  for (const [i, response] of responses.entries()) {
+    assert.equal(response.status, 200);
+    assert.deepEqual((await response.json()).acknowledged, ["one", i ? "scope" : "star"]);
+  }
+  assert.deepEqual(google.steel.slice(1).map(row => row[1]).sort(), ["one", "scope", "star"]);
+  assert.equal((await (await state()).json()).operations.length, 3);
+});
+
+test("a simultaneous edit cannot reuse an operation ID with a different value", async () => {
+  const { google, sync } = await fixture();
+  const results = await Promise.all(["first", "second"].map(value => sync([operation("same", note, value)])));
+  assert.deepEqual(results.map(r => r.status).sort(), [200, 400]);
+  assert.equal(google.steel.length, 2);
+  assert.equal((await sync([operation("next", note, "third", ["same"])])).status, 200);
+});
+
 test("an 8 MiB journal of long notes still loads, accepts a child and deduplicates retries", async () => {
   const { google, state, sync } = await fixture({ japaneseTabs: ["SteelJournal"] });
   const text = "字".repeat(49_000);
