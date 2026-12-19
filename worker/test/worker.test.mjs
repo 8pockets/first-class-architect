@@ -2,10 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { SignJWT } from "jose";
 import { createWorker } from "../src/index.ts";
-import { parseCatalog, publishedCatalog } from "../src/catalog.ts";
-import { CATALOG_HEADERS } from "../src/sheet-schema.ts";
-import { planTabs } from "../../scripts/init-sheets.mjs";
-import { catalogRows } from "./fixture.mjs";
+import { JOURNAL_HEADERS } from "../src/sheet-schema.ts";
+import { planJournal } from "../../scripts/init-sheets.mjs";
 import { googleMock } from "./mock-google.mjs";
 
 function send(worker, env, path, { token, method = "GET" } = {}) {
@@ -25,7 +23,7 @@ test("health, public login setting, API errors and static fallback use distinct 
     assert.equal(error.code, "not_found");
     assert.match(error.requestId, /^[\da-f-]{36}$/);
   }
-  const method = await send(worker, env, "/api/v1/catalog", { method: "POST" });
+  const method = await send(worker, env, "/api/v1/steel/state", { method: "POST" });
   assert.equal(method.status, 405);
   assert.equal(method.headers.get("Allow"), "GET");
   const health = await send(worker, env, "/api/v1/health");
@@ -53,7 +51,7 @@ test("signed Google ID tokens are checked for issuer, audience, expiration, sign
     [await google.sign({ claims: { sub: "another-google-user" } }), 403],
   ];
   for (const [credential, expected] of cases) {
-    const rejected = await send(worker, google.env, "/api/v1/catalog", { token: credential });
+    const rejected = await send(worker, google.env, "/api/v1/steel/state", { token: credential });
     assert.equal(rejected.status, expected);
     if (expected === 401) assert.equal(rejected.headers.get("WWW-Authenticate"), "Bearer");
   }
@@ -164,69 +162,60 @@ test("missing configuration and a JWKS outage fail closed", async () => {
   assert.equal(google.counters.sheets, 0);
 });
 
-test("catalog reads with a service-account assertion, refreshes 401 once, and serves published current data", async () => {
-  const google = await googleMock({ sheetStatuses: [401, 200] });
+test("retired routes return 404 before authentication and never read or write Sheets", async () => {
+  const google = await googleMock();
   const worker = createWorker(google.fetch);
   const token = await google.sign();
-  const response = await send(worker, google.env, "/api/v1/catalog", { token });
-  assert.equal(response.status, 200);
-  const raw = await response.text();
-  assert.doesNotMatch(raw, /非公開|期限切れ|将来|廃止|fixture-access-token|private_key/);
-  const catalog = JSON.parse(raw);
-  assert.equal(catalog.catalogVersion, "fixture-1");
-  assert.equal(catalog.topics.length, 1);
-  assert.deepEqual(catalog.lessons.map((lesson) => lesson.revision), [1]);
-  assert.deepEqual(catalog.questions.map((question) => [question.revision, question.correctChoiceId]), [[2, "true"]]);
-  assert.equal(catalog.sources.length, 1);
-  const second = await send(worker, google.env, "/api/v1/catalog", { token });
-  assert.deepEqual(await second.json(), catalog);
-  assert.deepEqual(google.counters, { jwks: 1, token: 2, sheets: 2 });
+  for (const [name, method] of [["catalog", "GET"], ["state", "GET"], ["daily-plan", "GET"],
+    ["attempts:sync", "POST"], ["lesson-events:sync", "POST"], ["settings", "PUT"]]) {
+    const response = await send(worker, google.env, "/api/v1/" + name, { token, method });
+    assert.equal(response.status, 404, name);
+    assert.equal((await response.json()).error.code, "not_found");
+  }
+  assert.deepEqual(google.counters, { jwks: 0, token: 0, sheets: 0 });
+  assert.deepEqual(google.writes, []);
 });
 
-test("Sheets outages and invalid catalog data return generic JSON errors", async () => {
-  const invalidRows = catalogRows();
-  invalidRows.Questions[0][0] = "incorrect_example_header";
+test("journal reads refresh the service-account token once after 401 and reuse it", async () => {
+  const google = await googleMock({ journalStatuses: [401, 200] });
+  const worker = createWorker(google.fetch);
+  const token = await google.sign();
+  for (let i = 0; i < 2; i++) {
+    const response = await send(worker, google.env, "/api/v1/steel/state", { token });
+    assert.equal(response.status, 200);
+    const raw = await response.text();
+    assert.doesNotMatch(raw, /fixture-access-token|private_key/);
+    assert.deepEqual(JSON.parse(raw).operations, []);
+  }
+  assert.deepEqual(google.counters, { jwks: 1, token: 2, sheets: 3 });
+});
+
+test("Sheets outages and invalid journal headers return generic JSON errors", async () => {
   for (const [options, expected, calls] of [
-    [{ sheetStatuses: [401, 401, 200] }, 502, 2],
-    [{ sheetStatuses: [302] }, 502, 1],
-    [{ sheetStatuses: [429] }, 503, 1],
-    [{ sheetStatuses: [503] }, 503, 1],
-    [{ rows: invalidRows }, 502, 1],
+    [{ journalStatuses: [401, 401, 200] }, 502, 2],
+    [{ journalStatuses: [302] }, 502, 1],
+    [{ journalStatuses: [429] }, 503, 1],
+    [{ journalStatuses: [503] }, 503, 1],
+    [{ steel: [["incorrect_example_header"]] }, 502, 1],
+    [{ journalTitle: "別の表" }, 502, 0],
   ]) {
     const google = await googleMock(options);
-    const response = await send(createWorker(google.fetch), google.env, "/api/v1/catalog", { token: await google.sign() });
+    const response = await send(createWorker(google.fetch), google.env, "/api/v1/steel/state", { token: await google.sign() });
     assert.equal(response.status, expected);
-    assert.doesNotMatch(await response.text(), /private upstream error|incorrect_example_header|fixture-catalog/);
+    assert.doesNotMatch(await response.text(), /journal unavailable|incorrect_example_header|fixture-learning/);
     assert.equal(google.counters.sheets, calls);
   }
 });
 
-test("catalog validates references, published sources, revision uniqueness and real UTC dates", () => {
-  const mutations = [
-    (rows) => { rows.Topics[1][5] = '["structure.steel.sample"]'; },
-    (rows) => { rows.Topics[1][2] = "structure.steel.draft"; },
-    (rows) => { rows.Lessons[1][7] = "[]"; },
-    (rows) => { rows.Sources[1][5] = "2026-02-30"; },
-    (rows) => { rows.Questions.push([...rows.Questions[1]]); },
-    (rows) => { rows.Questions[1][5] = '[{"id":"true","text":"A"},{"id":"true","text":"B"}]'; },
-    (rows) => { rows.Questions[1][11] = '["unknown-source"]'; },
-  ];
-  for (const mutate of mutations) {
-    const rows = catalogRows();
-    mutate(rows);
-    assert.throws(() => parseCatalog(rows), /Invalid catalog/);
-  }
-  const catalog = parseCatalog(catalogRows());
-  assert.deepEqual(publishedCatalog(catalog, new Date("2020-01-01T00:00:00Z")).questions.map((row) => row.revision), [2]);
-  assert.deepEqual(publishedCatalog(catalog, new Date("2099-01-01T00:00:00Z")).questions.map((row) => row.revision), [3]);
-});
-
-test("initialization plans new and empty tabs and detects headers that cannot be overwritten", () => {
-  const snapshot = { Meta: [["key", "value"], ["schema_version", 1]], Topics: [], Lessons: [["other"]] };
+test("the setup plan only initializes the journal and prefers its current title", () => {
+  const snapshot = { 学習記録: [JOURNAL_HEADERS], 問題別成績: [], SteelJournal: [["other"]] };
   const before = structuredClone(snapshot);
-  const plan = planTabs(CATALOG_HEADERS, snapshot);
-  assert.deepEqual(plan.map(({ action }) => action), ["keep", "initialize", "conflict", "create", "create"]);
-  assert.deepEqual(planTabs(CATALOG_HEADERS, { システム情報: snapshot.Meta })[0],
-    { tab: "システム情報", action: "keep", headers: CATALOG_HEADERS.Meta });
+  assert.deepEqual(planJournal(), { tab: "学習記録", action: "create", headers: JOURNAL_HEADERS });
+  assert.deepEqual(planJournal(snapshot), { tab: "学習記録", action: "keep", headers: JOURNAL_HEADERS });
+  assert.equal(planJournal({ 学習記録: [] }).action, "initialize");
+  assert.equal(planJournal({ 学習記録: [["other"]] }).action, "conflict");
+  assert.equal(planJournal({ 学習記録: null }).action, "conflict");
+  assert.deepEqual(planJournal({ SteelJournal: [JOURNAL_HEADERS] }),
+    { tab: "SteelJournal", action: "keep", headers: JOURNAL_HEADERS });
   assert.deepEqual(snapshot, before);
 });

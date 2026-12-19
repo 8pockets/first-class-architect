@@ -9,34 +9,18 @@ try {
   const send = (route, token) => runtime.dispatchFetch(`http://localhost/api/v1/${route}`, {
     headers: token ? { Authorization: `Bearer ${token}` } : undefined,
   });
-  assert.equal((await send("catalog")).status, 401);
+  assert.equal((await send("catalog")).status, 404);
+  assert.equal((await send("steel/state")).status, 401);
   assert.equal((await send("me", await google.sign({ claims: { sub: "another-google-user" } }))).status, 403);
   assert.equal((await send("me", await google.sign({ invalidSignature: true }))).status, 401);
   const token = await google.sign();
   assert.deepEqual(await (await send("me", token)).json(), { userId: "owner" });
-  const response = await send("catalog", token);
+  const response = await send("steel/state", token);
   assert.equal(response.status, 200, `Upstream calls before failure: ${JSON.stringify(google.counters)}`);
-  assert.equal(response.headers.get("Cache-Control"), "no-store");
-  const data = await response.json();
-  assert.deepEqual(data.questions.map(({ questionId, revision }) => [questionId, revision]), [["question-sample", 2]]);
+  assert.equal(response.headers.get("Cache-Control"), "private, no-store");
+  assert.deepEqual((await response.json()).operations, []);
   assert.deepEqual(google.counters, { jwks: 1, token: 1, sheets: 1 });
 
-  const events = [{ eventId: "a4105c42-1a29-40b6-9df9-a32cb55c8801", questionId: "question-sample",
-    questionRevision: 2, mode: "practice", selectedChoiceId: "true", confidence: "guess", elapsedMs: null,
-    answeredAt: "2021-01-02T03:00:00Z" }];
-  const post = () => runtime.dispatchFetch("http://localhost/api/v1/attempts:sync", {
-    method: "POST", body: JSON.stringify({ events }), headers: {
-      Authorization: `Bearer ${token}`, "Content-Type": "application/json", Origin: "http://localhost",
-    },
-  });
-  const accepted = await post();
-  assert.equal(accepted.status, 200);
-  assert.equal((await accepted.json()).results[0].status, "accepted");
-  assert.equal((await (await post()).json()).results[0].status, "duplicate");
-  const state = await (await send("state", token)).json();
-  assert.equal(state.attempts.length, 1);
-  assert.equal(state.attempts[0].confidence, "guess");
-  assert.equal(google.writes.length, 1);
   const sync = value => runtime.dispatchFetch("http://localhost/api/v1/steel/sync", {
     method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({ operations: [{
@@ -52,7 +36,10 @@ try {
   assert.equal((await sync("different")).status, 400);
   assert.equal((await sync("shared")).status, 200);
   assert.equal(google.steel.length, 2);
-  console.log("workerd: owner verification, catalog, append replay and concurrent journal writes passed");
+  const state = await (await send("steel/state", token)).json();
+  assert.deepEqual(state.operations.map(op => [op.id, op.value]), [["shared-operation", "shared"]]);
+  assert.equal(google.writes.length, 1);
+  console.log("workerd: owner verification, journal state, append replay and concurrent writes passed");
 } finally {
   await runtime.dispose();
 }

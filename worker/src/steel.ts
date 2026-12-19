@@ -1,12 +1,9 @@
 import { inspectValue, recordKind, validateOperation } from "../../principle_catalog/static/steel-journal.js";
-import { InputError } from "./learning-data.ts";
-import { readRequestBody } from "./learning.ts";
-import { STEEL_HEADERS } from "./sheet-schema.ts";
+import { InputError, readRequestBody } from "./request.ts";
+import { JOURNAL_HEADERS as HEADERS } from "./sheet-schema.ts";
 import { SheetsError, type SheetsClient } from "./sheets.ts";
 
 type Operation = { id: string; key: string; value: string | null; at: string; parents: string[]; revision?: string };
-const TAB = "SteelJournal";
-const HEADERS = STEEL_HEADERS[TAB];
 
 function parseOperation(input: unknown): Operation {
   try { return validateOperation(input); }
@@ -50,13 +47,13 @@ export function createSteelService(sheets: SheetsClient) {
       }
       operations.set(record.id, record);
     }
-    let firstPage = true;
-    for await (const rows of sheets.journalPages(account, sheet, TAB)) {
-      if (firstPage) {
+    let journalTitle: string | undefined;
+    for await (const { title, rows } of sheets.journalPages(account, sheet)) {
+      if (!journalTitle) {
         const header = rows.shift();
         if (!Array.isArray(header) || header.length !== HEADERS.length ||
             HEADERS.some((column, index) => header[index] !== column)) throw new SheetsError(502);
-        firstPage = false;
+        journalTitle = title;
       }
       try {
         for (const [key, id, kind, , revision, , , , , , path, value, deleted, at, parents] of rows) {
@@ -67,6 +64,7 @@ export function createSteelService(sheets: SheetsClient) {
       } catch { throw new SheetsError(502); }
     }
 
+    if (!journalTitle) throw new SheetsError(502);
     if (!batch) return { operations: [...operations.values()] };
 
     const added: Operation[] = [];
@@ -94,7 +92,7 @@ export function createSteelService(sheets: SheetsClient) {
       }
       acknowledged.push(record.id);
     }
-    if (added.length) await sheets.write(account, sheet, TAB, "A:O", added.map((record) => rowFor(owner, record)), "append");
+    if (added.length) await sheets.appendJournal(account, sheet, journalTitle, added.map((record) => rowFor(owner, record)));
     return { acknowledged, operations: [...operations.values()] };
   }
 

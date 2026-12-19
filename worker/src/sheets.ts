@@ -1,12 +1,10 @@
 import { importPKCS8, SignJWT } from "jose";
-import { parseCatalog, publishedCatalog, type Catalog, type CatalogRows } from "./catalog.ts";
-import { CATALOG_HEADERS, japaneseSheetTitle } from "./sheet-schema.ts";
+import { JOURNAL_TITLE, LEGACY_JOURNAL_TITLE } from "./sheet-schema.ts";
 
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const SHEETS_URL = "https://sheets.googleapis.com/v4/spreadsheets";
 const READ_SCOPE = "https://www.googleapis.com/auth/spreadsheets.readonly";
 const WRITE_SCOPE = "https://www.googleapis.com/auth/spreadsheets";
-const TAB_NAMES = Object.keys(CATALOG_HEADERS) as (keyof CatalogRows)[];
 const MAX_SHEET_BYTES = 8 * 1024 * 1024;
 const JOURNAL_PAGE_ROWS = 2000;
 type SheetCell = string | number | boolean;
@@ -137,25 +135,6 @@ export function createSheetsClient(fetcher: typeof fetch) {
     }
   }
 
-  async function withSheetTitles<T>(accountJson: string, spreadsheet: string, tabs: readonly string[],
-    run: (titles: string[]) => Promise<T>): Promise<T> {
-    const localized = tabs.map(japaneseSheetTitle);
-    try {
-      return await run(localized);
-    } catch (error) {
-      // An invalid A1 range is rejected before a write. Never retry an ambiguous append failure here.
-      if (!(error instanceof SheetsError) || error.upstreamStatus !== 400) throw error;
-      const url = new URL(spreadsheet);
-      url.searchParams.set("fields", "sheets(properties(title))");
-      const { sheets } = await call(accountJson, url, {}, READ_SCOPE, 64 * 1024);
-      if (!Array.isArray(sheets)) throw new SheetsError(502);
-      const available = new Set(sheets.map((sheet) => object(object(sheet).properties).title));
-      const resolved = tabs.map((tab, index) => available.has(localized[index]) ? localized[index] : tab);
-      if (resolved.every((title, index) => title === localized[index]) || resolved.some((title) => !available.has(title))) throw error;
-      return run(resolved);
-    }
-  }
-
   async function sheetProperties(accountJson: string, spreadsheet: string, versions?: Map<number, string>) {
     const url = new URL(spreadsheet);
     const metadata = versions ? ",developerMetadata(metadataKey,metadataId,metadataValue)" : "";
@@ -189,17 +168,10 @@ export function createSheetsClient(fetcher: typeof fetch) {
       return readRanges(accountJson, `${SHEETS_URL}/${encodeURIComponent(sheetId)}`,
         [`${tab}!M1:M`, `${tab}!R1:W`], "FORMULA");
     },
-    async batchGet(accountJson: string, sheetId: string, tabs: readonly string[]) {
-      const spreadsheet = `${SHEETS_URL}/${encodeURIComponent(sheetId)}`;
-      return withSheetTitles(accountJson, spreadsheet, tabs, async (titles) => {
-        const results = await readRanges(accountJson, spreadsheet, titles.map(quotedTab));
-        return Object.fromEntries(tabs.map((tab, index) => [tab, results[index].values]));
-      });
-    },
-    async *journalPages(accountJson: string, sheetId: string, tab: string) {
+    async *journalPages(accountJson: string, sheetId: string) {
       const spreadsheet = `${SHEETS_URL}/${encodeURIComponent(sheetId)}`;
       const tabs = await sheetProperties(accountJson, spreadsheet);
-      const sheet = tabs.find(t => t.title === japaneseSheetTitle(tab)) ?? tabs.find(t => t.title === tab);
+      const sheet = tabs.find(t => t.title === JOURNAL_TITLE) ?? tabs.find(t => t.title === LEGACY_JOURNAL_TITLE);
       if (!sheet || typeof sheet.title !== "string") throw new SheetsError(502);
       const { rowCount } = object(sheet.gridProperties);
       if (typeof rowCount !== "number" || !Number.isSafeInteger(rowCount) || rowCount < 1) throw new SheetsError(502);
@@ -213,7 +185,7 @@ export function createSheetsClient(fetcher: typeof fetch) {
           if (typeof page.range !== "string") throw new SheetsError(502);
           const rows = page.values === undefined ? [] : page.values;
           if (!Array.isArray(rows) || rows.length > last - first + 1 || !rows.every(Array.isArray)) throw new SheetsError(502);
-          yield rows;
+          yield { title: sheet.title, rows };
           first = last + 1;
           size = Math.min(size * 2, JOURNAL_PAGE_ROWS);
         } catch (error) {
@@ -303,52 +275,20 @@ export function createSheetsClient(fetcher: typeof fetch) {
       }, WRITE_SCOPE, 64 * 1024);
       return true;
     },
-    async write(accountJson: string, sheetId: string, tab: string, cells: string, rows: SheetCell[][], method: "append" | "update") {
+    async appendJournal(accountJson: string, sheetId: string, title: string, rows: SheetCell[][]) {
       const spreadsheet = `${SHEETS_URL}/${encodeURIComponent(sheetId)}`;
-      await withSheetTitles(accountJson, spreadsheet, [tab], async ([title]) => {
-        const range = `${quotedTab(title)}!${cells}`;
-        const url = new URL(`${spreadsheet}/values/${encodeURIComponent(range)}${method === "append" ? ":append" : ""}`);
-        url.searchParams.set("valueInputOption", "RAW");
-        if (method === "append") url.searchParams.set("insertDataOption", "INSERT_ROWS");
-        const response = await call(accountJson, url, {
-          method: method === "append" ? "POST" : "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ majorDimension: "ROWS", values: rows }),
-        }, WRITE_SCOPE, 32 * 1024);
-        const updated = method === "append" ? object(response.updates) : response;
-        if (updated.updatedRows !== rows.length) throw new SheetsError(502);
-      });
+      const range = `${quotedTab(title)}!A:O`;
+      const url = new URL(`${spreadsheet}/values/${encodeURIComponent(range)}:append`);
+      url.searchParams.set("valueInputOption", "RAW");
+      url.searchParams.set("insertDataOption", "INSERT_ROWS");
+      const response = await call(accountJson, url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ majorDimension: "ROWS", values: rows }),
+      }, WRITE_SCOPE, 32 * 1024);
+      if (object(response.updates).updatedRows !== rows.length) throw new SheetsError(502);
     },
   };
 }
 
 export type SheetsClient = ReturnType<typeof createSheetsClient>;
-
-export function createCatalogReader(client: SheetsClient) {
-  let cache: { accountJson: string; sheetId: string; value: Catalog; expireAt: number } | undefined;
-
-  async function definition(accountJson?: string, sheetId?: string, fresh = false): Promise<Catalog> {
-    if (!accountJson || !sheetId) throw new SheetsError(503);
-    if (fresh || cache?.accountJson !== accountJson || cache.sheetId !== sheetId || Date.now() >= cache.expireAt) {
-      try {
-        const rows = await client.batchGet(accountJson, sheetId, TAB_NAMES);
-        cache = { accountJson, sheetId, value: parseCatalog(rows as CatalogRows), expireAt: Date.now() + 60_000 };
-      } catch (error) {
-        if (error instanceof SheetsError) throw error;
-        throw new SheetsError(502);
-      }
-    }
-    return cache.value;
-  }
-
-  return {
-    definition,
-    async published(accountJson?: string, sheetId?: string) {
-      return publishedCatalog(await definition(accountJson, sheetId), new Date());
-    },
-  };
-}
-
-export function createSheetsReader(fetcher: typeof fetch) {
-  return createCatalogReader(createSheetsClient(fetcher)).published;
-}

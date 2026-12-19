@@ -46,7 +46,7 @@ test("reports separate chapter summaries from numeric detail, and retain assiste
 });
 
 async function setup(options) {
-  const google = await googleMock({ sharedSpreadsheet: true, japaneseTabs: ["SteelJournal"], ...options });
+  const google = await googleMock(options);
   const env = { ...google.env, ASSETS: { fetch: async url => {
     assert.equal(new URL(url).pathname, "/assets/review-items.json");
     return Response.json(questions);

@@ -1,18 +1,15 @@
 import { explanationImages } from "./explanation-images.ts";
 import { AuthError, createOwnerVerifier } from "./google-auth.ts";
-import { InputError, OWNER_ID } from "./learning-data.ts";
-import { createLearningService, PayloadTooLarge } from "./learning.ts";
+import { InputError, PayloadTooLarge } from "./request.ts";
 import { sessionCookie, signInHeaders, signOutHeaders, verifySession } from "./session.ts";
-import { createCatalogReader, createSheetsClient, SheetsError } from "./sheets.ts";
+import { createSheetsClient, SheetsError } from "./sheets.ts";
 import { refreshReports } from "./reports.ts";
 import { createSteelService } from "./steel.ts";
 
 const API_BASE = "/api/v1";
 const METHODS = new Map([
-  ["/health", "GET"], ["/auth-config", "GET"], ["/me", "GET"], ["/catalog", "GET"], ["/state", "GET"],
+  ["/health", "GET"], ["/auth-config", "GET"], ["/me", "GET"],
   ["/auth/session", "POST, DELETE"],
-  ["/daily-plan", "GET"],
-  ["/attempts:sync", "POST"], ["/lesson-events:sync", "POST"], ["/settings", "PUT"],
   ["/steel/state", "GET"], ["/steel/sync", "POST"],
 ]);
 const API_ERRORS = {
@@ -40,8 +37,6 @@ function failure(status: keyof typeof API_ERRORS, headers?: HeadersInit): Respon
 export function createWorker(fetcher: typeof fetch = fetch) {
   const verifyOwner = createOwnerVerifier(fetcher);
   const sheets = createSheetsClient(fetcher);
-  const catalog = createCatalogReader(sheets);
-  const learning = createLearningService(sheets, catalog);
   const steel = createSteelService(sheets);
 
   return {
@@ -78,27 +73,22 @@ export function createWorker(fetcher: typeof fetch = fetch) {
         const session = cookieAuth ? await verifySession(request, env) : undefined;
         const sub = session?.sub ?? await verifyOwner(request, env.GOOGLE_OAUTH_CLIENT_ID, env.ALLOWED_GOOGLE_SUB);
         if (sessionEndpoint) return json({}, 200, await signInHeaders(request, env, sub));
-        if (endpoint === "/me") return json({ userId: OWNER_ID });
-        if (steelEndpoint) {
-          const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sub));
-          const owner = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
-          const journal = await steel(endpoint, request, env, owner);
-          if (endpoint === "/steel/sync" && ctx) {
-            // The journal is already durable. Never turn a failed report into a failed append.
-            ctx.waitUntil(refreshReports(env, origin, sheets, journal.operations,
-              async () => (await steel("/steel/state", request, env, owner)).operations,
-            ).catch(() => console.warn("Review reports could not be refreshed")));
-          }
-          const response = json({ owner, ...journal });
-          response.headers.set("Cache-Control", "private, no-store");
-          if (endpoint === "/steel/state" && session?.renewable && request.headers.get("Sec-Fetch-Site") === "same-origin") {
-            response.headers.set("Set-Cookie", await sessionCookie(request, env, sub));
-          }
-          return response;
+        if (endpoint === "/me") return json({ userId: "owner" });
+        if (!steelEndpoint) return failure(404);
+        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sub));
+        const owner = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+        const journal = await steel(endpoint, request, env, owner);
+        if (endpoint === "/steel/sync" && ctx) {
+          // The journal is already durable. Never turn a failed report into a failed append.
+          ctx.waitUntil(refreshReports(env, origin, sheets, journal.operations,
+            async () => (await steel("/steel/state", request, env, owner)).operations,
+          ).catch(() => console.warn("Review reports could not be refreshed")));
         }
-        if (endpoint === "/catalog") return json(await catalog.published(env.GOOGLE_SERVICE_ACCOUNT_JSON, env.CATALOG_SPREADSHEET_ID));
-        const response = json(await learning(endpoint, request, env));
+        const response = json({ owner, ...journal });
         response.headers.set("Cache-Control", "private, no-store");
+        if (endpoint === "/steel/state" && session?.renewable && request.headers.get("Sec-Fetch-Site") === "same-origin") {
+          response.headers.set("Set-Cookie", await sessionCookie(request, env, sub));
+        }
         return response;
       } catch (error) {
         if (error instanceof AuthError) {

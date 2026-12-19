@@ -101,11 +101,6 @@ jobs:
           node --check principle_catalog/static/study-navigation.js
           node --check principle_catalog/static/study-ui.js
           node --check principle_catalog/static/practice-ui.js
-          node --check principle_catalog/static/learning.js
-          node --check principle_catalog/static/adaptive-learning.js
-          node --check principle_catalog/static/learning-dashboard.js
-          node --check principle_catalog/static/learning-store.js
-          node --check principle_catalog/static/learning-sync.js
           node --check principle_catalog/static/history-transfer.js
           node --check principle_catalog/static/history-transfer-ui.js
           node --check principle_catalog/static/steel-app.js

@@ -4,19 +4,23 @@ async (page) => {
   const browser = page.context().browser();
   const worker = "http://127.0.0.1:8765/";
   const oldSite = "http://127.0.0.1:8766/first-class-architect/";
+  const publishedPages = "https://8pockets.github.io/first-class-architect/";
   const google = "https://accounts.google.com/gsi/client";
   const assertion = (condition, message) => { if (!condition) throw new Error(message); };
   const network = [];
 
-  async function context(width, handle = () => undefined) {
+  async function context(width) {
     const setup = await browser.newContext({ viewport: { width, height: 900 }, timezoneId: "Asia/Tokyo", acceptDownloads: true });
     await setup.route("**/*", async (route) => {
       const url = route.request().url();
       if (url === google) {
         const response = await route.fetch({ url: "http://127.0.0.1:8767/gsi/client" });
         await route.fulfill({ response });
+      } else if (url.startsWith(oldSite) && route.request().resourceType() === "document") {
+        const response = await route.fetch();
+        await route.fulfill({ response, body: (await response.text()).replaceAll(publishedPages, oldSite) });
       } else if (url.startsWith(worker) || url.startsWith(oldSite)) {
-        if (!await handle(route)) await route.continue();
+        await route.continue();
       } else {
         network.push(url);
         await route.abort();
@@ -25,74 +29,10 @@ async (page) => {
     return setup;
   }
 
-  let blockWrites = true;
-  let expireOnce = false;
-  const deviceA = await context(390, async (route) => {
-    if (route.request().url() !== `${worker}api/v1/attempts:sync`) return false;
-    if (blockWrites) { await route.fulfill({ status: 503, json: { error: { code: "offline_fixture" } } }); return true; }
-    if (expireOnce) {
-      expireOnce = false;
-      await route.fulfill({ status: 401, json: { error: { code: "expired_fixture" } } });
-      return true;
-    }
-    return false;
-  });
-  const deviceB = await context(1280);
   const transfer = await context(390);
-
-  async function login(view) {
-    await view.getByRole("button", { name: "モックでログイン" }).click();
-    await view.getByText("本人確認が完了しました。", { exact: true }).waitFor();
-  }
-
   try {
-    const a = await deviceA.newPage();
-    await a.goto(`${worker}learning/`);
-    await login(a);
-    assertion(await a.getByText("合成データの本文", { exact: true }).isHidden(), "Closed lesson content should be hidden");
-    assertion(await a.locator("#learning-explanation").isHidden(), "Solution appeared before a saved answer");
-    await deviceA.setOffline(true);
-    await a.getByText(/オフラインです/).waitFor();
-    await a.getByRole("radio", { name: "正しい", exact: true }).check();
-    await a.getByLabel("自信度", { exact: true }).selectOption("unsure");
-    await a.getByRole("button", { name: "回答を保存", exact: true }).click();
-    await a.getByText(/この端末に保存しました。未同期/).waitFor();
-    await a.getByText(/未同期 1件/).waitFor();
-
-    await deviceA.setOffline(false);
-    await a.reload({ waitUntil: "networkidle" });
-    assertion(await a.locator("#learning-catalog").isHidden(), "Reload should require authorization before reading cached data");
-    blockWrites = false;
-    expireOnce = true;
-    await login(a);
-    await a.getByText(/ログインの有効期限が切れました/).waitFor();
-    await login(a);
-    await a.getByText(/未同期 0件/).waitFor();
-    await a.getByText("回答 1件", { exact: true }).waitFor();
-    await a.getByText(/正解・不安・テスト専用問題/).waitFor();
-
-    await a.locator("#learning-lessons summary").click();
-    await a.getByRole("button", { name: "学習済みにする", exact: true }).click();
-    await a.getByRole("button", { name: "学習済み", exact: true }).waitFor();
-    await a.getByLabel("1日の学習時間", { exact: true }).selectOption("15");
-    await a.getByLabel("受験予定日", { exact: true }).fill("2027-05-16");
-    await a.getByRole("button", { name: "設定を保存", exact: true }).click();
-    await a.getByText("学習設定を保存しました。", { exact: true }).waitFor();
-
-    const b = await deviceB.newPage();
-    await b.goto(`${worker}learning/`);
-    await login(b);
-    await b.getByText("回答 1件", { exact: true }).waitFor();
-    await b.getByText(/正解・不安・テスト専用問題/).waitFor();
-    assertion(await b.getByLabel("1日の学習時間").inputValue() === "15", "Setting differed on the second device");
-    await b.locator("#learning-lessons summary").click();
-    await b.getByRole("button", { name: "学習済み", exact: true }).waitFor();
-    await b.getByRole("button", { name: "ログアウト", exact: true }).click();
-    await b.getByText("ログアウトしました。", { exact: true }).waitFor();
-    assertion(await b.locator("#learning-history li").count() === 0, "Logged-out user can still read history from the DOM");
-
     const legacy = await transfer.newPage();
-    await legacy.goto(worker);
+    await legacy.goto(`${worker}chapters/steel/`);
     const cards = await legacy.locator('.principle-card[data-coverage-tier="1"]').evaluateAll((elements) => elements.slice(0, 2)
       .map((element) => ({ itemId: element.dataset.studyId, revision: element.dataset.questionRevision, kind: "new" })));
     assertion(cards.length === 2, "Expected two catalog cards to seed the migration test");
@@ -139,15 +79,19 @@ async (page) => {
     assertion(copied.event.revision === "prior-edition" && copied.event.independent, "Historical revision or independent answer flag changed");
     await importFile();
     await legacy.getByText("新たに追加する内容はありません。", { exact: true }).waitFor();
-    await legacy.goto(worker);
+    await legacy.goto(`${worker}chapters/steel/`);
+    await legacy.getByRole("button", { name: "モックでログイン" }).waitFor();
+    assertion(await legacy.locator("#study-resume").isHidden(), "Legacy storage leaked into the guest journal");
+    // Only Pages uses the old local keys directly. Worker journals are account-scoped.
+    await legacy.goto(`${oldSite}chapters/steel/`);
     await legacy.locator("#study-resume").click();
-    assertion(await legacy.locator("#study-card-list .principle-card").count() === 2, "Restored study session did not resume in the catalog");
+    assertion(await legacy.locator("#study-card-list .principle-card").count() === 2, "Source session did not resume on Pages");
     await legacy.goto(`${oldSite}history-transfer/`);
     assertion(await legacy.evaluate((id) => localStorage.getItem(`architect-steel-notes:v1:item:${id}`), itemId) === "旧サイトのメモ",
       "The source origin was changed by import");
     assertion(network.length === 0, `Browser attempted an external request: ${network.join(", ")}`);
-    return { passed: true, viewport: [390, 1280], syncedAttempts: 1, lessonCompletions: 1, legacyImported: 5, legacySecondImport: 0 };
+    return { passed: true, viewport: 390, legacyImported: 5, legacySecondImport: 0 };
   } finally {
-    await Promise.all([deviceA.close(), deviceB.close(), transfer.close()]);
+    await transfer.close();
   }
 }

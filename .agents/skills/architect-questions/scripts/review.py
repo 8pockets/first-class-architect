@@ -239,7 +239,7 @@ def review(args):
                 require(len(new) == len(items) and QUESTION_SHEET_HEADERS[12:14] == ("問題ID", "理解メモ")
                         and QUESTION_SHEET_HEADERS[14:17] == ("学習優先度", "前提問題", "新規導入順（全層）")
                         and QUESTION_SHEET_HEADERS[17:] == ("画像URL①", "出典記事URL①", "画像の着目点①",
-                                                           "画像URL②", "出典記事URL②", "画像の着目点②"),
+                                                           "画像URL②", "出典記事URL②", "画像の着目点②", "学習ID"),
                         "試作件数または列定義が一致しません")
                 for r in new:
                     slug = r[11].split("#")[-1].rsplit(".", 1)[-1]
@@ -249,6 +249,7 @@ def review(args):
                     require(len(r) == 13 and r[0] == f'{draft["question_edition"]} Q{item["number"]:03d}'
                             and r[11].endswith(f"#structure.{cid}.{slug}")
                             and r[12] == f"{cid}-{series}-{slug}".upper()
+                            and staged["learning_ids"][r[12]] == f"structure.{cid}.{slug}"
                             and r[4:8] == (question["prompt"], question["choices"]["A"],
                                           question["choices"]["B"], question["correct"]) and r[8] and r[9],
                             f"{slug} の出力に不一致があります")
@@ -258,6 +259,7 @@ def review(args):
                 report["overlap"] = [g for g in combined["duplicate_prompts"]
                                      if any(r[0] in g for r in new)]
                 export = {"headers": QUESTION_SHEET_HEADERS, "rows": new,
+                          "learning_ids": {r[12]: staged["learning_ids"][r[12]] for r in new},
                           "prerequisites": {r[12]: staged["prerequisites"][r[12]] for r in new}}
     args.out.mkdir(parents=True, exist_ok=False)
     for name, data in [("report.json", report), ("export.json", export)]:
