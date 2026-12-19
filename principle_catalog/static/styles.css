@@ -649,34 +649,48 @@ figcaption { font-size: .75rem; color: var(--ink-soft); }
 .answer-feedback {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   min-height: 62px;
-  padding: 9px var(--inset);
+  padding: 7px var(--inset);
   color: var(--ink-soft);
   font-size: .8125rem;
   font-weight: 520;
 }
+.answer-summary { flex: 1; min-width: 0; }
 [data-answer-result] { display: flex; align-items: center; gap: 4px 7px; flex-wrap: wrap; }
 [data-grade="correct"] { color: var(--green); }
 [data-grade="incorrect"] { color: var(--red); }
 [data-grade="unknown"] { color: var(--blue); }
 .retention {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 4px 10px;
-  margin: 0 var(--inset) 14px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--wash) 68%, var(--card));
-  font-size: .8125rem;
-  font-weight: 550;
+  gap: 1px 4px;
+  margin-top: 2px;
+  overflow: clip;
+  font-size: .75rem;
+  font-weight: 470;
   line-height: 1.5;
 }
-.retention-days { color: var(--ink-soft); white-space: nowrap; }
-.retention-days strong { color: var(--blue-dark); font-size: 1rem; }
-.retention time { margin-left: auto; font-size: .75rem; color: var(--blue-dark); white-space: nowrap; }
+/* Fit the two-character label first, then expand it if the dates leave room. */
+.retention-label {
+  container: retention-label / inline-size;
+  flex: 1 0 2em;
+  max-width: 5em;
+  white-space: nowrap;
+}
+@container retention-label (width < 5em) {
+  .retention-label span { display: none; }
+}
+.retention-days { padding-right: 6px; }
+.retention-days strong { color: var(--blue-dark); }
+.retention time { position: relative; }
+/* The separator falls outside the row when the date wraps. */
+.retention time::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px -5px;
+  border-left: 1px solid var(--line);
+}
 .unknown-choice {
   background: var(--default);
   background-clip: padding-box;
@@ -732,10 +746,11 @@ figcaption { font-size: .75rem; color: var(--ink-soft); }
 .disclosure-label-open, .card-tools[open] > summary { background: var(--badge); color: var(--blue); border-radius: 22px; }
 .card-disclosures:has(.card-tools[open]) .answer-disclosure { border-radius: 0; }
 @container question (max-width: 322px) {
-  .card-header, .practice-question, .answer-feedback, .retention, .card-disclosures { --inset: 14px; }
-  .retention { gap: 3px 7px; padding-inline: 9px; font-size: .75rem; }
-  .retention-days strong { font-size: .875rem; }
+  .card-header, .practice-question, .answer-feedback, .card-disclosures { --inset: 14px; }
   .badge-row { gap: 5px; }
+  .answer-feedback { gap: 4px; }
+  .retention { column-gap: 3px; }
+  .retention:has([data-before]:not(:empty)) .retention-label { flex-grow: 0; }
   .unknown-choice, .answer-retry { font-size: .75rem; }
 }
 
