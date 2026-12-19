@@ -32,12 +32,29 @@ principles:
       B: 0.45のままとする
     correct: B
   display_content:
-    rule: 許容耐力算定のすべり係数は摩擦面数によらず0.45で、溶融亜鉛めっきの場合は0.40とする。
+    rule: 一面から二面に増やしても、通常の摩擦面のすべり係数は0.45のままです。
     applicability:
-    - 所定の摩擦面処理を行った高力ボルト摩擦接合
-    - 通常面のすべり係数0.45と溶融亜鉛めっき面の0.40
-    - 摩擦面数とすべり係数を区別する
+    - 高力ボルトで鋼板を締め付けると、板どうしの接触面に摩擦が働きます。すべり係数は、その面のすべりにくさを表します。
+    - 仕上げは同じで、変えたのは力を伝える面の数です。同じ張力で一面から二面にすると、ボルト1本で負担できる力は2倍になります。
     numbers_exceptions: []
+    lesson:
+      heading: 二面にすると何が増える？
+      mistake: 0.90は0.45に面数の2を掛けた値です。耐力を求める途中で面数を掛けても、1面ごとのすべり係数は変わりません。
+      takeaway: 仕上げで係数を選び、面数で耐力を計算する。
+      more: 仕上げを変えると、所定の処理をした通常の摩擦面では0.45、溶融亜鉛めっき面では0.40を用います。どちらも一面か二面かでは係数を変えません。
+      table:
+      - - 通常面、張力200kN
+        - 一面
+        - 二面
+      - - すべり係数
+        - '0.45'
+        - '0.45'
+      - - 1本の長期耐力
+        - 60kN
+        - 120kN
+      demo: slip
+      related: S-K6-HIGH-STRENGTH-BOLT-ALLOWABLE-SHEAR-TABLE
+      more_title: 表面の仕上げが変わると？
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -46,17 +63,20 @@ principles:
   order: 2
   type: rule
   display_content:
-    rule: ボルト張力Tに対し、一面摩擦は長期0.3T・短期0.45T、二面摩擦は長期0.6T・短期0.9Tとする。
+    rule: 二面摩擦の長期耐力は1本120kN。300kNを負担するには最低3本必要です。
     applicability:
-    - 高力ボルト摩擦接合
-    - 一面摩擦か二面摩擦かを区別
-    - 長期か短期かを区別
-    - 同一径・同一等級の高力ボルト
-    - 同じすべり係数
-    - 一面又は二面せん断
-    - 長期又は短期
+    - まず「二面摩擦」と「長期」が交わる欄を見ます。通常の摩擦面で、長期に1面が負担できる力はボルト張力Tの0.3倍です。二面なら0.3T×2＝0.6Tです。
     numbers_exceptions:
-    - ボルト張力Tに対し、一面摩擦は長期0.3T・短期0.45T、二面摩擦は長期0.6T・短期0.9Tとする。
+    - 1本の耐力は0.6×200kN＝120kN。各ボルトが均等に負担するので、300kN÷120kN/本＝2.5本です。
+    - 2本なら240kNで不足し、3本なら360kNで足ります。端数を切り上げるのはこのためです。
+    lesson:
+      heading: 3本になるまでの計算
+      mistake: 1本60kNは一面・長期の値で、このときは300÷60＝5本です。二面で5本使っても力は負担できますが、1本の耐力を半分に見積もっています。
+      takeaway: 1本が受け持てる力を先に計算し、割って出た本数を切り上げる。
+      more: 長期の1.5倍が短期の耐力です。一面は長期0.3T、短期0.45T。二面は長期0.6T、短期0.9Tです。張力200kNなら二面・短期は180kN。試算では合計のせん断力を300kNにそろえて比べます。
+      demo: bolts
+      related: S-K6-FRICTION-JOINT-SLIP-COEFFICIENT
+      more_title: 面数と荷重期間で耐力はどう変わる？
   principle: 摩擦面数・荷重期間と高力ボルト許容せん断耐力
   question:
     prompt: ボルト張力T=200kN、二面摩擦、長期せん断力300kNの接合部で各ボルトが均等に負担するとき、必要本数として正しい結論はどちらか。
@@ -124,14 +144,41 @@ principles:
       B: 26mm以上
     correct: A
   display_content:
-    rule: 最小縁端距離はボルトの軸径と縁の加工方法で決まる。軸径20mmのせん断切断縁では34mm以上が必要で、26mmは同じ軸径で圧延縁などに適用する値である。
+    rule: 軸径20mmでせん断切断縁なら、孔の中心から板の縁まで34mm以上確保します。
     applicability:
-    - 軸径12/16/20/22/24/27mmの順に、せん断縁・手動ガス切断縁は22/28/34/38/44/49mm
-    - 同じ順に、圧延縁・自動ガス切断縁・のこ引き縁・機械仕上げ縁は18/22/26/28/32/36mm
-    - はしあき距離・へりあき距離の双方
-    - 高力ボルト接合
-    - 縁の加工方法
+    - 縁端距離は、ボルト孔の中心から鋼板の端までの距離です。孔が縁に寄るほど、孔と縁の間に残る鋼材の幅が狭くなります。
+    - 最小値の表では、まずボルトの軸径20mmの行を探し、次に板の端をせん断で切った「せん断切断縁」の列を読みます。
     numbers_exceptions: []
+    lesson:
+      heading: 表は「軸径」から「縁の加工」の順に読む
+      mistake: 26mmは同じ軸径20mmでも圧延縁の値です。今回の縁で26mmにすると、34−26＝8mm不足します。
+      takeaway: 最小値は軸径と縁の加工で決まる。寸法は孔の中心から測る。
+      more: せん断切断縁と同じ列を使うのは手動ガス切断縁です。自動ガス切断縁、のこ引き縁、機械仕上げ縁は圧延縁と同じ列です。荷重方向の「はしあき」も、直交方向の「へりあき」も、孔の中心から測ります。
+      demo: edge-min
+      related: S-K6-BOLT-MAXIMUM-EDGE-DISTANCE
+      table:
+      - - 軸径
+        - せん断切断縁
+        - 圧延縁
+      - - 12mm
+        - 22mm
+        - 18mm
+      - - 16mm
+        - 28mm
+        - 22mm
+      - - 20mm
+        - 34mm
+        - 26mm
+      - - 22mm
+        - 38mm
+        - 28mm
+      - - 24mm
+        - 44mm
+        - 32mm
+      - - 27mm
+        - 49mm
+        - 36mm
+      more_title: ガス切断縁はどちらの列？
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -201,12 +248,16 @@ principles:
       B: 30mm
     correct: B
   display_content:
-    rule: 高力ボルトの孔径は原則として軸径+2mm以下とし、軸径27mm以上で構造耐力上支障がない場合は+3mmまでとできる。
+    rule: 軸径27mmは例外の範囲に入ります。構造耐力上支障がないので、孔径は30mmまでです。
     applicability:
-    - 建築基準法施行令第68条の高力ボルト
-    - 27mm以上の例外には構造耐力上支障がないことが必要
+    - 施行令第68条で高力ボルト孔の直径に認める余裕は、原則2mmです。軸径が27mm以上で、構造耐力上支障がない場合は3mmまで認められます。
     numbers_exceptions:
-    - 27mm以上の例外には構造耐力上支障がないことが必要
+    - 「以上」には27mmちょうども入るので、27mm＋3mm＝30mmです。
+    lesson:
+      heading: ＋3mmを使える二つの条件
+      mistake: 32mmは軸径に5mmを足した値です。露出柱脚のアンカーボルト孔と混同しやすいので、どのボルトを通す孔かを確認しましょう。
+      takeaway: 高力ボルトは原則＋2mm。27mm以上と安全性の両方を満たせば＋3mm。
+      related: S-K6-EXPOSED-BASE-ANCHOR-HOLE-CLEARANCE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -243,11 +294,17 @@ principles:
       B: 55mm以上
     correct: B
   display_content:
-    rule: 高力ボルト孔の中心間隔はボルト径の2.5倍以上とする。M22なら55mm以上である。
+    rule: M22の最小ピッチは、ボルトの軸径22mmの2.5倍で55mmです。
     applicability:
-    - 高力ボルト接合
-    - 普通ボルト・高力ボルトの双方
-    numbers_exceptions: []
+    - ピッチは、隣り合うボルト孔の中心から中心までの距離です。施行令第68条の最小間隔には、孔を少し大きくする前のボルト径を使います。
+    numbers_exceptions:
+    - M22の「22」は軸径をmmで表した数字です。22mm×2.5＝55mm。55mmちょうどなら下限を満たします。
+    lesson:
+      heading: 隣り合う二つの孔のどこを測る？
+      mistake: 44mmは軸径の2倍です。中心間隔が44mmだと、必要な55mmより11mm短くなります。
+      takeaway: ピッチは中心から中心へ、軸径の2.5倍以上。
+      related: S-K6-BOLT-MINIMUM-EDGE-DISTANCE
+      diagram: pitch
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -306,10 +363,19 @@ principles:
       B: 108mm以下
     correct: B
   display_content:
-    rule: 最大縁端距離は、材厚の12倍以下、かつ150mm以下とする。
+    rule: 板厚9mmのとき、孔の中心から板の縁までの距離は108mm以下です。
     applicability:
-    - ボルト接合の縁端距離の上限を検討する場合
-    numbers_exceptions: []
+    - 最大縁端距離には「板厚の12倍以下」と「150mm以下」の2つの条件があります。両方を同時に守れる範囲を探します。
+    numbers_exceptions:
+    - 板厚から求める上限は9mm×12＝108mm。108mmと150mmのうち、先に達する108mmが今回の上限です。
+    lesson:
+      heading: 「かつ」は両方を満たすこと
+      mistake: 例えば120mmは150mm以下ですが、108mmを12mm超えます。150mmだけを見ていると、この超過を見逃します。
+      takeaway: 上限が2つあれば小さい方。板厚12.5mmで両方が150mmになる。
+      more: 150mm÷12＝12.5mmが切替点です。それまでは板厚が1mm増えるごとに上限が12mm増えます。板厚16mmでは12倍が192mmになるので、150mmで頭打ちになります。板厚を横軸、最大縁端距離を縦軸にとったグラフが水平になるのはこのためです。
+      demo: edge-max
+      related: S-K6-BOLT-MINIMUM-EDGE-DISTANCE
+      more_title: グラフが途中から水平になる理由
   verification:
     statement_source: verified
     explanation_completeness: complete

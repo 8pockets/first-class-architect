@@ -77,10 +77,24 @@ class ContentVerification:
 
 
 @dataclass(frozen=True)
+class RuleLesson:
+    heading: str
+    mistake: str
+    takeaway: str
+    more: str | None = None
+    more_title: str | None = None
+    table: tuple[tuple[str, ...], ...] = ()
+    demo: str | None = None
+    diagram: str | None = None
+    related: str | None = None
+
+
+@dataclass(frozen=True)
 class RuleDisplayContent:
     rule: str
     applicability: tuple[str, ...]
     numbers_exceptions: tuple[str, ...]
+    lesson: RuleLesson | None = None
 
 
 @dataclass(frozen=True)
@@ -97,6 +111,7 @@ TypedDisplayContent = RuleDisplayContent | IdentificationDisplayContent
 class DisplayFacet:
     label: str
     values: tuple[str, ...]
+    kind: Literal["prose", "table", "detail"] = "prose"
 
 
 @dataclass(frozen=True)
@@ -105,6 +120,21 @@ class CardDisplayFacets:
     secondary: DisplayFacet
     tertiary: DisplayFacet
     typed: bool
+    lesson: RuleLesson | None = None
+
+    @property
+    def sections(self) -> tuple[DisplayFacet, ...]:
+        """Reading order shared by the card, search, CLI and question sheet."""
+        sections = [self.primary, self.secondary]
+        if self.lesson and self.lesson.table:
+            rows = tuple(" ｜ ".join(row) for row in self.lesson.table)
+            sections.append(DisplayFacet("比較表", rows, "table"))
+        sections.append(self.tertiary)
+        if self.lesson:
+            sections.append(DisplayFacet("覚え方", (self.lesson.takeaway,)))
+            if self.lesson.more and self.lesson.more_title:
+                sections.append(DisplayFacet(self.lesson.more_title, (self.lesson.more,), "detail"))
+        return tuple(sections)
 
 
 @dataclass(frozen=True)

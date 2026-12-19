@@ -26,10 +26,18 @@ principles:
       B: F/1.5である
     correct: A
   display_content:
-    rule: 長期許容支圧応力度はF/1.1で、長期許容引張応力度F/1.5より大きい。
+    rule: 鋼材が局部的に押される支圧の長期許容応力度は、基準強度Fを1.1で割った値です。
     applicability:
-    - 鋼材の長期支圧を検討する場合
-    numbers_exceptions: []
+    - 例えば、ボルトの軸が鋼板の孔の内側に当たって力を伝えると、触れた部分が押されます。この接触部分の押され方を支圧といいます。
+    - 同じ鋼板でも、孔の内側が押される部分を調べるのか、鋼板全体が引っ張られる断面を調べるのかで式が変わります。
+    numbers_exceptions:
+    - 例えばF＝235N/mm²なら、長期の支圧は235÷1.1≒213.6N/mm²です。
+    - 長期の引張りは235÷1.5≒156.7N/mm²です。どちらも小数第2位を四捨五入しています。
+    lesson:
+      heading: 接触面だけに力が集中する場合
+      mistake: F÷1.5は長期の引張りに使う式です。「長期」だけで決めると、接触部分の支圧を見落とします。
+      takeaway: 長期の支圧なら、どこが押されるかを確かめてF÷1.1を選びます。
+      related: S-K6-STEEL-ALLOWABLE-STRESS-DURATION
   verification:
     statement_source: verified
     explanation_completeness: complete

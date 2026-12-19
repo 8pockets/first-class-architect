@@ -12,6 +12,8 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
   let browser, runtime, base, loginScript, google;
   before(async () => {
     google = await googleMock({ imageRows: {
+      鉄骨構造の問題一覧: [["S-K6-BOLT-MINIMUM-EDGE-DISTANCE", "https://image.test/minimum",
+        "https://source.test/minimum", "孔の中心から縁までの寸法です。"]],
       RC造の問題一覧: [["RC-K7-BEAM-FLEXURE-SHEAR", "https://image.test/beam", "https://source.test/beam",
         "梁端のひび割れを確認。", "https://image.test/missing", "https://source.test/other", "表示できない図"]],
     } });
@@ -431,6 +433,90 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await synced();
     await page.locator("#study-progress").waitFor();
     assert.ok(await retry.isHidden());
+  });
+
+  it("keeps rule experiments separate from answers and defers reference images", async t => {
+    const { page, login, requests } = await open(t);
+    await page.goto("/chapters/steel/?view=list&type=rule");
+    await login.waitFor();
+    const cards = page.locator(".principle-card:visible");
+    assert.equal(await cards.count(), 142);
+    assert.equal(await cards.locator(".rule-lesson").count(), 142);
+    assert.equal(await cards.locator(".rule-demo svg").count(), 0);
+    const demo = kind => page.locator(`[data-demo="${kind}"]`);
+    for (const kind of ["slip", "bolts", "edge-min", "edge-max", "brace"]) {
+      const card = cards.filter({ has: demo(kind) });
+      await card.locator("[data-answer-disclosure]").evaluate(node => { node.open = true; });
+      await demo(kind).locator(".demo-result").waitFor();
+    }
+    const reference = cards.filter({ has: demo("edge-min") }).locator(".lesson-images");
+    await reference.waitFor();
+    assert.ok(!requests.includes("/minimum"));
+    const readOriginal = () => page.evaluate(() => ({
+      answers: [...document.querySelectorAll(".answer-key, [data-answer-result]")].map(node => node.textContent),
+      stored: { ...localStorage },
+    }));
+    const initial = await readOriginal();
+    const checks = await page.evaluate(() => {
+      const results = {};
+      for (const panel of document.querySelectorAll(".rule-demo")) {
+        const kind = panel.dataset.demo;
+        const select = (key, value) => panel.querySelector(`[data-param="${key}"][data-value="${value}"]`).click();
+        const value = () => panel.querySelector(".demo-result strong").textContent.replace(/\s/g, "");
+        const start = value();
+        const values = [];
+        if (kind === "slip") {
+          select("faces", 1);
+          values.push(value());
+        } else if (kind === "bolts") {
+          for (const faces of [1, 2]) for (const period of ["long", "short"]) {
+            select("faces", faces);
+            select("period", period);
+            values.push(value());
+          }
+        } else if (kind === "edge-min") {
+          const input = panel.querySelector("select");
+          for (const option of input.options) {
+            input.value = option.value;
+            input.dispatchEvent(new Event("change"));
+            for (const finish of ["cut", "rolled"]) {
+              select("finish", finish);
+              values.push(value());
+            }
+          }
+        } else {
+          const input = panel.querySelector("input");
+          for (let n = +input.min; n <= +input.max; n += +input.step) {
+            input.value = n;
+            input.dispatchEvent(new Event("input"));
+            values.push(value());
+          }
+        }
+        const changed = panel.querySelector(".demo-comparison").hidden === false;
+        panel.querySelector("[data-demo-reset]").click();
+        results[kind] = { values, reset: changed && start === value() &&
+          panel.querySelector(".demo-comparison").hidden && panel.querySelector("[data-demo-reset]").disabled };
+      }
+      return results;
+    });
+    for (const result of Object.values(checks)) assert.ok(result.reset);
+    assert.deepEqual(checks.slip.values, ["0.45"]);
+    assert.deepEqual(checks.bolts.values, ["5本以上", "4本以上", "3本以上", "2本以上"]);
+    assert.deepEqual(checks["edge-min"].values,
+      [22, 18, 28, 22, 34, 26, 38, 28, 44, 32, 49, 36].map(n => n + "mm以上"));
+    assert.deepEqual(checks["edge-max"].values,
+      Array.from({ length: 39 }, (_, i) => Math.min(72 + 6 * i, 150) + "mm以下"));
+    assert.deepEqual(checks.brace.values, ["1.0倍", "1.1倍", "1.2倍", "1.3倍", "1.4倍", "1.5倍", "1.5倍", "1.5倍"]);
+    assert.deepEqual(await readOriginal(), initial);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), phone.width);
+    await demo("brace").locator(".demo-drawing button").last().click();
+    await page.locator(".image-viewer[open] svg").waitFor();
+    await page.locator(".image-viewer header button").click();
+    await reference.locator("summary").click();
+    await reference.locator(".explanation-image a").waitFor();
+    await page.waitForFunction(() => !document.querySelector(".lesson-images img"));
+    assert.ok(requests.includes("/minimum"));
+    assert.ok(await demo("edge-min").isVisible());
   });
 
   it("shows images below the explanation text, opens the viewer and keeps sources on failure", async (t) => {

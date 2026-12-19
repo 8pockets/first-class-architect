@@ -121,12 +121,27 @@ principles:
       B: '9'
     correct: B
   display_content:
-    rule: FA材の炭素鋼H形鋼梁では、フランジ上限は9√(235/F)、ウェブ上限は60√(235/F)で、F＝235N/mm²なら平方根の部分は1になる。フランジは9、ウェブは60である。
+    rule: 求めるのはフランジの上限です。FAの炭素鋼H形鋼梁でF＝235N/mm²なら、上限は9です。
     applicability:
-    - 炭素鋼H形鋼梁
-    - 部材種別FA
-    - 同じH形鋼のフランジとウェブを比較する場合
-    numbers_exceptions: []
+    - H形断面の上下に張り出す板がフランジ、上下をつなぐ板がウェブです。幅厚比は、板の幅が厚さの何倍かを表します。部位によって上限式が変わります。
+    numbers_exceptions:
+    - 両方の式に共通する√(235/F)へ235を入れると、√(235/235)＝1。フランジは9×1＝9です。
+    lesson:
+      heading: 上下の板と中央の板で式を使い分ける
+      mistake: 60は上下をつなぐウェブの上限です。鋼種も部材種別も同じなので、表を引くときは部位の見出しまで確認しましょう。
+      takeaway: 上下のフランジは9、間のウェブは60。F＝235のときの組合せ。
+      table:
+      - - 部位
+        - FAの上限式
+        - F＝235の上限
+      - - フランジ
+        - 9√(235÷F)
+        - '9'
+      - - ウェブ
+        - 60√(235÷F)
+        - '60'
+      related: S-K6-STEEL-DIAMETER-THICKNESS-RATIO-SMALLER-PREFERRED
+      diagram: h-beam
   verification:
     statement_source: verified
     explanation_completeness: complete

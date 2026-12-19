@@ -63,13 +63,27 @@ principles:
       B: 4m
     correct: B
   display_content:
-    rule: トラス圧縮材の構面内座屈長さは節点間距離、構面外座屈長さは横補剛間隔とする。
+    rule: トラスの面から手前や奥に弓なりになるときは、横補剛で支えた点の間隔、4mを使います。
     applicability:
-    - トラスを構成する圧縮部材
-    - 構面内座屈と構面外座屈を区別
-    - トラス弦材
-    - 精算によらない場合
+    - トラスを正面から見ると、斜材が弦材に取り付く節点が2mおきにあります。これはトラスの面の中で曲がるときの支えです。
+    - 面の外に倒れる動きを止めるのは、奥行き方向から支える横補剛です。精算を省く今回は、その方向の支えから次の支えまでを座屈長さとします。
     numbers_exceptions: []
+    lesson:
+      heading: どの向きの動きを止める支え？
+      mistake: 2mごとに節点があっても、各節点で横倒れを止められるとは限りません。
+      takeaway: 座屈する向きを決めてから、その向きを支える点を探す。
+      table:
+      - - 座屈の向き
+        - 支えの間隔
+        - 座屈長さ
+      - - 構面内
+        - 節点間
+        - 2m
+      - - 構面外
+        - 横補剛間
+        - 4m
+      related: S-K6-BEAM-LATERAL-BUCKLING-COUNTERMEASURES
+      diagram: truss
   verification:
     statement_source: verified
     explanation_completeness: complete

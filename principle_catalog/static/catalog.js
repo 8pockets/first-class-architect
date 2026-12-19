@@ -285,14 +285,19 @@
     const figure = card.querySelector(".practice-question .question-figure svg")?.getAttribute("aria-label");
     const facets = [...card.querySelectorAll(".three-point > div")].map((facet) => {
       const value = facet.querySelector("dd");
-      const points = [...(value?.querySelectorAll("li") ?? [])].map((point) => clean(point.textContent));
+      const rows = [...value.querySelectorAll("tr")].map(row =>
+        [...row.cells].map(cell => clean(cell.textContent)).join(" ｜ "));
+      if (rows.length) return [clean(facet.querySelector("dt").textContent), ...rows].join("\n");
+      const points = [...value.querySelectorAll("li, p")].map((point) => clean(point.textContent));
       return `${clean(facet.querySelector("dt")?.textContent)}：${points.length ? points.join("／") : clean(value?.textContent)}`;
     });
+    const more = text(".lesson-more > p");
+    if (more) facets.push(text(".lesson-more > summary") + "：" + more);
     const sources = [...card.querySelectorAll(".authority-sources > li")].map((source) => {
       const url = source.querySelector("a")?.getAttribute("href");
       return `${clean(source.textContent)}${url ? `\n${url}` : ""}`;
     });
-    const origin = text(".source-provenance > span");
+    const origin = text(".lesson-sources > p") || text(".source-provenance > span");
     if (origin) sources.unshift(origin);
     return [
       `一級建築士試験の${card.dataset.chapterTitle ?? "鉄骨構造"}を勉強しています。以下の学習問題を日本語で詳しく解説してください。`,

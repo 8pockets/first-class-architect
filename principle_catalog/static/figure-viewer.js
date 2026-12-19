@@ -70,13 +70,15 @@
     return svg.getAttribute("aria-label") || svg.querySelector("title")?.textContent || "問題の図";
   }
   function bindDiagrams(root) {
-    for (const svg of root.querySelectorAll(".question-figure > svg, .practice-figure > svg")) {
+    for (const svg of root.querySelectorAll(".question-figure > svg, .practice-figure > svg, .lesson-figure > svg")) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "figure-zoom";
       button.setAttribute("aria-label", "図を拡大　" + diagramLabel(svg));
       button.setAttribute("aria-haspopup", "dialog");
-      button.onclick = () => view(svg, svg.closest(".practice-figure") ? "追加資料の図" : "問題の図");
+      const title = svg.closest(".lesson-figure") ? "解説の図"
+        : svg.closest(".practice-figure") ? "追加資料の図" : "問題の図";
+      button.onclick = () => view(svg, title);
       svg.replaceWith(button);
       button.append(svg);
     }

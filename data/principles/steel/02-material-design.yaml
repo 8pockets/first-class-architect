@@ -8,14 +8,29 @@ principles:
   order: 1
   type: rule
   display_content:
-    rule: 長期の圧縮・引張・曲げ許容応力度はF/1.5、長期せん断はF/(1.5√3)、短期の圧縮・引張・曲げはF、短期せん断はF/√3とする。
+    rule: 同じ鋼材で同じ種類の力を比べると、短期許容応力度は長期の1.5倍です。
     applicability:
-    - 構造用鋼材
-    - 座屈による低減を別途要しない応力度
-    - 長期荷重
-    - 鋼材母材
+    - 許容応力度は、設計で許される単位面積当たりの力の上限です。ここでは鋼材本体を扱い、圧縮で部材が横に曲がる座屈による低減は考えません。
+    - 基準強度をFとします。引張りなら長期の上限はF÷1.5、短期はFです。長期の値に1.5を掛けると、ちょうどFに戻ります。
     numbers_exceptions:
-    - 長期の圧縮・引張・曲げ許容応力度はF/1.5、長期せん断はF/(1.5√3)、短期の圧縮・引張・曲げはF、短期せん断はF/√3とする。
+    - せん断でも、長期のF÷(1.5×√3)に1.5を掛けると短期のF÷√3になります。
+    lesson:
+      heading: 長期の式を短期の式に直す
+      mistake: 「長期が短期の1.5倍」では、長期の引張りの上限が1.5Fになり、F÷1.5と逆です。
+      takeaway: 長期から短期へは1.5を掛け、短期から長期へは1.5で割ります。
+      table:
+      - - 力の種類
+        - 長期
+        - 短期
+      - - 圧縮・引張り・曲げ
+        - F÷1.5
+        - F
+      - - せん断
+        - F÷(1.5×√3)
+        - F÷√3
+      more: 例えば基準強度が235N/mm²なら、引張りは長期が235÷1.5＝156.66…N/mm²、短期が235N/mm²です。途中の値を丸めずに1.5倍すれば、元の235に戻ります。
+      related: S-K6-STEEL-MATERIAL-STRENGTH-JIS-FACTOR
+      more_title: F＝235N/mm²で確かめる
   principle: 構造用鋼材の長期・短期許容応力度
   question:
     prompt: 座屈による低減を別途要しない構造用鋼材で、長期と短期の許容応力度の関係について、正しい結論はどちらか。
@@ -41,7 +56,7 @@ principles:
     authoritative_sources:
     - kind: law
       title: 建築基準法施行令（e-Gov現行本文、2026-10-06照合）
-      locator: 第90条第1項表一・第2項
+      locator: 第90条 表一（長期・短期）
       url: https://laws.e-gov.go.jp/law/325CO0000000338
       supports:
       - statement
@@ -91,13 +106,26 @@ principles:
       B: 短期許容応力度を算定する基準強度
     correct: A
   display_content:
-    rule: 鋼材の材料強度は圧縮・引張・曲げでF、せん断でF/√3とする。告示で対象とするJIS適合炭素鋼では、材料強度用の基準強度を許容応力度用の値の1.1倍以下にできる。許容応力度への一律の1.1倍加算ではない。
+    rule: 対象のJIS適合鋼材で1.1倍まで引き上げられるのは、材料強度を求めるための基準強度です。
     applicability:
-    - 建築基準法施行令第96条の材料強度
-    - 1.1倍以下の特例は平成12年建設省告示第2464号第三の対象JIS適合品
-    - 材料強度用Fと許容応力度用Fを区別する
+    - 許容応力度は、設計で許す応力度の上限です。一方、材料強度は部材がどこまで力に耐えられるかを計算するときに使います。両方の式に同じ記号Fが登場します。
+    - この特例は、平成12年建設省告示第2464号第三にある規定です。構造用鋼材では、第一の表に掲げるJISに適合する炭素鋼が対象です。
     numbers_exceptions:
-    - 1.1倍以下の特例は平成12年建設省告示第2464号第三の対象JIS適合品
+    - 例えば、許容応力度用のFが235N/mm²なら、材料強度用のFは最大で235×1.1＝258.5N/mm²です。1.1倍は選べる上限です。
+    lesson:
+      heading: 1.1倍を使える計算はどれ？
+      mistake: 短期の引張りも式はFですが、ここに258.5N/mm²を入れると、許容応力度にまで特例を広げてしまいます。この例で短期の上限は235N/mm²です。
+      takeaway: 1.1倍を使う前に、材料強度の計算か、対象のJIS適合品かを確かめます。
+      table:
+      - - 引張りの計算例
+        - 基準強度F
+      - - 短期許容応力度用
+        - 235N/mm²
+      - - 材料強度用の上限
+        - 258.5N/mm²
+      more: 材料強度を求めるときは、選んだ材料強度用のFを使います。圧縮・引張り・曲げの材料強度はF、せん断はF÷√3です。
+      related: S-K6-STEEL-ALLOWABLE-STRESS-DURATION
+      more_title: 材料強度の式に戻してみる
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -155,12 +183,27 @@ principles:
       B: 200N/mm²
     correct: B
   display_content:
-    rule: 完全溶込み溶接部は、長期の圧縮・引張・曲げをF/1.5、長期せん断をF/(1.5√3)、短期の圧縮・引張・曲げをF、短期せん断をF/√3とする。
+    rule: 完全溶込み溶接の長期引張にはFを1.5で割る式を使うので、答えは200N/mm²です。
     applicability:
-    - 建築基準法施行令第92条の突合せ溶接に相当する完全溶込み溶接
-    - 母材鋼種に応じた適切な溶接材料を使用
-    - Fは許容応力度用の溶接部基準強度
-    numbers_exceptions: []
+    - 完全溶込み溶接は、板の厚さ全体にわたって溶け合う接合です。許容応力度の表では「突合せ」に当たります。
+    - 引張は板を引き離す力、せん断は互いにずらす力です。今回は「長期」の行と「引張」の列が交わるところを読みます。
+    numbers_exceptions:
+    - 基準強度F＝300N/mm²を入れると、F÷1.5＝300N/mm²÷1.5＝200N/mm²です。
+    lesson:
+      heading: 長期の引張りに使う式を選ぶ
+      mistake: 約173N/mm²は「短期」の「せん断」の値です。300N/mm²÷√3≒173.2N/mm²となり、整数に丸めると173N/mm²です。期間も力の種類も違います。
+      takeaway: 許容応力度の式を選ぶときは、溶接形式、長期か短期か、力の種類の順に見ます。
+      table:
+      - - 突合せ
+        - 引張
+        - せん断
+      - - 長期
+        - F/1.5
+        - F/(1.5√3)
+      - - 短期
+        - F
+        - F/√3
+      related: S-K6-WELD-ALLOWABLE-STRESS-NONFULL-PENETRATION
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -209,12 +252,29 @@ principles:
       B: 突合せ溶接の√3倍のF/1.5とする
     correct: A
   display_content:
-    rule: 施行令第92条の突合せ以外の溶接（すみ肉溶接等）は、のど断面の長期許容応力度をF/(1.5√3)、短期をF/√3とする。材料強度は第98条により定め、材料強度用Fと許容応力度用Fを混同しない。
+    rule: すみ肉溶接の長期せん断には、完全溶込みの突合せ溶接と同じF/(1.5√3)を使います。
     applicability:
-    - すみ肉溶接等の有効のど断面
-    - 許容応力度の比較には同じ溶接部基準強度Fを用いる
-    - 部分溶込み溶接の使用可否は別に確認する
-    numbers_exceptions: []
+    - ここでのFは溶接部の許容応力度を求めるための基準強度です。Fも「長期」という条件も両方の溶接で同じです。
+    - 「せん断」の列を縦に読んでください。板をずらす力に対しては、溶接形式を変えても式の分母に√3が残ります。
+    numbers_exceptions:
+    - F/(1.5√3)は、まずFを1.5で割り、その結果をさらに√3で割る式です。
+    lesson:
+      heading: 「長期」と「せん断」の二つの条件を拾う
+      mistake: F/1.5は突合せ溶接の長期引張などで使う値です。すみ肉に替えたことを理由に√3を掛けると、せん断の式から必要な割り算が消えてしまいます。
+      takeaway: 長期せん断を比べるときは、せん断の列から動かずに溶接形式を替えます。
+      table:
+      - - 長期の値
+        - 引張
+        - せん断
+      - - 突合せ
+        - F/1.5
+        - F/(1.5√3)
+      - - すみ肉
+        - F/(1.5√3)
+        - F/(1.5√3)
+      more: 例えばF＝300N/mm²なら、どちらの長期せん断も300N/mm²÷1.5÷√3＝200N/mm²÷√3≒115.5N/mm²です。材料強度を求める場合は別の表を使います。
+      related: S-K6-WELD-ALLOWABLE-STRESS-FULL-PENETRATION
+      more_title: F＝300N/mm²で確かめる
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -242,12 +302,18 @@ principles:
       B: 50から約33へ小さくなる
     correct: B
   display_content:
-    rule: 円形鋼管では径厚比D/tが小さい方が、同じ径に対する板厚が厚くなり局部座屈を抑えやすい。
+    rule: 外径を同じにして板厚を増すと、径厚比は50から約33へ小さくなります。
     applicability:
-    - 円形鋼管の局部座屈に関する比較
-    - 同じ鋼種・外径・載荷条件
-    - 軽量化などを含む設計全体の最適性とは別の比較
-    numbers_exceptions: []
+    - 径厚比は「外径が板厚の何倍か」を表す数です。外径Dが分子、板厚tが分母です。板厚が増すほど、同じ外径の中に板厚が入る回数は減ります。
+    numbers_exceptions:
+    - 変更前は300mm÷6mm＝50、変更後は300mm÷9mm＝33.33…です。長さ同士を割るので単位は付きません。
+    lesson:
+      heading: Dとtのどちらが変わる？
+      mistake: 約33から50という順番は、板厚を9mmから6mmへ薄くした場合です。
+      takeaway: 径厚比は外径÷板厚。厚くするほど分母が大きくなる。
+      more: 同じ外径で径厚比が小さい鋼管は、管の壁が相対的に厚くなります。壁の一部分が先にへこむ局部座屈を抑えやすくなります。
+      related: S-K6-FA-H-BEAM-FLANGE-WEB-WIDTH-THICKNESS-LIMITS
+      more_title: 径厚比と局部座屈の関係
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -277,11 +343,19 @@ principles:
       B: 325N/mm²
     correct: B
   display_content:
-    rule: 降伏点の下限と引張強さの下限の0.7倍を比べ、小さい方を採る。490×0.7＝343N/mm²は325N/mm²より大きいので、Fは325N/mm²となる。実際の設計用Fは、鋼種・板厚に対応する告示値又は認定値を確認する。
+    rule: 引張強さの下限の70％と降伏点の下限を比べると、小さい方の325N/mm²が基準強度Fです。
     applicability:
-    - 規格上の下限値から基準強度Fを求める場合
-    - 実測した降伏点・引張強さをそのままFに代入しない
-    numbers_exceptions: []
+    - 降伏点は元に戻らない変形が目立ち始めるときの応力度です。引張強さは引張試験の最大荷重を元の断面積で割った値です。両方とも規格上の下限を使います。
+    numbers_exceptions:
+    - 引張強さの下限だけに0.7を掛けます。490N/mm²×0.7＝343N/mm²です。
+    - 降伏点の下限は325N/mm²のままです。325＜343なので、F＝325N/mm²です。
+    lesson:
+      heading: まず70％を計算し、もう一方の下限と比べる
+      mistake: 343N/mm²は引張強さから求めた候補です。ここで止めると、もう一つの条件である降伏点の下限を超えてしまいます。
+      takeaway: 引張強さの下限を7割にしてから、降伏点の下限と比べて小さい方を選びます。
+      more: この問題は二つの規格下限からFを決める考え方を扱います。実際に部材のFを選ぶときは、鋼種と板厚に対応する告示値や認定値を確認します。製品ごとの試験結果をそのまま使うことはできません。
+      related: S-K6-EXAM-SN490-F40
+      more_title: 実際の設計でFを確認するとき
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -348,12 +422,20 @@ principles:
       B: 設計上は変わらない
     correct: B
   display_content:
-    rule: 常温の通常の構造用鋼では、SN400からSN490へ鋼種の強度を変えても、設計上のヤング係数Eを同じ値として扱う。
+    rule: 常温のSN400とSN490は、弾性域の傾きであるヤング係数Eを設計上同じ値とします。
     applicability:
-    - 常温・弾性範囲
-    - SN400とSN490など通常の構造用鋼
-    - 火災時の高温状態は対象外
-    numbers_exceptions: []
+    - 横軸をひずみ（伸び÷元の長さ）、縦軸を応力度とします。力を除くと元に戻る範囲で、原点から伸びる直線の傾きがEです。
+    - 二つの鋼材を同じだけひずませたとき、どちらもこの直線の範囲なら、必要な応力度は同じです。
+    numbers_exceptions:
+    - 例としてE＝205,000N/mm²、ひずみを0.05％＝0.0005とすると、どちらも応力度は205,000×0.0005＝102.5N/mm²です。
+    lesson:
+      heading: グラフのどこがヤング係数？
+      mistake: 490÷400は、鋼種名が示す引張強さの区分の比です。これを傾きに掛けると、強さと弾性域での変形のしにくさを混同します。
+      takeaway: 応力とひずみのグラフでは、最初の傾きと到達する高さを分けて見ます。
+      more: 同じ荷重、スパン、断面、支え方の鉄骨梁では、弾性域のたわみも鋼種の変更だけでは小さくなりません。火災などで鋼材が高温になれば、常温のEをそのまま使えるとは限りません。
+      related: S-K6-STEEL-BEAM-DEFLECTION-CHECK
+      diagram: elastic-slope
+      more_title: 鋼種を替えると梁のたわみは変わる？
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -379,10 +461,18 @@ principles:
       B: 約2.0×10^4N/mm²
     correct: B
   display_content:
-    rule: 鋼材のヤング係数は通常のコンクリートの概ね10倍程度である。ただしコンクリートのEは圧縮強度・単位容積質量などで変わり、厳密な一定比ではない。ここでは2.0×10^5を10で割り、約2.0×10^4N/mm²となる。
+    rule: 常温の普通コンクリートのヤング係数は鋼材の約10分の1なので、約2.0×10⁴N/mm²です。
     applicability:
-    - 常温の通常の構造用鋼と普通コンクリートの概略比較
-    numbers_exceptions: []
+    - ヤング係数Eは、材料に力を加えたときの変形のしにくさを表します。同じ応力度なら、Eが大きい鋼材の方がひずみは小さくなります。
+    numbers_exceptions:
+    - 鋼材の2.0×10⁵N/mm²は200,000N/mm²です。普通コンクリートの概算値は200,000÷10＝20,000N/mm²、つまり2.0×10⁴N/mm²です。
+    lesson:
+      heading: 鋼材の値を10で割ってみる
+      mistake: 2.0×10⁵N/mm²は問題で与えられた鋼材の値です。これをそのまま選ぶと、両者が同じだけ変形しにくいことになります。
+      takeaway: 「鋼材が約10倍」なら、鋼材から普通コンクリートへは10で割ります。
+      more: コンクリートのEは、圧縮強度や単位体積当たりの重さによって変わります。10分の1は概算に使う目安です。
+      related: S-K6-STEEL-YOUNGS-MODULUS-STRENGTH-INDEPENDENT
+      more_title: コンクリートの種類が違うとき
   verification:
     statement_source: verified
     explanation_completeness: complete

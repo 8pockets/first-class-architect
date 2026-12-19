@@ -57,10 +57,17 @@ principles:
       B: 突合せ溶接側へ全応力を集中
     correct: A
   display_content:
-    rule: 突合せ溶接とすみ肉溶接を混用する場合は、それぞれの許容耐力に応じて応力を分担する。
+    rule: 突合せ溶接とすみ肉溶接を同じ継手で使うときは、それぞれの許容耐力に応じて力を分けます。
     applicability:
-    - 突合せ溶接とすみ肉溶接を同じ接合部で併用する場合
-    numbers_exceptions: []
+    - 許容耐力は、その溶接が設計上どれだけの力を伝えられるかを表す値です。両方の溶接の許容耐力を同じ単位で比べて、分担の比を決めます。
+    numbers_exceptions:
+    - 例えば突合せが80kN、すみ肉が40kNなら、許容耐力の比は80対40、つまり2対1です。
+    - 例えば合計90kNを2対1に分けるには、まず90kN÷（2＋1）＝30kNと3等分します。突合せは30kN×2＝60kN、すみ肉は30kN×1＝30kNを負担します。
+    lesson:
+      heading: 二つの溶接に力をどう振り分ける？
+      mistake: 突合せの方が強い場合でも、すみ肉の分担がゼロになるわけではありません。この例で突合せだけに90kNを負担させると、許容耐力80kNを超えます。
+      takeaway: 2種類の溶接で分担するときは、各溶接が伝えられる力の比を使います。
+      related: S-K6-MIXED-WELD-ORDINARY-BOLT-LOAD-SHARING
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -89,10 +96,18 @@ principles:
       B: 普通ボルト30kNと溶接30kNに分担する
     correct: A
   display_content:
-    rule: 溶接と普通ボルトを混用する接合では、全応力を溶接が負担するものとする。
+    rule: 普通ボルトと溶接を併用する新設の継手では、溶接だけで60kNを伝えられるようにします。
     applicability:
-    - 溶接接合と普通ボルト接合の混用
-    numbers_exceptions: []
+    - 最初にボルトの種類を確認します。今回の普通ボルトでは、接合部の許容耐力を求めるときに、ボルトの分を溶接の耐力に足せません。
+    numbers_exceptions:
+    - 伝える力は60kNです。普通ボルトの負担として差し引ける分は0kNなので、溶接に必要な許容耐力は60kN−0kN＝60kN以上です。
+    lesson:
+      heading: 普通ボルトが力を受け始めるタイミング
+      mistake: 30kNずつなら合計は60kNです。ところが設計で算入できるのは溶接の30kNですから、必要な60kNに対して60kN−30kN＝30kN足りません。
+      takeaway: 耐力を足す前に、併用した接合方法で分担を認められるか確認しましょう。
+      more: 高力ボルト摩擦接合と溶接を併用する場合は扱いが変わります。高力ボルトを先に締め付けてから溶接する場合に、両者の許容耐力を加算できます。
+      related: S-K6-EXISTING-RIVET-JOINT-WELDED-EXTENSION-LOAD-SHARING
+      more_title: 高力ボルト摩擦接合の場合
   verification:
     statement_source: verified
     explanation_completeness: complete

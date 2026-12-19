@@ -31,12 +31,17 @@ principles:
       B: 600mm²
     correct: A
   display_content:
-    rule: すみ肉溶接部の有効面積は、有効長さと有効のど厚の積で求める。
+    rule: 溶接1本の有効面積は、有効長さ100mmに有効のど厚4.2mmを掛けた420mm²です。
     applicability:
-    - すみ肉溶接部
-    - すみ肉溶接の耐力計算
+    - 力を伝える面を、溶接線に沿って細長く伸びる長方形として考えます。長辺が有効長さ、短辺が有効のど厚です。
+    - 今回は両方とも「有効」として与えられています。長さから両端分を引いたり、厚さにもう一度0.7を掛けたりする必要はありません。
     numbers_exceptions:
-    - 本問は100mm×4.2mm＝420mm²。有効のど厚4.2mmを使い、すみ肉サイズを代わりに掛けない。
+    - 有効面積＝100mm×4.2mm＝420mm²です。長さ同士を掛けるので、単位もmm×mm＝mm²になります。
+    lesson:
+      heading: 有効面積を長方形として考える
+      mistake: 600mm²を有効長さで割り戻すと、600mm²÷100mm＝6mmです。等脚45°のすみ肉なら、この6mmは板に沿うサイズです。掛けるのは6mm×0.7＝4.2mmの方です。
+      takeaway: 面積に使う2辺が「有効長さ」と「有効のど厚」になっているかを見ます。
+      related: S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -45,12 +50,17 @@ principles:
   order: 2
   type: rule
   display_content:
-    rule: まわし溶接を含む溶接全長から、すみ肉サイズの2倍を減じた長さを有効長さとする。
+    rule: すみ肉溶接の有効長さは、まわし溶接を含む全長から、両端合わせてサイズの2倍を引きます。
     applicability:
-    - すみ肉溶接
-    - 突合せ溶接と異なり、全長を連続溶接しなくてもよい
+    - 板の角を曲がって続けた部分が「まわし溶接」です。まず、そこも含めて溶接の始点から終点までをたどり、全長を求めます。
+    - 始点と終点では、力を伝える厚さが十分に取れないことがあります。そこで両端から、板に沿って測るすみ肉のサイズと同じ長さを引きます。
     numbers_exceptions:
-    - 計算例：溶接全長132mm、サイズ6mmなら、有効長さは132−2×6＝120mm。全長132mmをそのまま用いない。
+    - 例えば、まわし溶接込みの全長が132mm、サイズが6mmなら、始点と終点で6mmずつ引きます。両端分は6mm×2＝12mm、有効長さは132−2×6＝120mmです。
+    lesson:
+      heading: 溶接線をたどり、始点と終点の分を引く
+      mistake: まわし溶接を全長に含めても、始点と終点は残ります。132mmをそのまま使うと、両端の12mmまで有効と見込んでしまいます。
+      takeaway: まず角を曲がった部分も数え、次に始点と終点の分を引きましょう。
+      related: S-K6-FILLET-WELD-EFFECTIVE-AREA
   principle: すみ肉溶接の有効長さ
   question:
     prompt: まわし溶接を含むすみ肉溶接について、有効長さの定め方として正しい結論はどちらか。
@@ -70,6 +80,14 @@ principles:
     question_codes:
     - '20182'
     - '24172'
+    authoritative_sources:
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 7章6節 溶接接合、冊子78〜79頁
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf#page=84
+      supports:
+      - explanation
+      - conditions
   prerequisites: []
   editorial_status: source_checked
 - id: S-K6-FILLET-WELD-ANATOMY
@@ -161,12 +179,20 @@ principles:
       B: 4.2mm
     correct: B
   display_content:
-    rule: すみ肉溶接のサイズは薄い方の母材板厚以下とし、有効のど厚はサイズの0.7倍とする。
+    rule: 等脚45°のすみ肉溶接では、サイズ6mmの0.7倍に当たる4.2mmを有効のど厚とします。
     applicability:
-    - 等脚45度すみ肉溶接の有効のど厚
-    - 余盛・深溶込みを追加算入しない基本計算
+    - 溶接部を輪切りにして、直角を挟む2辺が同じ長さの三角形を思い浮かべてください。板に沿って測る2辺の長さが、どちらもサイズ6mmです。
+    - 直角の頂点から斜辺に垂直な線を引きます。この線の長さが、力を伝える厚さとして使う「有効のど厚」です。
     numbers_exceptions:
-    - 本問は0.7×6mm＝4.2mm。6mmはサイズであり、有効のど厚そのものではない。
+    - すみ肉溶接の有効のど厚は、サイズに係数0.7を掛けます。0.7×6mm＝4.2mmです。
+    lesson:
+      heading: 直角三角形のどこを測る？
+      mistake: 6.0mmは板に沿った長さです。三角形の頂点から斜辺までの最短距離はそれより短いので、同じ6.0mmにはなりません。
+      takeaway: すみ肉の断面で、板に沿うのがサイズ、斜辺に直角なのがのど厚です。
+      more: 直角二等辺三角形の高さは、直角を挟む辺の長さの1/√2倍、約0.707倍です。設計の基本計算では0.7倍とし、表面の盛り上がりや深く溶け込んだ分を加えません。
+      related: S-K6-FILLET-WELD-EFFECTIVE-AREA
+      diagram: fillet
+      more_title: 係数0.7を三角形から考える
   verification:
     statement_source: verified
     explanation_completeness: complete

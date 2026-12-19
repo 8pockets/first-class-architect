@@ -142,11 +142,15 @@ def export_question_sheet(
 
         group, subtopic = labels[view.taxonomy.assignments[item.id]]
         facets = display_facets(view, item)
-        explanation = "\n".join(
-            f"{facet.label}：{'、'.join(facet.values)}"
-            for facet in (facets.primary, facets.secondary, facets.tertiary)
-            if facet.values
-        )
+        lines = []
+        for facet in facets.sections:
+            if not facet.values:
+                continue
+            if facet.kind == "table":
+                lines.extend((facet.label, *facet.values))
+            else:
+                lines.append(facet.label + "：" + (" " if facets.lesson else "、").join(facet.values))
+        explanation = "\n".join(lines)
         sources = [f"主教材 p.{page}" for page in item.source.pages]
         sources.extend(item.source.question_codes)
         sources.extend(

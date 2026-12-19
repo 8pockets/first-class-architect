@@ -8,15 +8,29 @@ principles:
   order: 1
   type: rule
   display_content:
-    rule: 本溶接が被覆アーク・ガスシールドアーク・セルフシールドアーク溶接の場合、組立溶接の最小ビード長は板厚6mm以下で30mm、6mm超で40mmとする。サブマージアーク溶接の場合はそれぞれ50mm、70mmとする。
+    rule: 板厚12mmで本溶接がガスシールドアーク溶接なので、組立溶接の最小ビード長は40mmです。
     applicability:
-    - 組立溶接のビード長
-    - 本溶接の方法を区別する
-    - 異なる板厚を接合するときは厚い方の板厚で判定する
+    - 組立溶接は、本溶接の前に部材の位置を保つための溶接です。ビード長は、溶接したひと続きの部分を、溶接線に沿って測った長さです。
+    - 表の行は板厚、列は後で行う本溶接の方法で選びます。板厚が異なるときは、厚い方の板で判定します。
     numbers_exceptions:
-    - 被覆・ガスシールド・セルフシールド：6mm以下30mm、6mm超40mm
-    - サブマージアーク：6mm以下50mm、6mm超70mm
-    - 脚長とビード長は異なる寸法であり、ここではビード長を判定する
+    - 12mmは6mmを超えるので、下の行を読みます。「ガスシールド」の列と交わる40mmが最小値です。6mmちょうどなら上の行で30mmです。
+    lesson:
+      heading: 板厚と本溶接の方法を順に確認する
+      mistake: 70mmは、同じ板厚で本溶接をサブマージアーク溶接にした場合の最小値です。今回も70mmなら長さは足りますが、最小値を尋ねています。
+      takeaway: 組立溶接の長さを決めるときは、板厚と本溶接の方法を組にして読みます。
+      table:
+      - - 板厚
+        - ガスシールド
+        - サブマージ
+      - - 6mm以下
+        - 30mm
+        - 50mm
+      - - 6mm超
+        - 40mm
+        - 70mm
+      more: 被覆アーク溶接とセルフシールドアーク溶接も、ガスシールドアーク溶接と同じ列を使います。ビードが極端に短いと周囲の冷たい鋼材で急に冷え、硬くなって粘りを失い、割れやすくなります。
+      related: S-K6-MINIMIZE-WELD-DISTORTION-AND-RESIDUAL-STRESS
+      more_title: ほかの溶接方法の下限
   principle: 組立溶接のショートビード防止
   question:
     prompt: 板厚12mmの鋼板を組み立て、本溶接をガスシールドアーク溶接で行う。組立溶接の最小ビード長として正しい結論はどちらか。
@@ -47,6 +61,13 @@ principles:
       url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
       supports:
       - statement
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 7章6節 溶接接合、冊子78〜79頁
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf#page=84
+      supports:
+      - explanation
       - conditions
   prerequisites:
   - S-K6-PREHEAT-PREVENTS-LOW-TEMPERATURE-CRACKING
@@ -128,11 +149,25 @@ principles:
       B: 梁端と同じ完全溶込み溶接
     correct: A
   display_content:
-    rule: 通常の組立H形鋼を製作するフランジとウェブの長手方向接合には、すみ肉溶接を用いる。梁端のフランジと柱の接合とは区別する。
+    rule: 通常の組立H形鋼では、フランジ板とウェブ板がつくる隅を、材の長手方向にすみ肉溶接します。
     applicability:
-    - 通常の組立H形鋼の断面製作
-    - 特別に完全溶込みを要求する設計は別扱い
+    - 梁を端から見たとき、上下の板がフランジ、上下をつなぐ中央の板がウェブです。板を組み合わせると、ウェブの両側に直角の隅ができます。
+    - すみ肉溶接は、この隅を断面が三角形になるように埋める方法です。ここでは梁の長さに沿って板同士をつなぎます。
     numbers_exceptions: []
+    lesson:
+      heading: H形断面のどこに溶接線が走る？
+      mistake: 完全溶込み溶接を使う代表例は、梁の端でフランジを柱側につなぎ、曲げによる引張力や圧縮力を伝える箇所です。今回つなぐ相手は同じ梁のウェブです。
+      takeaway: フランジの相手がウェブか柱側の部材か、先に確かめましょう。
+      table:
+      - - 接合する場所
+        - 通常の溶接方法
+      - - 梁の長さに沿う板の隅
+        - すみ肉溶接
+      - - 梁端のフランジと柱側
+        - 完全溶込み溶接
+      more: 設計で完全溶込みを指定する場合は、その指定に従います。ここでは通常の組立H形鋼の製作を比べています。
+      related: S-K6-PARTIAL-PENETRATION-WELD-APPLICABILITY
+      more_title: 溶込みの指定がある場合
   verification:
     statement_source: verified
     explanation_completeness: complete

@@ -206,7 +206,7 @@ def study_brief(item_id: str, *, reveal: bool = False) -> str:
         f"B. {item.question.choice_b}\n"
     )
     blocks: list[str] = []
-    for facet in (facets.primary, facets.secondary, facets.tertiary):
+    for facet in facets.sections:
         if not facet.values:
             body = "—"
         elif len(facet.values) == 1:

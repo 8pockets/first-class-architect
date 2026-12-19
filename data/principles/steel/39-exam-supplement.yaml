@@ -160,10 +160,26 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: SN材A種にはシャルピー吸収エネルギーの下限規定がない。B種・C種の適用範囲における要求と区別する。
-    applicability: *id003
+    rule: SN材のA種には、シャルピー吸収エネルギーの下限規定がありません。
+    applicability:
+    - シャルピー衝撃試験では、切欠きを付けた試験片を振り子で打ち、破断するまでに吸収したエネルギーをJ（ジュール）で測ります。値が大きいほど衝撃に粘り強く抵抗できます。
+    - 鋼材の記号の末尾を見ます。同じSN400でも、A・B・Cで保証する性能が異なります。
     numbers_exceptions:
-    - B種・C種の板厚等の適用条件を別途確認する
+    - 例えば板厚16mmのSN400を比べます。B種とC種の標準の試験条件では、0℃で試験片3個の平均が27J以上という下限があります。
+    lesson:
+      heading: 試験方法と鋼種の記号を照らし合わせる
+      mistake: 「A種にも同じ下限がある」とすると、B種・C種の27JをA種まで広げてしまいます。A種に規定がないことから、試験値が0Jだとも言えません。
+      takeaway: 衝撃試験の下限は、鋼種の末尾と試験対象になる板厚を確かめて読みます。
+      table:
+      - - 板厚16mmの鋼板
+        - 0℃での下限
+      - - SN400A
+        - 規定なし
+      - - SN400B
+        - 27J
+      - - SN400C
+        - 27J
+      related: S-K6-EXAM-CHARPY-TEMPERATURE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -233,10 +249,26 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 板厚40mm以下のSN490BではF=325N/mm²であり、短期許容引張応力度はFに等しい。
-    applicability: *id005
+    rule: 板厚25mmのSN490Bは基準強度Fが325N/mm²で、短期許容引張応力度も325N/mm²です。
+    applicability:
+    - 鋼板の厚さ25mmは「40mm以下」に入ります。この板厚区分でSN490Bの基準強度Fを読むと325N/mm²です。
+    - 次に「短期」と「引張り」を確認します。鋼材本体の短期許容引張応力度には、このFをそのまま使います。
     numbers_exceptions:
-    - 引張りの短期許容応力度。座屈や接合部の検討ではない
+    - 長期の引張りならF÷1.5です。これを短期に換算すると、(325÷1.5)×1.5＝325N/mm²に戻ります。
+    lesson:
+      heading: 鋼種と厚さからFを読み取る
+      mistake: 490N/mm²は、引張試験での最大荷重から求める「引張強さ」の下限です。これを設計で許す上限とすると、大きすぎます。
+      takeaway: 鋼種と板厚でFを選び、短期の引張りならFをそのまま使います。
+      table:
+      - - 板厚25mmのSN490B
+        - 応力度
+      - - 基準強度F
+        - 325N/mm²
+      - - 短期許容引張応力度
+        - 325N/mm²
+      - - 引張強さの下限
+        - 490N/mm²
+      related: S-K6-EXAM-SN-THICKNESS-F
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -278,13 +310,29 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: SN490Bの基準強度は板厚40mmを境に変わる。40mm以下の325N/mm²に対し、40mm超100mm以下では295N/mm²となる。 SN400Bでは40mm以下のFは235N/mm²、40mm超100mm以下は215N/mm²である。同じ鋼塊から圧延された鋼材は、一般に薄い方が降伏点が高い。
+    rule: 同じSN490Bでも板厚40mmを境に基準強度Fが下がるので、50mmの方が許容引張応力度は小さくなります。
     applicability:
-    - 同じSN490B
-    - 板厚25mmと50mm、同じ長期又は短期の区分を比較
-    - 比較表の補足ではSN400Bの板厚区分も示す。鋼種を混同しない
+    - 同じ鋼種で、どちらも短期、またはどちらも長期として比べます。問われているのは断面1mm²当たりの許容値です。
     numbers_exceptions:
-    - 板厚25mmと50mm、同じ長期又は短期の区分を比較
+    - 25mmは40mm以下なのでF＝325N/mm²です。50mmは40mm超100mm以下なのでF＝295N/mm²です。40mmちょうどは25mmと同じ側です。
+    - 短期はFをそのまま比べ、差は325−295＝30N/mm²です。長期は両方を1.5で割るので、差は30÷1.5＝20N/mm²です。
+    lesson:
+      heading: 板厚40mmちょうどはどちらに入る？
+      mistake: 同じなのは、この二つの板厚での引張強さの下限490N/mm²です。許容引張応力度に使うFまで同じとすると、板厚の区分を見落とします。
+      takeaway: 鋼種名が同じでも、板厚が区分をまたぐときはFを読み直します。
+      table:
+      - - 板厚
+        - SN490BのF
+        - SN400BのF
+      - - 40mm以下
+        - 325N/mm²
+        - 235N/mm²
+      - - 40mm超100mm以下
+        - 295N/mm²
+        - 215N/mm²
+      more: 同じ鋼塊から圧延した鋼材では、一般に薄い方が降伏点が高い傾向があります。鋼板全体が負担できる引張力を比べるときは断面積も必要です。厚い板ほど全体で負担できる力が小さいとは言い切れません。
+      related: S-K6-EXAM-SN490-F40
+      more_title: 板厚と圧延の関係
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -318,10 +366,28 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: SN400の厚さのマイナス許容差は、SS400と同一ではなく、より厳しく規定されている。
-    applicability: *id006
+    rule: 厚さが指定値を下回ってよい幅は、SS400よりSN400鋼板の方が小さく、厳しく管理されます。
+    applicability:
+    - 厚さのマイナス許容差は、注文した厚さから何mmまで薄くてもよいかを示します。比較するときは板厚と板幅をそろえます。
     numbers_exceptions:
-    - 製品形状・板厚等による適用条件は規格で確認する
+    - 例として厚さ6.0mm、幅1,800mmの鋼板で、通常の許容差を使います。SN400の下限は6.0−0.3＝5.7mm、SS400の下限は6.0−0.6＝5.4mmです。
+    - 実測値が5.6mmなら、SS400では下限を満たし、SN400では下限を0.1mm下回ります。
+    lesson:
+      heading: どこまで薄くても許される？
+      mistake: −0.6mmは−0.3mmより小さい数ですが、薄くなってよい幅は2倍です。SS400の方が厳しいとはいえません。
+      takeaway: 指定厚さから薄くなってよい幅が小さい方が厳しい規定です。
+      table:
+      - - 鋼板
+        - マイナス許容差
+        - 例の最小厚さ
+      - - SN400
+        - −0.3mm
+        - 5.7mm
+      - - SS400
+        - −0.6mm
+        - 5.4mm
+      more: SS400の許容差は厚さと幅の区分などで変わります。−0.6mmはこの寸法の例です。鋼板以外の製品については、その形状に対応した規格を確認します。
+      more_title: 幅が変わると許容差も変わる？
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -352,13 +418,37 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: professional_body
+      title: 日本溶接協会 溶接Q&A
+      locator: 圧延鋼材の板厚方向と介在物
+      url: https://www-it.jwes.or.jp/qa/details.jsp?pg_no=0040010400
+      supports:
+      - explanation
+      - conditions
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 熱間圧延鋼材は異方性をもち、一般に板厚方向の強度は圧延方向やその直角方向より小さい傾向がある。
-    applicability: *id007
-    numbers_exceptions:
-    - 鋼種や板厚方向性能の規定が不要という意味ではない
+    rule: 熱間圧延した鋼板では、一般に板厚方向の強度が板面に沿う二方向より小さい傾向があります。
+    applicability:
+    - 鋼板を机に置いてみます。板面で圧延して延ばした向きがL方向、その面の中でLと直角の向きがC方向、表から裏へ貫くのが板厚方向（Z方向）です。
+    - 同じ鋼板でも、力を加える方向によって性質が違います。これを異方性といいます。
+    numbers_exceptions: []
+    lesson:
+      heading: 鋼板を引っ張る三つの向き
+      mistake: ロールで強く押した方向ほど強いとは限りません。鋼の中の硫化物などが圧延で板面に沿って延び、表裏を引き離すと、そこに沿って割れが生じることがあります。
+      takeaway: 鋼板の表と裏を引き離す向きが、特に性能を確認したい板厚方向です。
+      table:
+      - - 方向
+        - 鋼板を机に置いたときの向き
+      - - L方向
+        - 板面上で圧延した向き
+      - - C方向
+        - 板面上でLと直角
+      - - Z方向
+        - 机に垂直な厚さ方向
+      more: 板厚方向に大きな引張力を受ける部位では、その方向の性能を確認します。例えばSN材のC種では、板厚方向に引っ張ったときの断面の絞りについて規定があります。
+      related: S-K6-EXAM-SULFUR-TOUGHNESS
+      more_title: 板厚方向に強く引っ張られるとき
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -429,10 +519,29 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 炭素鋼は低温になると、ある温度域で吸収エネルギーが急激に低下して脆性破壊しやすくなる。
-    applicability: *id009
-    numbers_exceptions:
-    - 試験温度を変えた比較
+    rule: 炭素鋼を遷移温度域より低い温度まで冷やすと、シャルピー吸収エネルギーが小さくなり、脆くなります。
+    applicability:
+    - 切欠きのある試験片を衝撃で破断させ、その間に吸収したエネルギーを測ります。大きく変形してから破断する鋼ほど、多くのエネルギーを吸収できます。
+    - 同じ炭素鋼で試験温度だけを下げます。割れ方が大きく変わる温度の範囲が遷移温度域です。この範囲を通ると吸収エネルギーが急に下がり、低温側ではわずかな変形で割れやすくなります。
+    numbers_exceptions: []
+    lesson:
+      heading: 衝撃で壊れるまでに吸収できるエネルギー
+      mistake: 「吸収エネルギーが増大し粘り強くなる」は、遷移温度域を低温側から高温側にたどったときの変化です。今回は冷やすので逆になります。
+      takeaway: 温度を下げる向きに読み、吸収できるエネルギーが減るほど脆いと判断します。
+      table:
+      - - 試験温度
+        - 吸収エネルギー
+        - 破断時の特徴
+      - - 遷移域より高い
+        - 大きい
+        - 変形が大きい
+      - - 遷移域を通って低下
+        - 急に減る
+        - 割れ方が変わる
+      - - 遷移域より低い
+        - 小さい
+        - 変形が小さい
+      related: S-K6-EXAM-SN-CHARPY-GRADE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -470,15 +579,36 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: professional_body
+      title: 日本溶接協会 溶接・接合技術
+      locator: 硬化性と低温割れ
+      url: https://www-it.jwes.or.jp/we2/pageindices/index279.html
+      supports:
+      - explanation
+      - conditions
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 構造用炭素鋼では、炭素量の増加は強度・硬さを高める一方で、溶接性や伸び能力を低下させる傾向がある。 炭素量の増加は靱性も低下させる傾向がある。
+    rule: 一般的な構造用炭素鋼では、炭素が増えるほど溶接性は低下する傾向があります。
     applicability:
-    - 一般的な構造用炭素鋼の組成範囲
-    - 鋼種や熱処理の違いを無視した絶対比較ではない
-    numbers_exceptions:
-    - 鋼種や熱処理の違いを無視した絶対比較ではない
+    - 溶接性とは、割れなどの欠陥を生じさせず、必要な性能をもつ継手を作りやすいかという性質です。ここでは他の成分や溶接条件を同程度として比べます。
+    - 炭素が多いほど、溶接の熱を受けた周辺の鋼が冷えるときに硬くなりやすく、割れが起こりやすくなります。
+    numbers_exceptions: []
+    lesson:
+      heading: 溶接した周りが冷えるとどうなる？
+      mistake: 炭素を増やすと、鋼自体の強度や硬さは増す傾向があります。ここから「溶接性も向上する」と考えると、硬くなった部分での割れやすさを見落とします。
+      takeaway: 炭素量が増えたら、鋼の強さと溶接時の割れやすさを分けて考えます。
+      table:
+      - - 炭素を増やしたとき
+        - 一般的な傾向
+      - - 強度・硬さ
+        - 上がる
+      - - 伸び・靱性
+        - 下がる
+      - - 溶接性
+        - 下がる
+      more: 成分や熱処理、溶接時の冷え方が異なる鋼材どうしでは、炭素量だけで溶接性の優劣を決められません。
+      more_title: 炭素量だけで比べられる範囲
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -509,13 +639,27 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: professional_body
+      title: 日本溶接協会 溶接Q&A
+      locator: 硫黄量と板厚方向の絞り
+      url: https://www-it.jwes.or.jp/qa/details.jsp?pg_no=0040010260
+      supports:
+      - explanation
+      - conditions
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 硫黄含有量が少ないほど、一般にシャルピー吸収エネルギーや板厚方向の絞り値は大きくなる。
-    applicability: *id010
+    rule: 他の条件が同程度なら、炭素鋼の硫黄を減らすと靱性と板厚方向の絞りの両方に有利です。
+    applicability:
+    - 靱性は、破断までにエネルギーを吸収できる粘り強さです。板厚方向の絞りは、鋼板の表裏を引き離す向きに試験片を引っ張り、破断した部分の断面積が何％減ったかを表します。
+    - 鋼の中の硫化物は圧延で板面に沿って延び、割れのきっかけになります。硫黄が少ないと、一般に衝撃で吸収できるエネルギーも、板厚方向の絞りも大きくなります。
     numbers_exceptions:
-    - 化学成分による一般的傾向
+    - 絞りの計算例です。元の断面積が100mm²、破断部が75mm²なら、絞りは(100−75)÷100×100＝25％です。
+    lesson:
+      heading: 板の厚さ方向で変形する余裕を考える
+      mistake: 硫黄を減らすと、破断までにより大きくくびれる傾向があります。絞りが増えることを「不利」と読むと、粘り強く変形できた点を逆に評価してしまいます。
+      takeaway: 硫黄を減らすと、衝撃を吸収する量も絞りも増える傾向があります。
+      related: S-K6-EXAM-STEEL-ANISOTROPY
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -549,10 +693,16 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: リンは鋼材や溶接部の靱性を損なう要因となるため、構造用鋼材ではその含有量を小さく管理する。
-    applicability: *id011
-    numbers_exceptions:
-    - 強度を増す成分の働きと不純物の有害な影響を区別する
+    rule: リンは鋼材や溶接部の靱性を損なうため、含有量を少なく管理するのが望ましいです。
+    applicability:
+    - 靱性とは、力を受けてから破断するまでにエネルギーを吸収できる粘り強さです。構造用鋼材では、急に大きな力を受けても、わずかな変形で割れないことが大切です。
+    - リンが多いと、鋼材本体や溶接部が衝撃に対して脆くなりやすく、確保したい粘り強さが低下します。
+    numbers_exceptions: []
+    lesson:
+      heading: 衝撃を受けたときの粘りに注目する
+      mistake: 「多く配合する」は、リンを粘り強さを増す添加成分と考えた選択です。鋼材の成分には、リンのように増え過ぎを抑えるものもあります。
+      takeaway: 鋼材や溶接部の粘り強さを守るときは、リンの含有量を抑えます。
+      related: S-K6-EXAM-SULFUR-TOUGHNESS
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -687,15 +837,42 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: professional_body
+      title: 日本鉄鋼連盟 建築構造用冷間ロール成形角形鋼管 BCR295
+      locator: MDCR 0002-2017 表5
+      url: https://www.jisf.or.jp/business/tech/seihinkitei/documents/MDCR0002-2017_BCR295.pdf
+      supports:
+      - explanation
+      - conditions
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: BCR295には、適用板厚に応じて降伏比の上限が規定されている。降伏強度の下限値だけで選定しない。
+    rule: BCR295では降伏点の下限を満たしていても、適用板厚なら降伏比の上限を別に確かめます。
     applicability:
-    - 建築構造用冷間ロール成形角形鋼管BCR295
-    - 降伏比の上限規定の適用板厚を規格で確認する
+    - BCR295は、鋼板をロールで角形に成形した鋼管です。降伏比は、降伏点または耐力を引張強さで割った割合です。
+    - まず鋼管の板厚を見ます。日本鉄鋼連盟の製品規定では、板厚12mm以上25mm以下で降伏比は90％以下です。12mmちょうども含みます。
     numbers_exceptions:
-    - 適用板厚を確認する
+    - 例えば板厚16mm、引張強さ400N/mm²なら、降伏点360N/mm²で360÷400×100＝90％となり、上限ちょうどです。
+    lesson:
+      heading: 降伏点と引張強さの比を計算する
+      mistake: 降伏点が370N/mm²なら、下限の295N/mm²を満たします。ところが同じ引張強さでは370÷400×100＝92.5％となり、降伏比の上限を超えます。
+      takeaway: 板厚から規定を選び、降伏点の下限と降伏比の上限を別々に照合します。
+      table:
+      - - 降伏点の例
+        - 降伏比
+        - 90％以下か
+      - - 350N/mm²
+        - 87.5％
+        - 満たす
+      - - 360N/mm²
+        - 90％
+        - 満たす
+      - - 370N/mm²
+        - 92.5％
+        - 超える
+      more: 降伏比が100％に近いほど、元に戻らない変形が始まってから最大の応力度に達するまでの差は小さくなります。板厚6mm以上12mm未満には、この降伏比の上限は適用されません。
+      related: S-K6-EXAM-BCP325-STRENGTH
+      more_title: 降伏比が高いと何が変わる？
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -733,15 +910,37 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: professional_body
+      title: 日本鉄鋼連盟 冷間成形角形鋼管の解説
+      locator: BCR・BCPの規格と特性
+      url: https://www.jisf.or.jp/business/tech/build/qa/bcr01.html
+      supports:
+      - explanation
+      - conditions
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 板厚12mm以上のBCP325は引張強さの下限値が490N/mm²であり、325は降伏点又は耐力の下限値に関係する。 また適用板厚では、降伏点又は耐力に下限値と上限値が規定される。
+    rule: 板厚12mm以上のBCP325で、引張強さの下限は490N/mm²です。
     applicability:
-    - 建築構造用冷間プレス成形角形鋼管BCP325
-    - 板厚12mm以上。さらに各規定の板厚範囲を確認する
+    - BCP325は鋼板をプレスで折り曲げて作る角形鋼管です。引張試験では、元に戻らない変形が始まるときの値と、最大の引張力に達したときの値を区別します。
+    - 前者が降伏点または耐力、後者の最大荷重を元の断面積で割った値が引張強さです。問題は後者の範囲の小さい方を聞いています。
     numbers_exceptions:
-    - 板厚12mm以上。さらに各規定の板厚範囲を確認する
+    - 例えば板厚16mmのBCP325では、引張強さは490〜610N/mm²です。下限は490N/mm²、上限は610N/mm²です。
+    lesson:
+      heading: 「325」が指すのはどの強さ？
+      mistake: 名前の325は降伏点または耐力の下限325N/mm²を示します。引張強さの欄にそのまま当てはめると、別の試験値を答えてしまいます。
+      takeaway: 鋼材の名前の数字を使う前に、問われた値が降伏点か引張強さかを確かめます。
+      table:
+      - - 板厚16mmの例
+        - 下限
+        - 上限
+      - - 降伏点または耐力
+        - 325N/mm²
+        - 445N/mm²
+      - - 引張強さ
+        - 490N/mm²
+        - 610N/mm²
+      related: S-K6-EXAM-BCR-YIELD-RATIO
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -818,10 +1017,18 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 建築構造用SUS304Aでは0.1％オフセット耐力を用いる。一般の降伏棚のない鋼材の0.2％と区別する。
-    applicability: *id015
+    rule: 建築構造用ステンレス鋼SUS304Aには明瞭な降伏点がないので、0.1％オフセット耐力を使います。
+    applicability:
+    - 力を取り除いた後に、決められた割合のひずみが残るような応力度をオフセット耐力と呼びます。降伏点がはっきりしないときの目印です。
+    - 横軸がひずみ、縦軸が応力度のグラフを考えます。横軸の0.1％の位置から、最初の直線部分と平行に線を引きます。材料の曲線と交わった点の縦軸の値が求める耐力です。
     numbers_exceptions:
-    - 建築構造用ステンレス鋼材SUS304A
+    - 0.1％は0.001です。例えば元の長さが100mmなら、力を取り除いた後に100mm×0.001＝0.1mmの伸びが残る条件に当たります。
+    lesson:
+      heading: はっきりした降伏点がないときの読み方
+      mistake: 0.2％は、降伏点が不明瞭な高張力鋼などで一般に使う値です。SUS304Aで同じ値を使うと、残す伸びを2倍にしてしまいます。
+      takeaway: 降伏点が見えないときは材料名を確かめ、SUS304Aなら横軸を0.1％ずらします。
+      related: S-K6-EXAM-SUS-F
+      diagram: offset
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -862,12 +1069,28 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 建築構造用SUS304Aの基準強度は235N/mm²であり、SN400Bの該当板厚のFと同じ値である。 ステンレス鋼は一般に炭素鋼より耐食性・耐火性に優れるが、この比較だけで必要な耐火設計を省略してよいわけではない。
+    rule: 建築構造用SUS304Aの基準強度Fは235N/mm²で、設問のSN400Bと同じです。
     applicability:
-    - 比較するSN400Bは板厚40mm以下でF=235N/mm²となる範囲
-    - ヤング係数や応力度ひずみ曲線まで同じという意味ではない
+    - 基準強度Fは、許容応力度などを決める出発点となる値です。まず比較相手のSN400Bが、板厚40mm以下でF＝235N/mm²の区分にあることを確認します。
+    - 次に、建築構造用ステンレス鋼のSUS304Aについても基準強度の欄を読みます。鋼種は違っても、この条件では同じ値になります。
     numbers_exceptions:
-    - ヤング係数や応力度ひずみ曲線まで同じという意味ではない
+    - SN400Bの板厚が40mmを超え100mm以下になると、Fは215N/mm²です。この場合はSUS304Aと同じになりません。
+    lesson:
+      heading: 同じFになる二つの鋼材
+      mistake: 490N/mm²は、例えばSN490Bの引張強さの下限です。その数値を別の鋼種であるSUS304Aの基準強度として使うことはできません。
+      takeaway: 鋼種ごとに該当する板厚を確かめ、同じ項目Fを比べます。
+      table:
+      - - 鋼材・板厚
+        - 基準強度F
+      - - SUS304A
+        - 235N/mm²
+      - - SN400B・40mm以下
+        - 235N/mm²
+      - - SN400B・40mm超100mm以下
+        - 215N/mm²
+      more: Fが一致しても、材料の変形のしにくさを示すヤング係数や、応力度とひずみの関係は異なります。ステンレス鋼は一般に炭素鋼より耐食性や耐火性に優れますが、必要な耐火設計を省略できるかは別に確かめます。
+      related: S-K6-EXAM-SUS-OFFSET
+      more_title: Fが同じなら変形のしにくさも同じ？
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -901,10 +1124,18 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 鋼材の降伏点とヤング係数は温度上昇とともに低下する傾向がある。引張強さが250〜300℃付近で一時的に高まることと区別する。
-    applicability: *id016
+    rule: 一般的な鋼材では、温度が上がると降伏点もヤング係数も低下する傾向があります。
+    applicability:
+    - 降伏点は、力を取り去っても変形が残り始めるときの応力度です。ヤング係数は、弾性範囲での応力とひずみの比で、変形しにくさを表します。
     numbers_exceptions:
-    - 耐火鋼など個別材料の規定値とは区別する
+    - 例えばヤング係数が小さくなれば、同じ弾性範囲の応力度に対するひずみは大きくなります。
+    lesson:
+      heading: 降伏点とヤング係数は何を表す？
+      mistake: 両方が増大すると考えると、高温で同じ力を加えたときに変形しにくくなるという逆の読み方になります。
+      takeaway: 高温では降伏しやすく、弾性範囲でも伸びやすくなる。
+      more: 引張試験で最大荷重から求める「引張強さ」は、250〜300℃付近で一時的に高まることがあります。温度による変化を読むときは、縦軸がどの性質かを確認します。
+      related: S-K6-EXAM-HEAT-TENSILE-F
+      more_title: 温めると引張強さが増すこともある？
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -938,10 +1169,24 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: ルート1-1の柱相互の間隔は6m以下である。高さ・軒高・階数・延べ面積等の要件も併せて満たす。
-    applicability: *id017
+    rule: 鉄骨造のルート1-1では、隣り合う柱の間隔は6m以下です。
+    applicability:
+    - 柱どうしの間隔を柱スパンと呼びます。平面図で柱が並んでいるところを見て、一つずつの間隔が上限に収まるかを調べます。
     numbers_exceptions:
-    - 規模要件のうち柱相互の間隔を問う
+    - 例えば柱が6mずつ2区間並ぶと、端から端までは12mです。各区間が6mちょうどなら、柱間隔の条件は満たします。1区間でも6mを超えると満たしません。
+    lesson:
+      heading: 柱の間隔を測る場所
+      mistake: 12mはルート1-2の上限です。6mずつ2区間ある例で真ん中の柱を取り除くと、1区間が12mになるため、ルート1-1の柱間隔の条件を満たせません。
+      takeaway: ルートの枝番号を確かめてから、柱が隣り合う1区間の長さを見ます。
+      table:
+      - - 鉄骨造の区分
+        - 柱間隔の上限
+      - - ルート1-1
+        - 6m
+      - - ルート1-2
+        - 12m
+      more: 柱間隔が収まったら、地上階数、高さ、軒の高さ、延べ面積などの要件も確認します。この例は柱間隔だけの判定です。
+      more_title: スパン以外に確認する条件
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -975,10 +1220,27 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: ルート1-2の地上階数は2以下である。高さ13m以下、軒高9m以下、柱スパン12m以下等も必要になる。
-    applicability: *id018
+    rule: 鉄骨造のルート1-2で対象になるのは、地上2階までの建物です。
+    applicability:
+    - 設問の「地上階数」は、地下の階を除いて数えます。鉄骨造のルート1には複数の区分があり、柱の間隔と階数の組合せが違います。
     numbers_exceptions:
-    - 一般の場合の延べ面積は500m²以下。平屋の特例と区別する
+    - 地上2階ちょうどなら階数の条件に収まります。地上3階なら、柱の間隔が12m以内であってもルート1-2の対象から外れます。
+    lesson:
+      heading: 数えるのは地上の階数
+      mistake: 地上3階まで認められるのは、例えばルート1-1です。ルート1-2は柱の間隔をより広く取れますが、地上階数の上限は2階です。
+      takeaway: 柱間隔と階数は、同じルートの条件を組み合わせます。
+      table:
+      - - 区分
+        - 地上階数
+        - 柱間隔
+      - - ルート1-1
+        - 3階以下
+        - 6m以下
+      - - ルート1-2
+        - 2階以下
+        - 12m以下
+      more: ルート1-2には、高さ13m以下、軒の高さ9m以下などの条件もあります。地上階数が収まっても、延べ面積や構造に関する条件を続けて確認します。
+      more_title: 階数と高さの条件を組み合わせる
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1012,10 +1274,27 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: ルート1-2では、平屋建てについて延べ面積3,000m²以下の規模条件がある。他の規模・構造要件も満たす必要がある。
-    applicability: *id019
+    rule: 鉄骨造のルート1-2では、平屋建てに限って延べ面積の上限が3,000m²になります。
+    applicability:
+    - 延べ面積は、各階の床面積を合計したものです。ルート1-2では、平屋建てかどうかを先に見て、使う上限を決めます。
     numbers_exceptions:
-    - 階数2の場合の500m²以下と区別する
+    - 例えば延べ面積が800m²の場合、平屋なら800m²≦3,000m²で面積の条件に収まります。2階建てなら800m²＞500m²で上限を超えます。平屋の3,000m²ちょうどは上限に含みます。
+    lesson:
+      heading: 平屋と2階建てで面積の上限を見比べる
+      mistake: 500m²は2階建てなどに使う通常の上限です。平屋にこの値を当てはめると、500m²を超えて3,000m²までの平屋をすべて対象外にしてしまいます。
+      takeaway: 延べ面積を比べる前に、平屋の条件が使えるかを見ます。
+      table:
+      - - ルート1-2
+        - 延べ面積の上限
+        - 800m²の例
+      - - 平屋建て
+        - 3,000m²
+        - 上限内
+      - - 2階建て
+        - 500m²
+        - 上限超過
+      more: 平屋で広い床面積が認められても、高さや柱間隔の上限まで変わるわけではありません。
+      more_title: 面積を満たした後に確かめる条件
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1055,13 +1334,42 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: government_spec
+      title: 国土交通省 構造計算ルート1を適用可能な建築物に関する基準の見直し
+      locator: 第8 1（1）告示第593号第一号ハ関係、PDF P34
+      url: https://www.mlit.go.jp/common/001877517.pdf#page=34
+      supports:
+      - explanation
+      - conditions
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 2025年4月に新設されたルート1-3は高さ16m以下を対象とする。地上3階以下、延べ面積500m²以下、柱間隔6m以下等の要件を併せて満たす。
-    applicability: *id020
+    rule: 2025年4月に新設された鉄骨造ルート1-3の高さの上限は16mです。
+    applicability:
+    - まず建物の高さと軒の高さを分けて見ます。「建物の高さが13mを超える」「軒の高さが9mを超える」の少なくとも一方に当てはまるのが、この区分の対象です。
+    - 次に建物の高さを16mと比べます。地上3階以下、柱の間隔6m以下、延べ面積500m²以下などの条件も満たす必要があります。
     numbers_exceptions:
-    - 過年度のルート1-1・1-2の高さ条件と混同しない
+    - 例えば、高さ13mちょうどでも軒の高さが10mなら、軒の条件で対象に入ります。高さ16mちょうどは上限内で、16mを少しでも超えると対象外です。
+    lesson:
+      heading: 高さ16mを含む範囲を確認する
+      mistake: 13mはルート1-1と1-2で使う高さの上限です。ルート1-3では、13mを超える建物にも適用範囲が広がりました。
+      takeaway: 13mと9mで対象区分を確かめ、16mで建物の高さの上限を確かめます。
+      table:
+      - - 建物の高さ
+        - 軒の高さ
+        - 1-3の高さ条件
+      - - 13m
+        - 9m
+        - 対象外
+      - - 13m
+        - 10m
+        - 対象内
+      - - 16m
+        - 10m
+        - 対象内
+      - - 16.1m
+        - 10m
+        - 対象外
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1092,13 +1400,42 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: government_spec
+      title: 国土交通省 構造計算ルート1を適用可能な建築物に関する基準の見直し
+      locator: 第8 1（1）告示第593号第一号ハ関係、PDF P34
+      url: https://www.mlit.go.jp/common/001877517.pdf#page=34
+      supports:
+      - explanation
+      - conditions
+    - kind: study_material
+      title: 2026 構造・文章問題（学習者所有教材）
+      locator: PDF P150 ルート1-3の脚注
+      supports:
+      - explanation
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 鉄骨造のルート1-1・1-2・1-3は、原則としてCoを0.3以上として地震力を算定する。
-    applicability: *id021
+    rule: 鉄骨造のルート1で許容応力度を計算するときは、標準せん断力係数Coを0.3以上とします。
+    applicability:
+    - Coは、設計で見込む横向きの地震力の大きさを決める係数です。ほかの条件が同じなら、Coが大きいほど計算に使う地震力も大きくなります。
+    - 部材に生じる応力度が許容値に収まるかを調べる場合は、ルート1-1・1-2・1-3のいずれでも同じ下限を使います。
     numbers_exceptions:
-    - ルート1-3の層間変形角の確認用地震力とは区別する
+    - 一方、ルート1-3で上下の床の横ずれから層間変形角を確認するときは、Coを0.2以上とした地震力を使います。
+    lesson:
+      heading: 部材の強さを調べるのか、階の変形を調べるのか
+      mistake: 「0.2以上だけでよい」として許容応力度の計算にも0.2を使うと、下限の0.3を下回ります。変形の確認用に認められた値を、部材の強さの確認に持ち込んでいます。
+      takeaway: Coの下限を選ぶ前に、応力度と変形のどちらを調べる計算かを確かめます。
+      table:
+      - - 計算の目的
+        - 鉄骨造の区分
+        - Coの下限
+      - - 許容応力度の確認
+        - ルート1の全区分
+        - '0.3'
+      - - 層間変形角の確認
+        - ルート1-3
+        - '0.2'
+      related: S-K6-EXAM-ROUTE2-CO
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1129,13 +1466,29 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1791号
+      locator: 第二第一号 表
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006622.pdf#page=2
+      supports:
+      - explanation
+      - conditions
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 鉄骨造ルート2ではCo=0.2以上を用いることができる。筋かいの水平力分担率に応じた応力割増しは別途必要である。
-    applicability: *id022
+    rule: 鉄骨造のルート2では、筋かいの分担率に応じて応力を別に割り増すとき、Coの下限は0.2です。
+    applicability:
+    - Coは、建物に作用させる地震力の大きさを決める標準せん断力係数です。ここではまず、Coを使って各階にかかる地震力を求めます。
+    - 筋かいは、柱と梁の間を斜めにつなぐ部材です。その階の水平力のうち筋かいが受け持つ割合を求め、その割合に応じて、地震力により部材に生じる応力を割り増します。
     numbers_exceptions:
-    - 必要な筋かい分担率による応力割増しを行う
+    - 例えば、筋かいの分担率が50％なら、割増し係数の下限は1＋0.7×0.5＝1.35です。柱を縦に押す力が地震によって100kN生じるなら、100kN×1.35＝135kNを下限とします。
+    lesson:
+      heading: 地震力の算定と部材の応力の割増しを分ける
+      mistake: 0.3以上が必要なのは、鉄骨造ルート1の許容応力度計算です。ルート2でCoを0.2にしても、分担率に応じた応力の割増しは残ります。
+      takeaway: 地震力を決めるCoと、そのあとで応力に掛ける係数を分けます。
+      more: 筋かいが水平力を負担する地上階では、分担率をβとすると、βが5/7以下なら割増し係数の下限は1＋0.7β、5/7を超えるなら1.5です。5/7ちょうどでは1＋0.7×5/7＝1.5となります。
+      related: S-K6-BRACE-SHARE-SEISMIC-STRESS-AMPLIFICATION
+      more_title: 筋かいの分担率による式の切替え
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1166,13 +1519,34 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: study_material
+      title: 2026 構造・文章問題（学習者所有教材）
+      locator: PDF P149〜150 計算ルートごとの確認項目
+      supports:
+      - explanation
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: ルート1-1では、偏心率・剛性率・層間変形角の数値確認は要求されない。規模、応力、接合部、非構造部材等の安全確認まで不要となるわけではない。
-    applicability: *id023
-    numbers_exceptions:
-    - ルート1-2や1-3の要件を一般化しない
+    rule: 鉄骨造のルート1-1では、偏心率・剛性率・層間変形角のいずれも、このルート固有の数値確認は求められません。
+    applicability:
+    - 偏心率は平面内でのかたさの偏り、剛性率はほかの階と比べたその階のかたさを表します。層間変形角は、上下の床の横ずれをその階の高さで割った値です。
+    - これらは区分によって確認する組合せが違います。ルート1-1でも、建物の規模や部材の応力度、水平力を受け持つ筋かいがあればその端部・接合部などの安全は確認します。
+    numbers_exceptions: []
+    lesson:
+      heading: ルートごとに必要な確認を見分ける
+      mistake: 三つすべてを確認するのは、例えば通常の鉄骨造ルート2です。ルート1-2で求める偏心率の確認も、ルート1-1にはそのまま引き継がれません。
+      takeaway: 確認項目を選ぶときは「ルート1」の後の枝番号まで読みます。
+      table:
+      - - 鉄骨造の区分
+        - この3項目で数値を確認するもの
+      - - ルート1-1
+        - 該当なし
+      - - ルート1-2
+        - 偏心率
+      - - ルート1-3
+        - 偏心率・層間変形角
+      - - 通常のルート2
+        - 偏心率・剛性率・層間変形角
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1213,12 +1587,18 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: ルート1-2では、Coを0.3以上としても、各階の偏心率が0.15以下であることの確認が必要である。 ルート1-2では層間変形角と剛性率の数値確認は要求されないが、偏心率の確認は必要である。
+    rule: 鉄骨造のルート1-2では、標準せん断力係数Coを0.3以上にしても、各階の偏心率が0.15以下かを確認します。
     applicability:
-    - 鉄骨造のルート1-2
-    - Coの割増しと偏心率の確認は代替関係ではない
+    - 例えば壁が平面の片側に集まると、重さの中心（重心）と横方向のかたさの中心（剛心）がずれます。地震時に床がねじれやすくなるので、この偏りを偏心率で調べます。
+    - 階ごとに計算した偏心率を上限と比べます。全階の平均で判定すると、大きく偏った階があっても見逃しかねません。
     numbers_exceptions:
-    - Coの割増しと偏心率の確認は代替関係ではない
+    - 例えば1階が0.14、2階が0.16なら、平均は0.15でも2階が上限を超えます。各階とも0.15ちょうどなら、この条件を満たします。
+    lesson:
+      heading: 地震力の大きさとねじれやすさの違い
+      mistake: Coを大きくすると計算上の地震力は増えますが、重心と剛心の位置はそのままです。地震力の割増しでねじれの確認を省くことはできません。
+      takeaway: 地震力の大きさと、平面内の偏りを別々に確認します。
+      more: ルート1-2では、剛性率と層間変形角の数値確認は求められません。この二つと偏心率をひとまとめにして省かないようにしましょう。
+      more_title: 剛性率と層間変形角も確認する？
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1249,13 +1629,30 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: study_material
+      title: 2026 構造・文章問題（学習者所有教材）
+      locator: PDF P165 梁の横座屈と補剛
+      supports:
+      - explanation
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: ルート1-2の大梁は保有耐力横補剛を満たす必要があり、許容曲げ応力度を計算するだけでは代替できない。
-    applicability: *id024
-    numbers_exceptions:
-    - 局部座屈・接合部等の要件も別途満たす
+    rule: 鉄骨造のルート1-2では、大梁が許容曲げ応力度の検討を満たしても、保有耐力横補剛の検討が必要です。
+    applicability:
+    - 大梁が曲げを受けると、圧縮される側が横にはらみ出し、梁がねじれることがあります。これが横座屈です。小梁などで梁の横移動やねじれを抑えることを横補剛といいます。
+    - 保有耐力横補剛では、梁の端が降伏した後も十分に回転できるまで横座屈が起きないよう、支えの間隔などを確かめます。
+    numbers_exceptions: []
+    lesson:
+      heading: 横補剛はどの段階まで梁を支える？
+      mistake: 許容曲げ応力度の検討で確かめたのは、設計荷重時に生じる応力度が許容値に収まることです。大きく曲がったときも梁を支えられるかまでは、その結果だけでは分かりません。
+      takeaway: 応力度が許容値に収まるかと、梁が粘る間も横から支えられるかを分けて考えます。
+      table:
+      - - 検討
+        - 確かめること
+      - - 許容曲げ応力度
+        - 設計荷重時の応力度が許容値以内か
+      - - 保有耐力横補剛
+        - 梁端が十分に回転する前に横座屈しないか
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1295,13 +1692,41 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: government_spec
+      title: 国土交通省 構造計算ルート1を適用可能な建築物に関する基準の見直し
+      locator: 第8 1（1）告示第593号第一号ハ関係、PDF P34
+      url: https://www.mlit.go.jp/common/001877517.pdf#page=34
+      supports:
+      - explanation
+      - conditions
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: ルート1-3では、Co=0.2以上の地震力に対する層間変形角を1/200以下とし、1/120への緩和は適用しない。
-    applicability: *id025
+    rule: 鉄骨造のルート1-3では、壁や仕上げ材などに著しい損傷のおそれがなくても、層間変形角は1/200以下です。
+    applicability:
+    - 層間変形角は、ある階の上下の床の横ずれを、その階の高さで割った値です。ルート1-3でこの変形を確かめるときは、標準せん断力係数Coを0.2以上とした地震力を使います。
     numbers_exceptions:
-    - ルート2・3で条件付きで認められる緩和と区別する
+    - 例えば階高が3mなら、3m＝3,000mmです。横ずれの上限は3,000mm÷200＝15mmで、15mmちょうどまでが許容範囲です。
+    lesson:
+      heading: 1/120まで緩和できるかを確かめる
+      mistake: 1/120に緩めると、同じ階高で3,000mm÷120＝25mmまで許すことになります。これはルート2・3で所定の条件を満たすときの緩和で、ルート1-3には適用できません。
+      takeaway: 著しい損傷のおそれがないと書かれていても、最初に計算ルートを確かめます。
+      table:
+      - - 階高3mでの横ずれ
+        - 層間変形角
+        - ルート1-3
+      - - 14mm
+        - 14/3,000
+        - 上限内
+      - - 15mm
+        - 1/200
+        - 上限と一致
+      - - 16mm
+        - 16/3,000
+        - 上限超過
+      - - 25mm
+        - 1/120
+        - 上限超過
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1332,13 +1757,39 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1791号
+      locator: 第二第六号
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006622.pdf#page=2
+      supports:
+      - explanation
+      - conditions
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 鉄骨造ルート2は地上部分の塔状比を4以下とする。階高と柱スパンの比ではない。
-    applicability: *id026
+    rule: 鉄骨造のルート2では、地上部分の高さを計算方向の架構の幅で割った塔状比を、4以下にします。
+    applicability:
+    - 塔状比は、建物の細長さを表す数値です。地上部分全体の高さを測り、調べている方向の骨組が端から端までどれだけ広がるかを測ります。
+    - 高さと幅の単位をそろえ、高さを幅で割ります。一つの階の高さや、隣り合う柱の間隔を使うと、違う比になります。
     numbers_exceptions:
-    - 塔状比は建築物の高さと張り間方向の幅等の関係で扱う
+    - 例えば地上部分の高さが24m、計算方向の幅が6mなら、24m÷6m＝4です。4ちょうどは上限に含まれます。
+    lesson:
+      heading: 塔状比の分母に入れる幅を決める
+      mistake: 上限を6と考えると、幅が4mのときも24m÷4m＝6で通してしまいます。これは上限の4を超えるので、ルート2の塔状比の条件を満たしません。
+      takeaway: 計算方向を変えたら、分母に使う幅をその方向で取り直します。
+      table:
+      - - 高さ24mでの幅
+        - 塔状比
+        - ルート2の条件
+      - - 8m
+        - '3'
+        - 上限内
+      - - 6m
+        - '4'
+        - 上限と一致
+      - - 4m
+        - '6'
+        - 上限超過
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1414,16 +1865,36 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: study_material
+      title: 2026 構造・文章問題（学習者所有教材）
+      locator: PDF P209 冷間成形柱の接合形式
+      supports:
+      - explanation
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: ルート1で冷間成形角形鋼管柱を用いる場合、Coを0.3以上とした計算に加え、鋼管の種類等に応じて柱の地震時応力を割り増す。 柱梁接合形式が同じなら、地震時応力の割増し係数はBCRの方がBCPより大きい。
+    rule: 通常のルート1で板厚6mm以上の冷間成形角形鋼管柱を使うときは、Co＝0.3で求めた柱の地震時応力をさらに割り増します。
     applicability:
-    - 特別な調査・研究によらない通常の設計
-    - 板厚6mm以上の冷間成形角形鋼管柱
-    - BCR・BCP・STKRの規定を混同しない
+    - 対象は、鋼板を常温で加工してつくる角形鋼管を主要な柱に使い、特別な調査・研究による例外を使わない場合です。板厚6mmちょうども含みます。
+    - まず標準せん断力係数Coを0.3以上として建物にかかる地震力を決めます。その地震力で柱に生じる力を求め、鋼管の種類と柱梁の接合形式に応じた係数を掛けます。
+    - 例えば通しダイアフラム形式では、梁から柱に力を伝える鋼板を、上下に分かれた柱の間に挟みます。この形式での係数を比べてみましょう。
     numbers_exceptions:
-    - BCR・BCP・STKRの規定を混同しない
+    - ロール成形のBCR柱で、地震によって柱を縦に押す力が100kNなら、下限の1.3倍で100kN×1.3＝130kNです。
+    lesson:
+      heading: Coと柱の割増しを順に使う
+      mistake: Coだけを大きくして終えると、鋼管の種類や接合形式で変わる柱ごとの割増しが抜けます。逆に、柱用の係数を建物全体の地震力に掛けるのも対象が違います。
+      takeaway: 建物の地震力を決めてから、対象となる柱の応力を割り増します。
+      table:
+      - - 通しダイアフラム形式の例
+        - 割増し係数の下限
+      - - ロール成形のBCR
+        - 1.3倍
+      - - プレス成形のBCP
+        - 1.2倍
+      - - 一般構造用のSTKR
+        - 1.4倍
+      more: 柱の内側に鋼板を入れる内ダイアフラム形式（落とし込み形式を除く）では、係数の下限はBCRで1.2倍、BCPで1.1倍、STKRで1.3倍です。いずれの接合形式でも、BCRの方がBCPより大きい係数を使います。
+      more_title: 接合形式によって扱いが変わる場合
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1455,13 +1926,36 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1791号
+      locator: 第二第三号イ
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006622.pdf#page=2
+      supports:
+      - explanation
+      - conditions
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 冷間成形角形鋼管柱のルート2では、最上階柱頭と1階柱脚を除く接合部で柱の曲げ耐力の和を梁の1.5倍以上にする。
-    applicability: *id028
+    rule: 通常のルート2で板厚6mm以上のBCR・BCP柱を使うときは、対象の接合部で柱の曲げ耐力の和を梁の和の1.5倍以上にします。
+    applicability:
+    - BCRはロール成形、BCPはプレス成形の角形鋼管です。ここでは特別な調査・研究による例外は使いません。最上階の柱の上端と、1階の柱の下端はこの比の確認から除きます。
+    - 接合部を一つ選び、そこに集まる柱の端の曲げ耐力を足します。梁の端の曲げ耐力も別に足し、柱側の合計が梁側に対して十分大きいかを比べます。
     numbers_exceptions:
-    - 最上階柱頭と1階柱脚はこの比の対象から除く
+    - 例えば左右の梁が各100kN·mなら、合計は200kN·mです。柱の合計は200kN·m×1.5＝300kN·m以上必要です。上下の柱が各150kN·mなら、合計は300kN·mで条件を満たします。
+    lesson:
+      heading: 一つの接合部に集まる柱と梁を数える
+      mistake: 「梁を柱の1.5倍以上」とすると、余裕を持たせる側が逆になります。ここでは梁の端が先に降伏して変形できるように、柱側の曲げ耐力に余裕を持たせます。
+      takeaway: 柱梁耐力比は、柱の合計を梁の合計で割って1.5以上かを見ます。
+      table:
+      - - 接合部の計算例
+        - 各部材の曲げ耐力
+        - 合計
+      - - 左右の梁
+        - 各100kN·m
+        - 200kN·m
+      - - 上下の柱
+        - 各150kN·m
+        - 300kN·m
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1493,13 +1987,38 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: local_government
+      title: 大阪府 構造計算適合性判定 指摘事例集
+      locator: 4.1.1 冷間成形角形鋼管柱
+      url: https://www.pref.osaka.lg.jp/documents/35034/zentai_1.pdf#page=89
+      supports:
+      - explanation
+      - conditions
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 局部崩壊と判定された場合は、通常の保有水平耐力確認に加え、所定の柱の耐力を低減して算定した保有水平耐力が必要値以上となることも確認する。
-    applicability: *id029
+    rule: 通常のルート3で局部崩壊と判定したら、所定の柱の耐力を低減しても、各階の保有水平耐力が必要値以上かを確認します。
+    applicability:
+    - 対象は板厚6mm以上の冷間成形角形鋼管柱（BCR・BCP）で、特別な調査・研究による例外を使わない場合です。局部崩壊とは、骨組の一部に変形が集中して限界に達する状態です。
+    - まず、各階が発揮できる横方向の強さ（保有水平耐力）が、求められる強さ（必要保有水平耐力）に届くかを調べます。局部崩壊なら、指定された柱の耐力を低く見積もってもう一度計算し、同じ必要値と比べます。
     numbers_exceptions:
-    - 耐力低減箇所と低減率は鋼管種類・接合形式等の規定に従う
+    - 例えば必要値が1,000kNの階で、通常の計算が1,050kN、柱の耐力を低減した計算が980kNなら、後者は20kN足りません。
+    lesson:
+      heading: 局部崩壊と分かった後の確認手順
+      mistake: 通常の計算で50kNの余裕があっても、低減した場合の余裕までは保証されません。低減するのは柱が発揮できる耐力で、比較相手の必要値を引き下げることはできません。
+      takeaway: 局部崩壊では、通常の計算と柱の耐力を低減した計算の両方で同じ必要値を満たすかを見ます。
+      table:
+      - - 計算例
+        - 保有水平耐力
+        - 必要値1,000kNとの差
+      - - 通常
+        - 1,050kN
+        - 50kNの余裕
+      - - 柱耐力を低減
+        - 980kN
+        - 20kNの不足
+      more: 低減の対象には、柱の曲げ耐力の和が所定の条件に届かなかった床位置の柱や、1階の柱脚、最上階の柱頭が含まれます。低減率は鋼管の種類や柱と梁の接合形式で変わります。例の980kNは低減後の計算結果を仮定した値です。
+      more_title: 耐力を低減する柱の選び方
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1530,13 +2049,25 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1791号
+      locator: 第二第二号（ルート2）
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006622.pdf#page=2
+      supports:
+      - explanation
+      - conditions
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: ルート1・2でも、筋かいが塑性変形する前に端部や接合部で破断しないよう、保有耐力接合を確保する。
-    applicability: *id030
-    numbers_exceptions:
-    - 地震力や応力の割増しと接合部の耐力確保を区別する
+    rule: 鉄骨造のルート1・2では、地震時応力を割り増しても、筋かいの端部と接合部が保有耐力接合になっているかを確認します。
+    applicability:
+    - 筋かいは柱と梁の間を斜めに結ぶ部材です。途中の棒の部分を軸部、両端でボルトや溶接などを介して力を伝えるところを接合部と呼びます。
+    - ここでいう保有耐力接合とは、軸部が降伏し、力を除いても変形が残り始めるときに、端部や接合部が破断しないようにすることです。
+    numbers_exceptions: []
+    lesson:
+      heading: 応力を割り増せば端部の確認を省ける？
+      mistake: 応力の割増しで大きくしたのは、設計で見込む力です。軸部が降伏する前にボルト孔の周りなどが先にちぎれないかは、端部や接合部の強さを調べないと分かりません。
+      takeaway: 筋かいでは、設計に使う力に加えて、どの部分が先に限界に達するかを確認します。
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1570,10 +2101,15 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: ルート1-1であっても、特定天井があれば特定天井の技術基準に適合することを確かめる。
-    applicability: *id031
-    numbers_exceptions:
-    - 主架構の計算ルートだけで非構造部材の確認は省略できない
+    rule: ルート1-1の鉄骨造でも、設ける天井が特定天井に該当すれば、特定天井の技術基準への適合を確認します。
+    applicability:
+    - 特定天井は、脱落したときに人に大きな危害を与えるおそれがあり、所定の条件に当てはまる吊り天井です。設問では、すでにこの条件に当てはまると分かっています。
+    - 柱や梁が地震に耐えても、天井を吊る部分や天井材の取付け部分が外れれば、天井が落下する危険があります。天井の支え方や取付け方も、適用される基準に沿って確かめます。
+    numbers_exceptions: []
+    lesson:
+      heading: 構造計算ルートと天井の安全性を分ける
+      mistake: ルート1-1で骨組の計算項目が少ないことから「天井の確認も不要」とは判断できません。骨組の応力度を調べても、特定天井が脱落しないように取り付けられているかは分からないからです。
+      takeaway: 骨組の計算ルートを確認した後も、天井そのものがどの基準の対象かを見ます。
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1614,12 +2150,28 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 鉄骨造のDsには筋かいの有効細長比や柱・梁の幅厚比等で評価する塑性変形能力が関係する。 柱・梁の部材群の種別が同じ場合、通常の筋かい付き架構のDsを筋かいのない架構より小さくできるとは扱わない。
+    rule: 筋かい付き鉄骨造のルート3では、筋かいの有効細長比や柱・梁の幅厚比を使って、部材の種別を判定します。
     applicability:
-    - 柱・梁の大部分が鉄骨造である階
-    - 部材種別や筋かいの負担割合など所定の条件も確認
-    numbers_exceptions:
-    - 部材種別や筋かいの負担割合など所定の条件も確認
+    - 構造特性係数Dsは、骨組が降伏後も粘り強く変形し、地震のエネルギーを吸収できる程度を、必要な水平耐力に反映する係数です。
+    - 筋かいが全体としてどれほど細長いかを示すのが有効細長比です。柱や梁をつくる鋼板の所定の幅を厚さで割った値が幅厚比です。いずれも、圧縮を受けたときの座屈のしやすさに関わります。
+    - これらを手掛かりに部材の種別を判定し、部材群の種別や筋かいが負担する水平力の割合などから、その階のDsを決めます。
+    numbers_exceptions: []
+    lesson:
+      heading: 部材ごとに座屈のしやすさを見分ける
+      mistake: 二つの比は、Dsにそのまま代入する数値ではありません。だからといって「用いない」とすると、Dsを決める前の部材の分類を飛ばしてしまいます。
+      takeaway: Dsを決める過程で、部材の寸法がどの分類に使われるかをたどります。
+      table:
+      - - 部材
+        - 見る比
+        - 関係する現象
+      - - 筋かい
+        - 有効細長比
+        - 部材全体がたわんで座屈
+      - - 柱・梁
+        - 幅厚比
+        - 板の一部が波打つ局部座屈
+      more: 柱・梁の部材群の種別が同じでも、通常の筋かいを入れたことだけを根拠に、筋かいのない骨組よりDsを小さくすることはできません。筋かいの種別や水平力の負担割合も確認します。
+      more_title: 筋かいがあればDsを下げられる？
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1653,10 +2205,16 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 通常の鉄骨造ルート3のDs算定では、柱梁接合部パネルの耐力を考慮する必要はない。ただし接合部パネル自体の安全性や剛性を無視してよいという意味ではない。
-    applicability: *id032
-    numbers_exceptions:
-    - 接合部パネル自体の設計や変形評価とは別の問い
+    rule: 通常の鉄骨造ルート3で構造特性係数Dsを決めるとき、柱梁接合部パネルの耐力を算定に含める必要はありません。
+    applicability:
+    - 柱と梁が交差する範囲の柱の部分を接合部パネルと呼びます。地震時にはここに大きなせん断力が生じます。
+    - Dsは、骨組が大きく変形しながら地震のエネルギーを吸収できる程度などを、必要保有水平耐力に反映させる係数です。通常の算定でパネル耐力を独立の判定項目にはしません。
+    numbers_exceptions: []
+    lesson:
+      heading: Dsは何を決める係数？
+      mistake: 「大きな力を受ける場所だからDsの算定にも必須」と考えると、接合部そのものの設計と、係数を選ぶ手順が混ざります。
+      takeaway: 問われたのはDsの決め方。接合部の安全確認は別に行う。
+      related: S-K6-EXAM-PANEL-EARLY-YIELD
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1758,10 +2316,18 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 合成梁の曲げ剛性用の床スラブ有効幅は、RC梁の曲げ剛性用の有効幅と同じとしてよい。スラブ全幅が常に有効ではない。
-    applicability: *id034
+    rule: 合成梁の曲げ剛性を求めるときは、床スラブの有効幅を鉄筋コンクリート（RC）のT形梁と同じ方法で決められます。
+    applicability:
+    - 鉄骨梁を端から見ると、梁の上に床スラブが左右に広がっています。梁が曲がるとき、床のうち梁と一緒に働くと計算に見込む幅が「有効幅」です。
+    - 梁の曲がりにくさを表す曲げ剛性を求めるには、梁の上端の水平な板（上フランジ）の幅に、床の張り出しのうち有効な幅を加えます。
     numbers_exceptions:
-    - 曲げ剛性の算定。終局耐力の算定と混同しない
+    - 例えば、上フランジが20cm、左右に各50cmずつ有効な部分があれば、有効幅は50cm＋20cm＋50cm＝120cmです。
+    lesson:
+      heading: 床のどこまでを梁の一部と考える？
+      mistake: 「スラブ全幅」を使うと、梁から遠く離れた部分まで無条件に計算に入ります。床が一続きでも、どこまで有効かを決める手順が必要です。
+      takeaway: 曲げ剛性を問われたら、床の実際の幅と計算に使う幅を区別します。
+      more: 床が梁の片側にしか張り出さないときは、その側の有効な張り出しだけを加えます。この有効幅の扱いを、梁が限界でどこまで曲げに耐えるかを求める計算にそのまま当てはめないようにしましょう。
+      more_title: 梁の片側にしか床がない場合
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -1942,13 +2508,18 @@ principles:
     explanation_completeness: complete
     conditions_completeness: complete
   display_content:
-    rule: CFT柱で座屈長さlkと断面せいDの比lk/Dが12を超える場合は、充填コンクリートの拘束効果を考慮しない。短柱で認められる強度割増しを一律に用いない。 所定の要件を満たす短柱では、鋼管がコンクリートの側方への膨張を拘束し、実況に応じた強度試験等で確認して充填コンクリートの圧縮強度を通常のRC造より高く評価できる。
+    rule: 円形CFT柱でも、座屈長さと断面せいの比が15なら、12を超えるため拘束による強度の割増しを見込みません。
     applicability:
-    - CFT柱の充填コンクリートの拘束効果
-    - lk/D=15であり、12を超える場合
-    - 短柱の強度割増しは一般原理の補足であり、設問のlk/D=15に適用しない
+    - CFT柱は鋼管の中にコンクリートを詰めた柱です。圧縮されたコンクリートが横に膨らもうとするとき、周囲の鋼管が押さえる働きを拘束効果といいます。
+    - 座屈長さlkは、柱の端の支え方を考慮して、圧縮された柱が横にたわんで座屈しやすいかを調べるために使う長さです。円形断面の直径Dと同じ単位にそろえ、lkをDで割ります。
     numbers_exceptions:
-    - lk/D>12では拘束効果を考慮しない。短柱でも所定の強度確認等が必要。
+    - この比の条件は「12を超える」です。15は該当します。12ちょうどはこの条件には該当しませんが、それだけで割増しが認められるわけでもありません。
+    lesson:
+      heading: 座屈長さが断面せいの何倍かを求める
+      mistake: 円形の短柱では鋼管が全周からコンクリートを押さえます。円形であることだけを見て、細長い柱にも短柱と同じ強度の上乗せをすると、長さの条件を見落とします。
+      takeaway: 拘束効果を強度に見込む前に、lk/Dが12を超えていないか確認します。
+      more: 短柱で強度を割り増す場合にも、実際の条件に応じた強度試験などによる確認が必要です。ここで除いたのは、拘束によって増える分です。充填コンクリート自体の抵抗までゼロにするわけではありません。
+      more_title: 短柱として扱える場合
 - id: S-K6-EXAM-CFT-CIRCLE
   order: 51
   type: principle
@@ -2106,10 +2677,16 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: SRC柱の曲げ終局耐力は、作用軸力等の条件を踏まえ、鉄骨部分とRC部分の曲げ終局耐力を累加して算定する。
-    applicability: *id035
+    rule: 鉄骨鉄筋コンクリート（SRC）柱の曲げ終局耐力は、鉄骨部分と鉄筋コンクリート（RC）部分の曲げ耐力を足して求めます。
+    applicability:
+    - 曲げ終局耐力は、柱が限界まで抵抗できる曲げモーメントです。柱の断面を、内部の鉄骨と、それを取り囲む鉄筋・コンクリートに分けて考えます。
+    - 柱を縦に押したり引いたりする力を軸力といいます。各部分が負担する軸力の合計を柱に作用する軸力に合わせ、そのときの曲げ耐力を合わせるのが「累加」です。
     numbers_exceptions:
-    - せん断耐力や埋込み柱脚の内部機構の評価と区別する
+    - 例えば、この条件で鉄骨が100kN·m、RCが60kN·mを負担できれば、合計は160kN·mです。
+    lesson:
+      heading: 鉄骨とRCが受け持つ曲げを考える
+      mistake: 「小さい方だけ」を採ると、例では60kN·mです。これでは、同じ断面で鉄骨が負担できる100kN·mが計算から消えてしまいます。
+      takeaway: 柱全体の曲げを求めるときは、軸力の分担を確かめてから両部分の抵抗を足します。
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2143,10 +2720,30 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: SRC柱のせん断終局耐力では、鉄骨部分とRC部分それぞれについて曲げ又はせん断で決まる耐力の小さい方を採り、それらを累加する。 この例はmin(80,100)+min(90,70)=150kNである。
-    applicability: *id036
+    rule: SRC柱の終局せん断耐力は、鉄骨とRCでそれぞれ先に達する限界を選んで足すので、150kNです。
+    applicability:
+    - 鉄骨鉄筋コンクリート（SRC）柱を、鉄骨と鉄筋コンクリート（RC）に分けます。それぞれ横から力を受けると、曲げと、断面をずらすせん断のどちらかが先に限界に達します。
+    - 設問の「80／100kN」は、曲げの限界に達したときのせん断力が80kN、せん断そのものの限界が100kNという組です。表は部分ごとに横に読みます。
     numbers_exceptions:
-    - 各部分で支配する値を選んでから累加する。総和後にminをとると170kNとなり不適切。
+    - 鉄骨では80kNと100kNの小さい方の80kN、RCでは90kNと70kNの小さい方の70kNを使います。
+    - 二つを足すと、80kN＋70kN＝150kNです。
+    lesson:
+      heading: 部分ごとに小さい方を選んでから足す
+      mistake: 列ごとに先に足すと、曲げは80kN＋90kN＝170kN、せん断も100kN＋70kN＝170kNです。曲げの列ではRCの限界を20kN、せん断の列では鉄骨の限界を20kN超えています。
+      takeaway: 各部分で先に限界となる値を選び、最後に合計します。
+      table:
+      - - 部分
+        - 曲げで決まる力
+        - せん断耐力
+        - 採用値
+      - - 鉄骨
+        - 80kN
+        - 100kN
+        - 80kN
+      - - RC
+        - 90kN
+        - 70kN
+        - 70kN
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2273,13 +2870,25 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: study_material
+      title: 2026 構造・文章問題（学習者所有教材）
+      locator: PDF P312（26193）
+      supports:
+      - explanation
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: SRC造の非埋込み柱脚が曲げ降伏する場合は、当該柱をRC柱として扱って構造特性係数等を検討する。
-    applicability: *id037
-    numbers_exceptions:
-    - 全てのSRC柱を一律にRC柱扱いにするのではない
+    rule: SRC造の非埋込み形柱脚が曲げ降伏する場合、構造特性係数Dsを検討するときは、その柱を鉄筋コンクリート（RC）柱として扱います。
+    applicability:
+    - 鉄骨鉄筋コンクリート（SRC）柱の根元を柱脚といいます。非埋込み形では鉄骨下端の鋼板を基礎梁の上に置きます。設問では、この柱脚が曲げによって降伏し、力を除いても変形が残る状態になります。
+    - Dsは、大地震時に必要な水平耐力を求める際、骨組がどの程度粘り強く変形できるかを反映する係数です。ここでは柱脚の形式に加え、曲げ降伏がそこで起きることが判定の条件です。
+    numbers_exceptions: []
+    lesson:
+      heading: 非埋込み形の柱脚が先に曲がるとき
+      mistake: 「鉄骨柱」と考えると、柱の中に鉄骨があることだけで決めてしまいます。非埋込み形の柱脚が曲げ降伏するときには、この柱をRC柱として評価する扱いが優先されます。
+      takeaway: Dsの検討では、柱脚の形式と降伏する位置を一緒に確かめます。
+      more: ここで扱いが変わるのは、条件に当てはまる柱です。建物全体の構造種別をRC造に変更したり、すべてのSRC柱を一律にRC柱として計算したりすることはできません。
+      more_title: 扱いが変わるのはどの範囲？
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2313,10 +2922,26 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: SRC埋込み柱脚の鉄骨部分の曲げ終局耐力は、鉄骨断面の耐力と埋込み部の耐力の小さい方とする。その上でRC部分との累加を検討する。
-    applicability: *id038
+    rule: SRC埋込み形柱脚の鉄骨部分は、鉄骨断面と埋込み部の曲げ耐力のうち、小さい方で決まります。
+    applicability:
+    - 鉄骨鉄筋コンクリート（SRC）柱の鉄骨を、基礎梁の中まで差し込む形式です。柱が曲がると、鉄骨の側面が周囲のコンクリートを押し、基礎に力が伝わります。この押し合う力を支圧力といいます。
+    - 鉄骨自体が曲げに耐えられても、埋込み部がその力を伝えられなければ、そこで限界に達します。鉄骨自体の限界が先に来る場合も同じ考え方です。
     numbers_exceptions:
-    - 鉄骨部分内部の支配機構の選定と、鉄骨・RCの累加を区別する
+    - 例えば、鉄骨断面の耐力が120kN·m、埋込み部の支圧による耐力が90kN·mなら、鉄骨部分には90kN·mを使います。
+    lesson:
+      heading: 鉄骨と埋込み部のどちらが先に限界に達する？
+      mistake: 二つを足して210kN·mとすると、同じ力が通る途中の二つの限界を二重に数えます。足し合わせるのは、こうして決めた鉄骨部分と、別に抵抗する鉄筋コンクリート部分の耐力です。
+      takeaway: 鉄骨部分の限界を決める段階と、柱脚全体の耐力を求める段階を分けます。
+      table:
+      - - 求める耐力
+        - 比べる・合わせる対象
+        - 計算
+      - - 鉄骨部分
+        - 鉄骨断面と埋込み部
+        - 小さい方
+      - - 柱脚全体
+        - 鉄骨部分と鉄筋コンクリート部分
+        - 累加
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2350,10 +2975,16 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: SRC非埋込み柱脚は、ベースプレート下面側のアンカーボルト・コンクリートによる抵抗と、周囲のRC部分の抵抗を作用軸力と整合させて累加する。
-    applicability: *id039
-    numbers_exceptions:
-    - RC部分の抵抗を無条件に無視しない
+    rule: 非埋込み形のSRC柱脚では、ベースプレート下面の抵抗に、周囲の鉄筋コンクリート（RC）部分の抵抗も加えます。
+    applicability:
+    - 鉄骨鉄筋コンクリート（SRC）柱の根元を上から見たつもりで、鉄骨の底に付く鋼板（ベースプレート）の範囲と、その周りに分けてみましょう。
+    - 鋼板の下ではアンカーボルトと直下のコンクリートが力を受けます。鋼板の外側では、周囲の鉄筋とコンクリートも曲げに抵抗します。
+    - 柱を縦に押す力や引く力が軸力です。二つの部分に分けた軸力の合計が実際に作用する軸力になるようにして、それぞれの曲げ耐力を足します。
+    numbers_exceptions: []
+    lesson:
+      heading: ベースプレートの外側にも目を向ける
+      mistake: 鋼板の直下でコンクリートを既に数えたので「周囲は算入しない」と考えがちです。それでは、鋼板の外側で曲げに抵抗する鉄筋やコンクリートの働きが抜けてしまいます。
+      takeaway: ベースプレート直下と周囲を分ければ、どの抵抗を足すかが分かります。
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2419,10 +3050,22 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: この混合架構は、RCコア壁を主な水平抵抗要素、外周S骨組を主に鉛直荷重を負担する部分として計画でき、大スパン化に適する。
-    applicability: *id040
-    numbers_exceptions:
-    - 床を含めて力を確実に伝達する計画が必要
+    rule: この建物で地震時の水平力を主に受け持つのは、横に変形しにくい中央のRCコア壁です。
+    applicability:
+    - コア壁は、階段やエレベーターの周りなどにまとめて設ける鉄筋コンクリート（RC）の壁です。外周にある鉄骨の柱と梁に比べて、横から押しても変形しにくく、水平剛性が高い部分です。
+    - 床を通じて中央の壁と外周の骨組が一緒に横に動くとき、同じ変形に対してより大きな力で抵抗するのは、剛性の高い壁です。壁まで水平力が伝わるように計画します。
+    numbers_exceptions: []
+    lesson:
+      heading: 同じ階が横に動いたときの力の分担
+      mistake: 「外周の鉄骨骨組」を選ぶと、力の向きによる役割が逆になります。この組合せで外周の骨組に主に受け持たせるのは、床や人の重さなど、上から下にかかる荷重です。
+      takeaway: 水平力の分担は、力が伝わる先と横方向の変形しにくさに注目します。
+      table:
+      - - 組み合わせる部分
+        - 主に負担させる力
+      - - 中央のRCコア壁
+        - 地震時の水平力
+      - - 外周の鉄骨骨組
+        - 床などの鉛直荷重
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2630,10 +3273,15 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: ダンパーの効果は総数だけでなく配置にも左右される。建物全体の耐力分布や振動性状を踏まえて配置する。
-    applicability: *id042
-    numbers_exceptions:
-    - 制振構造の全体計画
+    rule: ダンパーは建物全体の耐力分布と、地震時にどの階がどう揺れるかを踏まえて配置します。
+    applicability:
+    - ダンパーは、揺れによって生じる相対的な動きを利用してエネルギーを吸収します。同じ装置でも、取り付けた両端がほとんど一緒に動く場所では、装置に生じる変形は小さくなります。
+    numbers_exceptions: []
+    lesson:
+      heading: ダンパーの両端はどれだけ動く？
+      mistake: 総数をそろえても、変形の小さい階に集中させる場合と、大きく変形する階にも配置する場合では、一台ごとの働きが変わります。
+      takeaway: 台数を数える前に、どこがどれだけ動くかを見る。
+      related: S-K6-EXAM-DAMPER-PANEL-ANGLE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2667,10 +3315,17 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 鋼材ダンパーでは一回の最大強度だけでなく、繰返し塑性変形による累積損傷度や疲労を検討する。
-    applicability: *id043
-    numbers_exceptions:
-    - 想定される繰返し回数・変形振幅を考慮する
+    rule: 鋼材ダンパーは、一回の最大強度を確認した後も、繰返しによる累積損傷や疲労を検討します。
+    applicability:
+    - せん断パネルは、鋼板が行ったり来たりしながら塑性変形することでエネルギーを吸収します。一回ごとの変形が小さくても、繰り返せば損傷が積み重なります。
+    numbers_exceptions: []
+    lesson:
+      heading: 一度の大きな力と繰返しの影響を分ける
+      mistake: 最大強度が同じでも、大きな変形を一度だけ受けた場合と、同じ変形を何十回も受けた場合を区別できません。
+      takeaway: 何度、どれだけ変形するか。回数と振幅を一緒に見る。
+      more: 累積塑性変形角は、塑性変形した分を繰り返しにわたって足し合わせる指標です。元の位置に戻って見えても、途中で受けた損傷が消えるわけではありません。
+      related: S-K6-EXAM-DAMPER-PANEL-ANGLE
+      more_title: 累積塑性変形角の読み方
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2704,10 +3359,30 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 剛性の高い支持部材を介して配置したせん断パネルには変形が集中するため、そのせん断変形角は層間変形角より大きくなり得る。
-    applicability: *id044
+    rule: 硬い支持部材の間に短いパネルを置くと、パネルのせん断変形角は層間変形角より大きくなり得ます。
+    applicability:
+    - 変形角は、小さな変形なら上下の横ずれを高さで割って比べられます。支持部材が変形しにくいと、階の横ずれの多くが背の低いパネルに集中します。
     numbers_exceptions:
-    - 同じ層間変位でもダンパー高さ等によって変形角は異なる
+    - 例えば階高3,000mmで横ずれが15mmなら、層間変形角は15÷3,000＝1/200です。
+    - そのうち12mmが高さ600mmのパネルに生じると、12÷600＝1/50。横ずれは小さくても角度は4倍になります。
+    lesson:
+      heading: 横ずれをそれぞれの高さで割る
+      mistake: 支持部材が硬いことからパネルの変形角まで小さいと考えると、どこに変形が集中するかを見落とします。
+      takeaway: 同じ横ずれなら、短い区間ほど傾きが大きい。
+      table:
+      - - 計算例
+        - 横ずれ
+        - 高さ
+        - 変形角
+      - - 階全体
+        - 15mm
+        - 3,000mm
+        - 1／200
+      - - パネル
+        - 12mm
+        - 600mm
+        - 1／50
+      related: S-K6-EXAM-DAMPER-FATIGUE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2741,10 +3416,15 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 履歴型ダンパーは主架構より低い耐力で働かせる。残留変形を抑える目的でダンパーの耐力を主架構より大きくするという考え方は適切ではない。
-    applicability: *id045
-    numbers_exceptions:
-    - ダンパー単体の高強度化だけで性能を判断しない
+    rule: 地震後の変形を残しにくくするには、履歴型ダンパーを主架構より低い耐力で働かせます。
+    applicability:
+    - 履歴型ダンパーは、力と変形の往復によってエネルギーを吸収する装置です。柱や梁からなる主架構の損傷を抑え、揺れた後に元へ戻ろうとする力を残すことが大切です。
+    numbers_exceptions: []
+    lesson:
+      heading: 地震後に骨組を元に戻すのはどちら？
+      mistake: ダンパーの耐力を大きくし過ぎると、主架構が変形を戻そうとしても、ダンパーの抵抗が大きくなります。強くするだけで残留変形が減るとはいえません。
+      takeaway: 揺れている間にエネルギーを吸収する役と、揺れた後に戻す役を考える。
+      related: S-K6-EXAM-DAMPER-LAYOUT
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2842,10 +3522,18 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 鉄骨造の設計用一次固有周期は、略算ではT=0.03h[s]とする。hは振動性状を考慮した高さである。
-    applicability: *id046
+    rule: すべての階で柱・梁の大部分が鉄骨造なら、略算式で求める設計用一次固有周期はT＝0.03h秒です。
+    applicability:
+    - 一次固有周期は、建物が最も基本的な形で1往復する時間です。告示の略算式T＝h(0.02＋0.01α)では、αは対象となる鉄骨造や木造の階の高さが全体に占める割合です。
     numbers_exceptions:
-    - 特別な調査・研究による精算ではなく略算式を使う
+    - 今回はα＝1なので、0.02＋0.01×1＝0.03。例えば高さ30mなら、0.03×30＝0.90秒です。
+    lesson:
+      heading: 略算式のαに何を入れる？
+      mistake: 0.02hはα＝0の場合です。鉄骨造に該当する階が全体を占める今回、0.01αの項を落とすと周期を短く見積もります。
+      takeaway: 全階が鉄骨ならα＝1。高さをmで入れ、周期を秒で読む。
+      more: hには振動性状を考慮した建築物の高さを使います。ここで得るのは告示の略算値で、実測や詳しい振動解析で得る周期と必ず一致するわけではありません。
+      related: S-K6-EXAM-STEEL-DAMPING
+      more_title: 高さhと略算値の意味
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2879,10 +3567,18 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 一般的な内部粘性減衰の設定では、鉄骨造の方がRC造より小さく、代表例としてS造2％、RC造3％が用いられる。
-    applicability: *id047
+    rule: 振動解析で内部粘性減衰を設定するとき、一般には鉄骨造のほうをRC造より小さくします。
+    applicability:
+    - 減衰は、揺れのエネルギーが失われて振幅が小さくなる働きです。内部粘性減衰は、この働きを解析の中で速度に応じた抵抗として表します。
     numbers_exceptions:
-    - 塑性変形による履歴減衰や制振装置の減衰と区別する
+    - 例えば減衰定数を鉄骨造0.02、RC造0.03と置きます。これは解析条件の一例で、すべての建物で固定された値ではありません。
+    lesson:
+      heading: 同じ揺れがどう小さくなっていくか
+      mistake: 鉄骨造のほうを大きくすると、代表的な解析の設定が逆になります。大きく塑性変形して吸収できるエネルギーとは分けて考えます。
+      takeaway: 内部粘性減衰の代表例は、鉄骨2％、RC3％の順。
+      more: 鋼材の塑性変形による履歴減衰や、制振装置が吸収する分は、ここで比較した内部粘性減衰とは区別します。
+      related: S-K6-EXAM-DAMPER-RESIDUAL
+      more_title: 内部粘性減衰と区別するもの
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2916,10 +3612,17 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 強い酸性でない一般的な地盤では、鋼管杭の腐食代として通常1mm程度を見込む。
-    applicability: *id048
+    rule: 強い酸性でない一般的な地盤では、鋼管杭の肉厚に腐食代として通常1mm程度を見込みます。
+    applicability:
+    - 腐食代は、将来さびて鋼材が減っても、必要な厚さが残るようにあらかじめ加える厚さです。鋼管の断面で、外面から内面までの壁の厚さを考えます。
     numbers_exceptions:
-    - 腐食環境が厳しい場合や個別の防食条件を別途評価する
+    - 例えば、腐食後にも12mmの厚さが必要なら、腐食代だけを考えた最初の厚さは12mm＋1mm＝13mmです。
+    lesson:
+      heading: 腐食で失われる厚さを見込む
+      mistake: 10mmを加えると、この例では22mmになります。これは通常の腐食代の10倍を見込む計算で、設問の地盤で使う代表値から外れます。
+      takeaway: 地盤の腐食環境を確認し、必要な肉厚に腐食代を足します。
+      more: 強い酸性の地盤など、腐食の進み方が異なる環境では、一律に1mmとは決められません。腐食の程度や表面を保護する方法も含めて検討します。
+      more_title: 一般的な地盤として扱えない場合
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2953,10 +3656,17 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 鉄骨造の耐震計算ルートは、適用条件を満たせば方向ごとに異なるものを採用できる。ただし、各階ごとに自由に変えてよいという意味ではない。
-    applicability: *id049
-    numbers_exceptions:
-    - 各方向で採用するルートの適用条件を満たす
+    rule: 張り間と桁行でそれぞれの適用条件を満たせば、二方向で異なる耐震計算ルートを選べます。
+    applicability:
+    - 張り間と桁行は、平面で直交する二つの向きです。設問では、張り間方向は柱と梁を一体に結んで抵抗する純ラーメン、桁行方向は斜めの筋かいも働くブレース架構です。
+    - その方向から地震力を受けたときに、どの部材が抵抗するかを確かめます。次に建物の規模や骨組の条件を、選ぼうとするルートの要件と照らし合わせます。
+    numbers_exceptions: []
+    lesson:
+      heading: 張り間方向と桁行方向を個別に判定する
+      mistake: 一つの建物だからといって「二方向とも同一」にする義務はありません。また、骨組が異なれば必ず異なるルートにするという決まりもありません。
+      takeaway: 直交する二方向を分けて、各方向で選んだルートが成立するかを確かめます。
+      more: 選び分けられるのは計算の方向です。一つの方向で、1階はルート2、2階から上はルート3というように、階ごとに自由に切り替えることはできません。
+      more_title: 同じ方向で部分的に使い分けられる？
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -2990,10 +3700,22 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: ルート2を適用できる鉄骨造でも、ルート3による保有水平耐力計算を選択できる。選んだルートの検討事項を満たす必要がある。
-    applicability: *id050
-    numbers_exceptions:
-    - 高さ60m超の建築物など別の計算体系とは区別する
+    rule: 鉄骨造でルート2の適用条件を満たしていても、保有水平耐力を確認するルート3を選べます。
+    applicability:
+    - 耐震計算ルートは、地震に対する安全性をどの手順で確かめるかを表します。ルート2では、各階の横ずれ、階ごとのかたさのばらつき、平面内のかたさの偏りなどを確認します。
+    - ルート3を選ぶと、大地震に対して各階が発揮できる横方向の強さ（保有水平耐力）を求め、それが必要な強さ（必要保有水平耐力）以上かを確かめます。
+    numbers_exceptions: []
+    lesson:
+      heading: ルート2が使えるときの選択肢
+      mistake: 「ルート3を選択できない」と考えると、ルート2を使える条件を、その方法だけを使う義務と取り違えます。ルート3を選んだ場合は、ルート3の検討項目をすべて満たす必要があります。
+      takeaway: ある方法を使える条件と、実際に選んだ方法で求められる確認を区別します。
+      table:
+      - - 計算方法
+        - 主な確認の例
+      - - ルート2
+        - 剛性率・偏心率の制限など
+      - - ルート3
+        - 保有水平耐力が必要値以上か
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -3027,10 +3749,34 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: SRC柱の短期許容せん断の検定では、鉄骨部分とRC部分のそれぞれについて、その許容せん断力が分担する設計用せん断力を下回らないようにする。
-    applicability: *id051
+    rule: SRC柱の短期せん断では、鉄骨部分と鉄筋コンクリート（RC）部分のそれぞれで、分担する力が許容せん断力以下かを確かめます。
+    applicability:
+    - 地震時などに柱を横にずらそうとする力のうち、各部分が受け持つ分を分担せん断力といいます。許容せん断力は、短期の荷重に対してその部分に負担させてよい上限です。
     numbers_exceptions:
-    - 終局せん断耐力の累加と区別する
+    - 例えば、鉄骨の分担が80kNで上限が100kNなら収まります。RCの分担が90kNで上限が70kNなら、20kN超えるので、この柱は検定を満たしません。
+    lesson:
+      heading: 分担したせん断力を何と比べる？
+      mistake: この例では合計だけを見ると、分担も許容も170kNです。鉄骨の余裕20kNでRCの超過20kNが隠れてしまいます。
+      takeaway: 短期の許容値は、同じ部分の分担と一組にして比べます。
+      table:
+      - - 例
+        - 分担
+        - 許容
+        - 判定
+      - - 鉄骨
+        - 80kN
+        - 100kN
+        - 上限内
+      - - RC
+        - 90kN
+        - 70kN
+        - 20kN超過
+      - - 合計
+        - 170kN
+        - 170kN
+        - 判定に使わない
+      more: 極限での強さを問う「終局せん断耐力」では、各部分で曲げとせん断のうち先に達する限界を選んで合計します。ここでは短期の荷重で各部分が許容範囲に収まるかを確認しています。
+      more_title: 終局せん断耐力を問われたら？
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -3064,10 +3810,25 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: SRC接合部では必要な断面性能を確認して鉄骨ウェブに鉄筋の貫通孔を設けられるが、鉄骨フランジに同様の貫通孔を設けてはならない。
-    applicability: *id052
-    numbers_exceptions:
-    - 断面欠損と変形性能への影響を確認する
+    rule: SRC柱の帯筋を鉄骨梁に通す孔は、孔をあけても必要な断面性能を保てると確認したうえで、ウェブに設けます。
+    applicability:
+    - 帯筋は、柱の縦の鉄筋を取り巻く鉄筋です。柱と梁が交わるところで、帯筋を通す位置と梁の鋼板が重なることがあります。
+    - 梁を端から見たとき、H形鋼の上下に広がる横板がフランジで、両者をつなぐ中央の縦板がウェブです。孔で鋼材が減った後も必要な強さや変形能力があるかを確認します。
+    numbers_exceptions: []
+    lesson:
+      heading: 孔をあける前に確認すること
+      mistake: 「断面性能を確認した」という条件は、ウェブに孔を設けるためのものです。この確認をしても、上下のフランジに帯筋用の孔をあけることはできません。
+      takeaway: 帯筋の通り道では、まず梁のどの板に孔が必要かを見ます。
+      table:
+      - - 部位
+        - 断面での位置
+        - 帯筋用の孔
+      - - ウェブ
+        - 中央の縦板
+        - 性能を確認して可
+      - - フランジ
+        - 上下の横板
+        - 不可
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -3133,10 +3894,24 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 構造特性係数Dsは構造種別・階・計算方向に応じて定めるため、1階SRC・上階Sの混構造では、上階の必要保有水平耐力にはS造のDsを用いる。
-    applicability: *id053
-    numbers_exceptions:
-    - 計算ルートを各階で自由に変える話とは区別する
+    rule: 2階以上の必要保有水平耐力を求めるときは、その階の骨組が鉄骨造（S造）なので、S造の構造特性係数Dsを使います。
+    applicability:
+    - 必要保有水平耐力は、大地震に対してその階に必要な横方向の強さです。Dsは、骨組が粘り強く変形して地震のエネルギーを吸収できる程度を、この必要値に反映する係数です。
+    - 計算する階と方向を決め、そこで水平力を受ける骨組の種類を調べます。1階は鉄骨鉄筋コンクリート造（SRC造）、2階から上はS造です。
+    numbers_exceptions: []
+    lesson:
+      heading: いま必要耐力を求めているのは何階？
+      mistake: 1階が上の階を支えていても、上の階の骨組までSRC造になるわけではありません。1階のDsを建物全体で共用すると、上の階の骨組の粘りを反映できません。
+      takeaway: Dsを選ぶときは、計算中の階と方向に戻って構造種別を確かめます。
+      table:
+      - - 着目する階
+        - Dsを選ぶ区分
+      - - 2階以上
+        - S造（鉄骨造）
+      - - 1階
+        - SRC造（鉄骨鉄筋コンクリート造）
+      more: 同じ建物でも階に応じてDsの区分が変わります。これは、一つの計算方向で階ごとに別々の耐震計算ルートを選べるという意味ではありません。
+      more_title: 上下で骨組が違うときの注意
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -3170,10 +3945,22 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 方向によってSRC造とRC造とみなせる場合は、それぞれの方向について対応する構造計算等の規定を適用できる。
-    applicability: *id054
-    numbers_exceptions:
-    - 部材・接合部の力の伝達も考慮する
+    rule: 張り間方向の骨組が鉄筋コンクリート造（RC造）として成立することを確認しているので、その方向にはRC造の規定を適用できます。
+    applicability:
+    - 桁行と張り間は、建物の平面で直交する二つの方向です。片方ずつ横から押したとき、どの柱・梁がどう力を受けるかを考えます。
+    - この建物は、桁行方向では鉄骨鉄筋コンクリート造（SRC造）、張り間方向ではRC造として力を伝えられることが前提です。計算する向きに対応した構造種別の規定を選びます。
+    numbers_exceptions: []
+    lesson:
+      heading: 計算する方向に沿って骨組を見る
+      mistake: 桁行方向がSRC造なので張り間にも必ずSRC造の規定を使うと考えると、方向ごとに確認した骨組の違いを見落とします。
+      takeaway: 計算する方向を一つに絞り、その方向で成立する構造種別を見ます。
+      table:
+      - - 水平力を受ける向き
+        - 計算で使える規定
+      - - 張り間方向
+        - 鉄筋コンクリート造（RC造）
+      - - 桁行方向
+        - 鉄骨鉄筋コンクリート造（SRC造）
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -3244,10 +4031,17 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: スタッドの設計用水平せん断力は、曲げ終局時の合成断面の圧縮力と引張力の釣合いから求める。鉛直荷重をスタッド本数で割るだけでは求まらない。
-    applicability: *id056
-    numbers_exceptions:
-    - 終局時の合成作用に必要な力の伝達を検討
+    rule: 頭付きスタッドが伝える水平せん断力は、曲げの限界に達した合成梁の断面で、圧縮力と引張力の釣合いから求めます。
+    applicability:
+    - 頭付きスタッドは、鉄骨梁の上面に溶接し、頭を床のコンクリートに埋め込む部材です。床と梁が接する面で、両者が梁の長さ方向にずれるのを抑えます。
+    - 例えば梁が下にたわみ、上の床が圧縮され、下の鉄骨が引っ張られる部分を考えます。床と鉄骨が一体で曲がるには、この境目で水平方向に力を受け渡す必要があります。
+    numbers_exceptions: []
+    lesson:
+      heading: 床と鉄骨梁の間で伝わる力を追う
+      mistake: 「鉛直荷重÷本数」で分けているのは上から下にかかる力です。スタッドの本数を決めるには、先に床と鉄骨の間で受け渡す横向きの力を求めます。
+      takeaway: スタッドの設計では、床と梁の境目でどちらにずれようとするかを見ます。
+      more: 例えば、床が圧縮を受け、合成断面が十分に曲げ耐力を発揮する場合を考えます。曲げの限界に達する位置から曲げモーメントがゼロになる位置までのスタッド全体で伝える力は、床の有効圧縮耐力と鉄骨梁の引張耐力のうち、小さい方です。両者が600kNと800kNなら600kNを使います。
+      more_title: 圧縮側と引張側の釣合いの例
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -3278,13 +4072,37 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: notification
+      title: 平成12年建設省告示第1459号
+      locator: 第二第二号 変形増大係数
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006503.pdf#page=2
+      supports:
+      - explanation
+      - conditions
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 変形増大係数は鉄骨梁では1、デッキプレート版（デッキ合成スラブ）では1.5とされ、同じ係数ではない。
-    applicability: *id057
+    rule: 長期のたわみで使用上の支障を確認するとき、デッキ合成スラブの変形増大係数は1.5です。
+    applicability:
+    - デッキ合成スラブは、鋼製のデッキプレートとコンクリートを一体にした床です。荷重が長くかかることによる変形の増加を見込むため、計算したたわみに部材ごとの係数を掛けます。
     numbers_exceptions:
-    - 即時弾性たわみそのものの比較とは区別する
+    - 仮に最初のたわみがどちらも4mmなら、床は4mm×1.5＝6mm、鉄骨梁は4mm×1＝4mmとして確認します。
+    lesson:
+      heading: 時間とともに大きくなるたわみを見込む
+      mistake: 「1」は鉄骨梁の値です。同じ鉄骨造の建物でも、デッキプレートを使った床には専用の値があります。
+      takeaway: 係数を選ぶときは、たわみを調べる部材が梁か床かを確かめます。
+      table:
+      - - 部材
+        - 係数
+        - 元のたわみが4mmの例
+      - - 鉄骨梁
+        - '1'
+        - 4mm
+      - - デッキ合成スラブ
+        - '1.5'
+        - 6mm
+      more: この例では係数の違いを見るために、掛ける前のたわみをそろえました。実際の床がいつも梁の1.5倍たわむという意味ではありません。
+      more_title: 係数を掛ける前の条件
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -3318,10 +4136,18 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 常温付近のアルミニウム合金の線膨張係数は炭素鋼の約2倍である。異種材料を接続するときは熱伸縮の差に配慮する。
-    applicability: *id058
+    rule: 常温付近では、アルミニウム合金の線膨張係数は炭素鋼の約2倍です。
+    applicability:
+    - 線膨張係数は、自由に伸びられる材料を1℃温めたときの、元の長さに対する伸びの割合です。同じ長さの棒を同じ温度だけ温めると、係数の大きい方が長く伸びます。
     numbers_exceptions:
-    - 常温付近の線膨張係数
+    - 例として、炭素鋼は1.12×10⁻⁵/℃、アルミニウム合金は2.35×10⁻⁵/℃です。同じ単位と10⁻⁵を約分すると、2.35÷1.12≒2.10で、約2倍です。
+    lesson:
+      heading: 同じ長さの棒を同じだけ温める
+      mistake: 約1/2になるのは、炭素鋼をアルミニウム合金で割った場合です。比較の基準が逆になっています。
+      takeaway: 「炭素鋼の何倍」と聞かれたら、炭素鋼の値を分母にします。
+      more: 例えば長さ1m＝1,000mmの棒を10℃温めると、炭素鋼は1,000mm×1.12×10⁻⁵/℃×10℃＝0.112mm、アルミニウム合金は同じ計算で0.235mm伸びます。二つをつなぐときは、この伸びの差に注意します。
+      related: S-K6-EXAM-CONCRETE-EXPANSION
+      more_title: 長さ1mの棒を10℃温めた例
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -3355,10 +4181,16 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 常温の軽量コンクリート1種の線膨張係数は、一般の鋼材とほぼ等しいとして扱うことが多い。
-    applicability: *id059
+    rule: 常温では、軽量コンクリート1種の線膨張係数を一般の鋼材とほぼ等しく扱うことが多いです。
+    applicability:
+    - 線膨張係数は、自由に伸びられる材料を1℃温めたときの、元の長さに対する伸びの割合です。「軽量」という呼び名だけでは、温度による伸びの大小は決まりません。
     numbers_exceptions:
-    - アルミニウムと鋼の比較とは区別する
+    - 例えば、どちらにも線膨張係数1×10⁻⁵/℃を使います。元の長さが1,000mmで10℃上がると、伸びはそれぞれ1,000mm×1×10⁻⁵/℃×10℃＝0.1mmです。
+    lesson:
+      heading: 温度が上がるとどれだけ伸びる？
+      mistake: 鋼材の2倍とすると、この例で軽量コンクリートだけが0.2mm伸びる計算になります。炭素鋼に対して約2倍という関係は、アルミニウム合金との比較で使います。
+      takeaway: 常温なら、軽量コンクリート1種と鋼材はほぼ同じ割合で熱膨張します。
+      related: S-K6-EXAM-ALUMINUM-EXPANSION
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -3432,10 +4264,15 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 同一断面・同じ継手形式・同じ総繰返し数なら、SN400BをSN490Bへ変更するだけで許容疲労強さは増加しない。
-    applicability: *id060
-    numbers_exceptions:
-    - 多数回繰返しを受ける梁フランジ、継手形式・総繰返し数が同じ
+    rule: 継手形式と総繰返し数が同じなら、SN400BからSN490Bに替えても許容疲労強さは変わりません。
+    applicability:
+    - 梁フランジが繰り返し引っ張られると、継手の形状などによって応力の集中するところがき裂の起点になり得ます。多数回の繰返しに対する許容値は、継手の区分と何回繰り返すかをもとに読み取ります。
+    numbers_exceptions: []
+    lesson:
+      heading: 材質を替えても変わらない二つの条件
+      mistake: 490と400の比を掛けると、引張強さの違いをそのまま疲労強さの違いにしてしまいます。指定された継手の区分も回数も変わっていません。
+      takeaway: 一度引っ張る強さと、繰返しに耐える強さを分ける。
+      related: S-K6-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -3477,10 +4314,17 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 建築構造用圧延鋼材の常温から400℃程度までの引張強さは、一般に基準強度Fより大きい。高温時の降伏強度や許容値が不変という意味ではない。
-    applicability: *id061
-    numbers_exceptions:
-    - 建築構造用圧延鋼材、常温から400℃程度
+    rule: 常温から400℃程度までの建築構造用圧延鋼材では、引張強さは一般にその鋼材の基準強度Fを上回ります。
+    applicability:
+    - 引張強さは引張試験の最大荷重から求めます。Fは構造設計で使う基準強度です。今回は、この2つの値を同じ単位で比べています。
+    numbers_exceptions: []
+    lesson:
+      heading: 最大荷重から求める強さとFを比べる
+      mistake: 温度が上がると降伏点が低下することから、引張強さもすぐFを割るとはいえません。降伏の始まりと最大荷重に達する時点は違います。
+      takeaway: 何と何を比べるかを先に読む。今回は引張強さとF。
+      more: 対象は常温から400℃程度までの一般的な傾向です。この範囲で降伏強度や剛性が変化しないという意味でも、さらに高温でも同じ大小関係が続くという意味でもありません。
+      related: S-K6-EXAM-STEEL-HEAT-YIELD
+      more_title: 400℃程度までという条件
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -3523,10 +4367,16 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 柱梁接合部パネルが梁・柱より早期に降伏しても、一般に骨組全体の剛性が直ちに低下するとは限らない。パネル単体の性状と骨組全体の挙動を区別する。
-    applicability: *id062
-    numbers_exceptions:
-    - パネルの局所剛性が弾性のままという意味ではない
+    rule: 接合部パネルが先に降伏しても、それだけで骨組全体の剛性が直ちに失われるとはいえません。
+    applicability:
+    - 剛性は、力を加えたときの変形しにくさです。柱と梁が交わるパネルが先に降伏すれば、その部分ではせん断変形が進みやすくなります。
+    - 一方、階全体の横変形には柱や梁の曲げ変形も関わります。局所的な降伏だけから、骨組全体の剛性が直ちに低下すると決めることはできません。
+    numbers_exceptions: []
+    lesson:
+      heading: 一部分の降伏と骨組全体の変形を分ける
+      mistake: 「直ちに失われる」は、パネルの降伏を骨組全体が力を支えられなくなることと同一視しています。降伏後も力を伝えることはできます。
+      takeaway: どこが降伏したかと、どの範囲の剛性を問うかを見分ける。
+      related: S-K6-EXAM-PANEL-DS
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -3568,10 +4418,17 @@ principles:
   prerequisites: []
   editorial_status: source_checked
   display_content:
-    rule: 必要な品質・性能を満たす電炉材の適切な利用は、建築物の資材製造段階のCO₂排出量を削減する方法の一つとなる。
-    applicability: *id063
-    numbers_exceptions:
-    - 資材の製造段階を比較。建築物の全生涯排出量の優劣まで断定しない
+    rule: 必要な性能を満たすスクラップ再生の電炉材は、鋼材を製造するときのCO₂排出量を減らす手段になります。
+    applicability:
+    - 電炉では、すでに金属になっている鉄スクラップを電気で溶かして再利用できます。その分、鉄鉱石から酸素を取り除いて鉄を取り出す工程を減らせます。
+    - 設計に必要な品質と性能を確保したうえで、建物に使う資材を製造する段階の排出量を比べます。
+    numbers_exceptions: []
+    lesson:
+      heading: 鋼材をつくる段階で何が変わる？
+      mistake: 電炉でも電気を使いますが、排出量がゼロにならなくても削減は可能です。「削減策にはならない」と考えると、鉄鉱石から鉄を作る工程を減らせる点を見落とします。
+      takeaway: 鋼材の性能を確かめてから、どの製造工程の排出量を減らせるかを考えます。
+      more: 削減できる量は、製造に使う電力のつくり方などで変わります。建物全体の生涯排出量を比べるには、施工、使用、解体なども加えて評価する必要があります。
+      more_title: 削減できる量を左右する条件
   verification:
     statement_source: verified
     explanation_completeness: complete

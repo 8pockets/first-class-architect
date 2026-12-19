@@ -53,6 +53,13 @@ principles:
       - statement
       - explanation
       - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 7章6節 溶接接合、冊子78〜79頁
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf#page=84
+      supports:
+      - explanation
+      - conditions
   prerequisites:
   - S-K6-END-TABS-SECURE-SOUND-WELD-ENDS
   editorial_status: source_checked
@@ -63,12 +70,19 @@ principles:
       B: 切断して取り除く必要がある
     correct: A
   display_content:
-    rule: 終局時に塑性ヒンジを形成しない梁端は、鋼製エンドタブを残せる場合に該当する。後工程・疲労・応力伝達に支障がなく、切断の特記もないため、この梁端では切断を省略できる。
+    rule: この梁端は塑性ヒンジにならず、鋼製エンドタブが残っても支障がないので、切断を省略できます。
     applicability:
-    - 塑性ヒンジを形成しない梁端、400N/mm²級の梁材、H形断面柱との接合のいずれかに該当すること
-    - 金属疲労・応力伝達上の支障がないことも確認する
-    numbers_exceptions:
-    - 切断箇所や範囲の特記があれば、その指示に従う
+    - エンドタブは、溶接の始めと終わりを梁の幅の外に出すために両端に付ける補助板です。欠陥が生じやすい部分を梁本体から外せます。
+    - まず、切断箇所や範囲の特別な指示があれば、それに従います。今回は指示がないので、梁端の状態を確かめます。
+    - 大きな力で梁が降伏し、曲がりが集中して大きく回転する部分が塑性ヒンジです。今回は終局時にもこれが生じず、後の作業、金属疲労、力の伝わり方にも支障がありません。
+    numbers_exceptions: []
+    lesson:
+      heading: 鋼製エンドタブを残せるかの判断手順
+      mistake: 「補助板だから必ず切断」とは決められません。取り付ける目的と、溶接後に残すと支障があるかどうかは別々に判断します。
+      takeaway: エンドタブを残せるかは、切断の指示と梁端の条件、残した場合の影響を確かめます。
+      more: このほか、梁材が400N/mm²級の鋼材である場合や、柱がH形断面である場合も、残すことを検討できる条件に挙がります。今回の梁端で三つ全部がそろう必要はありません。
+      related: S-K6-FULL-PENETRATION-WELD-EFFECTIVE-LENGTH
+      more_title: ほかに切断を省略できる場合
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -141,10 +155,17 @@ principles:
   order: 5
   type: rule
   display_content:
-    rule: 完全溶込み溶接の有効長さは、全幅にわたり溶接するため材幅とする。
+    rule: 材幅の端から端まで完全に溶け込ませたので、その幅全体を有効長さに使えます。
     applicability:
-    - 完全溶込み溶接
-    numbers_exceptions: []
+    - 有効長さは、溶接のうち力を伝えるとみなす長さです。板を上から見て、溶接線に沿って板の一方の縁から反対の縁までを測ります。
+    - 「完全溶込み」は板の厚さ方向の条件です。「材幅全長にわたって施工する」とあるので、幅方向にも両端まで有効です。
+    numbers_exceptions:
+    - 例として材幅が150mmなら、有効長さも150mmです。
+    lesson:
+      heading: 力が伝わる長さはどこからどこまで？
+      mistake: 両端の分を引くのは、すみ肉溶接の有効長さを求めるときの扱いです。今回の全幅にわたる完全溶込み溶接には適用しません。
+      takeaway: 有効長さを決める前に、どの形式で、どこまで溶接したかを確かめましょう。
+      related: S-K6-FILLET-WELD-EFFECTIVE-LENGTH
   principle: 完全溶込み溶接の有効長さ
   question:
     prompt: 材幅全長にわたって施工する完全溶込み溶接について、有効長さの定め方として正しい結論はどちらか。
@@ -184,10 +205,16 @@ principles:
       B: 12mm
     correct: B
   display_content:
-    rule: 完全溶込み溶接の有効のど厚は、薄い方の板厚とする。
+    rule: 板厚の違う2枚を完全溶込み溶接するときは、薄い板の12mmを有効のど厚にします。
     applicability:
-    - 厚さの異なる母材を完全溶込み溶接する場合
-    numbers_exceptions: []
+    - 有効のど厚は、溶接部を通じて力を伝えるとみなす厚さです。接合部を横から切った断面で、両方の板に共通する厚さを見ます。
+    numbers_exceptions:
+    - 片方は12mm、もう片方は16mmです。厚い板の側には16mm−12mm＝4mmの差がありますが、薄い板の側にはその4mm分がありません。
+    lesson:
+      heading: 厚さが違う二枚を突き合わせると？
+      mistake: 「完全に溶け込む」と聞くと16mm全部を使いたくなります。溶け込みが十分でも、接合する相手の板は12mm厚のままです。
+      takeaway: 板厚が違えば、力を伝える厚さを薄い側で読みます。
+      related: S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT
   verification:
     statement_source: verified
     explanation_completeness: complete
@@ -216,11 +243,17 @@ principles:
   order: 8
   type: rule
   display_content:
-    rule: 片面から施工する完全溶込み溶接では、健全なルート部を形成するため裏当て金を用いる方法がある。両面から施工して裏はつりする方法もあり、ルート間隔6mmだけで裏当ての要否を一律に決めない。
+    rule: 今回は両面から完全溶込み溶接をするので、裏溶接の前に、健全な溶着部分が現れるまで裏はつりします。
     applicability:
-    - 完全溶込み溶接の施工方法を選ぶ場合
-    - ルート間隔・母材との密着・溶接方法を仕様に従って管理
-    numbers_exceptions: []
+    - 裏当て金を使わずに表側から溶接した段階では、継目の奥に溶け込みの不足や異物の巻き込みが残ることがあります。裏側からこの部分を削り取るのが「裏はつり」です。
+    - 表側を溶接したら、裏から欠陥のない金属が現れるまで削ります。次に削った箇所を十分に清掃し、最後に裏側を溶接します。
+    numbers_exceptions:
+    - 令和7年版の公共建築工事標準仕様書では、サブマージアーク溶接で施工試験などにより十分な溶込みを確認した場合は、裏はつりを省略できます。今回はその工法を使いません。
+    lesson:
+      heading: 裏側を削ってから溶接する理由
+      mistake: 清掃で取り除けるのは表面の汚れや削りくずです。裏はつりを省いて清掃だけをしても、金属の内部に残った欠陥までは除けません。
+      takeaway: 裏はつりは健全な金属を出す工程、清掃はその面をきれいにする工程です。
+      related: S-K6-STEEL-END-TAB-RETENTION-CONDITIONS
   principle: 裏あて金の役割と必要条件
   question:
     prompt: 鉄骨の完全溶込み溶接を、裏当て金を用いず両面から行う。公共建築工事標準仕様書（令和7年版）に従い、サブマージアーク溶接は用いない。表側を溶接した後、裏溶接に先立つ作業について、正しい結論はどちらか。
@@ -252,6 +285,13 @@ principles:
       url: https://www-it.jwes.or.jp/qa/details.jsp?pg_no=0010020140
       supports:
       - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 7章6節 溶接接合、冊子78〜79頁
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf#page=84
+      supports:
       - explanation
       - conditions
   prerequisites: []
