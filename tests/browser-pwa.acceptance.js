@@ -174,9 +174,9 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
 
     // Hold the first POST until both tabs have tried to flush the same localStorage queue.
     const release = Promise.withResolvers();
-    let posts = 0;
+    const posts = [];
     await context.route("**/api/v1/steel/sync", async route => {
-      posts++;
+      posts.push(route.request().postDataJSON().operations.map(op => op.id));
       await release.promise;
       await route.continue();
     });
@@ -193,9 +193,117 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     }
     await synced();
     await otherStatus.waitFor({ state: "attached" });
-    assert.equal(posts, 1);
+    await other.waitForFunction(() => window.ArchitectSteel.favoriteDates.size === 1);
+    assert.deepEqual(posts, [[google.steel[1][1]]]);
     assert.equal(google.steel.filter(row => row[2] === "favorite").length, 1);
-    assert.equal(await other.evaluate(() => window.ArchitectSteel.favoriteDates.size), 1);
+  });
+
+  it("fits wrapped understanding notes on input, opening favorites and rotating the phone", async t => {
+    const { page, login, synced } = await open(t);
+    await page.goto("/chapters/rc/");
+    await login.click();
+    await synced();
+    const card = page.locator(".principle-card:visible").first();
+    const toggle = card.locator("[data-answer-disclosure] > summary");
+    const field = card.locator(".understanding-note textarea");
+    const height = async () => {
+      const [visible, content, top] = await field.evaluate(el => [el.clientHeight, el.scrollHeight, el.scrollTop]);
+      assert.equal(visible, content);
+      assert.equal(top, 0);
+      return visible;
+    };
+    await card.locator("[data-favorite-toggle]").click();
+    await synced();
+    await toggle.click();
+    const empty = await height();
+    await field.fill("一行目\n二行目\n三行目");
+    assert.equal(await height(), empty);
+    await field.press("End");
+    await field.press("Enter");
+    assert.ok(await height() > empty);
+    const note = "コンクリートは圧縮力を、鉄筋は引張力を負担する。".repeat(40);
+    await field.fill(note);
+    assert.ok(await height() > phone.height);
+    await card.getByText("メモを保存").click();
+    await synced();
+    await page.goto("/favorites/");
+    await toggle.click();
+    assert.equal(await field.inputValue(), note);
+    const portrait = await height();
+    assert.ok(portrait > phone.height);
+    await page.setViewportSize({ width: phone.height, height: phone.width });
+    await page.waitForFunction(h => document.querySelector(".understanding-note textarea").clientHeight < h, portrait);
+    assert.ok(await height() < portrait);
+    await page.setViewportSize(phone);
+    await page.waitForFunction(h => document.querySelector(".understanding-note textarea").clientHeight === h, portrait);
+    assert.equal(await height(), portrait);
+    // Measuring a long note at the end of the page must not move the caret off screen.
+    const position = await field.evaluate(el => {
+      el.focus();
+      el.setSelectionRange(el.value.length, el.value.length);
+      el.scrollIntoView({ block: "end", behavior: "instant" });
+      window.scrollBy({ top: 180, behavior: "instant" });
+      return scrollY;
+    });
+    await page.keyboard.press("Enter");
+    assert.ok(await height() > portrait);
+    assert.ok(Math.abs(await page.evaluate(() => scrollY) - position) <= 1);
+    await field.fill("短いメモ");
+    assert.equal(await height(), empty);
+  });
+
+  it("keeps a manually enlarged note until clearing or reopening, with its text as the minimum", async t => {
+    const { page, login, synced } = await open(t, { isMobile: false });
+    await page.setViewportSize({ width: 1200, height: 900 });
+    await page.goto("/chapters/steel/");
+    await login.click();
+    await synced();
+    const card = page.locator(".principle-card:visible").first();
+    const toggle = card.locator("[data-answer-disclosure] > summary");
+    const field = card.locator(".understanding-note textarea");
+    const resizeBy = async distance => {
+      // Headless WebKit on Linux ignores handle drags even on a plain textarea.
+      // Reproduce the browser's inline height change there and drag the handle elsewhere.
+      if (engine === webkit && process.platform === "linux") {
+        await field.evaluate((el, delta) => { el.style.height = `${el.offsetHeight + delta}px`; }, distance);
+        return;
+      }
+      await field.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+      const box = await field.boundingBox();
+      const x = box.x + box.width - 5, y = box.y + box.height - 5;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x, y + distance, { steps: 5 });
+      await page.mouse.up();
+    };
+    await toggle.click();
+    const height = () => field.evaluate(el => el.clientHeight);
+    assert.equal(await field.evaluate(el => getComputedStyle(el).resize), "vertical");
+    const empty = await height();
+    const lines = count => Array(count).fill("梁の曲げ").join("\n");
+    await field.fill(lines(8));
+    const eight = await height();
+    assert.ok(eight > empty);
+    await resizeBy(96);
+    const manual = await height();
+    assert.ok(manual > eight);
+    await field.fill(lines(9));
+    assert.equal(await height(), manual);
+    await field.fill(lines(14));
+    assert.ok(await height() > manual);
+    await field.fill(lines(8));
+    assert.equal(await height(), manual);
+    await resizeBy(-180);
+    assert.equal(await height(), eight);
+    assert.equal(await field.evaluate(el => el.scrollHeight), eight);
+    await resizeBy(96);
+    await toggle.click();
+    await toggle.click();
+    assert.equal(await field.inputValue(), lines(8));
+    assert.equal(await height(), eight);
+    await resizeBy(96);
+    await field.fill("");
+    assert.equal(await height(), empty);
   });
 
   it("keeps the draft in place when another tab adds a newer favorite", async t => {
@@ -296,7 +404,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.ok(await retry.isHidden());
   });
 
-  it("reveals images when a guest opens the explanation, opens the viewer and keeps sources on failure", async (t) => {
+  it("shows images below the explanation text, opens the viewer and keeps sources on failure", async (t) => {
     const { context, page, login, requests } = await open(t);
     const path = "/api/v1/explanation-images/rc";
     let sentReferrer;
@@ -316,8 +424,10 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     const [metadata] = await Promise.all([page.waitForResponse(path), eye.click()]);
     assert.equal(metadata.status(), 200);
     assert.ok(await card.locator("[data-answer-disclosure][open]").isVisible());
-    const image = card.locator(".answer-row + figure img");
+    const image = card.locator(".three-point + .explanation-image img");
     await image.scrollIntoViewIfNeeded();
+    const explanation = await card.locator(".three-point").boundingBox();
+    assert.ok(explanation.y + explanation.height <= (await image.boundingBox()).y);
     await card.locator("figure + figure a").scrollIntoViewIfNeeded();
     await card.locator("figure + figure button").first().waitFor({ state: "detached" });
     assert.equal(await card.locator("figure + figure a").getAttribute("href"), "https://source.test/other");
@@ -463,6 +573,23 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await theme("dark");
     await dialog.getByRole("button", { name: "閉じる" }).click();
     assert.equal(await page.evaluate(() => localStorage.getItem("architect-appearance:v1")), null);
+  });
+
+  it("distinguishes the four question priorities in both themes", async (t) => {
+    const { page, login } = await open(t);
+    await page.goto("/chapters/steel/");
+    await login.waitFor();
+    for (const colorScheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme });
+      await page.locator(`html[data-theme="${colorScheme}"]`).waitFor();
+      const badges = await page.evaluate(() => ["S", "A", "B", "C"].map(rank => {
+        const badge = document.querySelector(`[data-learning-priority="${rank}"] .priority-badge`);
+        const { color, backgroundColor } = getComputedStyle(badge);
+        return { color, backgroundColor };
+      }));
+      assert.equal(new Set(badges.map(badge => badge.color)).size, 4, colorScheme);
+      assert.equal(new Set(badges.map(badge => badge.backgroundColor)).size, 4, colorScheme);
+    }
   });
 
   it("still switches appearance when browser storage is blocked", async (t) => {

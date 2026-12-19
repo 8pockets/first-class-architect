@@ -18,6 +18,7 @@ class FakeElement extends EventTarget {
     this.dataset = dataset;
     this.id = id;
     this.value = value;
+    this.style = {};
     this.hidden = false;
     this.open = false;
     this.textContent = "";

@@ -470,6 +470,38 @@
 
   const noteTemplate = document.getElementById("understanding-note-editor");
   const noteReaders = new Map();
+  function bindNoteHeight(field, disclosure) {
+    let width = 0;
+    const fit = () => {
+      width = field.clientWidth;
+      if (!width) return;
+      const { form, style } = field;
+      // Reserve the form's space so measuring from rows="3" doesn't move the page.
+      form.style.height = `${form.offsetHeight}px`;
+      const manualHeight = style.height;
+      style.height = "";
+      style.minHeight = "";
+      const border = field.offsetHeight - field.clientHeight;
+      // Dragging changes height. Only the minimum should follow the text.
+      style.minHeight = `${field.scrollHeight + border}px`;
+      style.height = manualHeight;
+      form.style.height = "";
+    };
+    if (typeof ResizeObserver === "function") {
+      new ResizeObserver(() => {
+        if (field.clientWidth !== width) requestAnimationFrame(fit);
+      }).observe(field);
+    }
+    disclosure.addEventListener("toggle", () => {
+      field.style.height = "";
+      if (disclosure.open) fit();
+    });
+    return () => {
+      if (!field.value) field.style.height = "";
+      fit();
+    };
+  }
+
   function bindNotes(scope) {
     if (!noteTemplate) return;
     for (const slot of scope.querySelectorAll("[data-understanding-note]")) {
@@ -481,6 +513,7 @@
         const revision = slot.closest(".principle-card")?.dataset.questionRevision;
         const editor = noteTemplate.content.firstElementChild.cloneNode(true);
         const field = editor.querySelector("textarea");
+        const fitNote = bindNoteHeight(field, disclosure);
         const status = editor.querySelector('[role="status"]');
         let saved = "";
         let parents;
@@ -488,15 +521,20 @@
           status.dataset.error = String(error);
           status.textContent = message;
         };
+        const setText = (value) => {
+          if (field.value === value) return;
+          field.value = value;
+          fitNote();
+        };
         const read = (reset = false) => {
           if (cloud) {
             editor.hidden = !cloud.signedIn;
-            if (reset) { saved = ""; field.value = ""; }
+            if (reset) { saved = ""; setText(""); }
           }
           if (field.value !== saved) return;
           try {
             saved = storage().getItem(key) ?? "";
-            field.value = saved;
+            setText(saved);
             parents = cloud?.parents(key);
             report(cloud ? "" : saved ? "このブラウザに保存済みです。" : "このブラウザに保存します。");
           } catch {
@@ -504,6 +542,7 @@
           }
         };
         field.addEventListener("input", () => {
+          fitNote();
           if (field.value === saved) read();
           else report("未保存の変更があります。");
         });
@@ -516,7 +555,7 @@
             else storage().removeItem(key);
             parents = cloud?.parents(key);
             saved = value;
-            field.value = saved;
+            setText(saved);
             report(saved ? (cloud ? "メモを更新しました。" : "このブラウザに保存しました。") : "メモを削除しました。");
           } catch {
             report("メモを保存できませんでした。入力内容は残っています。", true);
