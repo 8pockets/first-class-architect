@@ -316,6 +316,61 @@
     catch (error) { reportHistory(error.message, true); }
   };
 
+  // A bulk-open <details> can be offscreen. Only the correct answer, heading
+  // and explanation count, not the question, toggle, padding or notes.
+  const bulkAnswers = new Map();
+  let answerObserver;
+  const stickyHeight = () => Math.max(
+    document.querySelector(".site-header")?.offsetHeight ?? 0,
+    document.getElementById("study-session")?.offsetHeight ?? 0,
+  );
+  const answerExposed = (disclosure) => {
+    if (!disclosure?.open) return false;
+    const parts = bulkAnswers.get(disclosure);
+    if (!parts) return true;
+    if (document.hidden || root.hidden) return false;
+    // A choice may be made before the browser delivers the intersection.
+    const header = stickyHeight();
+    return parts.some(part => {
+      const { top, bottom, left, right } = part.getBoundingClientRect();
+      return top < window.innerHeight && bottom > header && left < window.innerWidth && right > 0 &&
+        bottom > top && right > left;
+    });
+  };
+  const recordBulkView = (disclosure) => {
+    if (!disclosure.open || document.hidden || root.hidden) return;
+    const card = disclosure.closest(".principle-card");
+    if (!card.hidden && !viewedDays.get(card)?.has(studyDay())) markViewed(card);
+  };
+  const checkBulkViews = () => {
+    for (const disclosure of bulkAnswers.keys()) {
+      if (answerExposed(disclosure)) recordBulkView(disclosure);
+    }
+  };
+  const observeBulkAnswers = () => {
+    if (!bulkAnswers.size) return;
+    if (typeof IntersectionObserver === "undefined") return checkBulkViews();
+    answerObserver?.disconnect();
+    // A zero threshold can fire on edge contact and never fire again on entry.
+    answerObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || !entry.intersectionRatio) continue;
+        const disclosure = entry.target.closest("[data-answer-disclosure]");
+        if (bulkAnswers.has(disclosure)) recordBulkView(disclosure);
+      }
+    }, { rootMargin: `-${stickyHeight()}px 0px 0px`, threshold: 0.000001 });
+    for (const parts of bulkAnswers.values()) {
+      for (const part of parts) answerObserver.observe(part);
+    }
+  };
+  const stopObservingAnswer = (disclosure) => {
+    for (const part of bulkAnswers.get(disclosure) ?? []) answerObserver?.unobserve(part);
+    bulkAnswers.delete(disclosure);
+  };
+  if (typeof IntersectionObserver === "undefined") window.addEventListener("scroll", checkBulkViews, { passive: true });
+  window.addEventListener("resize", observeBulkAnswers);
+  document.addEventListener("visibilitychange", checkBulkViews);
+
   const { userAgent, platform, maxTouchPoints, brave } = navigator;
   const ios = /iPhone|iPad|iPod/.test(userAgent) || (platform === "MacIntel" && maxTouchPoints > 1);
   const android = /Android/.test(userAgent);
@@ -408,7 +463,7 @@
 
   const recordChoice = (card, selected) => {
     if (!canRecord(card)) return;
-    if (card.querySelector("[data-answer-disclosure]")?.open ||
+    if (answerExposed(card.querySelector("[data-answer-disclosure]")) ||
         (card.querySelector("[data-answer-history]")?.open && summaries.get(card)?.hasHistory) ||
         viewedDays.get(card)?.has(studyDay())) markViewed(card);
     let attempt = attempts.get(card);
@@ -483,6 +538,7 @@
   };
 
   const setAnswerOpen = (disclosure, open) => {
+    if (!open) stopObservingAnswer(disclosure);
     disclosure.open = open;
     syncChoiceExpansion(disclosure);
   };
@@ -554,7 +610,8 @@
       if (!disclosure.open) markViewed(disclosure.closest(".principle-card"));
     });
     disclosure.addEventListener("toggle", () => {
-      if (disclosure.open) markViewed(disclosure.closest(".principle-card"));
+      if (!disclosure.open) stopObservingAnswer(disclosure);
+      else if (!bulkAnswers.has(disclosure)) markViewed(disclosure.closest(".principle-card"));
       syncChoiceExpansion(disclosure);
       syncBulkAnswerButton();
     });
@@ -710,7 +767,7 @@
       if (historyPanel) historyPanel.open = false;
       for (const disclosure of disclosures) {
         if (disclosure.closest(".principle-card") === card) {
-          if (disclosure.open) markViewed(card);
+          if (answerExposed(disclosure)) markViewed(card);
           setAnswerOpen(disclosure, false);
         }
       }
@@ -730,10 +787,13 @@
 
   const setVisibleAnswers = (open) => {
     for (const disclosure of visibleAnswerDisclosures()) {
-      if (open) markViewed(disclosure.closest(".principle-card"));
+      if (open && !disclosure.open) {
+        bulkAnswers.set(disclosure, [...disclosure.querySelectorAll(".answer-key, .answer-content > h4, .three-point")]);
+      }
       setAnswerOpen(disclosure, open);
     }
     syncBulkAnswerButton();
+    if (open) observeBulkAnswers();
   };
 
   for (const button of answerToggleButtons) button.addEventListener("click", () => {
@@ -895,7 +955,7 @@
     if (root.hidden) return;
     for (const disclosure of disclosures) {
       const card = disclosure.closest(".principle-card");
-      if (disclosure.open && card && !card.hidden) markViewed(card);
+      if (card && !card.hidden && answerExposed(disclosure)) markViewed(card);
     }
     for (const card of cards) {
       if (!card.hidden && card.querySelector("[data-answer-history]")?.open && summaries.get(card)?.hasHistory) markViewed(card);

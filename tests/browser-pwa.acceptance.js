@@ -961,6 +961,63 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.ok(await cards.count() > 2);
   });
 
+  it("records only answer bodies that enter the viewport after bulk opening a set", async t => {
+    const { page, login, synced } = await open(t);
+    await page.goto("/chapters/rc/");
+    await login.click();
+    await synced();
+    await page.locator("#study-start").click();
+    const cards = page.locator("#study-card-list > .principle-card:visible");
+    await cards.nth(9).waitFor();
+    await page.setViewportSize({ width: 390, height: 320 });
+    const ids = await cards.evaluateAll(nodes => nodes.map(node => node.dataset.studyId));
+    const toggle = page.locator("#study-toggle-answers");
+    const bringIntoView = locator => locator.evaluate(node => {
+      scrollBy({ top: node.getBoundingClientRect().top - 120, behavior: "instant" });
+    });
+    const waitForView = itemId => page.waitForFunction(id => window.ArchitectCatalog.readEvents()
+      .some(event => event.type === "view" && event.itemId === id), itemId);
+    const views = () => page.evaluate(() => window.ArchitectCatalog.readEvents()
+      .filter(event => event.type === "view").map(event => event.itemId));
+
+    await bringIntoView(cards.first().locator("[data-answer-disclosure] summary").first());
+    await toggle.click();
+    assert.equal(await cards.locator("[data-answer-disclosure][open]").count(), 10);
+    await waitForView(ids[0]);
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    assert.deepEqual(await views(), [ids[0]]);
+
+    // Neither the top padding nor a note below text covered by the toolbar is an answer.
+    await cards.nth(1).locator(".answer-content").evaluate(node => {
+      scrollBy({ top: node.getBoundingClientRect().top - innerHeight + 4, behavior: "instant" });
+    });
+    assert.ok(await cards.nth(1).locator(".answer-key").evaluate(node => node.getBoundingClientRect().top >= innerHeight));
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await cards.nth(2).locator(".three-point").evaluate(node => {
+      const toolbar = document.getElementById("study-session").getBoundingClientRect();
+      scrollBy({ top: node.getBoundingClientRect().bottom - toolbar.bottom + 2, behavior: "instant" });
+    });
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    assert.deepEqual(await views(), [ids[0]]);
+
+    // Jump straight to the explanation text, then bring just the next question into view.
+    await bringIntoView(cards.nth(3).locator(".three-point"));
+    await waitForView(ids[3]);
+    const unseen = cards.nth(4);
+    const choice = unseen.locator('[data-answer-choice="A"]');
+    await bringIntoView(choice);
+    assert.ok(await unseen.locator(".answer-content").evaluate(node => node.getBoundingClientRect().top >= innerHeight));
+    await choice.click();
+    await toggle.click();
+    await cards.first().locator('[data-answer-choice="A"]').click();
+    await synced();
+    assert.deepEqual(await views(), [ids[0], ids[3]]);
+    const answers = await page.evaluate(() => window.ArchitectCatalog.readEvents()
+      .filter(event => event.type === "answer").map(event => [event.itemId, event.independent]));
+    assert.deepEqual(answers, [[ids[4], true], [ids[0], false]]);
+    assert.deepEqual(google.steel.filter(row => row[2] === "view").map(row => row[3]).sort(), [ids[0], ids[3]].sort());
+  });
+
   it("keeps one scored answer when changing the recall rating offline, in a study set and in favorites", async t => {
     const { page, login, synced, context } = await open(t);
     await page.goto("/chapters/rc/");
