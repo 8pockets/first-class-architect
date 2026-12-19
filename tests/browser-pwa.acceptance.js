@@ -260,7 +260,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.ok(await retry.isHidden());
   });
 
-  it("reveals images when a guest opens the explanation, opens the viewer and keeps sources on failure", async (t) => {
+  it("shows images below the explanation text, opens the viewer and keeps sources on failure", async (t) => {
     const { context, page, login, requests } = await open(t);
     const path = "/api/v1/explanation-images/rc";
     let sentReferrer;
@@ -280,8 +280,10 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     const [metadata] = await Promise.all([page.waitForResponse(path), eye.click()]);
     assert.equal(metadata.status(), 200);
     assert.ok(await card.locator("[data-answer-disclosure][open]").isVisible());
-    const image = card.locator(".answer-row + figure img");
+    const image = card.locator(".three-point + .explanation-image img");
     await image.scrollIntoViewIfNeeded();
+    const explanation = await card.locator(".three-point").boundingBox();
+    assert.ok(explanation.y + explanation.height <= (await image.boundingBox()).y);
     await card.locator("figure + figure a").scrollIntoViewIfNeeded();
     await card.locator("figure + figure button").first().waitFor({ state: "detached" });
     assert.equal(await card.locator("figure + figure a").getAttribute("href"), "https://source.test/other");

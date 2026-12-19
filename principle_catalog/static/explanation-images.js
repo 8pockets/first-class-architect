@@ -78,7 +78,7 @@
   function bindImages(panel) {
     const chapter = panel.dataset.chapter ?? document.body.dataset.chapter;
     const answer = panel.querySelector("[data-answer-disclosure]");
-    const after = answer.querySelector(".answer-row");
+    const explanation = answer.querySelector(".three-point");
     const title = answer.querySelector("h4").textContent;
     let rendered;
     async function render() {
@@ -87,7 +87,7 @@
       if (!answer.open || rendered === images) return;
       rendered = images;
       answer.querySelectorAll(".explanation-image").forEach(node => node.remove());
-      if (images?.length) after.after(...images.map((entry, i) => figure(entry, title, i + 1)));
+      if (images?.length) explanation.after(...images.map((entry, i) => figure(entry, title, i + 1)));
     }
     answer.addEventListener("toggle", render);
     if (answer.open) render();
