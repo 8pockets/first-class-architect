@@ -225,6 +225,10 @@ main > *, .catalog, .study-card-list, .card-grid, .principle-card { min-width: 0
   font-size: .8125rem;
 }
 #steel-login { order: 6; min-height: 56px; }
+/* Google inserts the interactive frame before removing its preview.
+   Keep both in one row so the frame and the content below stay in place. */
+#steel-login > div { display: grid; }
+#steel-login > div > * { grid-area: 1 / 1; }
 #steel-login[aria-busy]:empty::before {
   content: "";
   display: block;

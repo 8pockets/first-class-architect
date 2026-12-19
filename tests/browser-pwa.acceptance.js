@@ -171,6 +171,23 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       config.release();
       await login.waitFor();
       assert.equal((await content.boundingBox()).y, before.y, path);
+      // Google briefly stacks its preview and the interactive frame, then
+      // removes the preview. The frame has negative vertical margins.
+      const positions = await content.evaluate(element => {
+        const wrapper = document.createElement("div");
+        const preview = document.createElement("div");
+        const frame = document.createElement("iframe");
+        preview.style.height = "32px";
+        frame.style.cssText = "height: 44px; margin-block: -6px";
+        wrapper.append(preview, frame);
+        document.getElementById("steel-login").replaceChildren(wrapper);
+        const measure = () => [element.getBoundingClientRect().top, frame.getBoundingClientRect().top];
+        const during = measure();
+        preview.remove();
+        return [during, measure()];
+      });
+      assert.equal(positions[0][0], before.y, path);
+      assert.deepEqual(positions[1], positions[0], path);
     }
     const config = await hold(page, "**/api/v1/auth-config");
     await page.goto("/chapters/rc/");
