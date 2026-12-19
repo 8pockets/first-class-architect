@@ -53,7 +53,8 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     });
     const retry = page.locator("#startup-retry");
     const login = page.getByRole("button", { name: "モックでログイン" });
-    const synced = () => page.locator("#steel-sync-status").getByText("Sheetsと同期済み",
+    // The sync status can be set before the chapter UI module has rendered.
+    const synced = () => page.locator("html:not([data-study-loading]) #steel-sync-status").getByText("Sheetsと同期済み",
       { exact: true }).waitFor({ state: "attached" });
     return { page, context, login, retry, synced, blocked, requests };
   }
@@ -95,7 +96,11 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     module.release();
     await session.started;
     await expectPending(page);
+    const ui = await hold(page, "**/assets/study-ui.js");
     session.release();
+    await ui.started;
+    await expectPending(page);
+    ui.release();
     const first = page.locator(".principle-card:visible").first();
     await first.waitFor();
     const top = (await first.boundingBox()).y;
