@@ -583,14 +583,16 @@ def _card(
     <ul class="binary-choices">{_binary_choices(item)}</ul>
   </div>
   <div class="answer-feedback">
-    <div data-answer-result role="status" aria-live="polite"></div>
+    <div class="answer-summary">
+      <div data-answer-result role="status" aria-live="polite"></div>
+      <div class="retention" data-retention hidden>
+        <span class="retention-label">定着<span>の目安</span></span>
+        <span class="retention-days"><span data-before></span><strong data-after></strong></span>
+        <time></time>
+      </div>
+    </div>
     <button class="unknown-choice" type="button" data-answer-skip hidden>分からない</button>
     <button class="answer-retry card-action" type="button" data-answer-retry title="もう一度解く" aria-label="もう一度解く：{escape(question_reference)}" hidden>{_action_icon('retry')}</button>
-  </div>
-  <div class="retention" data-retention hidden>
-    <span>定着の目安</span>
-    <span class="retention-days"><span data-before></span><strong data-after></strong></span>
-    <time></time>
   </div>
   <div class="card-disclosures">
   <button class="prompt-copy card-action" type="button" data-prompt-copy title="ChatGPTへの解説依頼文をコピー（正解・解説を含む）" aria-label="解説依頼文をコピー：{escape(question_reference)}（正解・解説を含む）" hidden>{_action_icon('copy')}{_action_icon('check')}</button>

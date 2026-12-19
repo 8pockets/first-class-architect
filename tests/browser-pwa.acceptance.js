@@ -1051,7 +1051,20 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     const rating = card.locator("[data-recall-rating]");
     const days = card.locator("[data-retention]");
     const choice = card.locator(`[data-answer-choice="${item.correctChoice}"]`);
+    const checkFeedback = async (action, maxHeight) => {
+      const feedback = await card.locator(".answer-feedback").boundingBox();
+      const badge = await card.locator(".mastery-badge").boundingBox();
+      const retention = await days.boundingBox();
+      const button = await card.locator(action).boundingBox();
+      assert.ok(feedback.height <= maxHeight, `Feedback height: ${feedback.height}px`);
+      assert.ok(retention.y >= badge.y + badge.height);
+      assert.ok(retention.y + retention.height <= feedback.y + feedback.height);
+      assert.ok(retention.x + retention.width <= button.x && button.height >= 44);
+      assert.ok(await days.evaluate(node => node.scrollWidth <= node.clientWidth));
+    };
     assert.ok(await rating.isHidden());
+    await checkFeedback("[data-answer-skip]", 64);
+    assert.match(await days.innerText(), /定着の目安/);
     await context.setOffline(true);
     await choice.click();
     await rating.waitFor();
@@ -1066,6 +1079,8 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       await button.click();
       assert.equal(await button.getAttribute("aria-pressed"), "true");
       assert.equal(await days.locator("time").getAttribute("datetime"), next(interval));
+      // A long date can wrap below the comparison on the narrowest phones.
+      await checkFeedback("[data-answer-retry]", width === 320 ? 82 : 64);
       const buttons = await rating.locator("[data-rating]").evaluateAll(nodes =>
         nodes.map(node => node.getBoundingClientRect().toJSON()));
       assert.equal(buttons.length, 4);
@@ -1074,6 +1089,8 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       assert.ok(heading.x + heading.width <= buttons[0].left && heading.y < buttons[0].bottom);
       assert.ok((await rating.boundingBox()).height <= 64, `Compact rating row at ${width}px`);
       if (width === 320) {
+        assert.equal(await days.locator(".retention-label").innerText(), "定着");
+        assert.equal(await days.locator("[data-before]").textContent(), "約2日 → ");
         assert.deepEqual(await rating.locator("button span:visible").allTextContents(), ["勘だった", "迷った", "解けた", "余裕"]);
       }
       if (value === 2) assert.match(await card.locator("[data-answer-history-list]").textContent(), /手応え：迷って解けた/);
