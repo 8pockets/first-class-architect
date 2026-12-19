@@ -225,7 +225,13 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     const card = page.locator(".principle-card:visible").first();
     const toggle = card.locator("[data-answer-disclosure] > summary");
     const field = card.locator(".understanding-note textarea");
-    const drag = async distance => {
+    const resizeBy = async distance => {
+      // Headless WebKit on Linux ignores handle drags even on a plain textarea.
+      // Reproduce the browser's inline height change there and drag the handle elsewhere.
+      if (engine === webkit && process.platform === "linux") {
+        await field.evaluate((el, delta) => { el.style.height = `${el.offsetHeight + delta}px`; }, distance);
+        return;
+      }
       await field.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
       const box = await field.boundingBox();
       const x = box.x + box.width - 5, y = box.y + box.height - 5;
@@ -236,12 +242,13 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     };
     await toggle.click();
     const height = () => field.evaluate(el => el.clientHeight);
+    assert.equal(await field.evaluate(el => getComputedStyle(el).resize), "vertical");
     const empty = await height();
     const lines = count => Array(count).fill("梁の曲げ").join("\n");
     await field.fill(lines(8));
     const eight = await height();
     assert.ok(eight > empty);
-    await drag(96);
+    await resizeBy(96);
     const manual = await height();
     assert.ok(manual > eight);
     await field.fill(lines(9));
@@ -250,15 +257,15 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.ok(await height() > manual);
     await field.fill(lines(8));
     assert.equal(await height(), manual);
-    await drag(-180);
+    await resizeBy(-180);
     assert.equal(await height(), eight);
     assert.equal(await field.evaluate(el => el.scrollHeight), eight);
-    await drag(96);
+    await resizeBy(96);
     await toggle.click();
     await toggle.click();
     assert.equal(await field.inputValue(), lines(8));
     assert.equal(await height(), eight);
-    await drag(96);
+    await resizeBy(96);
     await field.fill("");
     assert.equal(await height(), empty);
   });
