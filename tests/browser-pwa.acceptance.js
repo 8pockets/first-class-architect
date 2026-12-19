@@ -191,6 +191,10 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     } finally {
       release.resolve();
     }
+    await page.waitForFunction(async () => {
+      const { held, pending } = await navigator.locks.query();
+      return ![...held, ...pending].some(lock => lock.name.startsWith("architect-steel-sync:"));
+    });
     await synced();
     await otherStatus.waitFor({ state: "attached" });
     await other.waitForFunction(() => window.ArchitectSteel.favoriteDates.size === 1);

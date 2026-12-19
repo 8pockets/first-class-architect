@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { createSteelStore } from "../principle_catalog/static/steel-store.js";
+
+// A second tab can still see a local entry after the first tab has saved it.
+function staleTab(t, remoteValue) {
+  const owner = "a".repeat(64);
+  const record = { id: "same", key: "architect-steel-notes:v1:item:Q1", value: "memo",
+    at: "2026-12-01T00:00:00.000Z", parents: [] };
+  const key = `architect-steel-sync:v1:${owner}:pending`;
+  const entries = new Map([[key, JSON.stringify([record])]]);
+  const calls = [];
+  const store = createSteelStore({
+    device: {
+      get length() { return entries.size; },
+      key: () => key, getItem: k => entries.get(k), removeItem: k => entries.delete(k),
+    },
+    async request(endpoint) {
+      calls.push(endpoint);
+      const acknowledged = endpoint === "steel/sync" ? [record.id] : [];
+      return { owner, operations: [{ ...record, value: remoteValue }], acknowledged };
+    },
+    notify() {},
+  });
+  t.after(() => store.disconnect());
+  store.connect({ owner, operations: [] }, new AbortController().signal);
+  return { store, entries, calls, record };
+}
+
+test("a stale local queue is cleared without resending a saved operation", async t => {
+  const { store, entries, calls, record } = staleTab(t, "memo");
+  await store.refresh();
+  assert.deepEqual(calls, ["steel/state"]);
+  assert.equal(entries.size, 0);
+  assert.equal(store.storage.getItem(record.key), record.value);
+});
+
+test("a reused operation ID cannot silently discard a different pending edit", async t => {
+  const { store, entries, calls } = staleTab(t, "different");
+  await assert.rejects(store.refresh(), /操作ID/);
+  assert.deepEqual(calls, ["steel/state"]);
+  assert.equal(entries.size, 1);
+});

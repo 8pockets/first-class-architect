@@ -57,16 +57,23 @@ export function createSteelStore({ request, notify, device = {
     if (active !== session || data.owner !== session.owner || !Array.isArray(data.operations)) {
       throw new Error("同期の応答を確認できませんでした。");
     }
-    session.operations = data.operations.map(validateOperation);
-    const received = new Set(session.operations.map(({ id }) => id));
-    for (const id of data.acknowledged ?? []) received.add(id);
+    const operations = data.operations.map(validateOperation);
+    const received = new Map(operations.map(record => [record.id, record]));
+    const acknowledged = new Set(data.acknowledged);
     for (const [key, records] of groups(session)) {
-      for (const { id } of records) if (received.has(id)) session.acknowledged.add(id);
+      for (const record of records) {
+        const stored = received.get(record.id);
+        if (stored && JSON.stringify(stored) !== JSON.stringify(record)) {
+          throw new Error("同じ操作IDで内容が異なるため、端末の記録を残しました。");
+        }
+        if (stored || acknowledged.has(record.id)) session.acknowledged.add(record.id);
+      }
       if (records.every(({ id }) => session.acknowledged.has(id))) {
         device.removeItem(key);
         for (const { id } of records) session.acknowledged.delete(id);
       }
     }
+    session.operations = operations;
   }
 
   function schedule(delay) {
@@ -77,9 +84,10 @@ export function createSteelStore({ request, notify, device = {
     session.timer = setTimeout(() => void refresh().catch(() => {}), delay);
   }
 
-  async function flush(session) {
-    // Read the shared queue only after acquiring the lock. A tab ahead of us
-    // may already have sent the same operations and removed their entries.
+  async function sync(session) {
+    // A tab can acquire the lock before it sees the previous tab's storage
+    // removal. Reconcile with Sheets first. Each POST returns the full state.
+    adopt(session, await request("steel/state", { signal: session.signal }));
     while (active === session) {
       const pending = queued(session);
       if (!pending.length) return;
@@ -107,12 +115,11 @@ export function createSteelStore({ request, notify, device = {
     session.flight = (async () => {
       try {
         if (navigator.locks?.request) {
-          await navigator.locks.request(queueKey(session), { signal: session.signal }, () => flush(session));
+          await navigator.locks.request(queueKey(session), { signal: session.signal }, () => sync(session));
         } else {
-          await flush(session);
+          await sync(session);
         }
         if (active !== session) return;
-        adopt(session, await request("steel/state", { signal: session.signal }));
         session.failures = 0;
         rebuild(session, "sync");
         if (queued(session).length) schedule(250);
