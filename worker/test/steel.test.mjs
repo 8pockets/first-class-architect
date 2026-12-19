@@ -48,7 +48,7 @@ test("steel state is private, verifies the owner and redirects the retired learn
 });
 
 test("lost append acknowledgement is retryable and preserves legacy date, revision and worksheet values", async () => {
-  const { google, state, sync } = await fixture({ appendOutcomes: ["timeout"], japaneseTabs: ["SteelJournal"] });
+  const { google, state, sync } = await fixture({ appendOutcomes: ["timeout"] });
   const old = { version: 1, type: "answer", itemId: "Q1", revision: "old-revision", at,
     day: "2026-11-29", offsetMinutes: 0, sessionId: "legacy-session", id: "legacy-answer", attemptId: "legacy-attempt",
     choice: "A", correctChoice: "B", correct: false, independent: true };
@@ -111,7 +111,7 @@ test("Japan study day crosses midnight regardless of host timezone", () => {
 });
 
 test("two concurrent syncs acknowledge one shared operation and save both distinct edits", async () => {
-  const { google, sync, state } = await fixture({ japaneseTabs: ["SteelJournal"] });
+  const { google, sync, state } = await fixture();
   const shared = operation("one", note, "shared");
   const responses = await Promise.all([
     sync([shared, operation("star", favorite, "true")]),
@@ -134,7 +134,7 @@ test("a simultaneous edit cannot reuse an operation ID with a different value", 
 });
 
 test("an 8 MiB journal of long notes still loads, accepts a child and deduplicates retries", async () => {
-  const { google, state, sync } = await fixture({ japaneseTabs: ["SteelJournal"] });
+  const { google, state, sync } = await fixture();
   const text = "字".repeat(49_000);
   assert.equal((await sync([operation("n0", note, text)])).status, 200);
   for (let i = 1; i < 60; i++) {
@@ -202,4 +202,37 @@ test("chapter sets and tiers sync independently alongside the original steel key
   assert.equal(projection.values.get(rcTier), "1");
   assert.equal((await sync([operation("foreign-item", rcKey, session(), ["rc-set"])])).status, 400);
   assert.equal((await sync([operation("foreign-parent", rcKey, rc, ["steel-set"])])).status, 400);
+});
+
+test("read and append use the same journal title without any other worksheets", async () => {
+  for (const journalTitle of ["学習記録", "SteelJournal"]) {
+    const { google, sync, state } = await fixture({ journalTitle });
+    assert.equal((await sync([operation("op", note, "memo")])).status, 200);
+    assert.deepEqual(google.writes.map(w => w.range), [journalTitle + "!A:O:append"]);
+    assert.deepEqual((await (await state()).json()).operations.map(op => op.value), ["memo"]);
+  }
+});
+
+test("journal writes reject unauthenticated, malformed, oversized and misconfigured requests", async () => {
+  const { google, request, sync } = await fixture();
+  const batch = [operation("op", note, "memo")];
+  assert.equal((await request("/api/v1/steel/sync", { operations: batch, origin: "https://fixture.invalid", token: null })).status, 401);
+  assert.equal((await sync(Array(41).fill(batch[0]))).status, 400);
+  assert.equal((await sync([operation("big", note, "a".repeat(256 * 1024))])).status, 413);
+  google.env.ALLOWED_ORIGINS = "https://elsewhere.invalid";
+  assert.equal((await request("/api/v1/steel/sync", { operations: batch, origin: "https://fixture.invalid" })).status, 403);
+  google.env.LEARNING_SPREADSHEET_ID = "";
+  assert.equal((await sync(batch)).status, 503);
+  assert.equal(google.writes.length, 0);
+});
+
+test("throttled appends preserve Retry-After and can be retried", async () => {
+  const { google, sync } = await fixture({ appendOutcomes: ["throttled"] });
+  const batch = [operation("op", note, "memo")];
+  const response = await sync(batch);
+  assert.equal(response.status, 503);
+  assert.equal(response.headers.get("Retry-After"), "2");
+  assert.equal(google.steel.length, 1);
+  assert.equal((await sync(batch)).status, 200);
+  assert.equal(google.steel.length, 2);
 });

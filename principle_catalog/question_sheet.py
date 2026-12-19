@@ -25,6 +25,7 @@ QUESTION_SHEET_HEADERS = (
     "解説", "出典", "図", "台帳リンク", "問題ID", "理解メモ", "学習優先度",
     "前提問題", "新規導入順（全層）",
     "画像URL①", "出典記事URL①", "画像の着目点①", "画像URL②", "出典記事URL②", "画像の着目点②",
+    "学習ID",
 )
 
 
@@ -69,7 +70,7 @@ def export_question_sheet(
     *,
     include_priorities: bool = True,
 ) -> dict:
-    """Key O:Q by M, separate from A:M, so imports never blank N formulas."""
+    """Key O:Q and X by M so imports preserve N formulas and R:W images."""
     url = urlsplit(base_url)
     if url.scheme != "https" or not url.hostname or url.query or url.fragment:
         raise CatalogError("--base-url must be an HTTPS site root without a query or fragment")
@@ -91,6 +92,8 @@ def export_question_sheet(
         edition = None
 
     sheet_ids = {item.id: question_sheet_id(view, item) for item in items}
+    if len(set(sheet_ids.values())) != len(items) or None in sheet_ids.values():
+        raise CatalogError(f"missing or duplicate question sheet ID in {chapter_id}")
 
     selected = set(question_ids)
     missing = selected.difference(sheet_ids, sheet_ids.values())
@@ -109,6 +112,7 @@ def export_question_sheet(
     priority_cells = {}
     references = {item.id: display_question_reference(view, item, edition) for item in items}
     prerequisites = {}
+    learning_ids = {}
     pool = []
     rows = []
     for item in items:
@@ -127,6 +131,7 @@ def export_question_sheet(
             })
         if selected and item.id not in selected and sheet_id not in selected:
             continue
+        learning_ids[sheet_id] = item.id
         prerequisites[sheet_id] = [references[key] for key in item.prerequisites]
         if priorities:
             priority = priorities[item.id]
@@ -158,4 +163,5 @@ def export_question_sheet(
     return {
         "headers": QUESTION_SHEET_HEADERS, "rows": tuple(rows), "priorities": priority_cells,
         "prerequisites": prerequisites, "introduction_order": {key: positions[key] for key in priority_cells},
+        "learning_ids": learning_ids,
     }

@@ -72,25 +72,16 @@ Web Locks に対応したブラウザでは、同じアカウントのタブが�
 ### 非公開ブックとサービスアカウント
 
 1. Google Cloudの本番プロジェクト `architect-study-production` でGoogle Sheets APIを有効にする。本番用サービスアカウントの資格情報はリポジトリ外に保管する。 [APIの有効化](https://developers.google.com/workspace/guides/enable-apis) · [サービスアカウント鍵の管理](https://docs.cloud.google.com/iam/docs/keys-create-delete)
-2. 統合済みの **Architect Study Learning (production)** を「制限付き」で共有し、本番サービスアカウントを編集者にする。ブックのURLからIDを控え、`CATALOG_SPREADSHEET_ID` と `LEARNING_SPREADSHEET_ID` に同じ値を指定する。 [Driveの共有設定](https://support.google.com/drive/answer/2494822)
-3. `npm run sheets:plan` で固定ヘッダーを確認する。既存データを照合する場合は、タブ名をキー、各タブの行配列を値とするJSONを `--catalog-snapshot` と `--learning-snapshot` へ渡せる。統合ブックのスナップショットは両方の引数に同じファイルを渡す。競合したヘッダーがあれば終了コード1になる。 [本番ブックのタブ名](#本番ブックのタブ名)
+2. 統合済みの **Architect Study Learning (production)** を「制限付き」で共有し、本番サービスアカウントを編集者にする。ブックのURLからIDを控え、`LEARNING_SPREADSHEET_ID` に指定する。 [Driveの共有設定](https://support.google.com/drive/answer/2494822)
+3. `npm run sheets:plan` で「学習記録」の固定ヘッダーを確認する。既存データを照合する場合は、タブ名をキー、各タブの行配列を値とするJSONを `npm run sheets:plan -- --learning-snapshot <ファイル>` に渡す。見出しが違う場合は終了コード1になる。このコマンドは確認用で、ブックには書き込まない。
 
 ### 本番ブックのタブ名
 
-普段使うタブは「学習記録」、チャプター別の問題一覧、「過去問診断」。Webの個人記録は「学習記録」に保存する。「鉄骨構造の問題一覧」「RC造の問題一覧」などの問題一覧は、サイトと同じYAMLから問題を出力し、解説画像は各タブのR〜W列で管理する。旧教材と旧学習履歴は互換APIと移行記録の参照に使う。 [問題一覧への保存と照合](./principle-catalog.md#google-sheetsへの保存と照合)
+個人の学習記録、章ごとの問題一覧、自動集計の3種類を扱う。
 
-| 現在の名前 | 旧名 |
-| --- | --- |
-| 鉄骨構造の問題一覧 | `SteelQuestions` |
-| 学習記録 | `SteelJournal` |
-| システム情報 | `Meta` |
-| 旧学習の設定 | `Settings` |
-| 旧学習の回答履歴 | `Attempts` |
-| 旧教材の学習履歴 | `LessonEvents` |
-| 旧教材の論点 | `Topics` |
-| 旧教材 | `Lessons` |
-| 旧学習の問題 | `Questions` |
-| 旧教材の出典 | `Sources` |
+- 「学習記録」は `/api/v1/steel/state` で読み込み、`/api/v1/steel/sync` で追記する。旧名 `SteelJournal` は「学習記録」がない場合だけ使う。新規作成時は「学習記録」にする。
+- 「鉄骨構造の問題一覧」「RC造の問題一覧」はサイトと同じ教材から出力する。M列の問題IDで解説画像（R〜W列）を対応付け、X列の学習IDで「学習記録」のD列を照合してN列に理解メモを表示する。 [問題一覧への保存と照合](./principle-catalog.md#google-sheetsへの保存と照合)
+- 旧学習画面と専用APIは廃止した。`/learning/` はTOPへ転送する。旧ブックから移行する際は、現行の7タブで読み書きできることを確認し、バックアップを取ってから不要なタブを整理する。
 
 学習記録を送信すると、同期後に以下の4タブのうち集計対象が変わったものだけを自動更新する。教材の分類と問題の版はサイトと同じビルドの `assets/review-items.json` を使う。学習者の回答は公開アセットに含めない。
 
@@ -124,7 +115,7 @@ Web Locks に対応したブラウザでは、同じアカウントのタブが�
 | --- | --- | --- |
 | `GOOGLE_OAUTH_CLIENT_ID` | Text | 本番のWeb Client ID。 |
 | `ALLOWED_ORIGINS` | Text | `https://architect-study.8pockets.workers.dev`。 |
-| `CATALOG_SPREADSHEET_ID`、`LEARNING_SPREADSHEET_ID` | Secret | 両方に統合ブックのIDを指定する。 |
+| `LEARNING_SPREADSHEET_ID` | Secret | 統合ブックのID。 |
 | `ALLOWED_GOOGLE_SUB` | Secret | 検証済みの本人の `sub`。 |
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | Secret | 本番用サービスアカウントのJSON鍵。 |
 | `SESSION_SIGNING_KEY` | Secret | `openssl rand -hex 32` で生成する署名鍵。更新後は本人の再ログインが必要になる。 |

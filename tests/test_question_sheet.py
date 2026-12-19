@@ -71,6 +71,7 @@ def test_steel_sheet_preserves_number_key_and_public_link(catalog):
         "解説", "出典", "図", "台帳リンク", "問題ID", "理解メモ", "学習優先度",
         "前提問題", "新規導入順（全層）",
         "画像URL①", "出典記事URL①", "画像の着目点①", "画像URL②", "出典記事URL②", "画像の着目点②",
+        "学習ID",
     )
     assert len(rows) == len(items)
     assert len({row[12] for row in rows}) == len(rows)
@@ -152,9 +153,23 @@ def test_export_question_sheet_cli(catalog, monkeypatch, capsys):
     assert len(export["rows"]) == 1
     assert len(export["rows"][0]) == 13  # A:M only, N is a live formula
     assert export["rows"][0][-1] == question_id
+    assert export["learning_ids"] == {question_id: "structure.rc.beam-flexure-shear"}
     assert list(export["priorities"]) == [question_id]
     assert export["priorities"][question_id]["rank"] == "S"
     assert "直接出題は未確認" in export["priorities"][question_id]["note"]
+
+
+@pytest.mark.parametrize("chapter", ["steel", "rc"])
+def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter):
+    sheet = export_question_sheet(catalog, chapter, BASE_URL)
+    items = (display_principles(catalog, published_only=True) if chapter == "steel" else
+             next(c for c in load_chapters(catalog.taxonomy.display_schema) if c.id == chapter).principles)
+    keys = sheet["learning_ids"]
+    assert len(keys) == len(set(keys.values())) == len(sheet["rows"])
+    assert [keys[row[12]] for row in reversed(sheet["rows"])] == [item.id for item in reversed(items)]
+    last = sheet["rows"][-1][12]
+    subset = export_question_sheet(catalog, chapter, BASE_URL, [keys[last]], include_priorities=False)
+    assert subset["learning_ids"] == {last: keys[last]}
 
 
 @pytest.mark.parametrize("chapter,counts,provisional", [
@@ -273,6 +288,8 @@ def test_unassessed_draft_can_be_reviewed_before_publication(tmp_path):
     preview = json.loads((out / "export.json").read_text())
     assert preview["headers"][13:17] == ["理解メモ", "学習優先度", "前提問題", "新規導入順（全層）"]
     assert preview["prerequisites"] == {"RC-K7-REVIEW-SAMPLE": []}
+    assert preview["headers"][23] == "学習ID"
+    assert preview["learning_ids"] == {"RC-K7-REVIEW-SAMPLE": "structure.rc.review-sample"}
     report = json.loads((out / "report.json").read_text())
     assert report["study_order"]["rc"]["links"] >= 77
     assert report["study_order"]["steel"]["order_checked"]
