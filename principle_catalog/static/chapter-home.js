@@ -62,7 +62,9 @@ function render() {
   }
 }
 
+await cloud?.initialize();
 render();
+globalThis.ArchitectStartup.ready();
 document.addEventListener("architect:steel-state", render);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") render();

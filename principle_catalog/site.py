@@ -149,6 +149,26 @@ def _stylesheet_url(base_url: str) -> str:
     return _versioned_asset_url(base_url, "styles.css")
 
 
+_LOADING_SCRIPT = f'<script>{_asset_text("study-loading.js")}</script>'
+_LOADING_PANEL = '<div class="loading-panel" aria-hidden="true"><i></i><i></i><i></i></div>'
+
+
+def _loading_placeholder(page: str) -> str:
+    pair = f'<div class="loading-pair">{_LOADING_PANEL * 2}</div>'
+    if page == "home":
+        heading = '<span class="loading-heading"></span>'
+        layout = heading + _LOADING_PANEL + heading + pair
+    else:
+        dashboard = f'<div class="loading-pair loading-dashboard">{_LOADING_PANEL * 2}</div>' if page == "chapter" else ""
+        layout = dashboard + '<span class="loading-filter"></span>' + pair
+    return f"""
+  <div class="study-loading" role="status">
+    <span class="visually-hidden">読み込み中…</span>
+    {layout}
+  </div>
+  <div class="loading-retry" role="status">読み込みに時間がかかっています。<button type="button">再試行</button></div>"""
+
+
 def _page_styles(base_url: str) -> str:
     # Resolve the local preference before the first paint, independently of login.
     return f"""<meta name="theme-color" content="#ffffff">
@@ -1486,6 +1506,7 @@ def _page(
   <meta property="og:image" content="{escape(og_url)}">
   <meta name="twitter:card" content="summary_large_image">
   {_page_styles(link_base)}
+  {_LOADING_SCRIPT}
   <script defer src="{escape(_versioned_asset_url(link_base, "figure-viewer.js"))}"></script>
   {scripts}
 </head>
@@ -1522,6 +1543,7 @@ def _page(
     {_settings_button()}
   </header>
 
+  {_loading_placeholder("chapter")}
   <main>
     <section id="study-dashboard" class="study-dashboard" aria-labelledby="study-dashboard-title" hidden>
       <div class="daily-card card card--default">
@@ -1837,6 +1859,7 @@ def _chapter_home(
   <meta name="description" content="一級建築士の構造をチャプター別の2択問題で学ぶ。">
   <link rel="canonical" href="{escape(base_url)}">
   {_page_styles(link_base)}
+  {_LOADING_SCRIPT}
   <script src="{escape(legacy_url)}" defer></script>
   {script}
 </head>
@@ -1846,6 +1869,7 @@ def _chapter_home(
     <h1>{_action_icon("logo")}構造の学習</h1>{account}
     {_settings_button()}
   </header>
+  {_loading_placeholder("home")}
   <main>
     {status}
     <section id="overall-progress" aria-labelledby="overall-heading" hidden>
@@ -1902,6 +1926,7 @@ def _favorites_page(
   <title>お気に入り | 一級建築士</title>{_APP_HEAD if worker else ""}
   <meta name="robots" content="noindex">
   {_page_styles(base)}
+  {_LOADING_SCRIPT}
   <script defer src="{escape(_versioned_asset_url(base, "figure-viewer.js"))}"></script>
   {scripts}
 </head>
@@ -1912,6 +1937,7 @@ def _favorites_page(
     {account}
     {_settings_button()}
   </header>
+  {_loading_placeholder("favorites")}
   <main>
     <div id="favorite-chapters" role="group" aria-label="チャプター" hidden>
       <button type="button" data-favorite-chapter="" aria-pressed="true">すべて <span></span></button>

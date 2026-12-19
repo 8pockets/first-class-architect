@@ -130,7 +130,7 @@ summary::-webkit-details-marker { display: none; }
   transform: rotate(45deg);
 }
 details[open] > summary::after { transform: rotate(225deg); margin-bottom: -3px; }
-main, .site-footer {
+main, .site-footer, .study-loading, .loading-retry {
   width: min(100% - var(--gutter) * 2, var(--measure));
   margin: 0 auto;
   padding-block: 17px 36px;
@@ -157,6 +157,77 @@ main > *, .catalog, .study-card-list, .card-grid, .principle-card { min-width: 0
 }
 .list-heading { margin: 5px 0 8px; min-height: 44px; }
 .list-heading button { background: transparent; }
+
+/* Render the title immediately. Everything below the account controls depends
+   on the initial session and route, so never paint a provisional guest page. */
+.study-loading, .loading-retry { display: none; }
+@media screen {
+  [data-study-loading] :is(.site-header > :not(h1, .appearance-button), main, .site-footer, .skip-link, #favorite-count),
+  [data-study-loading="session"] .site-header .appearance-button {
+    display: none !important;
+  }
+  [data-study-loading] .site-header .appearance-button { order: 1; }
+  [data-study-loading] .site-header::after {
+    content: "";
+    width: 28px;
+    height: 28px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--line);
+  }
+  [data-study-loading] [data-chapter] .site-header::after { box-shadow: -45px 0 var(--line), -90px 0 var(--line); }
+  [data-study-loading] .favorites-page .site-header::after { box-shadow: -45px 0 var(--line); }
+  [data-study-loading] .study-loading, .loading-pair { display: grid; gap: var(--gap); }
+  .study-loading { max-height: calc(100svh - 58px); overflow: clip; }
+  .loading-panel, .loading-filter {
+    display: grid;
+    align-content: space-between;
+    gap: 16px;
+    padding: var(--pad);
+    background: var(--card);
+    border-radius: var(--surface-radius);
+    box-shadow: var(--shadow);
+  }
+  .loading-panel i, .loading-heading, .loading-filter::before {
+    height: 14px;
+    border-radius: 12px;
+    background: var(--line);
+  }
+  .loading-heading { width: 96px; height: 16px; margin-top: 14px; }
+  .loading-panel i:first-child { width: 36%; height: 20px; }
+  .loading-panel i:last-child { width: 75%; }
+  .loading-pair .loading-panel { min-height: calc(220px + 2 * var(--pad)); }
+  .loading-dashboard .loading-panel { min-height: calc(179px + 2 * var(--pad)); }
+  .loading-dashboard .loading-panel:first-child { min-height: calc(190px + 2 * var(--pad)); }
+  .loading-dashboard .loading-panel:first-child i:last-child {
+    width: calc(50% - 5px);
+    height: 44px;
+    border-radius: 24px;
+  }
+  .loading-dashboard .loading-panel:first-child i:last-child::after {
+    content: "";
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: inherit;
+    transform: translateX(calc(100% + 10px));
+  }
+  .loading-filter { height: 54px; margin-bottom: 52px; align-content: center; }
+  .loading-filter::before { content: ""; width: 140px; }
+  .favorites-page .study-loading { max-width: 688px; }
+  .favorites-page .loading-filter { background: var(--line); }
+  [data-study-loading="session"] .study-loading { max-width: 740px; }
+  [data-study-loading="session"] [data-chapter] :is(.loading-dashboard, .loading-filter) { display: none; }
+  [data-study-loading="session"] [data-chapter] .site-header h1 { visibility: hidden; }
+  .study-timeout .loading-retry { display: flex; align-items: center; gap: 8px; padding-bottom: 0; }
+  .loading-retry button { flex-shrink: 0; }
+}
+@media screen and (min-width: 740px) {
+  .study-loading { padding-top: 26px; }
+  [data-study-loading="page"] :is(.chapter-home, [data-chapter]) .loading-pair,
+  .chapter-home .study-loading > .loading-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chapter-home .study-loading > .loading-panel i:last-child { display: none; }
+}
 
 /* Site navigation and account controls */
 .study-page .site-header {
@@ -189,14 +260,26 @@ main > *, .catalog, .study-card-list, .card-grid, .principle-card { min-width: 0
 .appearance-button { flex: none; }
 .appearance-button .action-icon { width: 21px; height: 21px; }
 .steel-account { display: contents; }
-#steel-logout span, #steel-login:empty, #steel-account-status:empty { display: none; }
+#steel-logout span, #steel-login:empty:not([aria-busy]), #steel-account-status:empty { display: none; }
 #steel-login, #steel-account-status, #startup-error {
   flex-basis: 100%;
   order: 5;
   padding: 6px 6px 6px 0;
   font-size: .8125rem;
 }
-#steel-login { order: 6; }
+#steel-login { order: 6; min-height: 56px; }
+/* Google inserts the interactive frame before removing its preview.
+   Keep both in one row so the frame and the content below stay in place. */
+#steel-login > div { display: grid; }
+#steel-login > div > * { grid-area: 1 / 1; }
+#steel-login[aria-busy]:empty::before {
+  content: "";
+  display: block;
+  width: min(100%, 210px);
+  height: 44px;
+  border-radius: 24px;
+  background: var(--line);
+}
 #startup-error, .steel-sync, .steel-conflicts { border-radius: 16px; }
 #startup-error { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
 #startup-retry { flex-shrink: 0; }
@@ -210,7 +293,7 @@ main > *, .catalog, .study-card-list, .card-grid, .principle-card { min-width: 0
 .steel-cloud:not(.steel-signed-in) .study-actions { margin-top: 8px; }
 .home-login:has(#steel-login:is(:empty, [hidden])):has(#chapter-progress-status:empty),
 .home-login:has(#steel-login[hidden]) h2 { display: none; }
-.home-login #steel-login { padding: 0; margin-top: 14px; }
+.home-login #steel-login { padding: 0; margin-top: 14px; min-height: 44px; }
 #chapter-progress-status:not(:empty) { margin-top: 6px; color: var(--ink-soft); font-size: .8125rem; }
 #steel-login button { min-width: 100%; color: var(--on-main); background: var(--main); }
 .steel-sync, .study-notices { font-size: .8125rem; color: var(--ink-soft); }
