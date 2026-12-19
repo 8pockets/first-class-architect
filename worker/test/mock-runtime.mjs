@@ -10,7 +10,7 @@ export function startMockRuntime(google, options = {}) {
     compatibilityDate: "2026-11-29",
     cf: false,
     bindings,
-    durableObjects: { JOURNAL_LOCK: "JournalLock" },
+    durableObjects: { JOURNAL_LOCK: { className: "JournalLock", useSQLite: true } },
     outboundService: async (request) => {
       const response = await google.upstream(request);
       return new RuntimeResponse(await response.text(), { status: response.status, headers: response.headers });
