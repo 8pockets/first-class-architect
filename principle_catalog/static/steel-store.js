@@ -77,6 +77,28 @@ export function createSteelStore({ request, notify, device = {
     session.timer = setTimeout(() => void refresh().catch(() => {}), delay);
   }
 
+  async function flush(session) {
+    // Read the shared queue only after acquiring the lock. A tab ahead of us
+    // may already have sent the same operations and removed their entries.
+    while (active === session) {
+      const pending = queued(session);
+      if (!pending.length) return;
+      const operations = [];
+      let bytes = 0;
+      for (const operation of pending.slice(0, 40)) {
+        bytes += encoder.encode(JSON.stringify(operation)).length + 1;
+        if (bytes > MAX_BATCH_BYTES) break;
+        operations.push(operation);
+      }
+      if (!operations.length) throw new Error("学習記録が同期できるサイズを超えています。");
+      const data = await request("steel/sync", { method: "POST", body: { operations }, signal: session.signal });
+      if (!Array.isArray(data.acknowledged) || operations.some(({ id }) => !data.acknowledged.includes(id))) {
+        throw new Error("保存の確認を受け取れませんでした。");
+      }
+      adopt(session, data);
+    }
+  }
+
   async function refresh() {
     const session = active;
     if (!session) throw new Error("Googleログインが必要です。");
@@ -84,23 +106,12 @@ export function createSteelStore({ request, notify, device = {
     clearTimeout(session.timer);
     session.flight = (async () => {
       try {
-        let pending = queued(session);
-        while (pending.length) {
-          const operations = [];
-          let bytes = 0;
-          for (const operation of pending.slice(0, 40)) {
-            bytes += encoder.encode(JSON.stringify(operation)).length + 1;
-            if (bytes > MAX_BATCH_BYTES) break;
-            operations.push(operation);
-          }
-          if (!operations.length) throw new Error("学習記録が同期できるサイズを超えています。");
-          const data = await request("steel/sync", { method: "POST", body: { operations }, signal: session.signal });
-          if (!Array.isArray(data.acknowledged) || operations.some(({ id }) => !data.acknowledged.includes(id))) {
-            throw new Error("保存の確認を受け取れませんでした。");
-          }
-          adopt(session, data);
-          pending = queued(session);
+        if (navigator.locks?.request) {
+          await navigator.locks.request(queueKey(session), { signal: session.signal }, () => flush(session));
+        } else {
+          await flush(session);
         }
+        if (active !== session) return;
         adopt(session, await request("steel/state", { signal: session.signal }));
         session.failures = 0;
         rebuild(session, "sync");

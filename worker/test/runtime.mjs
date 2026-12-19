@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { googleMock } from "./mock-google.mjs";
-import { startMockRuntime } from "./mock-runtime.mjs";
+import { startMockSite } from "./mock-runtime.mjs";
 
-const google = await googleMock();
-const runtime = startMockRuntime(google);
+const google = await googleMock({ beforeAppend: () => new Promise(resolve => setTimeout(resolve, 25)) });
+const runtime = startMockSite(google);
 
 try {
   const send = (route, token) => runtime.dispatchFetch(`http://localhost/api/v1/${route}`, {
@@ -37,7 +37,22 @@ try {
   assert.equal(state.attempts.length, 1);
   assert.equal(state.attempts[0].confidence, "guess");
   assert.equal(google.writes.length, 1);
-  console.log("workerd: owner verification, mocked Catalog read, Learning Sheet append and duplicate replay passed");
+  const sync = value => runtime.dispatchFetch("http://localhost/api/v1/steel/sync", {
+    method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ operations: [{
+      id: "shared-operation", key: "architect-steel-notes:v1:item:Q1", value, parents: [], at: "2026-12-01T12:00:00.000Z",
+    }] }),
+  });
+  const concurrent = await Promise.all([sync("shared"), sync("shared")]);
+  for (const result of concurrent) {
+    assert.equal(result.status, 200);
+    assert.deepEqual((await result.json()).acknowledged, ["shared-operation"]);
+  }
+  assert.equal(google.steel.length, 2);
+  assert.equal((await sync("different")).status, 400);
+  assert.equal((await sync("shared")).status, 200);
+  assert.equal(google.steel.length, 2);
+  console.log("workerd: owner verification, catalog, append replay and concurrent journal writes passed");
 } finally {
   await runtime.dispose();
 }
