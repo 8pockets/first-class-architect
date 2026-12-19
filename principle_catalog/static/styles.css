@@ -511,6 +511,9 @@ textarea { resize: vertical; }
 }
 .badge-row .chip { color: var(--blue); background: var(--badge); }
 .priority-badge { color: var(--ink-soft); background: var(--default); }
+[data-learning-priority="S"] .priority-badge { color: #785400; background: #ffeda8; }
+[data-learning-priority="A"] .priority-badge { color: #9f4308; background: #ffe4cf; }
+[data-learning-priority="B"] .priority-badge { color: #6745a5; background: #eee7ff; }
 .favorite-button {
   position: absolute;
   top: 11px;
@@ -1556,6 +1559,9 @@ dialog::backdrop { background: var(--backdrop); }
   [data-theme="dark"] [data-important] progress { --fill: #97c7ff; }
   [data-theme="dark"] #favorite-chapters { background: var(--background); }
   [data-theme="dark"] #favorite-chapters button[aria-pressed="true"] { background: #40434a; }
+  [data-theme="dark"] [data-learning-priority="S"] .priority-badge { color: #ffdb70; background: #4b3c16; }
+  [data-theme="dark"] [data-learning-priority="A"] .priority-badge { color: #ffb57f; background: #4b3021; }
+  [data-theme="dark"] [data-learning-priority="B"] .priority-badge { color: #d1baff; background: #392e50; }
   [data-theme="dark"] .choice-button:is([data-answer-feedback="correct"],[data-solution="true"]) {
     background: #20362e;
     --letter: #234737;

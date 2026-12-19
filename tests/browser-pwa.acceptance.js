@@ -429,6 +429,23 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.equal(await page.evaluate(() => localStorage.getItem("architect-appearance:v1")), null);
   });
 
+  it("distinguishes the four question priorities in both themes", async (t) => {
+    const { page, login } = await open(t);
+    await page.goto("/chapters/steel/");
+    await login.waitFor();
+    for (const colorScheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme });
+      await page.locator(`html[data-theme="${colorScheme}"]`).waitFor();
+      const badges = await page.evaluate(() => ["S", "A", "B", "C"].map(rank => {
+        const badge = document.querySelector(`[data-learning-priority="${rank}"] .priority-badge`);
+        const { color, backgroundColor } = getComputedStyle(badge);
+        return { color, backgroundColor };
+      }));
+      assert.equal(new Set(badges.map(badge => badge.color)).size, 4, colorScheme);
+      assert.equal(new Set(badges.map(badge => badge.backgroundColor)).size, 4, colorScheme);
+    }
+  });
+
   it("still switches appearance when browser storage is blocked", async (t) => {
     const { page } = await open(t);
     await page.addInitScript(() => {
