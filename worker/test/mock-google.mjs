@@ -104,7 +104,7 @@ export async function googleMock({ failedJwks = false, steel = [[...JOURNAL_HEAD
           const tab = next.get(tag.location.sheetId);
           if (tab.developerMetadata?.length) return unavailableRange();
           assert.equal(tag.metadataId, tag.location.sheetId);
-          assert.match(tag.metadataValue, /^v2:[a-f0-9]{64}$/);
+          assert.match(tag.metadataValue, /^v3:[a-f0-9]{64}$/);
           tab.developerMetadata = [tag];
         } else if (entry.updateDeveloperMetadata) {
           const { dataFilters, developerMetadata, fields } = entry.updateDeveloperMetadata;
@@ -116,6 +116,15 @@ export async function googleMock({ failedJwks = false, steel = [[...JOURNAL_HEAD
         } else if (entry.appendDimension) {
           const { sheetId, dimension, length } = entry.appendDimension;
           next.get(sheetId).properties.gridProperties[dimension === "ROWS" ? "rowCount" : "columnCount"] += length;
+        } else if (entry.insertDimension) {
+          const { sheetId, dimension, startIndex, endIndex } = entry.insertDimension.range;
+          const tab = next.get(sheetId);
+          assert.equal(dimension, "COLUMNS");
+          assert.ok(startIndex < endIndex && endIndex <= tab.properties.gridProperties.columnCount);
+          tab.properties.gridProperties.columnCount += endIndex - startIndex;
+          for (const row of tab.rows) {
+            if (row.length > startIndex) row.splice(startIndex, 0, ...Array(endIndex - startIndex).fill(""));
+          }
         } else if (entry.updateSheetProperties) {
           const { properties, fields } = entry.updateSheetProperties;
           assert.equal(fields, "gridProperties.frozenRowCount");
@@ -128,10 +137,10 @@ export async function googleMock({ failedJwks = false, steel = [[...JOURNAL_HEAD
           const tab = next.get(range.sheetId);
           tab.clearWidth = range.endColumnIndex;
           tab.links = rows.map(row => row.values.map(cell => cell.userEnteredFormat?.textFormat?.link?.uri));
-          tab.rows = rows.map(row => row.values.map(({ userEnteredValue: cell }) => {
+          tab.rows = rows.map((row, i) => row.values.map(({ userEnteredValue: cell }) => {
             assert.ok(!("formulaValue" in cell));
             return cell.numberValue ?? cell.stringValue;
-          }));
+          }).concat(tab.rows?.[i]?.slice(range.endColumnIndex) ?? []));
         } else if (entry.updateDimensionProperties) {
           const { range, properties, fields } = entry.updateDimensionProperties;
           assert.equal(range.dimension, "COLUMNS");

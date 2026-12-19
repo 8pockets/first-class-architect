@@ -9,13 +9,14 @@ const MAX_SHEET_BYTES = 8 * 1024 * 1024;
 const JOURNAL_PAGE_ROWS = 2000;
 type SheetCell = string | number | boolean;
 const REPORT_KEY = "architect-study.report.v1";
-export const REPORT_LAYOUT = "v2:";
+export const REPORT_LAYOUT = "v3:";
 export type Report = {
   id: number; title: string; version: string; rows: (SheetCell | { text: string; uri: string })[][];
   detailHeader?: number;
   timestamp?: string;
   columnWidths: number[];
   legacyWidth: number;
+  v2Width?: number;
 };
 const quotedTab = (title: string) => `'${title.replaceAll("'", "''")}'`;
 
@@ -207,10 +208,11 @@ export function createSheetsClient(fetcher: typeof fetch) {
       const reports = await build(versions);
       if (!reports.length) return false;
       const requests: unknown[] = [];
-      for (const { id, title, rows, columnWidths, timestamp, legacyWidth, detailHeader, version } of reports) {
+      for (const { id, title, rows, columnWidths, timestamp, legacyWidth, v2Width, detailHeader, version } of reports) {
         const existing = tabs.find(tab => tab.sheetId === id || tab.title === title);
         if (existing && (existing.title !== title || existing.sheetId !== id)) throw new SheetsError(502);
-        const upgrade = existing && !versions.get(id)?.startsWith(REPORT_LAYOUT);
+        const fromV2 = versions.get(id)?.startsWith("v2:");
+        const upgrade = existing && !fromV2 && !versions.get(id)?.startsWith(REPORT_LAYOUT);
         const output = timestamp ? [["最終集計日時（JST）", timestamp], ...rows] : rows;
         const frozenRowCount = timestamp ? 2 : 1;
         const width = rows[0].length;
@@ -224,6 +226,14 @@ export function createSheetsClient(fetcher: typeof fetch) {
           for (const [dimension, extra] of [["ROWS", output.length - Number(grid.rowCount)],
             ["COLUMNS", width - Number(grid.columnCount)]] as const) {
             if (extra > 0) requests.push({ appendDimension: { sheetId: id, dimension, length: extra } });
+          }
+          // The columns after the v2 report may contain user data. Make room
+          // before writing, in the same atomic batch as the new layout marker.
+          if (fromV2 && v2Width && Number(grid.columnCount) > v2Width) {
+            requests.push({ insertDimension: {
+              range: { sheetId: id, dimension: "COLUMNS", startIndex: v2Width, endIndex: width },
+              inheritFromBefore: true,
+            } });
           }
           if (upgrade) {
             clearWidth = Math.max(width, Math.min(legacyWidth, Number(grid.columnCount)));
@@ -261,7 +271,7 @@ export function createSheetsClient(fetcher: typeof fetch) {
         } } : { createDeveloperMetadata: { developerMetadata: {
           metadataKey: REPORT_KEY, metadataId: id, metadataValue: version, visibility: "DOCUMENT", location: { sheetId: id },
         } } });
-        if (!existing || upgrade) {
+        if (!existing || upgrade || (fromV2 && v2Width)) {
           const band = (startRowIndex: number, rgbColor: object) => ({ repeatCell: {
             range: { sheetId: id, startRowIndex, endRowIndex: startRowIndex + 1, endColumnIndex: width },
             cell: { userEnteredFormat: { textFormat: { bold: true }, backgroundColorStyle: { rgbColor } } },
@@ -270,7 +280,7 @@ export function createSheetsClient(fetcher: typeof fetch) {
           if (timestamp) requests.push(band(0, { red: 0.94, green: 0.97, blue: 0.99 }));
           requests.push(band(frozenRowCount - 1, { red: 0.85, green: 0.91, blue: 0.95 }));
           // Bound long text and reset oversized legacy URL columns once. Keep later manual adjustments.
-          for (let index = 0; index < clearWidth; index++) {
+          for (let index = fromV2 ? v2Width ?? 0 : 0; index < clearWidth; index++) {
             requests.push({ updateDimensionProperties: {
               range: { sheetId: id, dimension: "COLUMNS", startIndex: index, endIndex: index + 1 },
               properties: { pixelSize: columnWidths[index] ?? 100 }, fields: "pixelSize",

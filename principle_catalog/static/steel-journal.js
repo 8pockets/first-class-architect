@@ -5,6 +5,7 @@ import { FAVORITE } from "./favorites.js";
 const history = globalThis.ArchitectAnswerHistory;
 const sessions = globalThis.ArchitectStudySession;
 export const analyzeItems = sessions.analyze;
+export const { masteryNames, masteryStats } = history;
 export const NOTE = "architect-steel-notes:v1:item:";
 export const TIER_KEY = "architect-steel-tier:v1";
 export const SESSION_KEY = sessions.STORAGE_KEY;

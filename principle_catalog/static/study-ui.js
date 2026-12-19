@@ -247,7 +247,7 @@
   };
   const sessionRoute = (screen) => ({ view: screen, set: engine.sessionIdentity(state) });
   const isPrivate = (route) => routes.sessionView(route.view) ||
-    Boolean(route.filters?.review && route.filters.review !== "all");
+    Boolean(route.filters?.levels || (route.filters?.review && route.filters.review !== "all"));
   const plainClick = (event) => !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0);
 
   function linkTo(link, route, options) {
@@ -320,6 +320,8 @@
         field => field.value && field.value !== "all"
       ).map(field => field.selectedOptions[0]?.textContent);
       if (route.filters?.q) selected.unshift(`「${route.filters.q}」`);
+      const levels = catalog.readFilters().levels;
+      if (levels) selected.push(levels.split(",").map(level => "Lv." + level).join("・"));
       if (route.filters?.type && route.filters.type !== "all") {
         selected.push(controls.querySelector('[data-filter-type][aria-pressed="true"]')?.textContent);
       }
@@ -356,6 +358,8 @@
     const day = localDay();
     const totals = engine.summarizeProgress({ items, events, day, tier: Number(tier.value), session: state });
     engine.renderProgress($("study-progress"), cloud && !cloud.signedIn ? null : totals);
+    engine.renderMastery($("study-mastery"), cloud && !cloud.signedIn ? null : totals.levels,
+      (link, level) => linkTo(link, { view: "list", filters: { levels: String(level) } }));
     daily = totals.daily;
     planDay = day;
     nextItems = totals.nextItems;
@@ -379,7 +383,7 @@
       const title = document.createElement("h3");
       title.textContent = `苦手 ${totals.priority}問 ／ 独力で試した ${totals.tried}問`;
       const description = document.createElement("p");
-      description.textContent = "誤答と「分からない」が別の日に計2回で苦手。別の日に独力で1回正解すると改善中、2回続けば克服です。";
+      description.textContent = "誤答と「分からない」が別の日に計2回で苦手。別の日に独力で1回正解すると改善中、2回続けば克服です。「勘だった」を選ぶと連続正解は0回に戻ります。";
       const actions = document.createElement("div");
       for (const [review, label, count] of [
         ["priority", "苦手すべて", totals.priority], ["improving", "うち改善中", totals.improving],
@@ -627,7 +631,9 @@
           wasFinished !== finished() || JSON.stringify(previous.items) !== JSON.stringify(state.items)) {
         navigation.display({ scroll: activeSet ? window.scrollY : undefined });
       } else updateSessionText();
-    } else if (isPrivate(route)) {
+    } else if (isPrivate(route) && (!cloud.signedIn || !notice.hidden)) {
+      // Login can unlock a private filter. A background sync must not
+      // remove the card the learner is still grading or reading.
       navigation.display({ scroll: notice.hidden ? window.scrollY : undefined, preserve: true });
     }
   }));

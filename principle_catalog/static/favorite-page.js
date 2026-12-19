@@ -9,6 +9,10 @@ if (!cloud) await import("./practice-ui.js");
 const $ = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll("[data-favorite-chapter]")];
 const index = JSON.parse($("favorite-items").textContent);
+// Both cross-chapter lists load the very same cards. Only membership and
+// order differ: favorites are live, mastery is a snapshot until refiltered.
+const mastery = $("mastery-items") ? JSON.parse($("mastery-items").textContent) : null;
+const pageName = mastery ? "習熟度別の問題" : "お気に入り";
 const items = Object.entries(index).flatMap(([chapter, ids]) => ids.map(itemId => ({ chapter, itemId })));
 const chapters = new Map(items.map(item => [item.itemId, item.chapter]));
 const chapterUrl = chapter => new URL("../chapters/" + chapter + "/", location.href);
@@ -57,12 +61,23 @@ function prepareCard(card) {
   }
 }
 
-function showCounts() {
-  dates = favoriteDates(items);
-  $("favorite-count").textContent = `（${dates.size}問）`;
+function matchingLevels() {
+  catalog.restoreFilters(Object.fromEntries(new URL(location.href).searchParams));
+  const history = globalThis.ArchitectAnswerHistory;
+  const today = (cloud?.day ?? history.localDay)(new Date());
+  const byId = history.groupByItem(catalog.readEvents());
+  return new Set(items.filter(({ itemId }) => {
+    const { revision, rank } = mastery[itemId];
+    const summary = history.summarize(byId.get(itemId) ?? [], itemId, revision, today);
+    return catalog.matchesStudyFilters(summary, rank);
+  }).map(item => item.itemId));
+}
+
+function showCounts(matches) {
+  $("favorite-count").textContent = `（${matches.size}問）`;
   for (const tab of tabs) {
     const chapter = tab.dataset.favoriteChapter;
-    const count = chapter ? index[chapter].filter(id => dates.has(id)).length : dates.size;
+    const count = chapter ? index[chapter].filter(id => matches.has(id)).length : matches.size;
     tab.querySelector("span").textContent = String(count);
   }
 }
@@ -88,6 +103,7 @@ async function render() {
   const current = ++generation;
   const signedIn = !cloud || cloud.signedIn;
   $("favorite-chapters").hidden = !signedIn;
+  if (mastery) $("mastery-controls").hidden = !signedIn;
   retry.hidden = true;
   status.textContent = "";
   if (!signedIn) {
@@ -98,25 +114,28 @@ async function render() {
     $("favorite-count").textContent = "";
     for (const tab of tabs) tab.querySelector("span").textContent = "";
     catalog.root.hidden = actions.hidden = empty.hidden = true;
-    status.textContent = "Googleでログインすると、お気に入りを表示できます。";
+    status.textContent = `Googleでログインすると、${pageName}を表示できます。`;
     globalThis.ArchitectStartup.ready();
     return;
   }
 
   try {
-    showCounts();
+    if (!mastery) dates = favoriteDates(items);
+    const matches = mastery ? matchingLevels() : dates;
+    showCounts(matches);
     const requested = new URL(location.href).searchParams.get("chapter");
     const chapter = requested && Object.hasOwn(index, requested) ? requested : "";
     const sameTab = tabs.some(tab => tab.dataset.favoriteChapter === chapter && tab.getAttribute("aria-pressed") === "true");
     for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.favoriteChapter === chapter));
-    const ids = sortedFavorites(new Map([...dates, ...retained]))
-      .map(([id]) => id).filter(id => !chapter || chapters.get(id) === chapter);
+    const ordered = mastery ? [...matches] : sortedFavorites(new Map([...dates, ...retained])).map(([id]) => id);
+    const ids = ordered.filter(id => !chapter || chapters.get(id) === chapter);
+    if (mastery) $("favorite-count").textContent = `（${ids.length}問）`;
     if (!ids.length) {
       visible = [];
       catalog.showCards([], { preserveAnswers: true });
       catalog.root.hidden = actions.hidden = true;
       empty.hidden = false;
-      $("empty-favorites-title").textContent = (chapter ? "このチャプターの" : "") + "お気に入りはまだありません。";
+      if (!mastery) $("empty-favorites-title").textContent = (chapter ? "このチャプターの" : "") + "お気に入りはまだありません。";
       return;
     }
     if (visible.length === ids.length && ids.every((id, i) => id === visible[i])) return;
@@ -156,7 +175,7 @@ async function render() {
     if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: "instant" });
   } catch {
     if (current !== generation) return;
-    status.textContent = "お気に入りを読み込めませんでした。通信とブラウザの保存設定を確認してください。";
+    status.textContent = `${pageName}を読み込めませんでした。通信とブラウザの保存設定を確認してください。`;
     retry.hidden = false;
   } finally {
     if (current === generation) globalThis.ArchitectStartup.ready();
@@ -174,12 +193,25 @@ for (const tab of tabs) {
     void render();
   });
 }
-document.addEventListener("architect:favorite", ({ detail: { id, selected } }) => {
+if (mastery) document.addEventListener("architect:filters", event => {
+  event.preventDefault();
+  const url = new URL(location.href);
+  const filters = catalog.readFilters();
+  for (const key of ["levels", "priority", "review"]) {
+    if (filters[key]) url.searchParams.set(key, filters[key]);
+    else url.searchParams.delete(key);
+  }
+  if (url.href !== location.href) history.pushState(null, "", url);
+  void render();
+});
+else document.addEventListener("architect:favorite", ({ detail: { id, selected } }) => {
   if (selected) retained.delete(id);
   else if (dates.has(id)) retained.set(id, dates.get(id));
   void render();
 });
-document.addEventListener("architect:steel-state", render);
+document.addEventListener("architect:steel-state", () => {
+  if (!mastery || !cloud.signedIn || $("mastery-controls").hidden) void render();
+});
 window.addEventListener("popstate", render);
 window.addEventListener("pageshow", event => {
   if (event.persisted) {
@@ -188,7 +220,7 @@ window.addEventListener("pageshow", event => {
   }
 });
 window.addEventListener("storage", event => {
-  if (!cloud && (event.key === null || event.key.startsWith(FAVORITE) || event.key.startsWith("architect-favorite-dates:"))) void render();
+  if (!mastery && !cloud && (event.key === null || event.key.startsWith(FAVORITE) || event.key.startsWith("architect-favorite-dates:"))) void render();
 });
 retry.addEventListener("click", render);
 window.addEventListener("online", () => { if (!retry.hidden) void render(); });

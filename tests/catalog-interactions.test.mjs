@@ -54,7 +54,10 @@ class FakeElement extends EventTarget {
   focus() { this.focused = true; }
   select() { this.selected = true; }
 
-  replaceChildren(...children) { this.children = children; }
+  replaceChildren(...children) {
+    this.children = children;
+    this.textContent = children.map(child => typeof child === "string" ? child : child.textContent).join("");
+  }
 
   scrollIntoView() {
     this.scrolledIntoView = true;
@@ -424,15 +427,15 @@ test("answer status stays compact while supplementary details retain counts and 
   const card = app.cards[0];
   const result = card.querySelector("[data-answer-result]");
   const details = card.querySelector("[data-answer-status-details]");
-  assert.equal(result.textContent, "未回答");
+  assert.equal(result.textContent, "Lv.0 未判定");
   assert.match(details.textContent, /未回答。独力の連続誤答：0回/);
   app.answerChoices[0].dispatchEvent(new Event("click"));
-  assert.equal(result.textContent, "正解");
+  assert.equal(result.textContent, "正解 Lv.0 → Lv.2 定着し始め");
   assert.match(details.textContent, /今回：Aを選択 → 正解/);
   assert.match(details.textContent, /独力の初回回答/);
   assert.match(details.textContent, /最終回答：/);
   const reloaded = bootCatalog({ withHistory: true, storage: app.window.localStorage });
-  assert.equal(reloaded.cards[0].querySelector("[data-answer-result]").textContent, "回答済み");
+  assert.equal(reloaded.cards[0].querySelector("[data-answer-result]").textContent, "Lv.2 定着し始め");
   assert.doesNotMatch(reloaded.cards[0].querySelector("[data-answer-status-details]").textContent, /Aを選択/);
 });
 
@@ -448,7 +451,7 @@ test("answer history grades the first button only, and native keyboard click is 
   assert.equal(answers[0].choice, "B");
   assert.equal(answers[0].correct, false);
   assert.equal(answers[0].independent, true);
-  assert.equal(app.cards[0].querySelector("[data-answer-result]").textContent, "不正解 · 要復習");
+  assert.equal(app.cards[0].querySelector("[data-answer-result]").textContent, "不正解 Lv.0 → Lv.1 学習開始");
   assert.match(app.cards[0].querySelector("[data-answer-status-details]").textContent, /今回：Bを選択 → 不正解/);
   assert.equal(app.disclosures[0].open, true);
   assert.deepEqual(app.answerChoices.slice(0, 2).map((choice) => choice.dataset.answerFeedback), ["correct", "incorrect"]);
@@ -507,7 +510,7 @@ test("explicit retry records a new assisted attempt without erasing the first an
   assert.equal(answers.length, 2);
   assert.deepEqual(answers.map((event) => event.choice), ["B", "A"]);
   assert.equal(answers[1].independent, false);
-  assert.equal(app.cards[0].querySelector("[data-answer-result]").textContent, "正解 · 同日の練習 · 要復習");
+  assert.equal(app.cards[0].querySelector("[data-answer-result]").textContent, "正解 · 同日の練習 Lv.1 学習開始");
   assert.match(app.cards[0].querySelector("[data-answer-status-details]").textContent, /要復習を外すまで独力正解：0\/2回/);
 });
 
@@ -535,7 +538,8 @@ test("reload retains history but does not leak the previous selected letter befo
   first.answerChoices[1].dispatchEvent(new Event("click"));
   const app = bootCatalog({ withHistory: true, storage: first.window.localStorage });
   const result = app.cards[0].querySelector("[data-answer-result]").textContent;
-  assert.match(result, /要復習/);
+  assert.equal(result, "Lv.1 学習開始");
+  assert.match(app.cards[0].querySelector("[data-answer-status-details]").textContent, /要復習/);
   assert.doesNotMatch(result, /Bを選択/);
   assert.match(app.cards[0].querySelector("[data-answer-history-list]").children[0].textContent, /B → 不正解/);
   app.answerChoices[0].dispatchEvent(new Event("click"));

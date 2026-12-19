@@ -502,7 +502,7 @@ test("unknown reveals only the current answer in place and still counts separate
   assert.equal(app.window.scrollY, 240);
   assert.deepEqual(app.cards.map((card) => card.querySelector("[data-answer-disclosure]").open), [false, true, false]);
   assert.equal(app.cards[1].querySelector('[data-answer-choice="A"]').dataset.answerFeedback, "");
-  assert.equal(app.cards[1].querySelector("[data-answer-result]").textContent, "分からない · 要復習");
+  assert.equal(app.cards[1].querySelector("[data-answer-result]").textContent, "分からない Lv.0 → Lv.1 学習開始");
   assert.deepEqual(Array.from(app.events(), ({ type, choice, correct, independent }) =>
     [type, choice, correct, independent]), [["answer", "unknown", null, true]]);
 
@@ -622,7 +622,7 @@ test("a new question revision reconciles the saved set without reusing old compl
   assert.equal(reload.cards[0].querySelector('[data-answer-choice="A"]').dataset.answerFeedback, "");
   assert.equal(reload.events().filter((event) => event.type === "answer").length, 1);
   assert.match(reload.$("study-status").textContent, /過去の回答は保持/);
-  assert.equal(reload.cards[0].querySelector("[data-answer-result]").textContent, "未回答");
+  assert.equal(reload.cards[0].querySelector("[data-answer-result]").textContent, "Lv.0 未判定");
   assert.match(reload.cards[0].querySelector("[data-answer-status-details]").textContent, /旧版の回答1件/);
 });
 
@@ -633,10 +633,12 @@ test("compact review status retains priority and separate-day recovery details",
     app.day(15);
   } });
   const card = app.cards[0];
-  assert.equal(card.querySelector("[data-answer-result]").textContent, "苦手");
+  assert.equal(card.querySelector("[data-answer-result]").textContent, "Lv.1 学習開始");
+  assert.match(card.querySelector("[data-answer-status-details]").textContent, /苦手/);
   assert.match(card.querySelector("[data-answer-status-details]").textContent, /連続誤答：2回/);
   app.answer(0, "A");
-  assert.equal(card.querySelector("[data-answer-result]").textContent, "正解 · 改善中");
+  assert.match(card.querySelector("[data-answer-result]").textContent, /^正解 Lv\./);
+  assert.match(card.querySelector("[data-answer-status-details]").textContent, /改善中/);
   assert.match(card.querySelector("[data-answer-status-details]").textContent, /独力正解：1\/2回/);
 });
 

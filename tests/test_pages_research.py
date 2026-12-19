@@ -978,7 +978,7 @@ def test_research_page_shows_exact_provisional_content_and_keeps_root_confirmed_
         page.relative_to(output).as_posix() for page in output.rglob("*.html")
     } == {
         "index.html", "404.html", "research/index.html", "chapters/steel/index.html", "chapters/rc/index.html",
-        "favorites/index.html",
+        "favorites/index.html", "mastery/index.html",
     }
     assert root.count('class="principle-card"') == len(display_principles(catalog, published_only=True))
     assert root.count('class="explanation-search-button"') == confirmed_query_count

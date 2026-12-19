@@ -29,6 +29,42 @@ function boot({ storage = new MemoryStorage(), sessionId = "session1" } = {}) {
   };
 }
 
+test("mastery follows displayed stability, including day rounding and overdue answers", () => {
+  assert.equal(history.masteryLevel(null), 0);
+  for (const [stability, expected] of [[0.212, 1], [1.49, 1], [1.5, 2], [1.89, 2], [6.49, 2],
+    [6.5, 3], [29.49, 3], [29.5, 4], [89.49, 4], [89.5, 5], [36500, 5]]) {
+    assert.equal(history.masteryLevel({ stability }), expected);
+  }
+  const app = boot();
+  for (const [day, level] of [[1, 2], [3, 3], [14, 4], [60, 5]]) {
+    app.day(day);
+    app.answer("A");
+    assert.equal(app.summary().level, level);
+  }
+  assert.equal(history.summarize(app.store.read(), "structure.steel.test", "rev1", "2030-01-01").level, 5);
+  app.day(223);
+  app.answer("B");
+  assert.equal(app.summary().previousLevel, 5);
+  assert.equal(app.summary().level, 2);
+  assert.equal(app.summary("rev2").level, 0);
+});
+
+test("all four first ratings take full effect and practice never creates a level", () => {
+  const app = boot();
+  const answer = app.answer("A");
+  for (const [rating, expected] of [[4, 3], [1, 1], [2, 1], [3, 2]]) {
+    app.store.rate({ ...answer, answerId: answer.id, rating });
+    assert.equal(app.summary().level, expected);
+    assert.equal(app.summary().previousLevel, 0);
+  }
+  const practice = boot();
+  practice.store.view("structure.steel.test", "rev1");
+  practice.answer("A");
+  assert.equal(practice.summary().level, 0);
+  assert.deepEqual(clean(history.masteryStats([180, 0, 0, 0, 0, 0])), { total: 180, measured: 0, average: null });
+  assert.deepEqual(clean(history.masteryStats([162, 0, 0, 0, 18, 0])), { total: 180, measured: 18, average: 4 });
+});
+
 test("first choice is immutable for its attempt and repeated clicks do not count", () => {
   const app = boot();
   const first = app.answer("B", "attempt1");
@@ -136,6 +172,94 @@ test("FSRS-6 replays elapsed days, including early reviews, late reviews and a l
     assert.equal(state.memory.difficulty, difficulty);
     assert.equal(state.nextReviewDay, due);
   }
+});
+
+test("the four previews and edits use the same pre-answer state (ts-fsrs 5.4.2, no fuzz or short steps)", () => {
+  const app = boot();
+  app.day(1); app.answer("A");
+  app.day(3); app.answer("A");
+  app.day(14); app.answer("B");
+  app.day(16);
+  const answer = app.answer("A");
+  const rate = rating => app.store.rate({ ...answer, answerId: answer.id, rating });
+  const original = app.summary();
+  assert.equal(rate(3), undefined);
+  assert.equal(app.store.read().length, 4);
+  assert.equal(original.previousMemory.stability, 1.5383372);
+  for (const [grade, difficulty, stability, due] of [
+    [1, 9.12807478, 0.44298041, "2026-10-17"],
+    [2, 8.25407453, 3.54576395, "2026-10-20"],
+    [4, 6.50607402, 7.78993274, "2026-10-24"],
+    [3, 7.38007427, 4.87625996, "2026-10-21"],
+  ]) {
+    rate(grade);
+    assert.equal(rate(grade), undefined);
+    const summary = app.summary();
+    assert.equal(summary.ratingByAnswer.get(answer.id).rating, grade);
+    assert.deepEqual(clean(history.ratingIntervals(summary)), [1, 4, 5, 8]);
+    assert.equal(summary.memory.stability, stability);
+    assert.equal(summary.memory.difficulty, difficulty);
+    assert.equal(summary.nextReviewDay, due);
+    assert.equal(summary.statusLabel, "要復習");
+    assert.equal(summary.recoveryDays, grade === 1 ? 0 : 1);
+    assert.deepEqual(summary.answers, original.answers);
+    assert.equal(summary.correct, 3);
+    assert.equal(summary.wrong, 1);
+  }
+  assert.deepEqual(app.summary().memory, original.memory);
+});
+
+test("a lucky guess stays correct but interrupts recovery and survives a history transfer", () => {
+  const app = boot();
+  app.answer("B");
+  app.day(7); app.answer("unknown");
+  app.day(8); app.answer("A");
+  app.day(9);
+  const answer = app.answer("A");
+  assert.equal(app.summary().statusLabel, "克服");
+  app.store.rate({ ...answer, answerId: answer.id, rating: 1 });
+  const reload = boot({ sessionId: "restore" });
+  const backup = app.store.exportBackup();
+  assert.equal(reload.store.importBackup(backup), 5);
+  assert.equal(reload.store.importBackup(backup), 0);
+  assert.equal(reload.summary().statusLabel, "苦手");
+  assert.equal(reload.summary().guesses, 1);
+  assert.equal(reload.summary().correct, 2);
+  assert.equal(reload.summary().latest.correct, true);
+  assert.equal(reload.summary().independentAnswers.length, 4);
+  assert.equal(reload.summary("rev2").memory, null);
+  reload.day(10); reload.answer("A");
+  assert.equal(reload.summary().statusLabel, "改善中");
+  reload.day(11); reload.answer("A");
+  assert.equal(reload.summary().statusLabel, "克服");
+});
+
+test("only today's independent correct answer can be rated, even after late sync", () => {
+  const app = boot();
+  const rate = (answer, rating) => app.store.rate({ ...answer, answerId: answer.id, rating });
+  assert.throws(() => rate(app.answer("B"), 4), /手応え/);
+  app.day(7);
+  assert.throws(() => rate(app.answer("unknown"), 3), /手応え/);
+  app.day(8);
+  const correct = app.answer("A");
+  assert.throws(() => rate(correct, 0), /手応え/);
+  assert.throws(() => rate(correct, "4"), /手応え/);
+  const edit = rate(correct, 4);
+  const practice = app.answer("A");
+  assert.throws(() => rate(practice, 4), /手応え/);
+  assert.throws(() => rate(correct, 2), /手応え/);
+  app.day(9);
+  const next = app.answer("A");
+  app.day(10);
+  assert.throws(() => rate(next, 2), /手応え/);
+  const replay = events => history.summarize(events, correct.itemId, correct.revision);
+  assert.equal(replay([edit]).memory, null);
+  assert.equal(replay([edit, correct]).memory.stability, 8.2956);
+  assert.equal(replay([correct, { ...edit, revision: "rev2" }]).memory.stability, 2.3065);
+  assert.equal(replay([correct, { ...edit, day: next.day }]).memory.stability, 2.3065);
+  const view = { ...edit, type: "view", id: "late-view" };
+  assert.equal(replay([correct, edit, view]).memory, null);
+  assert.equal(replay([correct, edit, view]).ratingByAnswer.size, 0);
 });
 
 test("non-consecutive failures, improvement, recovery and relapse use only independent days", () => {

@@ -583,9 +583,14 @@ def _card(
     <ul class="binary-choices">{_binary_choices(item)}</ul>
   </div>
   <div class="answer-feedback">
-    <div data-answer-result role="status" aria-live="polite">未回答</div>
+    <div data-answer-result role="status" aria-live="polite"></div>
     <button class="unknown-choice" type="button" data-answer-skip hidden>分からない</button>
     <button class="answer-retry card-action" type="button" data-answer-retry title="もう一度解く" aria-label="もう一度解く：{escape(question_reference)}" hidden>{_action_icon('retry')}</button>
+  </div>
+  <div class="retention" data-retention hidden>
+    <span>定着の目安</span>
+    <span class="retention-days"><span data-before></span><strong data-after></strong></span>
+    <time></time>
   </div>
   <div class="card-disclosures">
   <button class="prompt-copy card-action" type="button" data-prompt-copy title="ChatGPTへの解説依頼文をコピー（正解・解説を含む）" aria-label="解説依頼文をコピー：{escape(question_reference)}（正解・解説を含む）" hidden>{_action_icon('copy')}{_action_icon('check')}</button>
@@ -601,6 +606,7 @@ def _card(
         <p class="answer-key"><span>正解</span><strong>{escape(item.question.correct)}</strong></p>
         {_explanation_search_action(explanation_query, question_reference)}
       </div>
+      <div class="recall-rating" data-recall-rating hidden></div>
       {_explanation(catalog, item, facets)}
       <div data-understanding-note="{escape(item.id)}"></div>
 
@@ -1395,6 +1401,49 @@ def _account_controls(worker: bool, *, home: bool = False) -> tuple[str, str]:
     return account, sync_controls
 
 
+def _review_filter(worker: bool) -> str:
+    return f"""<label class="select-field">
+        <span>{'回答・復習' if worker else 'この端末の回答・復習'}</span>
+        <select id="review-filter">
+          <option value="all">すべて</option>
+          <option value="unanswered">未回答</option>
+          <option value="review">要復習（苦手を含む）</option>
+          <option value="priority">苦手（改善中を含む）</option>
+          <option value="improving">改善中</option>
+          <option value="recovered">克服</option>
+          <option value="history">回答履歴あり</option>
+        </select>
+      </label>"""
+
+
+_LEVEL_FILTER = """<fieldset class="filter-group mastery-filter" id="mastery-filter" hidden>
+        <legend>習熟度（複数選択可）</legend>
+      </fieldset>"""
+
+
+def _mastery_panel(panel_id: str, list_url: str = "") -> str:
+    all_levels = (
+        f'<a id="mastery-list-link" href="{escape(list_url)}">全章から習熟度で絞り込む</a>'
+        if list_url else ""
+    )
+    return f"""<details class="mastery-panel" id="{panel_id}" hidden>
+        <summary><strong></strong><span data-measured></span></summary>
+        <div data-level-bars></div>
+        <p>棒グラフを押すと、そのレベルの問題を開けます。定着の目安が2日、7日、30日、90日に達するとレベルが上がります。独力で答えていない問題は未判定で、平均から除きます。</p>
+        {all_levels}
+      </details>"""
+
+
+_RECALL_RATING = """<template id="recall-rating-controls">
+    <div class="rating-heading" aria-hidden="true"><strong>手応え</strong><span>任意</span></div>
+    <div class="rating-options" role="group" aria-label="答えを選んだときの手応え（任意）">
+      <button type="button" data-rating="1" title="採点は正解のまま、連続正解は0回に戻ります。"><span>勘だった</span><small></small></button>
+      <button type="button" data-rating="2"><span class="rating-full">迷って解けた</span><span class="rating-short">迷った</span><small></small></button>
+      <button type="button" data-rating="3" title="選ばなければ「解けた」で記録します。"><span>解けた</span><small></small></button>
+      <button type="button" data-rating="4"><span class="rating-full">余裕で解けた</span><span class="rating-short">余裕</span><small></small></button>
+    </div>
+    <p data-rating-hint role="status"></p>
+  </template>"""
 _NOTE_EDITOR = """<template id="understanding-note-editor">
     <form class="understanding-note">
       <label>理解メモ
@@ -1636,6 +1685,7 @@ def _page(
       <div class="progress-pair" id="study-progress" role="group" aria-label="この章の進捗" hidden>
         {_PROGRESS_ROWS}
       </div>
+      {_mastery_panel("study-mastery")}
       <details class="study-progress-summary">
         <summary>{_action_icon("chart")}<span class="personal-stats">成績・苦手な問題</span><span class="guest-guide">学習ガイド・小項目一覧</span></summary>
         <div id="study-metrics" class="study-metrics" aria-label="{metrics_label}"></div>
@@ -1672,18 +1722,8 @@ def _page(
         <span>キーワード検索</span>
         <input type="search" id="catalog-search" placeholder="{escape(placeholder)}" autocomplete="off">
       </label>
-      <label class="select-field">
-        <span>{'回答・復習' if worker else 'この端末の回答・復習'}</span>
-        <select id="review-filter">
-          <option value="all">すべて</option>
-          <option value="unanswered">未回答</option>
-          <option value="review">要復習（苦手を含む）</option>
-          <option value="priority">苦手（改善中を含む）</option>
-          <option value="improving">改善中</option>
-          <option value="recovered">克服</option>
-          <option value="history">回答履歴あり</option>
-        </select>
-      </label>
+      {_LEVEL_FILTER}
+      {_review_filter(worker)}
       <label class="select-field">
         <span>学習段階</span>
         <select id="coverage-filter">
@@ -1835,6 +1875,7 @@ def _page(
     <p>2択問題は台帳の内容から作成した自作です。原典の問題文・図版・PDFは掲載していません。</p>
     <p>{history_storage} / 学習段階の版：{escape(scheme)}</p>
   </footer>
+  {_RECALL_RATING}
   {_NOTE_EDITOR}
   <script type="application/json" id="catalog-stats">{stats}</script>
 </body>
@@ -1896,6 +1937,7 @@ def _chapter_home(
             <div class="chapter-progress" data-chapter-progress hidden>
               <p class="chapter-plan">今日の学習 <strong data-chapter-plan></strong></p>
               <div class="progress-pair">{_PROGRESS_ROWS}</div>
+              <p data-chapter-mastery></p>
               <p data-chapter-weakness></p>
             </div>
           </a>
@@ -1937,7 +1979,10 @@ def _chapter_home(
         <h2 id="overall-heading">全章の進捗</h2>
         {_favorite_link(link_base)}
       </div>
-      <div class="progress-pair card card--default">{_PROGRESS_ROWS}</div>
+      <div class="card card--default">
+        <div class="progress-pair">{_PROGRESS_ROWS}</div>
+        {_mastery_panel("overall-mastery", urljoin(link_base, "mastery/"))}
+      </div>
     </section>
     <h2 class="chapter-heading">チャプター</h2>
     <ul class="chapter-list" id="chapter-list" aria-label="構造のチャプター">
@@ -1951,11 +1996,12 @@ def _chapter_home(
 """
 
 
-def _favorites_page(
+def _collection_page(
     base_url: str,
     chapters: list[tuple[str, str, Catalog | ChapterCatalog, tuple[Principle, ...]]],
     *,
     worker: bool,
+    mastery: bool = False,
 ) -> str:
     # Only publish the question index here. The browser reuses the rendered
     # chapter cards for the signed-in user's selection.
@@ -1970,20 +2016,42 @@ def _favorites_page(
   <script defer src="{escape(_versioned_asset_url(base, "explanation-images.js"))}"></script>'''
     tabs = []
     items = {}
-    for chapter, title, _, questions in chapters:
+    metadata = {}
+    priorities = {}
+    for chapter, title, catalog, questions in chapters:
         items[chapter] = [item.id for item in questions]
+        if mastery:
+            ranks = load_priorities(chapter, questions, published_subset=True)
+            priorities.update(ranks)
+            for item in questions:
+                metadata[item.id] = {
+                    "revision": _question_revision(item, display_facets(catalog, item)),
+                    "rank": ranks[item.id].rank if ranks else None,
+                }
         label = "RC造" if chapter == "rc" else title
         tabs.append(
             f'<button type="button" data-favorite-chapter="{escape(chapter)}" data-label="{escape(label)}" aria-pressed="false">'
             f'{escape(label)} <span></span></button>'
         )
     index = json.dumps(items, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    heading = "習熟度別の問題" if mastery else "お気に入り"
+    filters = ""
+    if mastery:
+        data = json.dumps(metadata, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        filters = f"""
+    <script type="application/json" id="mastery-items">{data}</script>
+    <section class="controls" id="mastery-controls" aria-label="絞り込み" hidden>
+      {_LEVEL_FILTER}
+      {_review_filter(worker)}
+      {_priority_filter(priorities)}
+      <div class="filter-actions"><button type="button" class="reset-button" id="reset-filters">条件をリセット</button></div>
+    </section>"""
     return f"""<!doctype html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>お気に入り | 一級建築士</title>{_APP_HEAD if worker else ""}
+  <title>{heading} | 一級建築士</title>{_APP_HEAD if worker else ""}
   <meta name="robots" content="noindex">
   {_page_styles(base)}
   {_lesson_assets(base)}
@@ -1993,7 +2061,7 @@ def _favorites_page(
 </head>
 <body class="study-page favorites-page{' steel-cloud' if worker else ''}">
   <header class="site-header">
-    <h1>お気に入り<span id="favorite-count"></span></h1>
+    <h1>{heading}<span id="favorite-count"></span></h1>
     {_header_home_link(base)}
     {account}
     {_settings_button()}
@@ -2004,22 +2072,24 @@ def _favorites_page(
       <button type="button" data-favorite-chapter="" aria-pressed="true">すべて <span></span></button>
       {"".join(tabs)}
     </div>
+    {filters}
     <div class="study-notices">
       <p id="favorite-page-status" role="status"></p>
       <button type="button" id="favorite-retry" hidden>再読み込み</button>
       <p id="history-status" role="status"></p>
       <p id="favorite-status" role="status"></p>{sync_controls}
     </div>
-    <div id="favorite-actions" class="list-heading" hidden><span>登録が新しい順</span>{_BULK_ANSWER_BUTTON}</div>
+    <div id="favorite-actions" class="list-heading" hidden><span>{"チャプター順" if mastery else "登録が新しい順"}</span>{_BULK_ANSWER_BUTTON}</div>
     <div id="catalog" class="catalog study-card-list" data-catalog-root hidden></div>
     <section class="empty-state" id="empty-state" hidden>
-      <div class="round-icon">{_action_icon("star")}</div>
-      <h2 id="empty-favorites-title">お気に入りはまだありません。</h2>
-      <p>問題の☆を押すと、ここに追加されます。</p>
+      <div class="round-icon">{_action_icon("chart" if mastery else "star")}</div>
+      <h2 id="empty-favorites-title">{"該当する問題はありません。" if mastery else "お気に入りはまだありません。"}</h2>
+      <p>{"習熟度や絞り込み条件を変更してください。" if mastery else "問題の☆を押すと、ここに追加されます。"}</p>
       <a href="{escape(base)}">チャプターを選ぶ</a>
     </section>
-    <noscript>お気に入りの表示にはJavaScriptが必要です。</noscript>
+    <noscript>{heading}の表示にはJavaScriptが必要です。</noscript>
   </main>
+  {_RECALL_RATING}
   {_NOTE_EDITOR}
   <script type="application/json" id="favorite-items">{index}</script>
 </body>
@@ -2069,7 +2139,8 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
         )}
         for chapter in chapters:
             chapter_pages[f"chapters/{chapter.id}/index.html"] = _page(base_url, chapter, worker=worker)
-        chapter_pages["favorites/index.html"] = _favorites_page(base_url, index_chapters, worker=worker)
+        chapter_pages["favorites/index.html"] = _collection_page(base_url, index_chapters, worker=worker)
+        chapter_pages["mastery/index.html"] = _collection_page(base_url, index_chapters, worker=worker, mastery=True)
         for name, html in chapter_pages.items():
             page_path = temp / name
             page_path.parent.mkdir(parents=True)

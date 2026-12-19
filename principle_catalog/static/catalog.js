@@ -11,6 +11,7 @@
   const coverage = document.querySelector("#coverage-filter");
   const priority = document.querySelector("#priority-filter");
   const reviewFilter = document.querySelector("#review-filter");
+  const levelFilter = document.getElementById("mastery-filter");
   const favoritePage = document.getElementById("favorite-chapters");
   const favoriteCount = document.getElementById("favorite-count");
   const favoriteStatus = document.querySelector("#favorite-status");
@@ -111,6 +112,93 @@
   const eventTime = (event) =>
     `${new Date(Date.parse(event.at) - event.offsetMinutes * 60000).toISOString().slice(0, 16).replace("T", " ")}（${cloud && event.offsetMinutes === cloud.offset ? "日本時間" : "回答時の現地日時"}）`;
   const answerLabel = (event) => event.correct === null ? "分からない" : event.correct ? "正解" : "不正解";
+  function renderResult(result, summary, answer) {
+    const { level, previousLevel, latestIndependent } = summary;
+    const changed = answer && answer.id === latestIndependent?.id && previousLevel !== level;
+    const grade = answer ? answerLabel(answer) + (answer.id === latestIndependent?.id ? "" : " · 同日の練習") + " " : "";
+    const label = (changed ? `Lv.${previousLevel} → ` : "") + `Lv.${level} ${historyAPI.masteryNames[level]}`;
+    if (result.textContent === grade + label) return;
+    const badge = document.createElement("span");
+    badge.className = "mastery-badge";
+    badge.dataset.level = String(level);
+    badge.textContent = label;
+    result.dataset.grade = !answer ? "" : answer.correct === null ? "unknown" : answer.correct ? "correct" : "incorrect";
+    result.replaceChildren(...(grade ? [grade, badge] : [badge]));
+  }
+  const ratingTemplate = document.getElementById("recall-rating-controls");
+  const ratingLabel = (rating) => ratingTemplate?.content.querySelector(`[data-rating="${rating}"] span:not(.rating-short)`)?.textContent;
+  const stabilityLabel = ({ stability }) => stability < 1 ? "1日未満" : `約${Math.round(stability)}日`;
+
+  function renderRetention(card, summary, today) {
+    const row = card.querySelector("[data-retention]");
+    if (!row) return;
+    const { memory, previousMemory, nextReviewDay, latest, latestIndependent } = summary;
+    if (!memory && row.hidden) return;
+    row.hidden = !memory;
+    const time = row.querySelector("time");
+    if (!memory) {
+      row.querySelector("[data-before]").textContent = "";
+      row.querySelector("[data-after]").textContent = "";
+      time.textContent = "";
+      time.removeAttribute("datetime");
+      return;
+    }
+    const compare = previousMemory && latest === latestIndependent && memory.day === today;
+    row.querySelector("[data-before]").textContent = compare ? stabilityLabel(previousMemory) + " → " : "";
+    row.querySelector("[data-after]").textContent = stabilityLabel(memory);
+    const [year, month, day] = nextReviewDay.split("-");
+    const date = `${year === today.slice(0, 4) ? "" : year + "/"}${Number(month)}/${Number(day)}`;
+    time.dateTime = nextReviewDay;
+    time.textContent = nextReviewDay === today ? "今日復習" :
+      nextReviewDay < today ? `復習日 ${date}` : `次回 ${date}`;
+  }
+
+  function renderRating(card, summary, attempt) {
+    const slot = card.querySelector("[data-recall-rating]");
+    if (!slot || !ratingTemplate) return;
+    const target = summary.rateableAnswer;
+    slot.hidden = !target || !canRecord(card) || Boolean(attempt && attempt.answer?.id !== target.id);
+    if (slot.hidden) {
+      if (slot.firstElementChild) {
+        slot.replaceChildren();
+        delete slot.dataset.answerId;
+      }
+      return;
+    }
+    if (!slot.firstElementChild) {
+      slot.append(ratingTemplate.content.cloneNode(true));
+      for (const button of slot.querySelectorAll("[data-rating]")) {
+        button.addEventListener("click", () => {
+          if (slot.hidden || !canRecord(card)) return;
+          try {
+            historyStore.rate({ ...metadata(card), answerId: slot.dataset.answerId, rating: Number(button.dataset.rating) });
+            // Updating the assessment never completes another question or changes the active set.
+            if (refreshHistory()) reportHistory("");
+          } catch (error) {
+            const hint = slot.querySelector("[data-rating-hint]");
+            hint.dataset.error = "true";
+            hint.textContent = "手応えを保存できませんでした。" + error.message;
+            reportHistory(hint.textContent, true);
+          }
+        });
+      }
+    }
+    slot.dataset.answerId = target.id;
+    const edit = summary.ratingByAnswer.get(target.id);
+    const selected = edit?.rating ?? historyAPI.GOOD;
+    const intervals = historyAPI.ratingIntervals(summary);
+    for (const button of slot.querySelectorAll("[data-rating]")) {
+      const value = Number(button.dataset.rating);
+      const days = intervals[value - 1];
+      button.setAttribute("aria-pressed", String(selected === value));
+      button.querySelector("small").textContent = days === 1 ? "明日" : `${days}日後`;
+    }
+    const hint = slot.querySelector("[data-rating-hint]");
+    hint.dataset.error = "false";
+    hint.textContent = !edit || selected === 1
+      ? slot.querySelector('[aria-pressed="true"]').title
+      : `「${ratingLabel(selected)}」で記録しました。`;
+  }
 
   const renderChoiceFeedback = (card, selected) => {
     const skipped = Boolean(selected) && selected === historyAPI?.UNKNOWN_CHOICE;
@@ -131,27 +219,21 @@
   const renderHistory = (card, events) => {
     const { itemId, revision } = metadata(card);
     if (!itemId || !revision) return;
-    const summary = historyAPI.summarize(events, itemId, revision);
+    const today = studyDay();
+    const summary = historyAPI.summarize(events, itemId, revision, today);
     summaries.set(card, summary);
     const result = card.querySelector("[data-answer-result]");
     const details = card.querySelector("[data-answer-status-details]");
     const attempt = attempts.get(card);
     const answer = attempt?.answer;
     renderChoiceFeedback(card, attempt?.choice);
+    renderRetention(card, summary, today);
+    renderRating(card, summary, attempt);
     const retry = card.querySelector("[data-answer-retry]");
     if (retry) retry.hidden = !attempt?.answered;
     if (result || details) {
       const state = summary.statusLabel;
-      if (result) {
-        const labels = answer
-          ? [answerLabel(answer),
-            ...(!answer.independent ? ["同日の練習"] : []),
-            ...(summary.review || summary.recovered || summary.awaitingFirst ? [state] : [])]
-          : summary.latest?.correct === null ? ["分からない", ...(summary.review ? [state] : [])] : [state];
-        result.textContent = labels.join(" · ");
-        result.dataset.grade = !answer ? "" : answer.correct === null ? "unknown" : answer.correct ? "correct" : "incorrect";
-        result.dataset.reviewState = summary.priority ? "priority" : summary.review ? "review" : "none";
-      }
+      if (result) renderResult(result, summary, answer);
       const latest = summary.latest;
       const latestText = latest
         ? ` 最終回答：${eventTime(latest)}・${answerLabel(latest)}（${latest.independent ? "独力" : "同日の練習"}）。`
@@ -165,11 +247,14 @@
       const nextReview = summary.nextReviewDay
         ? ` 次回の復習：${summary.nextReviewDay}。`
         : "";
+      const retention = summary.memory
+        ? ` 定着の目安は${stabilityLabel(summary.memory)}（思い出せる確率が90%になるまでの推定期間）。` : "";
       const oldText = summary.oldAnswers.length
         ? ` 旧版の回答${summary.oldAnswers.length}件は今回の判定に含めません。`
         : "";
-      const breakdown = !summary.latestIndependent ? "" : `独力で正解 ${summary.correct}回・誤答 ${summary.wrong}回・分からない ${summary.unknown}回。`;
-      if (details) details.textContent = `${outcome}${state}。${breakdown}独力の連続誤答：${summary.wrongStreak}回。${summary.review ? `要復習を外すまで独力正解：${summary.recoveryDays}/2回。` : ""}${nextReview}${latestText}${oldText}`;
+      const guesses = summary.guesses ? `（うち勘で正解 ${summary.guesses}回）` : "";
+      const breakdown = !summary.latestIndependent ? "" : `独力で正解 ${summary.correct}回${guesses}・誤答 ${summary.wrong}回・分からない ${summary.unknown}回。`;
+      if (details) details.textContent = `${outcome}${state}。${breakdown}独力の連続誤答：${summary.wrongStreak}回。${summary.review ? `要復習を外すまで独力正解：${summary.recoveryDays}/2回。` : ""}${retention}${nextReview}${latestText}${oldText}`;
     }
     const list = card.querySelector("[data-answer-history-list]");
     if (list) {
@@ -178,7 +263,9 @@
         const row = document.createElement("li");
         const version = event.revision === revision ? "現在版" : "旧版・集計対象外";
         const outcome = event.correct === null ? answerLabel(event) : `${event.choice} → ${answerLabel(event)}`;
-        row.textContent = `${eventTime(event)}｜${outcome}（当時の正解：${event.correctChoice}）｜${event.independent ? "独力" : "同日の練習"}｜${version}`;
+        const edit = summary.ratingByAnswer.get(event.id);
+        const assessment = edit ? `｜手応え：${ratingLabel(edit.rating)}` : "";
+        row.textContent = `${eventTime(event)}｜${outcome}（当時の正解：${event.correctChoice}）｜${event.independent ? "独力" : "同日の練習"}${assessment}｜${version}`;
         return row;
       });
       if (!rows.length || entries.length > 100) {
@@ -201,9 +288,9 @@
   const refreshHistory = () => {
     if (!historyStore) return false;
     try {
-      const events = historyStore.read();
+      const events = historyAPI.groupByItem(historyStore.read());
       resetStaleAttempts();
-      for (const card of cards) renderHistory(card, events);
+      for (const card of cards) renderHistory(card, events.get(card.dataset.studyId) ?? []);
       publish("architect:history", null);
       return true;
     } catch (error) { reportHistory(error.message, true); return false; }
@@ -654,8 +741,44 @@
   });
 
   const filterSelects = { coverage, priority, progress, source: sourceKind, review: reviewFilter };
+  const selectedLevels = new Set();
+  const levelButtons = [];
+  function setLevels(value = "") {
+    const incoming = value.split(",");
+    selectedLevels.clear();
+    for (const button of levelButtons) {
+      const level = button.dataset.level;
+      const active = incoming.includes(level);
+      if (active) selectedLevels.add(level);
+      button.setAttribute("aria-pressed", String(active));
+    }
+  }
+  if (levelFilter && historyAPI) {
+    levelFilter.hidden = false;
+    for (const [level, name] of historyAPI.masteryNames.entries()) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.level = String(level);
+      const number = document.createElement("strong");
+      number.textContent = `Lv.${level}`;
+      button.append(number, name);
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => {
+        const key = button.dataset.level;
+        if (!selectedLevels.delete(key)) selectedLevels.add(key);
+        button.setAttribute("aria-pressed", String(selectedLevels.has(key)));
+        changeFilters("filter");
+      });
+      levelButtons.push(button);
+      levelFilter.append(button);
+    }
+  }
+  const matchesStudyFilters = (summary, rank) =>
+    (!selectedLevels.size || (summary && selectedLevels.has(String(summary.level)))) &&
+    (!priority || priority.value === "all" || (rank && priority.value.includes(rank))) &&
+    (!reviewFilter || reviewFilter.value === "all" || (summary && historyAPI.matchesFilter(summary, reviewFilter.value)));
   const readFilters = () => {
-    const filters = { q: search.value, type: activeType };
+    const filters = { q: search?.value, type: activeType, levels: [...selectedLevels].sort().join(",") };
     for (const [key, select] of Object.entries(filterSelects)) filters[key] = select?.value;
     return Object.fromEntries(Object.entries(filters).filter(([key, value]) => value && (key === "q" || value !== "all")));
   };
@@ -668,7 +791,8 @@
     }
   };
   const restoreFilters = (filters = {}) => {
-    search.value = filters.q ?? "";
+    if (search) search.value = filters.q ?? "";
+    setLevels(filters.levels);
     for (const [key, select] of Object.entries(filterSelects)) {
       if (!select) continue;
       const value = filters[key] || "all";
@@ -686,7 +810,6 @@
     const activeProgress = progress.value;
     const activeSourceKind = sourceKind.value;
     const activeCoverage = coverage.value;
-    const activePriority = priority?.value ?? "all";
     let count = 0;
 
     for (const card of cards) {
@@ -708,9 +831,7 @@
         matchesProgress &&
         matchesSourceKind &&
         matchesCoverage &&
-        (activePriority === "all" || activePriority.includes(card.dataset.learningPriority)) &&
-        (!reviewFilter || reviewFilter.value === "all" ||
-          (summaries.has(card) && historyAPI.matchesFilter(summaries.get(card), reviewFilter.value)));
+        matchesStudyFilters(summaries.get(card), card.dataset.learningPriority);
       card.hidden = !visible;
       count += visible ? 1 : 0;
     }
@@ -791,6 +912,7 @@
       attempts.clear();
       viewedDays.clear();
       if (reviewFilter) reviewFilter.value = "all";
+      setLevels();
       closeAnswers();
       for (const card of cards) {
         const panel = card.querySelector("[data-answer-history]");
@@ -884,11 +1006,11 @@
   reset?.addEventListener("click", () => {
     restoreFilters();
     changeFilters("reset");
-    search.focus();
+    search?.focus();
   });
 
   globalThis.ArchitectCatalog = {
-    cards, root, closeAnswers, refreshHistory, applyFilters, setVisibleAnswers, readFilters, restoreFilters,
+    cards, root, closeAnswers, refreshHistory, applyFilters, setVisibleAnswers, readFilters, restoreFilters, matchesStudyFilters,
     addCards(fragment) {
       registerCards(fragment);
       publish("architect:cards", fragment);

@@ -57,7 +57,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     assert {file.relative_to(worker).as_posix() for file in worker.rglob("*") if file.is_file()} == {
         "index.html", "404.html", "research/index.html", ".assetsignore",
         "chapters/steel/index.html", "chapters/rc/index.html",
-        "favorites/index.html", "assets/favorites.js", "assets/favorite-page.js",
+        "favorites/index.html", "mastery/index.html", "assets/favorites.js", "assets/favorite-page.js",
         "assets/chapter-legacy.js", "assets/chapter-home.js", "assets/review-items.json",
         ".principle-catalog-output", "assets/answer-history.js", "assets/catalog.js",
         "assets/study-session.js", "assets/study-navigation.js", "assets/study-ui.js",
@@ -186,6 +186,13 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
     chapter = (output / "chapters/example/index.html").read_text()
     favorites = (output / "favorites/index.html").read_text()
     assert 'data-favorite-chapter="example"' in favorites
+    mastery = (output / "mastery/index.html").read_text()
+    assert 'data-favorite-chapter="example"' in mastery
+    assert 'id="mastery-filter"' in mastery and 'id="study-mastery"' in chapter
+    assert 'id="overall-mastery"' in top and 'id="mastery-list-link"' in top
+    metadata = json.loads(re.search(r'id="mastery-items">(.+?)</script>', mastery).group(1))
+    item_id, revision = re.search(r'data-study-id="([^"]+)"\s+data-question-revision="([^"]+)"', chapter).groups()
+    assert metadata[item_id]["revision"] == revision
     assert '"example":["structure.example.beam-flexure-shear"]' in favorites
     assert 'href="/favorites/?chapter=example"' in chapter
     assert 'href="/chapters/example/"' in top

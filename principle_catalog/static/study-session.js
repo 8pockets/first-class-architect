@@ -69,19 +69,10 @@
     });
   }
 
-  function indexedEvents(events) {
-    const result = new Map();
-    for (const event of historyApi().mergeEvents(events)) {
-      if (!result.has(event.itemId)) result.set(event.itemId, []);
-      result.get(event.itemId).push(event);
-    }
-    return result;
-  }
-
   function itemStatus(item, events, day) {
     const related = events.get(item.itemId) ?? [];
     const summary = historyApi().summarize(related, item.itemId, item.revision, day);
-    const exposedToday = related.some((event) => event.revision === item.revision && event.day === day);
+    const exposedToday = related.some((event) => event.type !== "rating" && event.revision === item.revision && event.day === day);
     const completedToday = summary.answers.some((answer) => answer.day === day);
     // An answer reschedules its card. Rebuild the earlier deadline to distinguish
     // today's reviews from early practice, including after a reload or sync.
@@ -101,7 +92,8 @@
 
   function analyze(items, events, day) {
     checkDay(day);
-    const history = indexedEvents(events);
+    const api = historyApi();
+    const history = api.groupByItem(api.mergeEvents(events));
     return catalogItems(items).map((item) => ({ item, status: itemStatus(item, history, day) }));
   }
 
@@ -290,9 +282,11 @@
     const entries = analyze(items, events, day);
     const emptyCounts = () => ({ total: 0, unanswered: 0, importantTotal: 0, importantStarted: 0, review: 0, priority: 0,
       tried: 0, improving: 0, recovered: 0, todayAnswered: 0, todayReview: 0 });
-    const result = { ...emptyCounts(), byTier: { 1: emptyCounts(), 2: emptyCounts(), 3: emptyCounts() },
+    const result = { ...emptyCounts(), levels: historyApi().masteryNames.map(() => 0),
+      byTier: { 1: emptyCounts(), 2: emptyCounts(), 3: emptyCounts() },
       bySection: Object.create(null) };
     for (const { item, status } of entries) {
+      result.levels[status.level]++;
       const important = item.learningPriority === "S" || item.learningPriority === "A";
       if (!result.bySection[item.section]) result.bySection[item.section] = { ...emptyCounts(), group: item.group };
       for (const counts of [result, result.byTier[item.tier], result.bySection[item.section]]) {
@@ -329,6 +323,45 @@
     update(container.querySelector("[data-important]"), counts.importantStarted, counts.importantTotal);
   }
 
+  function masteryCaption(counts) {
+    const { average } = historyApi().masteryStats(counts);
+    return average === null ? "平均習熟度 —" : `平均習熟度 Lv.${average.toFixed(1)}`;
+  }
+
+  function renderMastery(panel, counts, linkLevel) {
+    if (!panel) return;
+    panel.hidden = !counts;
+    const list = panel.querySelector("[data-level-bars]");
+    const title = panel.querySelector("strong");
+    const coverage = panel.querySelector("[data-measured]");
+    if (!counts) {
+      panel.open = false;
+      list.replaceChildren();
+      title.textContent = coverage.textContent = "";
+      return;
+    }
+    const { measured, total } = historyApi().masteryStats(counts);
+    title.textContent = masteryCaption(counts);
+    coverage.textContent = `判定済み ${measured} / ${total}問`;
+    const rows = counts.map((count, level) => {
+      const row = document.createElement(count ? "a" : "span");
+      row.className = "mastery-row";
+      row.dataset.level = level;
+      const label = document.createElement("span");
+      label.textContent = `Lv.${level} ${historyApi().masteryNames[level]}`;
+      const bar = document.createElement("progress");
+      bar.setAttribute("aria-hidden", "true");
+      bar.max = total || 1;
+      bar.value = count;
+      const amount = document.createElement("strong");
+      amount.textContent = `${count}問`;
+      row.append(label, bar, amount);
+      if (count) linkLevel(row, level);
+      return row;
+    });
+    list.replaceChildren(...rows.reverse());
+  }
+
   function createStore({ storage, chapter = "steel" }) {
     const key = sessionKey(chapter);
     function read() {
@@ -355,7 +388,7 @@
 
   const api = Object.freeze({ STORAGE_KEY, MAX_ITEMS, newQuestionOrder, selectItems, createSession, validateSession,
     sessionIdentity, sessionKey, sessionChapter, validateChapterSession, setIndex, markDone, reconcileSession,
-    analyze, summarizeProgress, renderProgress, createStore });
+    analyze, summarizeProgress, renderProgress, renderMastery, masteryCaption, createStore });
   scope.ArchitectStudySession = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(globalThis);
