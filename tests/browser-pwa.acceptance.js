@@ -18,20 +18,21 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     runtime = startMockSite(google, { https: true });
     base = (await runtime.ready).origin;
     loginScript = mockLoginScript(await google.sign());
-    browser = await engine.launch();
+    // Headless Chromium normally hides the scrollbar even on desktop.
+    browser = await engine.launch({ ignoreDefaultArgs: ["--hide-scrollbars"] });
   });
   after(async () => {
     await browser?.close();
     await runtime?.dispose();
   });
 
-  async function open(t) {
+  async function open(t, { isMobile = true } = {}) {
     // A fresh browser context still shares the mock account. Keep only the
     // journal header so one test's favorites and views cannot affect another.
     google.steel.splice(1);
     const context = await browser.newContext({
       baseURL: base, ignoreHTTPSErrors: true, viewport: phone,
-      hasTouch: true, isMobile: true, timezoneId: "Asia/Tokyo",
+      hasTouch: isMobile, isMobile, timezoneId: "Asia/Tokyo",
     });
     context.setDefaultTimeout(12000);
     const blocked = new Set();
@@ -135,6 +136,30 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await page.locator("#overall-progress").waitFor();
     assert.ok(await login.isHidden());
     assert.equal(await page.locator("[data-chapter-progress]:visible").count(), 2);
+  });
+
+  it("keeps the header aligned when a long chapter introduces a scrollbar", async t => {
+    const { page, login, synced } = await open(t, { isMobile: false });
+    await page.goto("/");
+    await login.click();
+    await synced();
+    const positions = () => page.locator(".site-header").evaluate(header => ({
+      title: header.querySelector("h1").getBoundingClientRect().left,
+      settings: header.querySelector(".appearance-button").getBoundingClientRect().left,
+    }));
+    for (const viewport of [phone, { width: 1680, height: 969 }]) {
+      await page.setViewportSize(viewport);
+      const session = await hold(page, "**" + state);
+      await page.goto("/chapters/steel/");
+      await session.started;
+      await page.locator(".study-loading").waitFor();
+      const before = await positions();
+      session.release();
+      await synced();
+      await page.locator(".principle-card").first().waitFor();
+      assert.ok(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight));
+      assert.deepEqual(await positions(), before, `Header moved at ${viewport.width}px`);
+    }
   });
 
   it("keeps the draft in place when another tab adds a newer favorite", async t => {

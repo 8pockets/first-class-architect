@@ -162,6 +162,8 @@ main > *, .catalog, .study-card-list, .card-grid, .principle-card { min-width: 0
    on the initial session and route, so never paint a provisional guest page. */
 .study-loading, .loading-retry { display: none; }
 @media screen {
+  /* Keep the same content width when the placeholder gives way to a long page. */
+  html { scrollbar-gutter: stable; }
   [data-study-loading] :is(.site-header > :not(h1, .appearance-button), main, .site-footer, .skip-link, #favorite-count),
   [data-study-loading="session"] .site-header .appearance-button {
     display: none !important;
