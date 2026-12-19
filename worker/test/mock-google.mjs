@@ -17,13 +17,14 @@ const keys = Promise.all([
 
 export async function googleMock({ rows = catalogRows(), sheetStatuses = [], failedJwks = false,
   learning = learningRows(), steel = [[...STEEL_HEADERS.SteelJournal]], appendOutcomes = [], beforeAppend,
-  imageRows = {}, sharedSpreadsheet = false, japaneseTabs = [], journalStatuses = [] } = {}) {
+  imageRows = {}, sharedSpreadsheet = false, japaneseTabs = [], journalStatuses = [], reportStatuses = [] } = {}) {
   if (sharedSpreadsheet) learning = { ...learning, Meta: rows.Meta };
   const [googleKey, serviceKey] = await keys;
   const jwk = { ...await exportJWK(googleKey.publicKey), alg: "RS256", kid: keyId, use: "sig" };
   const counters = { jwks: 0, token: 0, sheets: 0 };
   const writes = [];
   const reports = new Map();
+  const reportBatches = [];
   const scopes = new Map();
   const readScope = "https://www.googleapis.com/auth/spreadsheets.readonly";
   const writeScope = "https://www.googleapis.com/auth/spreadsheets";
@@ -79,8 +80,11 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
     if (request.method === "GET" && url.origin === "https://sheets.googleapis.com"
         && [catalogUrl, learningUrl].includes(url.pathname)) {
       assert.equal(scopes.get(request.headers.get("Authorization")), readScope);
-      if (url.searchParams.get("fields") === "sheets(properties(sheetId,title,gridProperties(rowCount,columnCount)))") {
-        const sheets = [...reports.values()].map(({ properties }) => ({ properties }));
+      const fields = url.searchParams.get("fields");
+      if (fields === "sheets(properties(sheetId,title,gridProperties(rowCount,columnCount)))" ||
+          fields === "sheets(properties(sheetId,title,gridProperties(rowCount,columnCount)),developerMetadata(metadataKey,metadataId,metadataValue))") {
+        const sheets = [...reports.values()].map(({ properties, developerMetadata }) =>
+          ({ properties, ...(fields.includes("developerMetadata") ? { developerMetadata } : {}) }));
         if (url.pathname === learningUrl) sheets.push({ properties: {
           sheetId: 1, title: title("SteelJournal"), gridProperties: { rowCount: steel.length, columnCount: 26 },
         } });
@@ -97,6 +101,8 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
         && url.pathname === learningUrl + ":batchUpdate") {
       assert.equal(scopes.get(request.headers.get("Authorization")), writeScope);
       const batch = await request.json();
+      const status = reportStatuses.shift() ?? 200;
+      if (status !== 200) return new Response("report write failed", { status });
       const next = structuredClone(reports);
       for (const entry of batch.requests) {
         if (entry.addSheet) {
@@ -105,6 +111,20 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
             return unavailableRange();
           }
           next.set(properties.sheetId, { properties, rows: [] });
+        } else if (entry.createDeveloperMetadata) {
+          const { developerMetadata: tag } = entry.createDeveloperMetadata;
+          const tab = next.get(tag.location.sheetId);
+          if (tab.developerMetadata?.length) return unavailableRange();
+          assert.equal(tag.metadataId, tag.location.sheetId);
+          assert.match(tag.metadataValue, /^[a-f0-9]{64}$/);
+          tab.developerMetadata = [tag];
+        } else if (entry.updateDeveloperMetadata) {
+          const { dataFilters, developerMetadata, fields } = entry.updateDeveloperMetadata;
+          const { metadataId, metadataKey } = dataFilters[0].developerMetadataLookup;
+          assert.equal(fields, "metadataValue");
+          const [tag] = next.get(metadataId).developerMetadata;
+          assert.equal(metadataKey, tag.metadataKey);
+          tag.metadataValue = developerMetadata.metadataValue;
         } else if (entry.appendDimension) {
           const { sheetId, dimension, length } = entry.appendDimension;
           next.get(sheetId).properties.gridProperties[dimension === "ROWS" ? "rowCount" : "columnCount"] += length;
@@ -131,6 +151,7 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
         } else assert.ok(entry.repeatCell || entry.autoResizeDimensions);
       }
       for (const [id, tab] of next) reports.set(id, tab);
+      reportBatches.push(batch.requests.filter(r => r.updateCells).map(r => r.updateCells.range.sheetId));
       return Response.json({ replies: batch.requests.map(() => ({})) });
     }
     const ranges = url.searchParams.getAll("ranges");
@@ -205,5 +226,5 @@ export async function googleMock({ rows = catalogRows(), sheetStatuses = [], fai
     assert.fail(`Unexpected outbound request: ${request.method} ${url.origin}${url.pathname}`);
   }
 
-  return { env, sign, counters, writes, learning, steel, reports, upstream, fetch: (input, init) => upstream(new Request(input, init)) };
+  return { env, sign, counters, writes, learning, steel, reports, reportBatches, upstream, fetch: (input, init) => upstream(new Request(input, init)) };
 }

@@ -10,8 +10,10 @@ const TAB_NAMES = Object.keys(CATALOG_HEADERS) as (keyof CatalogRows)[];
 const MAX_SHEET_BYTES = 8 * 1024 * 1024;
 const JOURNAL_PAGE_ROWS = 2000;
 type SheetCell = string | number | boolean;
+const REPORT_KEY = "architect-study.report.v1";
 export type Report = {
-  id: number; title: string; rows: SheetCell[][];
+  id: number; title: string; version: string; rows: SheetCell[][];
+  detailHeader?: number;
   columnWidths?: number[];
   linkColumn?: number;
 };
@@ -154,12 +156,21 @@ export function createSheetsClient(fetcher: typeof fetch) {
     }
   }
 
-  async function sheetProperties(accountJson: string, spreadsheet: string) {
+  async function sheetProperties(accountJson: string, spreadsheet: string, versions?: Map<number, string>) {
     const url = new URL(spreadsheet);
-    url.searchParams.set("fields", "sheets(properties(sheetId,title,gridProperties(rowCount,columnCount)))");
+    const metadata = versions ? ",developerMetadata(metadataKey,metadataId,metadataValue)" : "";
+    url.searchParams.set("fields", `sheets(properties(sheetId,title,gridProperties(rowCount,columnCount))${metadata})`);
     const { sheets } = await call(accountJson, url, {}, READ_SCOPE, 64 * 1024);
     if (!Array.isArray(sheets)) throw new SheetsError(502);
-    return sheets.map(sheet => object(object(sheet).properties));
+    return sheets.map(sheet => {
+      const { properties, developerMetadata } = object(sheet);
+      const tab = object(properties);
+      if (versions && Array.isArray(developerMetadata)) {
+        const tag = developerMetadata.find(m => m.metadataKey === REPORT_KEY && m.metadataId === tab.sheetId);
+        if (typeof tag?.metadataValue === "string") versions.set(tag.metadataId, tag.metadataValue);
+      }
+      return tab;
+    });
   }
 
   async function readRanges(accountJson: string, spreadsheet: string, ranges: string[], render = "UNFORMATTED_VALUE") {
@@ -214,11 +225,15 @@ export function createSheetsClient(fetcher: typeof fetch) {
     },
     // Only update dedicated tabs with matching reserved IDs and titles. A name
     // collision with a user's own tab must never overwrite their data.
-    async replaceReports(accountJson: string, sheetId: string, reports: Report[]) {
+    async replaceReports(accountJson: string, sheetId: string,
+      build: (current: ReadonlyMap<number, string>) => Promise<Report[]>) {
       const spreadsheet = `${SHEETS_URL}/${encodeURIComponent(sheetId)}`;
-      const tabs = await sheetProperties(accountJson, spreadsheet);
+      const versions = new Map<number, string>();
+      const tabs = await sheetProperties(accountJson, spreadsheet, versions);
+      const reports = await build(versions);
+      if (!reports.length) return false;
       const requests: unknown[] = [];
-      for (const { id, title, rows, columnWidths, linkColumn } of reports) {
+      for (const { id, title, rows, columnWidths, linkColumn, detailHeader, version } of reports) {
         const existing = tabs.find(tab => tab.sheetId === id || tab.title === title);
         if (existing && (existing.title !== title || existing.sheetId !== id)) throw new SheetsError(502);
         if (!existing) {
@@ -241,6 +256,26 @@ export function createSheetsClient(fetcher: typeof fetch) {
             ...(i > 0 && j === linkColumn ? { userEnteredFormat: { textFormat: { link: { uri: cell } } } } : {}),
           })) })),
         } });
+        if (detailHeader !== undefined) {
+          requests.push({ repeatCell: {
+            range: { sheetId: id, startRowIndex: 1, endRowIndex: detailHeader + 1, endColumnIndex: rows[0].length },
+            cell: { userEnteredFormat: { textFormat: { bold: true },
+              backgroundColorStyle: { rgbColor: { red: 0.94, green: 0.97, blue: 0.99 } } } },
+            fields: "userEnteredFormat(textFormat.bold,backgroundColorStyle)",
+          } }, { repeatCell: {
+            range: { sheetId: id, startRowIndex: detailHeader, endRowIndex: detailHeader + 1, endColumnIndex: rows[0].length },
+            cell: { userEnteredFormat: { backgroundColorStyle: { rgbColor: { red: 0.85, green: 0.91, blue: 0.95 } } } },
+            fields: "userEnteredFormat.backgroundColorStyle",
+          } });
+        }
+        // Publish the fingerprint atomically with its rows. A failed batch leaves
+        // the old marker in place, so even an unrelated sync retries the report.
+        requests.push(versions.has(id) ? { updateDeveloperMetadata: {
+          dataFilters: [{ developerMetadataLookup: { metadataId: id, metadataKey: REPORT_KEY } }],
+          developerMetadata: { metadataValue: version }, fields: "metadataValue",
+        } } : { createDeveloperMetadata: { developerMetadata: {
+          metadataKey: REPORT_KEY, metadataId: id, metadataValue: version, visibility: "DOCUMENT", location: { sheetId: id },
+        } } });
         if (!existing) {
           requests.push({ repeatCell: { range: { sheetId: id, endRowIndex: 1 },
             cell: { userEnteredFormat: { textFormat: { bold: true }, backgroundColor: { red: 0.85, green: 0.91, blue: 0.95 } } },
@@ -266,6 +301,7 @@ export function createSheetsClient(fetcher: typeof fetch) {
       await call(accountJson, new URL(spreadsheet + ":batchUpdate"), {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ requests }),
       }, WRITE_SCOPE, 64 * 1024);
+      return true;
     },
     async write(accountJson: string, sheetId: string, tab: string, cells: string, rows: SheetCell[][], method: "append" | "update") {
       const spreadsheet = `${SHEETS_URL}/${encodeURIComponent(sheetId)}`;
