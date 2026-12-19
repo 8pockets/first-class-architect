@@ -9,26 +9,60 @@ type Question = {
 type Operation = { id: string; key: string; value: string | null; at: string; parents: string[] };
 const inJapan = (date: Date) => new Date(date.getTime() + 9 * 3600000).toISOString().slice(0, 19).replace("T", " ");
 type Counts = { chapter: string; section: string; tried: number; weak: number; improving: number; recovered: number };
+const PERFORMANCE = 152400001, GROUPS = 152400002, PLAN = 152400003, FAVORITES = 152400004;
 
-export function reviewReports(questions: Question[], operations: Operation[], now: Date, origin: string): Report[] {
+async function fingerprint(source: unknown) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(source)));
+  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+}
+
+// A late offline view can turn an independent answer into practice. Match
+// answer-history.js: views precede answers when the timestamps are equal.
+type HistoryEvent = { id: string; itemId: string; revision: string; day: string; type: string; at: string; independent?: boolean };
+function answerInputs(events: HistoryEvent[]) {
+  const first = new Map<string, HistoryEvent>();
+  const key = (e: HistoryEvent) => [e.itemId, e.revision, e.day].join("|");
+  for (const e of events) {
+    const prior = first.get(key(e));
+    if (!prior || e.at < prior.at || (e.at === prior.at && e.type === "view")) first.set(key(e), e);
+  }
+  return events.filter(e => e.type === "answer").map(e => [e.id, e.independent && first.get(key(e))?.type === "view"]);
+}
+
+export async function reviewReports(questions: Question[], operations: Operation[], now: Date, origin: string,
+  current: ReadonlyMap<number, string> = new Map()): Promise<Report[]> {
   if (!Array.isArray(questions) || !questions.length) throw new Error("Missing question metadata");
+  const catalog = await fingerprint([origin, questions]);
+  const events = operations.filter(op => recordKind(op.key) === "history").map(op => JSON.parse(op.value!));
+  const { favoriteDates } = projectJournal(operations.filter(op => recordKind(op.key) === "favorite"));
+  const notes = operations.filter(op => op.key.startsWith(NOTE) && favoriteDates.has(op.key.slice(NOTE.length)));
+  const study = await fingerprint([catalog, jstDay(now), answerInputs(events)]);
+  const stars = await fingerprint([catalog, [...favoriteDates], notes.map(note => note.id)]);
+  const reports: Report[] = [];
+  if ([PERFORMANCE, GROUPS, PLAN].some(id => current.get(id) !== study)) {
+    reports.push(...studyReports(questions, events, now, origin, study).filter(r => current.get(r.id) !== study));
+  }
+  if (current.get(FAVORITES) !== stars) reports.push(favoritesReport(questions, favoriteDates, notes, origin, stars));
+  return reports;
+}
+
+function studyReports(questions: Question[], events: HistoryEvent[], now: Date, origin: string, version: string): Report[] {
   const day = jstDay(now);
   const timestamp = inJapan(now);
-  const events = operations.filter(op => recordKind(op.key) === "history").map(op => JSON.parse(op.value!));
   const items = questions.map(q => ({ ...q, group: q.chapter, tier: 1 }));
   const entries = analyzeItems(items, events, day);
-  const performance: Report = { id: 152400001, title: "問題別成績", rows: [[
+  const performance: Report = { id: PERFORMANCE, title: "問題別成績", version, rows: [[
     "問題番号", "チャプター", "小項目", "状態", "独力の試行", "正解", "誤答", "分からない", "練習",
     "最終独力日", "直近の独力結果", "集計時刻（JST）", "問題リンク", "問題ID", "問題の版",
   ]] };
-  const groups: Report = { id: 152400002, title: "苦手分野", rows: [[
-    "チャプター", "小項目", "苦手（改善中含む）", "独力で試した問題数", "うち改善中", "克服", "集計時刻（JST）",
-  ]] };
-  const plan: Report = { id: 152400003, title: "復習予定", rows: [[
+  const columns = ["苦手（改善中含む）", "独力で試した問題数", "うち改善中", "克服", "集計時刻（JST）"];
+  const groups: Report = { id: GROUPS, title: "苦手分野", version,
+    rows: [["チャプター", "区分・小項目", ...columns]] };
+  const plan: Report = { id: PLAN, title: "復習予定", version, rows: [[
     "復習予定日", "チャプター", "小項目", "問題番号", "状態", "思い出せる確率（%）", "安定度（日）",
     "難易度", "集計時刻（JST）", "問題リンク",
   ]] };
-  const counts = new Map<string, Counts>();
+  const chapters = new Map<string, Counts>(), sections = new Map<string, Counts>();
   for (const { item, status } of entries) {
     const { title, sectionTitle, number, itemId, revision, chapter, anchor } = item;
     const link = new URL(`/chapters/${chapter}/#${anchor}`, origin).href;
@@ -37,7 +71,8 @@ export function reviewReports(questions: Question[], operations: Operation[], no
     const tries = status.independentAnswers.length;
     performance.rows.push([number, title, sectionTitle, status.statusLabel, tries, status.correct, status.wrong,
       status.unknown, status.answers.length - tries, last?.day ?? "", result, timestamp, link, itemId, revision]);
-    for (const [id, section] of [[chapter, "章全体"], [chapter + "/" + item.section, sectionTitle]]) {
+    for (const [counts, id, section] of [[chapters, chapter, "章全体"],
+      [sections, chapter + "/" + item.section, sectionTitle]] as const) {
       const row = counts.get(id) ?? { chapter: title, section, tried: 0, weak: 0, improving: 0, recovered: 0 };
       row.tried += Number(tries > 0);
       row.weak += Number(status.priority);
@@ -53,17 +88,27 @@ export function reviewReports(questions: Question[], operations: Operation[], no
         memory ? Math.round(memory.difficulty * 100) / 100 : "", timestamp, link]);
     }
   }
-  for (const row of counts.values()) {
+  // Keep only the detail counts numeric so SUM(C:C) counts each question once.
+  for (const row of chapters.values()) {
+    const summary = [row.weak, row.tried, row.improving, row.recovered].map(n => n + "問");
+    groups.rows.push([row.chapter, row.section, ...summary, timestamp]);
+  }
+  groups.detailHeader = groups.rows.length;
+  groups.rows.push(["チャプター", "小項目別の内訳", ...columns]);
+  for (const row of sections.values()) {
     groups.rows.push([row.chapter, row.section, row.weak, row.tried, row.improving, row.recovered, timestamp]);
   }
   const [header, ...scheduled] = plan.rows;
   plan.rows = [header, ...scheduled.sort((a, b) => String(a[0]).localeCompare(String(b[0])))];
+  return [performance, groups, plan];
+}
+
+function favoritesReport(questions: Question[], favoriteDates: Map<string, string>, notes: Operation[], origin: string, version: string): Report {
   const favorites: Report = {
-    id: 152400004, title: "お気に入り", columnWidths: [164, 148, 126, 176, 360, 320, 228], linkColumn: 6,
+    id: FAVORITES, title: "お気に入り", version, columnWidths: [164, 148, 126, 176, 360, 320, 228], linkColumn: 6,
     rows: [["登録日時", "チャプター", "問題番号", "小項目", "問題文", "理解メモ", "問題リンク"]],
   };
-  const { favoriteDates, values } = projectJournal(operations.filter(op =>
-    ["favorite", "note"].includes(recordKind(op.key))));
+  const { values } = projectJournal(notes);
   const byId = new Map(questions.map(q => [q.itemId, q]));
   for (const [itemId, at] of sortedFavorites(favoriteDates)) {
     const q = byId.get(itemId);
@@ -71,7 +116,7 @@ export function reviewReports(questions: Question[], operations: Operation[], no
     const link = new URL(`/chapters/${q.chapter}/#${q.anchor}`, origin).href;
     favorites.rows.push([inJapan(new Date(at)), q.title, q.number, q.sectionTitle, q.prompt, values.get(NOTE + itemId) ?? "", link]);
   }
-  return [performance, groups, plan, favorites];
+  return favorites;
 }
 
 // A slow write from another device can land after a newer one. Check the
@@ -83,9 +128,10 @@ export async function refreshReports(env: Env, origin: string, sheets: SheetsCli
   const questions = await asset.json<Question[]>();
   let operations = initial;
   for (let attempt = 0; attempt < 3; attempt++) {
-    const reports = reviewReports(questions, operations, new Date(), origin);
     try {
-      await sheets.replaceReports(env.GOOGLE_SERVICE_ACCOUNT_JSON, env.LEARNING_SPREADSHEET_ID, reports);
+      const updated = await sheets.replaceReports(env.GOOGLE_SERVICE_ACCOUNT_JSON, env.LEARNING_SPREADSHEET_ID,
+        current => reviewReports(questions, operations, new Date(), origin, current));
+      if (!updated) return;
     } catch (error) {
       // Concurrent initialization can reject one atomic addSheet batch.
       if (!(attempt === 0 && error instanceof SheetsError && error.upstreamStatus === 400)) throw error;
