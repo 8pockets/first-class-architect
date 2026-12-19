@@ -147,6 +147,10 @@ const store = createSteelStore({
 
 globalThis.ArchitectSteel = {
   storage: store.storage, day: jstDay, offset: JST_OFFSET, tierKey: tierKey(chapter),
+  initialize() {
+    void loadLogin();
+    return connect(undefined, 0, globalThis.ArchitectStartup.signal);
+  },
   savedTier: (id) => store.storage.getItem(tierKey(id)),
   get favoriteDates() { return store.favoriteDates; },
   get signedIn() { return store.signedIn; },
@@ -168,7 +172,7 @@ globalThis.ArchitectSteel = {
   },
 };
 
-async function connect(credential, attempt = 0) {
+async function connect(credential, attempt = 0, startupSignal) {
   if (auth && (!credential || store.signedIn || auth.interactive)) return;
   clearTimeout(sessionTimer);
   sessionFailed = false;
@@ -189,7 +193,8 @@ async function connect(credential, attempt = 0) {
       void clearSession();
       return;
     }
-    const data = await request("steel/state", { signal });
+    // The startup deadline only applies to this read, never to later syncs.
+    const data = await request("steel/state", { signal: startupSignal ?? signal });
     if (auth !== session) return;
     store.connect(data, session.controller.signal);
     accountStatus.textContent = "";
@@ -241,14 +246,6 @@ window.addEventListener("pageshow", (event) => {
   if (event.persisted) resume();
 });
 
-if ($("chapter-list")) await import("./chapter-home.js");
-else if ($("favorite-chapters")) await import("./favorite-page.js");
-else {
-  await import("./catalog.js");
-  await import("./study-navigation.js");
-  await import("./study-ui.js");
-}
-
 function retryStartup() {
   if (store.signedIn) return;
   if (sessionFailed) void connect();
@@ -257,16 +254,21 @@ function retryStartup() {
 
 async function loadLogin(attempt = 0) {
   clearTimeout(loginTimer);
+  login.setAttribute("aria-busy", "true");
   loginFailed = false;
   showStartupError();
+  // Public questions do not need to wait for the sign-in button.
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), globalThis.ArchitectStartup.timeoutMs);
   try {
-    const { googleClientId } = await request("auth-config");
+    const { googleClientId } = await request("auth-config", { signal: controller.signal });
     if (!googleClientId) throw new Error("Missing Google client ID");
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.src = "https://accounts.google.com/gsi/client";
       script.onload = resolve;
       script.onerror = (error) => { script.remove(); reject(error); };
+      controller.signal.addEventListener("abort", script.onerror, { once: true });
       document.head.append(script);
     });
     globalThis.google.accounts.id.initialize({ client_id: googleClientId, callback: onCredential, auto_select: false });
@@ -275,8 +277,18 @@ async function loadLogin(attempt = 0) {
     loginFailed = true;
     showStartupError();
     loginTimer = retryLater(error, attempt, loadLogin);
+  } finally {
+    clearTimeout(timeout);
+    login.removeAttribute("aria-busy");
   }
 }
 
-void connect();
-void loadLogin();
+// Load the page code before checking the cookie so that even a connection
+// lost during the check leaves the public view and its retry controls usable.
+if ($("chapter-list")) await import("./chapter-home.js");
+else if ($("favorite-chapters")) await import("./favorite-page.js");
+else {
+  await Promise.all([import("./catalog.js"), import("./study-navigation.js")]);
+  await globalThis.ArchitectSteel.initialize();
+  await import("./study-ui.js");
+}

@@ -9,9 +9,9 @@ const gsi = "https://accounts.google.com/gsi/client";
 const phone = { width: 390, height: 844 };
 
 for (const engine of [webkit, chromium]) describe(engine.name(), () => {
-  let browser, runtime, base, loginScript;
+  let browser, runtime, base, loginScript, google;
   before(async () => {
-    const google = await googleMock({ imageRows: {
+    google = await googleMock({ imageRows: {
       RC造の問題一覧: [["RC-K7-BEAM-FLEXURE-SHEAR", "https://image.test/beam", "https://source.test/beam",
         "梁端のひび割れを確認。", "https://image.test/missing", "https://source.test/other", "表示できない図"]],
     } });
@@ -26,6 +26,9 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
   });
 
   async function open(t) {
+    // A fresh browser context still shares the mock account. Keep only the
+    // journal header so one test's favorites and views cannot affect another.
+    google.steel.splice(1);
     const context = await browser.newContext({
       baseURL: base, ignoreHTTPSErrors: true, viewport: phone,
       hasTouch: true, isMobile: true, timezoneId: "Asia/Tokyo",
@@ -54,6 +57,154 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       { exact: true }).waitFor({ state: "attached" });
     return { page, context, login, retry, synced, blocked, requests };
   }
+
+  // Hold a response until the browser has painted the intermediate state.
+  async function hold(page, pattern) {
+    const started = page.waitForRequest(pattern);
+    const release = Promise.withResolvers();
+    await page.route(pattern, async route => {
+      await release.promise;
+      await route.continue();
+    }, { times: 1 });
+    return { started, release: release.resolve };
+  }
+
+  async function expectPending(page) {
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.ok(await page.locator(".study-loading").isVisible());
+    assert.equal(await page.locator([
+      "#steel-login", ".home-login", "#study-dashboard", "#catalog-browser", ".principle-card",
+      "#study-route-notice", "#favorite-page-status", ".chapter-card", "#empty-state",
+    ].map(selector => selector + ":visible").join(",")).count(), 0);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), phone.width);
+  }
+
+  it("keeps the loading layout through module, session, and favorite card requests", async t => {
+    const { page, login, synced } = await open(t);
+    await page.clock.install();
+    await page.goto("/");
+    await login.click();
+    await synced();
+    const module = await hold(page, "**/assets/steel-store.js");
+    await page.goto("/chapters/rc/", { waitUntil: "commit" });
+    await module.started;
+    await page.locator("h1").waitFor();
+    await expectPending(page);
+    const heading = await page.locator("h1").boundingBox();
+    const session = await hold(page, "**" + state);
+    module.release();
+    await session.started;
+    await expectPending(page);
+    session.release();
+    const first = page.locator(".principle-card:visible").first();
+    await first.waitFor();
+    const top = (await first.boundingBox()).y;
+    await synced();
+    assert.ok(await page.locator("#study-progress").isVisible());
+    assert.equal((await page.locator("h1").boundingBox()).y, heading.y);
+    assert.equal((await first.boundingBox()).y, top);
+    await first.locator("[data-favorite-toggle]").click();
+    await synced();
+
+    const cards = await hold(page, "**/chapters/rc/");
+    await page.goto("/favorites/");
+    await cards.started;
+    await expectPending(page);
+    await page.clock.fastForward(10_000);
+    await page.locator("#favorite-retry").waitFor();
+    assert.ok(await page.locator(".study-loading").isHidden());
+    cards.release();
+    await page.locator("#favorite-retry").click();
+    await first.waitFor();
+    assert.equal(await page.locator(".principle-card:visible").count(), 1);
+    assert.ok(await page.locator(".study-loading").isHidden());
+
+    const home = await hold(page, "**" + state);
+    await page.goto("/");
+    await home.started;
+    await expectPending(page);
+    home.release();
+    await page.locator("#overall-progress").waitFor();
+    assert.ok(await login.isHidden());
+    assert.equal(await page.locator("[data-chapter-progress]:visible").count(), 2);
+  });
+
+  it("keeps the draft in place when another tab adds a newer favorite", async t => {
+    const { context, page, login, synced } = await open(t);
+    await page.goto("/chapters/rc/");
+    await login.click();
+    await synced();
+    const star = ".principle-card:visible [data-favorite-toggle]";
+    await page.locator(star).first().click();
+    await synced();
+    await page.goto("/favorites/");
+    const card = page.locator('article[data-chapter="rc"]');
+    await card.locator("[data-answer-disclosure] > summary").click();
+    const field = card.locator(".understanding-note textarea");
+    await field.fill("書きかけ");
+    await field.evaluate(el => el.scrollIntoView({ block: "center" }));
+    await synced();
+    const y = (await field.boundingBox()).y;
+    const pending = await hold(page, "**/chapters/steel/");
+    const other = await context.newPage();
+    await other.goto("/chapters/steel/");
+    await other.locator(star).first().click();
+    await pending.started;
+    assert.ok(Math.abs((await field.boundingBox()).y - y) < 1);
+    pending.release();
+    await page.locator('article[data-chapter="steel"]').waitFor();
+    assert.equal(await field.inputValue(), "書きかけ");
+    assert.ok(Math.abs((await field.boundingBox()).y - y) < 1);
+  });
+
+  it("reserves space for a delayed Google button on guest pages", async t => {
+    const { page, retry, login } = await open(t);
+    await page.clock.install();
+    for (const [path, selector] of [["/", ".chapter-card"], ["/chapters/rc/", ".principle-card"],
+      ["/favorites/", "#favorite-page-status"]]) {
+      const config = await hold(page, "**/api/v1/auth-config");
+      await page.goto(path);
+      await config.started;
+      const content = page.locator(selector).first();
+      await content.waitFor();
+      const before = await content.boundingBox();
+      config.release();
+      await login.waitFor();
+      assert.equal((await content.boundingBox()).y, before.y, path);
+    }
+    const config = await hold(page, "**/api/v1/auth-config");
+    await page.goto("/chapters/rc/");
+    await config.started;
+    await page.locator("#study-start").waitFor();
+    await page.clock.fastForward(10_000);
+    await retry.waitFor();
+    assert.ok(await page.locator(".principle-card").first().isVisible());
+    config.release();
+    await retry.click();
+    await login.waitFor();
+  });
+
+  it("opens public questions after ten seconds waiting for records and allows a retry", async t => {
+    const { page, login, retry, synced } = await open(t);
+    await page.clock.install();
+    await page.goto("/");
+    await login.click();
+    await synced();
+    const session = await hold(page, "**" + state);
+    await page.goto("/chapters/rc/");
+    await session.started;
+    await expectPending(page);
+    await page.clock.fastForward(10_000);
+    await retry.waitFor();
+    assert.ok(await page.locator(".principle-card").first().isVisible());
+    assert.ok(await page.locator(".study-loading").isHidden());
+    assert.ok(await page.locator("#study-progress").isHidden());
+    session.release();
+    await retry.click();
+    await synced();
+    await page.locator("#study-progress").waitFor();
+    assert.ok(await retry.isHidden());
+  });
 
   it("reveals images when a guest opens the explanation, opens the viewer and keeps sources on failure", async (t) => {
     const { context, page, login, requests } = await open(t);
@@ -343,6 +494,18 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
         .map(({ value }) => JSON.parse(value)).filter(({ type }) => type === "answer").map(({ choice }) => choice);
     }, state);
     assert.deepEqual(answers, ["unknown"]);
+
+    const session = await hold(page, "**" + state);
+    await page.reload();
+    await session.started;
+    await expectPending(page);
+    session.release();
+    await cards.nth(1).waitFor();
+    assert.ok(await page.locator("#study-route-notice").isHidden());
+    assert.equal(await page.locator("#study-set-progress").evaluate(node => node.value), 1);
+    assert.equal(await cards.nth(1).evaluate(card => card === document.activeElement), true);
+    const yAfterReload = (await cards.nth(1).boundingBox()).y;
+    assert.ok(yAfterReload >= (await page.locator("#study-session").boundingBox()).height && yAfterReload < phone.height);
   });
 
   it("uses the same cards for cross-chapter favorites and retains a removed card until reopening", async (t) => {

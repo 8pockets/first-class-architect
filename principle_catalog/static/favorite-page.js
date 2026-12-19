@@ -4,6 +4,7 @@ import { favoriteDates, sortedFavorites, FAVORITE } from "./favorites.js";
 
 const catalog = globalThis.ArchitectCatalog;
 const cloud = globalThis.ArchitectSteel;
+await cloud?.initialize();
 if (!cloud) await import("./practice-ui.js");
 const $ = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll("[data-favorite-chapter]")];
@@ -28,7 +29,7 @@ function loadChapter(chapter) {
   if (loading.has(chapter)) return loading.get(chapter);
   const url = chapterUrl(chapter);
   const task = (async () => {
-    const response = await fetch(url, { mode: "same-origin", redirect: "error" });
+    const response = await fetch(url, { mode: "same-origin", redirect: "error", signal: globalThis.ArchitectStartup.signal });
     if (!response.ok) throw new Error("Chapter unavailable");
     const doc = new DOMParser().parseFromString(await response.text(), "text/html");
     if (doc.body.dataset.chapter !== chapter) throw new Error("Unexpected chapter");
@@ -66,6 +67,23 @@ function showCounts() {
   }
 }
 
+// A sync can insert newer favorites above a draft. Keep the active card
+// attached (including its focus/selection) or anchor the first card in view.
+function readingPosition(ids) {
+  if (!visible.length) return;
+  const focused = document.activeElement?.closest(".principle-card");
+  if (focused && ids.includes(focused.dataset.studyId)) return focused;
+  if (!window.scrollY) return;
+  const header = document.querySelector(".site-header").getBoundingClientRect().bottom;
+  const remaining = new Set(ids);
+  for (const id of visible) {
+    if (!remaining.has(id)) continue;
+    const card = mounted.get(id);
+    const rect = card.getBoundingClientRect();
+    if (rect.bottom > header && rect.top < innerHeight) return card;
+  }
+}
+
 async function render() {
   const current = ++generation;
   const signedIn = !cloud || cloud.signedIn;
@@ -81,6 +99,7 @@ async function render() {
     for (const tab of tabs) tab.querySelector("span").textContent = "";
     catalog.root.hidden = actions.hidden = empty.hidden = true;
     status.textContent = "Googleでログインすると、お気に入りを表示できます。";
+    globalThis.ArchitectStartup.ready();
     return;
   }
 
@@ -88,6 +107,7 @@ async function render() {
     showCounts();
     const requested = new URL(location.href).searchParams.get("chapter");
     const chapter = requested && Object.hasOwn(index, requested) ? requested : "";
+    const sameTab = tabs.some(tab => tab.dataset.favoriteChapter === chapter && tab.getAttribute("aria-pressed") === "true");
     for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.favoriteChapter === chapter));
     const ids = sortedFavorites(new Map([...dates, ...retained]))
       .map(([id]) => id).filter(id => !chapter || chapters.get(id) === chapter);
@@ -101,11 +121,15 @@ async function render() {
     }
     if (visible.length === ids.length && ids.every((id, i) => id === visible[i])) return;
 
-    visible = [];
-    empty.hidden = catalog.root.hidden = actions.hidden = true;
+    // On a background refresh leave the old cards and any draft in place
+    // until all chapters for the new selection have arrived.
+    if (!sameTab || !visible.length) {
+      visible = [];
+      empty.hidden = catalog.root.hidden = actions.hidden = true;
+    }
     const missing = ids.filter(id => !mounted.has(id));
     if (missing.length) {
-      status.textContent = "問題を読み込んでいます…";
+      if (!visible.length) status.textContent = "問題を読み込んでいます…";
       const cards = await Promise.all(missing.map(async id => (await loadChapter(chapters.get(id))).get(id)));
       if (current !== generation) return;
       if (cards.some(card => !card)) throw new Error("Missing question");
@@ -118,14 +142,24 @@ async function render() {
       catalog.addCards(fragment);
     }
     status.textContent = "";
-    for (const id of ids) catalog.root.append(mounted.get(id));
+    const anchor = readingPosition(ids);
+    const top = anchor?.getBoundingClientRect().top;
+    let before = anchor ?? null;
+    for (const id of ids) {
+      const card = mounted.get(id);
+      if (card === anchor) before = null;
+      else catalog.root.insertBefore(card, before);
+    }
     catalog.showCards(ids, { preserveAnswers: true });
     visible = ids;
     catalog.root.hidden = actions.hidden = false;
+    if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: "instant" });
   } catch {
     if (current !== generation) return;
     status.textContent = "お気に入りを読み込めませんでした。通信とブラウザの保存設定を確認してください。";
     retry.hidden = false;
+  } finally {
+    if (current === generation) globalThis.ArchitectStartup.ready();
   }
 }
 

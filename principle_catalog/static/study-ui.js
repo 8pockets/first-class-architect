@@ -346,6 +346,8 @@
       if (anchored) target = anchored;
       if (prerequisite) target = prerequisite;
     }
+    // Reveal the final layout before measuring or scrolling to the requested card.
+    globalThis.ArchitectStartup?.ready();
     if (scroll !== undefined) window.scrollTo({ top: scroll, behavior: "instant" });
     else if (!keepFocus) focusAndScroll(target);
   }
