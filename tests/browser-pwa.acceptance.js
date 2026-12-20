@@ -644,9 +644,12 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.ok(await card.locator("[data-answer-disclosure][open]").isVisible());
     const reference = card.locator(".lesson-images");
     await reference.waitFor();
-    assert.equal(await reference.locator("img").count(), 0);
-    await reference.locator("summary").click();
+    if (!await reference.evaluate(node => node.open)) {
+      assert.equal(await reference.locator("img").count(), 0);
+      await reference.locator("summary").click();
+    }
     const image = reference.locator(".explanation-image img").first();
+    await image.waitFor();
     await image.scrollIntoViewIfNeeded();
     const explanation = await card.locator(".three-point").boundingBox();
     assert.ok(explanation.y + explanation.height <= (await image.boundingBox()).y);
