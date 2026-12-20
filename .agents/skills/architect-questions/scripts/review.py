@@ -11,6 +11,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unicodedata
+import xml.etree.ElementTree as ET
 
 import yaml
 
@@ -187,6 +188,26 @@ def validate():
     require(run.returncode == 0, run.stderr.strip() or run.stdout.strip())
 
 
+def blind_question(row, question, figures):
+    """解説を開く前に見える設問と図だけを、Markdownと同じ場所で読める形にする。"""
+    parts = [f"## {row[0]}", row[4]]
+    if question.get("figure"):
+        from principle_catalog.figures import question_figure
+
+        frame = ET.fromstring(question_figure(question["figure"]))
+        svg = frame.find("svg")
+        require(svg is not None, f"{row[0]} の設問図を確認してください")
+        svg.set("xmlns", "http://www.w3.org/2000/svg")
+        svg.set("style", "background:white;color:black")
+        name = f'{question["figure"]}.svg'
+        figures[name] = ET.tostring(svg, encoding="unicode")
+        parts.append(f'![{svg.get("aria-label", "設問図")}]({name})')
+        if caption := frame.findtext("figcaption"):
+            parts.append(caption)
+    parts.append(f"- A　{row[5]}\n- B　{row[6]}\n")
+    return "\n\n".join(parts)
+
+
 def review(args):
     repo = args.repo.resolve()
     require((repo / "principle_catalog/question_sheet.py").is_file(),
@@ -204,7 +225,7 @@ def review(args):
     draft = _load_yaml(args.draft) if args.draft else None
     plan, index, items = None, None, {}
     proposed, reserved = None, set()
-    export, blind = None, []
+    export, blind, figures = None, [], {}
     base = "https://preview.invalid/"
     with TemporaryDirectory(prefix="architect-questions-") as tmp:
         root = Path(tmp)
@@ -253,7 +274,7 @@ def review(args):
                             and r[4:8] == (question["prompt"], question["choices"]["A"],
                                           question["choices"]["B"], question["correct"]) and r[8] and r[9],
                             f"{slug} の出力に不一致があります")
-                    blind.append(f"## {r[0]}\n\n{r[4]}\n\n- A　{r[5]}\n- B　{r[6]}\n")
+                    blind.append(blind_question(r, question, figures))
                 report["trial"] = audit(new, cues)
                 combined = audit(all_rows + new, cues)
                 report["overlap"] = [g for g in combined["duplicate_prompts"]
@@ -266,6 +287,8 @@ def review(args):
         if data is not None:
             (args.out / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if blind:
+        for name, svg in figures.items():
+            (args.out / name).write_text(svg, encoding="utf-8")
         (args.out / "questions.md").write_text("# 試作問題\n\n" + "\n".join(blind), encoding="utf-8")
     if args.plan or draft is not None:
         (args.out / "priority.yaml").write_text(
