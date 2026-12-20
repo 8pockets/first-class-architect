@@ -274,6 +274,28 @@ def test_numbered_chapter_rejects_duplicate_question_numbers(catalog, tmp_path):
         load_chapters(catalog.taxonomy.display_schema, tmp_path)
 
 
+def test_blind_review_selects_existing_questions_without_answers_or_hints(tmp_path, catalog):
+    script = Path(".agents/skills/architect-questions/scripts/review.py")
+    out = tmp_path / "blind"
+    numbers = ["K7-R1 Q001", "K6-R3 Q189", "K6-R3 Q073"]
+    subprocess.run([sys.executable, str(script), "--out", str(out), "--blind", *numbers], check=True)
+    blind = (out / "questions.md").read_text()
+    checks = (out / "answer-checks.md").read_text()
+    rows = {r[0]: r for chapter in ("steel", "rc")
+            for r in question_sheet_rows(catalog, chapter, BASE_URL)}
+    assert re.findall(r"^## (.*)$", blind, re.M) == numbers
+    assert re.findall(r"^\| (K\S+ Q\d+) \|", checks, re.M) == numbers
+    for number in numbers:
+        row = rows[number]
+        assert all(text in blind for text in row[4:7])
+        assert all(text not in blind for text in (row[8].splitlines()[0], row[11], row[12]))
+    image, = re.findall(r"!\[.*?\]\(([^)]+\.svg)\)", blind)
+    assert ET.parse(out / image).getroot().get("aria-label")
+    assert "正答" not in blind and "答えの決め手" not in blind
+    assert not (out / "export.json").exists()
+    assert not (out / "priority.yaml").exists()
+
+
 def test_unassessed_draft_can_be_reviewed_before_publication(tmp_path):
     root = Path.cwd()
     script = root / ".agents/skills/architect-questions/scripts/review.py"
@@ -305,6 +327,8 @@ def test_unassessed_draft_can_be_reviewed_before_publication(tmp_path):
     assert len(preview["rows"][0]) == 13
     assert "review-sample" in (out / "priority.yaml").read_text()
     blind = (out / "questions.md").read_text()
+    checks = (out / "answer-checks.md").read_text()
+    assert all(row[0] in checks for row in preview["rows"])
     image, = re.findall(r"!\[.*?\]\(([^)]+\.svg)\)", blind)
     assert blind.index(illustrated["question"]["prompt"]) < blind.index(image) < blind.index("図1が大きい")
     svg = ET.parse(out / image).getroot()

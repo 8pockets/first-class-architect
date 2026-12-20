@@ -9,18 +9,18 @@ principles:
   type: principle
   principle: 高力ボルト・溶接併用継手の施工順序
   question:
-    prompt: 一つの継手で高力ボルト摩擦接合を溶接より先に施工した場合、耐力の扱いとして正しい結論はどちらか。
+    prompt: 一つの継手で高力ボルト摩擦接合とすみ肉溶接を併用してせん断力を伝える。ボルトを本締めしてから溶接した場合、継手の許容耐力について、正しい結論はどちらか。
     choices:
-      A: 高力ボルトと溶接の耐力を加算できる
-      B: 高力ボルトと溶接の耐力を加算しない
+      A: 両者の許容耐力を加算できる
+      B: 両者の許容耐力を加算できない
     correct: A
-  conclusion: 一つの継手で先に高力ボルト摩擦接合を施工してから溶接する場合は、両者の許容耐力を加算できます。
-  reason: ボルトを先に締めれば、鋼板を押し合わせて摩擦で力を渡せる状態を作ってから溶接できます。両方に力を分担させるために、この順序が重要です。
+  conclusion: 高力ボルトを本締めしてからすみ肉溶接を行うと、摩擦接合とすみ肉溶接の許容耐力を加算できます。
+  reason: 先にボルトを締めて鋼板を密着させると、摩擦で力を伝えられます。大きなすべりが起きる前は、摩擦接合とすみ肉溶接の剛性（変形のしにくさ）が近いため、両者が一緒にせん断力を負担できます。
   display_content:
     lesson:
       heading: 先に摩擦面を密着させられるか
       mistake: 溶接を先に行うと、熱による変形で後から摩擦面を十分に密着させられないおそれがあります。その場合は全応力を溶接に負担させます。
-      takeaway: 併用継手では、どちらを先に施工したかに線を引く。
+      takeaway: 許容耐力を加算できるかは、すみ肉溶接の前に摩擦面を締め付けたかで判断します。
       table:
       - - 施工の順序
         - 許容耐力の扱い
@@ -29,8 +29,8 @@ principles:
       - - 溶接→摩擦接合
         - 溶接だけで負担
   conditions:
-  - 一つの継手内で高力ボルト摩擦接合と溶接を併用
-  - 溶接と高力ボルト接合の混用
+  - 一つの継手内で高力ボルト摩擦接合とすみ肉溶接を併用
+  - 同じせん断力に対する許容耐力を検討
   - 施工順序を区別する
   source:
     pages:
@@ -41,6 +41,15 @@ principles:
     - '24164'
     - '27184'
     - '30173'
+    authoritative_sources:
+    - kind: professional_body
+      title: 高力ボルト協会 よくある質問
+      locator: 高力ボルト摩擦接合と隅肉溶接を併用する場合の耐力と施工順序
+      url: https://www.kouriki-bolt.jp/qa/faq
+      supports:
+      - statement
+      - explanation
+      - conditions
   prerequisites:
   - S-K6-FRICTION-JOINT-PRE-SLIP-FORCE-TRANSFER
   - S-K6-STEEL-CONNECTION-TYPE-IDENTIFICATION

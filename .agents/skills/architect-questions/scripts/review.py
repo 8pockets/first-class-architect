@@ -188,18 +188,18 @@ def validate():
     require(run.returncode == 0, run.stderr.strip() or run.stdout.strip())
 
 
-def blind_question(row, question, figures):
+def blind_question(row, figure, figures):
     """解説を開く前に見える設問と図だけを、Markdownと同じ場所で読める形にする。"""
     parts = [f"## {row[0]}", row[4]]
-    if question.get("figure"):
+    if figure:
         from principle_catalog.figures import question_figure
 
-        frame = ET.fromstring(question_figure(question["figure"]))
+        frame = ET.fromstring(question_figure(figure))
         svg = frame.find("svg")
         require(svg is not None, f"{row[0]} の設問図を確認してください")
         svg.set("xmlns", "http://www.w3.org/2000/svg")
         svg.set("style", "background:white;color:black")
-        name = f'{question["figure"]}.svg'
+        name = f"{figure}.svg"
         figures[name] = ET.tostring(svg, encoding="unicode")
         parts.append(f'![{svg.get("aria-label", "設問図")}]({name})')
         if caption := frame.findtext("figcaption"):
@@ -225,7 +225,7 @@ def review(args):
     draft = _load_yaml(args.draft) if args.draft else None
     plan, index, items = None, None, {}
     proposed, reserved = None, set()
-    export, blind, figures = None, [], {}
+    export, blind, figures = None, {}, {}
     base = "https://preview.invalid/"
     with TemporaryDirectory(prefix="architect-questions-") as tmp:
         root = Path(tmp)
@@ -244,6 +244,16 @@ def review(args):
                       "study_order": {k: audit_order(sheet) for k, sheet in sheets.items()},
                       "excluded_unnumbered": [c.id for c in chapters if not c.question_edition],
                       "existing": audit(all_rows, cues)}
+            if args.blind is not None:
+                by_id = {item.id: item.question.figure for chapter in (catalog, *chapters)
+                         for item in chapter.principles if item.question}
+                by_number = {r[0]: (r, sheet["learning_ids"][r[12]])
+                             for sheet in sheets.values() for r in sheet["rows"]}
+                for number in args.blind or by_number:
+                    require(number in by_number, f"問題版と番号を確認してください。{number}")
+                    require(number not in blind, f"問題番号の指定が重複しています。{number}")
+                    row, key = by_number[number]
+                    blind[number] = blind_question(row, by_id[key], figures)
             if args.index:
                 index = json.loads(args.index.read_text(encoding="utf-8"))
                 plan = _load_yaml(args.plan)
@@ -274,7 +284,7 @@ def review(args):
                             and r[4:8] == (question["prompt"], question["choices"]["A"],
                                           question["choices"]["B"], question["correct"]) and r[8] and r[9],
                             f"{slug} の出力に不一致があります")
-                    blind.append(blind_question(r, question, figures))
+                    blind[r[0]] = blind_question(r, question.get("figure"), figures)
                 report["trial"] = audit(new, cues)
                 combined = audit(all_rows + new, cues)
                 report["overlap"] = [g for g in combined["duplicate_prompts"]
@@ -289,7 +299,17 @@ def review(args):
     if blind:
         for name, svg in figures.items():
             (args.out / name).write_text(svg, encoding="utf-8")
-        (args.out / "questions.md").write_text("# 試作問題\n\n" + "\n".join(blind), encoding="utf-8")
+        title = "試作問題" if draft is not None else "既存問題"
+        (args.out / "questions.md").write_text(
+            f"# {title}\n\n" + "\n".join(blind.values()), encoding="utf-8")
+        checks = [
+            "# 作問者用の再判定表", "",
+            "設問と図だけでA・Bを別々に判定する。正しい肢が一つに定まらなければ保留し、修正後に解き直す。", "",
+            "| 問題番号 | 固定条件と問う量 | Aの判定と理由 | Bの判定と理由 | 境界・反例と検算 | 原典照合と採否 |",
+            "|---|---|---|---|---|---|",
+            *(f"| {number} | | | | | |" for number in blind),
+        ]
+        (args.out / "answer-checks.md").write_text("\n".join(checks) + "\n", encoding="utf-8")
     if args.plan or draft is not None:
         (args.out / "priority.yaml").write_text(
             yaml.safe_dump(priority_template(plan, index, all_rows, items),
@@ -308,7 +328,11 @@ def main():
     p.add_argument("--repo", type=Path, default=Path.cwd())
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--cue", action="append", default=[], help="片側への出現を調べる追加の表現")
-    for field in ("draft", "index", "plan"):
+    questions = p.add_mutually_exclusive_group()
+    questions.add_argument("--draft", type=Path)
+    questions.add_argument("--blind", nargs="*", metavar="番号",
+                           help="正答を伏せた既存問題。例 --blind 'K6-R3 Q073' 'K7-R1 Q001'。番号なしで全問")
+    for field in ("index", "plan"):
         p.add_argument("--" + field, type=Path)
     args = p.parse_args()
     for attr in ("out", "index", "plan", "draft"):

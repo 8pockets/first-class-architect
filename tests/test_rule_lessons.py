@@ -61,6 +61,36 @@ def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revis
     assert diagrams == set(DIAGRAMS) - set(RC_DIAGRAMS)
 
 
+def test_steel_questions_disambiguate_limits_before_the_lesson_opens(steel):
+    rows = {row[0].split()[1]: row for row in question_sheet_rows(steel, "steel", "https://test.example/")}
+    for number, conditions, answer in [
+        ("Q103", ("二面摩擦", "0.3T", "長期", "必要最小本数"), "3本"),
+        ("Q191", ("ルート2", "地上階", "5/7を超え", "下限"), "1.5倍"),
+        ("Q215", ("柱と柱", "削り仕上げ", "密着", "引張応力", "800kN", "上限"), "200kN"),
+        ("Q283", ("ルート1", "許容応力度計算", "下限"), "0.3"),
+    ]:
+        prompt, a, b, correct = rows[number][4:8]
+        assert all(condition in prompt for condition in conditions), number
+        assert {"A": a, "B": b}[correct] == answer
+        assert a != b
+
+
+def test_uniform_bracing_example_crosses_a_threshold_but_the_counterexample_does_not(steel):
+    from math import ceil
+
+    item = next(i for i in steel.principles if i.id == "S-K6-WIDER-FLANGE-REDUCES-BRACING-DEMAND")
+    lesson = display_facets(steel, item).lesson
+    limits = [170 + 20 * n for n in (1, 2, 3)]
+    assert [int(row[1]) for row in lesson.table[1:]] == limits
+    for value in (220, 200):
+        assert str(value) in item.question.prompt
+    counts = [ceil((value - 170) / 20) for value in (200, 220)]
+    answer = item.question.choice_a if item.question.correct == "A" else item.question.choice_b
+    assert f"広い梁は{counts[0]}箇所" in answer and f"狭い梁は{counts[1]}箇所" in answer
+    assert all(str(value) in lesson.more for value in (205, 200))
+    assert f"両方とも{ceil((205 - 170) / 20)}箇所" in lesson.more
+
+
 def test_rc_cards_and_sheet_keep_each_lesson_and_only_the_approved_revision(steel):
     from collections import Counter
 
