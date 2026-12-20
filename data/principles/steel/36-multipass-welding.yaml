@@ -47,23 +47,24 @@ principles:
   type: principle
   principle: 予熱と低温割れ防止
   question:
-    prompt: 厚板の溶接で低温割れ防止の予熱が必要となった。予熱と多パス溶接のパス間温度管理の組合せとして、正しい結論はどちらか。
+    prompt: 厚板を多パス溶接する。低温割れを防ぐ予熱の時期と、熱の蓄積による溶接金属の強度低下を防ぐために管理するパス間温度の限度について、正しい結論はどちらか。
     choices:
-      A: 予熱は開始前、パス間温度は上限を管理する
-      B: 予熱は開始前、パス間温度は下限を管理する
+      A: 予熱は溶接開始前、パス間温度は上限を管理する
+      B: 予熱は溶接開始前、パス間温度は下限を管理する
     correct: A
   conclusion: 厚板の低温割れに備えて開始前に予熱し、多パス溶接中はパス間温度が高くなりすぎないようにします。
   reason: 冷たい厚板は溶接部から熱を奪いやすいため、最初に母材を温めて急冷を抑えます。一方、続けて溶接している間は熱が蓄積し、強度が低下するおそれがあります。
   display_content:
     lesson:
       heading: 最初の一回と次の一回を分ける
-      mistake: 予熱が必要だからといって、次のパスも温度を高くするほど良いわけではありません。強度低下を防ぐ管理では上限を確認します。
-      takeaway: 始める前は冷えすぎ、重ねるときは熱の残りすぎに注意する。
+      mistake: 予熱が必要なときは、次のパスを始める前にも予熱温度を下回らないようにします。この下限は急冷による低温割れを防ぐためです。熱のたまりすぎによる強度低下を防ぐには上限を確認します。
+      takeaway: 低温割れを防ぐには予熱温度を下回らないようにし、強度低下を防ぐにはパス間温度の上限を守ります。
       related: S-K6-PREHEAT-LOWER-BOUND-VS-INTERPASS-UPPER-BOUND
   conditions:
   - 厚板や低温環境など低温割れのおそれがある場合
   - 必要な予熱温度は溶接条件ごとに定める
   - 予熱は溶接開始前に行う
+  - 多パス溶接中の熱の蓄積による強度低下を防ぐ温度管理
   source:
     pages:
     - 175
@@ -78,6 +79,13 @@ principles:
       url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
       supports:
       - statement
+      - conditions
+    - kind: professional_body
+      title: 日本建設業連合会 鉄骨工事Q&A
+      locator: A-3-17 工場溶接 予熱（予熱温度とパス間温度の範囲）
+      url: https://www.nikkenren.com/kenchiku/sekou/steel_frame_Q%26A/A-3-17.pdf
+      supports:
+      - explanation
       - conditions
   prerequisites: []
   editorial_status: source_checked

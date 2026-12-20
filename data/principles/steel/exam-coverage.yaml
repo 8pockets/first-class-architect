@@ -1,14 +1,14 @@
 version: 1
 verified_card_revisions:
-  structure.steel.angle-channel-brace-effective-area: 8c73534af16b54320567182f8b4a8ccfd31ed5a44e7cf8bbf44b87d8d1a73106
+  structure.steel.angle-channel-brace-effective-area: e0ddaa07a64d431c02578a7627a388893fc68076ff31528e2756cdcdcef27892
   structure.steel.beam-deflection-check-omission: 29c5c585b085482ef599cb616e42cfa5d89e0eb94f481ad225cc995397a51716
   structure.steel.beam-end-strength-section-loss-and-tube-deformation: 0dd7c5c23bab8c7bec5256ee82ffd9eef8e4da93da4f1bd06017b7b42ff45905
   structure.steel.beam-lateral-buckling: b5cc5e66125d72b383da9dcbac5871da0b28e47e532155602da9d93f189dd8ab
   structure.steel.bolt-minimum-edge-distance: 42cb696a677b8ccabae5a107d0711955fc225bda2f9cd36cb6d921871548d62d
-  structure.steel.brace-bolt-count-increases-effective-area: bd4e1b8901a9b46cd6af9217c18971108f887c23484e3e5a81e0623087c10e3c
+  structure.steel.brace-bolt-count-increases-effective-area: ce0d6b679e4a7e2172867de83c57ae4987bacf2c0c9b1cd381de9c338af552e9
   structure.steel.brace-capacity-design-joint-overstrength: f51efe8230a807c235be4bb4c09275c9c882f9640d42b7237132e1f185a9f984
   structure.steel.brace-hysteresis-by-slenderness: 3a0817b9183e50afb8f20a732a90fa7302732c9dcd14e11448c643885401f1f2
-  structure.steel.brace-share-seismic-stress-amplification: 2dada948eea40cfa888d872fea83b415b74cabf89bb19fa560e5a36a23a20a55
+  structure.steel.brace-share-seismic-stress-amplification: a74bdc1993f1c63752f6de19da81305af52ce29dd6563a24017b9d6a6a90aa91
   structure.steel.brace-side-fillet-weld-force-transfer: 6fbbd01830d0506edd7b1e8af41e12a6ba70e4cf85a52de864ab39beb30613a9
   structure.steel.brace-slenderness-and-deformation-capacity: bc21a1728773ef2fcf3da9d2d6677a0e20c9b8a5687eed10543e4f0522ebd593
   structure.steel.brace-tension-yield-compression-buckling: 5b191ecdb9b983dea499e69035cf7594a96d400fc8c562c772ac1c0d22b012b4
@@ -17,7 +17,7 @@ verified_card_revisions:
   structure.steel.buckling-restrained-brace-force-roles: bee2da9780b8844ef91883689fcd26925ace426387fec95882f078b2b7f37892
   structure.steel.column-splice-near-midstory: 57500de87ef6cae1333eff6f0f2809f32ea8800f36dbc294a9436552649e05dd
   structure.steel.column-web-width-thickness-stricter-than-beam: ea79eebd40702e93c2f4c337637d31accbf993220f7ff36555d4ea8a1bb320a9
-  structure.steel.combined-bolt-weld-construction-order: 03516fd2117c0ccf619299358e2b188c344904d156ef3ed0f2b8973f0726a3a8
+  structure.steel.combined-bolt-weld-construction-order: 4cda10b75df25cbcb98e853d2b240f460d2473cbf40e66bbea17573c84fec35a
   structure.steel.compression-elastic-buckling-strength-independence: be5c9b00593bb7eaad0092fcc84d64df2c71a6170851f3c5930d26de5c73bcea
   structure.steel.compression-member-slenderness: a9b360479c2ce7f2085c9c937d815bb542a42e32daeba00f41c6f235213ad906
   structure.steel.diaphragm-flange-misalignment-limit: bff2e92d8ab47d0c566197943bf049cd10310eb28f31065dedf4f8c4273d2191
@@ -73,14 +73,14 @@ verified_card_revisions:
   structure.steel.exam-mixed-rc-s-transfer: eb6527a7c7540de97f9fd660d516056d644ddfd94dc006528bfa876360c384b9
   structure.steel.exam-mixed-vertical-ds: b1eff14d9d06ec9fd73e47b98ca0f08cce05794d1e12ee7953314173d6f20785
   structure.steel.exam-panel-ds: 1b3917d9dcd8d8f6f63ab973611c13b9868c4961538dad576102f23e03f69d63
-  structure.steel.exam-panel-early-yield: df9c517baedc318360f6c7218653797371e139170043f473f76a71513d64f11c
+  structure.steel.exam-panel-early-yield: 60f62e13242914a5ad310ac73281c9b9fba30d26c3b1003fa21ede91cd3f562e
   structure.steel.exam-phosphorus-toughness: 69e5a93bf5e6f1901d4a89c1e5505e13c15d93f597dbbce248d2fbd3c6291176
   structure.steel.exam-pile-corrosion: e2edea95b8ad2eebb321dca95dde5a3662b19c53ffa969ed87efac6fde76d85e
   structure.steel.exam-route-brace-end: 15a4681d9bd547653bf718a506e659fc5c1db83d9da7abdc7429ecdc66ba2b19
   structure.steel.exam-route-ceiling: c660e9d46559f1d640520af052c52237fc10197b2771b7cde72000ffceea1fe8
   structure.steel.exam-route-direction: ea6833459726b574f2df51309f06a240b2a5d16af6df45d8fcd09098a33e08f0
   structure.steel.exam-route-upper-selection: a04d7ad93ca792adf2c9e343d5335486b65d33047c548b76d50224951eae0b31
-  structure.steel.exam-route1-co: d2cf005ca6d016bcd773e23e4df12fd096debcde9c23730a27bd131d428be964
+  structure.steel.exam-route1-co: 1ca886e2acda7a50f304385466053f2dd52de4c0501bde5345928bf6f9f07041
   structure.steel.exam-route11-checks: d995da09efbce5f00ce91d7ba0e90be1e0775a1276a1e55cb90436c5cf545922
   structure.steel.exam-route11-scale: 98d3947fd5d3f53649d13d4ea3df017b1251a4cd4568b2b281329bef1e31b7a3
   structure.steel.exam-route12-bracing: 69de27f550fc4779010187069af2d0880a5d98c6295a23f424afaddc7b13737b
@@ -121,7 +121,7 @@ verified_card_revisions:
   structure.steel.exposed-base-rc-analogy-for-axial-and-bending: 0289e524be563e8d30f3ea812d2d405e0418a0b3eeb91c2595e9cc8bf06e0107
   structure.steel.exposed-base-shear-capacity-not-additive: eb3baa8dbf9ae433b1d4b03de0dc839ae2526c3e5ff60024554cc71076c51a83
   structure.steel.fa-h-beam-flange-web-width-thickness-limits: 5b440d519c964e0292053bf0f0c61d6331bb40bde9c3c9e6b98fd5e3ea82b3ad
-  structure.steel.fatigue-check-cycle-threshold: 8cd33984856723548dcdf8f28583b612dc965075bcec0e64e3192421229d7ed9
+  structure.steel.fatigue-check-cycle-threshold: 3803875e8d6c8a87c0983e112a314d0a3d6fd5d665b1c685240b1c4e3dfd8b05
   structure.steel.first-stage-bending-check-not-plastic-bracing-check: 2ed5cd3f3b8ca3ba564146a82c90f400d146754d55cc7174e03d78a2c04a0688
   structure.steel.floor-horizontal-truss-secondary-beam-axial-force: ba1068c903dd853e84678d0298a2642fe96bd78b2013943c7c827b9c5c394387
   structure.steel.frame-column-buckling-length-restraint: 1dcc9ed39f7b2e36846a8bf1354fcd126992ebb6462c2a965dd23daf303bb932
@@ -133,9 +133,9 @@ verified_card_revisions:
   structure.steel.friction-joint-slip-coefficient: a47139b24ea6e11afa627d7861f91ab1a09049035e777db36574726ed798afca
   structure.steel.full-plastic-lateral-bracing-placement-methods: 59137862cfd60823560f10ee1b4a346f98ce9a2d3628001dda82dafa720b1f84
   structure.steel.h-beam-allowable-bending-inputs: dbd2e6c12e782e2496487608f90d8ed33a2caec519a38be9f7b4effa5f96350d
-  structure.steel.high-strength-bolt-allowable-shear-table: 18e544e7f026a6777d688d9ab634988c04ec80130a4d09517e6f083359a287f2
+  structure.steel.high-strength-bolt-allowable-shear-table: 557399ddd8c31bbdca01ba7865d0b69eeaff571c924018774c191eb703083637
   structure.steel.high-strength-bolt-hole-clearance: 9a0fb6c0b73e2029dba4960e8810887e52a1ec2f89baeeaea9082abf5667d1a8
-  structure.steel.higher-strength-requires-more-uniform-bracing: bb7f5644d8c66f0d8bb21497c1d11fb40550c2488f30085d7f3a6bbf75e35890
+  structure.steel.higher-strength-requires-more-uniform-bracing: cd3e5f5d4d2049ce7efbac45a1f7ac57034212733faed5ae3638b17ec8f6d000
   structure.steel.higher-strength-steel-reduces-depth-only-strength-governs: 6c232c86c824925c40f3eba529737de6fb8e2db24aad005aab79939f342c335d
   structure.steel.lateral-brace-strength-and-stiffness: e06e0c7bba62583c082e4a70e07726b130d224c98df712059e3096f1d32165eb
   structure.steel.lateral-bracing-enables-full-plastic-moment: ed16ce1714dbf5d53b21a1c918c75f29914ba5453ea1158ede35320358f6fbed
@@ -153,7 +153,7 @@ verified_card_revisions:
   structure.steel.through-diaphragm-thickness-mismatch-prevention: f447e42b31f499d69d42a4abd36eb055860275e784fd0dc4326816030c0526d7
   structure.steel.weld-allowable-stress-full-penetration: 613f227e018994f20b3331451af534e10c695729ff26edbc0ed99a3572e38564
   structure.steel.weld-throat-allowable-shear-independent-of-joint-form: c6db89f900ab35e03213836b03c4fdefb10572744103b473171e8f903cc5d5f9
-  structure.steel.wider-flange-reduces-bracing-demand: cfc029a885db32d8f67456310487110df7e22e679d15f1ed76410bf1399eb089
+  structure.steel.wider-flange-reduces-bracing-demand: 591f618fba3d14f871bc1438f5e65a24638f94eaa62467aebf812d4e98d72d97
   structure.steel.width-thickness-limit-decreases-with-strength: ead6d6b551ec5e04866f7eeccb9d213f7cc8cf7dd26084d761da47a39d743366
   structure.steel.wrapped-base-ductile-failure-mode: 7f1ffba7dfb925624a14b1a715e505393d32aa68c890a31f4f5d94bb357d7ac2
   structure.steel.wrapped-base-height-and-top-confinement: 6afbe47d40a281c2d51473846f69a1caa05e43bf984ab55782dfa34b71495606
@@ -640,7 +640,7 @@ questions:
       structure.steel.angle-channel-brace-effective-area: source_checked
     verified_cards:
     - structure.steel.angle-channel-brace-effective-area
-    verification_note: 原問題の「突出脚無効長さ」を、次の適用条件付き説明と照合：片側接合の山形鋼・溝形鋼引張ブレースでは、ボルト孔欠損に加えて突出脚の無効部分を控除する。
+    verification_note: 原問題の「突出脚無効長さ」を、次の適用条件付き説明と照合：片側接合の山形鋼・溝形鋼引張ブレースでボルト孔欠損と突出脚の無効部分を控除する。許容応力度計算で突出脚の半分を引く略算と本数別の評価を区別する。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 横移動拘束と柱座屈長さ
@@ -1563,7 +1563,7 @@ questions:
       structure.steel.combined-bolt-weld-construction-order: source_checked
     verified_cards:
     - structure.steel.combined-bolt-weld-construction-order
-    verification_note: 原問題の「ボルト溶接併用順序」を、次の適用条件付き説明と照合：高力ボルトを溶接より先に施工した場合は両者の耐力を加算できるが、溶接を先にした場合は全応力を溶接に負担させ、耐力を加算しない。
+    verification_note: 原問題の「ボルト溶接併用順序」を、次の適用条件付き説明と照合：高力ボルト摩擦接合とすみ肉溶接を一つの継手で併用し、先にボルトを本締めする場合は許容耐力を加算できる。溶接が先なら溶接に全応力を負担させる。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 摩擦面数と許容値
@@ -1612,7 +1612,7 @@ questions:
       structure.steel.brace-share-seismic-stress-amplification: source_checked
     verified_cards:
     - structure.steel.brace-share-seismic-stress-amplification
-    verification_note: 原問題の「ルート2の筋かい応力割増し」を、次の適用条件付き説明と照合：ラーメン・筋かい併用架構で筋かい水平力分担率βが5/7以上なら地震時応力を1.5倍、5/7未満なら1+0.7β倍に割り増す。
+    verification_note: 原問題の「ルート2の筋かい応力割増し」を、次の適用条件付き説明と照合：鉄骨造のルート2の地上階で地震時応力の割増し倍率の下限は、筋かい水平力分担率βが5/7以下なら1＋0.7β、5/7を超えるときは1.5。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: Dsと部材種別
@@ -2127,7 +2127,7 @@ questions:
       structure.steel.higher-strength-requires-more-uniform-bracing: source_checked
     verified_cards:
     - structure.steel.higher-strength-requires-more-uniform-bracing
-    verification_note: 原問題の「鋼種と横補剛数」を、次の適用条件付き説明と照合：同一断面・同じ弱軸細長比なら、SN490BはSN400Bより横補剛間隔を短くし、必要箇所数を多くする。
+    verification_note: 原問題の「鋼種と横補剛数」を、次の適用条件付き説明と照合：均等配置で同じ箇所数なら、弱軸細長比の上限はSN490Bの方が40小さい。SN400Bの上限で鋼種を替えると補剛を増やす必要がある。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 圧縮材中間補剛の設計力
@@ -2863,7 +2863,7 @@ questions:
       structure.steel.brace-bolt-count-increases-effective-area: source_checked
     verified_cards:
     - structure.steel.brace-bolt-count-increases-effective-area
-    verification_note: 原問題の「高力ボルト本数と有効断面」を、次の適用条件付き説明と照合：片側接合ブレースの有効断面積はA1=Ag-Ad'-hn×tで求める。
+    verification_note: 原問題の「高力ボルト本数と有効断面」を、次の適用条件付き説明と照合：片側接合でボルト本数別の無効長さを用いるとき、同じ断面で材軸方向に2本から3本に増やすと孔欠損は同じで突出脚の控除分が小さくなる。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: すべり前の繰返し応力
@@ -3699,7 +3699,7 @@ questions:
       structure.steel.brace-share-seismic-stress-amplification: source_checked
     verified_cards:
     - structure.steel.brace-share-seismic-stress-amplification
-    verification_note: 原問題の「ルート2筋かい分担率」を、次の適用条件付き説明と照合：ラーメン・筋かい併用架構で筋かい水平力分担率βが5/7以上なら地震時応力を1.5倍、5/7未満なら1+0.7β倍に割り増す。
+    verification_note: 原問題の「ルート2筋かい分担率」を、次の適用条件付き説明と照合：鉄骨造のルート2の地上階で地震時応力の割増し倍率の下限は、筋かい水平力分担率βが5/7以下なら1＋0.7β、5/7を超えるときは1.5。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: Dsと柱梁パネル
@@ -4311,7 +4311,7 @@ questions:
       structure.steel.wider-flange-reduces-bracing-demand: source_checked
     verified_cards:
     - structure.steel.wider-flange-reduces-bracing-demand
-    verification_note: 原問題の「フランジ幅と横補剛数」を、次の適用条件付き説明と照合：梁せい・断面積・ウェブ厚が同じなら、フランジ幅が大きい梁ほど横座屈しにくく、必要な横補剛箇所を少なくできる。
+    verification_note: 原問題の「フランジ幅と横補剛数」を、次の適用条件付き説明と照合：梁長・梁せい・断面積・ウェブ厚が同じで局部座屈がなければ、フランジ幅を広げると弱軸細長比は小さくなる。均等配置の必要箇所数は切上げ後の値が変わるときに減る。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 軽量建物の暴風時荷重組合せ
@@ -4415,7 +4415,7 @@ questions:
       structure.steel.angle-channel-brace-effective-area: source_checked
     verified_cards:
     - structure.steel.angle-channel-brace-effective-area
-    verification_note: 原問題の「突出脚の無効部分」を、次の適用条件付き説明と照合：片側接合の山形鋼・溝形鋼引張ブレースでは、ボルト孔欠損に加えて突出脚の無効部分を控除する。
+    verification_note: 原問題の「突出脚の無効部分」を、次の適用条件付き説明と照合：片側接合の山形鋼・溝形鋼引張ブレースでボルト孔欠損と突出脚の無効部分を控除する。許容応力度計算で突出脚の半分を引く略算と本数別の評価を区別する。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2022
   question: 19
@@ -4991,7 +4991,7 @@ questions:
       structure.steel.combined-bolt-weld-construction-order: source_checked
     verified_cards:
     - structure.steel.combined-bolt-weld-construction-order
-    verification_note: 原問題の「高力ボルト溶接併用順序」を、次の適用条件付き説明と照合：高力ボルトを溶接より先に施工した場合は両者の耐力を加算できるが、溶接を先にした場合は全応力を溶接に負担させ、耐力を加算しない。
+    verification_note: 原問題の「高力ボルト溶接併用順序」を、次の適用条件付き説明と照合：高力ボルト摩擦接合とすみ肉溶接を一つの継手で併用し、先にボルトを本締めする場合は許容耐力を加算できる。溶接が先なら溶接に全応力を負担させる。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 高力ボルト孔径
@@ -5826,7 +5826,7 @@ questions:
       structure.steel.fatigue-check-cycle-threshold: source_gap
     verified_cards:
     - structure.steel.fatigue-check-cycle-threshold
-    verification_note: 原問題の「疲労検討の要否」を、次の適用条件付き説明と照合：1×10^4回を超える繰返し応力を受ける部材・接合部は疲労検討を行う。
+    verification_note: 原問題の「疲労検討の要否」を、次の適用条件付き説明と照合：応力範囲が打切り限界を超え、繰返し数が1×10⁴回を超える部材・接合部を疲労検討の対象とする。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2024
   question: 19
@@ -6314,7 +6314,7 @@ questions:
       structure.steel.brace-bolt-count-increases-effective-area: source_checked
     verified_cards:
     - structure.steel.brace-bolt-count-increases-effective-area
-    verification_note: 原問題の「ボルト本数と有効断面」を、次の適用条件付き説明と照合：片側接合ブレースの有効断面積はA1=Ag-Ad'-hn×tで求める。
+    verification_note: 原問題の「ボルト本数と有効断面」を、次の適用条件付き説明と照合：片側接合でボルト本数別の無効長さを用いるとき、同じ断面で材軸方向に2本から3本に増やすと孔欠損は同じで突出脚の控除分が小さくなる。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 側面すみ肉の力伝達
@@ -6499,7 +6499,7 @@ questions:
       structure.steel.higher-strength-requires-more-uniform-bracing: source_checked
     verified_cards:
     - structure.steel.higher-strength-requires-more-uniform-bracing
-    verification_note: 原問題の「鋼種と均等横補剛数」を、次の適用条件付き説明と照合：同一断面・同じ弱軸細長比なら、SN490BはSN400Bより横補剛間隔を短くし、必要箇所数を多くする。
+    verification_note: 原問題の「鋼種と均等横補剛数」を、次の適用条件付き説明と照合：均等配置で同じ箇所数なら、弱軸細長比の上限はSN490Bの方が40小さい。SN400Bの上限で鋼種を替えると補剛を増やす必要がある。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 断面二次半径と圧縮許容値
@@ -7189,7 +7189,7 @@ questions:
       structure.steel.brace-share-seismic-stress-amplification: source_checked
     verified_cards:
     - structure.steel.brace-share-seismic-stress-amplification
-    verification_note: 原問題の「ルート2筋かい分担率」を、次の適用条件付き説明と照合：ラーメン・筋かい併用架構で筋かい水平力分担率βが5/7以上なら地震時応力を1.5倍、5/7未満なら1+0.7β倍に割り増す。
+    verification_note: 原問題の「ルート2筋かい分担率」を、次の適用条件付き説明と照合：鉄骨造のルート2の地上階で地震時応力の割増し倍率の下限は、筋かい水平力分担率βが5/7以下なら1＋0.7β、5/7を超えるときは1.5。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 冷間成形柱梁耐力比

@@ -173,6 +173,40 @@ def test_reserves_across_chapters_and_publications():
         priority.check_reserves(data, plans)
 
 
+def test_figure_code_is_a_locator_and_only_the_actual_choice_matches_a_reserve():
+    row = decision("図の比較")
+    data = dict(subject="構造", decisions=[row])
+    source = dict(evidence(2023, ref="例示資料 p.10（問11 肢2）"),
+                  figure_code="05111", question=11, choice=2)
+    row["evidence"] = [source]
+    plan = dict(subject="構造", decisions=[dict(reserve=["05111"])], years={"05111": 2023})
+    priority.check_reserves(data, [plan])
+    plan = dict(subject="構造", decisions=[dict(reserve=["05112"])], years={"05112": 2023})
+    with pytest.raises(ValueError, match="初見用"):
+        priority.check_reserves(data, [plan])
+    source.update(ref="例示資料 p.10（問11 全体）", choice=None)
+    with pytest.raises(ValueError, match="初見用"):
+        priority.check_reserves(data, [plan])
+
+
+@pytest.mark.parametrize("change", [
+    {"figure_code": 5111}, {"figure_code": "5111"}, {"figure_code": "05121"},
+    {"question": 12}, {"choice": 3}, {"choice": None}, {"ref": "掲載コード 05112"},
+])
+def test_figure_code_requires_consistent_explicit_location(change):
+    source = dict(ref="例示資料 問11 肢2", figure_code="05111", question=11, choice=2)
+    with pytest.raises(ValueError, match="図"):
+        priority.evidence_location({**source, **change})
+
+
+@pytest.mark.parametrize("missing", ["question", "choice"])
+def test_figure_code_cannot_infer_a_missing_location_from_text(missing):
+    source = dict(ref="例示資料 問11 肢2", figure_code="05111", question=11, choice=2)
+    del source[missing]
+    with pytest.raises(ValueError, match="図"):
+        priority.evidence_location(source)
+
+
 def test_reserves_use_structured_numbers_and_ignore_year_in_title():
     plan = dict(subject="構造", decisions=[dict(reserve=["05112"])], years={"05112": 2023})
     row = decision("比較")

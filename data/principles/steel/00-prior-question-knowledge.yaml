@@ -1011,16 +1011,25 @@ principles:
   order: 31
   type: rule
   principle: メタルタッチ継手の直接伝達分
-  conclusion: 引張応力が生じるおそれがなく、端面を削り仕上げ等で密着させる柱継手では、圧縮力・曲げモーメントそれぞれの1/4までを接触面から直接伝達するとみなせる。
+  conclusion: 引張応力が生じず、端面を削り仕上げとして密着させる柱継手では、圧縮力・曲げモーメントそれぞれの1/4までを接触面から直接伝達するとみなせる。
   reason: 教材に記載なし
   conditions:
-  - 断面に引張応力が生じない
-  - 削り仕上げ等で端面を密着
+  - 柱と柱の継手で断面に引張応力が生じない
+  - 端面を削り仕上げとして密着させる
   source:
     pages:
     - 172
     question_codes:
     - '24162'
+    authoritative_sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第67条第2項（柱の端面の仕上げ、柱継手と柱脚の直接伝達分）
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_67
+      supports:
+      - statement
+      - explanation
+      - conditions
   prerequisites: []
   editorial_status: source_checked
   verification:
@@ -1028,9 +1037,9 @@ principles:
     explanation_completeness: complete
     conditions_completeness: complete
   display_content:
-    rule: 柱と柱の継手で、端面が直接伝えるとみなせる圧縮力は最大200kNです。
+    rule: この柱継手で接触面から直接伝わるとみなせる圧縮力は、800kNのうち最大200kNです。
     applicability:
-    - 柱の端面を平らに仕上げて密着させ、引張応力が生じるおそれがなければ、端面どうしが押し合って力の一部を伝えられます。
+    - 柱の両端面を削り仕上げで平らにして密着させ、断面に引張応力が生じないときは、端面どうしが押し合って力の一部を伝えられます。
     - この条件で柱継手に認める直接伝達分の上限は、圧縮力の4分の1です。
     numbers_exceptions:
     - 800kN×1/4＝200kN。最大まで見込んでも、残りの600kNは接合部で伝える必要があります。
@@ -1042,10 +1051,10 @@ principles:
       related: S-K6-COLUMN-SPLICE-MINIMUM-DESIGN-STRENGTH
       more_title: 曲げモーメントにも使える？
   question:
-    prompt: 引張応力のおそれがなく端面を密着させた柱継手に圧縮力800kNが作用する。接触面から直接伝達するとみなす圧縮力の上限として、正しい結論はどちらか。
+    prompt: 柱と柱の継手で、両端面を削り仕上げとして密着させ、断面に引張応力は生じない。圧縮力800kNが作用するとき、接触面から直接伝達するとみなせる圧縮力の上限について、正しい結論はどちらか。
     choices:
-      A: 200kNまでとする
-      B: 400kNまでとする
+      A: 200kN
+      B: 400kN
     correct: A
 - id: S-K6-MINIMIZE-WELD-DISTORTION-AND-RESIDUAL-STRESS
   order: 32

@@ -26,7 +26,8 @@ def evidence_location(e):
     # A four-digit year in a title like 過去問2023 is not a question number.
     questions = {int(n) for n in re.findall(r"問\s*([0-9]{1,2})(?![0-9])", ref)}
     choices = {int(n) for n in re.findall(r"肢\s*([0-9]+)", ref)}
-    for q, k in re.findall(r"(?:教材|コード)\s*[0-9]{2}([0-9]{2})([0-9])(?![0-9])", ref):
+    codes = re.findall(r"(?:教材|コード)\s*[0-9]{2}([0-9]{2})([0-9])(?![0-9])", ref)
+    for q, k in codes:
         questions.add(int(q))
         choices.add(int(k))
     # Reject compact lists such as 肢1・2, but allow 問11-3 and a trailing publication year.
@@ -39,6 +40,14 @@ def evidence_location(e):
     choice = e.get("choice", next(iter(choices), None))
     require(all(n is None or (type(n) is int and n > 0) for n in (question, choice)),
             "問番号と肢番号は正の整数です")
+    if "figure_code" in e:
+        # 図全体の掲載コードの末尾は個々の肢を表さない。
+        code = e["figure_code"]
+        require(is_text(code) and re.fullmatch(r"[0-9]{5}", code) and not codes,
+                "図全体の掲載コードは ref から分けて figure_code に5桁の文字列で記してください")
+        require(e.get("question") == int(code[2:4]) and "choice" in e
+                and questions <= {question} and choices <= {choice},
+                f"図問題の question と choice を明記し、出典と照合してください。{ref}")
     return question, choice
 
 
