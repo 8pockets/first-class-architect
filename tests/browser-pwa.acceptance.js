@@ -1327,6 +1327,13 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.equal(await count.textContent(), "（2問）");
     assert.match(await cards.first().locator("[data-principle-link]").getAttribute("href"), /\/chapters\/rc\/#/);
     await cards.first().locator("[data-answer-skip]").click();
+    // Failed mock images collapse to source links and can move Save mid-click.
+    const reference = cards.first().locator(".lesson-images");
+    await reference.waitFor();
+    if (await reference.evaluate(node => node.open)) {
+      await reference.locator("figure + figure a").scrollIntoViewIfNeeded();
+      await reference.locator("img").first().waitFor({ state: "detached" });
+    }
     const memo = cards.first().locator(".understanding-note textarea");
     await memo.fill("保存したメモ");
     await cards.first().getByText("メモを保存").click();
