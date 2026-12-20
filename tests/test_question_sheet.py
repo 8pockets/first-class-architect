@@ -98,9 +98,10 @@ def test_rc_sheet_exports_typed_explanation_and_source(catalog):
     assert [row[12] for row in rows] == [first, rule]
     assert rows[0][:4] == ("K7-R1 Q001", "鉄筋コンクリート構造（RC造）", "梁の設計", "骨格")
     assert rows[1][0] == "K7-R1 Q003"
-    assert rows[0][8].startswith("結論：")
-    assert rows[1][8].startswith("規定：")
-    assert "\n適用範囲：" in rows[1][8]
+    assert rows[0][8].startswith("答えの決め手：")
+    assert rows[1][8].startswith("答えの決め手：")
+    assert "\n鉄筋から柱へ渡す力を比べる：" in rows[1][8]
+    assert "\n間違えやすい点：" in rows[1][8]
     assert "P22（問題コード 02113・27121）" in rows[1][9]
     assert rows[1][10:] == ("", f"{BASE_URL}chapters/rc/#{study_id}", rule)
 

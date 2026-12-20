@@ -604,6 +604,51 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.deepEqual(await snapshot(), before);
   });
 
+  it("compares RC boundary cases without changing answers or saving a trial", async t => {
+    const { page, login } = await open(t);
+    await page.goto("/chapters/rc/?view=list");
+    await login.waitFor();
+    const demos = page.locator(".principle-card:visible .rule-demo");
+    const expected = {
+      "rc-order": ["せん断が先", { 1: "同時に到達", 1.2: "曲げが先" }],
+      "rc-slab": ["80mm", { 3200: "80mm", 3400: "85mm", 4800: "120mm" }],
+      "rc-vibration": ["検討が必要", { 149: "検討が必要", 151: "省略できる" }],
+      "rc-modulus": ["1.26倍", { 24: "1.00倍", 60: "1.36倍" }],
+      "rc-span": ["150kN", { 3: "200kN", 6: "100kN" }],
+      "rc-spacing": ["100mm", { 1000: "100mm", 1001: "150mm" }],
+      "rc-moment": ["324kN・m", { 75: "310.5kN・m", 100: "297kN・m" }],
+      "rc-pitch": ["220mm", { 480: "240mm", 500: "250mm", 520: "250mm" }],
+    };
+    assert.equal(await demos.count(), Object.keys(expected).length);
+    assert.equal(await demos.locator("svg").count(), 0);
+    await demos.evaluateAll(nodes => nodes.forEach(node => node.closest("[data-answer-disclosure]").open = true));
+    await page.waitForFunction(() => document.querySelectorAll(".rule-demo .demo-result").length === 8);
+    const results = await demos.evaluateAll((panels, expected) => {
+      const snapshot = () => JSON.stringify([
+        [...document.querySelectorAll(".answer-key, [data-answer-result]")].map(node => node.textContent),
+        { ...localStorage },
+      ]);
+      const before = snapshot();
+      const cases = {};
+      for (const panel of panels) {
+        const result = () => panel.querySelector(".demo-result strong").textContent.replace(/\s/g, "");
+        const name = panel.dataset.demo;
+        const first = result(), samples = {};
+        for (const value of Object.keys(expected[name][1])) {
+          panel.querySelector(`[data-value="${value}"]`).click();
+          samples[value] = result();
+          if (panel.querySelector(".demo-comparison").hidden) throw Error(name);
+        }
+        panel.querySelector("[data-demo-reset]").click();
+        if (result() !== first || !panel.querySelector(".demo-comparison").hidden) throw Error(name);
+        cases[name] = [first, samples];
+      }
+      return { cases, unchanged: snapshot() === before };
+    }, expected);
+    assert.deepEqual(results.cases, expected);
+    assert.ok(results.unchanged);
+  });
+
   it("shows images below the explanation text, opens the viewer and keeps sources on failure", async (t) => {
     const { context, page, login, requests } = await open(t);
     const path = "/api/v1/explanation-images/rc";
@@ -624,7 +669,14 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     const [metadata] = await Promise.all([page.waitForResponse(path), eye.click()]);
     assert.equal(metadata.status(), 200);
     assert.ok(await card.locator("[data-answer-disclosure][open]").isVisible());
-    const image = card.locator(".three-point + .explanation-image img");
+    const reference = card.locator(".lesson-images");
+    await reference.waitFor();
+    if (!await reference.evaluate(node => node.open)) {
+      assert.equal(await reference.locator("img").count(), 0);
+      await reference.locator("summary").click();
+    }
+    const image = reference.locator(".explanation-image img").first();
+    await image.waitFor();
     await image.scrollIntoViewIfNeeded();
     const explanation = await card.locator(".three-point").boundingBox();
     assert.ok(explanation.y + explanation.height <= (await image.boundingBox()).y);
@@ -1302,6 +1354,13 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.equal(await count.textContent(), "（2問）");
     assert.match(await cards.first().locator("[data-principle-link]").getAttribute("href"), /\/chapters\/rc\/#/);
     await cards.first().locator("[data-answer-skip]").click();
+    // Failed mock images collapse to source links and can move Save mid-click.
+    const reference = cards.first().locator(".lesson-images");
+    await reference.waitFor();
+    if (await reference.evaluate(node => node.open)) {
+      await reference.locator("figure + figure a").scrollIntoViewIfNeeded();
+      await reference.locator("img").first().waitFor({ state: "detached" });
+    }
     const memo = cards.first().locator(".understanding-note textarea");
     await memo.fill("保存したメモ");
     await cards.first().getByText("メモを保存").click();

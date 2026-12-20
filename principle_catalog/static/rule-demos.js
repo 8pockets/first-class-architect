@@ -3,6 +3,14 @@
 
   // Pure calculations. The values used by the question stay separate from the experiment.
   const baseline = {
+    "rc-order": { limit: 0.8 },
+    "rc-slab": { span: 2800 },
+    "rc-vibration": { thickness: 150 },
+    "rc-modulus": { strength: 48 },
+    "rc-span": { span: 4 },
+    "rc-spacing": { distance: 800 },
+    "rc-moment": { depth: 50 },
+    "rc-pitch": { depth: 440 },
     "yield-ratio": { stress: 325 },
     slenderness: { length: 4000 },
     plate: { thickness: 12 },
@@ -76,6 +84,22 @@
         s,
       );
     switch (kind) {
+      case "rc-order":
+        return track("limit", "せん断の限界（倍率）", 0.5, 1.5, 0.1, [0.5, 0.8, 1, 1.2, 1.5], s, lessons[kind].format);
+      case "rc-slab":
+        return track("span", "短辺の長さ", 2000, 4800, 200, [2800, 3200, 3400, 4800], s, mm);
+      case "rc-vibration":
+        return track("thickness", "床版の厚さ", 140, 160, 1, [149, 150, 151], s, mm);
+      case "rc-modulus":
+        return track("strength", "設計基準強度", 24, 60, 6, [24, 36, 48, 60], s, v => v + " N/mm²");
+      case "rc-span":
+        return track("span", "内法スパン", 3, 8, 1, [3, 4, 6, 8], s, v => v + " m");
+      case "rc-spacing":
+        return track("distance", "梁面からの距離", 0, 1800, 1, [800, 1000, 1001, 1500], s, mm);
+      case "rc-moment":
+        return track("depth", "下縁から重心まで", 40, 100, 5, [40, 50, 75, 100], s, mm);
+      case "rc-pitch":
+        return track("depth", "梁の全せい", 300, 700, 20, [440, 480, 500, 520], s, mm);
       case "yield-ratio":
         return control("stress", "鋼材", [[325, "X"], [450, "Y"]], s);
       case "slenderness":
@@ -361,7 +385,129 @@
   const uplift = load => 80 - 50 - load;
   const damper = support => 10 - support;
 
+  // RC limits depend on the assumptions in each question. Compare with the
+  // original values on every trial, including the equality at each boundary.
+  const mm = value => value + " mm";
+  const shearFirst = limit => limit < 1 ? "せん断が先" : limit > 1 ? "曲げが先" : "同時に到達";
+  const slabMinimum = span => Math.max(80, span / 40);
+  const serviceCheck = thickness => thickness > 150 ? "省略できる" : "検討が必要";
+  const modulusRatio = strength => Math.cbrt(strength / 24);
+  const modulusText = strength => modulusRatio(strength).toFixed(2) + "倍";
+  const beamShear = span => 600 / span;
+  const columnSpacing = distance => distance <= 1000 ? 100 : 150;
+  const moment = depth => 0.9 * 2000 * 300 * (650 - depth) / 1e6;
+  const beamSpacing = depth => Math.min(depth * 3 / 4, depth / 2, 250);
+
+  function boundary(title, low, high, cutoff, value, left, right) {
+    const x = n => 33 + 288 * (n - low) / (high - low);
+    const split = x(cutoff);
+    return drawing("limit", title + "。現在 " + mm(value), 132,
+      words(177, 21, title, ink, "middle", 15) +
+      box(33, 61, split - 33, 14, "#b6d9fc") + box(split, 61, 321 - split, 14, "#ffcc81") +
+      stroke(split, 52, split, 85, ink, 2) + dot(x(value), 68, 6, ink, "white", 1) +
+      words((33 + split) / 2, 48, left, blue) + words((split + 321) / 2, 48, right, accent) +
+      [low, cutoff, high].map(n => words(x(n), 101, n, secondary)).join("") +
+      words(177, 123, "● 現在 " + mm(value), ink));
+  }
+  function limits(limit) {
+    const row = (name, value, y, color) =>
+      words(12, y + 5, name, ink, "start") + box(90, y - 9, value * 135, 18, color) +
+      words(340, y + 5, value.toFixed(1), color, "end");
+    return drawing("loads", "曲げ降伏は1.0、せん断の限界は" + limit.toFixed(1), 110,
+      row("曲げ降伏", 1, 25, blue) + row("せん断", limit, 62, accent) +
+      stroke(225, 8, 225, 81, ink, 1, dash) + words(180, 100, "荷重の倍率（曲げ降伏を1.0とする）", ink));
+  }
+
   const lessons = {
+    "rc-order": {
+      lab: "どちらの限界が先に来る？",
+      prompt: "曲げ降伏の荷重を1.0に固定し、せん断の限界を変えます。",
+      format: v => v.toFixed(1),
+      art: ({ limit }) => limits(limit),
+      result: ({ limit }) => ["到達順", shearFirst(limit),
+        limit === 1 ? "両方とも1.0です。この比較では先後を決められません。" :
+          `${limit.toFixed(1)} は1.0より${limit < 1 ? "小さいため、曲げ降伏に届く前にせん断の限界に達します" : "大きいため、先に曲げ降伏に達します"}。`],
+      table: ({ limit }) => comparison([
+        ["せん断の限界", "0.8", limit.toFixed(1)], ["到達順", shearFirst(0.8), shearFirst(limit)],
+      ]),
+    },
+    "rc-slab": {
+      lab: "短辺を延ばすと必要な厚さは？",
+      prompt: "もう一方の辺を4800 mmに固定します。3200 mmの前後を比べましょう。",
+      art: ({ span }) => plot({ horizontal: "短辺の有効張り間長さ（mm）", vertical: "厚さの下限（mm）",
+        ticks: [2000, 2800, 3200, 4000, 4800], ceiling: 120, value: span, result: slabMinimum }),
+      result: ({ span }) => ["厚さの下限", measure(slabMinimum(span), "mm"),
+        `${span} ÷ 40 ＝ ${span / 40} mm。${span === 3200 ? "二つの下限がともに80 mmです。" : "80 mmと比べて大きい方を採ります。"}`],
+      table: ({ span }) => comparison([
+        ["短辺", mm(2800), mm(span)], ["短辺の1/40", mm(70), mm(span / 40)], ["下限", mm(80), mm(slabMinimum(span))],
+      ]),
+    },
+    "rc-vibration": {
+      lab: "150 mmちょうどなら？",
+      prompt: "短辺の有効長さは4500 mm。厚さを1 mmずつ変え、変形・振動の検討を省ける範囲を確認します。",
+      art: ({ thickness }) => boundary("厚さ（mm）", 140, 160, 150, thickness, "150以下", "150を超える"),
+      result: ({ thickness }) => ["厚さによる判定", serviceCheck(thickness),
+        `4500 ÷ 30 ＝ 150 mm。${thickness} mmは150 mmを${thickness > 150 ? "超えています" : "超えていません"}。`],
+      table: ({ thickness }) => comparison([
+        ["厚さ", mm(150), mm(thickness)], ["判定", serviceCheck(150), serviceCheck(thickness)],
+      ]),
+    },
+    "rc-modulus": {
+      lab: "強度とヤング係数の増え方を比べる",
+      prompt: "単位容積質量などは同じとし、24 N/mm²のときのヤング係数を1とします。",
+      unit: "N/mm²",
+      art: ({ strength }) => plot({ horizontal: "設計基準強度（N/mm²）", vertical: "ヤング係数の比",
+        ticks: [24, 30, 36, 42, 48, 54, 60], ceiling: 2, value: strength, result: modulusRatio, format: modulusText }),
+      result: ({ strength }) => ["ヤング係数", modulusText(strength),
+        `強度は${strength} ÷ 24 ＝ ${strength / 24}倍。その立方根を小数第2位まで表示します。`],
+      table: ({ strength }) => comparison([
+        ["強度の比", "2倍", strength / 24 + "倍"], ["係数の比", modulusText(48), modulusText(strength)],
+      ]),
+    },
+    "rc-span": {
+      lab: "同じ両端の曲げでスパンを変える",
+      prompt: "両端の曲げモーメントの絶対値の和は600 kN・mです。6 mと4 mを比べましょう。",
+      unit: "m",
+      art: ({ span }) => plot({ horizontal: "内法スパン（m）", vertical: "せん断力（kN）",
+        ticks: [3, 4, 5, 6, 7, 8], ceiling: 200, value: span, result: beamShear }),
+      result: ({ span }) => ["せん断力", measure(digit(beamShear(span)), "kN"),
+        `600 ÷ ${span} ${600 % span === 0 ? "＝" : "≒"} ${digit(beamShear(span))} kN。スパンが短いほど大きくなります。`],
+      table: ({ span }) => comparison([
+        ["内法スパン", "4 m", span + " m"], ["せん断力", "150 kN", digit(beamShear(span)) + " kN"],
+      ]),
+    },
+    "rc-spacing": {
+      lab: "柱のどこから帯筋の間隔が変わる？",
+      prompt: "小径は500 mm、主筋径は20 mm。上と下のうち、近い方の梁面までの距離を動かします。",
+      art: ({ distance }) => boundary("梁面からの距離（mm）", 0, 1800, 1000, distance, "1000以内", "1000を超える"),
+      result: ({ distance }) => ["間隔の上限", measure(columnSpacing(distance), "mm"),
+        `${distance} mmは柱端の範囲${distance <= 1000 ? "内" : "外"}です。位置から決まる${columnSpacing(distance)} mmは、主筋径の15倍の300 mmより小さい値です。`],
+      table: ({ distance }) => comparison([
+        ["梁面から", mm(800), mm(distance)], ["上限", mm(100), mm(columnSpacing(distance))],
+      ]),
+    },
+    "rc-moment": {
+      lab: "鉄筋の位置で曲げの強さはどう変わる？",
+      prompt: "全せいは650 mm。下縁から引張筋の重心までの距離を変えて略算します。",
+      art: ({ depth }) => splitBar("全せい 650 mm", 650, 650 - depth, " mm", "有効せい", "重心から下縁"),
+      result: ({ depth }) => ["曲げ終局強度", measure(digit(moment(depth)), "kN・m"),
+        `有効せいは650 − ${depth} ＝ ${650 - depth} mm。0.9 × 2000 × 300 × ${650 - depth} を100万で割ります。`],
+      table: ({ depth }) => comparison([
+        ["有効せい", mm(600), mm(650 - depth)], ["強度", "324 kN・m", digit(moment(depth)) + " kN・m"],
+      ]),
+    },
+    "rc-pitch": {
+      lab: "梁せいを変えて三つの上限を比べる",
+      prompt: "施行令の条件に、この設問の設計条件を加えます。全せい500 mmの前後に注目してください。",
+      art: ({ depth }) => plot({ horizontal: "梁の全せい（mm）", vertical: "間隔の上限（mm）",
+        ticks: [300, 400, 500, 600, 700], ceiling: 300, value: depth, result: beamSpacing }),
+      result: ({ depth }) => ["間隔の上限", measure(beamSpacing(depth), "mm"),
+        `全せいの3/4は${depth * 3 / 4} mm、1/2は${depth / 2} mm。250 mmも加えた三つのうち、最小値を採ります。`],
+      table: ({ depth }) => comparison([
+        ["全せいの3/4", mm(330), mm(depth * 3 / 4)], ["全せいの1/2", mm(220), mm(depth / 2)],
+        ["固定の上限", mm(250), mm(250)], ["採用値", mm(220), mm(beamSpacing(depth))],
+      ]),
+    },
     "yield-ratio": {
       lab: "降伏点から引張強さまでの差を比べる",
       prompt: "XとYを切り替えます。引張強さは同じ500 N/mm²です。",
@@ -578,7 +724,7 @@
       if (track) {
         const value = state[track.dataset.param];
         track.value = value;
-        const label = brace ? fraction(value) : value + " " + (lesson.unit || "mm");
+        const label = lesson.format ? lesson.format(value) : brace ? fraction(value) : value + " " + (lesson.unit || "mm");
         track.setAttribute("aria-valuetext", label);
         root.querySelector("output").textContent = label;
       }
