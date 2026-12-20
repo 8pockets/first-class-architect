@@ -4,7 +4,6 @@
 .rule-lesson .three-point dd { margin: 0; }
 .rule-lesson .three-point > div:first-child dt { margin-top: 10px; }
 .rule-lesson .three-point > div:first-child dd:first-of-type {
-  font-weight: 620;
   font-size: 1.03rem;
   line-height: 1.7;
 }
