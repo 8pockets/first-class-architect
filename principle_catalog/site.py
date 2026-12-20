@@ -305,7 +305,7 @@ def _explanation(catalog: Catalog | ChapterCatalog, item: Principle, facets: Car
         return main
     # The old edge-distance illustration shows minimum values only.
     if lesson.demo != "edge-max":
-        extra += '<details class="lesson-images" hidden><summary>参考画像を見る</summary></details>'
+        extra += '<details class="lesson-images" hidden open><summary>参考画像</summary></details>'
     origin = _source_label(catalog, item)
     source_label = f"{catalog.manifest.source_title}　" if origin and isinstance(catalog, Catalog) else ""
     sources = (f"<p>{escape(source_label + origin)}</p>" if origin else "") + _authoritative_sources(item)

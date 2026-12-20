@@ -435,7 +435,35 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.ok(await retry.isHidden());
   });
 
-  it("keeps rule experiments separate from answers and defers reference images", async t => {
+  it("opens reference images with the explanation and lets the reader collapse them", async t => {
+    const { page, login, requests } = await open(t);
+    await page.route("https://image.test/minimum", route => route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><rect width="100" height="100"/></svg>',
+    }));
+    await page.goto("/chapters/steel/?view=list&type=rule");
+    await login.waitFor();
+    const card = page.locator(".principle-card").filter({ has: page.locator('[data-demo="edge-min"]') });
+    const reference = card.locator(".lesson-images");
+    const image = reference.locator("img");
+    assert.ok(!requests.includes("/api/v1/explanation-images/steel"));
+    assert.equal(await image.count(), 0);
+    await card.locator("[data-answer-disclosure] > summary").click();
+    await reference.waitFor();
+    assert.ok(await reference.evaluate(node => node.open));
+    assert.equal(await card.locator(".lesson-more").evaluate(node => node.open), false);
+    await image.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector(".lesson-images img")?.naturalWidth > 0);
+    assert.ok(await image.isVisible());
+    assert.equal(await reference.locator("a").getAttribute("href"), "https://source.test/minimum");
+    await reference.locator("summary").click();
+    assert.ok(await image.isHidden());
+    await reference.locator("summary").click();
+    await image.waitFor();
+    assert.equal(await image.count(), 1);
+  });
+
+  it("keeps rule experiments separate from answers", async t => {
     const { page, login, requests } = await open(t);
     await page.goto("/chapters/steel/?view=list&type=rule");
     await login.waitFor();
@@ -449,9 +477,6 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       await card.locator("[data-answer-disclosure]").evaluate(node => { node.open = true; });
       await demo(kind).locator(".demo-result").waitFor();
     }
-    const reference = cards.filter({ has: demo("edge-min") }).locator(".lesson-images");
-    await reference.waitFor();
-    assert.ok(!requests.includes("/minimum"));
     const readOriginal = () => page.evaluate(() => ({
       answers: [...document.querySelectorAll(".answer-key, [data-answer-result]")].map(node => node.textContent),
       stored: { ...localStorage },
@@ -512,8 +537,10 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await demo("brace").locator(".demo-drawing button").last().click();
     await page.locator(".image-viewer[open] svg").waitFor();
     await page.locator(".image-viewer header button").click();
-    await reference.locator("summary").click();
+    const reference = cards.filter({ has: demo("edge-min") }).locator(".lesson-images");
+    await reference.scrollIntoViewIfNeeded();
     await reference.locator(".explanation-image a").waitFor();
+    assert.equal(await cards.locator(".lesson-images:visible").count(), 1);
     await page.waitForFunction(() => !document.querySelector(".lesson-images img"));
     assert.ok(requests.includes("/minimum"));
     assert.ok(await demo("edge-min").isVisible());
