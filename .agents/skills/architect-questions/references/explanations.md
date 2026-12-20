@@ -128,16 +128,18 @@ save_lesson_snapshot() {
 save_lesson_snapshot before
 ```
 
-改訂後は `validate` とビルドを通し、同じシェルで次を実行する。章の規定全問が対象の場合に限り `--all-rules` を使う。原理・識別全問を改訂するときは、代わりに `--types principle identification` を指定する。変更を許すのは解説列・出典列だけで、個人の学習データは読み込まない。復習データの不一致は、問題の判断が変わったのかを確認して解決する。
+改訂後は同じシェルで次を実行する。変更を許すのは解説列・出典列だけ。型を指定しない場合は、どちらかが変わった全問を検査する。見出しと本文の対応、段落・比較表の順序、出典を、台帳から再生成したセル全文と照合する。個人の学習データは読み込まない。復習データの不一致は、問題の判断が変わったのかを確認して解決する。
 
 ```sh
 uv run --locked python -m principle_catalog validate
 save_lesson_snapshot after
 uv run --locked python .agents/skills/architect-questions/scripts/check_lessons.py \
   --chapter "$CHAPTER" --before "$WORK/before.json" --after "$WORK/after.json" \
-  --reviews "$WORK/before/assets/review-items.json" "$WORK/after/assets/review-items.json" --all-rules
+  --reviews "$WORK/before/assets/review-items.json" "$WORK/after/assets/review-items.json"
 ```
 
-RC造の全問を改訂するときは、保存前に `CHAPTER=rc` とし、照合時の `--all-rules` を `--types principle rule` に替える。同じ判断を保った改訂は `data/principles/chapters/review-revisions/rc.yaml` で、学習IDをキーに改訂後の `content` と改訂前の公開済み `revision` を対応させる。改題や正答変更には使わない。
+型ごとの全問改訂では、照合コマンドの末尾に指定を追加して、解説の変更対象が予定した範囲に過不足なく一致し、対象外の出典を変更していないことも確認する。規定全問は `--all-rules`、鉄骨の原理・識別全問は `--types principle identification`、RC造全問は `--types principle rule`。RC造では改訂前の保存から `CHAPTER=rc` にする。
+
+RC造で同じ判断を保った改訂は `data/principles/chapters/review-revisions/rc.yaml` で、学習IDをキーに改訂後の `content` と改訂前の公開済み `revision` を対応させる。改題や正答変更には使わない。
 
 画面は公開用とWorkers用の共通カードで確認する。ローカルのWorkers環境はCIの手順に沿って通常の出力先にビルドし、`wrangler deploy --dry-run` でモック用バンドルを作る。`npm run test:pwa` でWebKitとChromiumの操作を点検し、`npm run dev:mock` の `/chapters/steel/?view=list` や `/chapters/rc/?view=list` で例を読む。型別に確認するときは `&type=principle`、`&type=identification`、`&type=rule` のいずれかを付ける。個人のアカウントで一括閲覧しない。

@@ -20,37 +20,63 @@ def is_text(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def evidence_location(e):
+    """One evidence entry identifies one question or one choice within it."""
+    ref = unicodedata.normalize("NFKC", e["ref"])
+    # A four-digit year in a title like 過去問2023 is not a question number.
+    questions = {int(n) for n in re.findall(r"問\s*([0-9]{1,2})(?![0-9])", ref)}
+    choices = {int(n) for n in re.findall(r"肢\s*([0-9]+)", ref)}
+    for q, k in re.findall(r"(?:教材|コード)\s*[0-9]{2}([0-9]{2})([0-9])(?![0-9])", ref):
+        questions.add(int(q))
+        choices.add(int(k))
+    # Reject compact lists such as 肢1・2, but allow 問11-3 and a trailing publication year.
+    combined = re.search(
+        r"(?:問\s*[0-9]{1,2}\s*[・、,〜~–]|肢\s*[0-9]+\s*[・、,/〜~–-])\s*[0-9]{1,2}(?![0-9])"
+        r"|(?:教材|コード)\s*[0-9]{5}\s*[・、,/〜~–-]\s*[0-9]{5}(?![0-9])", ref)
+    require(not combined and len(questions) <= 1 and len(choices) <= 1,
+            f"複数の問・肢は出典を分けてください。{ref}")
+    question = e.get("question", next(iter(questions), None))
+    choice = e.get("choice", next(iter(choices), None))
+    require(all(n is None or (type(n) is int and n > 0) for n in (question, choice)),
+            "問番号と肢番号は正の整数です")
+    return question, choice
+
+
 def check_reserves(data, plans):
-    """章や掲載媒体が異なっても、同じ科目・年度・問・肢は初見用から外さない。"""
-    reserved = set()
+    """同一科目の全章で、作問用・初見用・採点用の所在を照合する。"""
+    reserved, used = set(), set()
     for plan in plans:
         require(isinstance(plan, dict) and plan.get("subject") == data["subject"],
                 "初見用の計画は同じ科目のものを指定してください")
         for row in plan["decisions"]:
-            for code in row.get("reserve", []):
-                require(is_text(code) and re.fullmatch(r"[0-9]{5}", code), "初見用コードを確認してください")
-                year = plan["years"][code]
-                require(type(year) is int and 1000 <= year <= 9999, "初見用の出題年度を確認してください")
-                reserved.add((year, int(code[2:4]), int(code[4])))
-    if not reserved:
-        return
+            for field in ("sources", "reserve"):
+                for code in row.get(field, []):
+                    require(is_text(code) and re.fullmatch(r"[0-9]{5}", code), "作問用・初見用コードを確認してください")
+                    year = plan["years"][code]
+                    require((field == "sources" and year is None) or
+                            (type(year) is int and 1000 <= year <= 9999), f"{code} の出題年度を確認してください")
+                    key = (year, int(code[2:4]), int(code[4]))
+                    if field == "reserve":
+                        require(key not in reserved, f"初見用の肢が重複しています。{key}")
+                        reserved.add(key)
+                    else:
+                        used.add(key)
+
+    def overlaps(year, question, choice):
+        if year is not None and choice is not None:
+            return (year, question, choice) in reserved
+        # 年度が未確定なら全年度、肢を特定しない図問題なら設問全体を照合する。
+        return any(year in (None, y) and question == q and choice in (None, k) for y, q, k in reserved)
+
+    for key in used:
+        require(not overlaps(*key), f"作問用と初見用が重なっています。{key}")
     for row in data["decisions"]:
         for e in row["evidence"]:
-            ref = unicodedata.normalize("NFKC", e["ref"])
-            question = re.search(r"問\s*([0-9]+)", ref)
-            choice = re.search(r"肢\s*([0-9]+)", ref)
-            code = re.search(r"(?:教材|コード)\s*[0-9]{2}([0-9]{2})([0-9])(?![0-9])", ref)
-            q = int(question[1]) if question else int(code[1]) if code else e.get("question")
-            k = int(choice[1]) if choice else int(code[2]) if code else e.get("choice")
-            require(e["match"] != "直接" or (type(q) is int and q > 0),
+            q, k = evidence_location(e)
+            require(not reserved or e["match"] != "直接" or q is not None,
                     f"{row['judgment']} の問番号を明記してください")
-            if q is None:
-                continue
-            require(type(q) is int and (k is None or type(k) is int), "問番号と肢番号は整数です")
-            # 肢を特定しない図問題は設問全体と照合する。
-            overlap = any(e["year"] in (None, year) and q == n and k in (None, i)
-                          for year, n, i in reserved)
-            require(not overlap, f"{row['judgment']} に初見用と重なる出典があります。除外して再集計してください")
+            require(not overlaps(e["year"], q, k),
+                    f"{row['judgment']} に初見用と重なる出典があります。除外して再集計してください")
 
 
 def grade(points):

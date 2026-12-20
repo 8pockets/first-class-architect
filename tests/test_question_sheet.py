@@ -1,6 +1,8 @@
 import json
+import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
@@ -280,19 +282,33 @@ def test_unassessed_draft_can_be_reviewed_before_publication(tmp_path):
     number = 1 + max(r["number"] for s in chapter["sections"] for r in s["principles"])
     item = dict(section["principles"][0], id="review-sample", number=number)
     item["question"]["prompt"] = "試作例。" + item["question"]["prompt"]
+    illustrated = dict(item, id="review-with-figure", number=number + 1, question={
+        "prompt": "下図で囲まれた面積を比べる。正しい結論はどちらか。",
+        "choices": {"A": "図1が大きい", "B": "図2が大きい"}, "correct": "A",
+        "figure": "hysteresis-loops-v1",
+    })
     draft = {"id": "rc", "question_edition": chapter["question_edition"],
-             "sections": [{**section, "principles": [item]}]}
+             "sections": [{**section, "principles": [item, illustrated]}]}
     source, out = tmp_path / "draft.yaml", tmp_path / "out"
     source.write_text(yaml.safe_dump(draft, allow_unicode=True))
     subprocess.run([sys.executable, str(script), "--repo", str(root),
                     "--draft", str(source), "--out", str(out)], check=True)
     preview = json.loads((out / "export.json").read_text())
     assert preview["headers"][13:17] == ["理解メモ", "学習優先度", "前提問題", "新規導入順（全層）"]
-    assert preview["prerequisites"] == {"RC-K7-REVIEW-SAMPLE": []}
+    assert preview["prerequisites"] == {"RC-K7-REVIEW-SAMPLE": [], "RC-K7-REVIEW-WITH-FIGURE": []}
     assert preview["headers"][23] == "学習ID"
-    assert preview["learning_ids"] == {"RC-K7-REVIEW-SAMPLE": "structure.rc.review-sample"}
+    assert preview["learning_ids"] == {"RC-K7-REVIEW-SAMPLE": "structure.rc.review-sample",
+                                       "RC-K7-REVIEW-WITH-FIGURE": "structure.rc.review-with-figure"}
     report = json.loads((out / "report.json").read_text())
     assert report["study_order"]["rc"]["links"] >= 77
     assert report["study_order"]["steel"]["order_checked"]
     assert len(preview["rows"][0]) == 13
     assert "review-sample" in (out / "priority.yaml").read_text()
+    blind = (out / "questions.md").read_text()
+    image, = re.findall(r"!\[.*?\]\(([^)]+\.svg)\)", blind)
+    assert blind.index(illustrated["question"]["prompt"]) < blind.index(image) < blind.index("図1が大きい")
+    svg = ET.parse(out / image).getroot()
+    assert svg.tag == "{http://www.w3.org/2000/svg}svg"
+    assert svg.get("aria-label") and svg.findall(".//{http://www.w3.org/2000/svg}path")
+    assert "図1" in "".join(svg.itertext()) and "図2" in "".join(svg.itertext())
+    assert "正答" not in blind and item["conclusion"] not in blind and "rc-order" not in blind

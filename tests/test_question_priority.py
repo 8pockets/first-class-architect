@@ -173,6 +173,53 @@ def test_reserves_across_chapters_and_publications():
         priority.check_reserves(data, plans)
 
 
+def test_reserves_use_structured_numbers_and_ignore_year_in_title():
+    plan = dict(subject="構造", decisions=[dict(reserve=["05112"])], years={"05112": 2023})
+    row = decision("比較")
+    data = dict(subject="構造", decisions=[row])
+    for ref in ("過去問2023 問１１ 肢２", "過去問2023 教材 05112"):
+        row["evidence"] = [evidence(2023, ref=ref)]
+        with pytest.raises(ValueError, match="初見用"):
+            priority.check_reserves(data, [plan])
+    # The title's numbers can refer to the book's own exercise.
+    row["evidence"] = [dict(evidence(2023, ref="演習 問3 肢1"), question=11, choice=2)]
+    with pytest.raises(ValueError, match="初見用"):
+        priority.check_reserves(data, [plan])
+    row["evidence"][0]["choice"] = 3
+    priority.check_reserves(data, [plan])
+    for ref in ("公式 問11-3", "問11 肢3 / 2023年度"):
+        row["evidence"] = [dict(evidence(2023, ref=ref), question=11, choice=3)]
+        priority.check_reserves(data, [plan])
+
+
+@pytest.mark.parametrize("ref", ["問11 肢1・肢2", "問11 肢1、2", "教材 05111・05112",
+                                 "問11 肢1 / 問12 肢1", "問11 肢1、教材 05112"])
+def test_combined_evidence_must_be_split_even_with_explicit_fields(ref):
+    row = decision("比較")
+    row["evidence"] = [dict(evidence(2023, ref=ref), question=11, choice=1)]
+    plan = dict(subject="構造", decisions=[dict(reserve=["05112"])], years={"05112": 2023})
+    with pytest.raises(ValueError, match="分け"):
+        priority.check_reserves(dict(subject="構造", decisions=[row]), [plan])
+
+
+def test_every_plan_is_checked_against_all_other_plans_even_without_scored_evidence():
+    data = dict(subject="構造", decisions=[decision("比較")])
+    held = dict(subject="構造", decisions=[dict(reserve=["05112"])], years={"05112": 2023})
+    # Two different publications can reference the same exam choice.
+    for key in ("sources", "reserve"):
+        other = dict(subject="構造", decisions=[{key: ["23112"]}], years={"23112": 2023})
+        for plans in ([held, other], [other, held]):
+            with pytest.raises(ValueError, match="初見用"):
+                priority.check_reserves(data, plans)
+        other["years"]["23112"] = 2022
+        priority.check_reserves(data, [held, other])
+    shared = dict(subject="構造", decisions=[dict(sources=["05113"])] * 2, years={"05113": 2023})
+    priority.check_reserves(data, [held, shared])
+    unknown = dict(subject="構造", decisions=[dict(sources=["23112"])], years={"23112": None})
+    with pytest.raises(ValueError, match="初見用"):
+        priority.check_reserves(data, [held, unknown])
+
+
 def test_backtest_hides_current_and_future_evidence_and_recomputes_promotions():
     data = dict(subject="構造", decisions=[
         decision("a", [2024, 2025, 2026]), decision("b", [2025, 2026]),

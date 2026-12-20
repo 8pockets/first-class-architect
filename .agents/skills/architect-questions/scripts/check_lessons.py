@@ -48,7 +48,7 @@ def main():
     sys.path.insert(0, str(Path.cwd()))
     from principle_catalog.catalog import load_catalog, display_facets
     from principle_catalog.chapters import load_chapters
-    from principle_catalog.question_sheet import question_sheet_id
+    from principle_catalog.question_sheet import question_sheet_id, question_sheet_rows
 
     before, after = load(args.before), load(args.after)
     changed, sources = compare(before, after)
@@ -56,30 +56,36 @@ def main():
     chapters = {c.id: c for c in load_chapters(catalog.taxonomy.display_schema)}
     chapter = {"steel": catalog, **chapters}[args.chapter]
     rows = {row[12]: row for row in after["rows"]}
-    types = set(args.types or ["rule"])
-    exact = args.all_rules or bool(args.types)
-    selected, counts, by_type = set(), Counter(), Counter()
-    for item in chapter.principles:
-        if item.editorial_status != "source_checked" or item.type not in types:
-            continue
-        key = question_sheet_id(chapter, item)
-        selected.add(key)
-        by_type[item.type] += 1
-        require(key in rows, f"{key} が問題一覧にありません")
-        facets = display_facets(chapter, item)
-        if not facets.lesson:
-            require(not exact, f"{key} が旧形式です")
-            continue
-        counts["lessons"] += 1
-        for field in ("table", "diagram", "demo", "more", "related"):
-            counts[field] += int(bool(getattr(facets.lesson, field)))
-        for section in facets.sections:
-            require(section.label in rows[key][8] and all(x in rows[key][8] for x in section.values),
-                    f"{key} の解説に欠落があります。{section.label}")
-    if exact:
-        require(set(by_type) == types, f"対象問題のない型があります。{sorted(types - set(by_type))}")
+    published = {question_sheet_id(chapter, p): p for p in chapter.principles
+                 if p.editorial_status == "source_checked"}
+    require(rows.keys() == published.keys(), "公開問題と問題一覧のIDが一致しません")
+    types = {"rule"} if args.all_rules else set(args.types or [])
+    if types:
+        missing = types - {p.type for p in published.values()}
+        require(not missing, f"対象問題のない型があります。{sorted(missing)}")
+        selected = {key for key, p in published.items() if p.type in types}
         require(changed == selected, f"指定した型と変更対象に差分があります。{sorted(selected ^ changed)}")
         require(sources <= selected, f"対象外の出典が変更されています。{sorted(sources - selected)}")
+
+    # Match entire cells, including the heading paired with each paragraph and table row.
+    touched = changed | sources
+    counts, by_type = Counter(lessons=0), Counter()
+    if touched:
+        expected = question_sheet_rows(catalog, args.chapter, "https://preview.invalid/", sorted(touched))
+        for row in expected:
+            key = row[12]
+            item = published[key]
+            by_type[item.type] += 1
+            require(rows[key][8] == row[8], f"{key} の解説が台帳と一致しません。見出し・本文・順序を確認してください")
+            require(rows[key][9] == row[9], f"{key} の出典が台帳と一致しません")
+            lesson = display_facets(chapter, item).lesson
+            if not lesson:
+                require(key not in changed, f"{key} が旧形式です")
+                continue
+            counts["lessons"] += 1
+            for field in ("table", "diagram", "demo", "more", "related"):
+                counts[field] += int(bool(getattr(lesson, field)))
+        require({r[12] for r in expected} == touched, "変更箇所と検査対象のIDが一致しません")
     report = {"chapter": args.chapter, "questions": len(rows), "types": by_type, "rules": by_type["rule"],
               "changed": len(changed), "sources": len(sources), **counts}
     if args.reviews:

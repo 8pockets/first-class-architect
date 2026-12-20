@@ -20,6 +20,17 @@ def steel():
     return load_catalog()
 
 
+def assert_sheet_lesson(text, facets):
+    blocks = []
+    for facet in facets.sections:
+        assert facet.values
+        if facet.kind == "table":
+            blocks.extend([facet.label, *facet.values])
+        else:
+            blocks.append(f"{facet.label}：{' '.join(facet.values)}")
+    assert text == "\n".join(blocks)
+
+
 def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revisions(steel):
     from collections import Counter
 
@@ -38,9 +49,7 @@ def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revis
         assert 'class="lesson-sources"' in rendered
         assert ("<table" in rendered) == bool(lesson.table)
         assert ('class="lesson-more"' in rendered) == bool(lesson.more)
-        for facet in facets.sections:
-            assert facet.label in rows[item.id]
-            assert facet.values and all(text in rows[item.id] for text in facet.values)
+        assert_sheet_lesson(rows[item.id], facets)
         if lesson.demo:
             demos.add(lesson.demo)
         if lesson.diagram:
@@ -70,9 +79,7 @@ def test_rc_cards_and_sheet_keep_each_lesson_and_only_the_approved_revision(stee
         assert _question_revision(changed, facets) != item.review_revision.revision
         rendered = _explanation(rc, item, facets)
         assert 'class="lesson-sources"' in rendered and 'class="lesson-images"' in rendered
-        for facet in facets.sections:
-            assert facet.label in text[item.id]
-            assert facet.values and all(value in text[item.id] for value in facet.values)
+        assert_sheet_lesson(text[item.id], facets)
         if lesson.diagram:
             diagrams.add(lesson.diagram)
             assert RC_DIAGRAMS[lesson.diagram][0] in rendered
