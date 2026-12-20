@@ -675,9 +675,11 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       assert.equal(await reference.locator("img").count(), 0);
       await reference.locator("summary").click();
     }
-    const image = reference.locator(".explanation-image img").first();
+    // The lazy image can have zero height until its caption enters the viewport.
+    const figure = reference.locator(".explanation-image").first();
+    await figure.scrollIntoViewIfNeeded();
+    const image = figure.locator("img");
     await image.waitFor();
-    await image.scrollIntoViewIfNeeded();
     const explanation = await card.locator(".three-point").boundingBox();
     assert.ok(explanation.y + explanation.height <= (await image.boundingBox()).y);
     await card.locator("figure + figure a").scrollIntoViewIfNeeded();
