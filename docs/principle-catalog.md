@@ -32,7 +32,12 @@
 
 どの型でも、新しい解説には「答えの決め手」「問題ごとの小見出しと本文」「間違えやすい点」「覚え方」を置く。 [作問スキルの記入例と照合手順](../.agents/skills/architect-questions/references/explanations.md) に沿って `display_content.lesson` を加える。`heading`、`mistake`、`takeaway` を記載し、必要な場合に比較表、模式図または操作例、補足、関連問題を付ける。参照画像は解説内の折りたたみを開いてから取得する。操作例の入力値と判定はそのカード内の試算として扱い、採点・保存・コピー用の解答には使わない。
 
-既存の鉄骨の解説を改訂する場合は、`manifest.yaml` の設問監査と `exam-coverage.yaml` の該当カードの監査をやり直す。同一の判断を問う表現改善なら、`review-revisions.yaml` で改訂後の内容に対して改訂前の公開学習版を対応させる。問題一覧のI・J列以外に意図しない変更がなく、`review-items.json` に差分がないことを確かめる。
+同じ知識・判断・正答を保つ解説の改訂では、改訂後の `_content_revision` を `content`、改訂前の公開済み `assets/review-items.json` の学習版を `revision` として、学習IDごとに記録する。問題や解説が記録した内容と一致するときだけ学習版を引き継ぐ。問う内容を変更する場合は対応する項目を削除する。
+
+- 鉄骨構造は [鉄骨の学習版](../data/principles/steel/review-revisions.yaml) を使い、`manifest.yaml` の設問監査と `exam-coverage.yaml` の該当カードの監査をやり直す。
+- 追加章は `data/principles/chapters/review-revisions/<チャプターID>.yaml` を使う。[RC造の例](../data/principles/chapters/review-revisions/rc.yaml) では `structure.rc.〜` が学習ID。学習版を引き継ぐ問題がなければファイルは不要。
+
+公開前に問題一覧のI・J列以外に意図しない変更がなく、`review-items.json` に差分がないことを確かめる。
 
 ## 新しいチャプターを追加する
 
@@ -71,7 +76,7 @@
 
 印刷時の通し番号は表示順に付く。版付きの参照番号は絞り込み後も引き継ぐ。問題文・選択肢・正解・図・解説の変更は原則として新しい版になる。保存済みの旧版の履歴は当時の状態で残る。
 
-同じ知識・判断・正答を保った鉄骨の言い換えに限り、[学習の版の引き継ぎ](../data/principles/steel/review-revisions.yaml) に問題IDごとに改稿後の内容のハッシュ（`_content_revision`）と公開済みの学習の版（`assets/review-items.json` の `revision`）を組にして記録できる。内容が一致するときだけ進捗を引き継ぐ。次に問う内容を変えるときは該当行を削除する。監査値と公式出題の対応は引き継ぎの有無にかかわらず再確認する。
+学習版の引き継ぎの有無にかかわらず、監査値と公式出題の対応を再確認する。
 
 - [鉄骨関連の公式出題照合と保守方法](./research/steel-official-exam-coverage.md)
 - [既存169問の根拠確認](./research/steel-source-completion-2026-10.md) · [本試験知識表14項目の確認記録](https://github.com/8pockets/first-class-architect/blob/f826fe2e0942f39f82e6e600698d0db2a53c807e/docs/research/steel-source-completion-00-2026-10.md)

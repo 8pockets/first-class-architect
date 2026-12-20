@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 from typing import cast
@@ -169,6 +169,10 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
     taxonomy = TaxonomyProjection(
         schema, (TaxonomyGroup(group_id, title, 1, tuple(sections.values())),), assignments,
     )
+    revisions_path = path.parent / "review-revisions" / path.name
+    if revisions_path.exists():
+        revisions = validation._load_review_revisions(revisions_path, set(assignments))
+        principles = [replace(item, review_revision=revisions.get(item.id)) for item in principles]
     chapter = ChapterCatalog(
         chapter_id, title, order, tuple(principles), taxonomy, tiers, question_edition, question_numbers,
     )

@@ -169,6 +169,8 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
     rc_data = Path("data/principles/chapters/rc.yaml").read_text()
     (directory / "rc.yaml").write_text(rc_data)
     first_section = yaml.safe_load(rc_data)["sections"][0]
+    # The one-question example has no second card for the RC lesson's link.
+    first_section["principles"][0]["display_content"]["lesson"].pop("related", None)
     example = {
         "version": 1,
         "id": "example",

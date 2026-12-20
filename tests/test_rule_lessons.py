@@ -7,7 +7,9 @@ import pytest
 
 from principle_catalog import catalog
 from principle_catalog.catalog import CatalogError, display_facets, load_catalog
+from principle_catalog.chapters import load_chapters
 from principle_catalog.lesson_diagrams import DIAGRAMS
+from principle_catalog.rc_diagrams import RC_DIAGRAMS
 from principle_catalog.models import RuleDisplayContent
 from principle_catalog.question_sheet import question_sheet_rows
 from principle_catalog.site import _content_revision, _explanation, _question_revision
@@ -47,7 +49,41 @@ def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revis
         "slip", "bolts", "edge-min", "edge-max", "brace",
         "yield-ratio", "slenderness", "plate", "uplift", "damper",
     }
-    assert diagrams == set(DIAGRAMS)
+    assert diagrams == set(DIAGRAMS) - set(RC_DIAGRAMS)
+
+
+def test_rc_cards_and_sheet_keep_each_lesson_and_only_the_approved_revision(steel):
+    from collections import Counter
+
+    rc = next(c for c in load_chapters(steel.taxonomy.display_schema) if c.id == "rc")
+    assert Counter(item.type for item in rc.principles) == {"principle": 144, "rule": 36}
+    sheet = question_sheet_rows(steel, "rc", "https://test.example/")
+    text = {row[11].split("#")[1]: row[8] for row in sheet}
+    demos, diagrams = set(), set()
+    for item in rc.principles:
+        facets = display_facets(rc, item)
+        lesson = facets.lesson
+        assert lesson and lesson.mistake and lesson.takeaway
+        assert item.review_revision.content == _content_revision(item, facets)
+        assert _question_revision(item, facets) == item.review_revision.revision
+        changed = replace(item, question=replace(item.question, prompt=item.question.prompt + "（改題）"))
+        assert _question_revision(changed, facets) != item.review_revision.revision
+        rendered = _explanation(rc, item, facets)
+        assert 'class="lesson-sources"' in rendered and 'class="lesson-images"' in rendered
+        for facet in facets.sections:
+            assert facet.label in text[item.id]
+            assert facet.values and all(value in text[item.id] for value in facet.values)
+        if lesson.diagram:
+            diagrams.add(lesson.diagram)
+            assert RC_DIAGRAMS[lesson.diagram][0] in rendered
+        if lesson.demo:
+            demos.add(lesson.demo)
+            assert f'data-demo="{lesson.demo}"' in rendered
+    assert diagrams == set(RC_DIAGRAMS)
+    assert demos == {
+        "rc-order", "rc-slab", "rc-vibration", "rc-modulus",
+        "rc-span", "rc-spacing", "rc-moment", "rc-pitch",
+    }
 
 
 @pytest.mark.parametrize("kind", ["principle", "identification", "rule"])
