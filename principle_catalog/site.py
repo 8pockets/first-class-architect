@@ -339,8 +339,6 @@ def _action_icon(name: str) -> str:
         "chart": '<path d="M5 20v-7m7 7V4m7 16V9" stroke-width="2.5"/>',
         "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/>',
         "date": '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>',
-        "rc": '<g transform="scale(0.5)"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="m8 18 16-8 16 8-16 9Z" fill="#fff"/><path d="m8 18 16 9v16L8 34Z" fill="#e6f1ff"/><path d="m40 18-16 9v16l16-9Z" fill="#bfdcff"/><path d="M14 18V8m10 5V3m10 15V8M24 23V13m-10 1 10-5 10 5-10 5Z"/><path d="M12 25h.2M19 31h.2m-5 2h.2m15-2h.2m5-4h.2m-1 6h.2" stroke-width="2"/></g></g>',
-        "steel": '<g transform="scale(0.5)"><g stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="m6 29 17-10 18 8-17 11Z" fill="#e0edff"/><path d="m24 38 17-11v4L24 42Z" fill="#9bc6fd"/><path d="m17 34 17-10V10L17 20Z" fill="#a8d0ff"/><path d="M6 16 23 6l18 8-17 10Z" fill="#f1f7ff"/><path d="m24 24 17-10v4L24 28Z" fill="#b1d2fa"/><path d="m6 16 18 8v4l-7-3v10l7 3v4L6 34v-4l7 3V23l-7-3Z" fill="#fff"/></g></g>',
         "logo": '<g transform="scale(0.75)"><g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"><path d="M3 25V10l13-7 13 7v15L16 31ZM3 10l13 7 13-7M16 17v14M9.5 28V14l13-7m0 21V14l-13-7"/></g></g>',
         "eye": '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
         "eye-off": '<path d="m3 3 18 18M10.6 5.1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.1 3.9M6.2 6.2A21 21 0 0 0 2 12s3.5 7 10 7a13 13 0 0 0 5.8-1.8M10 10a3 3 0 0 0 4 4"/>',
@@ -1907,6 +1905,11 @@ def _review_items(chapters: list[tuple[str, str, Catalog | ChapterCatalog, tuple
     return result
 
 
+def _chapter_number(catalog: Catalog | ChapterCatalog) -> int | None:
+    edition = catalog.question_edition if isinstance(catalog, ChapterCatalog) else catalog.question_editions.current
+    return int(edition.partition("-")[0].removeprefix("K")) if edition else None
+
+
 def _chapter_home(
     base_url: str,
     chapters: list[tuple[str, str, Catalog | ChapterCatalog, tuple[Principle, ...]]],
@@ -1932,20 +1935,28 @@ def _chapter_home(
     for chapter_id, title, catalog, items in chapters:
         href = escape(urljoin(link_base, f"chapters/{chapter_id}/"))
         priorities = load_priorities(chapter_id, items, published_subset=True)
+        number = _chapter_number(catalog)
+        badge = f'<span class="chapter-number">{number:02d}</span>' if number is not None else ""
         cards.append(f"""
         <li>
           <a class="chapter-card card card--default" href="{href}" data-chapter-link="{chapter_id}">
             <div class="chapter-title">
-              <span class="chapter-icon">{_action_icon(chapter_id if chapter_id in ("steel", "rc") else "logo")}</span>
-              <h2>{escape(title)}</h2>
+              {badge}
+              <h2>{escape(title).replace("構造（", "<wbr>構造（")}</h2>
               {_action_icon("right")}
             </div>
             <p data-chapter-count>全{len(items)}問</p>
             <div class="chapter-progress" data-chapter-progress hidden>
-              <p class="chapter-plan">今日の学習 <strong data-chapter-plan></strong></p>
+              <div class="chapter-plan">
+                今日の学習
+                <p data-chapter-plan>{_action_icon("check")}<strong></strong><span></span></p>
+              </div>
               <div class="progress-pair">{_PROGRESS_ROWS}</div>
-              <p data-chapter-mastery></p>
-              <p data-chapter-weakness></p>
+              <dl class="chapter-stats">
+                <div data-chapter-mastery><dt>平均習熟度</dt> <dd></dd></div>
+                <div data-chapter-weakness><dt>苦手</dt> <dd></dd></div>
+                <div data-chapter-tried><dt>独力で試した</dt> <dd></dd></div>
+              </dl>
             </div>
           </a>
         </li>""")
@@ -2146,13 +2157,15 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
         )}
         for chapter in chapters:
             chapter_pages[f"chapters/{chapter.id}/index.html"] = _page(base_url, chapter, worker=worker)
-        chapter_pages["favorites/index.html"] = _collection_page(base_url, index_chapters, worker=worker)
-        chapter_pages["mastery/index.html"] = _collection_page(base_url, index_chapters, worker=worker, mastery=True)
+        # Sort only the UI. Keep the review manifest stable and unnumbered chapters in order/id order.
+        navigation = sorted(index_chapters, key=lambda row: _chapter_number(row[2]) or float("inf"))
+        chapter_pages["favorites/index.html"] = _collection_page(base_url, navigation, worker=worker)
+        chapter_pages["mastery/index.html"] = _collection_page(base_url, navigation, worker=worker, mastery=True)
         for name, html in chapter_pages.items():
             page_path = temp / name
             page_path.parent.mkdir(parents=True)
             page_path.write_text(html, encoding="utf-8")
-        root_page = _chapter_home(base_url, index_chapters, worker=worker)
+        root_page = _chapter_home(base_url, navigation, worker=worker)
         (temp / "index.html").write_text(root_page, encoding="utf-8")
         (temp / "404.html").write_text(root_page, encoding="utf-8")
         (research / "index.html").write_text(

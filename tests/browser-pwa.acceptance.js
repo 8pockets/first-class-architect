@@ -143,6 +143,42 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.equal(await chapterLinks.locator("[data-chapter-progress]:visible").count(), count);
   });
 
+  it("keeps chapter titles and daily counts aligned in two columns starting at 360px", async t => {
+    const { page, login, synced } = await open(t);
+    await page.goto("/");
+    await login.waitFor();
+    const cards = page.locator("[data-chapter-link]");
+    for (const signedIn of [false, true]) {
+      if (signedIn) {
+        await login.click();
+        await synced();
+      }
+      for (const width of [320, 359, 360, 390, 768]) {
+        await page.setViewportSize({ width, height: 844 });
+        const layout = await cards.evaluateAll(links => links.map(link => {
+          const { top, left } = link.getBoundingClientRect();
+          const info = link.querySelector("[data-chapter-count]:not([hidden]), [data-chapter-progress]:not([hidden])");
+          return { top, left, infoTop: info.getBoundingClientRect().top, guest: info.hasAttribute("data-chapter-count"),
+            overflow: [link, ...link.querySelectorAll("h2, .chapter-plan, .progress-caption, .chapter-stats")]
+              .some(el => el.scrollWidth > el.clientWidth + 1) };
+        }));
+        assert.ok(layout.length >= 2);
+        for (const [i, card] of layout.entries()) {
+          assert.equal(card.guest, !signedIn);
+          assert.equal(card.overflow, false, `chapter ${i} overflows at ${width}px`);
+          if (width >= 360 && i % 2) {
+            assert.ok(card.left > layout[i - 1].left);
+            assert.equal(card.top, layout[i - 1].top);
+            assert.equal(card.infoTop, layout[i - 1].infoTop);
+          } else {
+            assert.equal(card.left, layout[0].left);
+            if (i) assert.ok(card.top > layout[i - 1].top);
+          }
+        }
+      }
+    }
+  });
+
   it("keeps the header aligned when a long chapter introduces a scrollbar", async t => {
     const { page, login, synced } = await open(t, { isMobile: false });
     await page.goto("/");
@@ -1097,7 +1133,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await synced();
     assert.equal(await panel.locator("summary strong").innerText(), "平均習熟度 Lv.1.7");
     assert.equal(await panel.locator("[data-measured]").textContent(), `判定済み 3 / ${seed.total}問`);
-    assert.equal(await page.locator('[data-chapter-link="rc"] [data-chapter-mastery]').innerText(), "平均習熟度 Lv.1.5");
+    assert.equal(await page.locator('[data-chapter-link="rc"] [data-chapter-mastery]').textContent(), "平均習熟度 Lv.1.5");
     assert.equal(await panel.getAttribute("open"), null);
     await panel.locator("summary").click();
     assert.equal(await panel.locator(".mastery-row").count(), 6);

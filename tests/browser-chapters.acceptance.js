@@ -70,6 +70,10 @@ async (page) => {
   try {
     const phone = cloud.view;
     await phone.goto(worker);
+    await phone.locator("#chapter-list").waitFor();
+    const chapterOrder = await phone.locator("[data-chapter-link]").evaluateAll(links =>
+      links.map(link => link.querySelector(".chapter-number").textContent + "-" + link.dataset.chapterLink));
+    check(chapterOrder.join() === "04-loads,05-planning,06-steel,07-rc,10-timber", "Unexpected textbook order");
     await expectText(chapter(phone, "steel"), "全311問");
     await expectText(chapter(phone, "rc"), "全180問");
     await expectText(chapter(phone, "timber"), "全58問");
@@ -158,7 +162,8 @@ async (page) => {
     }
     await returnToChapters(phone);
     await expectText(chapter(phone, "steel").locator("[data-chapter-started]"), "10");
-    await expectText(chapter(phone, "steel").locator("[data-chapter-plan]"), "全10問 完了");
+    await expectText(chapter(phone, "steel").locator("[data-chapter-plan]"), "完了 / 全10問");
+    check(await chapter(phone, "steel").locator('[data-icon="check"]').isVisible(), "Missing completion mark");
     await chapter(phone, "rc").click();
     await phone.locator("#study-resume").click();
     await active(phone).first().waitFor();

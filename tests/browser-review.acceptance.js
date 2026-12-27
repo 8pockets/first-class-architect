@@ -58,7 +58,9 @@ async (page) => {
     await synced();
     await view.goto(base);
     await synced();
-    await view.locator('[data-chapter-link="rc"] [data-chapter-weakness]').getByText("苦手 1問 ／ 独力で試した 2問").waitFor();
+    const rc = view.locator('[data-chapter-link="rc"]');
+    await rc.locator("[data-chapter-weakness]").getByText("1問", { exact: true }).waitFor();
+    await rc.locator("[data-chapter-tried]").getByText("2問", { exact: true }).waitFor();
     check(errors.length === 0, errors.join("\n"));
     return "RC 320px: missed, recovered, filtered by section, correctly answered, improving, reloaded TOP";
   } finally { await context.close(); }
