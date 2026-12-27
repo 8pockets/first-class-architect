@@ -6,6 +6,8 @@
   const history = globalThis.ArchitectAnswerHistory;
   const routes = globalThis.ArchitectStudyNavigation;
   const cloud = globalThis.ArchitectSteel;
+  try { localStorage.setItem("architect-last-subject:v1", document.body.dataset.subject || "structure"); }
+  catch { /* Optional preference. */ }
   const dashboard = document.getElementById("study-dashboard");
   if (!catalog || !engine || !history || !routes || !dashboard) return;
   const $ = (id) => document.getElementById(id);
@@ -325,7 +327,7 @@
     }
   };
   const sessionRoute = (screen) => ({ view: screen, set: engine.sessionIdentity(state) });
-  const isPrivate = (route) => routes.sessionView(route.view) ||
+  const isPrivate = (route) => route.view === "due" || routes.sessionView(route.view) ||
     Boolean(route.filters?.levels || (route.filters?.review && route.filters.review !== "all"));
   const plainClick = (event) => !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0);
 
@@ -338,6 +340,32 @@
     });
   }
 
+  // A snapshot of due cards, not a second journal session. Answers use the
+  // same history. Keep the last card readable even when it leaves the queue.
+  const duePanel = $("due-review");
+  let dueIds = [];
+  let dueCount = 0;
+  function updateDue() {
+    if (!duePanel || duePanel.hidden) return;
+    $("due-remaining").textContent = dueCount ? "残り" + dueCount + "問" : "復習完了";
+    const reviews = nextItems.filter(item => item.kind === "review");
+    $("due-next").hidden = !reviews.length || reviews.some(item => dueIds.includes(item.itemId));
+  }
+  function showDue(prerequisite, preserve) {
+    if (!preserve || !dueIds.length) {
+      dueIds = nextItems.filter(item => item.kind === "review").map(item => item.itemId);
+    }
+    const ids = prerequisite ? [...dueIds, prerequisite.dataset.studyId] : dueIds;
+    catalog.showCards(ids, { ordered: true, preserveAnswers: preserve });
+    $("empty-state").hidden = true;
+    updateDue();
+  }
+  $("due-next")?.addEventListener("click", () => {
+    refreshDashboard();
+    showDue(null, false);
+    focusAndScroll(duePanel);
+  });
+
   function displayRoute(route, { scroll, keepFocus = false, restored = false, preserve = false } = {}) {
     const previousView = view;
     const session = routes.sessionView(route.view);
@@ -348,6 +376,12 @@
     let target;
 
     view = route.view;
+    const due = view === "due";
+    if (duePanel) {
+      duePanel.hidden = !due || needsLogin;
+      dashboard.hidden = due;
+      if (!due || needsLogin) dueIds = [];
+    }
     if (restored) editingSearch = false;
     notice.hidden = true;
     catalog.root.hidden = false;
@@ -364,6 +398,13 @@
         conflict ? "先に途中セットの競合を選んでください。" :
           "この学習セットのURLは現在のセットと一致しません。";
       target = notice;
+    } else if (due) {
+      setMode(null);
+      if (browser) browser.hidden = true;
+      $("catalog-heading").hidden = true;
+      duePanel.hidden = false;
+      showDue(prerequisite, previousView === "due" && Boolean(restored || prerequisite || preserve));
+      target = prerequisite ?? duePanel;
     } else if (session) {
       if (view !== "study" && !finished()) {
         navigation.go(sessionRoute("study"), { replace: true });
@@ -442,6 +483,8 @@
     daily = totals.daily;
     planDay = day;
     nextItems = totals.nextItems;
+    dueCount = totals.dueCount;
+    updateDue();
     syncResume();
     const metrics = $("study-metrics");
     const cells = [

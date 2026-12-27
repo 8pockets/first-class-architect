@@ -1,0 +1,7 @@
+{
+  "structure": {"title":"構造","series":"K","sheet":"LEARNING_SPREADSHEET_ID","folders":["構造/項目別ファイル_文章問題","構造/項目別ファイル_力学計算"]},
+  "construction": {"title":"施工","series":"C","sheet":"CONSTRUCTION_SPREADSHEET_ID","folders":["施工/項目別ファイル"]},
+  "planning": {"title":"計画","series":"P","sheet":"PLANNING_SPREADSHEET_ID","folders":["環境設備・計画/項目別ファイル_計画"]},
+  "environment": {"title":"環境・設備","series":"E","sheet":"ENVIRONMENT_SPREADSHEET_ID","folders":["環境設備・計画/項目別ファイル_環境","環境設備・計画/項目別ファイル_設備"]},
+  "law": {"title":"法規","series":"L","sheet":"LAW_SPREADSHEET_ID","folders":["法規/項目別ファイル"]}
+}

@@ -1,3 +1,4 @@
+import { chapterSubject, sheetId } from "./subjects.ts";
 import { SheetsError, type SheetsClient } from "./sheets.ts";
 
 const TTL_SECONDS = 300;
@@ -62,7 +63,7 @@ export async function explanationImages(
   if (!questions.length) return null;
   const title = (chapter === "rc" ? "RC造" : questions[0].title) + "の問題一覧";
   const [ids, rows] = await sheets.explanationImageRows(
-    env.GOOGLE_SERVICE_ACCOUNT_JSON, env.LEARNING_SPREADSHEET_ID, title,
+    env.GOOGLE_SERVICE_ACCOUNT_JSON, sheetId(env, chapterSubject(chapter)), title,
   );
   const images = publicImages(questions, ids.values, rows.values);
   const expiresAt = Date.now() + TTL_SECONDS * 1000;

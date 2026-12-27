@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""構造の教材PDFを特定し、本試験知識表の所在を拾う。本文・解説・正答は書き出さない。"""
+"""各科目の教材PDFを特定し、本試験知識表の所在を拾う。本文・解説・正答は書き出さない。"""
 import argparse
 import hashlib
 import json
@@ -11,6 +11,17 @@ import sys
 import unicodedata
 
 
+def subject_folders():
+    registry = Path("principle_catalog/subjects.json")
+    if not registry.is_file():
+        registry = Path(__file__).resolve().parents[4] / registry
+    if not registry.is_file():
+        registry = Path.home() / "Documents/first-class-architect/principle_catalog/subjects.json"
+    subjects = json.loads(registry.read_text(encoding="utf-8"))
+    root = Path.home() / "Documents/一級建築士勉強教材/合格ロケット_2026.py/download.py"
+    return {root / folder: key for key, subject in subjects.items() for folder in subject["folders"]}
+
+
 def resolve_pdf(value):
     """明示されたパスはそのまま使い、ファイル名だけなら章別教材と通し版も探す。"""
     path = Path(value).expanduser()
@@ -20,9 +31,9 @@ def resolve_pdf(value):
         if not path.is_file():
             raise ValueError(f"指定のPDFが見つかりません {path}")
         return path.resolve()
-    root = Path.home() / "Documents/一級建築士勉強教材/合格ロケット_2026.py/download.py/構造"
+    folders = subject_folders()
     matches = set()
-    for folder in (root / "項目別ファイル_文章問題", root, Path.cwd()):
+    for folder in {*folders, *(path.parent for path in folders), Path.cwd()}:
         if not folder.is_dir():
             continue
         for file in folder.iterdir():
@@ -46,7 +57,9 @@ def inspect_pdf(pdf):
     match = re.search(r"^Pages:\s+(\d+)\s*$", info.stdout, re.M)
     if not match or not int(match[1]):
         raise ValueError("PDFのページ数を確認できません")
-    return {**identity(pdf), "path": str(pdf), "page_count": int(match[1])}
+    subject = subject_folders().get(pdf.parent)
+    return {**identity(pdf), "path": str(pdf), "page_count": int(match[1]),
+            **({"catalog_subject": subject} if subject else {})}
 
 
 def index_pdf(pdf, first, last, subject, topic, expect):

@@ -30,7 +30,8 @@
 
   function validateChapterSession(value, chapter) {
     const session = validateSession(value);
-    const prefix = "structure." + chapter + ".";
+    const prefix = /^(construction|planning|law|environment)-/.test(chapter)
+      ? chapter.replace("-", ".") + "." : "structure." + chapter + ".";
     if (chapter !== "steel" && session.items.some(({ itemId }) => !itemId.startsWith(prefix))) {
       throw new Error("学習セットに別のチャプターの問題が含まれています。");
     }
@@ -189,6 +190,7 @@
     const reviewTotal = reviewDone + due.length;
     const newTotal = Math.min(DAILY_NEW, newDone + newLeft);
     return {
+      dueCount: due.length,
       daily: { total: reviewTotal + newTotal, remaining, reviews: reviewTotal, fresh: newTotal,
         extra: Math.max(0, newDone - DAILY_NEW) },
       // Only offer an optional set after the last (possibly short) required set.

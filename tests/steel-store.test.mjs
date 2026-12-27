@@ -52,3 +52,20 @@ test("session parent changes require explicit acknowledgement after a lost respo
   assert.equal(entries.size, 0);
   assert.deepEqual(store.parents(record.key), ["same"]);
 });
+
+test("a different subject's local queue is neither submitted nor removed", async t => {
+  const { store, entries, calls } = staleTab(t, "memo");
+  const [key, value] = [...entries][0];
+  const incoming = createSteelStore({
+    route: "construction", notify() {},
+    device: { get length() { return entries.size; }, key: () => key, getItem: () => value },
+    async request(path) { calls.push(path); return { owner: "a".repeat(64), operations: [] }; },
+  });
+  t.after(() => incoming.disconnect());
+  incoming.connect({ owner: "a".repeat(64), operations: [] }, new AbortController().signal);
+  await incoming.refresh();
+  assert.deepEqual(calls, ["construction/state"]);
+  assert.equal(entries.size, 1);
+  await store.refresh();
+  assert.equal(entries.size, 0);
+});

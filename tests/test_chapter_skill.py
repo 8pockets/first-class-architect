@@ -34,6 +34,10 @@ def test_resolve_material_by_name_or_explicit_path(tmp_path, monkeypatch):
     name = "98_テストページ.pdf"
     source = folder / unicodedata.normalize("NFD", name)
     source.touch()
+    construction = folder.parent.parent / "施工" / "項目別ファイル"
+    construction.mkdir(parents=True)
+    (construction / "01_施工計画.pdf").touch()
+    assert resolve_pdf("01_施工計画.pdf").parent == construction
     assert resolve_pdf(name).samefile(source)
     with pytest.raises(ValueError, match="見つかりません"):
         resolve_pdf("./" + name)

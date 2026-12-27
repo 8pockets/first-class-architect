@@ -180,7 +180,7 @@ test("answers across journal pages contribute once to FSRS and study reports", a
 
 test("a slow sheet update rechecks the journal and catches up with another device", async () => {
   const saved = [];
-  const env = { ASSETS: { fetch: async () => Response.json(questions) } };
+  const env = { LEARNING_SPREADSHEET_ID: "structure", ASSETS: { fetch: async () => Response.json(questions) } };
   const sheets = { replaceReports: async (_account, _sheet, build) => saved.push((await build())[0].rows[1][3]) };
   await refreshReports(env, origin, sheets, [wrong], async () => [wrong, skip]);
   assert.deepEqual(saved, ["要復習", "苦手"]);
@@ -345,7 +345,7 @@ test("favorites project the active registrations newest first with current notes
 
 test("a write racing another edit of the same note or star catches up by operation ID", async () => {
   const saved = [];
-  const env = { ASSETS: { fetch: async () => Response.json(questions) } };
+  const env = { LEARNING_SPREADSHEET_ID: "structure", ASSETS: { fetch: async () => Response.json(questions) } };
   const sheets = { replaceReports: async (_account, _sheet, build) => saved.push((await build()).find(r => r.id === favorites).rows[1]?.[5]) };
   const ops = [edit("a", 0, "true", "00:00:01"), edit("n", 0, "メモ", "00:00:02", [], "note")];
   const changed = [...ops, edit("n2", 0, "編集後", "00:00:03", ["n"], "note")];

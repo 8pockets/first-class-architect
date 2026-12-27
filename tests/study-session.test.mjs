@@ -427,3 +427,15 @@ test("a sufficiently overdue success outranks a more recent failure", () => {
   const events = [event(items[0]), event(items[1], { day: "2026-06-01", correct: true })];
   assert.equal(select({ events })[0].itemId, items[1].itemId);
 });
+
+test("review shortcut counts only eligible outstanding reviews, including reserved cards", () => {
+  const pool = items.map((row, n) => ({ ...row, tier: n < 13 ? 1 : 2 }));
+  const events = pool.map(row => event(row));
+  events.push(event(pool[0], { day: DAY }), event(pool[1], { day: DAY, type: "view" }));
+  const session = create({ tier: 2, items: [{ ...select()[0], itemId: pool[14].itemId }] });
+  const totals = sessions.summarizeProgress({ items: pool, events, day: DAY, tier: 1, session });
+  assert.equal(totals.dueCount, 12);
+  assert.equal(totals.daily.reviews, 13);
+  assert.equal(totals.nextItems.length, 10);
+  assert.ok(totals.nextItems.every(row => row.kind === "review"));
+});

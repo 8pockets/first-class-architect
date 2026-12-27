@@ -1,3 +1,4 @@
+import { chapterSubject, routes, sheetId, type Subject } from "./subjects.ts";
 import { inspectValue, recordKind, validateOperation } from "../../principle_catalog/static/steel-journal.js";
 import { InputError, readRequestBody } from "./request.ts";
 import { JOURNAL_HEADERS as HEADERS } from "./sheet-schema.ts";
@@ -11,6 +12,19 @@ const sessionKey = (op: Operation) => JSON.stringify([op.key, op.parents, op.val
 function parseOperation(input: unknown): Operation {
   try { return validateOperation(input); }
   catch { throw new InputError("Invalid steel journal operation"); }
+}
+
+// History keys contain an event ID. Use the validated item ID to check the route,
+// including deletions and secondary items nested in a session.
+function belongs(record: Operation, subject: Subject) {
+  const { itemId, session } = inspectValue(record.key, record.value);
+  const matches = (id: string) => subject === "structure"
+    ? !id.includes(".") || (routes.get(id.split(".")[0]) ?? "structure") === "structure"
+    : id.startsWith(subject + ".");
+  if (itemId) return matches(itemId);
+  const chapter = record.key.split(":")[2] ?? "steel";
+  return chapterSubject(chapter) === subject &&
+    (!session || session.items.every(({ itemId }: { itemId: string }) => matches(itemId)));
 }
 
 function rowFor(owner: string, record: Operation) {
@@ -41,9 +55,9 @@ export function createJournalQueue(storage: Pick<SyncKvStorage, "get" | "put">) 
 }
 
 export function createSteelService(sheets: SheetsClient) {
-  async function journal(env: Env, owner: string, batch?: Operation[], aliases = new Map<string, string>()) {
+  async function journal(env: Env, owner: string, subject: Subject, batch?: Operation[], aliases = new Map<string, string>()) {
     const account = env.GOOGLE_SERVICE_ACCOUNT_JSON;
-    const sheet = env.LEARNING_SPREADSHEET_ID;
+    const sheet = sheetId(env, subject);
     if (!account || !sheet) throw new SheetsError(503);
     const operations = new Map<string, Operation>();
     const histories = new Map<string, string>();
@@ -51,6 +65,7 @@ export function createSteelService(sheets: SheetsClient) {
     const sessions = new Map<string, string>();
     const checkSessions = batch?.some(op => recordKind(op.key) === "session");
     function remember(record: Operation) {
+      if (!belongs(record, subject)) throw new SheetsError(502);
       if (operations.has(record.id)) return;
       const kind = recordKind(record.key);
       if (kind === "history") {
@@ -129,20 +144,21 @@ export function createSteelService(sheets: SheetsClient) {
     return { acknowledged, operations: [...operations.values()] };
   }
 
-  return async function steel(endpoint: string, request: Request, env: Env, owner: string) {
-    if (endpoint === "/steel/state") return journal(env, owner);
+  return async function steel(endpoint: string, request: Request, env: Env, owner: string, subject: Subject = "structure") {
+    if (endpoint === "/steel/state") return journal(env, owner, subject);
     const body = await readRequestBody(request);
     if (!body || typeof body !== "object" || !("operations" in body) || !Array.isArray(body.operations) ||
         body.operations.length === 0 || body.operations.length > 40) throw new InputError("Invalid steel journal batch");
     const batch = body.operations.map(parseOperation);
+    if (!batch.every(op => belongs(op, subject))) throw new InputError("Wrong subject");
 
     // Keep the full history and typed validation/Sheets errors in this Worker.
     // Resolve aliases inside the queue so concurrent requests see the previous write.
     let result: ReturnType<typeof journal> | undefined;
     const ids = batch.flatMap(op => recordKind(op.key) === "session" ? [op.id, ...op.parents] : [op.id]);
-    await env.JOURNAL_LOCK.getByName(owner).run(async known => {
+    await env.JOURNAL_LOCK.getByName(subject === "structure" ? owner : subject + ":" + owner).run(async known => {
       const aliases = new Map(known);
-      result = journal(env, owner, batch, aliases);
+      result = journal(env, owner, subject, batch, aliases);
       return result.then(() => [...aliases].slice(known.length), () => []);
     }, ids);
     if (!result) throw new SheetsError(503);

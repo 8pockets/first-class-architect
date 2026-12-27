@@ -1,4 +1,5 @@
 import { analyzeItems, jstDay, masteryNames, masteryStats, NOTE, projectJournal, recordKind } from "../../principle_catalog/static/steel-journal.js";
+import { chapterSubject, sheetId, type Subject } from "./subjects.ts";
 import { sortedFavorites } from "../../principle_catalog/static/favorites.js";
 import { REPORT_LAYOUT, SheetsError, type Report, type SheetsClient } from "./sheets.ts";
 
@@ -145,14 +146,14 @@ function favoritesReport(questions: Question[], favoriteDates: Map<string, strin
 // A slow write from another device can land after a newer one. Check the
 // append-only history after publishing and converge without retrying any answers.
 export async function refreshReports(env: Env, origin: string, sheets: SheetsClient, initial: Operation[],
-  readLatest: () => Promise<Operation[]>) {
+  readLatest: () => Promise<Operation[]>, subject: Subject = "structure") {
   const asset = await env.ASSETS.fetch(new URL("/assets/review-items.json", origin));
   if (!asset.ok) throw new Error("Unavailable question metadata");
-  const questions = await asset.json<Question[]>();
+  const questions = (await asset.json<Question[]>()).filter(q => chapterSubject(q.chapter) === subject);
   let operations = initial;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const updated = await sheets.replaceReports(env.GOOGLE_SERVICE_ACCOUNT_JSON, env.LEARNING_SPREADSHEET_ID,
+      const updated = await sheets.replaceReports(env.GOOGLE_SERVICE_ACCOUNT_JSON, sheetId(env, subject),
         current => reviewReports(questions, operations, new Date(), origin, current));
       if (!updated) return;
     } catch (error) {

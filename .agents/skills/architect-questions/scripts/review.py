@@ -114,10 +114,10 @@ def check_plan(index, plan, existing):
     return {"codes": len(codes), "judgments": summary, "reserved": len(reserved)}, proposed, reserved
 
 
-def priority_template(plan, index, existing, items):
+def priority_template(plan, index, existing, items, subject="構造"):
     """作問資料の所在だけを移し、本試験での対応は別途判定する。"""
     if plan is None:
-        plan = {"subject": "構造", "decisions": [
+        plan = {"subject": subject, "decisions": [
             {"judgment": item["principle"], "item": slug, "sources": []}
             for slug, item in items.items()]}
     locations = defaultdict(set)
@@ -156,9 +156,11 @@ def stage(draft, proposed, reserved, load_yaml):
     keys = {"id", "question_edition", "sections"}
     new_chapter = not path.exists()
     if new_chapter:
+        from principle_catalog.subjects import SUBJECTS, subject_for
+        prefix = SUBJECTS[subject_for(cid)]["series"]
         require(set(draft) == keys | {"version", "title", "order"}
-                and re.fullmatch(r"K[1-9][0-9]*-R1", draft["question_edition"]),
-                "新章には version・title・order を含む章全体と初版 K<章番号>-R1 が必要です")
+                and re.fullmatch(prefix + r"[1-9][0-9]*-R1", draft["question_edition"]),
+                f"新章には version・title・order を含む章全体と初版 {prefix}<章番号>-R1 が必要です")
         chapter = {**draft, "sections": []}
         last = 0
     else:
@@ -293,6 +295,7 @@ def review(args):
     sys.path.insert(0, str(repo))
     from principle_catalog.catalog import _load_yaml, load_catalog
     from principle_catalog.chapters import load_chapters
+    from principle_catalog.subjects import SUBJECTS, item_prefix, subject_for
     from principle_catalog.question_sheet import QUESTION_SHEET_HEADERS, export_question_sheet
 
     require(bool(args.index) == bool(args.plan), "--index と --plan は一緒に指定してください")
@@ -300,6 +303,7 @@ def review(args):
     require(all(normalized(w) for w in args.cue), "空の点検語は使えません")
     cues = list(dict.fromkeys(["だけ", *args.cue]))
     draft = _load_yaml(args.draft) if args.draft else None
+    subject = subject_for(draft["id"]) if draft else "structure"
     plan, index, items = None, None, {}
     proposed, reserved = None, set()
     export, blind, figures = None, {}, {}
@@ -338,7 +342,9 @@ def review(args):
             if draft is not None:
                 if "title" in draft:
                     # RC造 is the workbook tab prefix even though its displayed title is longer.
-                    titles = {"鉄骨構造", "RC造", *(c.title for c in chapters)}
+                    titles = {c.title for c in chapters if subject_for(c.id) == subject}
+                    if subject == "structure":
+                        titles.update({"鉄骨構造", "RC造"})
                     require(normalized(draft["title"]) not in {normalized(t) for t in titles},
                             "同名の章が既にあります。問題一覧の保存先を確認してください")
                 cid, items = stage(draft, proposed, reserved, _load_yaml)
@@ -361,9 +367,9 @@ def review(args):
                     question = item["question"]
                     series = draft["question_edition"].split("-")[0]
                     require(len(r) == 13 and r[0] == f'{draft["question_edition"]} Q{item["number"]:03d}'
-                            and r[11].endswith(f"#structure.{cid}.{slug}")
+                            and r[11].endswith(f"#{item_prefix(cid)}{slug}")
                             and r[12] == f"{cid}-{series}-{slug}".upper()
-                            and staged["learning_ids"][r[12]] == f"structure.{cid}.{slug}"
+                            and staged["learning_ids"][r[12]] == item_prefix(cid) + slug
                             and r[4:8] == (question["prompt"], question["choices"]["A"],
                                           question["choices"]["B"], question["correct"]) and r[8] and r[9],
                             f"{slug} の出力に不一致があります")
@@ -404,7 +410,7 @@ def review(args):
     (args.out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if args.plan or draft is not None:
         (args.out / "priority.yaml").write_text(
-            yaml.safe_dump(priority_template(plan, index, all_rows, items),
+            yaml.safe_dump(priority_template(plan, index, all_rows, items, SUBJECTS[subject]["title"]),
                            allow_unicode=True, sort_keys=False), encoding="utf-8")
         print("priority.yaml に照合表を保存しました。本試験での直接出題は未判定です。")
     print("形式検証済み", report["chapters"], "番号なし・集計外", report["excluded_unnumbered"])

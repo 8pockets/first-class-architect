@@ -1,4 +1,4 @@
-# 構造の問題を作成・監査するとき
+# 科目別の問題を作成・監査するとき
 
 作問・監査には、このリポジトリの [`$architect-questions`](.agents/skills/architect-questions/SKILL.md) を使う。同名の個人用スキルがある場合も、手順やスクリプトの参照・更新はリポジトリ内の版を優先する。
 

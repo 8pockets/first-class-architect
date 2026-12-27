@@ -8,6 +8,7 @@ import pytest
 import yaml
 
 from principle_catalog import site
+from principle_catalog.subjects import home_path, subject_for
 from principle_catalog.catalog import display_principles
 from principle_catalog.research import google_search_url
 
@@ -49,6 +50,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, cat
                 assert 'value="SA"' in content
                 assert "確認問題（自作・2択）" not in content
                 assert content.count("2択問題は台帳の内容から作成した自作です。") == 1
+                home += home_path(subject_for(path.split("/")[1]))
                 assert f'<a class="chapter-back" href="{home}" aria-label="ホームに戻る"' in content
                 assert 'data-icon="home"' in content
                 assert f'<a class="chapter-menu-link" href="{home}"><svg' in content
@@ -58,9 +60,11 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, cat
     assert (worker / "404.html").read_text() == top
     assert 'href="/#structure.steel.fire-strength-fireproofing"' in (worker / "research/index.html").read_text()
 
+    subjects = {subject_for(key) for key in chapters}
+    subject_pages = {home_path(key) + name + "index.html" for key in subjects for name in ("", "favorites/", "mastery/")}
     pattern = r'data-study-id="([^"]+)"\s+data-question-revision="([^"]+)"'
     assert {file.relative_to(worker).as_posix() for file in worker.rglob("*") if file.is_file()} == {
-        "index.html", "404.html", "research/index.html", ".assetsignore",
+        *subject_pages, "index.html", "404.html", "research/index.html", ".assetsignore",
         *chapter_pages,
         "favorites/index.html", "mastery/index.html", "assets/favorites.js", "assets/favorite-page.js",
         "assets/chapter-legacy.js", "assets/chapter-home.js", "assets/review-items.json",
@@ -75,7 +79,12 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, cat
         "assets/steel-app.js", "assets/steel-journal.js", "assets/steel-store.js",
     }
     manifest = json.loads((worker / "assets/review-items.json").read_text())
-    home_items = json.loads(re.search(r'id="chapter-items">(.+?)</script>', top).group(1))
+    home_items = {}
+    for subject in subjects:
+        subject_top = (worker / home_path(subject) / "index.html").read_text()
+        grouped = json.loads(re.search(r'id="chapter-items">(.+?)</script>', subject_top).group(1))
+        assert set(grouped) == {key for key in chapters if subject_for(key) == subject}
+        home_items.update(grouped)
     assert home_items.keys() == chapters.keys()
     assert list(dict.fromkeys(q["chapter"] for q in manifest)) == list(chapters)
     anchors = {}
@@ -208,6 +217,8 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
     del unnumbered["question_edition"]
     del unnumbered["sections"][0]["principles"][0]["number"]
     (directory / "draft.yaml").write_text(yaml.safe_dump(unnumbered, allow_unicode=True))
+    construction = {**example, "id": "construction-planning", "title": "施工計画", "question_edition": "C1-R1"}
+    (directory / "construction-planning.yaml").write_text(yaml.safe_dump(construction, allow_unicode=True))
     load_chapters = site.load_chapters
     monkeypatch.setattr(site, "load_chapters", lambda schema: load_chapters(schema, directory))
     output = tmp_path / "worker"
@@ -216,6 +227,15 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
     chapter = (output / "chapters/example/index.html").read_text()
     favorites = (output / "favorites/index.html").read_text()
     mastery = (output / "mastery/index.html").read_text()
+    construction_top = (output / "subjects/construction/index.html").read_text()
+    assert 'data-subject-link="construction"' in top
+    assert 'data-chapter-link="construction-planning"' in construction_top
+    assert 'data-chapter-link="steel"' not in construction_top
+    assert 'construction.planning.' not in favorites + mastery + top
+    for page in ["favorites", "mastery"]:
+        listing = (output / f"subjects/construction/{page}/index.html").read_text()
+        assert "construction.planning.beam-flexure-shear" in listing
+        assert "structure.example." not in listing
     order = ["early", "steel", "rc", "example", "draft"]
     assert re.findall(r'data-chapter-link="([^"]+)"', top) == order
     assert re.findall(r'<span class="chapter-number">(\d+)</span>', top) == ["04", "06", "07", "13"]

@@ -1,4 +1,4 @@
 interface:
   display_name: "一級建築士の作問"
-  short_description: "PDF名と章名から構造の新章を作成・本番公開。既存問の監査、解説と図解の改善にも対応"
+  short_description: "PDF名と章名から各科目の新章を作成・本番公開。既存問の監査、解説と図解の改善にも対応"
   default_prompt: "$architect-questions で「〈PDFファイル名〉」から「〈チャプター名〉」を新規作成し、本番反映と照合まで進めてください。"
