@@ -1704,17 +1704,16 @@ dialog::backdrop { background: var(--backdrop); }
   font-variant-numeric: tabular-nums;
 }
 .image-stage {
-  display: grid;
-  place-items: center;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  position: relative;
   touch-action: none;
   overflow: hidden;
+  overflow: clip;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
-.image-picture { pointer-events: none; }
-.image-picture :is(img, svg) { width: 100%; height: auto; display: block; }
+.image-picture { position: absolute; pointer-events: none; }
+.image-picture > :is(img, svg) { width: 100%; height: 100%; display: block; }
 @media screen {
   [data-theme="dark"] progress { --fill: #61a9ff; background: #393e46; }
   [data-theme="dark"] [data-important] progress { --fill: #97c7ff; }

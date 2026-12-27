@@ -19,13 +19,21 @@
   const picture = stage.querySelector(".image-picture");
   const [close, minus, reset, plus] = modal.querySelectorAll("button");
   const pointers = new Map();
-  let pinch;
+  let pinch = null;
+  let fittedWidth = 0, fittedHeight = 0;
   let scale = 1, x = 0, y = 0;
   const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
   function paint() {
-    x = clamp(x, Math.max(0, (picture.offsetWidth * scale - stage.clientWidth) / 2));
-    y = clamp(y, Math.max(0, (picture.offsetHeight * scale - stage.clientHeight) / 2));
-    picture.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    // Lay out the visible image directly instead of scaling a clipped layer in Safari.
+    const width = fittedWidth * scale, height = fittedHeight * scale;
+    const left = (stage.clientWidth - width) / 2;
+    const top = (stage.clientHeight - height) / 2;
+    x = clamp(x, Math.max(0, -left));
+    y = clamp(y, Math.max(0, -top));
+    picture.style.width = width + "px";
+    picture.style.height = height + "px";
+    picture.style.left = left + x + "px";
+    picture.style.top = top + y + "px";
     reset.textContent = Math.round(scale * 100) + "%";
     minus.disabled = scale <= 1;
     plus.disabled = scale >= 6;
@@ -47,15 +55,20 @@
     const width = size?.width || img.naturalWidth;
     const height = size?.height || img.naturalHeight;
     if (!width || !height) return;
-    picture.style.width = Math.min(stage.clientWidth, stage.clientHeight * width / height) + "px";
+    const ratio = Math.min(stage.clientWidth / width, stage.clientHeight / height);
+    fittedWidth = width * ratio;
+    fittedHeight = height * ratio;
     paint();
   }
   function view(img, title) {
     modal.querySelector("strong").textContent = title;
-    const copy = img.cloneNode(true);
+    const copy = img instanceof HTMLImageElement ? new Image() : img.cloneNode(true);
     if (copy instanceof HTMLImageElement) {
-      copy.loading = "eager";
+      copy.alt = img.alt;
+      copy.referrerPolicy = img.referrerPolicy;
+      copy.draggable = false;
       copy.onload = fit;
+      copy.src = img.currentSrc || img.src;
     } else if (copy.hasAttribute("aria-labelledby")) {
       // Supplemental diagrams use a named title in the original card.
       copy.querySelector("title")?.removeAttribute("id");
@@ -93,12 +106,14 @@
   modal.onclose = () => {
     pointers.clear();
     pinch = null;
+    fittedWidth = fittedHeight = 0;
     picture.replaceChildren();
   };
   minus.onclick = () => zoom(scale / 1.5);
   plus.onclick = () => zoom(scale * 1.5);
   reset.onclick = () => zoom(1);
-  window.addEventListener("resize", fit);
+  if (typeof ResizeObserver === "function") new ResizeObserver(fit).observe(stage);
+  else window.addEventListener("resize", fit);
   function updatePinch() {
     const [a, b] = pointers.values();
     const box = stage.getBoundingClientRect();

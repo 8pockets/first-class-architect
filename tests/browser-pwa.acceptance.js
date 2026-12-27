@@ -707,11 +707,12 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.ok(results.unchanged);
   });
 
-  async function checkImagePinch(dialog) {
+  async function checkImagePinch(page, dialog) {
     const image = dialog.locator("img");
+    const stage = dialog.locator(".image-stage");
     await image.evaluate(img => img.decode());
     const original = await image.boundingBox();
-    const scales = await dialog.locator(".image-stage").evaluate(stage => {
+    const scales = await stage.evaluate(stage => {
       const box = stage.getBoundingClientRect();
       const picture = stage.querySelector("img");
       const width = picture.getBoundingClientRect().width;
@@ -731,14 +732,26 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
         const inward = [24, 160].map(gap => pair("pointermove", gap));
         pair("pointerup", 160);
         pair("pointerdown", 40);
-        const outward = [80, 280, 80, 40].map(gap => pair("pointermove", gap));
-        pair("pointerup", 40);
+        const outward = [80, 280, 80, 40, 60].map(gap => pair("pointermove", gap));
+        pair("pointerup", 60);
         return [...inward, ...outward];
       } finally {
         delete stage.setPointerCapture;
       }
     });
-    assert.deepEqual(scales, [100, 100, 200, 600, 200, 100]);
+    assert.deepEqual(scales, [100, 100, 200, 600, 200, 100, 150]);
+    // A blank image can still have the right bounds. Check the rendered green area at 150%.
+    const screenshot = await stage.screenshot();
+    const pixel = await page.evaluate(async src => {
+      const snapshot = new Image();
+      snapshot.src = src;
+      await snapshot.decode();
+      const ctx = document.createElement("canvas").getContext("2d");
+      ctx.drawImage(snapshot, -snapshot.width / 2, -snapshot.height / 2);
+      return Array.from(ctx.getImageData(0, 0, 1, 1).data);
+    }, "data:image/png;base64," + screenshot.toString("base64"));
+    assert.deepEqual(pixel, [0, 255, 0, 255]);
+    await dialog.getByLabel("全体を表示").tap();
     assert.deepEqual(await image.boundingBox(), original);
   }
 
@@ -749,7 +762,8 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await context.route("https://image.test/beam", route => {
       sentReferrer = route.request().headers().referer;
       return route.fulfill({ contentType: "image/svg+xml",
-        body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><rect width="100" height="100"/></svg>' });
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">' +
+          '<rect x="100" width="200" height="200" fill="lime"/></svg>' });
     });
     await page.goto("/chapters/rc/#structure.rc.beam-flexure-shear");
     await login.waitFor();
@@ -781,7 +795,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.equal(await image.getAttribute("alt"), "梁端のひび割れを確認。");
     await image.tap();
     const dialog = page.locator(".image-viewer[open]");
-    await checkImagePinch(dialog);
+    await checkImagePinch(page, dialog);
     await dialog.getByLabel("拡大").tap();
     assert.equal(await dialog.getByLabel("全体を表示").textContent(), "150%");
     await dialog.getByLabel("閉じる").tap();
