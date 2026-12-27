@@ -281,6 +281,109 @@ sections:
       - statement
       - explanation
       - conditions
+  - id: pc-sag
+    number: 71
+    type: rule
+    tier: 3
+    principle: PC梁の変形増大係数
+    question:
+      prompt: プレストレストコンクリート梁の長期たわみを、昭和58年建設省告示第1320号の表で検討する。曲げ強度に占めるPC鋼材の寄与率λは0.5。この表に定める梁の変形増大係数について、正しい結論はどちらか。
+      choices:
+        A: 変形増大係数は8を下回る
+        B: 変形増大係数は8のままとなる
+      correct: A
+    conclusion: この梁の変形増大係数は7です。PC鋼材の分担を見込む分、8より小さくなります。
+    reason: PC鋼材を引っ張って定着すると、コンクリートには先に圧縮が入ります。荷重で梁の下側が引っ張られても、先に与えた圧縮がひび割れを抑える方向に働きます。告示では曲げ強度のうちPC鋼材が担う割合λを使い、梁の倍率を8−4λ²と定めています。
+    conditions:
+    - 0.5を先に二乗します。8−4×0.25＝7です。λは無次元で、床版には別の式16−8λ²を使います。
+    display_content:
+      rule: この梁の変形増大係数は7です。PC鋼材の分担を見込む分、8より小さくなります。
+      applicability:
+      - PC鋼材を引っ張って定着すると、コンクリートには先に圧縮が入ります。荷重で梁の下側が引っ張られても、先に与えた圧縮がひび割れを抑える方向に働きます。告示では曲げ強度のうちPC鋼材が担う割合λを使い、梁の倍率を8−4λ²と定めています。
+      numbers_exceptions:
+      - 0.5を先に二乗します。8−4×0.25＝7です。λは無次元で、床版には別の式16−8λ²を使います。
+      lesson:
+        heading: なぜ梁でも8倍とは限らない？
+        mistake: 荷重からプレストレスによる吊上げ分を引く計算と、長期変形を見込む倍率の補正は別の手順です。片方を済ませても、もう片方が残ります。
+        takeaway: 部材を選び、曲げ強度の分担率を二乗して倍率に反映する。
+        table:
+        - - 梁のλ
+          - 4λ²
+          - 変形増大係数
+        - - '0.5'
+          - '1'
+          - '7'
+        - - '1.0'
+          - '4'
+          - '4'
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P3（05224）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和58年建設省告示第1320号
+      locator: 第十三第二号ニ・表のはり欄、λの定義
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006632.pdf
+    - kind: official_exam
+      title: 2023年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問22 肢4・正答肢表
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    prerequisites:
+    - deflect
+  - id: fire-end
+    number: 72
+    type: rule
+    tier: 1
+    principle: 耐火性能と倒壊防止の目標
+    question:
+      prompt: 事務所で通常の火災を想定する。全員が屋外に避難し終えた後も、室内で燃焼が続いた。建築基準法第2条の「耐火性能」が求める倒壊防止の期間について、正しい結論はどちらか。
+      choices:
+        A: 避難が完了する時点までとする
+        B: 通常の火災が終了する時点までとする
+      correct: B
+    conclusion: 倒壊を防ぐ目標は、通常の火災が終了するまで続きます。
+    reason: 人が避難した後も、机や書類は燃え続けることがあります。火にさらされる柱や梁には上階の重さが残ります。途中で支えを失うと、消火中の人や隣の建物にも危険が及びます。
+    conditions:
+    - 法律が耐火性能に求めるのは倒壊と延焼の防止です。ここではそのうち倒壊を防ぐ時間に注目しています。
+    display_content:
+      rule: 倒壊を防ぐ目標は、通常の火災が終了するまで続きます。
+      applicability:
+      - 人が避難した後も、机や書類は燃え続けることがあります。火にさらされる柱や梁には上階の重さが残ります。途中で支えを失うと、消火中の人や隣の建物にも危険が及びます。
+      numbers_exceptions:
+      - 法律が耐火性能に求めるのは倒壊と延焼の防止です。ここではそのうち倒壊を防ぐ時間に注目しています。
+      lesson:
+        heading: 人が外に出た後も柱が必要なのはなぜ？
+        mistake: 避難に必要な時間と火災が続く時間は一致するとは限りません。柱や梁の性能を確かめる規定の加熱時間も、全ての火災の継続時間を表す値ではありません。
+        takeaway: 耐火性能の目標を聞かれたら、通常の火災の終わりまで考える。
+        diagram: planning-fire-end
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P12（28301）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法
+      locator: 第2条第7号（耐火構造・耐火性能）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325AC0000000201
 - id: routes
   title: 耐震計算の選び方
   principles:
@@ -958,6 +1061,154 @@ sections:
       - statement
       - explanation
       - conditions
+  - id: rc-unit
+    number: 73
+    type: rule
+    tier: 2
+    principle: ルート1での単位強度の割増し
+    question:
+      prompt: 高さ15mのRCラーメン造で、耐震計算ルート1の壁量・柱量を平成19年国土交通省告示第593号第二号イで調べる。無開口の耐力壁の水平断面積は同じで、コンクリートの設計基準強度Fcを18から24N/mm²に上げた。壁の断面積に掛ける単位強度について、正しい結論はどちらか。
+      choices:
+        A: 単位強度は変更前と同じになる
+        B: 単位強度は変更前より大きくなる
+      correct: B
+    conclusion: Fcを18から24N/mm²に上げると、断面積に掛ける係数αが1から約1.15に増えます。
+    reason: 壁量の式で耐力壁が受け持つ項は2.5αAwです。Awはその方向の壁を水平に切った面積です。同じ広さの切り口でも、コンクリートの強度に応じて単位面積当たりの評価を変えます。
+    conditions:
+    - FcをN/mm²で表すと、18未満でα＝1、18以上でα＝√(Fc÷18)、上限は√2です。24なら√(24÷18)≒1.15となります。
+    display_content:
+      rule: Fcを18から24N/mm²に上げると、断面積に掛ける係数αが1から約1.15に増えます。
+      applicability:
+      - 壁量の式で耐力壁が受け持つ項は2.5αAwです。Awはその方向の壁を水平に切った面積です。同じ広さの切り口でも、コンクリートの強度に応じて単位面積当たりの評価を変えます。
+      numbers_exceptions:
+      - FcをN/mm²で表すと、18未満でα＝1、18以上でα＝√(Fc÷18)、上限は√2です。24なら√(24÷18)≒1.15となります。
+      lesson:
+        heading: 壁の面積が同じでも評価が変わる？
+        mistake: 壁が増えたわけではありません。変わるのは単位強度2.5αです。Fcを36N/mm²からさらに上げても、αは上限に達しているので変わりません。
+        takeaway: 壁の面積と、面積に掛ける強度の係数を分けて見る。
+        table:
+        - - Fc（N/mm²）
+          - 割増し係数α
+        - - '18'
+          - '1'
+        - - '24'
+          - 約1.15
+        - - 36以上
+          - √2
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P8（28141）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成19年国土交通省告示第593号
+      locator: 第二号イ（1）・2.5αAwの項とαの定義
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006544.pdf
+    prerequisites:
+    - simple
+  - id: rc-shear
+    number: 74
+    type: rule
+    tier: 3
+    principle: ルート1の耐力壁のせん断設計
+    question:
+      prompt: 高さ15mのRCラーメン造で、ルート1の無開口の耐力壁を設計する。平成19年国土交通省告示第593号第二号イの式「常時のせん断力＋n×地震によるせん断力」で、常時は0kN、地震による分は120kN。耐力壁の係数nに下限値を用いる場合、正しい結論はどちらか。
+      choices:
+        A: 設計用せん断力は240kNになる
+        B: 設計用せん断力は180kNになる
+      correct: A
+    conclusion: RC造の耐力壁ではnの下限は2.0なので、0＋2.0×120＝240kNです。
+    reason: 床が横に動こうとすると、上の床から壁の上端に力が入り、下の床が壁を押し返します。このずれで壁が急にせん断破壊すると、水平力を受ける部分が失われます。ルート1では、地震によるせん断力を割り増して壁の安全を確かめます。
+    conditions:
+    - この式でRC造の柱・梁ならnの下限は1.5、耐力壁なら2.0です。式のうち倍率が掛かるのは地震による分です。
+    display_content:
+      rule: RC造の耐力壁ではnの下限は2.0なので、0＋2.0×120＝240kNです。
+      applicability:
+      - 床が横に動こうとすると、上の床から壁の上端に力が入り、下の床が壁を押し返します。このずれで壁が急にせん断破壊すると、水平力を受ける部分が失われます。ルート1では、地震によるせん断力を割り増して壁の安全を確かめます。
+      numbers_exceptions:
+      - この式でRC造の柱・梁ならnの下限は1.5、耐力壁なら2.0です。式のうち倍率が掛かるのは地震による分です。
+      lesson:
+        heading: 同じ階でも柱と壁で倍率が違う？
+        mistake: 180kNは120×1.5の結果です。RC造でも、柱や梁で使う下限値を耐力壁に当てると不足します。
+        takeaway: 部材を確かめ、地震分に倍率を掛けてから常時分を加える。
+        diagram: planning-rc-shear
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P9（20131）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成19年国土交通省告示第593号
+      locator: 第二号イ（2）・設計用せん断力の式のQL＋nQE、nとQEの定義
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006544.pdf
+    prerequisites:
+    - simple
+  - id: elastic-beam
+    number: 75
+    type: rule
+    tier: 3
+    principle: ブレース架構の梁と幅厚比の例外
+    question:
+      prompt: 鉄骨造ルート2で、水平力を筋かいが全て負担する方向の両端ピンのH形鋼梁を検討する。炭素鋼の基準強度は235N/mm²。崩壊メカニズム時の応力を評価し、梁が弾性範囲に留まり、有害な局部座屈も生じないことを直接確かめた。昭和55年建設省告示第1791号の幅厚比制限について、正しい結論はどちらか。
+      choices:
+        A: この梁には表の上限を超える断面も採用できる
+        B: この梁にも表の上限以内の断面が必要になる
+      correct: A
+    conclusion: この梁には告示のただし書が使えるので、幅厚比が表の上限を超える断面も採用できます。
+    reason: 幅厚比は、梁をつくる板の幅を厚さで割った値です。幅に比べて薄い板は、圧縮されると部分的に波打つことがあります。これが局部座屈です。両端をピンとした計算では、実際の端部にどれだけ曲げが生じるかまでは保証できません。
+    conditions:
+    - この例では、骨組が崩壊機構をつくるときの応力でも、梁に永久変形が残らず、局部座屈の支障も生じないことを検証しています。これが部材種別FBの梁などを検討できる根拠です。
+    display_content:
+      rule: この梁には告示のただし書が使えるので、幅厚比が表の上限を超える断面も採用できます。
+      applicability:
+      - 幅厚比は、梁をつくる板の幅を厚さで割った値です。幅に比べて薄い板は、圧縮されると部分的に波打つことがあります。これが局部座屈です。両端をピンとした計算では、実際の端部にどれだけ曲げが生じるかまでは保証できません。
+      numbers_exceptions:
+      - この例では、骨組が崩壊機構をつくるときの応力でも、梁に永久変形が残らず、局部座屈の支障も生じないことを検証しています。これが部材種別FBの梁などを検討できる根拠です。
+      lesson:
+        heading: 梁端が回転できれば、板も座屈しない？
+        mistake: 表は原則です。筋かいの負担率が100％という情報だけで、梁の板が波打つ危険まで消えるわけではありません。
+        takeaway: 例外を使うときは、架構の仮定から一歩進んで、対象の梁に生じる応力と局部座屈を確かめる。
+        diagram: planning-elastic-beam
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P9（24181）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1791号
+      locator: 第二第四号・炭素鋼の柱及びはりの幅厚比、ただし書
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006622.pdf
+    - kind: professional_body
+      title: 建築行政情報センター 構造関係基準に関するQ&A
+      locator: 質疑32・両端ピンに近い梁で直接確認する方法
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.icba-info.jp/kijyunseibi/qa/kouzou.php?qid1=32&qid2=32
+    prerequisites:
+    - choice
 - id: drift
   title: 層間変形と剛性率
   principles:
@@ -1445,6 +1696,37 @@ sections:
       - explanation
       - conditions
       url: https://laws.e-gov.go.jp/law/325CO0000000338
+  - id: wall-envelope
+    number: 76
+    type: principle
+    tier: 2
+    principle: 偏心の改善と外壁の役割
+    question:
+      prompt: RC造の音楽室で、道路側の耐力壁を撤去すると重心と剛心のずれが小さくなり、他の壁で必要な耐力も確保できる。この壁は、外装と一体で雨の浸入を防ぎ、交通騒音を遮っている。防水・遮音の要求は変えず、撤去箇所を補う計画がない場合、正しい結論はどちらか。
+      choices:
+        A: 現案のまま撤去を進めてよい
+        B: 撤去を決める前に現案を見直す
+      correct: B
+    conclusion: 偏心が小さくなっても、雨と騒音を防ぐ性能を確保できないので、撤去案を見直します。
+    reason: 硬い壁が片側に偏ると、地震のときに建物がねじれやすくなります。その壁を減らして偏りを直せても、外壁を取り去った位置には雨や音の通り道ができます。離れた場所にある耐力壁はそこを塞いでくれません。
+    conditions:
+    - 代わりの外壁と継ぎ目の仕様を決めて防水・遮音を確かめたら、新しい外壁の重さや剛性も含めて配置を再検討できます。
+    display_content:
+      lesson:
+        heading: 別の壁で地震に耐えられても、何が残る？
+        mistake: 耐震上の不利が減ったことは、室内の使い勝手まで良くなった証拠にはなりません。
+        takeaway: 壁を動かすときは、力を受ける役割と、内外を仕切る役割を両方点検する。
+        diagram: planning-wall-envelope
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P13（22252）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    prerequisites:
+    - offset
 - id: wall
   title: 連層耐力壁と柱の軸力
   principles:
@@ -1972,6 +2254,50 @@ sections:
       - statement
       - explanation
       - conditions
+  - id: shared-basement
+    number: 77
+    type: rule
+    tier: 3
+    principle: 地上の割増しと一体の地下階
+    question:
+      prompt: 地上の2棟はエキスパンションジョイントで力を伝えないように分離し、地下は一体とした。地上で耐震計算ルート1やルート2を使う際に求められる割増しについて、共通の地下部分の一次設計ではどう扱うか。正しい結論はどちらか。
+      choices:
+        A: 地下でも地上用の割増しが必要になる
+        B: 地下では地上用の割増しを省略できる
+      correct: B
+    conclusion: 共通の地下部分を一次設計するとき、地上のルート1・2に特有の割増しは原則として省略できます。
+    reason: 地上では棟ごとに骨組が揺れ、力がそれぞれの足元に伝わります。地下では二つの足元が同じ床や壁でつながっています。地上の各棟に対する割増しと、一体の地下で受け渡す力の検討は、対象が違います。
+    conditions:
+    - 例えば地上の2棟が逆向きに揺れると、全体の力が相殺されても、棟と棟の間の床には力が残ります。地下に作用する地震力と力の伝達は引き続き調べます。
+    display_content:
+      rule: 共通の地下部分を一次設計するとき、地上のルート1・2に特有の割増しは原則として省略できます。
+      applicability:
+      - 地上では棟ごとに骨組が揺れ、力がそれぞれの足元に伝わります。地下では二つの足元が同じ床や壁でつながっています。地上の各棟に対する割増しと、一体の地下で受け渡す力の検討は、対象が違います。
+      numbers_exceptions:
+      - 例えば地上の2棟が逆向きに揺れると、全体の力が相殺されても、棟と棟の間の床には力が残ります。地下に作用する地震力と力の伝達は引き続き調べます。
+      lesson:
+        heading: 地上の割増しを省くと、地下に入る力も消える？
+        mistake: 地上用の規定を地下へそのまま移す必要はありません。一方、地下の計算そのものを省くこともできません。
+        takeaway: 地上用の割増しと、地下が実際に受ける力を別々に確認する。
+        diagram: planning-shared-basement
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P10（05263）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 2023年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問26 肢3・正答肢表
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    prerequisites:
+    - base
 - id: high
   title: 超高層と解析モデル
   principles:
@@ -2288,6 +2614,112 @@ sections:
       - explanation
       - conditions
       url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: concrete-grade
+    number: 78
+    type: identification
+    tier: 2
+    principle: 超高層RC柱の設計基準強度
+    question:
+      prompt: 超高層の鉄筋コンクリート造集合住宅の柱について、国内でのコンクリートの使用実績を調べる。試験体が破壊したときの測定値と区別し、設計に用いた基準強度Fcで比べると、正しい結論はどちらか。
+      choices:
+        A: Fcの最高値は100N/mm²を超えている
+        B: Fcの最高値は100N/mm²以下である
+      correct: A
+    conclusion: 国内ではFcが100N/mm²を超える柱が実用化されています。東京・東池袋の超高層集合住宅ではFc160の柱を採用しました。
+    reason: 同じ平面の階が続くと、下の階の柱ほど上から多くの床の重さを受けます。柱を太くすると部屋に張り出します。コンクリートの強度を高めれば、必要な圧縮力を支えながら柱の太さを抑えやすくなります。
+    conditions:
+    - Fcは設計で基準にした圧縮強度です。上の階で柱の負担が軽くなれば、下の階と異なる強度を選ぶこともできます。
+    display_content:
+      definition: 国内ではFcが100N/mm²を超える柱が実用化されています。東京・東池袋の超高層集合住宅ではFc160の柱を採用しました。
+      distinguishing_conditions:
+      - 同じ平面の階が続くと、下の階の柱ほど上から多くの床の重さを受けます。柱を太くすると部屋に張り出します。コンクリートの強度を高めれば、必要な圧縮力を支えながら柱の太さを抑えやすくなります。
+      - Fcは設計で基準にした圧縮強度です。上の階で柱の負担が軽くなれば、下の階と異なる強度を選ぶこともできます。
+      lesson:
+        heading: なぜ下の階で高い強度が必要になる？
+        mistake: 試験結果が100N/mm²を超えたという情報から、採用したFcまでは決められません。ここでは施工報告に明示されたFcを比べます。
+        takeaway: 実用化の実績を読むときは、採用した材料と強度の記号を確認する。
+        diagram: planning-concrete-grade
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P9（23284）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: study_material
+      title: 大成建設技術センター報 第41号（2008）PCa部材を用いた高層RC建物の施工
+      locator: 16-1頁 1・2節、下層階の柱とFc150の施工例
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.taisei.co.jp/giken/report/2008_41/paper/A041_016.pdf
+    - kind: professional_body
+      title: 日本コンクリート工学会 最新技術を適用した超高層集合住宅の設計と施工
+      locator: コンクリート工学 49巻2号（2011）26〜27頁、東池袋の工事概要とFc160の柱
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jstage.jst.go.jp/article/coj/49/2/49_2_2_26/_article/-char/ja/
+  - id: rc-height
+    number: 79
+    type: identification
+    tier: 2
+    principle: 高さ100mを超えるRC造の実例
+    question:
+      prompt: 国内に建設された集合住宅を、高さと主体構造で分類する。高強度のコンクリートや鉄筋が実用化された後の建物を含めたとき、鉄筋コンクリート造の建設実績について、正しい結論はどちらか。
+      choices:
+        A: 高さ100mを超える建物には実績がない
+        B: 高さ100mを超える建物にも実績がある
+      correct: B
+    conclusion: 高さ100mを超える国内の集合住宅にもRC造の実績があります。大阪市のクロスタワー大阪ベイは地上54階、高さ約200mの例です。
+    reason: 下層階に集まる大きな力に対し、コンクリートや鉄筋の強度を高めることで、柱の太さを抑えながら力を受ける設計が可能になります。建物の高さから材料が一つに決まるわけではありません。
+    conditions:
+    - この建物ではスーパーRCフレーム構法を採用しています。高さに加え、建設記録にある構造形式を確かめます。
+    display_content:
+      definition: 高さ100mを超える国内の集合住宅にもRC造の実績があります。大阪市のクロスタワー大阪ベイは地上54階、高さ約200mの例です。
+      distinguishing_conditions:
+      - 下層階に集まる大きな力に対し、コンクリートや鉄筋の強度を高めることで、柱の太さを抑えながら力を受ける設計が可能になります。建物の高さから材料が一つに決まるわけではありません。
+      - この建物ではスーパーRCフレーム構法を採用しています。高さに加え、建設記録にある構造形式を確かめます。
+      lesson:
+        heading: 高い建物なら鉄骨造と決められる？
+        mistake: 高さに応じて必要な構造計算が変わることと、RC造の建設実績に高さの上限があることを混同しやすいところです。約200mは一つの実例です。
+        takeaway: 高さを見たら、同じ建物の構造形式も確かめる。
+        table:
+        - - 確認する項目
+          - 大阪の施工例
+        - - 高さ
+          - 約200m
+        - - 地上階数
+          - 54階
+        - - 構法
+          - スーパーRCフレーム
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P10（30242）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 2018年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問24 肢2・正答肢表
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: study_material
+      title: 鹿島建設 鹿島月報 2006年4月号
+      locator: 「都心回帰へ　クロスタワー大阪ベイ」規模と構法
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.kajima.co.jp/news/digest/apr_2006/tokushu/tokushu.htm
 - id: repair
   title: 耐震診断と改修
   principles:
@@ -2487,6 +2919,94 @@ sections:
       - explanation
       - conditions
       url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: older-standard
+    number: 80
+    type: principle
+    tier: 1
+    principle: 耐震診断を先に行う棟
+    question:
+      prompt: 同じ用途・規模の既存RC造2棟について、耐震診断の順番を決める。甲は旧耐震基準で設計され、新耐震基準への適合は不明。乙は1981年6月1日施行の新耐震基準への適合を確認済み。劣化や被災歴に差はなく、いずれも診断義務の対象外とする。基準への適合状況から判断すると、正しい結論はどちらか。
+      choices:
+        A: 甲の診断を乙より先に行う
+        B: 乙の診断を甲より先に行う
+      correct: A
+    conclusion: 先に診断するのは、新耐震基準への適合が分かっていない甲です。
+    reason: 旧耐震基準で設計したという記録からは、強化された基準で求める耐震性能があるかまでは読み取れません。甲の柱や壁がどれだけ力を受けられるかを調べると、この不明点を減らせます。乙は新耐震基準への適合を既に確認しています。
+    conditions:
+    - 甲が直ちに危険と決まったわけではありません。乙にも大きなひび割れや被災が見つかれば、その状況に応じて調査の順番を見直します。
+    display_content:
+      lesson:
+        heading: 古い基準で設計した棟から調べるのはなぜ？
+        mistake: 新しい基準のほうが厳しいから乙を先に調べる、と考えると適合確認の結果を見落とします。乙はその厳しい基準を満たすと確認できた棟です。
+        takeaway: 適合が確認できた基準と、現在の建物の傷みを分けて見る。
+        table:
+        - - 建物
+          - 新耐震基準への適合
+          - 診断の順
+        - - 甲
+          - 不明
+          - 先に確認
+        - - 乙
+          - 確認済み
+          - 甲の後
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P14（24254）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 住宅・建築物の耐震化について
+      locator: 住宅・建築物の耐震化の現状と目標、旧耐震基準の住宅・建築物
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_fr_000043.html
+  - id: road-access
+    number: 81
+    type: rule
+    tier: 2
+    principle: 幹線道路沿いの自主診断と報告義務
+    question:
+      prompt: 幹線道路沿いにある旧耐震の建物で、所有者が地震時の道路閉塞を防ぐために耐震診断を計画した。この道路は都道府県・市町村のどちらの耐震改修促進計画にも記載がなく、他の診断義務の対象にも該当しない。耐震改修促進法上の扱いについて、正しい結論はどちらか。
+      choices:
+        A: 沿道の建物として診断・報告の義務を負う
+        B: 道路閉塞に備えて自主的に診断を行う
+      correct: B
+    conclusion: この道路は計画に記載されていないため、沿道の建物としての診断・報告義務はありません。所有者は自主的に診断を行います。
+    reason: 道路に面した建物が倒れると、がれきで避難や救援の車が通れなくなることがあります。自主的な診断で倒壊の危険を調べれば、補強を検討できます。診断を行う意義は、法的な義務の有無にかかわらずあります。
+    conditions:
+    - 同法第7条の沿道の規定では、計画に診断結果の報告期限とともに記載された道路かを確認します。さらに、倒壊時の通行障害や耐震性が不明な建物に関する法定要件も確認します。
+    display_content:
+      rule: この道路は計画に記載されていないため、沿道の建物としての診断・報告義務はありません。所有者は自主的に診断を行います。
+      applicability:
+      - 道路に面した建物が倒れると、がれきで避難や救援の車が通れなくなることがあります。自主的な診断で倒壊の危険を調べれば、補強を検討できます。診断を行う意義は、法的な義務の有無にかかわらずあります。
+      numbers_exceptions:
+      - 同法第7条の沿道の規定では、計画に診断結果の報告期限とともに記載された道路かを確認します。さらに、倒壊時の通行障害や耐震性が不明な建物に関する法定要件も確認します。
+      lesson:
+        heading: 大切な道路でも診断は自主的なの？
+        mistake: 交通量の多さから報告義務を推測しがちです。幹線道路という呼び名だけでは、計画への記載も建物の要件も分かりません。
+        takeaway: 通行を守る目的と、計画や建物の条件で決まる義務を分ける。
+        diagram: planning-road-access
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P14（24301）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築物の耐震改修の促進に関する法律
+      locator: 第5条第3項第2号・第6条第3項第1号・第7条第2号及び第3号
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/407AC0000000123
 - id: buckling
   title: 長柱の弾性座屈
   principles:
