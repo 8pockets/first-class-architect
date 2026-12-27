@@ -83,6 +83,7 @@ class Storage {
 let bootSerial = 0;
 function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1", withPractice = false } = {}) {
   const document = new EventTarget();
+  document.visibilityState = "visible";
   document.body = new Element("body");
   document.createElement = (tag) => new Element(tag);
   document.createComment = (text) => new Element("#comment", { text });
@@ -91,6 +92,7 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
   document.getElementById = (id) => document.body.descendants().find((node) => node.id === id) ?? null;
   const add = (tag, options, parent = document.body) => { const node = new Element(tag, options); parent.append(node); return node; };
   const ids = ["study-dashboard", "study-tier", "study-status", "study-session", "study-session-title", "study-session-progress",
+    "study-timer", "study-elapsed", "result-time", "result-elapsed",
     "study-session-result", "study-session-summary", "study-review-skipped", "study-open-result", "study-resume",
     "study-day-progress", "study-set-progress", "study-done", "study-total", "catalog-heading", "result-next",
     "result-back", "result-title", "study-end-action", "subtopic-filter", "applied-filters", "filter-summary", "to-results", "change-filters",
@@ -189,6 +191,11 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
     back() { traverse(position - 1); },
   };
   let now = new Date(2026, 9, 15, 12);
+  let ms = 0;
+  const timers = new Map();
+  window.performance = { now: () => ms };
+  window.setTimeout = (fn, delay) => { timers.set(fn, ms + delay); return fn; };
+  window.clearTimeout = fn => timers.delete(fn);
   class Clock extends Date { constructor(...args) { super(...(args.length ? args : [now.getTime()])); } }
   class DetailEvent extends Event {
     constructor(name, options) { super(name, options); this.detail = options.detail; }
@@ -204,6 +211,18 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
   const engine = context.ArchitectStudySession;
   const store = history.createStore({ storage, uuid: () => `fixture-${serial}-${++uuid}`, sessionId: `fixture-${serial}`, now: () => now });
   const app = { $, cards, prerequisite, practice, context, history, engine, storage, window, document,
+    advance(delta) {
+      ms += delta;
+      now = new Date(now.getTime() + delta);
+      // Run a delayed callback once, as after a busy main thread.
+      for (const [fn, due] of [...timers]) {
+        if (ms >= due) { timers.delete(fn); fn(); }
+      }
+    },
+    visibility(value) {
+      document.visibilityState = value;
+      document.dispatchEvent(new Event("visibilitychange"));
+    },
     day: (day) => { now = new Date(2026, 9, day, 12); },
     answer: (index, choice = "A") => cards[index].querySelector(choice === "unknown" ? "[data-answer-skip]" : `[data-answer-choice="${choice}"]`).click(),
     fixtureAnswer: (index, choice = "B") => store.answer({ itemId: cards[index].dataset.studyId, revision,
@@ -219,6 +238,158 @@ function boot({ count = 12, storage = new Storage(), beforeUI, revision = "rev1"
   if (withPractice) vm.runInContext(scripts["practice-ui"], context);
   return app;
 }
+
+test("the timer counts visible study time across idle reading, tab switches, navigation and reload", () => {
+  const app = boot({ count: 3 });
+  const time = () => app.$("study-elapsed").textContent;
+  app.advance(60_000);
+  app.$("study-start").click();
+  assert.equal(time(), "00:00");
+  app.advance(999);
+  assert.equal(time(), "00:00");
+  app.advance(1);
+  assert.equal(time(), "00:01");
+  app.answer(0);
+  const saved = JSON.stringify(app.state());
+  app.advance(299_600);
+  assert.equal(time(), "05:00");
+  app.visibility("hidden");
+  app.advance(1_800_000);
+  app.visibility("visible");
+  app.visibility("visible");
+  assert.equal(time(), "05:00");
+  app.advance(400);
+  assert.equal(time(), "05:01");
+  app.window.dispatchEvent(new Event("pagehide"));
+  app.advance(90_000);
+  app.window.dispatchEvent(new Event("pageshow"));
+  app.advance(2_000);
+  app.$("study-pause").click();
+  app.advance(60_000);
+  app.$("study-resume").click();
+  assert.equal(time(), "05:03");
+  app.advance(500);
+  app.window.dispatchEvent(new Event("pagehide"));
+  const reload = boot({ count: 3, storage: app.storage });
+  reload.$("study-resume").click();
+  assert.equal(reload.$("study-elapsed").textContent, "05:03");
+  reload.advance(500);
+  assert.equal(reload.$("study-elapsed").textContent, "05:04");
+  assert.equal(JSON.stringify(reload.state()), saved);
+  assert.equal(reload.events().length, 1);
+});
+
+test("the last answer freezes the clock even while reading the last unknown or reviewing it", () => {
+  const app = boot({ count: 1 });
+  app.$("study-start").click();
+  app.advance(3_605_000);
+  app.answer(0, "unknown");
+  app.advance(30_000);
+  assert.equal(app.$("study-elapsed").textContent, "60:05");
+  assert.equal(app.$("study-session-result").hidden, true);
+  app.$("study-open-result").click();
+  assert.equal(app.$("result-time").hidden, false);
+  assert.equal(app.$("result-elapsed").textContent, "60:05");
+  app.$("study-review-skipped").click();
+  app.advance(60_000);
+  app.$("study-review-skipped").click();
+  assert.equal(app.$("study-elapsed").textContent, "60:05");
+});
+
+test("a new set starts from zero after normal completion and manual finish freezes its own time", () => {
+  const app = boot();
+  app.$("study-start").click();
+  app.advance(272_000);
+  for (let i = 0; i < 10; i++) app.answer(i);
+  app.advance(30_000);
+  assert.equal(app.$("result-elapsed").textContent, "04:32");
+  app.$("study-next-set").click();
+  assert.equal(app.$("study-elapsed").textContent, "00:00");
+  app.advance(9_000);
+  app.$("study-finish").click();
+  app.advance(50_000);
+  assert.equal(app.$("study-elapsed").textContent, "00:09");
+  assert.equal(app.$("result-elapsed").textContent, "00:09");
+});
+
+test("a set transferred without its local time starts at zero or hides time if already finished", () => {
+  const app = boot({ count: 2 });
+  app.$("study-start").click();
+  app.answer(0);
+  app.advance(20_000);
+  app.$("study-pause").click();
+  const copy = () => boot({ count: 2, beforeUI(other) {
+    other.storage.setItem(app.engine.STORAGE_KEY, JSON.stringify(app.state()));
+    other.window.location.href = app.window.location.href;
+  } });
+  const other = copy();
+  other.$("study-resume").click();
+  assert.equal(other.$("study-elapsed").textContent, "00:00");
+  assert.equal(other.$("study-session-progress").textContent, "1 / 2問");
+  app.$("study-resume").click();
+  assert.equal(app.$("study-elapsed").textContent, "00:20");
+  app.answer(1);
+  const result = copy();
+  assert.equal(result.$("study-session-result").hidden, false);
+  assert.equal(result.$("study-timer").hidden, true);
+  assert.equal(result.$("result-time").hidden, true);
+});
+
+test("a broken or unwritable timer never blocks the session or its results", () => {
+  const app = boot({ count: 1 });
+  const key = "architect-study-time:v1:local:steel";
+  app.storage.setItem(key, "{broken");
+  const write = app.storage.setItem.bind(app.storage);
+  app.storage.setItem = (name, value) => {
+    if (name === key) throw new Error("quota");
+    write(name, value);
+  };
+  app.$("study-start").click();
+  app.advance(7_000);
+  app.$("study-pause").click();
+  app.$("study-resume").click();
+  app.advance(2_000);
+  app.answer(0);
+  assert.equal(app.$("result-elapsed").textContent, "00:09");
+  assert.equal(app.state().done.length, 1);
+});
+
+test("two accounts with identical set dates in one browser have independent timers", () => {
+  const device = new Storage();
+  const open = owner => boot({ storage: device, beforeUI({ context }) {
+    context.ArchitectSteel = {
+      owner, signedIn: true, storage: new Storage(), start: async action => action(),
+    };
+  } });
+  const first = open("a".repeat(64));
+  first.$("study-start").click();
+  first.advance(8_000);
+  first.$("study-pause").click();
+  const second = open("b".repeat(64));
+  second.$("study-start").click();
+  assert.equal(second.$("study-elapsed").textContent, "00:00");
+  second.advance(3_000);
+  second.$("study-pause").click();
+  first.$("study-resume").click();
+  assert.equal(first.$("study-elapsed").textContent, "00:08");
+});
+
+test("leaving an old tab cannot overwrite a newer set's saved time", () => {
+  const tab = boot();
+  tab.$("study-start").click();
+  const other = boot({ storage: tab.storage });
+  other.$("study-resume").click();
+  other.advance(10_000);
+  other.$("study-finish").click();
+  other.$("result-next").click();
+  other.advance(15_000);
+  other.$("study-pause").click();
+  tab.advance(60_000);
+  tab.window.dispatchEvent(new Event("pagehide"));
+  const reload = boot({ storage: tab.storage });
+  reload.$("study-resume").click();
+  assert.equal(reload.$("study-elapsed").textContent, "00:15");
+});
 
 test("the full chapter and S/A bars stay in sync when changing scope and answering", () => {
   const app = boot({ count: 4, beforeUI(app) {

@@ -912,12 +912,15 @@ figcaption { font-size: .75rem; color: var(--ink-soft); }
 .study-session-actions .action-icon { color: var(--blue); }
 .study-session-toolbar { display: flex; align-items: center; gap: 4px; }
 .study-session-toolbar .appearance-button { margin-left: -4px; margin-right: -6px; padding: 0; }
-.study-session-counts { flex: 1; min-width: 0; font-size: .6875rem; color: var(--ink-soft); line-height: 1.45; }
-#study-session-progress { display: block; color: var(--ink); font-size: 1.0625rem; line-height: 1.4; }
+.study-session-counts { flex: 1; font-size: .6875rem; color: var(--ink-soft); line-height: 1.45; }
+.study-session-line { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+#study-session-progress { color: var(--ink); font-size: 1.0625rem; line-height: 1.4; }
+#study-timer { display: inline-flex; align-items: center; gap: 3px; font-size: .8125rem; font-weight: 500; }
+#study-timer .action-icon { width: 1.1em; height: 1.1em; }
 #study-session-daily { margin-left: 6px; white-space: nowrap; }
 #study-session-mix { white-space: nowrap; }
 #study-set-progress { margin-top: 6px; height: 4px; }
-.study-session-toolbar > button { padding: 5px 10px; font-size: .8125rem; }
+.study-session-toolbar > button { padding: 5px 10px; font-size: .8125rem; text-wrap: balance; }
 #study-next-set { background: var(--main); color: var(--on-main); }
 .is-studying .principle-card, .study-session-result, #study-review-skipped { scroll-margin-top: 88px; }
 .study-set-position { color: var(--ink-soft); font-size: .75rem; padding: 14px 18px 0; }
@@ -1097,6 +1100,11 @@ html:has(.study-session-menu[open], .catalog-about[open]) { overflow: hidden; }
 @media (max-width: 739px) {
   .chapter-full { display: none; }
 }
+@media (max-width: 384px) {
+  .study-session-line { gap: 4px; }
+  #study-timer { gap: 2px; font-size: .75rem; }
+  #study-next-set { padding-inline: 5px; }
+}
 @media (max-width: 372px) {
   #study-session-daily { display: block; margin-left: 0; }
   #study-session-mix { white-space: normal; }
@@ -1109,7 +1117,9 @@ html:has(.study-session-menu[open], .catalog-about[open]) { overflow: hidden; }
   .chapter-title h2 { font-size: .9375rem; }
   #study-tier { font-size: .6875rem; }
   .study-session-counts { font-size: .65625rem; }
+  #study-session-progress { font-size: .875rem; line-height: 1.7; }
   .study-actions > :is(button,a), .study-session-toolbar > button, #favorite-chapters button { font-size: .75rem; }
+  .study-session-toolbar > #study-next-set { padding-inline: 4px; font-size: .6875rem; letter-spacing: -.03em; margin-right: -4px; }
 }
 @media (hover: hover) and (pointer: fine) {
   .choice-button:not(:disabled):not([data-answer-feedback="correct"],[data-answer-feedback="incorrect"],[data-solution="true"]):hover { background: color-mix(in srgb, var(--card), var(--wash) 50%); }

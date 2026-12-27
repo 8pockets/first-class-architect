@@ -68,6 +68,19 @@ def test_entry_is_progressively_enhanced_and_keeps_existing_cards(page):
     assert "回答の採点・保存・絞込みにはJavaScriptが必要です" in html
 
 
+def test_study_timer_is_separate_from_live_progress_and_optional_in_results(page):
+    _, html, markup = page
+    timer = markup.by_id("study-timer")
+    assert timer["attrs"]["role"] == "timer"
+    assert timer["attrs"]["aria-label"] == "学習時間"
+    assert timer["parents"][-1] is markup.by_id("study-session-progress")["parents"][-1]
+    assert timer in markup.by_id("study-elapsed")["parents"]
+    assert "hidden" in timer["attrs"]
+    assert "hidden" in markup.by_id("result-time")["attrs"]
+    assert markup.by_id("study-session-result") in markup.by_id("result-elapsed")["parents"]
+    assert '>学習時間 <strong id="result-elapsed">' in html
+
+
 def test_study_set_has_one_list_and_its_own_bulk_answer_control(page):
     _, _, markup = page
     card_list = markup.by_id("study-card-list")

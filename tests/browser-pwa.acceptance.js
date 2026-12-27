@@ -204,6 +204,64 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.equal(google.steel.filter(row => row[2] === "favorite").length, 1);
   });
 
+  it("keeps study time on each device and preserves it through reload and finish", async t => {
+    const first = await open(t);
+    const second = await open(t);
+    const { page, synced } = first;
+    const timer = page.getByRole("timer", { name: "学習時間" });
+    for (const device of [first, second]) {
+      await device.page.clock.install();
+      await device.page.goto("/chapters/rc/");
+      await device.login.click();
+      await device.synced();
+      await device.page.clock.pauseAt(new Date(await device.page.evaluate(() => Date.now()) + 60_000));
+    }
+    await page.locator("#study-start").click();
+    await timer.waitFor();
+    await page.clock.fastForward(272_000);
+    await synced();
+    assert.equal(await timer.textContent(), "04:32");
+    const journal = JSON.stringify(google.steel);
+    for (const width of [320, 375, 390, 768]) {
+      await page.setViewportSize({ width, height: phone.height });
+      const count = await page.locator("#study-session-progress").boundingBox();
+      const time = await timer.boundingBox();
+      const action = await page.locator("#study-toggle-answers").boundingBox();
+      assert.ok(count.x + count.width < time.x && time.x + time.width < action.x);
+      assert.ok(Math.abs(count.y + count.height / 2 - time.y - time.height / 2) < 1);
+      assert.ok((await page.locator("#study-session").boundingBox()).height <= 88);
+      assert.ok(action.height >= 44);
+    }
+    await page.reload();
+    await synced();
+    assert.equal(await timer.textContent(), "04:32");
+    await page.locator("#study-session-menu > summary").click();
+    await page.locator("#study-pause").click();
+    await page.clock.fastForward(1_800_000);
+    await second.page.reload();
+    await second.synced();
+    await second.page.locator("#study-resume").click();
+    await second.page.locator("#study-timer").waitFor();
+    assert.equal(await second.page.locator("#study-elapsed").textContent(), "00:00");
+    await second.page.clock.fastForward(7_000);
+    await second.page.locator("#study-session-menu > summary").click();
+    await second.page.locator("#study-pause").click();
+    await page.locator("#study-resume").click();
+    await timer.waitFor();
+    assert.equal(await timer.textContent(), "04:32");
+    assert.equal(JSON.stringify(google.steel), journal);
+    await page.clock.fastForward(28_000);
+    await page.locator("#study-end-action").click();
+    await page.locator("#result-time").waitFor();
+    await page.clock.fastForward(60_000);
+    await synced();
+    assert.equal(await timer.textContent(), "05:00");
+    assert.equal(await page.locator("#result-time").textContent(), "学習時間 05:00");
+    await page.reload();
+    await synced();
+    assert.equal(await page.locator("#result-elapsed").textContent(), "05:00");
+  });
+
   it("saves identical session edits made in two offline tabs only once", async t => {
     const { context, page, login, synced } = await open(t);
     // Both tabs save before either receives the other's storage event.

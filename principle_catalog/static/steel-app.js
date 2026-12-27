@@ -154,6 +154,7 @@ globalThis.ArchitectSteel = {
   savedTier: (id) => store.storage.getItem(tierKey(id)),
   get favoriteDates() { return store.favoriteDates; },
   get signedIn() { return store.signedIn; },
+  get owner() { return store.owner; },
   get hasSessionConflict() { return store.conflicts.has(sessionKey); },
   parents: store.parents,
   saveNote: store.write,
