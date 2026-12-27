@@ -1,4 +1,4 @@
 interface:
   display_name: "一級建築士の作問"
-  short_description: "一級建築士の構造の作問・監査、仕組みが分かる解説と図解、学習優先度の検証"
-  default_prompt: "$architect-questions で、既存問は正答を伏せて両肢を判定してから原典を確かめ、初学者が現象を思い描いて理由を説明できるように構造の2択問題と解説を改善し、図解と条件を変えた例も点検してください。"
+  short_description: "PDF名と章名から構造の新章を作成・本番公開。既存問の監査、解説と図解の改善にも対応"
+  default_prompt: "$architect-questions で「〈PDFファイル名〉」から「〈チャプター名〉」を新規作成し、本番反映と照合まで進めてください。"

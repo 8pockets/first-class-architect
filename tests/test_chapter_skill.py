@@ -1,0 +1,372 @@
+"""新章の試作と掲載照合。教材、個人の学習記録、本番サービスは使わない。"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import runpy
+import shutil
+import subprocess
+import sys
+import unicodedata
+
+import pytest
+import yaml
+
+from principle_catalog.catalog import _load_yaml
+
+
+SCRIPTS = Path(__file__).resolve().parents[1] / ".agents/skills/architect-questions/scripts"
+BASE = "https://example.invalid/"
+resolve_pdf = runpy.run_path(str(SCRIPTS / "index_material.py"))["resolve_pdf"]
+stage = runpy.run_path(str(SCRIPTS / "review.py"))["stage"]
+checks = runpy.run_path(str(SCRIPTS / "check_chapter.py"))
+
+
+def test_resolve_material_by_name_or_explicit_path(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.chdir(tmp_path)
+    folder = tmp_path / "Documents/一級建築士勉強教材/合格ロケット_2026.py/download.py/構造/項目別ファイル_文章問題"
+    folder.mkdir(parents=True)
+    name = "98_テストページ.pdf"
+    source = folder / unicodedata.normalize("NFD", name)
+    source.touch()
+    assert resolve_pdf(name).samefile(source)
+    with pytest.raises(ValueError, match="見つかりません"):
+        resolve_pdf("./" + name)
+    other = tmp_path / name
+    other.touch()
+    with pytest.raises(ValueError, match="複数"):
+        resolve_pdf(name)
+    assert resolve_pdf(str(other)).samefile(other)
+    with pytest.raises(ValueError, match="ありません"):
+        resolve_pdf("別の資料.pdf")
+
+
+@pytest.mark.parametrize(("info", "status", "pages"), [
+    ("Pages:    1", 0, 1), ("Title: 仮章\nPages: 42\nPage size: A4", 0, 42),
+    ("Pages: 0", 0, None), ("Pages: unknown", 0, None), ("Page size: A4", 0, None), ("Pages: 1", 1, None),
+])
+def test_inspect_pdf_command(tmp_path, monkeypatch, info, status, pages):
+    # CI に Poppler がなくても、PDFの破損とページ数の解析失敗を別々に再現する。
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("PATH", str(tmp_path) + os.pathsep + os.environ["PATH"])
+    monkeypatch.setenv("INFO", info)
+    pdf = tmp_path / "98_確認 用.pdf"
+    pdf.write_bytes(b"%PDF-1.4\nexample")
+    tool = tmp_path / "pdfinfo"
+    tool.write_text('#!/bin/sh\n[ "$LC_ALL" = C ] && [ -f "$1" ] || exit 2\necho "$INFO"\n'
+                    f'exit {status}\n')
+    tool.chmod(0o755)
+    run = subprocess.run([sys.executable, str(SCRIPTS / "index_material.py"), pdf.name, "--inspect"],
+                         cwd=tmp_path, text=True, capture_output=True)
+    if pages is None:
+        assert run.returncode != 0 and not run.stdout
+    else:
+        assert run.returncode == 0, run.stderr
+        assert json.loads(run.stdout) == dict(material=pdf.name, path=str(pdf.resolve()),
+                                              page_count=pages,
+                                              sha256=hashlib.sha256(pdf.read_bytes()).hexdigest())
+
+
+def example_chapter():
+    rc = yaml.safe_load(Path("data/principles/chapters/rc.yaml").read_text())
+    section = rc["sections"][0]
+    first, second = section["principles"][:2]
+    second["prerequisites"] = [first["id"]]
+    for item in (first, second):
+        item["display_content"]["lesson"].pop("related", None)
+    return dict(version=1, id="test-topic", title="動作検証用の仮章", order=90, question_edition="K98-R1",
+                sections=[{**section, "principles": [first, second]}])
+
+
+@pytest.fixture
+def draft():
+    return example_chapter()
+
+
+def test_full_chapter_draft_is_isolated_and_reviewable(tmp_path, draft):
+    source, out = tmp_path / "draft.yaml", tmp_path / "out"
+    source.write_text(yaml.safe_dump(draft, allow_unicode=True))
+    target = Path("data/principles/chapters/test-topic.yaml")
+    assert not target.exists()
+    subprocess.run([sys.executable, str(SCRIPTS / "review.py"), "--repo", str(Path.cwd()),
+                    "--draft", str(source), "--out", str(out)], check=True)
+    assert not target.exists()
+    assert _load_yaml(out / "draft.yaml") == draft
+    result = json.loads((out / "export.json").read_text())
+    assert len(result["headers"]) == 24
+    assert [row[0] for row in result["rows"]] == ["K98-R1 Q001", "K98-R1 Q002"]
+    assert result["prerequisites"]["TEST-TOPIC-K98-BEAM-SHEAR-RESERVE"] == ["K98-R1 Q001"]
+    report = json.loads((out / "report.json").read_text())
+    assert report["trial"]["total"] == 2
+    assert any("K98-R1 Q001" in group and "K7-R1 Q001" in group for group in report["overlap"])
+    blind = (out / "questions.md").read_text()
+    preview = (out / "author-preview.html").read_text()
+    priorities = yaml.safe_load((out / "priority.yaml").read_text())
+    assert len(priorities["decisions"]) == 2
+    for row in result["rows"]:
+        assert row[4] in blind and row[4] in preview
+        assert row[0] in (out / "answer-checks.md").read_text()
+        assert row[0] in (out / "lesson-checks.md").read_text()
+        assert result["learning_ids"][row[12]] in preview
+    assert "<span>正解</span>" in preview and "正解" not in blind
+
+
+def test_new_chapter_cannot_overwrite_existing_data_or_use_partial_input(tmp_path, monkeypatch, draft):
+    monkeypatch.chdir(tmp_path)
+    target = Path("data/principles/chapters/test-topic.yaml")
+    target.parent.mkdir(parents=True)
+    with pytest.raises(ValueError, match="新章"):
+        stage({k: draft[k] for k in ("id", "question_edition", "sections")}, None, set(), _load_yaml)
+    with pytest.raises(ValueError, match="連続"):
+        draft["sections"][0]["principles"][1]["number"] = 3
+        stage(draft, None, set(), _load_yaml)
+    assert not target.exists()
+    original = yaml.safe_dump(draft, allow_unicode=True)
+    target.write_text(original)
+    with pytest.raises(ValueError, match="既存章"):
+        stage(draft, None, set(), _load_yaml)
+    assert target.read_text() == original
+
+
+def test_new_chapter_cannot_reuse_existing_short_sheet_title(tmp_path, draft):
+    draft["title"] = "ＲＣ造"
+    source, out = tmp_path / "draft.yaml", tmp_path / "out"
+    source.write_text(yaml.safe_dump(draft, allow_unicode=True))
+    run = subprocess.run([sys.executable, str(SCRIPTS / "review.py"), "--repo", str(Path.cwd()),
+                          "--draft", str(source), "--out", str(out)], capture_output=True, text=True)
+    assert run.returncode != 0 and "同名の章" in run.stderr
+    assert not out.exists()
+
+
+@pytest.fixture
+def issued():
+    from principle_catalog.question_sheet import QUESTION_SHEET_HEADERS
+
+    export = dict(headers=list(QUESTION_SHEET_HEADERS), rows=[], priorities={}, prerequisites={},
+                  introduction_order={}, learning_ids={})
+    reviews, sheet = [], [export["headers"]]
+    for i in (1, 2):
+        key, item = f"TEST-K98-ITEM-{i}", f"structure.test.item-{i}"
+        number = f"K98-R1 Q00{i}"
+        row = [number, "仮章", "小項目", "骨格", f"設問{i}", "甲", "乙", "A", "解説", "出典", "",
+               f"{BASE}chapters/test/#{item}", key]
+        export["rows"].append(row)
+        export["priorities"][key] = {"rank": "B", "note": "判定の根拠"}
+        export["prerequisites"][key] = [] if i == 1 else ["K98-R1 Q001"]
+        export["introduction_order"][key] = i
+        export["learning_ids"][key] = item
+        reviews.append(dict(chapter="test", title="仮章", sectionTitle="小項目", number=number,
+                            itemId=item, questionId=key, prompt=row[4], anchor=item, revision=f"v{i}"))
+        sheet.insert(1, [*row, "", "B", "" if i == 1 else "Q001", i, *([""] * 6), item])
+    return export, reviews, sheet
+
+
+@pytest.fixture(scope="module")
+def built_chapter(tmp_path_factory):
+    root = tmp_path_factory.mktemp("new-chapter")
+    trial = root / "trial"
+    draft = example_chapter()
+    # Card order and the computed learning order deliberately differ.
+    draft["sections"][0]["principles"].reverse()
+    source = root / "input.yaml"
+    source.write_text(yaml.safe_dump(draft, allow_unicode=True))
+    subprocess.run([sys.executable, str(SCRIPTS / "review.py"), "--repo", str(Path.cwd()),
+                    "--draft", str(source), "--out", str(trial)], check=True)
+    for name in ("data/principles", "principle_catalog"):
+        shutil.copytree(name, root / name, ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copy("data/public_progress.yaml", root / "data")
+    shutil.copy(source, root / "data/principles/chapters/test-topic.yaml")
+    ids = json.loads((trial / "export.json").read_text())["learning_ids"]
+    survey = _load_yaml(trial / "priority.yaml")
+    survey["checked_years"] = list(range(2007, 2027))
+    for decision in survey["decisions"]:
+        decision.update(necessity="前提", application="応用", rationale="根拠",
+                        assessment={"necessity": 25, "application": 15})
+    (trial / "priority.yaml").write_text(yaml.safe_dump(survey))
+    subprocess.run([sys.executable, str(SCRIPTS / "priority.py"), "--input", str(trial / "priority.yaml"),
+                    "--through", "2026", "--require-all", "--validate-from", "2018",
+                    "--out", str(trial / "priority.json")], check=True)
+    scores = {item: dict(rank="B", basis="出題と理解", direct=False) for item in ids.values()}
+    (root / "data/principles/learning-priorities/test-topic.yaml").write_text(yaml.safe_dump(scores))
+    cli = [sys.executable, "-m", "principle_catalog"]
+    subprocess.run([*cli, "build", "--target", "workers", "--base-url", BASE], cwd=root, check=True)
+    export = json.loads(subprocess.check_output([*cli, "export-question-sheet", "--chapter", "test-topic",
+                                                 "--base-url", BASE], cwd=root))
+    (root / "export.json").write_text(json.dumps(export))
+    sheet = [export["headers"]]
+    answers = (trial / "answer-checks.md").read_text()
+    lessons = (trial / "lesson-checks.md").read_text()
+    for row in export["rows"]:
+        number, key = row[0], row[12]
+        deps = "、".join(ref.split()[-1] for ref in export["prerequisites"][key])
+        sheet.insert(1, [*row, "", "B", deps, export["introduction_order"][key], *([""] * 6), ids[key]])
+        # Fixtures only. Fill the genuine blank templates for this two-question test chapter.
+        answers = answers.replace(f"| {number} |" + "  |" * 5,
+                                  f"| {number} | 条件 | 理由A | 理由B | 境界 | 採用 {row[7]} 仮資料 |")
+        observations = "".join(f" ○ {number}のテスト所見{i} |" for i in range(8))
+        lessons = lessons.replace(f"| {number} |" + "  |" * 8, f"| {number} |" + observations)
+        lessons = lessons.replace(f"| {number} |" + "  |" * 5, f"| {number} | 疑問 | 理由 | 条件 | 出典 | |")
+    (trial / "answer-checks.md").write_text(answers)
+    (trial / "lesson-checks.md").write_text(lessons)
+    (root / "sheet.json").write_text(json.dumps({"values": sheet}))
+    return root
+
+
+@pytest.fixture
+def release(built_chapter, tmp_path):
+    build = built_chapter / "_site-worker"
+    for name in ("index.html", "assets/review-items.json", "chapters/test-topic/index.html"):
+        target = tmp_path / "published" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(build / name, target)
+    shutil.copytree(built_chapter / "trial", tmp_path / "trial")
+    for directory in ("chapters", "learning-priorities"):
+        path = Path("data/principles") / directory / "test-topic.yaml"
+        (tmp_path / path.parent).mkdir(parents=True)
+        shutil.copy(built_chapter / path, tmp_path / path)
+    (tmp_path / "principle_catalog").symlink_to(built_chapter / "principle_catalog", target_is_directory=True)
+    return [sys.executable, str(SCRIPTS / "check_chapter.py"), "--chapter", "test-topic", "--base-url", BASE,
+            "--trial", "trial", "--export", str(built_chapter / "export.json"),
+            "--reviews", str(build / "assets/review-items.json"), "--sheet", str(built_chapter / "sheet.json"),
+            "--published", "published/assets/review-items.json"]
+
+
+def test_reconcile_reordered_sheet_and_detect_stale_release(tmp_path, release):
+    assert json.loads(subprocess.check_output(release, cwd=tmp_path)) == {
+        "chapter": "test-topic", "build": 2, "sheet_values": 2, "published_items": 2}
+    path = tmp_path / "published/assets/review-items.json"
+    reviews = json.loads(path.read_text())
+    next(r for r in reviews if r["chapter"] == "test-topic")["revision"] = "stale"
+    path.write_text(json.dumps(reviews))
+    result = subprocess.run(release, cwd=tmp_path, capture_output=True, text=True)
+    assert result.returncode != 0 and "配信された章" in result.stderr
+
+
+@pytest.mark.parametrize(("field", "value"), [
+    ("correct-choice", None), ("learning-priority", "A"), ("prerequisites", ""),
+    ("coverage-tier", "2"), ("introduction-order", "2"),
+])
+def test_rejects_stale_card_even_if_manifest_matches(tmp_path, release, field, value):
+    path = tmp_path / "published/chapters/test-topic/index.html"
+    html = path.read_text()
+    old = re.search(f'data-{field}="([^"]*)"', html)[1]
+    if value is None:
+        value = "A" if old == "B" else "B"
+    assert value != old
+    path.write_text(html.replace(f'data-{field}="{old}"', f'data-{field}="{value}"', 1))
+    result = subprocess.run(release, cwd=tmp_path, capture_output=True, text=True)
+    assert result.returncode != 0 and f"data-{field}" in result.stderr
+
+
+def test_rejects_stale_home_even_if_cards_match(tmp_path, release):
+    path = tmp_path / "published/index.html"
+    html = path.read_text()
+    index = html.index('"test-topic":[')
+    path.write_text(html[:index] + html[index:].replace('"learningPriority":"B"', '"learningPriority":"A"', 1))
+    result = subprocess.run(release, cwd=tmp_path, capture_output=True, text=True)
+    assert result.returncode != 0 and "TOP学習データ" in result.stderr
+
+
+@pytest.mark.parametrize("element", ["practice-question-text", "choice-text", "answer-key", "answer-content"])
+def test_rejects_stale_card_body_with_unchanged_attributes(tmp_path, release, element):
+    path = tmp_path / "published/chapters/test-topic/index.html"
+    html = path.read_text()
+    tag = f'class="{element}">'
+    assert tag in html
+    path.write_text(html.replace(tag, tag + "別の内容", 1))
+    result = subprocess.run(release, cwd=tmp_path, capture_output=True, text=True)
+    assert result.returncode != 0 and "配信カード本文" in result.stderr
+
+
+@pytest.mark.parametrize(("file", "error"), [
+    ("data/principles/chapters/test-topic.yaml", "正式YAML"),
+    ("data/principles/learning-priorities/test-topic.yaml", "優先度YAML"),
+    ("trial/priority.yaml", "再集計"),
+    ("trial/answer-checks.md", "再判定"),
+    ("trial/lesson-checks.md", "解説監査"),
+    ("trial/export.json", "試作物"),
+    ("trial/questions.md", "試作物"),
+    ("trial/author-preview.html", "試作物"),
+])
+def test_rejects_changes_after_review(tmp_path, release, file, error):
+    path = tmp_path / file
+    if "learning-priorities" in file:
+        path.write_text(path.read_text().replace("rank: B", "rank: C"))
+    elif file == "trial/priority.yaml":
+        path.write_text(path.read_text().replace("necessity: 25", "necessity: 10"))
+    elif file.endswith(".yaml"):
+        chapter = _load_yaml(path)
+        question = chapter["sections"][0]["principles"][0]["question"]
+        question["correct"] = "B" if question["correct"] == "A" else "A"
+        path.write_text(yaml.safe_dump(chapter))
+    elif "checks.md" in file:
+        path.write_text(path.read_text().replace("採用 ", "保留 ").replace("○ ", "× "))
+    else:
+        path.write_text(path.read_text() + "変更")
+    result = subprocess.run(release, cwd=tmp_path, capture_output=True, text=True)
+    assert result.returncode != 0 and error in result.stderr
+
+
+@pytest.mark.parametrize("failure", ["validate", "pytest", "build", "export-question-sheet",
+                                     "assets/review-items.json", "/index.html", "/chapters/test-topic/"])
+def test_release_commands_stop_on_failure_even_with_old_files(tmp_path, failure):
+    guide = (SCRIPTS.parent / "references/chapter-release.md").read_text()
+    blocks = re.findall(r"```sh\n(.*?)```", guide, re.S)
+    download = "/" in failure
+    block, = [b for b in blocks if ("curl " if download else "python -m pytest") in b]
+    (tmp_path / "published.json").write_text("[]")
+    stub = """
+    uv() {
+        echo "$*"
+        case "$*" in *"$FAIL"*) return 42 ;; esac
+    }
+    curl() {
+        echo "$*"
+        case "$*" in *"$FAIL"*) return 42 ;; esac
+    }
+    """
+    result = subprocess.run(["sh", "-c", stub + block], cwd=tmp_path, text=True, capture_output=True,
+                            env={**os.environ, "WORK": str(tmp_path), "BASE": BASE, "SKILL": str(SCRIPTS.parent),
+                                 "CHAPTER": "test-topic", "TRIAL": "trial", "FAIL": failure})
+    assert result.returncode == 42 and "check_chapter.py" not in result.stdout, result.stderr
+
+
+def test_priority_command_uses_final_trial(tmp_path):
+    guide = (SCRIPTS.parent / "references/exam-priority.md").read_text()
+    block, = [b for b in re.findall(r"```sh\n(.*?)```", guide, re.S) if "scripts/priority.py" in b]
+    final = tmp_path / "final"
+    for folder, points in ((tmp_path / "trial", 25), (final, 35)):
+        folder.mkdir()
+        decision = dict(judgment="仮の評価", item="sample", evidence=[], necessity="前提", application="応用",
+                        rationale="根拠", assessment={"necessity": points, "application": 15})
+        (folder / "priority.yaml").write_text(yaml.safe_dump(dict(subject="構造", decisions=[decision])))
+    subprocess.run(["sh", "-c", 'uv() { shift 3; "$PYTHON" "$@"; }\n' + block], cwd=tmp_path, check=True,
+                   env={**os.environ, "PYTHON": sys.executable, "SKILL": str(SCRIPTS.parent),
+                        "TRIAL": str(final), "WORK": str(tmp_path)})
+    report = json.loads((final / "priority.json").read_text())
+    assert report["yearly"] and report["decisions"][0]["learning_priority"] == "A"
+
+
+@pytest.mark.parametrize(("col", "bad"), [(7, "B"), (12, "TEST-K98-ITEM-1"), (14, "A"),
+                                        (15, ""), (16, "2"), (23, "structure.test.item-1")])
+def test_sheet_rejects_drift_by_question_id(issued, col, bad):
+    export, reviews, sheet = issued
+    rows = checks["check_export"](export, checks["chapter_items"](reviews, "test"), BASE)
+    sheet[1][col] = bad
+    with pytest.raises(ValueError):
+        checks["check_sheet"](export, rows, sheet)
+
+
+def test_preview_without_priorities_cannot_pass_release_checks(issued):
+    export, reviews, _ = issued
+    export["priorities"] = {}
+    with pytest.raises(ValueError, match="priorities"):
+        checks["check_export"](export, checks["chapter_items"](reviews, "test"), BASE)
+
+
+def test_preview_link_is_rejected_even_when_sheet_and_export_agree(issued):
+    export, reviews, _ = issued
+    with pytest.raises(ValueError, match="リンク"):
+        checks["check_export"](export, checks["chapter_items"](reviews, "test"), "https://different.invalid/")

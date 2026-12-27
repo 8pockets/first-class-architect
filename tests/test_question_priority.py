@@ -5,8 +5,13 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
+import yaml
+
+from principle_catalog import learning_priority
+from principle_catalog.catalog import CatalogError
 
 SKILL = Path(__file__).resolve().parents[1] / ".agents/skills/architect-questions"
 
@@ -35,6 +40,31 @@ def decision(name, years=(), *, need=25, use=15, supports=()):
 
 def summarize(*rows, **kwargs):
     return priority.summarize(dict(subject="構造", decisions=list(rows), **kwargs), 2026)["decisions"]
+
+
+@pytest.mark.parametrize(("checked", "hits", "need", "rank", "basis", "label"), [
+    (19, [], 35, "A", "理解と応用", "直接出題は未確認"),
+    (20, [], 35, "B", "出題と理解", "対象20年度の直接出題なし"),
+    (20, [], 10, "C", "出題と理解", "対象20年度の直接出題なし"),
+    (20, [2021], 35, "A", "出題と理解", "直接出題を確認"),
+])
+def test_scored_priorities_can_be_registered(tmp_path, monkeypatch, checked, hits, need, rank, basis, label):
+    monkeypatch.setattr(learning_priority, "PRIORITY_PATH", tmp_path)
+    item = SimpleNamespace(id="structure.test.sample")
+    score, = summarize(decision("sample", hits, need=need), checked_years=list(range(2027 - checked, 2027)))
+    data = dict(rank=score["learning_priority"], basis=score["priority_basis"], direct=score["direct"])
+    assert data == dict(rank=rank, basis=basis, direct=bool(hits))
+    (tmp_path / "test.yaml").write_text(yaml.safe_dump({item.id: data}))
+    saved = learning_priority.load_priorities("test", (item,))[item.id]
+    assert label in saved.description
+
+
+@pytest.mark.parametrize("rank", ["A", "S"])
+def test_no_direct_hits_cannot_earn_more_than_fifty_points(tmp_path, monkeypatch, rank):
+    monkeypatch.setattr(learning_priority, "PRIORITY_PATH", tmp_path)
+    (tmp_path / "test.yaml").write_text(f"sample: {{rank: {rank}, basis: 出題と理解, direct: false}}")
+    with pytest.raises(CatalogError, match="inconsistent priority basis"):
+        learning_priority.load_priorities("test", (SimpleNamespace(id="sample"),))
 
 
 def test_windows_and_confirmed_absence():
