@@ -3,7 +3,7 @@ structure.rc.beam-flexure-shear:
   content: ded58bf78797d235b3a341294147f708f2deee39cea93ba8593b15fc6c02ab8f
   revision: 04cfb981912869274e716528da59f8753a8819155a6a52e5e84abc357f0812c9
 structure.rc.beam-shear-reserve:
-  content: 823269b967a7b234cff53fbc67f5fd4815061b92abe90b22565fa323e740c930
+  content: c9d299d1391003db3a6ad57a87379aa46cc4740ff41b2c16ead8118ea185e213
   revision: 8f5b94a847cc0222c54bc2edd00fd68cfd45a83c16b1e8efdddd314669d6d446
 structure.rc.beam-bar-strength-anchorage-length:
   content: e3c0725f850f75b974a535b7eb966449ecfcac323bc44574ad21d3515b16d44e
@@ -12,7 +12,7 @@ structure.rc.shear-wall-opening-dimensions:
   content: 1add9044f1a2f56e8f1bf2bb412cb7f87464725a1aebe6533deb48a5225c8aae
   revision: 92f62d3e77296db04209a173eb66ca26c17233c8aee6fb411d97b7f6f46c75ae
 structure.rc.column-long-term-allowable-shear:
-  content: dd5542cbe43ebbdde751b3641d169897ba8aecab2bd32867df3ecb19714fde28
+  content: acbc1259500f3320cd1f5f9492247eea2fd79d105869f94adff1c30ba5ee99e2
   revision: bdeffbe97398226564c1681f763852392002be67a362f7d9df5e2e68d216be41
 structure.rc.slab-diaphragm-stiffness:
   content: 363d2a8a1cd6040a5c4a59fa1969a6e4852f4d4fe866f70f49b00e9648f5f1d6
@@ -24,10 +24,10 @@ structure.rc.cantilever-slab-support-thickness:
   content: a4fc890142fa589c0f1bc46a1e38d6f7dd19874df8c0af1c1f315131da77b2ce
   revision: 9449b81245b1fff8c8ae3379462f835af00c1ab787b1fdc446d5e193159d7b39
 structure.rc.secondary-beam-deflection:
-  content: 17c69d5b0cc978bbd54d78650abeb1df47d1eda4e8a55175961ca032ba8d65ed
+  content: 23fc51210c2ca220028af8cfbc7f68b2f4ec915c65a412ea73a79b0c11aad220
   revision: b86eb059c01fd46dc92ef33cd1b3f0ac2d8960ad0d2f60ce816f5771f5382fca
 structure.rc.slab-depth-deflection:
-  content: 35e253ec0884b6847578f841d239ced98db8f77cc754a620f44ec903eb132c8d
+  content: e0865e59a982e04fba7bb6bac2d5ef6ebaf351514a9f1384b552bf41e4c61c17
   revision: 78b661bbed902d34fc391ca2562509ed9e670a4f1380b9aa529a954242183347
 structure.rc.slab-serviceability:
   content: f2ebd39b1720a9c13c09092ccfcf7371921614ff72b3c4ffd0ef2f07795cf9c0
@@ -39,28 +39,28 @@ structure.rc.slab-shrinkage-steel:
   content: fd55f5ced75aabdeef131bcad41ec8e63330241ac737be1db761066737435bd2
   revision: f75f5e6aee61760c9a91a2ac6c6be5abf3536372f9c59a67ecfb3dbfc2b47a3b
 structure.rc.cantilever-vertical-motion:
-  content: 29efe27ec83bb71d4074ecf4df36ced843f73326590a0904dd5ce7d2274d9b6e
+  content: daf84aeac43e62ed39048747f931bf668f7977c4ab8f8db4607454460b3ab68a
   revision: c23600819c6d7efbcd1fee8e102ae8f973307685c60bfb751cf384e803959c30
 structure.rc.thermal-strain:
-  content: aa362e4610257d71c0c1a85601dfc72aa6ced3dd0ee06ad860cb0c7b10f470da
+  content: 4e2e116d48881f1faae2efa3265c2171074d6bac7779a043ff6926922ab2f285
   revision: 7d27d369bc151b6400b52eb8cd917dbe49dc8a49dd0eeca43db4d5ccfe2e1b3d
 structure.rc.secant-modulus:
   content: 50bf1acbfb93996414ed3ae35f30e8b6caf0467065df812a28eb0b1616e2c4e9
   revision: 79b044561e4f9231c5e505974d78fdc950d0427fec2023b5e7563cbffdd7c9c1
 structure.rc.strength-modulus:
-  content: e3f0d255533bf0e9666671bcea58cb9db516c74d68c258c92bfaa26b35b33b83
+  content: e86e519bd38382040cf1923b5bfa5384ed24ff29e2afbd7ce7f07784ca063bdd
   revision: 484f6a258c56511d204f48704b5ff9d20fa7db7c812fd7d957530bd9e39493df
 structure.rc.density-modulus:
-  content: 7021302d65261770044121bc3f9a97d87b0a926f705231e29e006aa18cc06c78
+  content: 2730bbebd90f4d55b665e7d535d27aaa4fe82e64cb3466cba031a2e3f664e26e
   revision: 755484026ebea990ea6f517eaa389dbfe5a7dd202b60c392f6d64dd32706fb92
 structure.rc.modulus-cube-root:
   content: 161395ae1adefca1232a5feaf82085fab57d6e0afbc78464c2124153ea42c684
   revision: 52184d28019d28cf3cbd13b75d79b8e95899d03ba55208eeece82b0046d358d1
 structure.rc.aggregate-stiffness:
-  content: 0dce8b91fe34915be2afa822c3d38cef89a3182625c8c4da3461c0f199b96cd8
+  content: c67bff3544020b599deb490b6160e709a093d3b87bc47d1eedd67fbaae86c748
   revision: f0b304e866596e97197494a023ae3fd7b6def10c2d7d54293f455e56df881994
 structure.rc.poisson-transverse:
-  content: 2af034e8e2bf80a75046b3dd524634575e5881460aaa5ae1ecc0bc0e8f9bf679
+  content: 5fc18f27f8905b40b62ddd6b7048f3fa84cfed12c4a5eedc7fa5fa70594e801b
   revision: 5cdbf3ba49270a8a49f630ea3abe3a0ce50e428a711b4fc36c5298aa6303d9d9
 structure.rc.shear-modulus:
   content: 11e824d1131d9947902e5a6948a0c777458a6fdd2c13bd30551a2011bd6e92b4
@@ -69,7 +69,7 @@ structure.rc.tensile-flexural-strength:
   content: c793c2fb021bb2bc5e43e6b2f3effa7548f4d24e0bda12c401a1eda4184f6207
   revision: eb41dab4f2a15865337d05b2f4f94b94e92f0ac9e2ff55a904265db52087d89a
 structure.rc.lightweight-shear:
-  content: 34132b62528526ecff0af8347f0aff11b1fb477ecae402eaadaeb840437ea1c1
+  content: abcb7fc58d8c963542633ac7586b30b98c6c049af0bd4d1b4a7e8d343614c6a6
   revision: 5c00fe1abead67ff9131bbb25e21fd21d89c6e4996b496eae5915da71652b558
 structure.rc.peak-strain:
   content: 561570fcd6f2ac1ced8b011e73d73850ec5da87b80d9b35d8ffeec6a5a1e147f
@@ -81,10 +81,10 @@ structure.rc.story-unit-weight:
   content: 2b9bbb046e805522232c07114b9d9ba5d42cd96ab49f80e4240fec7f7d383b7e
   revision: aa46b68df3f7a268eca2d8090cca516f6dce2759e9f2718cf7853c2af8ab8bfc
 structure.rc.compression-tension:
-  content: 0c61bbdf9162a7478f4263694708ace5fadde27aa9fb9be9dd5c39eec37445b4
+  content: f81ee49fcc1df69810a327320f0f37f1ed8baf3765b428f31031316de8fd6c8c
   revision: d3172e8df1dbb4c14383a77ed9fbf6c30848c639ce89ffc89243f65c7655be0d
 structure.rc.grade-symbol:
-  content: 5cab3d1fb337f26ef25812610e2c35d8e1bac9f1554e342f75d4b2539ae511c2
+  content: 0c2bfff10210169282a5176bf0c47051d8d75757ae5caff10f7eaae3b2c4b26b
   revision: 80036816e3bd8e85bde70f243683ead72a7a1ea9d420ad870c9f962e67fc72d0
 structure.rc.short-main-tension:
   content: f6fb25c2c45d7d075267b8ef0f37e1330cd69aa069b01f151f4403a44c07c2a0
@@ -93,22 +93,22 @@ structure.rc.long-main-limit:
   content: 0da1f893147d4b2efcafa6708c52457071661dca7a6b9ba5e589003fbff34c1e
   revision: 3c7495efe86e01e6e01a794397212cf52eb76f60e3fbf11a45535c533bb008ad
 structure.rc.long-beam-grade:
-  content: df7dea17e4d451a6897fa66f2aadceb020f72122b7145c1597bed483b92231dd
+  content: 8a8fdf9f411732766bdc5a4d6ee18e295dfb15ce4701899e61f6e77f2e42ec01
   revision: ecd62e81fcd9895e7c54271d9f591a8b21e79382212f05d74b2c77674b638411
 structure.rc.long-stirrup-grade:
   content: 6ae8f5956fbdc0d531cb9387f7a9f7f6bda456e8bc1db997feda42e95bcf00bd
   revision: 9b41c3b21553fb021532b35452b2b066e47fea314467cf09f01548dc8256cc4a
 structure.rc.short-beam-grade:
-  content: ae8d5bf424dec0346e86d52fc2c75f7774148d12f9d57c4ebc1527081bdd0040
+  content: 1ed0df40f3b5c4fc7f5290289dfd52a3928b5ce3a5fad7c1ae45af81acdb3348
   revision: 7b1d77fbe0b0a68ec5fc8cd77b3f3b41a695aaea82a7727c503525e990cb1cb8
 structure.rc.steel-elasticity:
-  content: f2d09e223db6edf8a206133c46ea49c9bb9b88dcc50e3ded1bc367db1429e247
+  content: 395a0c017b2ec9ea5cfd3967652ed47c064ddd28d99815a1658d703c03b5ed63
   revision: 706e924ef75f106194feb1138ed4e867fe6adcc71b4cd303b40f15b7334da4e9
 structure.rc.cracked-stiffness:
   content: f0a90c10f0204e0a06a7710938a53541965ba35f18e9109763065782952dcdb2
   revision: 5928edb4d47acaa7fbbf80101a63d8536a792f7bbd1946ac70e58f6e5b7d0081
 structure.rc.gross-flexural-stiffness:
-  content: ef3998dba2730e3000ad3d2882e78a7d767acef76481b4769f1654f6b49a5abd
+  content: 89428dcd0fe3ff0dccf97252cc3306333ed2b29c2bfbbb2d8937ef75846791e0
   revision: d517e2187536e1e678561221e6571e9df524d026dfa5331e2e492426ce5f5805
 structure.rc.steel-grade-stiffness:
   content: 870bde8097bde658e11f36adeea208fcf764aded5ae48c869aa745fc9bfd6988
@@ -117,10 +117,10 @@ structure.rc.short-column-force:
   content: 14b4ed508533218b4ca6777ff987d53f85b71bab40cf1a35feea44e12fdf3384
   revision: a5ca435fc66be882632dd360ade9c0374c1d0751c166b173503280de5afa7ad4
 structure.rc.short-column-failure:
-  content: 73f72f9fd8b934f0fdaed743d37fa40cd8f7f9d648825636eac2dbe6c5a8f3e8
+  content: ebf1e627c588f0ff5eadafc6ef6293752b98dfcf9d634ef46bc9cf8baf4ca372
   revision: d902c1f3d8dfd1c6341a03f4240d0483b9ebe2dfa29806d2952c3400d12c2a0f
 structure.rc.short-column-ratio:
-  content: 86be06ca26bebd7d74c19bf2291413a97f4650f35cfda504bea05bd74996b88a
+  content: 02af1c52096d065134e28e8150ca4ac588533ff654bf7004c3ee1d4fb9648872
   revision: a35cfc10fe9aad5a1699ead514f393595d76935ec9731046c66d5b2a14109a26
 structure.rc.short-column-rotation:
   content: 8f5219ee15a2a5853e1439c10d3af7e402d9c8bb56234862a773099ccdead076
@@ -141,7 +141,7 @@ structure.rc.beam-face-moment:
   content: 7bed1e3054d539280235e79570f53fbca5b2be6b40239575a0023f7b2833430d
   revision: a0e67364ad64ef16c7476fa609d9bd92e1fb406daf10cf4b7162e834a8b4af22
 structure.rc.rigid-zone:
-  content: b2ac8be2367a24af8ab738071f78a93edefdc00852e30213aead63ed8e3db9ff
+  content: 91dcfb3c2dd056515893db80952ad978c39b20c0af24fbec6b7e35c3ba088112
   revision: 8ce0a45e3ae21b523cf6db3759df91a3f2a4b02dbf062074a4b45e61c9cd7d49
 structure.rc.floor-diaphragm:
   content: 518c91c969263f1d44257c7956ee5607c40871a9eaea25f01f92d31238b0dda8
@@ -159,19 +159,19 @@ structure.rc.upper-bar-bond:
   content: 02f1e9cd7c68b8dfc82b3348d33ecd697302003bf180a1392992c2258d655e54
   revision: 03cbd6aa9e976ac55aeff477ddd699d7d3938fe1b1408d7ac4d86a08f6d10c6f
 structure.rc.tension-shift:
-  content: f5b1228b5aa973aff79cfb56f3ee2eaa0b2b6ef69407488eb4077dea5bd4b0f2
+  content: 627ccb8a7f13a0fd25bcaf75ee3d5adc410a319e37947e1638893fb4b3d0cd65
   revision: 9186e820a04b3e1eb221729057c71439f101944f4050c9a43255f40e30664b88
 structure.rc.bar-clearance:
   content: 14c582a1b28db21151168ee44b8f2fc64322f9aa1d8e184643ca03000ec72178
   revision: c0a4ffcf2ad15df5869c3402079ea3c8d3a796e890e9deb2c4db7362b91e9653
 structure.rc.crowded-bars:
-  content: 1f48b94cc1bef2670434357886400ca6cab78001a6b8db3f2622811ee13f3170
+  content: 1d4c7b001d5291fdaa8e92fdf1f3edf53eaf5f45ce4ef6bdff14c611593ff03c
   revision: e43d808c5413771061cccb4a0d8adcc2c10389be02ddd5162a72ad8f1d2cf022
 structure.rc.corner-split:
   content: a85bb7881a4716c80f03f2897dc039972ff1412fc891838fe26e51ca4fe055ea
   revision: 5f8cad583176896c7ca47c431ddecd4de4d02fac30b76ce54ef8fd6eb815d07a
 structure.rc.transverse-splitting:
-  content: fc6074df18f2867e434941491636e8e73a69a3873040c4509c038870f757d551
+  content: 0744a440ebc5459cb0fbce503a0ae53e6b18d6f60bfb89a7a8ca5b888ea1f229
   revision: c22c94bf433f8ad4ef6cd6162fa232ec236c810ccf0bb3846acc6f041f0abc78
 structure.rc.wall-bar-bond:
   content: 0b1e1f4e463a0fa8e33760554c00fcd9adc42f7df3593e58c1986fe4599d9782
@@ -198,16 +198,16 @@ structure.rc.underbalanced-beam:
   content: 484ee53bd7634baeb0de829deaeb5dee8001c7ca8bbeb0d8444f95272d822961
   revision: 65c727f079f028f1cbba5f86703433ea403a442a24210c1480d4a77d87cbac31
 structure.rc.compression-sharing:
-  content: ed0dbcd0f4fe59107e775c2c9001398a22b43f195370fffadfd0d9bc6957c022
+  content: 8ff1241769ca86cf43505fca98f50690b186d0a05431e125f8c238fbd14fcecc
   revision: f0daba3ff834afd4c156d3357031b89a786ffad8e3f6fdb29f64a57859f12958
 structure.rc.compression-creep:
-  content: 27f24d5d4f136ca805478623c7e94c5422ea96c8cb2d70dfa45375b64506c879
+  content: 43d8a010333ff1f77475c4240a7d1d2674af17df67fa2a3ca4e5da7b84d38e6b
   revision: 2bc1b1bf7b532d245b4d951a2e2fe6bd012a29d199332f2bd7f683a5bdd57bef
 structure.rc.compression-ductility:
-  content: 988bf9fc31f6ece5d0d9d6e2643904fbac92202ded525be5e8ebb5567962f43f
+  content: a077107d1ca64865fa180e8cd21d0ac3f3b12ff0b7b620f08db6f9aff182eb39
   revision: e4abc51937f9a84ad8151f746ce434517c8acaed67ab01d217b84272ffa0ee16
 structure.rc.ultimate-beam-moment:
-  content: bba88f16fa0d23bbf6b660337d749ce76a6818445a81056177f2cc9439e06ce4
+  content: a4c98fc464c8256a9c05d63e174d0c1ee909a98612fab9de1aa6a49e7ff8fcdf
   revision: 3bfcb6b39f157cf401fb6d8c6b78b54d04ba627af1e30792c7cefc4153dcc1c8
 structure.rc.slab-tensile-bars:
   content: 247dbf1480805cb86c964a645e6f9da7316235c768a3341be096442c97fdc006
@@ -222,7 +222,7 @@ structure.rc.beam-clear-span:
   content: 0e40974fc025f5cf9cc62b55e7c5e72215522762d73837ac2347c8283e4ece28
   revision: d8f584711601fc68a5207458c70b8ee681c1f6830644c45241d76505a6e41513
 structure.rc.opening-location:
-  content: 16f7e00b30d441abe71c6ba38ca3a73c59db04820110e3ec2f1a16a91780da21
+  content: 3d2ecc3e759570b10e5fcdab9f3f6cbee0aa17dfce14cb798c0d72f44b117b85
   revision: 462479bff3f85f32eebda08f10bcece3dbd342eba185c5781177c20db3058c53
 structure.rc.opening-resistant-area:
   content: 8a9f28f95c635c696bec6d0446a971b3a6e011e6568b6944e20aa95037f6328b
@@ -234,28 +234,28 @@ structure.rc.stirrup-ratio-shear:
   content: 0fe5162782a45b419ff960d30f3c49ade9443ab1ed2dee68f97af82abfddcc43
   revision: ffb4f5c39f957b9c72d37cd5c92a90098e6b6fdf008f57cca7ba50f66afbdbe4
 structure.rc.transverse-grade:
-  content: 75206f5de59afdf7464ed173c152fe19362c3ca312a3f671e380f4bf8fcc3f63
+  content: fa7d2fa997249d3d0da4b3b6944705dd075fde3eda1ad53b7106dd1ea6c8cf7e
   revision: d0c8dfcd5a320753785f67af9f3bda6505fcb5f9a2cd6fd612e5efd7305d33cc
 structure.rc.concrete-shear-strength:
-  content: 87ab1f08695ae2acc96990c9ccf7020a8940fb092ad063a9d1b47d5339aa5b34
+  content: 5800d6c7994af13977359722c8a184d908c303ed53594fccd32e1b1be897f68b
   revision: a480e016da35a5f6b9abf2a3a0e6caf6b545e854135a991842597529eb328392
 structure.rc.allowable-axial-shear:
-  content: ccd2a013a139ccb7d08418f329d4c193f1155b2d41bd30c9ab7f096b2478242d
+  content: 849b649d2ad0980fff148b44bb8571ab3f736d78be24f1a938ef0ccf74a62b41
   revision: 12b6f1c08b2d210328aa144fba356a6bd43a5e93e5e76a1c29c02c8374b26952
 structure.rc.shear-span-factor:
   content: 1ec9570aeca63badee3ba4d178648a68212f577fd0941e00551662aac9137e99
   revision: 0d908676e61ddebf3ee97b3bcf0969a914b3b637e9f3061e9143674021f21bb5
 structure.rc.shear-span-capacity:
-  content: 88b5e635dc3afd923e9e72cd3eb4bc154f551032f3a12590b14902cb5fa312da
+  content: 818be1f8e68788e2c286be2d067bdb32fcb09a09f8b77f67a02fc44241f2e3c9
   revision: f7668114d7e372cc8952f6f1cb1c8e0c24f6c01fbad455f09d21a4ceade6e37c
 structure.rc.column-main-ductility:
-  content: ec9e89e286e3ca5203e770b06ab592a94fc9351fbc4598325c228f48aa9c72b0
+  content: 02cadbdbfd23d37084d1df98ced053c0f2acf6f8a8902fa886ab11043623f6a9
   revision: d3de732049e50fd377f2b20f07a29ba0a4800c19a454cbad072795b2520f9fa7
 structure.rc.beam-strength-class:
-  content: f8df132133aaf5820bcdb70d27a21c50b4681d7f4566ad606517fc5b87928775
+  content: b3ac1cea86ca819acb30ef4af33a30da260742b9106d4f871edb078e675011ed
   revision: 617433d159e198db17af667c5dbdb6f9080afe7441688a7800a9b987c197ee37
 structure.rc.shear-stress-ratio:
-  content: d85c5647ca2b6a9d178809d5b4b99cc7d03f76cdd484e819987afa3fa78242de
+  content: a8f48b2313eafa9eddfd40c2fe550cf6d464e1f8200bd7a5be9139efd408baa2
   revision: b3069ae666bd1811eb41c9cda5b1acce23ad7e38842d606062e7c9f8525c0f29
 structure.rc.beam-width-ductility:
   content: f72ed0bfd1292faaa5ab38eeaa25a302a9ddf71efbb369930045fa5ff8d35308
@@ -312,7 +312,7 @@ structure.rc.hoop-hook-angle:
   content: ff13184f6f815ecfb59ad7b9fd653aa26b0ffe7c7c8138c80888dab748a1af26
   revision: a7e1736b8e2e6c51f1711320e8c6855d7e7d20b1dc7b6fadb1b49c78ab7cc785
 structure.rc.circular-transform:
-  content: 521a666c17c1c883a0a60423afae8d4987b9db890a8bbbbe840d3a919c52a884
+  content: 1c6799d2cd82c8d78028dfa9748d1c953984e854d68898e508b23192b46e0ce3
   revision: 436c9019faa77dd4427c495bf53edd3b27c854ef290f46d8fa06a829b572d5a9
 structure.rc.column-crack-location:
   content: 6ffeb9d351fb8848033ccac88be6c1c0aaec6a6d8ca310023e7c487b85591bca
@@ -321,13 +321,13 @@ structure.rc.joint-hoop-spacing:
   content: fc36e9325962fc3bf76cc2215dd16221c10c8d532140b37dc18f6ecc12f8f2eb
   revision: 8ef7165c1496d0ade58eac2cbb9deb98cc66b9c9ab406b64df274381a571bd87
 structure.rc.joint-hoop-ratio:
-  content: d2eb7955a2f03ed067b1e80f2af1980116ae5e711e3a3af0b4ab4cafecc38a5d
+  content: e01fd476c4d567ff7fbf5131d11b76493f2e4d89d2eeae8a34e22f512239703a
   revision: cac841e76bbc8ec6dd548451a94c9764372528a5c399074a693f1cd2fbf326a1
 structure.rc.joint-hoop-capacity:
   content: b8336f5117c0829eef5086351fa09c6077931b431989ca5cacf7c471b4b8fbc3
   revision: b2e6d06919f4431d9c0b00ac2904dadb16b3d7ec9bdeabbad5118e0ef50bce07
 structure.rc.joint-effective-width:
-  content: 12c72225f998bfccd0fa0c387e5f77c381868ac85078c90301b2fb17517eb572
+  content: 4f664399c9f672a59158bed5b58efb1edf2b683be74d9989d97f3acd5d7c91c8
   revision: b8a42fc2b04a4dfd93b5ce7b2caef3c8b6e90c0d7bb1f88807da6ab0477833f1
 structure.rc.joint-beam-bar-capacity:
   content: 4206a0d759618b41c5a9788986e053b8654b5425f2e5b83f7b3a8e4f70127db9
@@ -336,7 +336,7 @@ structure.rc.joint-concrete:
   content: 5c60293f0c2d93fdc9d872a2de0a5d49e0402a07c582b3b6883083bff3accd60
   revision: 989933021eacaee3c4c37756aef6af42d9a011f9138758dc9e2fe570de0bd0a8
 structure.rc.joint-input-shear:
-  content: aa2126b8b1d8aac338076d06b21a24fc148cdd28b5d801402661ed7e686c1f41
+  content: 86cdf1f46fdf06a10989908d753918fde8a95a236a21b00303440cc04209ab9f
   revision: a263ab7a43c95fc5f33a03357a2c8175e6d691af6932ffaee5970615e976e877
 structure.rc.eccentric-joint:
   content: 6c4044386948ed45d76723143d95bc6766fcbb6f6e99076f783f3196bc201324
@@ -345,13 +345,13 @@ structure.rc.joint-seismic-check:
   content: 09f4fb943a647adc5707b363454be42538e002ea04c50506f89f09b05ec574eb
   revision: a477e6e7ff2177c9a58352e4461dfa9eb3d22f4da790e6a1b973fd3570e6b1bb
 structure.rc.wall-construction:
-  content: 1c8aabb96bf1fae1e0fc6212cae299f3d7555e9e0e4af465b74fe0ad57a57c28
+  content: 29e032c81afa39d7a9ed2c7abd3ae0ab1b7e327c636fdfdccedc17deba345c22
   revision: 5863a95a63f78144e1cb28d4940a1235809ec2624be17355487f8d9a1e5879b0
 structure.rc.wall-height-thickness:
   content: 3355f118b37514126a36ee05af2a707fa43350c654e01b9145e387d66e38d42f
   revision: 097248a8ad42ae1bd682e5550bb47216b9527eddde8a387af4c071fa4daef83b
 structure.rc.wall-crack-control:
-  content: 9bf98f54b92557623cd246dd8826f44a8f347460aa2bf67254b94dc5af1f9989
+  content: 5dee448655bce74f969d8bd96540c2d3d7b2024bb405583585c08b9ad8bf03a4
   revision: 02b110b708bd4e003c08e52a470f9c3363b0b422bd3aca5b7b04a31b3441cde9
 structure.rc.single-wall-spacing:
   content: dd56f978475f62224b5b4c66e31c03165bd2f270ddb5eaa8f3c9c46fd8b155d5
@@ -369,7 +369,7 @@ structure.rc.wall-strength:
   content: 63f21e257dfc504ed15032e55fecb1cfd74ec78c52746b6b1c19907e0b75247c
   revision: f266f2ec1ea06a9a61f7f01516d1bc621cb25037fc00088d63fd120f960f41e1
 structure.rc.wall-boundary-steel:
-  content: c137d3e9a9cce61a647d6b656b7e1c12b8ebb5f25fb0cfa7528ef6e69ad80408
+  content: 4c69189f6b08a98354bb5ef4e1e619ac4a91d4bd91a7f0c5673eba9111176a7a
   revision: f564f32d78448bb4e0381be18387624514fb60d101dc143031d421f2cde489fc
 structure.rc.wall-short-shear:
   content: 9685bcd1e2d6bdca6748a21ed5fd91e2594fbe035870013a0c5e73a25230eb4f
@@ -393,7 +393,7 @@ structure.rc.wall-column-confinement:
   content: 39d8b3c244a4c4bbca404447689fe0cb014ff243e94934067e444910bfd5d24e
   revision: 4c65c948ed29fd739dddc9d9cab3a1027066d0d33e1ce46af30948ca1c7cfa77
 structure.rc.wall-boundary-ductility:
-  content: 95e291286e7f3ee235ad9b5317c5bd77769c911edaeb4c35496c1eb54ca64029
+  content: 584988b8b5cac98a06e59e12a645285ac5d5820aa25eae28fdaf3bf28e53ca85
   revision: 5c737e2e8e9a4e29923aa8afedc29155082f6be0e83790f579e1a4099a2af43a
 structure.rc.wing-wall:
   content: addddf3d380825ce04a0365869caa6c702de76979078d13777bd87ca5afc9fae
@@ -405,13 +405,13 @@ structure.rc.cover-durability:
   content: defa6fa7ac612aad6f5084d8fbce14525ea60582754b7c11c8ab2e9cd7c3f0aa
   revision: 932fc3136dbec3689a1c3b7c6da2a4f202550f9dca74cf05de215677c232bd07
 structure.rc.cover-fire:
-  content: 2afe36fb41bbc5284511604a2cd794365936cf819bee4987b34c935f348d177e
+  content: b96a945ee4c61a0bf4954881d6edb7e1b71058a88c045b445db285134e71e35b
   revision: 59630dc0aa3ebb36687cc8cd0e3c88db71e2e13dcfb497e425e1ab021b678ccf
 structure.rc.coupler-cover:
   content: dc4625b9534f4122697a79317de7740817f64cd212f9b81f3fefb74c9affdde5
   revision: 2086b1726ec963dcb77d0697a95d494ca36f9bb72f9aab3384968778993b2ecb
 structure.rc.thick-bar-splice:
-  content: 8ad188e4ddba74795fa4ccc1bfb876a9588a5b127e7846ef852a28f92c51ca10
+  content: 3b085517c008be8f46844af27f3faac1d050c2713fb10c4a75e847384ef1df72
   revision: ea3bbee2829c3cdf58d6a7d03e01d4283b49d8afaea45ba776e728018d655ae3
 structure.rc.lap-minimum:
   content: c439be29d004a308a89cb535795b81a90f41f0b81b7b2624a4dc61cf33a54c20
@@ -420,7 +420,7 @@ structure.rc.staggered-laps:
   content: c29674e00f725da7c02741e9b39f8d1f6dd47fcc2915b4d09b02c3c7c41f6200
   revision: 5586fb1d44e054d48013a580b9e19452920ab33f47669bafef7c2c4835bdab75
 structure.rc.splice-hinge:
-  content: fcac0503870127c4a79a61dafafc6851a38e38fc408145bcb661324f7cfcd550
+  content: cfe27b9ef4d076725d5e9a512aea27048621b866437577c9ef123f269287d851
   revision: a953d8b26af045c0403f0269d57399183fcd6195918be5bbd0ebbaf401e91870
 structure.rc.splice-strength:
   content: 8d22e97e93cb58bc3447864fe50abf26a1f344dab85d5a82a247503e34dcccc9
@@ -438,7 +438,7 @@ structure.rc.development-concrete:
   content: ee0fe2dfc1708db40f896752fe07e4fb241b558d77f8d9b4010d34b1a88f3f74
   revision: 1c4b21dcc8d84478d140605c80351084ae1c13da7d3999f994772caa8b9bdbf6
 structure.rc.through-bar-depth:
-  content: 8356bb070a1bdeb1ece32a0d902fbd915f0205b73aaed5965c5ca4b830c3921f
+  content: 2cce062e7aa89b4a416d7c693c2d8280f8a1d1bfff7789565d28611e27744b7f
   revision: aa86c59358eb5f6bbae1c1299a86759b7d4ac7561af41e1d5e6083c2d0b3b9af
 structure.rc.hook-tail:
   content: b271e9adbd1fe4c862f71708cb8168543db14f2ebb8e6b6de8e44193e80f6264
@@ -450,7 +450,7 @@ structure.rc.u-shaped-bars:
   content: 5325c5deb8de750d96a0780d5485bbab4e087610396ce45cb7ebc75cf86dbe42
   revision: 7302fb411091adb9f3924e15995f602a65af03d88cf2450d33d07d466b45caae
 structure.rc.core-anchorage:
-  content: f1563d019a609d08159eebf179ac37ed083e223ac3a75e269ef43c088c622b02
+  content: c500280c49d7d450ab74dd0693c8147609506c9d4215ae6e0553aede646b9e4c
   revision: 3c4fd2f3198dc6fd437308c69dc6e6c6d9916d5d49eaf697096ffe03f532cc6d
 structure.rc.shear-crack-wall:
   content: 91083dc6e9d14511235a91020ff520d531eb1b23cca87911a86262810e447ea0
@@ -465,7 +465,7 @@ structure.rc.fixed-slab-crack:
   content: a06926c855c5a95e11694f65303f55f7e023d029c8c7863525e1fe9bfcf8e15d
   revision: ea749422723e9d6a666cee7470af1b1b9010ff1bcf755e73f769414e84b2d31a
 structure.rc.restrained-shrinkage:
-  content: 702ffc099147579e05450129f5980658c42d52e8f8dce88ef59c6d25ec4412dc
+  content: 7734f97150ac0ad940378708a8223c3a24df521d0e6b01eb4b24ca0f07a93c5d
   revision: d16cd4e00eeaa4ece590acd40e522a8aac57a34bccd310ecab4b48f6da6ba431
 structure.rc.bond-crack-path:
   content: e77746704920e17886fcc27a118bc5539522f4d063dcd89dd32a1f6adc42bd0f
@@ -480,7 +480,7 @@ structure.rc.cross-tie-tail:
   content: def5ddd067aaea83cc6de5a444ab0463b79ced0061121d5088aaa68ddd2eb224
   revision: 1f29222e109e0b15209fe50b5de1b36833e1e8eb68d6bd82ac5f99ab21419f03
 structure.rc.hook-versus-straight:
-  content: 654a16c00775850c5e253da593942f14cca51664e792969d72b9d4fb1a71838e
+  content: 16f188218f333ff05aadfba309b3350fe0d1422fedf850d7758b62a3b9c67292
   revision: f390836dad1a0a847155f27f67d79726eb4f4ee7ef05c921d64db92fab399b51
 structure.rc.diagonal-beam-bars:
   content: 1b85b9104c6979736212b687e1b0128516264326af0c5716c84fb07a041e6960
@@ -489,7 +489,7 @@ structure.rc.roof-bar-length:
   content: 00901d87c3c4af0d973d70662f732a28a619219d64b2608da538c2be42fe340d
   revision: 765bd090e7e3c5a71ec0786d0eef5ab63399270394443f9e908599417b57c97c
 structure.rc.l-beam-hook:
-  content: 46d33573916b2251733ca8b34d8c2b8c5ae0dabd435080b2c421afce9c414cb0
+  content: fb28c6552213c739abc29c6bc9f8b168e59e89b8c4d916e162f15242eafd4362
   revision: d2f56b61aed9225c455eaa03aaa85be6002694b5f2a326906a25adfe19f13b7e
 structure.rc.slab-bottom-length:
   content: b1d07c679dc3fc576d6e3f0da8b1ad532304fa4b44e81b8d95cfbe34bc8f743a
@@ -504,7 +504,7 @@ structure.rc.opening-reduction:
   content: 758c9060e69e92bb2f0e663471a24823c0f28161018f426e61eaeb02c984fb65
   revision: af152c31d6e9bc725b6be01fb21d099d911e3f58a8116929947fb77014bf1794
 structure.rc.wall-boundary-effect:
-  content: 31a90c21850cd7fa20a508956228bb4bb08789284539a94c97e235ce4b99a18a
+  content: da8fd4ae78fa49272737e1162eb190ccfd57d629a485f19e51cc1d5759632cf8
   revision: 536df2a4bc7886ba1e4b942130f3954e4819e60a022994e56a3a211b571ce65d
 structure.rc.wall-post-yield:
   content: 6dd973f9dbaedb5bc4a3d6a39bca20c8dda8051855ad3fc25829eee1ba33bb85
@@ -522,13 +522,13 @@ structure.rc.carbonation-test:
   content: c506766398347695c869cfcb0c428a67cc0405ea2328ebbb94b43d2196e94436
   revision: 4b94ade583a8f9e73027e6bc1473d549ab619b7e2c4b14af1eda9dc5073bd465
 structure.rc.corrosion-cracking:
-  content: 53930f49a210e75a84fdfca68add65648efa72ed86b0bc75b38ddb14c7ce28f2
+  content: 9fba8a09630e79dc2bdb4b7eb6524e6aeabf287b4caa57d161b7249b93883ee1
   revision: 7902090dc5fceedd990fc47bf05e14bbd9e03c146e8556f9a7e68450d5e886b0
 structure.rc.alkali-silica:
   content: 35ad3f6a1e51ac9b4ec8fbd0ab4e974cec5c1454e3c8b37d9daea4f231b9c228
   revision: 76a67e4c2fd94e975e35327976e298f45ac0570c777f3d292d0bb9d11baad9a0
 structure.rc.freeze-thaw:
-  content: 290e01f34e664195cc8be43f6bd9add787cc5ca4a4b8fdf6003261d1556a3bee
+  content: f003d65681d18238a760080f914144f49a8f48cdf8bfc4cbfed64ce2670b3197
   revision: 7f2ef0334af8aa3639d2ec3c90397d9b1f894a3387b9530ca88244f61ceede13
 structure.rc.beam-spacing-limit:
   content: 563789806ba88338e8a3e9e0ef373fc7255322be3447693383e246e151b984cc
