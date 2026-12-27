@@ -263,10 +263,11 @@ def summarize(data, through):
             hits, missing = sorted(direct & window), sorted(window - known)
             row[name] = {"direct_years": hits, "unknown_years": missing,
                          "count": len(hits) if not missing else None}
+        row["direct"] = bool(direct & (recent | older))
         row["incomplete"] = any(row[k]["unknown_years"] for k in ("recent", "older"))
         row["frequency_status"] = "全期間確認"
         if row["incomplete"]:
-            row["frequency_status"] = "直接確認あり" if direct & (recent | older) else "直接未確認"
+            row["frequency_status"] = "直接確認あり" if row["direct"] else "直接未確認"
         result.append(row)
     if any("assessment" in d for d in result):
         score(result)

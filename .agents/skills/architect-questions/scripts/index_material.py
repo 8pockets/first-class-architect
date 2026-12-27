@@ -1,13 +1,52 @@
 #!/usr/bin/env python3
-"""本試験知識表の所在を拾う。問題文・解説・正答は書き出さない。"""
+"""構造の教材PDFを特定し、本試験知識表の所在を拾う。本文・解説・正答は書き出さない。"""
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
 import unicodedata
+
+
+def resolve_pdf(value):
+    """明示されたパスはそのまま使い、ファイル名だけなら章別教材と通し版も探す。"""
+    path = Path(value).expanduser()
+    if path.suffix.lower() != ".pdf":
+        raise ValueError("PDFファイル名を指定してください")
+    if value != path.name:
+        if not path.is_file():
+            raise ValueError(f"指定のPDFが見つかりません {path}")
+        return path.resolve()
+    root = Path.home() / "Documents/一級建築士勉強教材/合格ロケット_2026.py/download.py/構造"
+    matches = set()
+    for folder in (root / "項目別ファイル_文章問題", root, Path.cwd()):
+        if not folder.is_dir():
+            continue
+        for file in folder.iterdir():
+            if unicodedata.normalize("NFC", file.name) == unicodedata.normalize("NFC", value) and file.is_file():
+                matches.add(file.resolve())
+    if not matches:
+        raise ValueError(f"章別教材・通し版・作業ディレクトリに該当PDFがありません {value}")
+    if len(matches) > 1:
+        raise ValueError("同名PDFが複数あります。パスを確認してください " + " / ".join(map(str, sorted(matches))))
+    return matches.pop()
+
+
+def identity(pdf):
+    with pdf.open("rb") as stream:
+        return {"material": pdf.name, "sha256": hashlib.file_digest(stream, "sha256").hexdigest()}
+
+
+def inspect_pdf(pdf):
+    info = subprocess.run(["pdfinfo", str(pdf)], env={**os.environ, "LC_ALL": "C"},
+                          check=True, capture_output=True, text=True, errors="replace")
+    match = re.search(r"^Pages:\s+(\d+)\s*$", info.stdout, re.M)
+    if not match or not int(match[1]):
+        raise ValueError("PDFのページ数を確認できません")
+    return {**identity(pdf), "path": str(pdf), "page_count": int(match[1])}
 
 
 def index_pdf(pdf, first, last, subject, topic, expect):
@@ -35,23 +74,28 @@ def index_pdf(pdf, first, last, subject, topic, expect):
         raise ValueError(f"文字を取得できないページ {empty}。画像で確認してください")
     if not rows or (expect is not None and len(rows) != expect):
         raise ValueError(f"抽出は{len(rows)}行。表の対象範囲・折り返し・小項目の先頭行を画像で照合してください")
-    with pdf.open("rb") as stream:
-        digest = hashlib.file_digest(stream, "sha256").hexdigest()
-    return {"material": pdf.name, "sha256": digest, "subject": subject,
+    return {**identity(pdf), "subject": subject,
             "pages": [first, last], "topic": topic, "rows": rows,
             "distinct_codes": len({r["code"] for r in rows})}
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pdf", type=Path)
-    p.add_argument("--pages", type=int, nargs=2, required=True, metavar=("FIRST", "LAST"))
-    p.add_argument("--subject", required=True, help="原出題の科目。章の名称と区別する")
+    p.add_argument("pdf", help="PDFのファイル名またはパス")
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--inspect", action="store_true", help="所在・版・ページ数だけを確認する")
+    mode.add_argument("--pages", type=int, nargs=2, metavar=("FIRST", "LAST"))
+    p.add_argument("--subject", help="索引抽出時は原出題の科目を指定。章の名称と区別する")
     p.add_argument("--topic", help="小項目欄の先頭行と一致する語")
     p.add_argument("--expect", type=int, help="目視等で別に確認した行数")
     a = p.parse_args()
+    if a.inspect and any(value is not None for value in (a.subject, a.topic, a.expect)):
+        p.error("--inspect では索引抽出のオプションを指定できません")
+    if a.pages and not a.subject:
+        p.error("--pages には --subject が必要です")
     try:
-        index = index_pdf(a.pdf, *a.pages, a.subject, a.topic, a.expect)
+        pdf = resolve_pdf(a.pdf)
+        index = inspect_pdf(pdf) if a.inspect else index_pdf(pdf, *a.pages, a.subject, a.topic, a.expect)
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         p.error(str(exc))
     json.dump(index, sys.stdout, ensure_ascii=False, indent=2)

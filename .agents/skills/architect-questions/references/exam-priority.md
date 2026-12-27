@@ -69,8 +69,11 @@ decisions:
 - `assessment` を省略すれば年度集計だけを行う。採点する際は表の点数を整数で記入し、`necessity`・`application`・`rationale` の説明も記す。前提の評価は同じ入力内の判断に対して `assessment.supports` に `- {id: 相手のID, why: 不可欠な理由}` を列挙する。`learning_priority` と旧形式の `trial_priority` は出力用で、入力では省略または `null` にする。
 
 ```sh
+set -eu
+TRIAL="${TRIAL:-$WORK/trial}"
 uv run --locked python "$SKILL/scripts/priority.py" \
-  --input "$WORK/trial/priority.yaml" --through 2026 --require-all --out "$WORK/priority.json"
+  --input "$TRIAL/priority.yaml" --through 2026 --require-all --validate-from 2018 \
+  --out "$TRIAL/priority.json"
 ```
 
 初見用の肢があれば、上のコマンドに同じ科目の全章の計画を `--reserve-plan "$WORK/plan.yaml"` の形で1ファイルずつ追加する。作問用の出典だけを持つ章も含める。
@@ -96,11 +99,12 @@ uv run --locked python "$SKILL/scripts/priority.py" \
 
 - `--require-all` は入力内に評価のない判断があれば停止する。年度集計だけの途中段階では外す。完了時には元の対象IDと出力のIDを照合し、入力から漏れた問題がないことも確認する。
 - `frequency_status` は「全期間確認」「直接確認あり」「直接未確認」のいずれか。後二つは未確認年度を含む。`recent` と `older` の `direct_years` は直接確認した年度、`unknown_years` は有無を確定できない年度、`count` はその期間をすべて確認した場合だけ整数。
+- 正式登録の `direct` には集計結果の同名の真偽値を使う。対象20年度の直接出題が0件と確定した問は「出題と理解」・`false` で、最高50点のためBまたはC。未確認年度があって直接出題が見つかっていない場合は「理解と応用」・`false`。いずれも不可欠な前提でSに引き上げた問はその根拠区分を優先する。
 - `learning_priority` が学習優先度。`trial_priority` にも同じ値を出力する。`priority_basis` が判定方法、`understanding_points` が必要度と応用の合計。上の例は2022年度の1年分を加え、15＋25＋15で `score_floor` が55点、`base_priority` と `learning_priority` がともにA。前の10年度は出題点が未確定。`incomplete` が真なので今後の確認で変わり得る。`promoted` は前提による引き上げの有無、`qualified_supports` はその根拠に使えるID。
 
 ## 章全体での検証
 
 1. RC造の試行で取りこぼしと前提を調べ、同じ採点条件で鉄骨造にも適用する。対象版の件数を再取得する。鉄骨の `exam-coverage.yaml` と既存の管理用優先度をそのまま得点にしない。出題の条件と結論の一致は原典で判定する。
-2. 全件に配点と理由を記したら、上のコマンドの出力先を新しいファイルに変え、`--validate-from 2018` を付ける。`yearly` は検証年度ごとに前年までの出題と照合範囲で再計算する。当年と未来の直接出題を使わない。初期の年度ほど過去の資料が不足しやすい。年度をまたぐ集計の単位は「判断×年度」で、本試験の設問数とは区別する。
+2. 全件に配点と理由を記したら、上のコマンドで年度別検証も行う。例の基準年度と検証開始年度は調査範囲に合わせる。前回の出力を残すため、再集計前は同じ試作先にある旧 `priority.json` を別名で保管する。`yearly` は検証年度ごとに前年までの出題と照合範囲で再計算する。当年と未来の直接出題を使わない。初期の年度ほど過去の資料が不足しやすい。年度をまたぐ集計の単位は「判断×年度」で、本試験の設問数とは区別する。
 3. S・Aの選択数と実際に確認した判断のうちの一致数、過去にも確認したものを分ける。`provisional_selected` と `provisional_captured` は理解と応用だけで暫定Aとした件数と、そのうち当年に直接確認した件数。`frequency_only_expected` は同じ件数を確認分の出題点順だけで選び、同点を均等抽出した場合の期待一致数。いずれも比較用で、ランクは変えない。
 4. `sensitivity` では頻度と必要度の配点を50対35から45対40、55対30に比例換算し、応用15点と境界を維持して前提も再判定する。ランクが動く判断は出典と理解への必要度を再点検する。現在の判断集合と人の評価は固定した遡及比較。過去に未確認の出題は残り得る。将来の出題確率、得点の改善、初見での理解を示すものとして扱わない。

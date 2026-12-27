@@ -34,7 +34,7 @@ uv run --locked python "$SKILL/scripts/review.py" --repo "$PWD" --out "$WORK/aud
 `lesson-checks.md` の上の表に7項目と実画面の記号・所見、下の表に根拠を記す。下の表は「修正と再確認」以外が必須。各欄は1行とし、文中の縦線には全角の「｜」を使う。表の見出し、区切り行、問題番号と並び順は保つ。
 
 ```sh
-AUDIT="$WORK/blind"  # 試作では "$WORK/trial"
+AUDIT="$WORK/blind"  # 新章の試作では現在の "$TRIAL"
 uv run --locked python "$SKILL/scripts/lesson_audit.py" "$AUDIT" > "$AUDIT/lesson-results.md"
 ```
 
@@ -48,7 +48,7 @@ Node.js 22.12以上でブラウザと同じ選定処理を実行する。`review
 
 ## 本試験知識表の索引
 
-Poppler の `pdftotext` があるとき、`PDF` に指定されたローカル教材の絶対パスを設定して実行する。例は2026年版のRC造の章別PDF。ページや件数を別の版に流用しない。
+Poppler の `pdfinfo` と `pdftotext` を使う。`PDF` には指定されたファイル名かパスを設定する。ファイル名からの探索先と版の確認は[新章の教材の特定](chapter-release.md#教材と登録先を特定する)を参照。例は2026年版のRC造の章別PDF。ページや件数を別の版に流用しない。
 
 ```sh
 uv run --locked python "$SKILL/scripts/index_material.py" "$PDF" --subject 構造 --pages 16 18 --topic 床スラブ --expect 13 > "$WORK/index.json"
@@ -85,21 +85,25 @@ decisions:
 
 ## 試作の一覧出力
 
-追加章の既存の番号付き台帳には、差分ファイル `draft.yaml` を使える。トップは `id`（章ID）、`question_edition`（現在の版）、`sections` の3キー。小項目は `id`、`title`、`principles` に新規問題だけを入れる。問題のキーと型は対象章の実データと `docs/principle-catalog.md` に従い、最大番号の次から仮採番する。各問の出典位置 `locator` に使用したコードを記し、初見用コードは記さない。
+`draft.yaml` は作業用に台帳の外に置く。小項目は `id`、`title`、`principles`。問題は `docs/principle-catalog.md` に従い、各問の出典位置 `locator` に使用したコードを記す。初見用コードは記さない。
+
+- 新章は `version`、`id`、`title`、`order`、`question_edition`（初版）、`sections` の6キーで章全体を渡す。仮番号は1から連番。正本の章ファイルを作る前に行う。出力先の `draft.yaml` は再判定した内容を照合するために保存する。[一括実行](chapter-release.md)では最新の試作先 `$TRIAL` を使う。
+- 既存の番号付き追加章には `id`、`question_edition`（現在の版）、`sections` の3キーで追加分だけを渡す。最大番号の次から仮採番する。既存章を丸ごと置換しない。
 
 ```sh
+TRIAL="${TRIAL:-$WORK/trial}"
 uv run --locked python "$SKILL/scripts/review.py" --repo "$PWD" \
   --index "$WORK/index.json" --plan "$WORK/plan.yaml" \
-  --draft "$WORK/draft.yaml" --out "$WORK/trial"
+  --draft "$WORK/draft.yaml" --out "$TRIAL"
 ```
 
 - 計画のみ調べる場合は `--draft` を外す。5桁コードの索引を持たない教材は `--index` と `--plan` の両方を外し、対応と初見用の分離を手作業で照合する。この場合も `--draft` の全問が `priority.yaml` に入るので、公式問題の対応を別に調べて記入する。
 - 読み取ったリポジトリの一時コピーで既存データを `principle_catalog validate` で検証する。候補を加えた章は共通出力で再検証し、既存行を照合して候補だけを `export.json` に保存する。見出しはA〜X、各行はA〜M。X列の学習IDは `learning_ids` にM列の問題IDをキーにして出す。解説画像はM列の問題IDと対応させて別に選定し、試作ではURL・出典記事・着目点をローカルに保存する。正式登録ではR〜W列の既存入力を保護する。前提は `prerequisites` に出す。N列は本登録先で計算し、O・Q列は試作後の採点を経て確定する。台帳のURLは未公開を示す `preview.invalid`。
-- 両肢の仮判定後に、作問者だけが `$WORK/trial/author-preview.html` をブラウザで開く。試作した問の設問・正解・解説・出典と、自作図の拡大、操作例の初期値・条件変更・リセットを確認できる。補足を閉じ、図を見ずに本文だけで理由を追えるか、操作後も登録正答が変わらないかを確認する。HTMLは単独で開ける。関連問題へのリンクは同じ試作内に限る。外部の参考画像、採点、学習記録には接続しない。
+- 両肢の仮判定後に、作問者だけが `$TRIAL/author-preview.html` をブラウザで開く。試作した問の設問・正解・解説・出典と、自作図の拡大、操作例の初期値・条件変更・リセットを確認できる。補足を閉じ、図を見ずに本文だけで理由を追えるか、操作後も登録正答が変わらないかを確認する。HTMLは単独で開ける。関連問題へのリンクは同じ試作内に限る。外部の参考画像、採点、学習記録には接続しない。
 - 本登録時は章全体の `export-question-sheet` を使う。P列は同じ章・版の直接の前提番号を `Q001、Q074` のように記入する。指定がない場合は空欄。Q列は `introduction_order` が示す全層・未着手の通し順を数値で入れる。復習と本人の履歴は含めない。変更した問以外の順位も照合し、保存後にM列のIDごとにP・Q列を再読する。
-- 正式登録時は `data/principles/learning-priorities/<章ID>.yaml` に学習キーごとの `rank`、`basis`、`direct` を記す。採点結果の `learning_priority`、`priority_basis`、対象期間内に直接出題を確認したかを使う。全件検証後に本番用の正規出力を取り直す。O列は `priorities` をM列の問題IDで照合し、値とセルのメモを反映する。X列に同じ問題IDの学習IDを保存し、N列が同じ行のX列を参照していることを確認する。
+- 正式登録時は `data/principles/learning-priorities/<章ID>.yaml` に学習キーごとの `rank`、`basis`、`direct` を記す。採点結果の `learning_priority`、`priority_basis`、`direct` を順に使う。全件検証後に本番用の正規出力を取り直す。O列は `priorities` をM列の問題IDで照合し、値とセルのメモを反映する。X列に同じ問題IDの学習IDを保存し、N列が同じ行のX列を参照していることを確認する。
 - `questions.md` は正答なし。`question.figure` があるときは、設問用のSVGを同じフォルダに保存し、設問と選択肢の間から参照する。確認者にはこのMarkdownと参照先のSVGを同じフォルダに入れて渡し、図が表示されることを確認する。解説図・試算・解説画像は含めない。`report.json` には監査結果・計画・試作分の件数が入る。内容の重複、原典の正しさ、出題条件の十分性は機械検査では確定しない。
-- 番号のない章は集計外として表示する。鉄骨は既存監査に対応。鉄骨の追加・新しい章・改訂は台帳の構造が異なるので、差分の自動追加は使わない。別の作業コピーに必要な台帳一式をそろえ、プロジェクトの検証・出力コマンドを使う。
+- 番号のない章は集計外として表示する。鉄骨は既存監査に対応。鉄骨の追加・既存問の改訂では差分の自動追加を使わず、別の作業コピーに必要な台帳一式をそろえ、プロジェクトの検証・出力コマンドを使う。
 - 既存の出力先には書き込まない。試作を渡すときは必要な成果物を指定先またはGit管理外の `tmp/outputs/` にまとめ、購入資料の本文や個人の学習記録は除く。
 
 ## 個人版への反映

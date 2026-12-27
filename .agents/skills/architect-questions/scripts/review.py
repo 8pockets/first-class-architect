@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 from contextlib import chdir
 from dataclasses import replace
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -148,19 +149,29 @@ def priority_template(plan, index, existing, items):
 
 
 def stage(draft, proposed, reserved, load_yaml):
-    # Only append to an existing numbered chapter. Never synthesize a steel registry.
+    # The caller stages changes in a private copy. Never replace an existing chapter.
     cid = draft["id"]
     require(re.fullmatch(r"[a-z][a-z0-9-]*", cid) and cid != "steel", "追加章のIDを指定してください")
     path = Path("data/principles/chapters") / (cid + ".yaml")
-    chapter = load_yaml(path)
-    require(set(draft) == {"id", "question_edition", "sections"}
-            and chapter.get("question_edition") == draft["question_edition"], "問題版・差分形式を確認してください")
+    keys = {"id", "question_edition", "sections"}
+    new_chapter = not path.exists()
+    if new_chapter:
+        require(set(draft) == keys | {"version", "title", "order"}
+                and re.fullmatch(r"K[1-9][0-9]*-R1", draft["question_edition"]),
+                "新章には version・title・order を含む章全体と初版 K<章番号>-R1 が必要です")
+        chapter = {**draft, "sections": []}
+        last = 0
+    else:
+        chapter = load_yaml(path)
+        require(set(draft) == keys and chapter.get("question_edition") == draft["question_edition"]
+                and chapter.get("question_edition"), "既存章には同じ問題版の追加差分だけを指定してください")
+        last = max(i["number"] for s in chapter["sections"] for i in s["principles"])
     sections = {s["id"]: s for s in chapter["sections"]}
-    last = max(i["number"] for s in sections.values() for i in s["principles"])
     items = {}
     for section in draft["sections"]:
         require(set(section) == {"id", "title", "principles"} and section["principles"], "小項目の形式が不正です")
         key = section["id"]
+        require(not new_chapter or key not in sections, f"新章の小項目IDが重複しています {key}")
         if key not in sections:
             sections[key] = {"id": key, "title": section["title"], "principles": []}
             chapter["sections"].append(sections[key])
@@ -208,6 +219,12 @@ def blind_question(row, figure, figures):
             parts.append(caption)
     parts.append(f"- A　{row[5]}\n- B　{row[6]}\n")
     return "\n\n".join(parts)
+
+
+def trial_files(folder):
+    """再判定・解説監査中に編集しない試作物。記入用の表は含めない。"""
+    paths = [folder / name for name in ("draft.yaml", "export.json", "questions.md", "author-preview.html")]
+    return {path.name: sha256(path.read_bytes()).hexdigest() for path in [*paths, *sorted(folder.glob("*.svg"))]}
 
 
 def author_preview(chapter, export):
@@ -267,7 +284,7 @@ def author_preview(chapter, export):
 
 
 def review(args):
-    from lesson_audit import lesson_checks
+    from lesson_audit import ANSWER_COLUMNS, lesson_checks, table
 
     repo = args.repo.resolve()
     require((repo / "principle_catalog/question_sheet.py").is_file(),
@@ -319,13 +336,19 @@ def review(args):
                 plan = _load_yaml(args.plan)
                 report["plan"], proposed, reserved = check_plan(index, plan, {r[12] for r in all_rows})
             if draft is not None:
+                if "title" in draft:
+                    # RC造 is the workbook tab prefix even though its displayed title is longer.
+                    titles = {"鉄骨構造", "RC造", *(c.title for c in chapters)}
+                    require(normalized(draft["title"]) not in {normalized(t) for t in titles},
+                            "同名の章が既にあります。問題一覧の保存先を確認してください")
                 cid, items = stage(draft, proposed, reserved, _load_yaml)
                 # The row projection reloads and validates the staged chapter. Its
                 # new IDs still need assessment before the full publication check.
                 staged = export_question_sheet(catalog, cid, base, include_priorities=False)
                 after = staged["rows"]
-                new = [r for r in after if r not in before[cid]]
-                require(tuple(r for r in after if r in before[cid]) == before[cid],
+                previous = before.get(cid, ())
+                new = [r for r in after if r not in previous]
+                require(tuple(r for r in after if r in previous) == previous,
                         "既存の問題一覧に差分が出ました")
                 require(len(new) == len(items) and QUESTION_SHEET_HEADERS[12:14] == ("問題ID", "理解メモ")
                         and QUESTION_SHEET_HEADERS[14:17] == ("学習優先度", "前提問題", "新規導入順（全層）")
@@ -357,9 +380,11 @@ def review(args):
     args.out.mkdir(parents=True, exist_ok=False)
     if export:
         (args.out / "author-preview.html").write_text(preview, encoding="utf-8")
-    for name, data in [("report.json", report), ("export.json", export)]:
-        if data is not None:
-            (args.out / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if "title" in draft:
+            # Keep the exact input used for the preview, independent of later edits to the working draft.
+            (args.out / "draft.yaml").write_text(
+                yaml.safe_dump(draft, allow_unicode=True, sort_keys=False), encoding="utf-8")
+        (args.out / "export.json").write_text(json.dumps(export, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if blind:
         for name, svg in figures.items():
             (args.out / name).write_text(svg, encoding="utf-8")
@@ -369,12 +394,14 @@ def review(args):
         checks = [
             "# 作問者用の再判定表", "",
             "設問・設問図・選択肢だけで全問のA・Bの仮判定と理由を記録する。その後に原典と登録正答を照合し、初回の記録を残す。", "",
-            "| 問題番号 | 固定条件と問う量 | Aの判定と理由 | Bの判定と理由 | 境界・反例と検算 | 原典照合と採否 |",
-            "|---|---|---|---|---|---|",
-            *(f"| {number} | | | | | |" for number in blind),
         ]
+        if draft and "title" in draft:
+            report["trial"]["files"] = trial_files(args.out)
+            checks.extend(["新章の採用問は原典照合後に最終欄へ「採用 正答記号 原典の位置と照合結果」を空白区切りで記入する。", ""])
+        checks.append(table(ANSWER_COLUMNS, ([number] + [""] * len(ANSWER_COLUMNS) for number in blind)))
         (args.out / "answer-checks.md").write_text("\n".join(checks) + "\n", encoding="utf-8")
         (args.out / "lesson-checks.md").write_text(lesson_checks(blind), encoding="utf-8")
+    (args.out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if args.plan or draft is not None:
         (args.out / "priority.yaml").write_text(
             yaml.safe_dump(priority_template(plan, index, all_rows, items),
@@ -397,7 +424,7 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--cue", action="append", default=[], help="片側への出現を調べる追加の表現")
     questions = p.add_mutually_exclusive_group()
-    questions.add_argument("--draft", type=Path)
+    questions.add_argument("--draft", type=Path, help="新章全体または既存の番号付き追加章への差分YAML")
     questions.add_argument("--blind", nargs="*", metavar="番号",
                            help="正答を伏せた既存問題。例 --blind 'K6-R3 Q073' 'K7-R1 Q001'。番号なしで全問")
     for field in ("index", "plan"):

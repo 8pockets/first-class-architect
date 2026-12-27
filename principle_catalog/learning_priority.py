@@ -24,6 +24,8 @@ class LearningPriority:
     @property
     def detail(self) -> str:
         evidence = "直接出題を確認" if self.direct else "直接出題は未確認"
+        if self.basis == "出題と理解" and not self.direct:
+            evidence = "対象20年度の直接出題なし"
         basis = "理解と応用で暫定評価" if self.basis == "理解と応用" else self.basis
         return f"{self.rank}（{RANK_LABELS[self.rank]}）・{basis}・{evidence}"
 
@@ -52,7 +54,8 @@ def load_priorities(
         if rank not in RANK_LABELS or type(direct) is not bool:
             validation._fail(path, f"{key}: invalid learning priority or evidence flag")
         if not (
-            (basis == "出題と理解" and direct)
+            # With all 20 years checked and no direct hits, at most 35 + 15 points remain.
+            (basis == "出題と理解" and (direct or rank in ("B", "C")))
             or (basis == "理解と応用" and not direct and rank != "S")
             or (basis == "不可欠な前提" and rank == "S")
         ):
