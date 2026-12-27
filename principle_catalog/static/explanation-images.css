@@ -1,6 +1,4 @@
-.explanation-image {
-  margin: 14px 0 4px;
-}
+.three-point + .explanation-image, .explanation-image + .explanation-image { margin-top: 14px; }
 .explanation-image > button {
   position: relative;
   display: block;
@@ -15,49 +13,20 @@
 .explanation-image > button:focus-visible { outline: 3px solid var(--main); }
 .explanation-image img { display: block; width: 100%; height: auto; }
 .explanation-image figcaption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  column-gap: 12px;
-}
-.explanation-image figcaption button {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--blue);
-  font-size: .8rem;
-  cursor: zoom-in;
-}
-.explanation-image svg {
-  width: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-.explanation-image p {
   overflow-wrap: anywhere;
-  flex-basis: 100%;
   font-size: .89rem;
   line-height: 1.75;
-  margin: 12px 0 0;
+  margin-bottom: 8px;
   border-left: 3px solid var(--main);
   padding-left: 10px;
 }
-.explanation-image a {
+.image-sources a {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   width: fit-content;
   min-height: 44px;
-  margin-left: auto;
+  overflow-wrap: anywhere;
   color: var(--blue);
-  font-size: .79rem;
+  font-size: .8125rem;
   text-underline-offset: 4px;
 }
-.explanation-image + .explanation-image { margin-top: 6px; }

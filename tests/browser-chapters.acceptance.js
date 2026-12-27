@@ -170,8 +170,10 @@ async (page) => {
     check(latestSet(phone) === rcSet, "RC could not resume after ten steel answers");
     await active(phone).first().locator("[data-answer-skip]").click();
     await expectText(active(phone).first().locator(".answer-key strong"), "A");
+    await active(phone).first().getByRole("button", { name: "＋ 理解メモ" }).click();
     await active(phone).first().getByRole("textbox", { name: "理解メモ" }).fill("せん断耐力に先に達する");
-    await active(phone).first().getByRole("button", { name: "メモを保存" }).click();
+    await active(phone).first().getByRole("button", { name: "保存", exact: true }).click();
+    await expectText(active(phone).first().locator(".understanding-note"), "せん断耐力に先に達する");
     await synced(phone);
     await returnToChapters(phone);
     await expectText(chapter(phone, "rc").locator("[data-chapter-started]"), "1");

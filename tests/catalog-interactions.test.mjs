@@ -245,8 +245,10 @@ const bootCatalog = ({ catalogCards, withHistory = false, withNotes = false, sto
   if (withNotes) {
     const cloneNode = () => {
       const editor = new FakeElement();
-      editor.elements.set("textarea", new FakeElement());
-      editor.elements.set('[role="status"]', new FakeElement());
+      for (const selector of [".note-edit", ".note-text", "textarea", ".note-cancel", '[role="status"]']) {
+        editor.elements.set(selector, new FakeElement());
+      }
+      editor.querySelector("textarea").hidden = editor.querySelector(".note-text").hidden = true;
       return editor;
     };
     elementsById.set("understanding-note-editor", { content: { firstElementChild: { cloneNode } } });
@@ -332,6 +334,8 @@ test("understanding notes persist per problem and retain the draft when saving f
   const editor = app.noteSlots[0].editor;
   const field = editor.querySelector("textarea");
   const status = editor.querySelector('[role="status"]');
+  editor.querySelector(".note-edit").dispatchEvent(new Event("click"));
+  assert.ok(field.focused && !field.hidden);
   const note = "自分の言葉で説明する。\n条件も確認する。";
   field.value = note;
   field.dispatchEvent(new Event("input"));
@@ -342,19 +346,45 @@ test("understanding notes persist per problem and retain the draft when saving f
   assert.equal(editor.dispatchEvent(new Event("submit", { cancelable: true })), false);
   assert.equal(status.dataset.error, "true");
   assert.equal(field.value, note);
+  assert.equal(field.hidden, false);
   storage.setItem = setItem;
   editor.dispatchEvent(new Event("submit"));
   assert.match(status.textContent, /保存しました/);
+  assert.ok(field.hidden);
+  assert.equal(editor.querySelector(".note-text").textContent, note);
   assert.equal(app.storedEvents().some(event => event.type === "answer"), false);
 
   const reloaded = bootCatalog({ withNotes: true, storage });
   for (const disclosure of reloaded.disclosures) openAnswer(disclosure);
   const [first, second] = reloaded.noteSlots.map(slot => slot.editor);
+  assert.equal(first.querySelector(".note-text").textContent, note);
+  assert.equal(second.querySelector(".note-text").hidden, true);
+  first.querySelector(".note-edit").dispatchEvent(new Event("click"));
   assert.equal(first.querySelector("textarea").value, note);
-  assert.equal(second.querySelector("textarea").value, "");
   first.querySelector("textarea").value = "  ";
   first.dispatchEvent(new Event("submit"));
   assert.equal(storage.getItem("architect-steel-notes:v1:item:steel.test-0"), null);
+  assert.ok(first.querySelector(".note-text").hidden);
+  assert.equal(first.querySelector(".note-edit").textContent, "＋ 理解メモ");
+});
+
+test("cancel discards only the draft and displays the latest saved note from another tab", () => {
+  const app = bootCatalog({ withNotes: true });
+  const key = "architect-steel-notes:v1:item:steel.test-0";
+  app.window.localStorage.setItem(key, "保存済み");
+  openAnswer(app.disclosures[0]);
+  const editor = app.noteSlots[0].editor;
+  editor.querySelector(".note-edit").dispatchEvent(new Event("click"));
+  const field = editor.querySelector("textarea");
+  field.value = "入力中";
+  field.dispatchEvent(new Event("input"));
+  app.window.localStorage.setItem(key, "別のタブから更新");
+  app.window.dispatchEvent(Object.assign(new Event("storage"), { key }));
+  assert.equal(field.value, "入力中");
+  editor.querySelector(".note-cancel").dispatchEvent(new Event("click"));
+  assert.ok(field.hidden);
+  assert.equal(editor.querySelector(".note-text").textContent, "別のタブから更新");
+  assert.equal(app.window.localStorage.getItem(key), "別のタブから更新");
 });
 
 const pressChoice = (choice, key) => {

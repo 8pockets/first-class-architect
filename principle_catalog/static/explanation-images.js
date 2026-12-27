@@ -27,9 +27,14 @@
     return data;
   }
 
-  function figure({ url, source, caption }, title, number) {
+  function figure({ url, caption }, title, number) {
     const frame = document.createElement("figure");
     frame.className = "explanation-image";
+    if (caption) {
+      const note = document.createElement("figcaption");
+      note.textContent = caption;
+      frame.append(note);
+    }
     const button = document.createElement("button");
     button.type = "button";
     button.setAttribute("aria-haspopup", "dialog");
@@ -38,41 +43,47 @@
     img.alt = caption || title + "の解説画像";
     img.loading = "lazy";
     img.referrerPolicy = "no-referrer";
-    const enlarge = document.createElement("button");
-    enlarge.type = "button";
-    enlarge.setAttribute("aria-haspopup", "dialog");
-    enlarge.setAttribute("aria-label", "拡大　" + title + "の画像" + number);
-    enlarge.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>拡大';
-    button.prepend(img);
-    enlarge.onclick = button.onclick = () => {
+    button.append(img);
+    button.onclick = () => {
       document.dispatchEvent(new CustomEvent("architect:zoom", { detail: { img, title } }));
     };
-    const info = document.createElement("figcaption");
-    const note = document.createElement("p");
-    if (caption) {
-      note.textContent = caption;
-      info.append(note);
-    }
-    info.append(enlarge);
-    if (source) {
+    frame.append(button);
+    img.onerror = () => {
+      const section = frame.closest(".lesson-images");
+      frame.remove();
+      if (section && !section.querySelector(".explanation-image")) section.hidden = true;
+    };
+    img.src = url;
+    return frame;
+  }
+
+  function appendSources(answer, images) {
+    const sources = answer.querySelector(".lesson-sources");
+    const list = document.createElement(sources ? "div" : "details");
+    list.className = "image-sources";
+    images.forEach(({ source }, index) => {
+      if (!source) return;
       const link = document.createElement("a");
       link.href = source;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       const name = link.hostname === "plaza.rakuten.co.jp" && link.pathname.startsWith("/mikao/")
         ? "ミカオ建築館" : names.get(link.hostname) || link.hostname;
-      link.textContent = "出典　" + name + " ↗";
-      info.append(link);
-    }
-    frame.append(button, info);
-    img.onerror = () => {
-      if (!source) return frame.remove();
-      button.remove();
-      note.remove();
-      enlarge.remove();
-    };
-    img.src = url;
-    return frame;
+      const number = images.length > 1 ? index + 1 : "";
+      link.textContent = "参考画像" + number + "　" + name + " ↗";
+      list.append(link);
+    });
+    if (!list.childElementCount) return;
+    if (sources) return sources.append(list);
+
+    // A card without authored sources still needs a home for image credits.
+    list.classList.add("lesson-sources");
+    const summary = document.createElement("summary");
+    summary.textContent = "根拠・出典";
+    list.prepend(summary);
+    const footer = answer.querySelector(".lesson-footer");
+    if (footer) footer.prepend(list);
+    else answer.querySelector(".three-point").after(list);
   }
 
   function bindImages(panel) {
@@ -83,18 +94,21 @@
     if (!supplement && answer.querySelector(".rule-lesson")) return;
     const title = answer.querySelector("h4").textContent;
     let rendered;
+    let pending = false;
     async function render() {
       if (!answer.open) return;
       const images = (await chapterImages(chapter))[panel.dataset.studyId];
       if (!answer.open) return;
-      if (supplement) {
-        supplement.hidden = !images?.length;
-        if (!supplement.open) return;
+      if (rendered !== images) {
+        rendered = images;
+        answer.querySelectorAll(".explanation-image, .image-sources").forEach(node => node.remove());
+        pending = Boolean(images?.length);
+        if (supplement) supplement.hidden = !pending;
+        if (pending) appendSources(answer, images);
       }
-      if (rendered === images) return;
-      rendered = images;
-      answer.querySelectorAll(".explanation-image").forEach(node => node.remove());
-      if (!images?.length) return;
+      // Credits are available even when the learner has collapsed the images.
+      if (!pending || supplement?.open === false) return;
+      pending = false;
       const frames = images.map((entry, i) => figure(entry, title, i + 1));
       if (supplement) supplement.append(...frames);
       else explanation.after(...frames);

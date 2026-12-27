@@ -301,8 +301,9 @@ def _explanation(catalog: Catalog | ChapterCatalog, item: Principle, facets: Car
             demo = f'<dd class="lesson-figure">{render_diagram(lesson.diagram)}</dd>'
         sections.append(f"<div><dt>{label}</dt><dd>{value}</dd>{demo}</div>")
     main = '<dl class="three-point">' + "".join(sections) + "</dl>"
+    note = f'<div data-understanding-note="{escape(item.id)}"></div>'
     if not lesson:
-        return main
+        return main + note
     # The old edge-distance illustration shows minimum values only.
     if lesson.demo != "edge-max":
         extra += '<details class="lesson-images" hidden open><summary>参考画像</summary></details>'
@@ -310,7 +311,8 @@ def _explanation(catalog: Catalog | ChapterCatalog, item: Principle, facets: Car
     source_label = f"{catalog.manifest.source_title}　" if origin and isinstance(catalog, Catalog) else ""
     sources = (f"<p>{escape(source_label + origin)}</p>" if origin else "") + _authoritative_sources(item)
     if sources:
-        extra += f'<details class="lesson-sources"><summary>根拠・出典</summary>{sources}</details>'
+        sources = f'<details class="lesson-sources"><summary>根拠・出典</summary>{sources}</details>'
+    extra += f'<div class="lesson-footer">{sources}{note}</div>'
     if lesson.related and lesson.related not in item.prerequisites:
         target = next((entry for entry in catalog.principles if entry.id == lesson.related
                        and entry.editorial_status == "source_checked"), None)
@@ -609,7 +611,6 @@ def _card(
       </div>
       <div class="recall-rating" data-recall-rating hidden></div>
       {_explanation(catalog, item, facets)}
-      <div data-understanding-note="{escape(item.id)}"></div>
 
       {"" if facets.lesson else _authoritative_sources(item)}
       {_prerequisite_links(catalog, item)}
@@ -1447,12 +1448,13 @@ _RECALL_RATING = """<template id="recall-rating-controls">
   </template>"""
 _NOTE_EDITOR = """<template id="understanding-note-editor">
     <form class="understanding-note">
-      <label>理解メモ
-        <textarea rows="3" autocomplete="off" placeholder="なぜそうなるかを、自分の言葉で"></textarea>
-      </label>
+      <button type="button" class="note-edit" aria-expanded="false">＋ 理解メモ</button>
+      <p class="note-text" hidden></p>
+      <textarea rows="3" aria-label="理解メモ" autocomplete="off" placeholder="なぜそうなるかを、自分の言葉で" hidden></textarea>
       <div class="understanding-note-actions">
-        <button type="submit" class="button button--secondary">メモを保存</button>
         <span role="status"></span>
+        <button type="button" class="note-cancel">キャンセル</button>
+        <button type="submit" class="button button--secondary">保存</button>
       </div>
     </form>
   </template>"""
