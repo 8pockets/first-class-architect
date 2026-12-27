@@ -388,6 +388,7 @@ progress::-moz-progress-bar { background: var(--fill); border-radius: 99px; }
 .study-dashboard-heading h2 { display: flex; align-items: center; gap: 8px; }
 .study-dashboard-heading { margin-top: -6px; }
 #study-tier {
+  height: 44px; /* WebKit's native select can ignore the shared min-height. */
   border: none;
   color: var(--blue);
   background: var(--wash);
