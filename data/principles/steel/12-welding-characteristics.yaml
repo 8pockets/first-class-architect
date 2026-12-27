@@ -379,12 +379,14 @@ principles:
       B: ひずみが生じやすい
     correct: B
   conclusion: 溶接では継ぎ目付近だけが強く熱せられてから冷えるため、ひずみが生じやすくなります。
-  reason: 溶接した付近は熱で膨らもうとしますが、周りの冷たい鋼板に押さえられます。その後、冷えて縮むときに周りの板を引き寄せ、曲がりや角度の変化が残ります。
+  reason: |-
+    板の上面にだけ溶接の熱を加えます。熱くなった部分は伸びようとしますが、まだ冷たい周囲の板が押し返します。高温で軟らかくなった部分は、この押す力でつぶれ、力を除いても戻らない変形が残ることがあります。
+    冷えると、熱で膨らんだ分は戻ります。押しつぶされた分は残るので、上面側は下面側よりも短くなろうとします。つながったままの板は、短くなる上面を内側にして反ります。これが溶接で生じる変形の一例です。
   display_content:
     lesson:
-      heading: 熱い部分と冷たい部分の動きを追う
-      mistake: 鋼板を一体に接合できることと、冷えた後に元の形を保つことは別です。加熱と冷却は板全体に均一には起きません。
-      takeaway: 熱を入れた側の縮みが大きいと板が傾きます。継ぎ目付近と離れた所で、温度の履歴を比べます。
+      heading: 冷えて元の温度に戻っても、なぜ板が反る？
+      mistake: 板全体を均一に温め、自由に伸び縮みさせる場合とは違います。溶接では一部だけが熱くなり、周囲がその動きを妨げるのが決め手です。
+      takeaway: 冷えたあとでどちらの面が短くなろうとするかを考えます。その面が反りの内側です。
       diagram: weld-distortion
       related: S-K6-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER
   conditions:
@@ -393,6 +395,19 @@ principles:
     pages:
     - 187
     question_codes: []
+    authoritative_sources:
+    - kind: professional_body
+      title: 日本溶接協会・溶接管理技術者2級電子化教材
+      locator: 3.6.1 図3.26、加熱中の圧縮塑性ひずみと冷却後の残留応力
+      supports:
+      - explanation
+      url: https://www-it.jwes.or.jp/we2/pageindices/index168.html
+    - kind: professional_body
+      title: 日本溶接協会・溶接構造の力学と設計
+      locator: 第3章、収縮の偏りと溶接変形
+      supports:
+      - explanation
+      url: https://www-it.jwes.or.jp/lecture_note/pdf/public/3-4.pdf#page=6
   prerequisites: []
   editorial_status: source_checked
 - id: S-K6-WELD-INSPECTION-DIFFICULTY

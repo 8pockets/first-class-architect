@@ -10,9 +10,9 @@ from principle_catalog import catalog
 from principle_catalog.catalog import CatalogError, display_facets, load_catalog
 from principle_catalog.chapters import load_chapters
 from principle_catalog.lesson_diagrams import DIAGRAMS, render_diagram
-from principle_catalog.rc_diagrams import RC_DIAGRAMS
 from principle_catalog.models import RuleDisplayContent
 from principle_catalog.question_sheet import question_sheet_rows
+from principle_catalog.rc_diagrams import RC_DIAGRAMS
 from principle_catalog.site import _content_revision, _explanation, _question_revision
 from principle_catalog.steel_figures import STEEL_FIGURES
 
@@ -90,10 +90,23 @@ def test_steel_lesson_examples_distinguish_the_quantities_in_the_sheet_and_figur
     assert "60−40＝20kN" in base
     drawing = figure("Q235")
     assert all(term in drawing for term in ("Q120kN", "Q260kN", "40kN"))
+    assert "20＋40−60＝0" in base
+    assert "鉄骨を取り出す" in drawing and "RCが受ける力" in drawing
+
+    # The two beam questions use different comparisons, even for the same steel grade.
+    assert all(term in figure("Q049") for term in ("0.6m", "100kN", "0.4m", "150kN"))
+    assert "断面二次モーメント" in rows["Q050"][8] and "I/2" in figure("Q050")
+    assert "帯板" in figure("Q267") and "斜材" not in figure("Q267")
 
 
 def test_steel_questions_disambiguate_limits_before_the_lesson_opens(steel):
     rows = {row[0].split()[1]: row for row in question_sheet_rows(steel, "steel", "https://test.example/")}
+    # The limiting sway case allows equality. Both choices must test shortening.
+    prompt, a, b, correct = rows["Q054"][4:8]
+    assert "水平移動が拘束されていない" in prompt
+    assert "階高より短く" in a and "階高より短く" in b
+    assert "できない" in {"A": a, "B": b}[correct]
+    assert all("圧縮軸力" in cell for cell in rows["Q238"][4:7])
     for number, conditions, answer in [
         ("Q103", ("二面摩擦", "0.3T", "長期", "必要最小本数"), "3本"),
         ("Q191", ("ルート2", "地上階", "5/7を超え", "下限"), "1.5倍"),

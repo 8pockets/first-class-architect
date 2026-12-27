@@ -82,6 +82,35 @@ def buried():
     )
 
 
+def floor_shear(held):
+    start = 23 if held else 46
+    return (
+        path("M9 89H151", INK, 8)
+        + path(f"M46 24H144L{start + 98} 84H{start}Z", INK, 2, CONCRETE)
+        + guide("M23 84V24H121V84")
+        + arrow(47, 12, 119, 12, RED)
+        + (
+            arrow(119, 105, 47, 105, BLUE) + "".join(dot(x, 85, 4, AMBER, ORANGE) for x in (32, 72, 112))
+            if held
+            else arrow(23, 74, 45, 74, ORANGE)
+        )
+    )
+
+
+def src_column(solid):
+    web = (
+        rect(35, 21, 90, 72, PLATE, BLUE)
+        if solid
+        else "".join(
+            rect(29, y - 5, 102, 10, PLATE, BLUE) + dot(35, y, 3, AMBER) + dot(125, y, 3, AMBER)
+            for y in (25, 57, 89)
+        )
+    )
+    return (
+        path("M35 18V99M125 18V99", INK, 10) + web + arrow(32, 7, 121, 7, RED) + path("M14 102H146", INK, 5)
+    )
+
+
 FIGURES = {
     "fire-coat": (
         "同じ火熱を受けた鋼材の温度を比べる。被覆があると同じ温度に届く時刻が遅くなる。",
@@ -191,18 +220,17 @@ FIGURES = {
         ),
     ),
     "deck-load": (
-        "床を上から見た模式図。床面に沿う地震力を、コンクリートとデッキの一体性、支持部の接合を通じて耐震要素まで伝える。",
+        "上から見た床。手前の太線が壁。床の奥を右に押し、手前を壁に固定すると、壁から左向きの反力を受けて床が平行四辺形になろうとする。接合部が滑ると床ごとずれて壁へ十分な力が伝わらない。",
         (
-            rect(34, 36, 277, 127, CONCRETE)
-            + "".join(path(f"M{x} 37V162", PLATE, 3) for x in range(54, 305, 20))
-            + path("M311 32V167", INK, 10)
-            + "".join(
-                arrow(50, y, 138, y, BLUE) + arrow(159, y, 253, y, BLUE) + dot(295, y, 6, AMBER, ORANGE)
-                for y in (65, 100, 135)
+            compare(
+                "壁に留めた床",
+                "壁との間で滑る床",
+                floor_shear(True),
+                floor_shear(False),
+                "壁が左へ引き止める",
+                "手前の辺も右へ動く",
+                "上から見た床。太線は壁、破線は元の位置",
             )
-            + label(92, 23, "床面の地震力", BLUE)
-            + label(290, 23, "耐震要素")
-            + label(170, 193, "上から見た床。橙は支持部への接合", INK, 13)
         ),
     ),
     "stud-balance": (
@@ -355,25 +383,16 @@ FIGURES = {
         ),
     ),
     "src-web": (
-        "柱の上を横にずらすと、充腹形は連続した縦板にせん断力が伝わる。格子形は斜材とそれを止めた節点を通る。",
+        "SRC柱内の鉄骨を横から比較。下を固定して上を右へ押す。充腹形は一枚のウェブが面を埋め、格子形は上下に間隔をあけた横の帯板で左右の縦材をつなぐ。",
         (
             compare(
                 "充腹形",
                 "格子形",
-                rect(34, 19, 92, 78)
-                + path("M34 19V97M126 19V97", INK, 7)
-                + arrow(23, 7, 106, 7, RED)
-                + arrow(64, 32, 64, 83, BLUE)
-                + arrow(96, 32, 96, 83, BLUE),
-                path("M34 19V97M126 19V97", INK, 7)
-                + path("M34 19L126 58L34 97M126 19L34 58L126 97", INK, 3)
-                + arrow(23, 7, 106, 7, RED)
-                + arrow(38, 21, 122, 56, BLUE)
-                + arrow(122, 60, 38, 95, BLUE)
-                + dot(126, 58, 4, AMBER),
-                "ウェブ全面で渡す",
-                "斜材と節点を通る",
-                "赤は横力。青は力の伝わる道筋",
+                src_column(True),
+                src_column(False),
+                "一枚の板でつなぐ",
+                "横の帯板でつなぐ",
+                "柱の下を固定して上を押す。丸は接合部の例",
             )
         ),
     ),
