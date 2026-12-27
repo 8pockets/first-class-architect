@@ -84,12 +84,15 @@ principles:
       B: 鉄骨部分が負担する
     correct: A
   conclusion: 鉄骨の最下部をピンとみなすと、その位置の曲げモーメントは周りの根巻き鉄筋コンクリートが負担します。
-  reason: 鋼柱の根元を鉄筋コンクリートで囲んだのが根巻き柱脚です。鉄骨と根巻き部の間で力が渡るため、鉄骨の端で曲げを伝えなくても、周囲の根巻き部が基礎へ曲げを渡せます。
+  reason: |-
+    鉄骨柱の根元を鉄筋コンクリート（RC）で囲んだ柱脚です。鉄骨の下端にある底板だけを、回転できるピンと考えます。ここで鉄骨が負担する曲げはゼロです。
+    柱を横に押すと、傾こうとする鉄骨の側面が根巻きの上部を押します。基礎から離れた高さで押すので、根巻きの根元には曲げが生じます。片側の縦筋が引っ張られ、反対側のコンクリートが圧縮されて、基礎に曲げを伝えます。
   display_content:
     lesson:
-      heading: ピンにしたのはどの部分か
+      heading: ピンにしたのは、柱脚のどこ？
       mistake: 鉄骨の端をピンとすることは、柱脚全体が曲げを負担しないという意味ではありません。ピン位置の鉄骨には曲げを割り当てません。
       takeaway: 鉄骨の端で消えた曲げが、どの部材へ渡るかを追う。
+      diagram: jacket-transfer
       related: S-K6-WRAPPED-BASE-MOMENT-DISTRIBUTION
   conditions:
   - 根巻き形式柱脚
@@ -99,5 +102,12 @@ principles:
     - 204
     question_codes:
     - '20173'
+    authoritative_sources:
+    - kind: local_government
+      title: 大阪府・構造計算適合性判定 指摘事例集
+      locator: 4.1.8 式(1)・図1、底板位置での曲げと根巻きRCへの伝達力Qr
+      supports:
+      - explanation
+      url: https://www.pref.osaka.lg.jp/documents/35034/zentai_1.pdf#page=120
   prerequisites: []
   editorial_status: source_checked

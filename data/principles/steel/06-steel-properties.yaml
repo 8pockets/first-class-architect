@@ -94,7 +94,8 @@ principles:
     lesson:
       heading: 火から鋼材までの順をたどる
       mistake: 被覆を施しても、常温で鋼材が降伏し始める応力度は上がりません。変わるのは火災時の温まり方です。
-      takeaway: 被覆は熱の到達を遅らせて、耐力の低下を遅らせる。
+      takeaway: 同じ鋼材温度に水平線を引き、そこに達するまでの時間を比べます。被覆が熱を伝える速さを抑えます。
+      diagram: fire-coat
       related: S-K6-FIREPROOFING-REQUIRED-ABOVE-250C
   conditions:
   - 火災時の鉄骨部材
@@ -152,7 +153,8 @@ principles:
     lesson:
       heading: 継ぎ目で力が渡る仕組みを比べる
       mistake: 鉄筋をコンクリートの中で重ね、付着を通じて力を伝えるのは鉄筋コンクリート造で使う方法です。鋼板を重ねるだけで付着が生まれるわけではありません。
-      takeaway: 接合する材料と、間で力を渡すものを一緒に見る。
+      takeaway: ボルトで押さえる面と、溶接で一つにつながる部分を指してみましょう。
+      diagram: joint-paths
       related: S-K6-FRICTION-JOINT-SLIP-COEFFICIENT
   verification:
     statement_source: verified
@@ -174,7 +176,7 @@ principles:
     lesson:
       heading: 板厚を半分にして比べる
       mistake: 薄くすると軽くなっても、圧縮に対して安定するわけではありません。ここで比べるのは板の自重よりも、圧縮を受けた板の変形です。
-      takeaway: 板厚を半分にすると幅厚比は2倍になる。
+      takeaway: 同じ幅で厚さを半分にすると幅厚比は2倍。圧縮側の板が面の外にはらみやすくなります。
       demo: plate
       related: S-K6-20-LOCAL-BUCKLING
   conditions:

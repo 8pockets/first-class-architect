@@ -20,7 +20,8 @@ principles:
     lesson:
       heading: 力を逆向きにして同じ斜材を見る
       mistake: 鋼材の断面積が同じでも、押す側にだけ座屈という制約があります。引張の降伏耐力をそのまま圧縮側には使えません。
-      takeaway: 細長い斜材では、引けば降伏、押せば先に座屈を疑う。
+      takeaway: 同じ筋かいを押すと、横にはらんで引張降伏の力に届かないことがあります。
+      diagram: buckling-pull
       related: S-K6-BRACE-SLENDERNESS-AND-DEFORMATION-CAPACITY
   conditions:
   - 鉄骨造ブレース
@@ -115,7 +116,8 @@ principles:
     lesson:
       heading: 引張側が降伏した瞬間の圧縮側を見る
       mistake: 圧縮側の最大値40kNは、引張側の降伏より前の値です。80kN＋40kN＝120kNとすると、座屈で低下した20kNまで数えてしまいます。
-      takeaway: 引張側の力を読む時点に合わせて、圧縮側が座屈する前か後かを見ましょう。
+      takeaway: 2本の最大値が出る時点は違います。引張側が降伏した位置に縦線を引き、圧縮側の力もそこで読みます。
+      diagram: brace-sum
       more: X形筋かいの一対を圧縮側の座屈時点で評価し、その時の圧縮側の水平力を2倍する方法もあります。引張側だけの抵抗を見込む場合は、引張降伏耐力の水平成分を使います。今回のように引張側の降伏時に両方の抵抗を見込む場合とは、評価時点や数える部材が異なります。
       related: S-K6-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM
       more_title: 圧縮側が座屈した瞬間とどう違う？

@@ -122,7 +122,8 @@ principles:
     lesson:
       heading: 梁を継手の位置で切って考える
       mistake: 上下のフランジは離れた位置で一方が引張、もう一方が圧縮を受けます。この一組の力が主に伝えるのは曲げモーメントです。
-      takeaway: 上下のずれはウェブ、離れた一対の力はフランジ。
+      takeaway: 切り口の上下のずれはウェブで止め、曲げは上下のフランジの押し引きで受けます。
+      diagram: web-transfer
       table:
       - - つなぐ板
         - 主に伝える力
@@ -165,7 +166,8 @@ principles:
     lesson:
       heading: 鋼板を引き離す力の向きを見る
       mistake: 摩擦接合でも締付けによってボルトに張力は生じます。区別する手がかりは、外力が板同士をずらすのか、引き離すのかです。
-      takeaway: 面に沿えば摩擦、面から離せば引張を考える。
+      takeaway: 外から加える力を追います。板をずらす向きなら摩擦、ボルト軸を引き伸ばす向きなら引張です。
+      diagram: axial-bolt
       table:
       - - 外力の向き
         - 接合形式
@@ -225,7 +227,8 @@ principles:
     lesson:
       heading: 割れが広がる前に変形できるか
       mistake: ヤング係数が表すのは弾性範囲での伸びにくさです。変形が小さい段階の傾きから、割れるまでの粘りは分かりません。
-      takeaway: 割れにくさを問われたら靭性に注目する。
+      takeaway: 最初の傾きは伸びにくさ。破断までに吸収できるエネルギーは、曲線の下の面積で比べます。
+      diagram: fracture-energy
       related: S-K6-EXAM-CHARPY-ENERGY
   conditions:
   - 鋼材と溶接部の必要靭性が確保されていること

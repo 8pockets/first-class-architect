@@ -2,17 +2,19 @@
 
 from dataclasses import replace
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
 
 from principle_catalog import catalog
 from principle_catalog.catalog import CatalogError, display_facets, load_catalog
 from principle_catalog.chapters import load_chapters
-from principle_catalog.lesson_diagrams import DIAGRAMS
+from principle_catalog.lesson_diagrams import DIAGRAMS, render_diagram
 from principle_catalog.rc_diagrams import RC_DIAGRAMS
 from principle_catalog.models import RuleDisplayContent
 from principle_catalog.question_sheet import question_sheet_rows
 from principle_catalog.site import _content_revision, _explanation, _question_revision
+from principle_catalog.steel_figures import STEEL_FIGURES
 
 
 @pytest.fixture(scope="module")
@@ -59,6 +61,35 @@ def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revis
         "yield-ratio", "slenderness", "plate", "uplift", "damper",
     }
     assert diagrams == set(DIAGRAMS) - set(RC_DIAGRAMS)
+
+
+def test_steel_figures_are_accessible_and_can_repeat_on_one_page():
+    for name, (description, _) in STEEL_FIGURES.items():
+        svg = ElementTree.fromstring(render_diagram(name))
+        assert svg.get("role") == "img"
+        assert description and svg.get("aria-label") == description
+        # Two cards can use the same drawing. Keep each self-contained and free of duplicate IDs.
+        assert not any("id" in element.attrib for element in svg.iter()), name
+        assert svg.find(".//image") is None, name
+        assert svg.find(".//text") is not None, name
+
+
+def test_steel_lesson_examples_distinguish_the_quantities_in_the_sheet_and_figure(steel):
+    rows = {row[0].split()[1]: row for row in question_sheet_rows(steel, "steel", "https://test.example/")}
+    items = {item.id: item for item in steel.principles}
+
+    def figure(number):
+        lesson = display_facets(steel, items[rows[number][-1]]).lesson
+        return "".join(render_diagram(lesson.diagram).split())
+
+    plate = rows["Q024"][8]
+    assert all(term in plate for term in ("結晶", "降伏点", "40mm", "325N/mm²", "295N/mm²"))
+    assert "12.5mm" in figure("Q024")
+
+    base = rows["Q235"][8]
+    assert "60−40＝20kN" in base
+    drawing = figure("Q235")
+    assert all(term in drawing for term in ("Q120kN", "Q260kN", "40kN"))
 
 
 def test_steel_questions_disambiguate_limits_before_the_lesson_opens(steel):

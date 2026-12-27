@@ -15,12 +15,16 @@ principles:
       B: 規定値を上限として超過を防止する
     correct: B
   conclusion: 多パス溶接の強度や靭性を保つには、入熱量とパス間温度がそれぞれの上限を超えないようにします。
-  reason: 入熱量は溶接の長さあたりに加える熱の量です。パス間温度は、次の溶接を始める直前の溶接部付近の温度です。前の熱が残ったところに続けて熱を加えると、高温の状態が長引きます。
+  reason: |-
+    溶接線を一度たどる作業が1パスです。単位長さ当たりに加える熱が入熱量、次のパス直前に測る溶接部付近の温度がパス間温度です。
+    まだ熱いところへ続けて熱を入れると、周りとの温度差が小さく、熱が逃げにくくなります。一度に入れる熱が多い場合も、冷えるのに時間がかかります。
+    鋼は冷え方によってできる組織が変わります。冷却が遅すぎると溶接金属の強度が低下したり、母材の熱を受けた部分では結晶粒が粗くなって粘りが落ちたりするため、両方に上限を設けます。
   display_content:
     lesson:
-      heading: 一度に加える熱と、残った熱を分ける
+      heading: 同じ熱を加えても、続けて溶接するとどうなる？
       mistake: 高温ほどよく溶けて安全とはいえません。過度の加熱で金属の組織が変わり、必要な強さや粘りを失うおそれがあります。
       takeaway: 1回の熱も、次に残る熱も、過大にならないようにする。
+      diagram: interpass-temperature
       related: S-K6-PREHEAT-PREVENTS-LOW-TEMPERATURE-CRACKING
   conditions:
   - 多パス溶接
@@ -35,6 +39,13 @@ principles:
     - '20184'
     - '23174'
     - '30151'
+    authoritative_sources:
+    - kind: professional_body
+      title: 日本鉄鋼連盟・建築構造用TMCP鋼の利用技術指針
+      locator: 2.5 表2.5.1〜3の解説、入熱・パス間温度と溶接部の機械的性質
+      supports:
+      - explanation
+      url: https://www.jisf.or.jp/info/book/documents/202412_TMCP.pdf#page=32
   prerequisites:
   - S-K6-WELD-METAL-COMPOSITION
   editorial_status: source_checked
@@ -58,7 +69,8 @@ principles:
     lesson:
       heading: 最初の一回と次の一回を分ける
       mistake: 予熱が必要なときは、次のパスを始める前にも予熱温度を下回らないようにします。この下限は急冷による低温割れを防ぐためです。熱のたまりすぎによる強度低下を防ぐには上限を確認します。
-      takeaway: 低温割れを防ぐには予熱温度を下回らないようにし、強度低下を防ぐにはパス間温度の上限を守ります。
+      takeaway: 予熱は溶接を始める前、パス間温度は次の一回の直前に測ります。急冷を防ぎながら、熱の重なりも抑えます。
+      diagram: interpass-temperature
       related: S-K6-PREHEAT-LOWER-BOUND-VS-INTERPASS-UPPER-BOUND
   conditions:
   - 厚板や低温環境など低温割れのおそれがある場合
@@ -103,7 +115,8 @@ principles:
     lesson:
       heading: 同じ断面に何回通る？
       mistake: 断続すみ肉溶接は、溶接線の長さ方向に施工する区間と空ける区間を設ける方法です。同じ断面に重ねる回数の話ではありません。
-      takeaway: 厚さ方向に重ねるのが多パス、長さ方向に飛ばすのが断続。
+      takeaway: 同じ断面で何回重ねたかがパス数です。溶接線に沿って何か所に分かれているかとは別です。
+      diagram: weld-passes
       related: S-K6-WELD-BEAD-DEFINITION
   principle: 1パスと多パス溶接
   question:

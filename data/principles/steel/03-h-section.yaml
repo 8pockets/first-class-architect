@@ -16,7 +16,8 @@ principles:
     lesson:
       heading: 二つの座屈が抑えられているかを確認する
       mistake: 「必ず小さくする」と考えると、断面の形や曲げの向きで横座屈の起こりやすさが変わる点を見落とします。
-      takeaway: 梁全体の横倒れと、板だけの波打ちを順に確認する。
+      takeaway: 横倒れは梁全体の問題、波打ちは板の問題です。両方の条件を満たすか確かめましょう。
+      diagram: lateral-local
       more: この扱いの代表例は鋼管・箱形断面や、弱軸まわりに曲げを受ける対称なH形断面です。強軸曲げのH形鋼梁では、圧縮側が横に倒れないかを改めて検討します。
       related: S-K6-H-SECTION-STRONG-AXIS-LATERAL-RESTRAINT
       more_title: 同じ値を使える断面の例
@@ -71,10 +72,10 @@ principles:
     lesson:
       heading: 横から支える点を増やすとどうなる？
       mistake: 支点間距離を長くすると、横から支えのない区間も伸び、かえってはらみやすくなります。
-      takeaway: 長い板を横から押さえるなら、支えを細かく入れる。
+      takeaway: 圧縮側を上から見て、隣り合う横支点の間だけを測ります。中央で支えるとその長さは半分です。
       more: ここで測るのは、圧縮フランジの横移動を止める点から次の点までです。柱と柱の間隔が同じでも、途中に有効な横補剛を入れれば短くできます。
       related: S-K6-LATERAL-BRACE-STRENGTH-AND-STIFFNESS
-      diagram: h-beam
+      diagram: brace-spacing
       more_title: 支点間距離と柱の間隔は同じ？
   principle: 横座屈の抑制方法
   question:
@@ -119,8 +120,8 @@ principles:
     lesson:
       heading: 曲げる向きと横に逃げる向きを分ける
       mistake: 弱軸まわりに曲がりやすいことから、弱軸曲げで横座屈しやすいと考えると、最初の曲げとその後の横倒れが入れ替わります。
-      takeaway: 強軸で曲げた梁が弱い方向に逃げる様子を考える。
-      diagram: axes
+      takeaway: 荷重が梁を曲げる向きと、圧縮側が逃げる向きを分けます。強軸曲げでも横には逃げられます。
+      diagram: bend-twist
       related: S-K6-19-LATERAL-BUCKLING
   conditions:
   - 二軸対称のH形鋼梁
@@ -158,10 +159,10 @@ principles:
     lesson:
       heading: 横にはらもうとするのはどちらの板？
       mistake: 引張側だけに注目すると、横にはらみ始める圧縮側の動きを直接抑えられるかが分かりません。
-      takeaway: 上か下かを決める前に、どちらが押されているかを見る。
+      takeaway: 曲げの向きが逆なら、横から押さえる圧縮フランジも上下が入れ替わります。
       more: 単純梁に上から荷重をかけて中央が下がると、中央では上側が圧縮です。連続梁の支点付近など、曲げの向きが逆になる位置では下側が圧縮になることもあります。
       related: S-K6-NO-LATERAL-BUCKLING-SECTION-ALLOWABLE-BENDING
-      diagram: h-beam
+      diagram: brace-sign
       more_title: 圧縮側が上下で入れ替わる場合
   principle: 強軸曲げを受けるH形鋼の横座屈対応
   question:
@@ -249,7 +250,8 @@ principles:
     lesson:
       heading: まっすぐ押し続けられるか
       mistake: 引っ張る力は棒を真っすぐに戻す方向に働きます。引張と圧縮で材料の降伏強度が同じでも、座屈の影響は同じになりません。
-      takeaway: 圧縮では断面の強さと座屈のうち、先に達する方を見る。
+      takeaway: 初めのわずかな曲がりは、引くと伸び、押すと大きくなります。圧縮では降伏より先の座屈にも注意します。
+      diagram: buckling-pull
       related: S-K6-18-ELASTIC-STRENGTH
   conditions:
   - 圧縮力を受ける鋼部材

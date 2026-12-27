@@ -38,13 +38,14 @@ principles:
   display_content:
     rule: 軸径16mmの普通ボルトは、施行令の原則では孔径17mmまでです。
     applicability:
-    - 孔径はボルトを通す穴の直径です。施行令第68条第4項では、普通ボルトの軸径に足せる寸法は原則1mmまでです。
+    - 孔径はボルトを通す穴の直径です。施行令第68条第4項で、普通ボルトの軸径に原則として足せる1mmは、端から端までの直径の差です。軸と孔の中心をそろえると、すき間は片側0.5mmずつです。
     numbers_exceptions:
     - 16mm＋1mm＝17mm。軸径20mm以上で構造耐力上支障がない場合の「＋1.5mm」は、軸径16mmには使えません。
     lesson:
-      heading: 軸径16mmに足せるのは何mm？
-      mistake: 18mmにするには2mmの余裕が必要です。これは高力ボルトの原則と取り違えた値です。
+      heading: 足してよい1mmは、片側のすき間？
+      mistake: 両側に1mmずつ空けると16＋1＋1＝18mm。直径の差は2mmになり、高力ボルトの原則と同じ数値を選んでしまいます。
       takeaway: 普通ボルトの法令上の原則は、直径に1mmを足す。
+      diagram: clearance-diameter
       related: S-K6-ORDINARY-BOLT-HOLE-DIAMETER-AIJ
   verification:
     statement_source: verified
@@ -66,7 +67,8 @@ principles:
     lesson:
       heading: 孔のすき間が詰まるまで動くか
       mistake: 孔に余裕があることから剛性が低いと考えると、すべる前に摩擦が働いている点を見落とします。
-      takeaway: 同じ力でずれが小さい接合ほど剛性が高い。
+      takeaway: 同じ力で比べると、すべる前の摩擦接合では孔のすき間を詰める動きがなく、ずれが小さくなります。
+      diagram: friction-bearing
   conditions:
   - 滑りを生じない範囲の高力ボルト摩擦接合
   source:
@@ -94,7 +96,8 @@ principles:
     lesson:
       heading: 力の向きが逆になるたびに起こること
       mistake: ナットが付いていても、繰り返すずれまで止められるとは限りません。一度力を伝えられることと、締付けを保てることを分けて考えます。
-      takeaway: 繰返し荷重では、すき間の中で板が往復するかを見る。
+      takeaway: 軸と孔の間のすき間を見ます。押す向きが反転するたびに当たる側が替わり、緩みやすくなります。
+      diagram: ordinary-contact
   conditions:
   - 普通ボルト接合
   - 外力が繰り返し作用する場合

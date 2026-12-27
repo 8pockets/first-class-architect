@@ -17,7 +17,8 @@ principles:
     lesson:
       heading: 筋かいのどこを先に降伏させたい？
       mistake: 下限を100kNにすると、軸部が降伏する力と同じ値まで認めてしまいます。必要な余裕は120kN−100kN＝20kNです。
-      takeaway: 実際に使う断面の降伏耐力に、鋼材の種類に合う係数を掛けましょう。
+      takeaway: 採用した軸部の100kNが出発点。先に切れてほしくない端の破断耐力を、その1.2倍以上にします。
+      diagram: brace-end
       more: 通常の耐震用筋かいで、ステンレス鋼を使う場合の係数は1.5です。仮に軸部の降伏耐力が同じ100kNなら、100kN×1.5＝150kN以上が必要です。
       related: S-K6-NONSEISMIC-TRUSS-JOINT-MINIMUM-STRENGTH
       more_title: ステンレス鋼の筋かいを使う場合
@@ -85,7 +86,8 @@ principles:
     lesson:
       heading: 左右の抵抗に偏りがあるとどうなる？
       mistake: 総耐力は、建物全体でどれだけの力に抵抗できるかを表します。合計が同じでも、片側に集中させたときの動きやすさの偏りまでは解消できません。
-      takeaway: 平面図では、建物の各方向について、横揺れを抑える位置が偏っていないか見ましょう。
+      takeaway: 平面で同じ向きに働く筋かいを拾います。片側に集めると、支えの少ない側が大きく動きます。
+      diagram: brace-plan
       related: S-K6-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM
   verification:
     statement_source: verified
@@ -177,7 +179,8 @@ principles:
     lesson:
       heading: 押されたときの姿を考える
       mistake: 鉄筋バーがよく引張力を負担できても、圧縮になった瞬間の安定性までは保証しません。H形鋼でも弱い方向の座屈を確認します。
-      takeaway: 力の向きが逆になるなら、押す側でも働ける断面を選ぶ。
+      takeaway: 同じ長さなら断面を横にも広げると曲げにくくなります。圧縮を受けるときは弱い向きの座屈も調べます。
+      diagram: brace-profile
       related: S-K6-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING
   verification:
     statement_source: verified

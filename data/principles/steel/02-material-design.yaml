@@ -480,7 +480,8 @@ principles:
     lesson:
       heading: 鋼材の値を10で割ってみる
       mistake: 2.0×10⁵N/mm²は問題で与えられた鋼材の値です。これをそのまま選ぶと、両者が同じだけ変形しにくいことになります。
-      takeaway: 「鋼材が約10倍」なら、鋼材から普通コンクリートへは10で割ります。
+      takeaway: 同じ応力度なら傾きの大きい鋼のひずみは約10分の1。ヤング係数の比とは逆です。
+      diagram: modulus-ratio
       more: コンクリートのEは、圧縮強度や単位体積当たりの重さによって変わります。10分の1は概算に使う目安です。
       related: S-K6-STEEL-YOUNGS-MODULUS-STRENGTH-INDEPENDENT
       more_title: コンクリートの種類が違うとき

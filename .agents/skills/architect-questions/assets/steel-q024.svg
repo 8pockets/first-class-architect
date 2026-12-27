@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="720" height="664" viewBox="0 0 720 664" role="img" aria-labelledby="title desc" lang="ja">
+  <title id="title">鋼板の厚さで、中心の冷え方はどう違う？</title>
+  <desc id="desc">同じ幅の鋼板を圧延後に同じ条件で冷やす模式図。板厚25mmでは中心から表面まで12.5mm、50mmでは25mm。厚い板は中心に熱が残りやすく、結晶粒が粗くなる場合がある。下段は同じ倍率で粒の境界を比べた例で実測値ではない。</desc>
+  <defs>
+    <linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff4d9"/>
+      <stop offset=".5" stop-color="#f79742"/>
+      <stop offset="1" stop-color="#fff4d9"/>
+    </linearGradient>
+    <g id="heat" fill="none" stroke="#aa470c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path id="up" d="M0 0v-24m-8 8 8-8 8 8"/>
+      <use xlink:href="#up" x="-84"/>
+      <use xlink:href="#up" x="84"/>
+    </g>
+    <pattern id="coarse" width="128" height="100" patternUnits="userSpaceOnUse" patternTransform="translate(10 20) scale(.81)">
+      <rect width="128" height="100" fill="#f0f4f7"/>
+      <path d="M17 14 35 24 31 51 12 64 -7 48 -5 22Z M78 25 101 15 119 21 121 48 98 62 79 53Z" fill="#d7e5ed"/>
+      <path d="M31 51 55 60 60 100H18L12 64Z M60 0V12L35 24 17 14 18 0Z" fill="#e4edf2"/>
+      <path d="M0 20 17 14 35 24 60 12 78 25 101 15 119 21 128 20
+               M0 53 12 64 31 51 55 60 79 53 98 62 121 48 128 53
+               M18 0 17 14 M60 0V12 M101 0V15 M35 24 31 51 M78 25 79 53 M119 21 121 48
+               M12 64 18 100 M55 60 60 100 M98 62 101 100"
+            fill="none" stroke="#4c6476" stroke-width="2.5" stroke-linejoin="round"/>
+    </pattern>
+    <pattern id="fine" xlink:href="#coarse" patternTransform="scale(.42)"/>
+  </defs>
+  <rect width="720" height="664" fill="white"/>
+  <g font-family="Hiragino Sans, Noto Sans CJK JP, Yu Gothic, sans-serif" text-anchor="middle" fill="#172f44">
+    <text x="360" y="44" font-weight="700" font-size="32">熱は鋼板の表面から逃げる</text>
+    <path d="M360 76V370 M360 453V600" stroke="#d1dae0" stroke-dasharray="5 6" stroke-width="2"/>
+    <g font-weight="700" font-size="30">
+      <text x="180" y="103">板厚 25 mm</text>
+      <text x="540" y="103">板厚 50 mm</text>
+    </g>
+    <g stroke="#664933" stroke-width="2">
+      <rect x="60" y="183" width="240" height="60" fill="#ffedcb"/>
+      <rect x="420" y="153" width="240" height="120" fill="url(#core)"/>
+    </g>
+    <use xlink:href="#heat" transform="translate(180 175)"/>
+    <use xlink:href="#heat" transform="translate(180 251) scale(1 -1)"/>
+    <use xlink:href="#heat" transform="translate(540 145)"/>
+    <use xlink:href="#heat" transform="translate(540 281) scale(1 -1)"/>
+    <g stroke="#60401c" stroke-width="2.5" fill="none">
+      <path d="M60 213H300 M420 213H660" stroke-dasharray="8 6"/>
+      <path d="M60 183H42V213H60 M420 153H402V213H420"/>
+    </g>
+    <g font-size="25">
+      <text x="180" y="335">中心から表面へ 12.5 mm</text>
+      <text x="540" y="335">中心から表面へ 25 mm</text>
+    </g>
+    <g font-size="27" font-weight="600" fill="#8a3d0e">
+      <text x="180" y="373">中心まで冷えやすい</text>
+      <text x="540" y="373">中心に熱が残りやすい</text>
+    </g>
+    <rect x="20" y="399" width="680" height="47" rx="6" fill="#edf3f6"/>
+    <text x="360" y="432" font-size="26" font-weight="600">結晶の粒を同じ倍率で比べると</text>
+    <g stroke="#344e62" stroke-width="2">
+      <rect x="60" y="464" width="240" height="100" rx="4" fill="url(#fine)"/>
+      <rect x="420" y="464" width="240" height="100" rx="4" fill="url(#coarse)"/>
+    </g>
+    <g font-size="27" font-weight="600">
+      <text x="180" y="602">細かい粒</text>
+      <text x="540" y="602">粗い粒</text>
+    </g>
+    <text x="360" y="645" font-size="23" fill="#415567">冷え方による違いの一例。組織は製造条件で変わります。</text>
+  </g>
+</svg>

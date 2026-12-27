@@ -142,6 +142,13 @@ principles:
     pages:
     - 188
     question_codes: []
+    authoritative_sources:
+    - kind: professional_body
+      title: 日本溶接協会・溶接管理技術者教材
+      locator: 溶接止端の応力集中と疲労強度。代表値は主教材の継手区分による
+      supports:
+      - explanation
+      url: https://www-it.jwes.or.jp/we2/pageindices/index163.html
   prerequisites:
   - S-K6-WELD-TYPE-IDENTIFICATION
   editorial_status: source_checked
@@ -158,7 +165,8 @@ principles:
     lesson:
       heading: 一度の大きな力と繰返しを分ける
       mistake: 完全溶込みという言葉が保証するのは接合面の溶込みの範囲です。繰返しの回数や応力の変動幅まで含めて安全と判断することはできません。
-      takeaway: 断面のつながりと、繰返しに対する寿命を別に見る。
+      takeaway: 溶込み深さはつながる範囲を示します。繰返しで止端のき裂が進まないかも確かめます。
+      diagram: toe-growth
       related: S-K6-WELD-CONTINUOUS-STRESS-FLOW
   verification:
     statement_source: verified
@@ -177,7 +185,8 @@ principles:
     lesson:
       heading: 力が伝わる長さはどこからどこまで？
       mistake: 両端の分を引くのは、すみ肉溶接の有効長さを求めるときの扱いです。今回の全幅にわたる完全溶込み溶接には適用しません。
-      takeaway: 有効長さを決める前に、どの形式で、どこまで溶接したかを確かめましょう。
+      takeaway: 板の上で溶接線の端から端を測るのが長さです。厚さ方向の溶込みと区別します。
+      diagram: weld-length
       related: S-K6-FILLET-WELD-EFFECTIVE-LENGTH
   principle: 完全溶込み溶接の有効長さ
   question:
@@ -226,7 +235,8 @@ principles:
     lesson:
       heading: 厚さが違う二枚を突き合わせると？
       mistake: 「完全に溶け込む」と聞くと16mm全部を使いたくなります。溶け込みが十分でも、接合する相手の板は12mm厚のままです。
-      takeaway: 板厚が違えば、力を伝える厚さを薄い側で読みます。
+      takeaway: 段差の4mmは片側にしかありません。共通する薄い側の12mmを有効のど厚とします。
+      diagram: weld-step
       related: S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT
   verification:
     statement_source: verified
@@ -248,7 +258,8 @@ principles:
     lesson:
       heading: 裏から根元に届くのはいつか
       mistake: 先に裏側を埋めると、取り除きたい欠陥が内側に閉じ込められます。後から削るには、新しい溶接金属まで除去することになります。
-      takeaway: 裏から根元を出す、清掃する、健全な面から埋め直す。
+      takeaway: 裏から埋める前に、最初の溶接の根元を削り出します。先に埋めると弱い部分が中に残ります。
+      diagram: gouging-sequence
       related: S-K6-FULL-PENETRATION-WELD-ANATOMY
   conditions:
   - 裏面からも溶接する突合せ溶接
@@ -271,7 +282,8 @@ principles:
     lesson:
       heading: 裏側を削ってから溶接する理由
       mistake: 清掃で取り除けるのは表面の汚れや削りくずです。裏はつりを省いて清掃だけをしても、金属の内部に残った欠陥までは除けません。
-      takeaway: 裏はつりは健全な金属を出す工程、清掃はその面をきれいにする工程です。
+      takeaway: 表面を掃除するだけでは根元が残ります。裏から削って健全な溶着部分が現れた所で裏溶接へ進みます。
+      diagram: gouging-sequence
       related: S-K6-STEEL-END-TAB-RETENTION-CONDITIONS
   principle: 裏あて金の役割と必要条件
   question:

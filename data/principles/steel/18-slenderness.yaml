@@ -22,7 +22,8 @@ principles:
     lesson:
       heading: 降伏と座屈のどちらが先か
       mistake: 短い柱で強度を上げる効果を、細長い柱まで広げるのが誤りです。まずλが境界のどちら側かを確認します。
-      takeaway: 弾性座屈が先ならEとλを比べる。
+      takeaway: 横へ曲がる限界が先なら、降伏点を上げても効果はありません。同じEとλでは弾性座屈の値が同じです。
+      diagram: elastic-buckling
       more_title: 式から強度が消える理由
       more: 弾性座屈の目安となるオイラーの座屈応力度はπ²E÷λ²です。ここにFは入りません。許容圧縮応力度を求めるときは、さらに安全率を考慮します。
   conditions:
@@ -168,7 +169,8 @@ principles:
     lesson:
       heading: 境界を決める式でFを探す
       mistake: 実際の細長比λは座屈長さと断面で決まります。材料を替えたときに動くのは、比較相手のΛです。
-      takeaway: 小文字のλは部材の形、大文字のΛは判定の境界。
+      takeaway: 0.6Fの横線を高くすると交点は左へ。変わるのは限界のΛで、同じ部材のλは変わりません。
+      diagram: critical-slenderness
       table:
       - - 比べる量
         - Fだけを大きくしたとき

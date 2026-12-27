@@ -1,6 +1,7 @@
 """Exercise the authoring skill with actual chapter exports and local edits."""
 import json
 import runpy
+import subprocess
 import sys
 from pathlib import Path
 
@@ -74,7 +75,8 @@ def test_partial_edits_include_source_changes_and_reject_missing_principle(check
 
 
 def test_no_edits_and_strict_rules_scope(check, books):
-    assert check("rc", lambda old, new: None)["lessons"] == 0
+    sheet_only = check("rc", lambda old, new: None)
+    assert sheet_only["lessons"] == 0 and sheet_only["visuals"] is None
     rc = next(c for c in books[1] if c.id == "rc")
     rules = {p.id for p in rc.principles if p.type == "rule"}
 
@@ -111,3 +113,59 @@ def test_explanation_text_must_belong_to_its_heading_and_appear_in_order(check, 
 
     with pytest.raises(ValueError, match="RC-K7-BEAM-BAR-STRENGTH-ANCHORAGE-LENGTH"):
         check("rc", edit)
+
+
+def test_reviews_must_preserve_the_full_chapter(check, tmp_path):
+    before, after = tmp_path / "old.json", tmp_path / "new.json"
+    before.write_text('[{"chapter":"steel","questionId":"one","itemId":"one"}]')
+    after.write_text("[]")
+    with pytest.raises(ValueError, match="学習版"):
+        check("steel", lambda old, new: None, "--reviews", str(before), str(after))
+    with pytest.raises(ValueError, match="復習用データの問題ID"):
+        check("steel", lambda old, new: None, "--reviews", str(before), str(before))
+
+
+def test_visual_only_edits_include_non_initial_states_and_shared_demos(books, check, tmp_path):
+    from principle_catalog.lesson_diagrams import render_diagram
+    from principle_catalog.site import _explanation
+
+    # CI installs Playwright browsers after pytest. Run with the local Chromium when available.
+    installed = subprocess.run(["node", "-e", "console.log(require('playwright').chromium.executablePath())"],
+                               capture_output=True, text=True)
+    if installed.returncode or not Path(installed.stdout.strip()).is_file():
+        pytest.skip("Playwright Chromium is required for the offline lesson comparison")
+    steel, _, sheets = books
+    ids = json.loads(sheets["steel"])["learning_ids"]
+    reviews = [{"chapter": "steel", "questionId": k, "itemId": v} for k, v in ids.items()]
+    cards = [f'<article class="principle-card" data-study-id="{item.id}"><details data-answer-disclosure>'
+             f'{_explanation(steel, item, catalog.display_facets(steel, item))}</details></article>'
+             for item in steel.principles if item.id in ids]
+    script = Path("principle_catalog/static/rule-demos.js").read_text()
+
+    def build(name, html, js):
+        root = tmp_path / name
+        (root / "chapters/steel").mkdir(parents=True)
+        (root / "chapters/steel/index.html").write_text(html)
+        (root / "assets").mkdir()
+        (root / "assets/rule-demos.js").write_text(js)
+        path = root / "assets/review-items.json"
+        path.write_text(json.dumps(reviews))
+        return str(path)
+
+    # Change only Q024's old SVG and a comparison table reached after changing
+    # the plate thickness. Q076 and Q084 use the same control. Card order is immaterial.
+    old = "".join(reversed(cards)).replace(render_diagram("plate-cooling"), render_diagram("jacket-shear"))
+    before = build("pre", old, script.replace('["幅厚比", "10", ratioText(thickness)]', '["幅厚比", "旧", "値"]'))
+    after = build("post", "".join(cards), script)
+    flags = "--reviews", before, after
+    report = check("steel", lambda old, new: None, *flags)
+    assert report["changed"] == report["lessons"] == 3
+    assert report["text"] == report["sources"] == 0
+    assert report["visuals"] == {
+        "diagram": ["S-K6-EXAM-SN-THICKNESS-F"],
+        "demo": ["S-K6-20-LOCAL-BUCKLING", "S-K6-STEEL-THIN-SECTION-BUCKLING"],
+    }
+    with pytest.raises(ValueError, match="変更対象"):
+        check("steel", lambda old, new: None, *flags, "--all-rules")
+    with pytest.raises(ValueError, match="S-K6-EXAM-SN-THICKNESS-F"):
+        check("steel", lambda old, new: None, "--reviews", after, before)

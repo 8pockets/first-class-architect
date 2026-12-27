@@ -110,7 +110,8 @@ principles:
     lesson:
       heading: 空洞なのか、異物なのか
       mistake: ブローホールも内部にできますが、中に残るのはガスによる空洞です。内部という場所だけで決めず、何が残ったかを読み取ります。
-      takeaway: 非金属の異物なら巻込み、気泡ならブローホール。
+      takeaway: 溶接金属に残ったのが気体なら気孔、固形のスラグならスラグ巻込みです。
+      diagram: slag-inclusion
       related: S-K6-WELD-DEFECT-BLOWHOLE
   principle: スラグ巻込みの識別
   question:
@@ -139,8 +140,8 @@ principles:
     lesson:
       heading: 溶接の端に沿ってたどる
       mistake: ピットはガスによる点状の穴が表面に開いたものです。表面にあるという点は同じでも、穴と溝では成り立ちが異なります。
-      takeaway: 止端の溝はアンダーカット、ガスの穴はピット。
-      diagram: toe
+      takeaway: 母材の縁に沿う溝ならアンダーカット。溶接の表面に点のように開く穴ならピットです。
+      diagram: pit-groove
       related: S-K6-WELD-DEFECT-PIT
   principle: アンダーカットの識別
   question:

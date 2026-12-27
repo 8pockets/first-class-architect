@@ -20,7 +20,7 @@ principles:
     lesson:
       heading: 厚さに対して幅がどれだけある？
       mistake: 大きな数値を厚い板の印と考えると逆です。厚くなるのは分母のtが増える場合で、幅厚比は小さくなります。
-      takeaway: 幅厚比が大きい板ほど相対的に薄い。
+      takeaway: 幅を広げても板を薄くしても、支えの間で波打ちやすくなります。まず幅を厚さで割りましょう。
       demo: plate
       related: S-K6-STEEL-THIN-SECTION-BUCKLING
   conditions:
@@ -54,7 +54,8 @@ principles:
     lesson:
       heading: 梁全体の変形が板にどう伝わるか
       mistake: 梁が横に動いた分だけ板の圧縮が均等に抜けるわけではありません。二つの座屈は続けて起こり得ます。
-      takeaway: 横に曲がったら、圧縮が強まる縁を探す。
+      takeaway: 横に曲がった板の内側をたどると、圧縮が重なって局部座屈しやすい縁が見つかります。
+      diagram: concentrated-buckle
       related: S-K6-19-LATERAL-BUCKLING
   conditions:
   - 部材に横座屈変形が生じた場合
@@ -88,7 +89,8 @@ principles:
     lesson:
       heading: 圧縮される範囲を見比べる
       mistake: 同じ鋼材でも、全面が圧縮され得る柱の方が板の波打ちに不利です。柱の方が大きな幅厚比を許せるとはいえません。
-      takeaway: 圧縮される範囲が広い柱で薄さを厳しく制限する。
+      takeaway: 上から押される柱では、ウェブの広い範囲が圧縮されます。曲げを受ける梁より幅厚比を小さく抑えます。
+      diagram: web-compression
   conditions:
   - 同じ基準強度F
   - 柱ウェブと梁ウェブの比較
@@ -180,7 +182,8 @@ principles:
     lesson:
       heading: 降伏まで板の波打ちを抑えるには？
       mistake: 強い鋼材なら薄くできると考えると、圧縮板が形を保てるかという別の条件を見落とします。
-      takeaway: 高い強度まで粘らせるには、幅厚比を小さく抑える。
+      takeaway: 高い降伏点に達する前に板が波打たないよう、幅に対して厚くし、幅厚比の上限を下げます。
+      diagram: buckling-order
   conditions:
   - 柱・梁の部材種別と幅厚比制限
   - 断面形状ごとの式を適用

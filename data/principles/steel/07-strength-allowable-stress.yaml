@@ -36,7 +36,8 @@ principles:
     lesson:
       heading: 接触面だけに力が集中する場合
       mistake: F÷1.5は長期の引張りに使う式です。「長期」だけで決めると、接触部分の支圧を見落とします。
-      takeaway: 長期の支圧なら、どこが押されるかを確かめてF÷1.1を選びます。
+      takeaway: 孔の縁が押される支圧なら長期はF÷1.1。板の断面が引かれる場合と、力を受ける場所が違います。
+      diagram: bearing-hole
       related: S-K6-STEEL-ALLOWABLE-STRESS-DURATION
   verification:
     statement_source: verified

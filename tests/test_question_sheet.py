@@ -12,6 +12,8 @@ import yaml
 from principle_catalog.__main__ import main
 from principle_catalog.catalog import CatalogError, display_principles, load_catalog
 from principle_catalog.chapters import load_chapters
+from principle_catalog.figures import question_figure
+from principle_catalog.lesson_diagrams import render_diagram
 from principle_catalog import learning_priority
 from principle_catalog.question_sheet import QUESTION_SHEET_HEADERS, export_question_sheet, question_sheet_rows
 
@@ -274,17 +276,38 @@ def test_numbered_chapter_rejects_duplicate_question_numbers(catalog, tmp_path):
         load_chapters(catalog.taxonomy.display_schema, tmp_path)
 
 
+def assert_blank_lesson_checks(out, numbers):
+    # Keep the author-only assessment separate from the blind questions and answer key.
+    tables = [block.splitlines() for block in (out / "lesson-checks.md").read_text().split("\n\n")
+              if block.startswith("|")]
+    headers = [
+        ["問題番号", "イメージ", "因果関係", "専門用語", "図解", "誤解の解消", "応用", "正確性", "実画面"],
+        ["問題番号", "疑問と直感", "なぜそうなるか・説明の抜け", "反例と成立条件", "出典の位置", "修正と再確認"],
+    ]
+    assert len(tables) == len(headers)
+    for table, header in zip(tables, headers, strict=True):
+        assert all(line.startswith("|") and line.endswith("|") for line in table)
+        cells = [[cell.strip() for cell in line[1:-1].split("|")] for line in table]
+        assert cells[0] == header
+        assert cells[1] == ["---"] * len(header)
+        assert cells[2:] == [[number] + [""] * (len(header) - 1) for number in numbers]
+
+
 def test_blind_review_selects_existing_questions_without_answers_or_hints(tmp_path, catalog):
     script = Path(".agents/skills/architect-questions/scripts/review.py")
     out = tmp_path / "blind"
-    numbers = ["K7-R1 Q001", "K6-R3 Q189", "K6-R3 Q073"]
-    subprocess.run([sys.executable, str(script), "--out", str(out), "--blind", *numbers], check=True)
+    numbers = ["K7-R1 Q001", "K6-R3 Q189", "K6-R3 Q073", "K6-R3 Q024", "K7-R1 Q024"]
+    result = subprocess.run([sys.executable, str(script), "--out", str(out), "--blind", *numbers],
+                            check=True, capture_output=True, text=True)
+    assert "誤答側" not in result.stdout
+    assert not (out / "author-preview.html").exists()
     blind = (out / "questions.md").read_text()
     checks = (out / "answer-checks.md").read_text()
     rows = {r[0]: r for chapter in ("steel", "rc")
             for r in question_sheet_rows(catalog, chapter, BASE_URL)}
     assert re.findall(r"^## (.*)$", blind, re.M) == numbers
     assert re.findall(r"^\| (K\S+ Q\d+) \|", checks, re.M) == numbers
+    assert_blank_lesson_checks(out, numbers)
     for number in numbers:
         row = rows[number]
         assert all(text in blind for text in row[4:7])
@@ -304,11 +327,14 @@ def test_unassessed_draft_can_be_reviewed_before_publication(tmp_path):
     number = 1 + max(r["number"] for s in chapter["sections"] for r in s["principles"])
     item = dict(section["principles"][0], id="review-sample", number=number)
     item["question"]["prompt"] = "試作例。" + item["question"]["prompt"]
-    illustrated = dict(item, id="review-with-figure", number=number + 1, question={
+    static = next(p for s in chapter["sections"] for p in s["principles"]
+                  if p["id"] == "beam-bar-strength-anchorage-length")
+    illustrated = dict(static, id="review-with-figure", number=number + 1, question={
         "prompt": "下図で囲まれた面積を比べる。正しい結論はどちらか。",
         "choices": {"A": "図1が大きい", "B": "図2が大きい"}, "correct": "A",
         "figure": "hysteresis-loops-v1",
     })
+    illustrated["principle"] = "試作の見出し <テスト> & 梁"
     draft = {"id": "rc", "question_edition": chapter["question_edition"],
              "sections": [{**section, "principles": [item, illustrated]}]}
     source, out = tmp_path / "draft.yaml", tmp_path / "out"
@@ -329,10 +355,25 @@ def test_unassessed_draft_can_be_reviewed_before_publication(tmp_path):
     blind = (out / "questions.md").read_text()
     checks = (out / "answer-checks.md").read_text()
     assert all(row[0] in checks for row in preview["rows"])
+    assert_blank_lesson_checks(out, [row[0] for row in preview["rows"]])
     image, = re.findall(r"!\[.*?\]\(([^)]+\.svg)\)", blind)
     assert blind.index(illustrated["question"]["prompt"]) < blind.index(image) < blind.index("図1が大きい")
     svg = ET.parse(out / image).getroot()
     assert svg.tag == "{http://www.w3.org/2000/svg}svg"
     assert svg.get("aria-label") and svg.findall(".//{http://www.w3.org/2000/svg}path")
     assert "図1" in "".join(svg.itertext()) and "図2" in "".join(svg.itertext())
-    assert "正答" not in blind and item["conclusion"] not in blind and "rc-order" not in blind
+    author = (out / "author-preview.html").read_text()
+    assert re.findall(r'data-study-id="([^"]+)"', author) == list(preview["learning_ids"].values())
+    assert "試作の見出し &lt;テスト&gt; &amp; 梁" in author
+    assert question_figure("hysteresis-loops-v1") in author
+    assert author.count('data-demo="rc-order"') == 1
+    assert author.count("data-answer-disclosure open") == 2
+    for asset in ("rule-lessons.css", "rule-demos.js", "figure-viewer.js"):
+        assert (root / "principle_catalog/static" / asset).read_text() in author
+    assert "preview.invalid" not in author and "<script src=" not in author
+    assert re.findall(r'<span>正解</span><strong>([AB])</strong>', author) == [row[7] for row in preview["rows"]]
+    assert all(row[0] in author for row in preview["rows"])
+    for text in (item["conclusion"], illustrated["display_content"]["rule"], render_diagram("rc-bond"),
+                 illustrated["sources"][0]["locator"], "答えの決め手"):
+        assert text in author and text not in blind
+    assert all(hint not in blind for hint in ("正答", "rc-order", "lesson-diagram", "author-preview"))
