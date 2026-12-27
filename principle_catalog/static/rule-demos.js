@@ -3,6 +3,8 @@
 
   // Pure calculations. The values used by the question stay separate from the experiment.
   const baseline = {
+    "timber-quantity": { length: 13 },
+    "timber-balance": { smaller: 0.8 },
     "rc-order": { limit: 0.8 },
     "rc-slab": { span: 2800 },
     "rc-vibration": { thickness: 150 },
@@ -84,6 +86,10 @@
         s,
       );
     switch (kind) {
+      case "timber-quantity":
+        return track("length", "存在壁量", 10, 18, 1, [11, 13, 14, 15], s, lessons[kind].format);
+      case "timber-balance":
+        return track("smaller", "小さい側の充足率", 0.4, 1.6, 0.1, [0.4, 0.7, 0.8, 0.9, 1.6], s, lessons[kind].format);
       case "rc-order":
         return track("limit", "せん断の限界（倍率）", 0.5, 1.5, 0.1, [0.5, 0.8, 1, 1.2, 1.5], s, lessons[kind].format);
       case "rc-slab":
@@ -438,7 +444,49 @@
       stroke(225, 8, 225, 81, ink, 1, dash) + words(180, 100, "荷重の倍率（曲げ降伏を1.0とする）", ink));
   }
 
+  function wallBars(title, rows, max) {
+    return drawing("walls", title, rows.length * 38 + 10,
+      rows.map(([label, value, color], i) => {
+        const y = 24 + i * 38;
+        return words(12, y + 4, label, ink, "start") +
+          box(94, y - 10, 184 * value / max, 20, color) +
+          words(339, y + 4, value, ink, "end");
+      }).join(""));
+  }
+
+  const wallMargin = length => length === 14 ? "過不足なし" :
+    length < 14 ? (14 - length) + "m不足" : (length - 14) + "m余裕";
+  const wallBalance = smaller => smaller >= 0.8 ? "満たす" : "満たさない";
+  // In tenths, the larger side is 16. All selectable ratios are exact multiples of 1/16.
+  const wallRatio = smaller => Math.round(smaller * 10) / 16;
+
   const lessons = {
+    "timber-quantity": {
+      lab: "両方の必要量に届くのは何mから？",
+      prompt: "地震11m、風14mを固定して、用意した壁の量を変えます。",
+      format: n => n + " m",
+      art: ({ length }) => wallBars("地震11m、風14m、存在壁量" + length + "m",
+        [["地震（m）", 11, blue], ["風（m）", 14, blue], ["存在（m）", length, accent]], 18),
+      result: ({ length }) => ["壁量の過不足", wallMargin(length),
+        length < 11 ? "地震にも風にも不足します。" : length < 14 ?
+          "地震には足りますが、風に必要な14mに届きません。" : "地震と風の両方に必要な長さを確保できました。"],
+      table: ({ length }) => comparison([
+        ["存在壁量", "13m", length + "m"], ["過不足", wallMargin(13), wallMargin(length)],
+      ]),
+    },
+    "timber-balance": {
+      lab: "大きい側の半分に届く？",
+      prompt: "大きい側の充足率を1.6に固定し、小さい側を変えて壁率比0.5の境目を調べます。",
+      format: n => n.toFixed(1),
+      art: ({ smaller }) => wallBars("壁量充足率は" + smaller + "と1.6",
+        [["小さい側", smaller, accent], ["大きい側", 1.6, blue]], 1.6),
+      result: ({ smaller }) => ["壁率比の基準", wallBalance(smaller),
+        smaller.toFixed(1) + " ÷ 1.6 ＝ " + wallRatio(smaller) + "。基準は0.5以上です。"],
+      table: ({ smaller }) => comparison([
+        ["小さい側", "0.8", smaller.toFixed(1)], ["壁率比", "0.5", wallRatio(smaller)],
+        ["判定", wallBalance(0.8), wallBalance(smaller)],
+      ]),
+    },
     "rc-order": {
       lab: "どちらの限界が先に来る？",
       prompt: "曲げ降伏の荷重を1.0に固定し、せん断の限界を変えます。",
