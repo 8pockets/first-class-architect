@@ -145,8 +145,8 @@ def test_uniform_bracing_example_crosses_a_threshold_but_the_counterexample_does
     ("timber", {"principle": 25, "rule": 27, "identification": 6}, TIMBER_DIAGRAMS, {
         "timber-quantity", "timber-balance",
     }),
-    ("loads", {"principle": 19, "rule": 56, "identification": 1}, LOAD_DIAGRAMS, {
-        "loads-speed", "loads-rt", "loads-depth",
+    ("loads", {"principle": 27, "rule": 75, "identification": 2}, LOAD_DIAGRAMS, {
+        "loads-speed", "loads-rt", "loads-depth", "loads-brace-share", "loads-site-gain",
     }),
     ("planning", {"principle": 49, "rule": 25, "identification": 7}, PLANNING_DIAGRAMS, {
         "planning-limit", "planning-center", "planning-pdelta", "planning-length",

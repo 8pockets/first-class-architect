@@ -900,7 +900,7 @@ def _load_lesson(value: Any, path: Path, label: str) -> Lesson:
         "yield-ratio", "slenderness", "plate", "uplift", "damper",
         "rc-order", "rc-slab", "rc-vibration", "rc-modulus",
         "planning-limit", "planning-center", "planning-pdelta", "planning-length",
-        "loads-speed", "loads-rt", "loads-depth",
+        "loads-speed", "loads-rt", "loads-depth", "loads-brace-share", "loads-site-gain",
         "timber-quantity", "timber-balance",
         "rc-span", "rc-spacing", "rc-moment", "rc-pitch",
     }:
