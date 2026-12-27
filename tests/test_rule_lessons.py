@@ -11,6 +11,7 @@ from principle_catalog.catalog import CatalogError, display_facets
 from principle_catalog.lesson_diagrams import DIAGRAMS, render_diagram
 from principle_catalog.load_diagrams import LOAD_DIAGRAMS
 from principle_catalog.models import RuleDisplayContent
+from principle_catalog.planning_diagrams import PLANNING_DIAGRAMS
 from principle_catalog.question_sheet import question_sheet_rows
 from principle_catalog.rc_diagrams import RC_DIAGRAMS
 from principle_catalog.site import _content_revision, _explanation, _question_revision
@@ -61,7 +62,7 @@ def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revis
         "slip", "bolts", "edge-min", "edge-max", "brace",
         "yield-ratio", "slenderness", "plate", "uplift", "damper",
     }
-    assert diagrams == set(DIAGRAMS) - set(RC_DIAGRAMS) - set(TIMBER_DIAGRAMS) - set(LOAD_DIAGRAMS)
+    assert diagrams == set(DIAGRAMS).difference(RC_DIAGRAMS, TIMBER_DIAGRAMS, LOAD_DIAGRAMS, PLANNING_DIAGRAMS)
 
 
 def test_steel_figures_are_accessible_and_can_repeat_on_one_page():
@@ -146,6 +147,9 @@ def test_uniform_bracing_example_crosses_a_threshold_but_the_counterexample_does
     }),
     ("loads", {"principle": 19, "rule": 56, "identification": 1}, LOAD_DIAGRAMS, {
         "loads-speed", "loads-rt", "loads-depth",
+    }),
+    ("planning", {"principle": 47, "rule": 18, "identification": 5}, PLANNING_DIAGRAMS, {
+        "planning-limit", "planning-center", "planning-pdelta", "planning-length",
     }),
 ])
 @pytest.mark.usefixtures("loaded_sheet_chapters")

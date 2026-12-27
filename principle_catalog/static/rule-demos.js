@@ -3,6 +3,10 @@
 
   // Pure calculations. The values used by the question stay separate from the experiment.
   const baseline = {
+    "planning-limit": { drift: 20 },
+    "planning-center": { east: 2 },
+    "planning-pdelta": { delta: 30 },
+    "planning-length": { length: 2 },
     "loads-speed": { speed: 36 },
     "loads-rt": { period: 1.2 },
     "loads-depth": { depth: 24 },
@@ -89,6 +93,14 @@
         s,
       );
     switch (kind) {
+      case "planning-limit":
+        return track("drift", "上下の床のずれ", 0, 30, 1, [15, 20, 25, 26], s, v => v + " mm");
+      case "planning-center":
+        return track("east", "東壁の硬さ（補強前を1）", 1, 4, 0.5, [1, 1.5, 2, 3, 4], s, digit);
+      case "planning-pdelta":
+        return track("delta", "柱頭のずれ", 0, 60, 1, [0, 15, 30, 60], s, v => v + " mm");
+      case "planning-length":
+        return track("length", "座屈長さ", 2, 8, 0.5, [2, 3, 4, 8], s, v => v + " m");
       case "loads-speed":
         return track("speed", "基準風速", 30, 46, 1, [30, 33, 36, 45], s, lessons[kind].format);
       case "loads-rt":
@@ -476,7 +488,81 @@
   const underground = d => 0.1 * (1 - Math.min(d, 20) / 40);
   const intensityText = d => underground(d).toFixed(4);
 
+  const driftLimit = d => d <= 15 ? "原則以内" : d <= 25 ? "緩和で適合" : "緩和後も超過";
+  const center = east => 12 * east / (2 + east);
+  const additionalMoment = delta => 1000 * delta / 1000; // 1,000 kN × displacement in m
+  const columnRatio = length => (4 / length) ** 2;
+  const columnText = length => digit(columnRatio(length)) + "倍";
+
+  function wallPlan(east) {
+    const x = 45 + 22 * center(east);
+    return drawing("wall-plan", "東壁を補強したときの剛心と重心の平面図", 174,
+      words(45, 23, "西壁 2") + words(309, 23, "東壁 " + east) +
+      box(45, 39, 264, 80, "#edf4fc", ink) +
+      stroke(45, 46, 45, 112, ink, 10) + stroke(309, 46, 309, 112, ink, 5 * east) +
+      stroke(177, 32, 177, 130, blue, 1.5, dash) + words(177, 23, "重心", blue) +
+      dot(x, 81, 6, orange, ink) + words(x, 66, "剛心", accent) +
+      metric(45, 309, 143, "12 m", 20));
+  }
+
+  function displacedColumn(delta) {
+    const x = 98 + delta * 2;
+    return drawing("pdelta", "柱頭に作用する鉛直荷重と柱脚からの距離。横ずれは誇張", 187,
+      stroke(98, 62, 98, 136, secondary, 1.5, dash) + stroke(98, 136, x, 62, ink, 8) +
+      stroke(58, 137, 264, 137, ink, 3) + stroke(x, 62, x, 155, orange, 2, dash) +
+      path("M" + x + " 14v40m-5 -9l5 9 5 -9", blue, 3) + words(x + 10, 31, "1,000 kN", blue, "start") +
+      words(65, 129, "柱脚") + words(265, 96, "荷重の作用線", accent) +
+      (delta ? metric(98, x, 156, delta + " mm", 20) : words(98, 176, "0 mm", accent)));
+  }
+
   const lessons = {
+    "planning-limit": {
+      lab: "横ずれはどこまで許される？",
+      prompt: "例として階高3,000mmに固定し、著しい損傷のおそれがない場合の緩和と原則を比べます。",
+      art: ({ drift }) => drawing("drift-limit", "原則15mm、緩和時25mmに対する横ずれ", 125,
+        box(27, 47, 150, 23, "#cde7ff") + box(177, 47, 100, 23, "#ffe2a6") +
+        box(277, 47, 50, 23, "#ffd0cc") + words(177, 32, "原則 15") + words(277, 32, "緩和 25") +
+        [15, 25].map(n => stroke(27 + n * 10, 36, 27 + n * 10, 75)).join("") +
+        dot(27 + drift * 10, 58, 6, ink) + words(177, 105, "上下の床のずれ　" + drift + " mm", accent)),
+      result: ({ drift }) => ["層間変形角", driftLimit(drift),
+        drift + " ÷ 3,000 を原則の1/200と緩和後の1/120に照らします。どちらも等号を含みます。"],
+      table: ({ drift }) => comparison([
+        ["ずれ", "20mm", drift + "mm"], ["判定", driftLimit(20), driftLimit(drift)],
+      ]),
+    },
+    "planning-center": {
+      lab: "東の壁をさらに硬くすると？",
+      format: digit,
+      prompt: "例として壁の間隔12m、西壁の硬さ2、重心は中央です。東壁を1から2へ補強した状態で始めます。",
+      art: ({ east }) => wallPlan(east),
+      result: ({ east }) => ["西壁から剛心まで", measure(digit(center(east)), "m"),
+        "西端を0m、東端を12mとして、12 × " + east + " ÷ (2 ＋ " + east + ") で求めます。"],
+      table: ({ east }) => comparison([
+        ["東の硬さ", "2", digit(east)], ["剛心の位置", "6m", digit(center(east)) + "m"],
+      ]),
+    },
+    "planning-pdelta": {
+      lab: "柱頭がずれると付加曲げはどうなる？",
+      prompt: "鉛直荷重は1,000kNで一定です。横ずれは拡大して描いています。",
+      art: ({ delta }) => displacedColumn(delta),
+      result: ({ delta }) => ["付加曲げ", measure(additionalMoment(delta), "kN・m"),
+        "ずれをmに直して、1,000 kN × " + (delta / 1000).toFixed(3) + " m を計算します。"],
+      table: ({ delta }) => comparison([
+        ["横ずれ", "30mm", delta + "mm"], ["付加曲げ", "30kN・m", additionalMoment(delta) + "kN・m"],
+      ]),
+    },
+    "planning-length": {
+      lab: "長さを2倍にすると？",
+      unit: "m",
+      prompt: "EとIを固定し、4mでの弾性座屈荷重を1倍とします。倍率は小数第4位を四捨五入します。",
+      art: ({ length }) => plot({ horizontal: "座屈長さ（m）", vertical: "荷重の倍率",
+        ticks: [2, 3, 4, 5, 6, 7, 8], ceiling: 4, value: length, result: columnRatio, format: columnText }),
+      result: ({ length }) => ["4mに対して", columnText(length),
+        "(4 ÷ " + length + ")² で、短くするほど曲線が急に立ち上がります。"],
+      table: ({ length }) => comparison([
+        ["座屈長さ", "2m", length + "m"], ["倍率", "4倍", columnText(length)],
+      ]),
+    },
     "loads-speed": {
       lab: "風速が1.5倍なら、速度圧は？",
       prompt: "Eを固定し、30m/sのときを1倍とします。倍率は小数第4位を四捨五入します。",

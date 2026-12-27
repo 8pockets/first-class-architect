@@ -3,6 +3,7 @@
 from html import escape
 
 from principle_catalog.load_diagrams import LOAD_DIAGRAMS
+from principle_catalog.planning_diagrams import PLANNING_DIAGRAMS
 from principle_catalog.rc_diagrams import RC_DIAGRAMS
 from principle_catalog.steel_diagrams import STEEL_DIAGRAMS
 from principle_catalog.steel_figures import STEEL_FIGURES
@@ -16,6 +17,7 @@ DIAGRAMS = {
     **RC_DIAGRAMS,
     **TIMBER_DIAGRAMS,
     **LOAD_DIAGRAMS,
+    **PLANNING_DIAGRAMS,
     "elastic-slope": (
         "弾性範囲の例。SN400とSN490の直線は重なる。ひずみ0.05％でともに102.5N/mm²。",
         """<path d="M70 28V157H333" fill="none" stroke="#45596e" stroke-width="1.6"/>

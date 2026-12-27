@@ -74,6 +74,7 @@ async (page) => {
     await expectText(chapter(phone, "rc"), "全180問");
     await expectText(chapter(phone, "timber"), "全58問");
     await expectText(chapter(phone, "loads"), "全76問");
+    await expectText(chapter(phone, "planning"), "全70問");
     check(await noOverflow(phone), "Chapter TOP overflowed on a 320 px viewport");
     check(await phone.locator("[data-chapter-progress]:visible").count() === 0, "Private progress is visible to a guest");
     check(await phone.locator("#overall-progress").isHidden(), "Guest saw overall progress");
@@ -82,11 +83,12 @@ async (page) => {
     await synced(phone);
     check(await phone.locator("#steel-transfer").count() === 0, "Home still has transfer controls");
     await expectText(chapter(phone, "steel").locator("[data-chapter-started]"), "0");
-    await expectProgress(phone.locator("#overall-progress"), [0, 625], [0, 245]);
+    await expectProgress(phone.locator("#overall-progress"), [0, 695], [0, 273]);
     await expectProgress(chapter(phone, "steel"), [0, 311], [0, 110]);
     await expectProgress(chapter(phone, "rc"), [0, 180], [0, 69]);
     await expectProgress(chapter(phone, "timber"), [0, 58], [0, 27]);
     await expectProgress(chapter(phone, "loads"), [0, 76], [0, 39]);
+    await expectProgress(chapter(phone, "planning"), [0, 70], [0, 28]);
     check(await noOverflow(phone), "Signed-in progress overflowed at 320px");
     await chapter(phone, "steel").click();
     await synced(phone);
@@ -112,7 +114,7 @@ async (page) => {
     await synced(phone);
     await returnToChapters(phone);
     await expectText(chapter(phone, "steel").locator("[data-chapter-started]"), "1");
-    await expectProgress(phone.locator("#overall-progress"), [1, 625], [1, 245]);
+    await expectProgress(phone.locator("#overall-progress"), [1, 695], [1, 273]);
 
     await chapter(phone, "rc").click();
     await synced(phone);
@@ -168,7 +170,7 @@ async (page) => {
     await synced(phone);
     await returnToChapters(phone);
     await expectText(chapter(phone, "rc").locator("[data-chapter-started]"), "1");
-    await expectProgress(phone.locator("#overall-progress"), [11, 625], [11, 245]);
+    await expectProgress(phone.locator("#overall-progress"), [11, 695], [11, 273]);
     await expectText(chapter(phone, "rc").locator("[data-chapter-plan]"), "残り9問 / 全10問");
     async function checkDemos(id, cases) {
       await phone.goto(worker + "chapters/" + id + "/?view=list");
@@ -194,6 +196,12 @@ async (page) => {
       ["timber-quantity", "1m不足", [[11, "3m不足"], [14, "過不足なし"], [15, "1m余裕"]]],
       ["timber-balance", "満たす", [[0.7, "満たさない"], [0.9, "満たす"], [1.6, "満たす"]]],
     ]);
+    await checkDemos("planning", [
+      ["planning-limit", "緩和で適合", [[15, "原則以内"], [20, "緩和で適合"], [25, "緩和で適合"], [26, "緩和後も超過"]]],
+      ["planning-center", "6m", [[1, "4m"], [1.5, "5.143m"], [2, "6m"], [3, "7.2m"], [4, "8m"]]],
+      ["planning-pdelta", "30kN・m", [[0, "0kN・m"], [15, "15kN・m"], [30, "30kN・m"], [60, "60kN・m"]]],
+      ["planning-length", "4倍", [[2, "4倍"], [3, "1.778倍"], [4, "1倍"], [8, "0.25倍"]]],
+    ]);
     await checkDemos("loads", [
       ["loads-speed", "1.44倍", [[30, "1倍"], [45, "2.25倍"]]],
       ["loads-rt", "0.800", [[0.6, "1.000"], [0.9, "0.950"], [1.6, "0.600"]]],
@@ -213,21 +221,27 @@ async (page) => {
     await synced(phone);
     check(await noOverflow(phone), "Timber answer overflowed at 320px");
     await returnToChapters(phone);
-    await chapter(phone, "loads").click();
-    await synced(phone);
-    check(await phone.locator(".principle-card[data-study-id^='structure.loads.']").count() === 76,
-      "Incomplete loads chapter");
-    await phone.locator("#study-start").click();
-    await active(phone).nth(9).waitFor();
-    const loadsSet = latestSet(phone);
-    const loadsIds = await active(phone).evaluateAll(cards => cards.map(card => card.dataset.studyId));
-    check(loadsSet && ![firstSet, rcSet, timberSet].includes(loadsSet), "Loads reused a set");
-    check(loadsIds.length === 10 && loadsIds.every(id => id.startsWith("structure.loads.")), "Mixed loads set");
-    await active(phone).first().locator('[data-answer-choice="B"]').click();
-    await synced(phone);
-    check(await noOverflow(phone), "Loads answer overflowed at 320px");
-    await returnToChapters(phone);
-    await expectProgress(chapter(phone, "loads"), [1, 76], [1, 39]);
+    const chapterSets = new Map();
+    const usedSets = new Set([firstSet, rcSet, timberSet]);
+    for (const [id, total, important] of [["loads", 76, 39], ["planning", 70, 28]]) {
+      await chapter(phone, id).click();
+      await synced(phone);
+      check(await phone.locator(`.principle-card[data-study-id^='structure.${id}.']`).count() === total,
+        "Incomplete " + id + " chapter");
+      await phone.locator("#study-start").click();
+      await active(phone).nth(9).waitFor();
+      const set = latestSet(phone);
+      const ids = await active(phone).evaluateAll(cards => cards.map(card => card.dataset.studyId));
+      check(set && !usedSets.has(set), id + " reused a set");
+      check(ids.length === 10 && ids.every(item => item.startsWith("structure." + id + ".")), "Mixed " + id + " set");
+      usedSets.add(set);
+      chapterSets.set(id, { set, ids });
+      await active(phone).first().locator('[data-answer-choice="B"]').click();
+      await synced(phone);
+      check(await noOverflow(phone), id + " answer overflowed at 320px");
+      await returnToChapters(phone);
+      await expectProgress(chapter(phone, id), [1, total], [1, important]);
+    }
     await chapter(phone, "rc").click();
     await phone.locator("#study-resume").click();
     await active(phone).first().waitFor();
@@ -240,14 +254,16 @@ async (page) => {
     check(await active(phone).first().getAttribute("data-study-id") === timberIds[0], "Timber order changed");
     await expectText(phone.locator("#study-session-progress"), "1 / 10問");
     await returnToChapters(phone);
-    await chapter(phone, "loads").click();
-    await phone.locator("#study-resume").click();
-    await active(phone).nth(9).waitFor();
-    check(latestSet(phone) === loadsSet, "Loads could not resume");
-    const resumedIds = await active(phone).evaluateAll(cards => cards.map(card => card.dataset.studyId));
-    check(resumedIds.join() === loadsIds.join(), "Loads order changed");
-    await expectText(phone.locator("#study-session-progress"), "1 / 10問");
-    await returnToChapters(phone);
+    for (const [id, { set, ids }] of chapterSets) {
+      await chapter(phone, id).click();
+      await phone.locator("#study-resume").click();
+      await active(phone).nth(9).waitFor();
+      check(latestSet(phone) === set, id + " could not resume");
+      const resumedIds = await active(phone).evaluateAll(cards => cards.map(card => card.dataset.studyId));
+      check(resumedIds.join() === ids.join(), id + " order changed");
+      await expectText(phone.locator("#study-session-progress"), "1 / 10問");
+      await returnToChapters(phone);
+    }
     await phone.evaluate(() => sessionStorage.setItem("chapter-test-clock", String(Date.now() + 86_400_000)));
     await phone.reload();
     await expectText(chapter(phone, "rc").locator("[data-chapter-plan]"), "残り11問 / 全11問");
@@ -259,9 +275,11 @@ async (page) => {
     check(operations.some(({ key }) => key === "architect-steel-study-session:v1"), "Missing original steel journal key");
     check(operations.some(({ key }) => key === "architect-structure-study-session:v1:rc"), "Missing RC journal key");
     check(operations.some(({ key }) => key === "architect-structure-study-session:v1:timber"), "Missing timber journal key");
-    check(operations.some(({ key }) => key === "architect-structure-study-session:v1:loads"), "Missing loads journal key");
+    for (const id of chapterSets.keys()) {
+      check(operations.some(({ key }) => key === "architect-structure-study-session:v1:" + id), "Missing " + id + " journal key");
+    }
     check(operations.filter(({ key, value }) => key.startsWith("architect-steel-history:") &&
-      JSON.parse(value).type === "answer").length === 13, "Answers duplicated or missing");
+      JSON.parse(value).type === "answer").length === 14, "Answers duplicated or missing");
     await phone.goto(worker + "?view=study&set=" + encodeURIComponent(firstSet));
     await phone.waitForURL(worker + "chapters/steel/?view=study&set=" + encodeURIComponent(firstSet));
     await active(phone).nth(9).waitFor();
@@ -286,7 +304,7 @@ async (page) => {
     await expectProgress(desktop.locator("#study-progress"), [2, 180], [1, 69]);
     await desktop.getByRole("link", { name: "ホームに戻る", exact: true }).click();
     await expectProgress(chapter(desktop, "rc"), [2, 180], [1, 69]);
-    await expectProgress(desktop.locator("#overall-progress"), [2, 625], [1, 245]);
+    await expectProgress(desktop.locator("#overall-progress"), [2, 695], [1, 273]);
     await expectText(chapter(desktop, "steel").locator("[data-chapter-started]"), "0");
     // Device-only favorites work under a subdirectory, including pre-timestamp entries.
     await desktop.goto(pages + "chapters/rc/");
