@@ -9,6 +9,8 @@
     "planning-length": { length: 2 },
     "loads-speed": { speed: 36 },
     "loads-rt": { period: 1.2 },
+    "loads-brace-share": { share: 50 },
+    "loads-site-gain": { period: 0.8 },
     "loads-depth": { depth: 24 },
     "timber-quantity": { length: 13 },
     "timber-balance": { smaller: 0.8 },
@@ -105,6 +107,10 @@
         return track("speed", "基準風速", 30, 46, 1, [30, 33, 36, 45], s, lessons[kind].format);
       case "loads-rt":
         return track("period", "設計用一次固有周期", 0.1, 2.4, 0.1, [0.4, 0.6, 0.9, 1.2, 1.6], s, lessons[kind].format);
+      case "loads-brace-share":
+        return track("share", "筋かいの負担割合", 1, 100, 1, [30, 31, 50, 70, 71], s, lessons[kind].format);
+      case "loads-site-gain":
+        return track("period", "建物の固有周期", 0.16, 1.12, 0.008, [0.4, 0.64, 0.8, 0.864, 1], s, lessons[kind].format);
       case "loads-depth":
         return track("depth", "地盤面からの深さ", 0, 32, 1, [0, 10, 20, 24, 32], s, lessons[kind].format);
       case "timber-quantity":
@@ -484,6 +490,10 @@
   const pressureRatio = v => (v / 30) ** 2;
   const pressureText = v => Number(pressureRatio(v).toFixed(3)) + "倍";
   const rt = t => t <= 0.6 ? 1 : t < 1.2 ? 1 - 0.2 * (t / 0.6 - 1) ** 2 : 0.96 / t;
+  // 告示1792号第3第四号（柱・梁A、筋かいB）と1457号第10第1項（第二種地盤）。
+  const braceDs = share => share <= 30 ? "0.25" : share <= 70 ? "0.30" : "0.35";
+  const siteGain = t => Math.min(2.025, 1.5 * Math.max(1, t / 0.64));
+  const siteGainText = t => siteGain(t).toFixed(3);
   const rtText = t => rt(t).toFixed(3);
   const underground = d => 0.1 * (1 - Math.min(d, 20) / 40);
   const intensityText = d => underground(d).toFixed(4);
@@ -586,6 +596,32 @@
         "2Tc以上では、0.96を周期の秒数で割ります。"],
       table: ({ period }) => comparison([
         ["周期", "1.2秒", period.toFixed(1) + "秒"], ["Rt", rtText(1.2), rtText(period)],
+      ]),
+    },
+    "loads-brace-share": {
+      lab: "どこまで同じ下限になる？",
+      prompt: "柱・梁はA、筋かいはBに固定し、階の水平耐力を100％として負担の内訳を変えます。",
+      format: v => v + "％",
+      art: ({ share }) => wallBars("水平耐力の内訳。筋かい" + share + "％、柱・梁" + (100 - share) + "％",
+        [["筋かい（％）", share, accent], ["柱・梁（％）", 100 - share, blue]], 100),
+      result: ({ share }) => ["Dsの下限", braceDs(share), share <= 30 ?
+        "30％まで、純ラーメンと同じ下限です。" : share <= 70 ?
+        "30％を超え、70％まではこの値です。" : "70％を超えると、もう一段大きくなります。"],
+      table: ({ share }) => comparison([
+        ["筋かい", "50％", share + "％"], ["Ds下限", braceDs(50), braceDs(share)],
+      ]),
+    },
+    "loads-site-gain": {
+      lab: "周期を延ばすと、いつ増幅率が変わる？",
+      prompt: "第二種地盤の略算法で、建物の周期を変えます。Gsは小数第3位まで表示します。",
+      format: t => t + " 秒",
+      art: ({ period }) => plot({ horizontal: "建物の固有周期（秒）", vertical: "増幅率 Gs",
+        ticks: [0.16, 0.4, 0.64, 0.864, 1.12], ceiling: 2.4, value: period, result: siteGain, format: siteGainText }),
+      result: ({ period }) => ["増幅率 Gs", siteGainText(period), period < 0.64 ?
+        "0.64秒未満は1.5です。" : period < 0.864 ?
+        "1.5に周期の秒数を掛けて0.64で割ります。" : "0.864秒からは上限の2.025です。"],
+      table: ({ period }) => comparison([
+        ["周期", "0.80秒", period + "秒"], ["Gs", siteGainText(0.8), siteGainText(period)],
       ]),
     },
     "loads-depth": {

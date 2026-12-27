@@ -379,6 +379,47 @@ sections:
       - explanation
       - conditions
       url: https://laws.e-gov.go.jp/law/325CO0000000338
+  - id: office-weight
+    number: 77
+    prerequisites:
+    - live-columns
+    type: principle
+    tier: 2
+    principle: RC事務所の地震用重量の目安
+    question:
+      prompt: 一般的なRC造の事務所で、地上部分の地震用重量を概算する。固定荷重と地震力計算用の積載荷重の合計を、地上部分の延べ面積で割った値の目安として、正しい結論はどちらか。
+      choices:
+        A: 1～1.5kN/m²程度である
+        B: 10～15kN/m²程度である
+      correct: B
+    conclusion: 床や柱などの自重を含めると、一般的なRC造事務所の目安は10～15kN/m²です。
+    reason: |-
+      例えば厚さ0.15mの床版の単位体積重量を24kN/m³とすると、床版だけで1m²当たり3.6kNあります。ここに梁、柱、壁、仕上げの重さが加わり、さらに人や家具の分を見込みます。
+      目安は概算のチェック用です。重い外壁や特殊な設備があれば、実際の仕様に応じて集計します。
+    conditions:
+    - 目安は概算のチェック用です。重い外壁や特殊な設備があれば、実際の仕様に応じて集計します。
+    display_content:
+      lesson:
+        heading: 人や机が少ないのに、なぜ重い？
+        mistake: 1～1.5kN/m²では、例に挙げた床版の重さにも届きません。積載荷重の値を建物全体の重さとして使うと自重が抜けます。
+        takeaway: 床面積で割る前に、床以外の自重も集める。
+        diagram: loads-office-weight
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P4 掲載コード25302
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第84・85・88条（実況による荷重と地震用重量。概算値は含まない）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
 - id: combination
   title: 荷重の組合せ
   principles:
@@ -954,6 +995,108 @@ sections:
       - explanation
       - conditions
       url: https://www.mlit.go.jp/common/001226215.pdf
+  - id: snow-terrain
+    number: 78
+    prerequisites:
+    - snow-unit
+    type: rule
+    tier: 2
+    principle: 地形を反映する垂直積雪量
+    question:
+      prompt: 告示第1455号の標高と海率を用いる式で、ある区域の垂直積雪量を定める。雪の積もり方に影響する局所的な地形がある。式で計算した後の扱いについて、正しい結論はどちらか。
+      choices:
+        A: 局所的な地形の影響を考慮する
+        B: 局所的な地形の影響を除外する
+      correct: A
+    conclusion: 区域の標高と海率から求めた値に、局所的な地形の影響も考慮します。
+    reason: 海率は、区域の周りに描いた所定の円のうち海などが占める面積の割合です。標高と海率が同じでも、山の風上側と風下側では雪の降り方に違いが出ることがあります。
+    conditions:
+    - この方法は特定行政庁が区域の値を定めるためのものです。個々の設計で区域の指定値を勝手に下げることはできません。
+    display_content:
+      rule: 区域の標高と海率から求めた値に、局所的な地形の影響も考慮します。
+      applicability:
+      - 海率は、区域の周りに描いた所定の円のうち海などが占める面積の割合です。標高と海率が同じでも、山の風上側と風下側では雪の降り方に違いが出ることがあります。
+      numbers_exceptions:
+      - この方法は特定行政庁が区域の値を定めるためのものです。個々の設計で区域の指定値を勝手に下げることはできません。
+      lesson:
+        heading: 標高が同じなら積もり方も同じ？
+        mistake: 式は周囲の山の配置まで細かく表していません。標高を入力したことで地形の影響を全て織り込んだと考えると、地域差を見落とします。
+        takeaway: 標高と海率で計算し、地域固有の地形を確認する。
+        diagram: loads-snow-terrain
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P4 掲載コード18082
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第86条第3項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+    - kind: notification
+      title: 平成12年建設省告示第1455号
+      locator: 第2本文、標高と海率の定義
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006501.pdf
+  - id: snow-statistics
+    number: 79
+    prerequisites:
+    - snow-terrain
+    type: rule
+    tier: 3
+    principle: 観測記録を使える条件
+    question:
+      prompt: 特定行政庁が告示第1455号第2ただし書を使い、近くの観測地点の地上積雪深を統計処理して区域の垂直積雪量を定める。求める値について、正しい結論はどちらか。
+      choices:
+        A: 50年間の年最大積雪深の平均値である
+        B: 年超過確率2％の積雪深である
+      correct: B
+    conclusion: 求めるのは50年再現期待値で、1年のうちにその深さを超える確率が2％となる値です。
+    reason: ある深さに線を引き、各年の一番深い雪がその線を超える確率を考えます。50年という再現期間は、1÷50＝0.02、つまり年に2％の超過確率に対応します。
+    conditions:
+    - 区域内か近傍の観測資料などからこの値を求められる場合に使えます。50年おきに規則正しく大雪が来る意味でもありません。
+    display_content:
+      rule: 求めるのは50年再現期待値で、1年のうちにその深さを超える確率が2％となる値です。
+      applicability:
+      - ある深さに線を引き、各年の一番深い雪がその線を超える確率を考えます。50年という再現期間は、1÷50＝0.02、つまり年に2％の超過確率に対応します。
+      numbers_exceptions:
+      - 区域内か近傍の観測資料などからこの値を求められる場合に使えます。50年おきに規則正しく大雪が来る意味でもありません。
+      lesson:
+        heading: 「50年」は何を数えた年数？
+        mistake: 年最大値を平均すると、雪の少ない年にも同じ重みを与えます。まれに超える深さを求める計算とは目的が違います。
+        takeaway: 再現期間の逆数が、1年で超える確率。
+        table:
+        - - 求め方
+          - 何を表すか
+        - - 年最大値の平均
+          - 毎年の最大値の平均的な大きさ
+        - - 50年再現期待値
+          - 1年に2％の確率で超える深さ
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P4 掲載コード18082
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成12年建設省告示第1455号
+      locator: 第2ただし書（観測資料による50年再現期待値）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006501.pdf
 - id: wind
   title: 風荷重と風圧力
   principles:
@@ -1772,6 +1915,55 @@ sections:
       - explanation
       - conditions
       url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: soil-period
+    number: 80
+    prerequisites:
+    - period
+    type: principle
+    tier: 2
+    principle: 表層の厚さと地盤の周期
+    question:
+      prompt: 硬い基盤の上に厚さH＝30mの一様な表層がある。地盤の一次固有周期をT＝4H/Vsで見積もる。Vsは表層を伝わるせん断波の速さで、150m/sとする。正しい結論はどちらか。
+      choices:
+        A: 周期は0.20秒である
+        B: 周期は0.80秒である
+      correct: B
+    conclusion: 表層の片道を伝わる時間の4倍なので、周期は0.80秒です。
+    reason: |-
+      硬い基盤との境では動きが小さく、自由に動く地表では大きくなります。最もゆっくり揺れる形では、この区間に波長の4分の1が収まります。1周期分の距離は4×30＝120mです。
+      120m÷150m/s＝0.80秒。厚さが同じで波の速さが半分なら周期は2倍になります。実地盤が多層なら、この一層の式をそのまま当てはめません。
+    conditions:
+    - 120m÷150m/s＝0.80秒。厚さが同じで波の速さが半分なら周期は2倍になります。実地盤が多層なら、この一層の式をそのまま当てはめません。
+    display_content:
+      lesson:
+        heading: 波が地表に着いたら1周期？
+        mistake: 0.20秒は深さ30mを進む時間です。ここで求めた周期と、振動特性係数Rtの計算で地盤種別から選ぶ境界周期Tcも区別します。
+        takeaway: 厚いほど、また波が遅いほど、地盤はゆっくり揺れる。
+        diagram: loads-soil-period
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P10 掲載コード21074
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_research
+      title: 建設省土木研究所 土木研究所資料第746号（昭和47年3月）
+      locator: P29 式（3.1）一層地盤の固有周期、n＝1
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://thesis.pwri.go.jp/files/doken_shiryou_0746_00.pdf#page=35
+    - kind: notification
+      title: 昭和55年建設省告示第1793号
+      locator: 第2 地盤種別に応じたTc
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006623.pdf
 - id: seismic
   title: 地上の地震力
   principles:
@@ -2505,6 +2697,178 @@ sections:
       - explanation
       - conditions
       url: https://laws.e-gov.go.jp/law/325CO0000000338
+  - id: effective-height
+    number: 81
+    prerequisites:
+    - period
+    type: rule
+    tier: 2
+    principle: 略算周期に使う高さの終点
+    question:
+      prompt: 地階のない陸屋根の建物で、地盤面から屋上床版上面まで24m、屋上の縁の立上りの先端まで25mである。立上りの影響は無視でき、主架構の最上部は屋上床版にある。設計用一次固有周期の略算に用いる高さとして、正しい結論はどちらか。
+      choices:
+        A: 屋上床版までの24mを使う
+        B: 立上り先端までの25mを使う
+      correct: A
+    conclusion: 主架構が屋上床版まで一体に揺れるこの例では、振動上有効な高さは24mです。
+    reason: 横から押されると、各階の柱や梁が変形して屋上床版が横に動きます。縁の立上りはこの床版に載って一緒に動き、その上にもう一層の床を支える柱はありません。
+    conditions:
+    - 屋上に大きな構造物があり揺れ方が変わる場合には、どこまでが振動に効くかを改めて検討します。
+    display_content:
+      rule: 主架構が屋上床版まで一体に揺れるこの例では、振動上有効な高さは24mです。
+      applicability:
+      - 横から押されると、各階の柱や梁が変形して屋上床版が横に動きます。縁の立上りはこの床版に載って一緒に動き、その上にもう一層の床を支える柱はありません。
+      numbers_exceptions:
+      - 屋上に大きな構造物があり揺れ方が変わる場合には、どこまでが振動に効くかを改めて検討します。
+      lesson:
+        heading: 一番高い場所で測らないのはなぜ？
+        mistake: 25mは外形の頂点までの寸法です。周期を見積もるときは主架構の揺れ方に着目します。
+        takeaway: 周期の高さは、揺れる骨組の上端を探す。
+        diagram: loads-effective-height
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P10 掲載コード05073
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1793号
+      locator: 第2 略算式の高さh
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006623.pdf
+    - kind: notification
+      title: 国土交通省 技術的助言（平成19年6月20日）
+      locator: 国住指第1335号 4（3）② 振動上有効な高さ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/jogen03.pdf#page=12
+    - kind: official_exam
+      title: 2023年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問7 肢3
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: ai-origin
+    number: 82
+    prerequisites:
+    - distribution
+    type: identification
+    tier: 2
+    principle: Ai分布を決めた解析の範囲
+    question:
+      prompt: 通常の耐震計算で設計用層せん断力の高さ方向の分布に使うAiについて、告示の標準式のもとになった解析結果として、正しい結論はどちらか。
+      choices:
+        A: 多数の地震応答解析の結果を整理したもの
+        B: 対象建物の一つの地震波への応答を写したもの
+      correct: A
+    conclusion: Aiの標準式は、多数の地震応答解析から、各階で必要になる地震力の分布の傾向をまとめたものです。
+    reason: 揺れ方の異なる建物で、各階にどれだけ水平力が集まるかを調べます。その傾向を共通の式で表し、使うときには設計する建物の一次固有周期や、その階以上の重量が全体に占める割合を入れます。
+    conditions:
+    - 個別に地震波を入力して時々刻々の応答を追う方法もあります。Aiの標準式に入れるのは建物の周期と重量分布です。
+    display_content:
+      definition: Aiの標準式は、多数の地震応答解析から、各階で必要になる地震力の分布の傾向をまとめたものです。
+      distinguishing_conditions:
+      - 揺れ方の異なる建物で、各階にどれだけ水平力が集まるかを調べます。その傾向を共通の式で表し、使うときには設計する建物の一次固有周期や、その階以上の重量が全体に占める割合を入れます。
+      - 個別に地震波を入力して時々刻々の応答を追う方法もあります。Aiの標準式に入れるのは建物の周期と重量分布です。
+      lesson:
+        heading: 建物ごとに値が変わるのはなぜ？
+        mistake: 建物ごとに計算結果が違っても、その建物に特定の地震波を一つ入力して得た記録という意味にはなりません。
+        takeaway: 標準式のもとは多数の応答、入力はその建物の特徴。
+        table:
+        - - 段階
+          - 使う情報
+        - - 標準式を定めるとき
+          - 多くの地震応答解析の結果
+        - - 標準式を使うとき
+          - 建物の周期と各階の重量割合
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P11 掲載コード28241
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1793号
+      locator: 第3 Aiの標準式と適用範囲
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006623.pdf
+    - kind: official_exam
+      title: 2016年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問24 肢1
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2016-1st-gakka4_5.pdf
+  - id: overturning
+    number: 83
+    type: principle
+    tier: 2
+    principle: 転倒に抵抗する基礎の自重
+    question:
+      prompt: 塔状建物の直接基礎が右端を支点に倒れようとしている。基礎の重心は支点の左3mにある。重心位置と地震による転倒モーメントを保って、基礎を100kN重くする。自重による抵抗モーメントの変化は「重量の変化×水平距離」で求める。正しい結論はどちらか。
+      choices:
+        A: 300kN・m減る
+        B: 300kN・m増える
+      correct: B
+    conclusion: 増した重さは支点の左側を押し下げるので、転倒に抵抗するモーメントが300kN・m増えます。
+    reason: |-
+      上を右に押すと、右端が地面に押し付けられ、左端は持ち上がろうとします。支点より左にある重心を下へ引く重力は、この左端を地面に戻す向きに働きます。
+      増分は100kN×3m＝300kN・mです。作用線が支点を通れば距離はゼロです。実際の基礎は地盤の支持力や地震力の変化も検討します。
+    conditions:
+    - 増分は100kN×3m＝300kN・mです。作用線が支点を通れば距離はゼロです。実際の基礎は地盤の支持力や地震力の変化も検討します。
+    display_content:
+      lesson:
+        heading: 浮き始めるのは左右どちら？
+        mistake: 上部を軽くして地震力を減らす工夫と混同しやすいところです。ここで一定にしたのは倒そうとするモーメントです。
+        takeaway: 支点を決め、重さがどちらの端を下げるかを見る。
+        diagram: loads-overturning
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P8 掲載コード28261
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成19年国土交通省告示第594号
+      locator: 第4第五号（塔状建築物の転倒の検討）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=37
+    - kind: notification
+      title: 国土交通省 技術的助言（平成19年8月10日）
+      locator: 国住指第1856号 3.4（3）直接基礎の支持力
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/jogen08.pdf
+    - kind: official_exam
+      title: 2016年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問26 肢1
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2016-1st-gakka4_5.pdf
 - id: local-forces
   title: 地下と突出部の地震力
   principles:
@@ -2728,6 +3092,236 @@ sections:
     - kind: notification
       title: 平成12年建設省告示第1389号
       locator: 第一号（屋上の水槽等）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006462.pdf#page=2
+  - id: equipment
+    number: 84
+    prerequisites:
+    - inertia
+    type: rule
+    tier: 2
+    principle: 設備機器の設置階と標準震度
+    question:
+      prompt: 建築設備耐震設計・施工指針2014年版の標準震度を使う。同じ建物の中間階と上層階の床に、耐震クラスSの同じ重量の機器を直接固定する。地域係数が等しいとき、設計用水平地震力について、正しい結論はどちらか。
+      choices:
+        A: 中間階の機器のほうが大きい
+        B: 上層階の機器のほうが大きい
+      correct: B
+    conclusion: 耐震クラスSでは中間階の標準震度が1.5、上層階が2.0なので、上層階の水平力が大きくなります。
+    reason: 建物が横に揺れると、床と一緒に機器を動かすための力が固定部にかかります。上の階で床の揺れが大きくなりやすいことを、置き場所ごとの標準震度に見込んでいます。
+    conditions:
+    - 機器の重量に地域係数と標準震度を掛けます。重量と地域係数をそろえると、上層階は中間階の2.0÷1.5＝約1.33倍です。
+    display_content:
+      rule: 耐震クラスSでは中間階の標準震度が1.5、上層階が2.0なので、上層階の水平力が大きくなります。
+      applicability:
+      - 建物が横に揺れると、床と一緒に機器を動かすための力が固定部にかかります。上の階で床の揺れが大きくなりやすいことを、置き場所ごとの標準震度に見込んでいます。
+      numbers_exceptions:
+      - 機器の重量に地域係数と標準震度を掛けます。重量と地域係数をそろえると、上層階は中間階の2.0÷1.5＝約1.33倍です。
+      lesson:
+        heading: 同じ重さの機器でも取付け階が効くのはなぜ？
+        mistake: 中間階のほうが上階の重さを多く支えるのは、柱などが受け持つ建物全体の話です。ここでは機器一台を固定する力を比べます。
+        takeaway: 機器の固定力は、機器を支える床の揺れで考える。
+        diagram: loads-equipment
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P10 掲載コード03303
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: local_government
+      title: 西脇多可新ごみ処理施設整備基本計画（令和4年6月）
+      locator: 図表9-1-10 建築設備耐震設計・施工指針2014年版による標準震度
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.city.nishiwaki.lg.jp/material/files/group/27/3-5nishitaka-gomisyori-seibi-plan.pdf#page=111
+    - kind: government_spec
+      title: 海上保安庁 建築設備に関する耐震安全性確保の検討方法
+      locator: 別添資料4-4-3 設計用水平地震力と標準水平震度、表注（c）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.kaiho.mlit.go.jp/ope/nyusatsu/r2/20211018bettennshiryou4-4-3.pdf
+    - kind: official_exam
+      title: 2021年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問30 肢3
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: escalator-kv
+    number: 85
+    type: rule
+    tier: 3
+    principle: 一端固定の端部と鉛直標準震度
+    question:
+      prompt: 告示第1046号第1の一端固定のエスカレーターで、上端を上層階に固定し、下端は中間階で滑るように支持した。固定部分の水平荷重の式に入れる設計用鉛直標準震度Kvを、告示の表から選ぶ。正しい結論はどちらか。
+      choices:
+        A: 中間階の0.3を使う
+        B: 上層階の0.5を使う
+      correct: A
+    conclusion: Kvは滑る側の支持部に使う鉛直標準震度なので、下端がある中間階の0.3です。
+    reason: 下端は梁の上を滑りますが、接触面には摩擦が生じます。上下に揺れて梁に強く押し付けられると、滑りを妨げる摩擦力も増します。その力が本体を通じて固定部に伝わります。
+    conditions:
+    - 固定端の水平標準震度Khは上層階の1.0です。Kvは非固定端の位置で選び、非固定端が上層階にある場合は0.5になります。
+    display_content:
+      rule: Kvは滑る側の支持部に使う鉛直標準震度なので、下端がある中間階の0.3です。
+      applicability:
+      - 下端は梁の上を滑りますが、接触面には摩擦が生じます。上下に揺れて梁に強く押し付けられると、滑りを妨げる摩擦力も増します。その力が本体を通じて固定部に伝わります。
+      numbers_exceptions:
+      - 固定端の水平標準震度Khは上層階の1.0です。Kvは非固定端の位置で選び、非固定端が上層階にある場合は0.5になります。
+      lesson:
+        heading: 固定部を調べるのに下端を見るのはなぜ？
+        mistake: 固定部にかかる力を求めるからといって、二つの震度をどちらも固定端の階から選ぶと、下端で生じる摩擦の条件を取り違えます。
+        takeaway: 水平のKhは固定端、摩擦に効く鉛直のKvは滑る端。
+        diagram: loads-escalator-kv
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P10 掲載コード03304
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成25年国土交通省告示第1046号
+      locator: 第1第1項第六号 固定部分の水平荷重の式とKh・Kvの表
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001280407.pdf#page=3
+    - kind: official_exam
+      title: 2021年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問30 肢4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: fence-base
+    number: 86
+    prerequisites:
+    - basement
+    type: rule
+    tier: 2
+    principle: 塀の地下部分に適用する水平震度
+    question:
+      prompt: 告示第1355号で補強コンクリートブロック塀の地下部分自体に働く地震力を計算する。同じ地域、同じ地盤面からの深さで、建築物の地下部分に用いる水平震度の下限式を使えるか。正しい結論はどちらか。
+      choices:
+        A: 塀の地下部分にも同じ下限式を使える
+        B: 塀の地下部分では地上の塀の式を使う
+      correct: A
+    conclusion: 塀の地下部分は、建築物の地下部分と同じく地盤面からの深さで水平震度の下限を求めます。
+    reason: 地盤面に線を引きます。線より上の壁には高さに応じた地震力が働きます。下に埋まった部分には、その部分の重さと埋まった深さに応じた地震力を考えます。
+    conditions:
+    - 地下の下限は0.1×（1－H/40）×Zです。Hは深さをmで表した値で上限は20、Zは地震地域係数です。地上から伝わる力も別に加えて安全を確かめます。
+    display_content:
+      rule: 塀の地下部分は、建築物の地下部分と同じく地盤面からの深さで水平震度の下限を求めます。
+      applicability:
+      - 地盤面に線を引きます。線より上の壁には高さに応じた地震力が働きます。下に埋まった部分には、その部分の重さと埋まった深さに応じた地震力を考えます。
+      numbers_exceptions:
+      - 地下の下限は0.1×（1－H/40）×Zです。Hは深さをmで表した値で上限は20、Zは地震地域係数です。地上から伝わる力も別に加えて安全を確かめます。
+      lesson:
+        heading: 一本の塀をどこで分ける？
+        mistake: 地上の塀の高さは地上部分の力を求めるときに使います。地下部分自体に掛ける震度の式にその高さを入れると、深さの基準が変わります。
+        takeaway: 地盤面より下は深さで決め、上から伝わる力も忘れない。
+        diagram: loads-fence-base
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P12 掲載コード07301
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成12年建設省告示第1355号
+      locator: 第二号ロ 地下部分に作用する地震力
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006447.pdf#page=2
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第88条第4項 建築物の地下部分
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+    - kind: official_exam
+      title: 2025年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問30 肢1
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: penthouse
+    number: 87
+    prerequisites:
+    - zone
+    type: rule
+    tier: 3
+    principle: 屋上に突出する昇降機塔の水平震度
+    question:
+      prompt: 高さ28m、地上7階の建物に、屋上から3m突出する昇降機塔を設ける。通常の階には含めず、特別な調査によらず告示第594号第2第三号ハで検討する。地震地域係数Z＝0.9のとき、局部水平震度の下限について、正しい結論はどちらか。
+      choices:
+        A: 0.45である
+        B: 0.90である
+      correct: B
+    conclusion: この昇降機塔ではZに1.0以上の数値を掛けるので、下限は0.90です。
+    reason: 建物が揺れると、屋上の床が塔の足元を横に動かします。塔は屋上を支点にしてさらに揺れるため、塔とそれがつながる主要な構造部分に生じる力を検討します。
+    conditions:
+    - 地上4階以上または高さ20m超の建物で、塔の突出高さは2mを超えています。下限は0.9×1.0＝0.90。通常の階としてAi分布で検討する部分はこの扱いから外れます。
+    display_content:
+      rule: この昇降機塔ではZに1.0以上の数値を掛けるので、下限は0.90です。
+      applicability:
+      - 建物が揺れると、屋上の床が塔の足元を横に動かします。塔は屋上を支点にしてさらに揺れるため、塔とそれがつながる主要な構造部分に生じる力を検討します。
+      numbers_exceptions:
+      - 地上4階以上または高さ20m超の建物で、塔の突出高さは2mを超えています。下限は0.9×1.0＝0.90。通常の階としてAi分布で検討する部分はこの扱いから外れます。
+      lesson:
+        heading: 屋上の小さな塔にどの揺れを考える？
+        mistake: 0.45は係数を半分にした値です。屋上水槽に対する転倒・移動防止措置の低減を、昇降機塔には持ち込めません。
+        takeaway: 建物の規模、突出高さ、階としての扱いを順に確認する。
+        diagram: loads-penthouse
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P11 掲載コード20094
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成19年国土交通省告示第594号
+      locator: 第2第三号ハ 屋上からの突出部分
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=22
+    - kind: notification
+      title: 国土交通省 技術的助言（平成19年8月10日）
+      locator: 国住指第1856号 3.2（3）③ 階として扱う部分の除外
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/jogen08.pdf
+    - kind: notification
+      title: 平成12年建設省告示第1389号
+      locator: 第一号の表 Kについての注記（屋上水槽等との比較）
       supports:
       - statement
       - explanation
@@ -3206,6 +3800,799 @@ sections:
       - statement
       - explanation
       - conditions
+  - id: brace-rocking
+    number: 88
+    prerequisites:
+    - collapse
+    type: principle
+    tier: 3
+    principle: 連続筋かいと基礎の回転による限界
+    question:
+      prompt: 高さ方向に筋かいが連続する鉄骨の剛節架構で、二つの崩壊形を検討した。ある階の水平力の和は、基礎の浮上りで全体が回転して抵抗の限界に達する場合が720kN、上部架構の崩壊による場合が900kNである。ほかに小さい値を与える崩壊形がないとき、同階の保有水平耐力に採れる上限について、正しい結論はどちらか。
+      choices:
+        A: 720kNである
+        B: 900kNである
+      correct: A
+    conclusion: 基礎の回転で先に抵抗の限界が来るので、この階の上限は720kNです。
+    reason: |-
+      各階の筋かいを通って力が下に集まると、端の柱の一方が基礎を押し、反対側が基礎を引き上げます。足元が持ち上がって建物全体が回り、それ以上水平力に耐えられなくなる場合があります。
+      想定した崩壊形ごとに同じ階の力を比べ、小さいほうを上限とします。ここでは単に浮き始めただけでなく、回転で全体が抵抗の限界に達することを確認しています。
+    conditions:
+    - 想定した崩壊形ごとに同じ階の力を比べ、小さいほうを上限とします。ここでは単に浮き始めただけでなく、回転で全体が抵抗の限界に達することを確認しています。
+    display_content:
+      lesson:
+        heading: 筋かいに余力があっても限界が来るのはなぜ？
+        mistake: 900kNは足元で先に限界が来ない場合の値です。筋かいを強くしても、基礎がその力を受けられるかは別に検討します。
+        takeaway: 上部と足元の両方を調べ、先に決まる限界を探す。
+        diagram: loads-brace-rocking
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P14 掲載コード20171
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成19年国土交通省告示第594号
+      locator: 第4第一号イ 全体崩壊形と各階の保有水平耐力
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=24
+    - kind: notification
+      title: 国土交通省 技術的助言（平成19年8月10日）
+      locator: 国住指第1856号 3.4（1）想定される崩壊形の比較
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/jogen08.pdf
+  - id: damage-margin
+    number: 89
+    prerequisites:
+    - capacity
+    type: principle
+    tier: 2
+    principle: 耐力の余裕と損傷の見積り
+    question:
+      prompt: 大地震に対して部材の塑性変形を見込む建物で、構造特性係数Dsは0.30、全階で保有水平耐力は必要保有水平耐力の1.10倍だった。耐力の比から言えることについて、正しい結論はどちらか。
+      choices:
+        A: 地震後の耐力低下を10％以内と見込める
+        B: 地震後の耐力低下の割合は決まらない
+      correct: B
+    conclusion: 1.10倍が表すのは設計時の必要耐力に対する余裕です。地震後に何％の耐力を失うかは分かりません。
+    reason: |-
+      必要な力が1,000kNなら、計算した保有水平耐力は1,100kNです。比較した二つの値はどちらも設計時の数値です。揺れている間にどれだけ変形したかも、揺れた後にどれだけ抵抗できるかも測っていません。
+      降伏後も粘ってエネルギーを吸収する部材には、変形や損傷が残ることがあります。地震後の使用を判断するには部材の損傷や残った変形などを調べます。
+    conditions:
+    - 降伏後も粘ってエネルギーを吸収する部材には、変形や損傷が残ることがあります。地震後の使用を判断するには部材の損傷や残った変形などを調べます。
+    display_content:
+      lesson:
+        heading: 10％の余裕は何と何の差？
+        mistake: 100kNの差は、地震で失う耐力の上限を示していません。Dsも構造の粘りなどを反映する係数で、損傷の割合ではありません。
+        takeaway: 設計で必要な力と比べたのか、被災前後を比べたのかを確かめる。
+        diagram: loads-damage-margin
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P15 掲載コード19211
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第82条の3 各階の保有水平耐力と必要保有水平耐力
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+    - kind: notification
+      title: 昭和55年建設省告示第1792号
+      locator: 第1 Dsの算出と靱性の評価
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=52
+  - id: steel-class
+    number: 90
+    prerequisites:
+    - ductile
+    type: rule
+    tier: 2
+    principle: 鉄骨純ラーメンの部材群とDs
+    question:
+      prompt: 告示第1792号第3の表で、筋かいも耐力壁もない鉄骨純ラーメンの構造特性係数Dsを決める。柱・梁の部材群の種別がAの階とCの階を比べ、Dsの下限について、正しい結論はどちらか。
+      choices:
+        A: Cの階のほうが0.10大きい
+        B: Cの階のほうが0.10小さい
+      correct: A
+    conclusion: 純ラーメンではAの下限が0.25、Cの下限が0.35なので、Cのほうが0.10大きくなります。
+    reason: 降伏した後も粘る架構は、繰り返し変形して地震のエネルギーを吸収できます。CはAほどこの働きを期待できない分、必要な水平耐力を大きく見込む側です。
+    conditions:
+    - 筋かいの負担がない行で、柱・梁の部材群の列をAからCへ移ります。差は0.35－0.25＝0.10です。
+    display_content:
+      rule: 純ラーメンではAの下限が0.25、Cの下限が0.35なので、Cのほうが0.10大きくなります。
+      applicability:
+      - 降伏した後も粘る架構は、繰り返し変形して地震のエネルギーを吸収できます。CはAほどこの働きを期待できない分、必要な水平耐力を大きく見込む側です。
+      numbers_exceptions:
+      - 筋かいの負担がない行で、柱・梁の部材群の列をAからCへ移ります。差は0.35－0.25＝0.10です。
+      lesson:
+        heading: 粘りを期待しにくい階で、なぜ係数が増える？
+        mistake: 部材の粘りが小さいから係数も小さくするのは逆です。Dsは必要な耐力を求める側に掛けます。
+        takeaway: 粘りを見込みにくい分、必要な力を大きく取る。
+        table:
+        - - 柱・梁の部材群
+          - 純ラーメンのDs下限
+        - - A
+          - '0.25'
+        - - B
+          - '0.30'
+        - - C
+          - '0.35'
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P16 掲載コード07174
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1792号
+      locator: 第3第四号（鉄骨造の各階のDsの下限）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=64
+    - kind: government_research
+      title: 国土交通省 建築基準整備促進事業「木質系混構造建築物の保有水平耐力計算の方法に関する検討」
+      locator: 第2編 P11 表1-1 鉄骨造のDs値
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/content/001608652.pdf#page=11
+    - kind: official_exam
+      title: 2025年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問17 肢4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: brace-share
+    number: 91
+    prerequisites:
+    - steel-class
+    type: rule
+    tier: 3
+    principle: 筋かいの分担率とDsの区分
+    question:
+      prompt: 鉄骨造の柱・梁の部材群はA、筋かいの部材群はBである。その階の保有水平耐力に占める筋かいの水平耐力の割合βuが0.50のとき、告示第1792号第3の表で決まる構造特性係数Dsの下限について、正しい結論はどちらか。
+      choices:
+        A: 0.25である
+        B: 0.30である
+      correct: B
+    conclusion: 筋かいBで0.30＜βu≦0.70の行と、柱・梁Aの列が交わる値は0.30です。
+    reason: 柱と梁でつくる枠と、斜めに入る筋かいに、階に働く力が分かれます。筋かいの負担が大きいほど、その筋かいが繰り返し変形にどれだけ耐えられるかが階全体の粘りに効きます。
+    conditions:
+    - 柱・梁のAで列を選び、筋かいのBと分担率0.50で行を選びます。同じ組合せでもβuがちょうど0.30なら、下限は0.25です。
+    display_content:
+      rule: 筋かいBで0.30＜βu≦0.70の行と、柱・梁Aの列が交わる値は0.30です。
+      applicability:
+      - 柱と梁でつくる枠と、斜めに入る筋かいに、階に働く力が分かれます。筋かいの負担が大きいほど、その筋かいが繰り返し変形にどれだけ耐えられるかが階全体の粘りに効きます。
+      numbers_exceptions:
+      - 柱・梁のAで列を選び、筋かいのBと分担率0.50で行を選びます。同じ組合せでもβuがちょうど0.30なら、下限は0.25です。
+      lesson:
+        heading: 二つのA・Bをどこで使う？
+        mistake: 0.25は筋かいBの負担割合が小さい側の値です。柱・梁の種別だけで列を決めても、どの行かは決まりません。
+        takeaway: 柱・梁で列、筋かいの種別と負担で行を決める。
+        table:
+        - - 筋かいBの分担率βu
+          - 柱・梁AのDs下限
+        - - 0より大きく0.30以下
+          - '0.25'
+        - - 0.30超～0.70以下
+          - '0.30'
+        - - 0.70超
+          - '0.35'
+        demo: loads-brace-share
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P16 掲載コード25251
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1792号
+      locator: 第3第四号（鉄骨造の各階のDsの下限）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=64
+    - kind: government_research
+      title: 国土交通省 建築基準整備促進事業「木質系混構造建築物の保有水平耐力計算の方法に関する検討」
+      locator: 第2編 P11 表1-1 鉄骨造のDs値
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/content/001608652.pdf#page=11
+  - id: brace-floor
+    number: 92
+    prerequisites:
+    - steel-class
+    type: rule
+    tier: 3
+    principle: 筋かいによるDsの引下げの可否
+    question:
+      prompt: 柱・梁の部材群がBの鉄骨純ラーメンに、部材群の種別がAの筋かいを設けた。柱・梁の種別は変わらず、追加後は筋かいが階の水平耐力の60％を負担する。告示第1792号第3の表で構造特性係数Dsの下限を比べると、正しい結論はどちらか。
+      choices:
+        A: 筋かいを設けると下限が小さくなる
+        B: 筋かいを設けても下限は同じである
+      correct: B
+    conclusion: 筋かいAと筋かいなしは同じ行です。柱・梁がBなので、どちらもDsの下限は0.30です。
+    reason: 筋かいを加えると、その階で力を負担できる部材が増えます。一方、Dsは必要な水平耐力を求める係数です。部材の追加で実際に抵抗できる力が増えても、必要な力まで減るとは限りません。
+    conditions:
+    - ここでは筋かいがAなので、負担割合60％を使って別の行へ移りません。筋かいがBやCなら、負担割合で行が分かれます。
+    display_content:
+      rule: 筋かいAと筋かいなしは同じ行です。柱・梁がBなので、どちらもDsの下限は0.30です。
+      applicability:
+      - 筋かいを加えると、その階で力を負担できる部材が増えます。一方、Dsは必要な水平耐力を求める係数です。部材の追加で実際に抵抗できる力が増えても、必要な力まで減るとは限りません。
+      numbers_exceptions:
+      - ここでは筋かいがAなので、負担割合60％を使って別の行へ移りません。筋かいがBやCなら、負担割合で行が分かれます。
+      lesson:
+        heading: 筋かいを入れた分、さらに割り引ける？
+        mistake: 筋かいのAを柱・梁の列に使うと0.25を選んでしまいます。今回の柱・梁は追加の前後ともBです。
+        takeaway: 筋かいAは筋かいなしと同じ行。柱・梁の列はそのまま読む。
+        table:
+        - - 柱・梁はどちらもB
+          - 表で読むDsの下限
+        - - 筋かいなし
+          - '0.30'
+        - - 筋かいA、分担率60％
+          - '0.30'
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P16 掲載コード07253
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1792号
+      locator: 第3第四号（鉄骨造の各階のDsの下限）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=64
+    - kind: government_research
+      title: 国土交通省 建築基準整備促進事業「木質系混構造建築物の保有水平耐力計算の方法に関する検討」
+      locator: 第2編 P11 表1-1 鉄骨造のDs値
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/content/001608652.pdf#page=11
+    - kind: official_exam
+      title: 2025年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問25 肢3
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: common-ds
+    number: 93
+    prerequisites:
+    - required
+    type: rule
+    tier: 2
+    principle: 階ごとのDsの下限と共通値
+    question:
+      prompt: 鉄骨造の2階建てで、告示第1792号第3の表による構造特性係数Dsの下限は1階で0.35、2階で0.30だった。必要保有水平耐力を求めるため両階に0.35を使う。各階のDsの下限について、正しい結論はどちらか。
+      choices:
+        A: 両階とも下限を満たす
+        B: 2階は下限の規定に反する
+      correct: A
+    conclusion: 表の値以上を選べるので、1階は下限と等しく、2階は下限より大きく、両階とも満たします。
+    reason: 必要保有水平耐力は、基準となる地震力に形状係数とDsを掛けて求めます。2階のDsを0.30から0.35に上げると、2階で要求する耐力も大きくなります。
+    conditions:
+    - 反対に両階を0.30にそろえると、1階で0.35に届きません。Dsの下限を満たした後には、各階が必要な耐力を持つか確かめます。
+    display_content:
+      rule: 表の値以上を選べるので、1階は下限と等しく、2階は下限より大きく、両階とも満たします。
+      applicability:
+      - 必要保有水平耐力は、基準となる地震力に形状係数とDsを掛けて求めます。2階のDsを0.30から0.35に上げると、2階で要求する耐力も大きくなります。
+      numbers_exceptions:
+      - 反対に両階を0.30にそろえると、1階で0.35に届きません。Dsの下限を満たした後には、各階が必要な耐力を持つか確かめます。
+      lesson:
+        heading: 階ごとに違う数値をそのまま使う必要がある？
+        mistake: 下限を上回ることと、指定された値から外れることを混同しがちです。この表が決めるのは採用できる最小値です。
+        takeaway: 共通にするなら、どの階の下限も割らない値を選ぶ。
+        table:
+        - - 階
+          - Ds下限
+          - 採用値
+        - - 1階
+          - '0.35'
+          - '0.35'
+        - - 2階
+          - '0.30'
+          - '0.35'
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P14 掲載コード26262
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1792号
+      locator: 第3第四号（鉄骨造の各階のDsの下限）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=64
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第82条の3第二号 必要保有水平耐力
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+  - id: column-bars
+    number: 94
+    type: principle
+    tier: 2
+    principle: 柱の引張鉄筋比と曲げ降伏後の粘り
+    question:
+      prompt: 太径の異形鉄筋を主筋とするRC柱で、曲げ降伏が先行する。断面寸法、軸力、材料、帯筋を保ち、引張側の主筋の断面積を増やして引張鉄筋比を上げる。一般に、曲げ降伏後に粘って変形できる範囲について、正しい結論はどちらか。
+      choices:
+        A: 広がりやすい
+        B: 狭まりやすい
+      correct: B
+    conclusion: 引張鉄筋比を上げると曲げには強くなりますが、降伏後も耐力を保てる変形の範囲は一般に狭まります。
+    reason: |-
+      柱を横に押すと、引張側の主筋が伸び、表面の節を介して周りのコンクリートに力を渡します。主筋が増えて降伏時に伝える力が大きくなると、コンクリートが主筋に沿って裂けたり、斜めに割れたりしやすくなります。
+      引張鉄筋比は断面の大きさに対する引張主筋量の割合です。帯筋を増やして割れを抑えるなど、補強も変える場合は改めて評価します。
+    conditions:
+    - 引張鉄筋比は断面の大きさに対する引張主筋量の割合です。帯筋を増やして割れを抑えるなど、補強も変える場合は改めて評価します。
+    display_content:
+      lesson:
+        heading: 主筋が多いと、どこに負担が移る？
+        mistake: 強い横力まで降伏しないことと、降伏してからも大きく変形できることは別の性質です。
+        takeaway: 曲げを強くしたら、付着とせん断に残る余裕を確かめる。
+        diagram: loads-column-bars
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P16 掲載コード05142
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1792号
+      locator: 第4第一号 柱・梁の種別、破壊形式と応力度比
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=66
+    - kind: notification
+      title: 国土交通省 技術的助言（平成19年8月10日）
+      locator: 国住指第1856号 3.4（2）靱性の確保とせん断破壊の防止
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/jogen08.pdf
+    - kind: official_exam
+      title: 2023年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問14 肢2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: column-stress
+    number: 95
+    type: principle
+    tier: 2
+    principle: 曲げ降伏時の柱のせん断負担
+    question:
+      prompt: 軸方向の圧縮応力度が小さく、曲げ降伏が先行するRC柱を比べる。断面、材料、軸力、せん断補強は同じで、曲げ降伏時の平均せん断応力度が1.5N/mm²の柱と2.5N/mm²の柱がある。一般に降伏後の変形能力が大きい方について、正しい結論はどちらか。
+      choices:
+        A: 1.5N/mm²の柱である
+        B: 2.5N/mm²の柱である
+      correct: A
+    conclusion: 曲げ降伏した時点でせん断の負担が小さい1.5N/mm²の柱のほうが、粘りを期待できます。
+    reason: |-
+      柱が曲がった後も、横にずれようとする力はかかり続けます。変形を繰り返すと斜めのひび割れが開き、せん断に抵抗する力が落ちてきます。初めの負担が小さければ、低下した耐力にも余裕が残りやすくなります。
+      ここでの平均せん断応力度は、断面に実際にかかるせん断力を面積当たりで表したものです。軸圧縮が大きい場合はコンクリートの圧壊にも注意します。
+    conditions:
+    - ここでの平均せん断応力度は、断面に実際にかかるせん断力を面積当たりで表したものです。軸圧縮が大きい場合はコンクリートの圧壊にも注意します。
+    display_content:
+      lesson:
+        heading: 曲げで降伏したのに、せん断を見るのはなぜ？
+        mistake: 2.5N/mm²が大きいのは、降伏時点での負担です。せん断に耐えられる限界の大きさを比べた値ではありません。
+        takeaway: 降伏したとき、せん断の余裕がどれだけ残るかを見る。
+        diagram: loads-column-stress
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P17 掲載コード05143
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1792号
+      locator: 第4第一号 柱・梁の種別、破壊形式と応力度比
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=66
+    - kind: notification
+      title: 国土交通省 技術的助言（平成19年8月10日）
+      locator: 国住指第1856号 3.4（2）① 変形に伴うせん断耐力の低下
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/jogen08.pdf
+    - kind: official_exam
+      title: 2023年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問14 肢3
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: beam-fa
+    number: 96
+    type: rule
+    tier: 3
+    principle: 梁のFA判定とせん断応力度比
+    question:
+      prompt: RC造で急激な耐力低下を伴う破壊のおそれがない梁を、告示第1792号第4の表で判定する。崩壊形に達したときの平均せん断応力度τuは4.5N/mm²、コンクリートの設計基準強度Fcは30N/mm²である。比τu/Fcによる梁のFAの条件について、正しい結論はどちらか。
+      choices:
+        A: FAの比の条件を満たす
+        B: FAの比の条件を満たさない
+      correct: A
+    conclusion: 梁のFAの条件はτu/Fcが0.15以下です。今回は0.15ちょうどなので範囲に入ります。
+    reason: FAは大きな塑性変形を期待できる部材種別です。せん断の負担が材料の強さに対して大きいほど、粘る前に斜めの割れが進む心配があるため、この比に上限があります。
+    conditions:
+    - 梁の欄を選び、同じ単位で4.5÷30＝0.15とします。仮に4.8N/mm²なら4.8÷30＝0.16で上限を超えます。
+    display_content:
+      rule: 梁のFAの条件はτu/Fcが0.15以下です。今回は0.15ちょうどなので範囲に入ります。
+      applicability:
+      - FAは大きな塑性変形を期待できる部材種別です。せん断の負担が材料の強さに対して大きいほど、粘る前に斜めの割れが進む心配があるため、この比に上限があります。
+      numbers_exceptions:
+      - 梁の欄を選び、同じ単位で4.5÷30＝0.15とします。仮に4.8N/mm²なら4.8÷30＝0.16で上限を超えます。
+      lesson:
+        heading: どの欄で境目を読む？
+        mistake: 「以下」は上限と同じ数値を含みます。せん断破壊が先行する梁では、比が小さくても破壊形式の条件を満たしません。
+        takeaway: 部材と破壊形式を確かめてから、比と上限を比べる。
+        table:
+        - - τu
+          - τu/Fc
+          - FAの条件
+        - - 4.5N/mm²
+          - '0.15'
+          - 満たす
+        - - 4.8N/mm²
+          - '0.16'
+          - 超える
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P16 掲載コード22141
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1792号
+      locator: 第4第一号 柱・梁の種別、破壊形式と応力度比
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=66
+  - id: wall-wa
+    number: 97
+    type: rule
+    tier: 3
+    principle: 壁式とそれ以外の耐力壁のWA判定
+    question:
+      prompt: RC造で、壁式構造と壁式構造以外の耐力壁を告示第1792号第4の表で比べる。どちらも急激な耐力低下を伴う破壊のおそれはなく、崩壊時の平均せん断応力度を設計基準強度で割った値は0.12である。種別WAになる範囲について、正しい結論はどちらか。
+      choices:
+        A: 壁式でも壁式以外でもWAになる
+        B: 壁式では外れ、壁式以外でWAになる
+      correct: B
+    conclusion: 0.12は壁式構造の上限0.10を超え、壁式構造以外の上限0.20には収まります。WAになるのは後者です。
+    reason: WAは、耐力壁の中で大きな変形能力を見込む種別です。せん断による急な破壊が起きないことを確認した後、柱と梁の枠を使わず壁と床を主体に支える壁式構造か、それ以外かで表の列を選びます。
+    conditions:
+    - 壁式構造では0.12＞0.10、壁式構造以外では0.12≦0.20です。比が0.10まで下がれば、この破壊形式の条件では両方ともWAになります。
+    display_content:
+      rule: 0.12は壁式構造の上限0.10を超え、壁式構造以外の上限0.20には収まります。WAになるのは後者です。
+      applicability:
+      - WAは、耐力壁の中で大きな変形能力を見込む種別です。せん断による急な破壊が起きないことを確認した後、柱と梁の枠を使わず壁と床を主体に支える壁式構造か、それ以外かで表の列を選びます。
+      numbers_exceptions:
+      - 壁式構造では0.12＞0.10、壁式構造以外では0.12≦0.20です。比が0.10まで下がれば、この破壊形式の条件では両方ともWAになります。
+      lesson:
+        heading: 同じ壁に見えても、表のどこが違う？
+        mistake: 壁があるという理由で、どちらにも0.20の上限を当てはめると壁式構造の判定を誤ります。
+        takeaway: 耐力壁のWAは、壁式かどうかで列を選ぶ。
+        table:
+        - - 構造形式
+          - WAの上限
+          - 比が0.12
+        - - 壁式構造
+          - '0.10'
+          - WAに該当しない
+        - - 壁式構造以外
+          - '0.20'
+          - WAに該当
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P17 掲載コード22142、P17 掲載コード22143
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1792号
+      locator: 第4第二号 耐力壁の区分と破壊形式
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=68
+  - id: wall-stress
+    number: 98
+    type: principle
+    tier: 2
+    principle: 耐力壁のせん断負担と塑性変形
+    question:
+      prompt: 同じ構造形式のRC耐力壁で、コンクリート強度と補強の条件をそろえ、どちらも曲げ降伏が先行する。崩壊形に達したときの平均せん断応力度が異なる2枚を比べる。一般に大きな塑性変形能力を期待できる壁について、正しい結論はどちらか。
+      choices:
+        A: 平均せん断応力度が小さい壁である
+        B: 平均せん断応力度が大きい壁である
+      correct: A
+    conclusion: せん断の負担が小さいほど、曲げ降伏後も壁が粘って変形する余裕を見込めます。
+    reason: |-
+      床から力を受けた壁では、脚部が曲がると同時に、壁板が平行四辺形になるようなずれも起きます。せん断の負担が大きいと斜めのひび割れが広がり、壁板が力を伝えにくくなります。
+      平均せん断応力度は壁の断面が面積当たりに負担するせん断力です。コンクリート強度が違う壁なら、その強度に対する比も見ます。
+    conditions:
+    - 平均せん断応力度は壁の断面が面積当たりに負担するせん断力です。コンクリート強度が違う壁なら、その強度に対する比も見ます。
+    display_content:
+      lesson:
+        heading: 壁の脚が曲がっている間、壁板には何が起きる？
+        mistake: 大きな力を受けている壁を、大きく変形しても耐えられる壁と見なすと、途中でせん断破壊する危険を見落とします。
+        takeaway: 壁脚の曲げで粘るには、壁板のせん断に余裕を残す。
+        diagram: loads-wall-stress
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P17 掲載コード30143
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1792号
+      locator: 第4第二号 耐力壁の区分と破壊形式
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=68
+    - kind: notification
+      title: 国土交通省 技術的助言（平成19年8月10日）
+      locator: 国住指第1856号 3.4（2）せん断耐力の余裕
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/jogen08.pdf
+    - kind: official_exam
+      title: 2018年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問14 肢3
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: src-wall
+    number: 99
+    prerequisites:
+    - brittle
+    type: rule
+    tier: 3
+    principle: SRC耐力壁の破壊形式と種別
+    question:
+      prompt: 鉄骨鉄筋コンクリート造（SRC造）の構造特性係数Dsを求める。崩壊形に達したときに耐力壁がせん断破壊すると判定された。告示第1792号第5でのこの壁の種別について、正しい結論はどちらか。
+      choices:
+        A: WAに分類する
+        B: WCに分類する
+      correct: B
+    conclusion: SRC造の耐力壁で、崩壊時の破壊形式がせん断破壊ならWCです。
+    reason: まず鉄骨を鉄筋コンクリートに内蔵するSRC造であることを確認します。次に壁の壊れ方を見ます。せん断破壊すると壁板を斜めに横切る割れが進み、その先で粘って変形する能力を期待しにくくなります。
+    conditions:
+    - 第5の耐力壁の区分は、せん断破壊ならWC、せん断破壊以外ならWAです。ひび割れを見ただけで破壊形式を断定はできません。
+    display_content:
+      rule: SRC造の耐力壁で、崩壊時の破壊形式がせん断破壊ならWCです。
+      applicability:
+      - まず鉄骨を鉄筋コンクリートに内蔵するSRC造であることを確認します。次に壁の壊れ方を見ます。せん断破壊すると壁板を斜めに横切る割れが進み、その先で粘って変形する能力を期待しにくくなります。
+      numbers_exceptions:
+      - 第5の耐力壁の区分は、せん断破壊ならWC、せん断破壊以外ならWAです。ひび割れを見ただけで破壊形式を断定はできません。
+      lesson:
+        heading: 判定の前にどこを確認する？
+        mistake: WAを選ぶのは、せん断破壊以外と判定した場合です。RC造の壁で使うせん断応力度比の表をSRC造に移さないようにします。
+        takeaway: SRC造の壁は、崩壊時の破壊形式で分ける。
+        diagram: loads-src-wall
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P17 掲載コード24194
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1792号
+      locator: 第5第二号 SRC造の耐力壁の種別
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=74
+    - kind: official_exam
+      title: 2026年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問22 肢4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: wall-failure
+    number: 100
+    prerequisites:
+    - collapse
+    type: rule
+    tier: 3
+    principle: 壁のせん断破壊で決まる保有水平耐力
+    question:
+      prompt: RC造で水平力を増やしたところ、耐力壁のせん断破壊でその階が水平力に耐えられなくなった。階のせん断力はこの瞬間が840kN、壁が耐力を失わないと仮定してさらに変形させた解析では960kNだった。他に先行する崩壊がない場合、この階の保有水平耐力に採れる上限について、正しい結論はどちらか。
+      choices:
+        A: 960kNである
+        B: 840kNである
+      correct: B
+    conclusion: 壁の破壊で階が水平力を支えられなくなるため、上限はその時点の840kNです。
+    reason: 壁と柱は一緒に床を支え、地震時に横から来る力も分け合っています。壁がせん断破壊して、その階が水平力に耐えられなくなると、そこが部分崩壊形です。崩壊時に同時に負担している水平力の和を読みます。
+    conditions:
+    - 壊れた部材の負担を除き、残った架構で安定と抵抗を確認する再解析は、壁が健全なままと仮定する計算とは条件が異なります。
+    display_content:
+      rule: 壁の破壊で階が水平力を支えられなくなるため、上限はその時点の840kNです。
+      applicability:
+      - 壁と柱は一緒に床を支え、地震時に横から来る力も分け合っています。壁がせん断破壊して、その階が水平力に耐えられなくなると、そこが部分崩壊形です。崩壊時に同時に負担している水平力の和を読みます。
+      numbers_exceptions:
+      - 壊れた部材の負担を除き、残った架構で安定と抵抗を確認する再解析は、壁が健全なままと仮定する計算とは条件が異なります。
+      lesson:
+        heading: 解析でさらに大きな値が出ても使えないのはなぜ？
+        mistake: 960kNは失われた壁の力まで数え続けた値です。最初のひび割れと、階が抵抗を失うせん断破壊も区別します。
+        takeaway: 階が水平力を支えられる限界で、壁と柱の力を足す。
+        diagram: loads-wall-failure
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P13 掲載コード03143
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成19年国土交通省告示第594号
+      locator: 第4第一号ロ 部分崩壊形
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=24
+    - kind: aij
+      title: 日本建築学会 RC規準改定に関する第2回公開小委員会資料
+      locator: 付録13 保有水平耐力評価時のチェック項目 1-1（c）耐力劣化を伴う部材
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://news-sv.aij.or.jp/kouzou/s22/public/080331-0411/appendix13.pdf
+    - kind: official_exam
+      title: 2021年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問14 肢3
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: column-failure
+    number: 101
+    prerequisites:
+    - brittle
+    type: rule
+    tier: 3
+    principle: 脆い柱を除く再解析とDs
+    question:
+      prompt: RC造のルート3で、柱が脆性破壊すると、その柱が支える常時の鉛直荷重を周りの部材に移せず局部崩壊する。この階の構造特性係数Dsと保有水平耐力を求める扱いについて、正しい結論はどちらか。
+      choices:
+        A: 柱が破壊する時点でその柱を含めて評価する
+        B: 柱を除いて解析を続けた結果で評価する
+      correct: A
+    conclusion: 柱の破壊で鉛直荷重の支えが失われるため、この柱が破壊する時点でDsと保有水平耐力を評価します。
+    reason: 柱が急に耐力を失う脆性破壊を起こすと、上の床を支えていた力に別の通り道が必要です。隣の柱や梁で受け取れなければ、建物の一部が自重を支えられません。これが局部崩壊です。
+    conditions:
+    - その時点で各部材が負担する水平力を合計し、Dsにも脆い柱の性質を反映します。柱を除く再解析には、残った架構で鉛直荷重を支え崩壊しないことの確認が必要です。
+    display_content:
+      rule: 柱の破壊で鉛直荷重の支えが失われるため、この柱が破壊する時点でDsと保有水平耐力を評価します。
+      applicability:
+      - 柱が急に耐力を失う脆性破壊を起こすと、上の床を支えていた力に別の通り道が必要です。隣の柱や梁で受け取れなければ、建物の一部が自重を支えられません。これが局部崩壊です。
+      numbers_exceptions:
+      - その時点で各部材が負担する水平力を合計し、Dsにも脆い柱の性質を反映します。柱を除く再解析には、残った架構で鉛直荷重を支え崩壊しないことの確認が必要です。
+      lesson:
+        heading: 横にまだ抵抗できても、なぜそこで止める？
+        mistake: 柱を取り除けば粘りのある部材だけが残っても、上の床の重さは残ります。水平力の釣合いだけでは柱を除いて再解析できません。
+        takeaway: 部材を除く前に、その上の重さの行き先をたどる。
+        diagram: loads-column-failure
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P13 掲載コード20134
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成19年国土交通省告示第594号
+      locator: 第4第一号ハ 局部崩壊形
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=25
+    - kind: aij
+      title: 日本建築学会 RC規準改定に関する第2回公開小委員会資料
+      locator: 付録13 保有水平耐力評価時のチェック項目 1-3 注1-3-2 脆性部材の扱い、2-3（b）鉛直力の支持
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://news-sv.aij.or.jp/kouzou/s22/public/080331-0411/appendix13.pdf
+    - kind: notification
+      title: 昭和55年建設省告示第1792号
+      locator: 第4第一号 柱・梁の種別、破壊形式と応力度比
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=66
 - id: limit
   title: 限界耐力計算
   principles:
@@ -3384,3 +4771,158 @@ sections:
       - statement
       - explanation
       - conditions
+  - id: limit-spec
+    number: 102
+    prerequisites:
+    - limits
+    type: rule
+    tier: 2
+    principle: 限界耐力計算と残る仕様規定
+    question:
+      prompt: 建築基準法第20条第1項第二号イに該当するRC造で、施行令第81条第2項第一号ロの限界耐力計算により安全性を確認した。施行令第36条第2項第二号によって引き続き適合を求められる構造方法の範囲について、正しい結論はどちらか。
+      choices:
+        A: 耐久性等関係規定に適合する範囲である
+        B: 耐久性等関係規定以外の仕様も全て含む
+      correct: A
+    conclusion: この計算を使う場合、施行令第36条第2項第二号が求めるのは、耐久性等関係規定に適合する構造方法です。
+    reason: 限界耐力計算では、地震などを受けたときの変形や耐力を使い、安全性を確かめます。一方、鉄筋を覆うコンクリートの厚さが不足すると、鉄筋が腐食しやすくなります。現在の強さを調べても、将来まで性能を保てるとは限りません。
+    conditions:
+    - 例えば施行令第79条のかぶり厚さは耐久性等関係規定に含まれます。適用範囲は第36条で構造計算の種類ごとに確認します。
+    display_content:
+      rule: この計算を使う場合、施行令第36条第2項第二号が求めるのは、耐久性等関係規定に適合する構造方法です。
+      applicability:
+      - 限界耐力計算では、地震などを受けたときの変形や耐力を使い、安全性を確かめます。一方、鉄筋を覆うコンクリートの厚さが不足すると、鉄筋が腐食しやすくなります。現在の強さを調べても、将来まで性能を保てるとは限りません。
+      numbers_exceptions:
+      - 例えば施行令第79条のかぶり厚さは耐久性等関係規定に含まれます。適用範囲は第36条で構造計算の種類ごとに確認します。
+      lesson:
+        heading: 計算の後も残る確認は何？
+        mistake: 一般の仕様規定が全て残ると考えると、計算方法による区分を見落とします。逆に、構造以外の規定まで外れるわけでもありません。
+        takeaway: 限界耐力計算を選んでも、耐久性等関係規定は残る。
+        table:
+        - - 第36条第2項第二号の範囲
+          - 適合の扱い
+        - - 耐久性等関係規定
+          - かぶり厚さなどは引き続き確認
+        - - それ以外の構造強度の仕様規定
+          - 同号は適合を求めない
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P19 掲載コード04254
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第36条第1項・第2項第二号、第79条、第81条第2項第一号ロ、第82条の5
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+    - kind: official_exam
+      title: 2022年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問25 肢4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: site-gain
+    number: 103
+    prerequisites:
+    - safe-period
+    type: rule
+    tier: 3
+    principle: 損傷限界と安全限界の表層地盤増幅率
+    question:
+      prompt: 限界耐力計算で第二種地盤の表層による加速度の増幅率Gsを、告示第1457号第10第1項の略算法で求める。損傷限界の周期は0.40秒、安全限界は0.80秒。この範囲で周期Tが0.64秒未満ならGs＝1.5、0.64秒以上ならGs＝1.5×T/0.64とする（Tの単位は秒）。安全限界のGsについて、正しい結論はどちらか。
+      choices:
+        A: 損傷限界と同じ1.5になる
+        B: 損傷限界より大きい1.875になる
+      correct: B
+    conclusion: 安全限界は0.80秒を使うので、Gsは1.5×0.80÷0.64＝1.875です。
+    reason: 地盤はどんな速さの揺れも同じように増幅するわけではありません。建物は大きく変形すると硬さが変わり、揺れやすい周期も変わります。それぞれの限界で、その周期に対応する増幅率を読みます。
+    conditions:
+    - 損傷限界は0.40秒なので1.5です。この第二種地盤の式は0.864秒で上限2.025に達します。二つの周期がともに0.64秒未満なら同じ1.5です。
+    display_content:
+      rule: 安全限界は0.80秒を使うので、Gsは1.5×0.80÷0.64＝1.875です。
+      applicability:
+      - 地盤はどんな速さの揺れも同じように増幅するわけではありません。建物は大きく変形すると硬さが変わり、揺れやすい周期も変わります。それぞれの限界で、その周期に対応する増幅率を読みます。
+      numbers_exceptions:
+      - 損傷限界は0.40秒なので1.5です。この第二種地盤の式は0.864秒で上限2.025に達します。二つの周期がともに0.64秒未満なら同じ1.5です。
+      lesson:
+        heading: 同じ地盤でも値が変わるのはなぜ？
+        mistake: 地盤種別が同じでも、損傷限界の値をそのまま安全限界に使えるとは限りません。逆に、二つの値が必ず異なるわけでもありません。
+        takeaway: 地盤で式を選び、各限界の周期で値を読む。
+        demo: loads-site-gain
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P19 掲載コード27262
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成12年建設省告示第1457号
+      locator: 第10第1項 表二（第二種・第三種地盤）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=92
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第82条の5 第三号ロ・ハ、第五号ロ・ハ（Td・TsとGs）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+- id: impact
+  title: 衝撃力
+  principles:
+  - id: car-stop
+    number: 104
+    type: rule
+    tier: 1
+    principle: 駐車場で車の衝突を受け止める仕組み
+    question:
+      prompt: 多数の人が利用する自走式駐車場の地上6mの階の外周に転落防止装置を設ける。国土交通省の転落防止装置の設計指針（平成15年改正）の標準的な衝突条件で、250kNの衝撃力に対し、部材の変形による吸収を検討する方法を選ぶ。正しい結論はどちらか。
+      choices:
+        A: 部材の塑性変形による吸収を見込める
+        B: 部材の変形は弾性範囲に限られる
+      correct: A
+    conclusion: この設計方法では、衝撃を十分に吸収して転落を防げるよう、部材の塑性変形を見込めます。
+    reason: 車がぶつかると、装置は車を押し返しながらたわみます。降伏した後もすぐに破断せず、力を受けながら曲がれば、車の運動エネルギーの一部を部材が変形する仕事として吸収できます。
+    conditions:
+    - 250kNは積載分を含む質量2tの車が時速20kmで直角に衝突する想定です。利用状況が違えば条件を見直します。250kNは力の大きさで、吸収エネルギーの量ではありません。
+    display_content:
+      rule: この設計方法では、衝撃を十分に吸収して転落を防げるよう、部材の塑性変形を見込めます。
+      applicability:
+      - 車がぶつかると、装置は車を押し返しながらたわみます。降伏した後もすぐに破断せず、力を受けながら曲がれば、車の運動エネルギーの一部を部材が変形する仕事として吸収できます。
+      numbers_exceptions:
+      - 250kNは積載分を含む質量2tの車が時速20kmで直角に衝突する想定です。利用状況が違えば条件を見直します。250kNは力の大きさで、吸収エネルギーの量ではありません。
+      lesson:
+        heading: ぶつかった後に曲がりが残ってもよい？
+        mistake: 弾性範囲なら力を除くと元の形に戻ります。ここで優先するのは車を止めることです。変形しても車が通り抜けたり、固定部が外れたりする状態は許されません。
+        takeaway: 力を受けながら変形し、車を止められるかを見る。
+        diagram: loads-car-stop
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 荷重・外力（章別版）
+      locator: PDF P20 掲載コード22083
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 駐車場における自動車転落事故を防止するための装置等に関する設計指針
+      locator: 平成15年2月25日 国住指発第8290号 第1（2）、第2（2）①～③
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://ritchu.or.jp/common/pdf/info20180703-01.pdf#page=4
