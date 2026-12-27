@@ -19,6 +19,7 @@
   const picture = stage.querySelector(".image-picture");
   const [close, minus, reset, plus] = modal.querySelectorAll("button");
   const pointers = new Map();
+  let pinch;
   let scale = 1, x = 0, y = 0;
   const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
   function paint() {
@@ -30,11 +31,13 @@
     plus.disabled = scale >= 6;
     stage.style.cursor = scale > 1 ? "grab" : "zoom-in";
   }
-  function zoom(target, focusX = 0, focusY = 0) {
-    const next = Math.max(1, Math.min(6, target));
-    x = focusX - (focusX - x) * (next / scale);
-    y = focusY - (focusY - y) * (next / scale);
-    scale = next;
+  function imagePoint(focusX, focusY) {
+    return { x: (focusX - x) / scale, y: (focusY - y) / scale };
+  }
+  function zoom(target, focusX = 0, focusY = 0, anchor = imagePoint(focusX, focusY)) {
+    scale = Math.max(1, Math.min(6, target));
+    x = focusX - anchor.x * scale;
+    y = focusY - anchor.y * scale;
     paint();
   }
   function fit() {
@@ -89,35 +92,44 @@
   window.addEventListener("hashchange", () => { if (modal.open) modal.close(); });
   modal.onclose = () => {
     pointers.clear();
+    pinch = null;
     picture.replaceChildren();
   };
   minus.onclick = () => zoom(scale / 1.5);
   plus.onclick = () => zoom(scale * 1.5);
   reset.onclick = () => zoom(1);
   window.addEventListener("resize", fit);
-  function gesture() {
-    const [a, b = a] = pointers.values();
+  function updatePinch() {
+    const [a, b] = pointers.values();
     const box = stage.getBoundingClientRect();
-    return {
-      x: (a.clientX + b.clientX - box.left - box.right) / 2,
-      y: (a.clientY + b.clientY - box.top - box.bottom) / 2,
-      distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY),
-    };
+    const focusX = (a.x + b.x - box.left - box.right) / 2;
+    const focusY = (a.y + b.y - box.top - box.bottom) / 2;
+    const distance = Math.hypot(a.x - b.x, a.y - b.y);
+    // Keep the original distance and image point even when zoom or pan hits a limit.
+    if (!pinch) {
+      if (distance) pinch = { distance, scale, anchor: imagePoint(focusX, focusY) };
+      return;
+    }
+    zoom(pinch.scale * distance / pinch.distance, focusX, focusY, pinch.anchor);
   }
   stage.onpointerdown = event => {
+    if (pointers.size >= 2) return;
     stage.setPointerCapture(event.pointerId);
-    pointers.set(event.pointerId, event);
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 2) updatePinch();
   };
   stage.onpointermove = event => {
-    if (!pointers.has(event.pointerId)) return;
-    const before = gesture();
-    pointers.set(event.pointerId, event);
-    const after = gesture();
-    x += after.x - before.x;
-    y += after.y - before.y;
-    zoom(before.distance ? scale * after.distance / before.distance : scale, after.x, after.y);
+    const previous = pointers.get(event.pointerId);
+    if (!previous) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 2) return updatePinch();
+    x += event.clientX - previous.x;
+    y += event.clientY - previous.y;
+    paint();
   };
-  stage.onpointerup = stage.onpointercancel = stage.onlostpointercapture = event => pointers.delete(event.pointerId);
+  stage.onpointerup = stage.onpointercancel = stage.onlostpointercapture = event => {
+    if (pointers.delete(event.pointerId)) pinch = null;
+  };
   stage.ondblclick = event => {
     const box = stage.getBoundingClientRect();
     zoom(scale > 1 ? 1 : 2, event.clientX - box.left - box.width / 2, event.clientY - box.top - box.height / 2);
