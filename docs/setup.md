@@ -66,13 +66,14 @@ Web Locks に対応したブラウザでは、同じアカウントのタブが�
 
 ## 問題数とCIの実行時間
 
-[CI](../.github/workflows/ci.yml) は3つの検証を並列に実行する。すべて成功したときだけ `validate` が通る。
+[CI](../.github/workflows/ci.yml) は4つのジョブを並列に実行する。WebKitとChromiumは別々のジョブで実行し、片方が失敗してももう片方は最後まで実行する。4つすべてが成功したときだけ `validate` が通る。
 
 | 検証 | 問題データ | 対象 |
 | --- | --- | --- |
 | `catalog` | 検証中のコミットの全問 | YAML、履歴、公開内容、全章の問題ID・出題順、公開サイトとWorkerの生成 |
 | `regression` | 固定の491問 | 台帳の破損、履歴移行、試作、別設定のビルドなどを再現するPythonテスト |
-| `browser` | 固定の491問 | WebKitとChromiumでの `npm run test:pwa` |
+| `browser (webkit)` | 固定の491問 | `npm run test:pwa` のWebKit側 |
+| `browser (chromium)` | 固定の491問 | `npm run test:pwa` のChromium側 |
 
 [固定データのジョブ](../.github/workflows/regression.yml) は専用の作業環境で `data/` だけを `FIXTURE_COMMIT` の版にする。コードとテストには検証中のコミットを使う。問題を追加するたびに固定データを更新する必要はない。形式変更で更新する場合は、対象の問題と旧URLが残り、ブラウザテストが通ることを確認する。新章固有の画面は公開前に最新データのモックでも確認する。
 
