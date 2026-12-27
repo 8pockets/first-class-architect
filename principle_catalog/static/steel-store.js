@@ -1,13 +1,12 @@
 import { projectJournal, recordKind, sessionIdentity, validateOperation } from "./steel-journal.js";
 
-const QUEUE_PREFIX = "architect-steel-sync:v1:";
 const encoder = new TextEncoder();
 const MAX_BATCH_BYTES = 240_000;
 const empty = () => projectJournal([]);
 const changed = (left, right) => left.size !== right.size ||
   [...left].some(([key, value]) => right.get(key) !== value);
 
-export function createSteelStore({ request, notify, device = {
+export function createSteelStore({ request, notify, route = "steel", device = {
   get length() { return window.localStorage.length; },
   key: (index) => window.localStorage.key(index),
   getItem: (key) => window.localStorage.getItem(key),
@@ -18,7 +17,7 @@ export function createSteelStore({ request, notify, device = {
   let projection = empty();
   let keys = [];
 
-  function queueKey(session) { return QUEUE_PREFIX + session.owner + ":"; }
+  function queueKey(session) { return `architect-${route}-sync:v1:${session.owner}:`; }
 
   function groups(session) {
     const entries = new Map();
@@ -94,7 +93,7 @@ export function createSteelStore({ request, notify, device = {
   async function sync(session) {
     // A tab can acquire the lock before it sees the previous tab's storage
     // removal. Reconcile with Sheets first. Each POST returns the full state.
-    adopt(session, await request("steel/state", { signal: session.signal }));
+    adopt(session, await request(route + "/state", { signal: session.signal }));
     while (active === session) {
       const pending = queued(session);
       if (!pending.length) return;
@@ -106,7 +105,7 @@ export function createSteelStore({ request, notify, device = {
         operations.push(operation);
       }
       if (!operations.length) throw new Error("学習記録が同期できるサイズを超えています。");
-      const data = await request("steel/sync", { method: "POST", body: { operations }, signal: session.signal });
+      const data = await request(route + "/sync", { method: "POST", body: { operations }, signal: session.signal });
       if (!Array.isArray(data.acknowledged) || operations.some(({ id }) => !data.acknowledged.includes(id))) {
         throw new Error("保存の確認を受け取れませんでした。");
       }

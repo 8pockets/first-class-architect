@@ -4,6 +4,8 @@ import { favoriteDates, sortedFavorites, FAVORITE } from "./favorites.js";
 
 const catalog = globalThis.ArchitectCatalog;
 const cloud = globalThis.ArchitectSteel;
+try { localStorage.setItem("architect-last-subject:v1", document.body.dataset.subject || "structure"); }
+catch { /* Optional preference. */ }
 await cloud?.initialize();
 if (!cloud) await import("./practice-ui.js");
 const $ = id => document.getElementById(id);
@@ -15,7 +17,7 @@ const mastery = $("mastery-items") ? JSON.parse($("mastery-items").textContent) 
 const pageName = mastery ? "習熟度別の問題" : "お気に入り";
 const items = Object.entries(index).flatMap(([chapter, ids]) => ids.map(itemId => ({ chapter, itemId })));
 const chapters = new Map(items.map(item => [item.itemId, item.chapter]));
-const chapterUrl = chapter => new URL("../chapters/" + chapter + "/", location.href);
+const chapterUrl = chapter => new URL($("favorite-chapters").dataset.chapterBase + chapter + "/", location.href);
 const mounted = new Map();
 const loading = new Map();
 const status = $("favorite-page-status");

@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import cast
 
 from principle_catalog import catalog as validation
+from principle_catalog.subjects import SUBJECTS, item_prefix, subject_for
 from principle_catalog.models import (
     ContentVerification,
     CoverageTier,
@@ -25,7 +26,7 @@ CHAPTERS_PATH = Path("data/principles/chapters")
 _CHAPTER_ID = re.compile(r"[a-z][a-z0-9-]{0,39}")
 _SLUG = re.compile(r"[a-z][a-z0-9-]{0,79}")
 _NUMBERED_SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
-_QUESTION_EDITION = re.compile(r"K[1-9][0-9]*-R[1-9][0-9]*")
+_QUESTION_EDITION = re.compile(r"[A-Z][1-9][0-9]*-R[1-9][0-9]*")
 
 
 @dataclass(frozen=True)
@@ -58,8 +59,9 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
     if "question_edition" in record:
         chapter_keys.add("question_edition")
         question_edition = validation._str(record["question_edition"], path, "question_edition")
-        if not _QUESTION_EDITION.fullmatch(question_edition):
-            validation._fail(path, "question_edition must use K<chapter>-R<revision>, for example K7-R1")
+        series = SUBJECTS[subject_for(path.stem)]["series"]
+        if not _QUESTION_EDITION.fullmatch(question_edition) or not question_edition.startswith(series):
+            validation._fail(path, f"question_edition must use {series}<chapter>-R<revision>, for example {series}7-R1")
     validation._exact_keys(record, chapter_keys, path, "chapter")
     if validation._int(record["version"], path, "version") != 1:
         validation._fail(path, "version must be 1")
@@ -94,7 +96,7 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
         for raw_item in records:
             item = validation._mapping(raw_item, path, "principle")
             slug = _slug(item.get("id"), path, "principle.id")
-            item_id = f"structure.{chapter_id}.{slug}"
+            item_id = item_prefix(chapter_id) + slug
             if item_id in assignments:
                 validation._fail(path, f"duplicate question {item_id}")
             item_type = validation._str(item.get("type"), path, f"{item_id}.type")
@@ -139,7 +141,7 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
                 conditions=conditions,
                 source=SourceRef((), (), sources),
                 prerequisites=tuple(
-                    f"structure.{chapter_id}.{key}" for key in validation._string_list(
+                    item_prefix(chapter_id) + key for key in validation._string_list(
                         item.get("prerequisites", []), path, f"{item_id}.prerequisites"
                     )
                 ),

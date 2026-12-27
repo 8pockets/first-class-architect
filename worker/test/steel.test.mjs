@@ -291,3 +291,27 @@ test("throttled appends preserve Retry-After and can be retried", async () => {
   assert.equal((await sync(batch)).status, 200);
   assert.equal(google.steel.length, 2);
 });
+
+test("subject journals fail closed and reject misrouted batches without a partial append", async () => {
+  const { google, request, sync, state } = await fixture();
+  const send = (...operations) => request("/api/v1/construction/sync", { operations });
+  const tier = operation("c-tier", "architect-structure-tier:v1:construction-planning", "2");
+  const memo = operation("c-memo", "architect-steel-notes:v1:item:construction.planning.test", "施工");
+  const regular = operation("s-tier", TIER_KEY, "3");
+  assert.equal((await send(tier, regular)).status, 400);
+  assert.equal((await sync([regular, memo])).status, 400);
+  assert.equal(google.writes.length, 0);
+  assert.equal((await send(tier, memo)).status, 200);
+  assert.equal(google.construction.length, 3);
+  assert.deepEqual((await (await state()).json()).operations, []);
+  assert.equal((await sync([regular])).status, 200);
+  assert.equal(google.steel.length, 2);
+  const read = () => request("/api/v1/construction/state");
+  assert.deepEqual((await (await read()).json()).operations, [tier, memo]);
+  google.env.CONSTRUCTION_SPREADSHEET_ID = google.env.LEARNING_SPREADSHEET_ID;
+  assert.equal((await read()).status, 503);
+  delete google.env.CONSTRUCTION_SPREADSHEET_ID;
+  assert.equal((await send(tier)).status, 503);
+  assert.equal((await state()).status, 200);
+  assert.equal(google.steel.length, 2);
+});

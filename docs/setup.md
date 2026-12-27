@@ -98,6 +98,10 @@ Workersには `catalog` の生成物だけを渡す。GitHub Pagesも最新の�
 
 ### 本番ブックのタブ名
 
+構造は従来の **Architect Study Learning (production)**。施工は **Architect Study Learning - 施工** を制限付きで作り、同じ本番サービスアカウントに編集権限を付ける。各ブックの `学習記録` は [固定の15列](../worker/src/sheet-schema.ts) で開始する。自動集計5タブは最初の同期時に専用IDで作成する。施工のブックIDは `wrangler secret put CONSTRUCTION_SPREADSHEET_ID --env production` に渡す。構造の設定は維持する。IDがないときやブックを取り違えたときに他科目へ代替保存しない。
+
+APIの科目名は構造が既存の `steel`、他科目は科目ID。施工では `/api/v1/construction/state` と `/api/v1/construction/sync` を使用する。同期キュー・同時書き込み制御・集計と解説画像の参照は科目別。各科目の設定名は [科目設定](../principle_catalog/subjects.json) を参照。新科目を含むローカルビルドは `node --experimental-strip-types --test tests/browser-subjects.acceptance.js` で施工計画の2問以上を使い、復習と途中再開を検証できる。
+
 個人の学習記録、章ごとの問題一覧、自動集計の3種類を扱う。
 
 - 「学習記録」は `/api/v1/steel/state` で読み込み、`/api/v1/steel/sync` で追記する。旧名 `SteelJournal` は「学習記録」がない場合だけ使う。新規作成時は「学習記録」にする。

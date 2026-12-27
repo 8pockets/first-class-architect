@@ -9,7 +9,8 @@
     const params = url.searchParams;
     const view = params.get("view");
     const target = { view: "home", hash: url.hash };
-    if (view === "list") {
+    if (view === "due") target.view = "due";
+    else if (view === "list") {
       target.view = view;
       target.scope = params.get("scope") || "";
       target.filters = Object.fromEntries(FILTER_KEYS.map((key) => [key, params.get(key) || ""]));

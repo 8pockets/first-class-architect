@@ -82,12 +82,15 @@ def check_trial(folder, chapter, export):
 def check_priorities(folder, chapter, export):
     from principle_catalog.catalog import _load_yaml
     from priority import summarize
+    from principle_catalog.subjects import SUBJECTS, item_prefix, subject_for
 
     report = load(folder / "priority.json")
-    scores = summarize(_load_yaml(folder / "priority.yaml"), report["through"])["decisions"]
+    survey = _load_yaml(folder / "priority.yaml")
+    require(survey["subject"] == SUBJECTS[subject_for(chapter)]["title"], "優先度の対象科目が不一致です")
+    scores = summarize(survey, report["through"])["decisions"]
     require(report["decisions"] == scores and report.get("yearly"), "最終試作の優先度を年度別検証付きで再集計してください")
     expected = {
-        f"structure.{chapter}.{row['item']}": dict(rank=row["learning_priority"], basis=row["priority_basis"],
+        item_prefix(chapter) + row["item"]: dict(rank=row["learning_priority"], basis=row["priority_basis"],
                                                   direct=row["direct"])
         for row in scores if "item" in row
     }
@@ -125,13 +128,14 @@ class StudyPage(HTMLParser):
 
 def check_pages(reviews, chapter, export, rows, items):
     from principle_catalog.question_sheet import _introduction_order
+    from principle_catalog.subjects import home_path, subject_for
 
     root = reviews.parent.parent
     html = (root / "chapters" / chapter / "index.html").read_text(encoding="utf-8")
     cards = StudyPage(html).cards
     # Compare the rendered question, choices, explanation, sources and figures, excluding the page shell.
     rendered = re.findall(r'<article class="principle-card"\s.*?</article>', html, re.S)
-    home = StudyPage((root / "index.html").read_text(encoding="utf-8")).chapters[chapter]
+    home = StudyPage((root / home_path(subject_for(chapter)) / "index.html").read_text(encoding="utf-8")).chapters[chapter]
     require(len(cards) == len(rendered) == len(home) == len(rows), f"{root} の章画面・TOPの問題数が不一致です")
     ids = {row[0]: export["learning_ids"][key] for key, row in rows.items()}
     for n, (key, card, entry) in enumerate(zip(rows, cards, home, strict=True), 1):

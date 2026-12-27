@@ -3,6 +3,7 @@ import { createSteelStore } from "./steel-store.js";
 
 const $ = (id) => document.getElementById(id);
 const sessions = globalThis.ArchitectStudySession;
+const route = document.body.dataset.subject || "steel";
 const chapter = document.body.dataset.chapter ?? "steel";
 const sessionKey = sessions.sessionKey(chapter);
 const chapterLabels = new Map([...document.querySelectorAll("[data-chapter-link]")]
@@ -105,7 +106,33 @@ function showConflictOptions(conflicts) {
   }
 }
 
+// When a learner switches subjects before the debounce expires, an old
+// tab may never wake up. Drain only this signed-in owner's pending queues.
+const background = new Map();
+function resumePending() {
+  if (!store.signedIn || !auth || !navigator.onLine) return;
+  const { owner } = store;
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    const other = /^architect-(steel|construction|planning|environment|law)-sync:v1:/.exec(key)?.[1];
+    if (!other || other === route || !key.startsWith("architect-" + other + "-sync:v1:" + owner + ":")) continue;
+    if (background.has(other)) {
+      background.get(other).online();
+      continue;
+    }
+    const pending = createSteelStore({ request, route: other, notify({ reason, pending: count }) {
+      if (reason === "auth" || (reason === "sync" && !count)) {
+        background.delete(other);
+        pending.disconnect();
+      }
+    } });
+    pending.connect({ owner, operations: [] }, auth.controller.signal);
+    background.set(other, pending);
+  }
+}
 function disconnect(message) {
+  for (const pending of background.values()) pending.disconnect();
+  background.clear();
   auth?.controller.abort();
   auth = undefined;
   afterLogin = undefined;
@@ -122,7 +149,7 @@ function clearSession() {
 }
 
 const store = createSteelStore({
-  request,
+  request, route,
   notify({ reason, valuesChanged, pending, conflicts, connected }) {
     if (reason === "auth") {
       disconnect("ログインを確認できません。再ログインしてください。");
@@ -195,9 +222,10 @@ async function connect(credential, attempt = 0, startupSignal) {
       return;
     }
     // The startup deadline only applies to this read, never to later syncs.
-    const data = await request("steel/state", { signal: startupSignal ?? signal });
+    const data = await request(route + "/state", { signal: startupSignal ?? signal });
     if (auth !== session) return;
     store.connect(data, session.controller.signal);
+    try { resumePending(); } catch { /* Never block the current book on another queue. */ }
     accountStatus.textContent = "";
     const action = afterLogin;
     afterLogin = undefined;
@@ -230,6 +258,7 @@ retry.addEventListener("click", () => void store.refresh().catch(() => {}));
 $("startup-retry").addEventListener("click", retryStartup);
 window.addEventListener("online", () => {
   store.online();
+  try { resumePending(); } catch { /* Keep any unreadable entries on the device. */ }
   retryStartup();
   if (localStorage.getItem(LOGOUT_PENDING)) void clearSession();
 });

@@ -31,6 +31,31 @@ function renderDailyPlan(plan, { remaining, total }) {
   plan.querySelector("span").textContent = total ? ` / 全${total}問` : "";
 }
 
+function renderDue(byChapter) {
+  const panel = document.getElementById("due-chapters");
+  const list = document.getElementById("due-links");
+  const rows = [];
+  let total = 0;
+  for (const link of links) {
+    const count = byChapter.get(link.dataset.chapterLink)?.dueCount;
+    if (!count) continue;
+    const row = document.createElement("a");
+    row.href = link.href + "?view=due";
+    const label = document.createElement("span");
+    label.textContent = link.querySelector(".chapter-number")?.textContent ?? "";
+    const name = document.createElement("span");
+    name.textContent = link.querySelector("h2").textContent;
+    const amount = document.createElement("strong");
+    amount.textContent = count + "問";
+    row.append(label, name, amount);
+    rows.push(row);
+    total += count;
+  }
+  list.replaceChildren(...rows);
+  document.getElementById("due-total").textContent = total + "問";
+  panel.hidden = !total;
+}
+
 function render() {
   let counts;
   const levels = history.masteryNames.map(() => 0);
@@ -61,6 +86,7 @@ function render() {
       status.textContent = `学習状況を読み込めませんでした。${error.message}`;
     }
   }
+  renderDue(byChapter);
   engine.renderProgress(document.getElementById("overall-progress"), counts);
   engine.renderMastery(document.getElementById("overall-mastery"), counts && levels, (link, level) => {
     link.href = document.getElementById("mastery-list-link").href + "?levels=" + level;

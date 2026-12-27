@@ -21,6 +21,8 @@ export async function googleMock({ failedJwks = false, steel = [[...JOURNAL_HEAD
   const counters = { jwks: 0, token: 0, sheets: 0 };
   const writes = [];
   const reports = new Map();
+  const construction = [[...JOURNAL_HEADERS]];
+  const constructionReports = new Map();
   const reportBatches = [];
   const scopes = new Map();
   const readScope = "https://www.googleapis.com/auth/spreadsheets.readonly";
@@ -41,6 +43,7 @@ export async function googleMock({ failedJwks = false, steel = [[...JOURNAL_HEAD
       type: "service_account", client_email: email, private_key: await exportPKCS8(serviceKey.privateKey),
     }),
     LEARNING_SPREADSHEET_ID: "fixture-learning",
+    CONSTRUCTION_SPREADSHEET_ID: "fixture-construction",
   };
   const unavailableRange = () => new Response("Unknown sheet title", { status: 400 });
 
@@ -71,17 +74,20 @@ export async function googleMock({ failedJwks = false, steel = [[...JOURNAL_HEAD
       scopes.set(`Bearer ${access_token}`, payload.scope);
       return Response.json({ access_token, expires_in: 3600 });
     }
-    const learningUrl = `/v4/spreadsheets/${env.LEARNING_SPREADSHEET_ID}`;
+    const other = url.pathname.startsWith("/v4/spreadsheets/fixture-construction");
+    const learningUrl = "/v4/spreadsheets/" + (other ? "fixture-construction" : "fixture-learning");
+    const journal = other ? construction : steel;
+    const tabs = other ? constructionReports : reports;
     if (request.method === "GET" && url.origin === "https://sheets.googleapis.com"
         && url.pathname === learningUrl) {
       assert.equal(scopes.get(request.headers.get("Authorization")), readScope);
       const fields = url.searchParams.get("fields");
       assert.ok(fields === "sheets(properties(sheetId,title,gridProperties(rowCount,columnCount)))" ||
         fields === "sheets(properties(sheetId,title,gridProperties(rowCount,columnCount)),developerMetadata(metadataKey,metadataId,metadataValue))");
-      const sheets = [...reports.values()].map(({ properties, developerMetadata }) =>
+      const sheets = [...tabs.values()].map(({ properties, developerMetadata }) =>
         ({ properties, ...(fields.includes("developerMetadata") ? { developerMetadata } : {}) }));
       sheets.push({ properties: {
-        sheetId: 1, title: journalTitle, gridProperties: { rowCount: steel.length, columnCount: 26 },
+        sheetId: 1, title: journalTitle, gridProperties: { rowCount: journal.length, columnCount: 26 },
       } });
       return Response.json({ sheets });
     }
@@ -91,7 +97,7 @@ export async function googleMock({ failedJwks = false, steel = [[...JOURNAL_HEAD
       const batch = await request.json();
       const status = reportStatuses.shift() ?? 200;
       if (status !== 200) return new Response("report write failed", { status });
-      const next = structuredClone(reports);
+      const next = structuredClone(tabs);
       for (const entry of batch.requests) {
         if (entry.addSheet) {
           const { properties } = entry.addSheet;
@@ -149,7 +155,7 @@ export async function googleMock({ failedJwks = false, steel = [[...JOURNAL_HEAD
           (tab.widths ??= [])[range.startIndex] = properties.pixelSize;
         } else assert.ok(entry.repeatCell || entry.autoResizeDimensions);
       }
-      for (const [id, tab] of next) reports.set(id, tab);
+      for (const [id, tab] of next) tabs.set(id, tab);
       reportBatches.push(batch.requests.filter(r => r.updateCells).map(r => r.updateCells.range.sheetId));
       return Response.json({ replies: batch.requests.map(() => ({})) });
     }
@@ -178,8 +184,8 @@ export async function googleMock({ failedJwks = false, steel = [[...JOURNAL_HEAD
       const status = journalStatuses.shift() ?? 200;
       if (status !== 200) return new Response("journal unavailable", { status, headers: { "Retry-After": "3" } });
       const [first, last] = range.split("!")[1].split(":").map(Number);
-      assert.ok(first >= 1 && first <= last && last <= steel.length);
-      const values = steel.slice(first - 1, last);
+      assert.ok(first >= 1 && first <= last && last <= journal.length);
+      const values = journal.slice(first - 1, last);
       while (values.length && !values.at(-1).length) values.pop();
       return Response.json({ valueRanges: [{ range, values: values.length ? values : undefined }] });
     }
@@ -198,12 +204,12 @@ export async function googleMock({ failedJwks = false, steel = [[...JOURNAL_HEAD
       const outcome = appendOutcomes.shift();
       if (outcome === "throttled") return new Response("private upstream error", { status: 429, headers: { "Retry-After": "2" } });
       await beforeAppend?.();
-      steel.push(...values);
+      journal.push(...values);
       if (outcome === "timeout") throw new TypeError("mock connection dropped after commit");
       return Response.json({ updates: { updatedRows: values.length } });
     }
     assert.fail(`Unexpected outbound request: ${request.method} ${url.origin}${url.pathname}`);
   }
 
-  return { env, sign, counters, writes, steel, reports, reportBatches, upstream, fetch: (input, init) => upstream(new Request(input, init)) };
+  return { env, construction, constructionReports, sign, counters, writes, steel, reports, reportBatches, upstream, fetch: (input, init) => upstream(new Request(input, init)) };
 }

@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
 import principle_catalog.catalog as catalog_module
+from principle_catalog.subjects import SUBJECTS, home_path, subject_for
 from principle_catalog.chapters import ChapterCatalog, load_chapters
 from principle_catalog.figures import question_figure
 from principle_catalog.lesson_diagrams import render_diagram
@@ -1578,7 +1579,10 @@ def _page(
     status_text = "" if worker else "履歴はこのブラウザに保存します。"
     metrics_label = "学習アカウントの回答状況" if worker else "この端末の回答状況"
     summary = f"{title}を、自作2択問題と解説で学べる原理台帳。"
-    top_url = urljoin(link_base, "./")
+    subject = subject_for(chapter_id)
+    top_url = urljoin(link_base, home_path(subject) or "./")
+    if subject == "construction":
+        placeholder = "例：工程、検査"
     # Leave the abbreviation visible on narrow screens, e.g. RC造.
     heading = re.sub(
         r"^(.+（)([^（）]+)(）)$",
@@ -1622,7 +1626,7 @@ def _page(
   <script defer src="{escape(_versioned_asset_url(link_base, "figure-viewer.js"))}"></script>
   {scripts}
 </head>
-<body class="study-page{' steel-cloud' if worker else ''}" data-chapter="{escape(chapter_id)}">
+<body class="study-page{' steel-cloud' if worker else ''}" data-chapter="{escape(chapter_id)}"{_subject_attr(subject)}>
   <a class="skip-link" href="#catalog">原理一覧へ移動</a>
   <header class="site-header">
     <h1>{heading} <span>原理台帳</span></h1>
@@ -1680,7 +1684,7 @@ def _page(
       <div class="study-actions">
         <button type="button" class="study-primary button button--primary" id="study-start" aria-describedby="study-plan">今日の学習を始める</button>
         <button type="button" class="study-primary button button--primary" id="study-resume" aria-describedby="study-plan" hidden>続きから</button>
-        {_favorite_link(link_base, chapter_id)}
+        {_favorite_link(top_url, chapter_id)}
       </div>
       </div>
       <div class="progress-card card card--default">
@@ -1848,6 +1852,13 @@ def _page(
       <button type="button" id="result-back">一覧へ戻る</button>
     </div>
     <button type="button" id="study-return" class="study-return" hidden>元の問題へ戻る</button>
+    <section id="due-review" class="due-review card card--default" hidden>
+      <div class="list-heading"><h2>今日の復習</h2><strong id="due-remaining" aria-live="polite"></strong></div>
+      <div class="due-actions">
+        <a href="{escape(canonical_url if not worker else urljoin(link_base, 'chapters/' + chapter_id + '/'))}">章の一覧へ</a>
+        <button type="button" class="button button--primary" id="due-next" hidden>次の復習へ</button>
+      </div>
+    </section>
     <div class="catalog-heading" id="catalog-heading" tabindex="-1">
       <div id="filter-summary" hidden>
         <span id="applied-filters"></span>
@@ -1909,16 +1920,33 @@ def _review_items(chapters: list[tuple[str, str, Catalog | ChapterCatalog, tuple
 
 def _chapter_number(catalog: Catalog | ChapterCatalog) -> int | None:
     edition = catalog.question_edition if isinstance(catalog, ChapterCatalog) else catalog.question_editions.current
-    return int(edition.partition("-")[0].removeprefix("K")) if edition else None
+    return int(edition.partition("-")[0][1:]) if edition else None
+
+
+def _subject_attr(subject: str) -> str:
+    return "" if subject == "structure" else f' data-subject="{subject}"'
+
+
+def _subject_tabs(base: str, subject: str, available: list[str]) -> str:
+    if len(available) < 2:
+        return ""
+    links = []
+    for key in available:
+        href = urljoin(base, home_path(key) or "?subject=structure")
+        current = ' aria-current="page"' if key == subject else ""
+        links.append(f'<a href="{escape(href)}" data-subject-link="{key}"{current}>{SUBJECTS[key]["title"]}</a>')
+    return '<nav class="subject-tabs" aria-label="科目">' + "".join(links) + "</nav>"
 
 
 def _chapter_home(
     base_url: str,
     chapters: list[tuple[str, str, Catalog | ChapterCatalog, tuple[Principle, ...]]],
     *,
-    worker: bool,
+    worker: bool, subject: str, available: list[str],
 ) -> str:
     link_base = "/" if worker else base_url
+    home = urljoin(link_base, home_path(subject))
+    label = SUBJECTS[subject]["title"]
     account, sync_controls = _account_controls(worker, home=True)
     status = '<p id="chapter-progress-status" role="status"></p>'
     if worker:
@@ -1977,35 +2005,40 @@ def _chapter_home(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>構造の学習 | 一級建築士</title>{_APP_HEAD if worker else ""}
-  <meta name="description" content="一級建築士の構造をチャプター別の2択問題で学ぶ。">
-  <link rel="canonical" href="{escape(base_url)}">
+  <title>{label}の学習 | 一級建築士</title>{_APP_HEAD if worker else ""}
+  <meta name="description" content="一級建築士の{label}をチャプター別の2択問題で学ぶ。">
+  <link rel="canonical" href="{escape(urljoin(base_url, home_path(subject)))}">
   {_page_styles(link_base)}
   {_LOADING_SCRIPT}
   <script src="{escape(legacy_url)}" defer></script>
   {script}
 </head>
-<body class="study-page chapter-home{' steel-cloud' if worker else ''}">
+<body class="study-page chapter-home{' steel-cloud' if worker else ''}"{_subject_attr(subject)}>
   <a class="skip-link" href="#chapter-list">チャプター一覧へ移動</a>
   <header class="site-header">
-    <h1>{_action_icon("logo")}構造の学習</h1>{account}
+    <h1>{_action_icon("logo")}{label}の学習</h1>{account}
     {_settings_button()}
   </header>
   {_loading_placeholder("home")}
   <main>
+    {_subject_tabs(link_base, subject, available)}
     {status}
     <section id="overall-progress" aria-labelledby="overall-heading" hidden>
       <div class="list-heading">
         <h2 id="overall-heading">全章の進捗</h2>
-        {_favorite_link(link_base)}
+        {_favorite_link(home)}
       </div>
       <div class="card card--default">
         <div class="progress-pair">{_PROGRESS_ROWS}</div>
-        {_mastery_panel("overall-mastery", urljoin(link_base, "mastery/"))}
+        {_mastery_panel("overall-mastery", urljoin(home, "mastery/"))}
       </div>
     </section>
+    <section id="due-chapters" class="due-review card card--default" aria-labelledby="due-heading" hidden>
+      <div class="list-heading"><h2 id="due-heading">今日の復習</h2><strong id="due-total"></strong></div>
+      <div id="due-links"></div>
+    </section>
     <h2 class="chapter-heading">チャプター</h2>
-    <ul class="chapter-list" id="chapter-list" aria-label="構造のチャプター">
+    <ul class="chapter-list" id="chapter-list" aria-label="{label}のチャプター">
       {"".join(cards)}
     </ul>
     {sync_controls}
@@ -2021,8 +2054,9 @@ def _collection_page(
     chapters: list[tuple[str, str, Catalog | ChapterCatalog, tuple[Principle, ...]]],
     *,
     worker: bool,
-    mastery: bool = False,
+    subject: str, mastery: bool = False,
 ) -> str:
+    home = urljoin("/" if worker else base_url, home_path(subject))
     # Only publish the question index here. The browser reuses the rendered
     # chapter cards for the signed-in user's selection.
     base = "/" if worker else base_url
@@ -2079,16 +2113,16 @@ def _collection_page(
   <script defer src="{escape(_versioned_asset_url(base, "figure-viewer.js"))}"></script>
   {scripts}
 </head>
-<body class="study-page favorites-page{' steel-cloud' if worker else ''}">
+<body class="study-page favorites-page{' steel-cloud' if worker else ''}"{_subject_attr(subject)}>
   <header class="site-header">
     <h1>{heading}<span id="favorite-count"></span></h1>
-    {_header_home_link(base)}
+    {_header_home_link(home)}
     {account}
     {_settings_button()}
   </header>
   {_loading_placeholder("favorites")}
   <main>
-    <div id="favorite-chapters" role="group" aria-label="チャプター" hidden>
+    <div id="favorite-chapters" data-chapter-base="{escape(urljoin(base, 'chapters/'))}" role="group" aria-label="チャプター" hidden>
       <button type="button" data-favorite-chapter="" aria-pressed="true">すべて <span></span></button>
       {"".join(tabs)}
     </div>
@@ -2105,7 +2139,7 @@ def _collection_page(
       <div class="round-icon">{_action_icon("chart" if mastery else "star")}</div>
       <h2 id="empty-favorites-title">{"該当する問題はありません。" if mastery else "お気に入りはまだありません。"}</h2>
       <p>{"習熟度や絞り込み条件を変更してください。" if mastery else "問題の☆を押すと、ここに追加されます。"}</p>
-      <a href="{escape(base)}">チャプターを選ぶ</a>
+      <a href="{escape(home)}">チャプターを選ぶ</a>
     </section>
     <noscript>{heading}の表示にはJavaScriptが必要です。</noscript>
   </main>
@@ -2161,14 +2195,22 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
             chapter_pages[f"chapters/{chapter.id}/index.html"] = _page(base_url, chapter, worker=worker)
         # Sort only the UI. Keep the review manifest stable and unnumbered chapters in order/id order.
         navigation = sorted(index_chapters, key=lambda row: _chapter_number(row[2]) or float("inf"))
-        chapter_pages["favorites/index.html"] = _collection_page(base_url, navigation, worker=worker)
-        chapter_pages["mastery/index.html"] = _collection_page(base_url, navigation, worker=worker, mastery=True)
+        available = [key for key in SUBJECTS if any(subject_for(row[0]) == key for row in navigation)]
+        for subject in available:
+            rows = [row for row in navigation if subject_for(row[0]) == subject]
+            folder = home_path(subject)
+            chapter_pages[folder + "index.html"] = _chapter_home(
+                base_url, rows, worker=worker, subject=subject, available=available,
+            )
+            for name in ("favorites", "mastery"):
+                chapter_pages[f"{folder}{name}/index.html"] = _collection_page(
+                    base_url, rows, worker=worker, subject=subject, mastery=name == "mastery",
+                )
         for name, html in chapter_pages.items():
             page_path = temp / name
-            page_path.parent.mkdir(parents=True)
+            page_path.parent.mkdir(parents=True, exist_ok=True)
             page_path.write_text(html, encoding="utf-8")
-        root_page = _chapter_home(base_url, navigation, worker=worker)
-        (temp / "index.html").write_text(root_page, encoding="utf-8")
+        root_page = chapter_pages["index.html"]
         (temp / "404.html").write_text(root_page, encoding="utf-8")
         (research / "index.html").write_text(
             _research_page(

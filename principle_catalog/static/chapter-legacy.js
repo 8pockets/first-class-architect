@@ -20,4 +20,22 @@
   }
   window.addEventListener("hashchange", redirectLegacyLink);
   redirectLegacyLink();
+
+  // Only a bare start URL restores the last subject. Never redirect a deep link.
+  const tabs = [...document.querySelectorAll("[data-subject-link]")];
+  if (!tabs.length) return;
+  const current = document.body.dataset.subject || "structure";
+  const key = "architect-last-subject:v1";
+  try {
+    const url = new URL(location.href);
+    if (current === "structure" && !url.search && !url.hash) {
+      const saved = localStorage.getItem(key);
+      const match = tabs.find(tab => tab.dataset.subjectLink === saved);
+      if (match && saved !== current) {
+        location.replace(match.href);
+        return;
+      }
+    }
+    localStorage.setItem(key, current);
+  } catch { /* A disabled storage area still allows explicit navigation. */ }
 })();
