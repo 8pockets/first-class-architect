@@ -25,6 +25,7 @@ def test_ten_year_audit_distinguishes_screening_and_semantic_verification(catalo
     assert audit.open_objectives == 0
 
 
+@pytest.mark.fixed_catalog
 @pytest.mark.parametrize('edit,message', [
     (lambda d: d['questions'].pop(), 'all 300'),
     (lambda d: d['questions'][0].update(all_choices_text_screened=[1,2,3]), 'every choice'),
@@ -36,6 +37,7 @@ def test_incomplete_or_inconsistent_screening_is_rejected(tmp_path, edit, messag
         load_exam_coverage(catalog, altered_audit(tmp_path,edit))
 
 
+@pytest.mark.fixed_catalog
 def test_a_keyword_link_alone_cannot_be_declared_verified(tmp_path, catalog):
     def edit(data):
         claim = next(q['claims'][0] for q in data['questions'] if q.get('claims'))
@@ -46,6 +48,7 @@ def test_a_keyword_link_alone_cannot_be_declared_verified(tmp_path, catalog):
         load_exam_coverage(catalog, altered_audit(tmp_path, edit))
 
 
+@pytest.mark.fixed_catalog
 def test_hysteresis_claim_requires_an_actual_figure_question(tmp_path, catalog):
     plain = next(item.code for item in catalog.principles if not item.question.figure)
     def edit(data):
@@ -67,6 +70,7 @@ def test_original_figures_are_versioned_accessible_and_allowlisted():
         question_figure('<svg onload="alert(1)">')
 
 
+@pytest.mark.fixed_catalog
 def test_changed_teaching_content_requires_semantic_re_review(catalog):
     data = yaml.safe_load(EXAM_COVERAGE_PATH.read_text())
     code = next(iter(data['verified_card_revisions']))

@@ -7,14 +7,19 @@ import pytest
 import yaml
 
 from principle_catalog import site
+from principle_catalog.catalog import display_principles
 from principle_catalog.research import google_search_url
 
 
-def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
+def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, catalog, extra_chapters):
+    chapters = {"steel": display_principles(catalog, published_only=True)}
+    chapters.update({chapter.id: chapter.principles for chapter in extra_chapters})
+    chapter_pages = [f"chapters/{chapter_id}/index.html" for chapter_id in chapters]
+    total = sum(len(items) for items in chapters.values())
     pages = tmp_path / "pages"
     worker = tmp_path / "worker"
     site.build_site(pages, "https://example.invalid/first-class-architect/")
-    assert site.build_site(worker, "https://worker.example.invalid/", worker=True) == (491, 491)
+    assert site.build_site(worker, "https://worker.example.invalid/", worker=True) == (total, total)
 
     top = (worker / "index.html").read_text()
     html = (worker / "chapters/steel/index.html").read_text()
@@ -24,7 +29,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     assert '<meta property="og:image" content="https://worker.example.invalid/assets/og.png">' in html
     assert 'id="steel-login"' in top
     assert 'id="steel-login"' in html
-    for path in ("index.html", "chapters/steel/index.html", "chapters/rc/index.html"):
+    for path in ("index.html", *chapter_pages):
         for build, home in ((worker, "/"), (pages, "https://example.invalid/first-class-architect/")):
             content = (build / path).read_text()
             assert "使い方・履歴の管理" not in content
@@ -53,10 +58,9 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     assert 'href="/#structure.steel.fire-strength-fireproofing"' in (worker / "research/index.html").read_text()
 
     pattern = r'data-study-id="([^"]+)"\s+data-question-revision="([^"]+)"'
-    assert re.findall(pattern, html) == re.findall(pattern, (pages / "chapters/steel/index.html").read_text())
     assert {file.relative_to(worker).as_posix() for file in worker.rglob("*") if file.is_file()} == {
         "index.html", "404.html", "research/index.html", ".assetsignore",
-        "chapters/steel/index.html", "chapters/rc/index.html",
+        *chapter_pages,
         "favorites/index.html", "mastery/index.html", "assets/favorites.js", "assets/favorite-page.js",
         "assets/chapter-legacy.js", "assets/chapter-home.js", "assets/review-items.json",
         ".principle-catalog-output", "assets/answer-history.js", "assets/catalog.js",
@@ -70,10 +74,17 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
         "assets/steel-app.js", "assets/steel-journal.js", "assets/steel-store.js",
     }
     manifest = json.loads((worker / "assets/review-items.json").read_text())
-    rc_html = (worker / "chapters/rc/index.html").read_text()
     home_items = json.loads(re.search(r'id="chapter-items">(.+?)</script>', top).group(1))
+    assert home_items.keys() == chapters.keys()
     anchors = {}
-    for chapter_id, chapter_html in (("rc", rc_html), ("steel", html)):
+    revisions = set()
+    for chapter_id, items in chapters.items():
+        path = f"chapters/{chapter_id}/index.html"
+        chapter_html = (worker / path).read_text()
+        pairs = re.findall(pattern, chapter_html)
+        assert pairs == re.findall(pattern, (pages / path).read_text())
+        assert [key for key, _ in pairs] == [item.id for item in items]
+        revisions.update(pairs)
         anchors[chapter_id] = set(re.findall(r'\sid="([^"]+)"', chapter_html))
         cards = re.findall(
             pattern + r'[^>]*data-section="([^"]+)"[^>]*data-introduction-order="(\d+)"'
@@ -87,11 +98,17 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
         ] == cards
         assert 'id="study-progress"' in chapter_html
     assert 'id="overall-progress"' in top
-    assert len(manifest) == len({q["questionId"] for q in manifest}) == 491
+    assert len(manifest) == len({q["questionId"] for q in manifest}) == total
+    assert {(q["itemId"], q["revision"]) for q in manifest} == revisions
+    series = {chapter.id: chapter.question_series for chapter in extra_chapters}
     for q in manifest:
-        assert q["questionId"] == (q["itemId"] if q["chapter"] == "steel"
-                                   else "RC-K7-" + q["anchor"].split(".")[-1].upper())
-    assert all(item["prompt"] for item in manifest)
+        chapter_id = q["chapter"]
+        expected = q["itemId"]
+        if chapter_id != "steel":
+            expected = f'{chapter_id.upper()}-{series[chapter_id]}-{q["anchor"].split(".")[-1].upper()}'
+        assert q["questionId"] == expected
+        assert q["prompt"] and q["sectionTitle"]
+        assert q["anchor"] in anchors[chapter_id]
     for build, home in ((worker, "/"), (pages, "https://example.invalid/first-class-architect/")):
         for path in build.rglob("*.html"):
             page = path.read_text()
@@ -107,17 +124,12 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
         assert 'id="toggle-visible-answers"' in favorites
         assert 'class="principle-card"' not in favorites
         assert ('id="steel-login"' in favorites) == (build == worker)
-    assert sum(item["chapter"] == "rc" for item in manifest) == 180
-    assert {(x["itemId"], x["revision"]) for x in manifest} == set(re.findall(pattern, html + rc_html))
-    for item in manifest:
-        assert item["sectionTitle"]
-        assert item["anchor"] in anchors[item["chapter"]]
     assert (worker / ".assetsignore").read_text() == "/.principle-catalog-output\n"
     assert not (pages / "learning").exists()
     assert not (pages / "assets/adaptive-learning.js").exists()
     assert not (pages / "history-transfer").exists()
     assert not (pages / "manifest.webmanifest").exists()
-    for path in ("index.html", "chapters/steel/index.html", "chapters/rc/index.html"):
+    for path in ("index.html", *chapter_pages):
         assert 'rel="manifest"' not in (pages / path).read_text()
         page = (worker / path).read_text()
         assert 'id="study-module" href="/assets/steel-app.js?v=' in page
@@ -127,6 +139,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
         assert 'name="apple-mobile-web-app-title" content="一級建築士"' in page
 
 
+@pytest.mark.fixed_catalog
 def test_installable_study_app_opens_at_chapter_home(tmp_path):
     site.build_site(tmp_path / "app", "https://worker.example.invalid/", worker=True)
     root = tmp_path / "app"
@@ -144,6 +157,7 @@ def test_installable_study_app_opens_at_chapter_home(tmp_path):
         assert struct.unpack(">II", png[16:24]) == (size, size)
 
 
+@pytest.mark.fixed_catalog
 def test_pages_can_opt_into_transfer_without_changing_the_catalog(tmp_path):
     old = tmp_path / "old"
     preview = tmp_path / "preview"
@@ -156,6 +170,7 @@ def test_pages_can_opt_into_transfer_without_changing_the_catalog(tmp_path):
     assert 'class="appearance-button"' in (preview / "history-transfer/index.html").read_text()
 
 
+@pytest.mark.fixed_catalog
 def test_worker_build_rejects_provisional_research_before_replacing_assets(tmp_path, monkeypatch):
     output = tmp_path / "worker"
     monkeypatch.setattr(site, "_research_sections", lambda *args: ("", "draft", (object(),)))
@@ -166,6 +181,7 @@ def test_worker_build_rejects_provisional_research_before_replacing_assets(tmp_p
     assert not output.exists()
 
 
+@pytest.mark.fixed_catalog
 def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkeypatch):
     directory = tmp_path / "data"
     directory.mkdir()

@@ -48,6 +48,7 @@ def small_chapter(rc_sample):
     return deepcopy(rc_sample)
 
 
+@pytest.mark.fixed_catalog
 @pytest.mark.parametrize("field, reference", [
     ("prompt", "教 材の規定"),
     ("A", "上記の表"),
@@ -114,6 +115,7 @@ def test_steel_sheet_preserves_number_key_and_public_link(catalog):
         )
 
 
+@pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_rc_sheet_exports_typed_explanation_and_source(catalog):
     first = "RC-K7-BEAM-FLEXURE-SHEAR"
     rule = "RC-K7-BEAM-BAR-STRENGTH-ANCHORAGE-LENGTH"
@@ -134,6 +136,7 @@ def test_rc_sheet_exports_typed_explanation_and_source(catalog):
         question_sheet_rows(catalog, "steel", BASE_URL, (rule,))
 
 
+@pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_rc_floor_slabs_keep_their_numbers_and_learning_links(catalog):
     rows = question_sheet_rows(catalog, "rc", BASE_URL)
     slabs = [row for row in rows if row[2] == "床スラブ"]
@@ -154,6 +157,7 @@ def test_rc_floor_slabs_keep_their_numbers_and_learning_links(catalog):
         assert row[12] == f"RC-K7-{slug.upper()}"
 
 
+@pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_rc_published_numbers_sources_and_learning_keys(catalog):
     rows = question_sheet_rows(catalog, "rc", BASE_URL)
     assert sorted(row[0] for row in rows) == [f"K7-R1 Q{n:03d}" for n in range(1, 181)]
@@ -186,6 +190,7 @@ def test_export_question_sheet_cli(catalog, monkeypatch, capsys):
 
 
 @pytest.mark.parametrize("chapter", ["steel", "rc"])
+@pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, extra_chapters):
     sheet = export_question_sheet(catalog, chapter, BASE_URL)
     items = (display_principles(catalog, published_only=True) if chapter == "steel" else
@@ -202,6 +207,7 @@ def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, e
     ("steel", {"S": 36, "A": 74, "B": 135, "C": 66}, 116),
     ("rc", {"S": 6, "A": 63, "B": 82, "C": 29}, 38),
 ])
+@pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_priorities_are_keyed_by_sheet_id(catalog, chapter, counts, provisional):
     export = export_question_sheet(catalog, chapter, BASE_URL)
     cells = export["priorities"]
@@ -211,6 +217,7 @@ def test_priorities_are_keyed_by_sheet_id(catalog, chapter, counts, provisional)
 
 
 @pytest.mark.parametrize("chapter,links", [("rc", 77), ("steel", 112)])
+@pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_every_prerequisite_and_available_lower_layer_is_introduced_first(catalog, chapter, links):
     sheet = export_question_sheet(catalog, chapter, BASE_URL)
     rows = sheet["rows"]
@@ -239,6 +246,7 @@ def test_every_prerequisite_and_available_lower_layer_is_introduced_first(catalo
         assert order[key] > 2
 
 
+@pytest.mark.fixed_catalog
 @pytest.mark.parametrize("bad,reason", [
     (["missing"], "unknown prerequisite"),
     (["beam-flexure-shear"], "prerequisite cycle"),
@@ -253,6 +261,7 @@ def test_chapter_rejects_impossible_prerequisites(catalog, tmp_path, bad, reason
         load_chapters(catalog.taxonomy.display_schema, tmp_path)
 
 
+@pytest.mark.fixed_catalog
 @pytest.mark.parametrize("problem", ["missing", "unknown", "duplicate", "rank", "basis"])
 def test_priority_must_cover_exactly_the_registered_questions(catalog, tmp_path, monkeypatch, problem):
     item = display_principles(catalog, published_only=True)[0]
@@ -270,6 +279,7 @@ def test_priority_must_cover_exactly_the_registered_questions(catalog, tmp_path,
         learning_priority.load_priorities("steel", (item,))
 
 
+@pytest.mark.fixed_catalog
 def test_new_chapter_number_is_independent_of_its_display_order(catalog, tmp_path, monkeypatch, rc_source):
     original_rows = question_sheet_rows(catalog, "rc", BASE_URL)
     chapter = deepcopy(rc_source)
@@ -292,6 +302,7 @@ def test_new_chapter_number_is_independent_of_its_display_order(catalog, tmp_pat
         assert current[1:] == prior[1:]
 
 
+@pytest.mark.fixed_catalog
 def test_numbered_chapter_rejects_duplicate_question_numbers(catalog, tmp_path, small_chapter):
     cards = small_chapter["sections"][0]["principles"]
     cards[1]["number"] = cards[0]["number"]
@@ -317,6 +328,7 @@ def assert_blank_lesson_checks(out, numbers):
         assert cells[2:] == [[number] + [""] * (len(header) - 1) for number in numbers]
 
 
+@pytest.mark.fixed_catalog
 def test_blind_review_selects_existing_questions_without_answers_or_hints(tmp_path, catalog):
     script = Path(".agents/skills/architect-questions/scripts/review.py")
     out = tmp_path / "blind"
@@ -343,6 +355,7 @@ def test_blind_review_selects_existing_questions_without_answers_or_hints(tmp_pa
     assert not (out / "priority.yaml").exists()
 
 
+@pytest.mark.fixed_catalog
 def test_unassessed_draft_can_be_reviewed_before_publication(tmp_path, rc_source):
     root = Path.cwd()
     script = root / ".agents/skills/architect-questions/scripts/review.py"

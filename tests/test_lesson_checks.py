@@ -11,6 +11,9 @@ from principle_catalog import catalog, chapters
 from principle_catalog.question_sheet import export_question_sheet
 
 
+pytestmark = pytest.mark.fixed_catalog
+
+
 @pytest.fixture(scope="module")
 def books(catalog_source, extra_chapters):
     steel = catalog_source

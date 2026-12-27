@@ -124,6 +124,7 @@ def test_manifest_preserves_the_archived_r1_print_registry(catalog) -> None:
     )
 
 
+@pytest.mark.fixed_catalog
 def test_print_number_swap_without_registry_reaudit_is_rejected(
     tmp_path: Path,
 ) -> None:
@@ -142,6 +143,7 @@ def test_print_number_swap_without_registry_reaudit_is_rejected(
         load_catalog(manifest_path)
 
 
+@pytest.mark.fixed_catalog
 def test_print_number_swap_is_rejected_even_after_snapshot_is_recomputed(
     tmp_path: Path,
 ) -> None:
@@ -168,6 +170,7 @@ def test_print_number_swap_is_rejected_even_after_snapshot_is_recomputed(
         validate_print_registry_history(previous_manifest, manifest_path)
 
 
+@pytest.mark.fixed_catalog
 def test_new_print_number_cannot_be_reserved_for_an_unpublished_item(
     tmp_path: Path,
 ) -> None:
@@ -784,6 +787,7 @@ def test_public_projection_uses_explicit_status_mapping(
     assert _coarse_status({"status": status}) == expected
 
 
+@pytest.mark.fixed_catalog
 def test_build_refuses_to_replace_unmarked_directory(tmp_path: Path) -> None:
     output = tmp_path / "site"
     output.mkdir()
@@ -803,6 +807,7 @@ def test_manifest_lists_only_local_yaml_section_files() -> None:
     assert all(".." not in Path(section).parts for section in sections)
 
 
+@pytest.mark.fixed_catalog
 def test_yaml_duplicate_keys_are_rejected(tmp_path: Path) -> None:
     path = tmp_path / "public-progress.yaml"
     path.write_text(
@@ -814,6 +819,7 @@ def test_yaml_duplicate_keys_are_rejected(tmp_path: Path) -> None:
         load_public_progress(path)
 
 
+@pytest.mark.fixed_catalog
 def test_catalog_inventory_deletion_is_rejected(tmp_path: Path) -> None:
     root = _copy_catalog(tmp_path)
     section = root / "01-overview.yaml"
@@ -828,6 +834,7 @@ def test_catalog_inventory_deletion_is_rejected(tmp_path: Path) -> None:
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_question_choice_swap_without_independent_reaudit_is_rejected(
     tmp_path: Path,
 ) -> None:
@@ -850,6 +857,7 @@ def test_question_choice_swap_without_independent_reaudit_is_rejected(
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_physical_yaml_reordering_does_not_change_the_issued_display_order(
     tmp_path: Path,
 ) -> None:
@@ -878,6 +886,7 @@ def test_physical_yaml_reordering_does_not_change_the_issued_display_order(
     ]
 
 
+@pytest.mark.fixed_catalog
 def test_source_checked_entry_without_a_question_is_rejected(tmp_path: Path) -> None:
     root = _copy_catalog(tmp_path)
     section = root / "01-overview.yaml"
@@ -887,6 +896,7 @@ def test_source_checked_entry_without_a_question_is_rejected(tmp_path: Path) -> 
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_unpublished_entry_with_a_question_is_rejected(tmp_path: Path) -> None:
     root = _copy_catalog(tmp_path)
     section = root / "01-overview.yaml"
@@ -907,6 +917,7 @@ def test_unpublished_entry_with_a_question_is_rejected(tmp_path: Path) -> None:
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 @pytest.mark.parametrize(
     ("question", "error"),
     [
@@ -1030,6 +1041,7 @@ def test_invalid_binary_question_is_rejected(
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_unknown_public_progress_id_fails_the_build(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -1046,6 +1058,7 @@ def test_unknown_public_progress_id_fails_the_build(
         )
 
 
+@pytest.mark.fixed_catalog
 def test_study_sync_appends_checked_items_without_changing_existing_state(
     tmp_path: Path,
     catalog,
@@ -1113,6 +1126,7 @@ def test_study_sync_appends_checked_items_without_changing_existing_state(
     assert sync_study_items(path) == ()
 
 
+@pytest.mark.fixed_catalog
 def test_public_progress_ignores_items_from_other_catalogs(tmp_path: Path) -> None:
     state = {
         "items": [
@@ -1128,6 +1142,7 @@ def test_public_progress_ignores_items_from_other_catalogs(tmp_path: Path) -> No
     assert public_progress_from_local(path) == {}
 
 
+@pytest.mark.fixed_catalog
 def test_public_progress_rejects_duplicate_local_ids(tmp_path: Path, catalog) -> None:
     item = next(
         item for item in catalog.principles if item.editorial_status == "source_checked"
@@ -1162,6 +1177,7 @@ def test_study_brief_always_shows_answer_and_three_points(catalog) -> None:
         assert all(part in brief for part in facet.values)
 
 
+@pytest.mark.fixed_catalog
 def test_study_brief_keeps_an_empty_typed_third_facet_visible(monkeypatch, catalog) -> None:
     # Current steel rules all have a lesson. Older chapters can still omit qualifiers.
     item = next(candidate for candidate in catalog.principles if candidate.type == "rule")
@@ -1177,6 +1193,7 @@ def test_study_brief_keeps_an_empty_typed_third_facet_visible(monkeypatch, catal
     assert f"## {tertiary.label}\n\n—" in brief
 
 
+@pytest.mark.fixed_catalog
 def test_study_brief_reveal_is_a_backward_compatible_noop(catalog) -> None:
     item = next(
         item for item in catalog.principles if item.editorial_status == "source_checked" and item.type == "principle"
@@ -1199,6 +1216,7 @@ def test_study_brief_reveal_is_a_backward_compatible_noop(catalog) -> None:
     assert all(line in brief for line in item.reason.splitlines())
 
 
+@pytest.mark.fixed_catalog
 def test_study_brief_cli_reveal_flag_keeps_the_same_visible_content(catalog) -> None:
     item = next(
         item for item in catalog.principles if item.editorial_status == "source_checked" and item.type == "principle"
@@ -1230,6 +1248,7 @@ def test_study_brief_cli_reveal_flag_keeps_the_same_visible_content(catalog) -> 
     assert "## 答えの決め手" in revealed
 
 
+@pytest.mark.fixed_catalog
 def test_study_brief_rejects_items_without_a_source_checked_question(
     monkeypatch: pytest.MonkeyPatch,
     catalog,

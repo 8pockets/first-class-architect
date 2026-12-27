@@ -10,6 +10,8 @@ from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
+import pytest
+
 import principle_catalog.site as site_module
 from principle_catalog.catalog import (
     display_facets,
@@ -368,6 +370,7 @@ def test_every_central_identity_route_lands_on_a_card_or_explicit_notice(
         assert escape(split_target.principle) not in html
 
 
+@pytest.mark.fixed_catalog
 def test_issued_active_card_that_becomes_private_keeps_only_generic_routes(
     tmp_path: Path,
     monkeypatch,
@@ -481,6 +484,7 @@ def test_issued_active_card_that_becomes_private_keeps_only_generic_routes(
     assert escape(item.principle) not in html
 
 
+@pytest.mark.fixed_catalog
 def test_never_published_card_does_not_gain_public_routes_when_retired(
     tmp_path: Path,
     monkeypatch,
@@ -554,6 +558,7 @@ def test_never_published_card_does_not_gain_public_routes_when_retired(
     assert escape(item.principle) not in html
 
 
+@pytest.mark.fixed_catalog
 def test_explicit_alias_of_an_issued_retired_identity_keeps_a_public_route(
     tmp_path: Path,
     monkeypatch,
@@ -595,6 +600,7 @@ def test_explicit_alias_of_an_issued_retired_identity_keeps_a_public_route(
     )[1].split("</section>", maxsplit=1)[0]
 
 
+@pytest.mark.fixed_catalog
 def test_historical_split_stays_an_index_after_its_leaves_converge(
     tmp_path: Path,
     monkeypatch,
@@ -830,6 +836,7 @@ def test_pdf_provenance_is_visible_searchable_and_filterable(steel_cards, steel_
         assert f'<option value="{kind}">' in html
 
 
+@pytest.mark.fixed_catalog
 def test_authoritative_source_is_visible_searchable_and_filterable(
     tmp_path: Path,
     monkeypatch,

@@ -146,6 +146,7 @@ def test_archived_question_edition_can_reference_a_retired_key(catalog) -> None:
     assert set(archived.assignments) & set(catalog.migration.retired)
 
 
+@pytest.mark.fixed_catalog
 def test_question_edition_history_rejects_rewriting_a_past_assignment(
     tmp_path: Path,
 ) -> None:
@@ -167,6 +168,7 @@ def test_question_edition_history_rejects_rewriting_a_past_assignment(
         validate_question_edition_history(previous, current)
 
 
+@pytest.mark.fixed_catalog
 def test_taxonomy_change_requires_its_own_audit_hash(tmp_path: Path) -> None:
     root = tmp_path / "steel"
     shutil.copytree(CATALOG_ROOT, root)
@@ -182,6 +184,7 @@ def test_taxonomy_change_requires_its_own_audit_hash(tmp_path: Path) -> None:
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_question_order_has_its_own_audit_hash(
     tmp_path: Path,
 ) -> None:
@@ -199,6 +202,7 @@ def test_question_order_has_its_own_audit_hash(
         load_catalog(manifest_path)
 
 
+@pytest.mark.fixed_catalog
 def test_prerequisite_change_requires_only_its_audit_hash(tmp_path: Path) -> None:
     root = tmp_path / "steel"
     shutil.copytree(CATALOG_ROOT, root)
@@ -230,6 +234,7 @@ def test_prerequisite_change_requires_only_its_audit_hash(tmp_path: Path) -> Non
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_physical_collection_reordering_does_not_change_semantic_audits(
     tmp_path: Path,
     catalog,
@@ -336,6 +341,7 @@ def test_unpublished_untyped_item_keeps_generic_labels(catalog) -> None:
     assert facets.secondary.values == (item.reason,)
 
 
+@pytest.mark.fixed_catalog
 def test_published_typed_display_content_is_required_and_exact(tmp_path: Path) -> None:
     root = tmp_path / "steel"
     shutil.copytree(CATALOG_ROOT, root)
@@ -370,6 +376,7 @@ def test_published_typed_display_content_is_required_and_exact(tmp_path: Path) -
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_typed_display_content_change_requires_content_reaudit(tmp_path: Path) -> None:
     root = tmp_path / "steel"
     shutil.copytree(CATALOG_ROOT, root)
@@ -388,6 +395,7 @@ def test_typed_display_content_change_requires_content_reaudit(tmp_path: Path) -
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_optional_authoritative_source_and_review_fields_are_loaded(
     tmp_path: Path,
     catalog,

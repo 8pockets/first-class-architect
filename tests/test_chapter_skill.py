@@ -16,6 +16,9 @@ import yaml
 from principle_catalog.catalog import _load_yaml
 
 
+pytestmark = pytest.mark.fixed_catalog
+
+
 SCRIPTS = Path(__file__).resolve().parents[1] / ".agents/skills/architect-questions/scripts"
 BASE = "https://example.invalid/"
 resolve_pdf = runpy.run_path(str(SCRIPTS / "index_material.py"))["resolve_pdf"]

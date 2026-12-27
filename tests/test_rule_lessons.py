@@ -134,6 +134,7 @@ def test_uniform_bracing_example_crosses_a_threshold_but_the_counterexample_does
     assert f"両方とも{ceil((205 - 170) / 20)}箇所" in lesson.more
 
 
+@pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_rc_cards_and_sheet_keep_each_lesson_and_only_the_approved_revision(steel, extra_chapters):
     from collections import Counter
 

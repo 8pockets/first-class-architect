@@ -28,6 +28,12 @@ def extra_chapters(catalog_source):
     return load_chapters(catalog_source.taxonomy.display_schema)
 
 
+@pytest.fixture
+def loaded_sheet_chapters(monkeypatch, extra_chapters):
+    # The CLI integration and tests with modified input still use the real loader.
+    monkeypatch.setattr("principle_catalog.question_sheet.load_chapters", lambda schema: extra_chapters)
+
+
 @pytest.fixture(scope="session")
 def public_build(tmp_path_factory):
     output = tmp_path_factory.mktemp("pages") / "site"

@@ -423,6 +423,7 @@ def test_research_queries_preserve_the_initial_fire_special_pilot_snapshot(catal
     assert not any(code in query for query in all_queries for code in source_codes)
 
 
+@pytest.mark.fixed_catalog
 def test_research_query_loader_rejects_unknown_keys_and_unsafe_queries(
     tmp_path: Path,
     catalog,
@@ -471,6 +472,7 @@ def test_research_query_loader_rejects_unknown_keys_and_unsafe_queries(
         load_research_queries(catalog, reassigned)
 
 
+@pytest.mark.fixed_catalog
 def test_research_query_history_keeps_old_terms_and_uses_the_latest_revision(
     tmp_path: Path,
     catalog,
@@ -503,6 +505,7 @@ def test_research_query_history_keeps_old_terms_and_uses_the_latest_revision(
     assert record.explanation == "revised fire explanation"
 
 
+@pytest.mark.fixed_catalog
 def test_research_release_snapshots_reject_rewrites_and_unreleased_history(
     tmp_path: Path,
     catalog,
@@ -535,6 +538,7 @@ def test_research_release_snapshots_reject_rewrites_and_unreleased_history(
         load_research_queries(catalog, history)
 
 
+@pytest.mark.fixed_catalog
 def test_research_release_watermarks_reject_drops_decreases_and_route_removal(
     tmp_path: Path,
     catalog,
@@ -607,6 +611,7 @@ def test_research_release_watermarks_reject_drops_decreases_and_route_removal(
         load_research_queries(fixture_catalog, unpublished_route)
 
 
+@pytest.mark.fixed_catalog
 def test_research_registry_supports_a_route_only_release(tmp_path: Path, catalog) -> None:
     key = PILOT_KEYS[0]
     code = catalog.identities.active[key].code
@@ -795,6 +800,7 @@ def test_research_page_renders_candidate_questions_with_closed_type_specific_ans
     assert not any(marker in research for marker in forbidden_formal_contracts)
 
 
+@pytest.mark.fixed_catalog
 def test_build_loads_research_registries_and_copies_the_interaction_asset(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -926,6 +932,7 @@ def test_research_page_shows_exact_provisional_content_and_keeps_root_confirmed_
     public_site,
     steel_html,
     catalog,
+    extra_chapters,
 ) -> None:
     root = steel_html
     research = (public_site / "research/index.html").read_text(encoding="utf-8")
@@ -950,7 +957,8 @@ def test_research_page_shows_exact_provisional_content_and_keeps_root_confirmed_
     assert {
         page.relative_to(public_site).as_posix() for page in public_site.rglob("*.html")
     } == {
-        "index.html", "404.html", "research/index.html", "chapters/steel/index.html", "chapters/rc/index.html",
+        "index.html", "404.html", "research/index.html", "chapters/steel/index.html",
+        *(f"chapters/{chapter.id}/index.html" for chapter in extra_chapters),
         "favorites/index.html", "mastery/index.html",
     }
     assert root.count('class="principle-card"') == len(display_principles(catalog, published_only=True))
@@ -1128,6 +1136,7 @@ def test_research_page_content_is_excluded_from_print(public_site) -> None:
     assert "display: none !important" in hidden.group(1)
 
 
+@pytest.mark.fixed_catalog
 def test_confirmed_card_with_queries_adds_one_explanation_button_inside_answer(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
