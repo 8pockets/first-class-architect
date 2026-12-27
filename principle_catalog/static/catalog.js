@@ -661,35 +661,68 @@
         const key = `architect-steel-notes:v1:item:${slot.dataset.understandingNote}`;
         const revision = slot.closest(".principle-card")?.dataset.questionRevision;
         const editor = noteTemplate.content.firstElementChild.cloneNode(true);
+        const edit = editor.querySelector(".note-edit");
+        const text = editor.querySelector(".note-text");
         const field = editor.querySelector("textarea");
+        field.id = "note-" + slot.dataset.understandingNote;
+        edit.setAttribute("aria-controls", field.id);
         const fitNote = bindNoteHeight(field, disclosure);
         const status = editor.querySelector('[role="status"]');
         let saved = "";
         let parents;
         const report = (message, error = false) => {
           status.dataset.error = String(error);
+          status.classList.toggle("visually-hidden", field.hidden && !error);
           status.textContent = message;
         };
-        const setText = (value) => {
-          if (field.value === value) return;
-          field.value = value;
-          fitNote();
+        const render = (editing) => {
+          edit.textContent = editing ? "理解メモ" : saved ? "理解メモを編集" : "＋ 理解メモ";
+          edit.setAttribute("aria-expanded", String(editing));
+          text.textContent = saved;
+          text.hidden = editing || !saved;
+          field.hidden = !editing;
+          if (field.value !== saved) field.value = saved;
+          if (editing) fitNote();
+          else field.style.height = "";
         };
         const read = (reset = false) => {
           if (cloud) {
             editor.hidden = !cloud.signedIn;
-            if (reset) { saved = ""; setText(""); }
+            if (reset || editor.hidden) {
+              saved = "";
+              parents = undefined;
+              render(false);
+              report("");
+              return;
+            }
           }
+          // Keep the draft and its original parents together until save or cancel.
           if (field.value !== saved) return;
           try {
-            saved = storage().getItem(key) ?? "";
-            setText(saved);
+            const value = storage().getItem(key) ?? "";
+            if (saved !== value) {
+              saved = value;
+              render(!field.hidden);
+            }
             parents = cloud?.parents(key);
             report(cloud ? "" : saved ? "このブラウザに保存済みです。" : "このブラウザに保存します。");
           } catch {
             report("メモを読み込めませんでした。", true);
           }
         };
+        edit.addEventListener("click", () => {
+          if (field.hidden) {
+            render(true);
+            read();
+          }
+          field.focus();
+        });
+        const cancel = () => {
+          render(false);
+          read();
+          edit.focus({ preventScroll: true });
+        };
+        editor.querySelector(".note-cancel").addEventListener("click", cancel);
         field.addEventListener("input", () => {
           fitNote();
           if (field.value === saved) read();
@@ -697,14 +730,17 @@
         });
         editor.addEventListener("submit", (event) => {
           event.preventDefault();
+          if (field.hidden) return;
           const value = field.value.trim() ? field.value : "";
+          if (value === saved) return cancel();
           try {
             if (cloud) cloud.saveNote(key, value || null, parents, revision);
             else if (value) storage().setItem(key, value);
             else storage().removeItem(key);
             parents = cloud?.parents(key);
             saved = value;
-            setText(saved);
+            render(false);
+            edit.focus({ preventScroll: true });
             report(saved ? (cloud ? "メモを更新しました。" : "このブラウザに保存しました。") : "メモを削除しました。");
           } catch {
             report("メモを保存できませんでした。入力内容は残っています。", true);

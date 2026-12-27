@@ -73,6 +73,13 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     return { started, release: release.resolve };
   }
 
+  // The RC mock's two failed images leave only their credits under 根拠・出典.
+  async function waitForRCImageFallback(card) {
+    await card.locator(".lesson-sources .image-sources a").nth(1).waitFor({ state: "attached" });
+    await card.locator(".lesson-sources > summary").scrollIntoViewIfNeeded();
+    await card.locator(".lesson-images").waitFor({ state: "hidden" });
+  }
+
   async function expectPending(page) {
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     assert.ok(await page.locator(".study-loading").isVisible());
@@ -326,6 +333,70 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.deepEqual(google.steel.slice(1).map(row => [row[2], row[11]]), [["session", value]]);
   });
 
+  it("shares one row for sources and notes, keeping images, sources and the draft open independently", async t => {
+    const { page, login, synced } = await open(t);
+    await page.setViewportSize({ width: 320, height: 820 });
+    await page.route("https://image.test/minimum", route => route.fulfill({
+      contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"/>',
+    }));
+    await page.goto("/chapters/steel/?view=list&type=rule");
+    await login.click();
+    await synced();
+    const card = page.locator('.principle-card[data-study-id="S-K6-BOLT-MINIMUM-EDGE-DISTANCE"]');
+    const toggle = card.locator("[data-answer-disclosure] > summary");
+    const reference = card.locator(".lesson-images");
+    const source = card.locator(".lesson-sources > summary");
+    const related = card.locator(".lesson-related");
+    const add = card.getByRole("button", { name: "＋ 理解メモ" });
+    const edit = card.getByRole("button", { name: "理解メモを編集" });
+    const field = card.getByRole("textbox", { name: "理解メモ" });
+    const save = card.getByRole("button", { name: "保存", exact: true });
+    const cancel = card.getByRole("button", { name: "キャンセル" });
+    const text = card.locator(".note-text");
+    await toggle.click();
+    await reference.locator("img").scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector(".lesson-images img")?.naturalWidth > 0);
+    assert.ok(await reference.evaluate(el => el.open));
+    const imageHeight = (await reference.boundingBox()).height;
+    const left = await source.boundingBox(), right = await add.boundingBox();
+    assert.ok(left.height >= 44 && right.height >= 44 && left.x + left.width <= right.x);
+    assert.ok(Math.abs(left.y - right.y) <= 1);
+    assert.ok((await related.boundingBox()).y - left.y <= 50);
+    assert.match(await related.textContent(), /ボルトの最大縁端距離/);
+    assert.ok(await field.isHidden() && await save.isHidden() && await cancel.isHidden());
+
+    await source.tap();
+    await add.tap();
+    assert.ok(await field.evaluate(el => el === document.activeElement));
+    assert.ok(await card.locator(".lesson-sources[open] > p").isVisible());
+    assert.equal((await reference.boundingBox()).height, imageHeight);
+    assert.ok((await field.boundingBox()).width >= left.width + right.width - 1);
+    const note = "へりあき距離の確認\n<最小と最大>\n図も見直す。";
+    await field.fill(note);
+    await toggle.tap();
+    await toggle.tap();
+    assert.equal(await field.inputValue(), note);
+    await save.tap();
+    await synced();
+    assert.equal(await text.textContent(), note);
+    assert.ok(await text.isVisible() && await field.isHidden() && await edit.isVisible());
+    const preview = await text.boundingBox();
+    assert.ok(preview.y + preview.height <= (await related.boundingBox()).y + 1);
+    await edit.tap();
+    await field.fill("変更を取り消す");
+    await cancel.tap();
+    assert.equal(await text.textContent(), note);
+    await edit.tap();
+    assert.equal(await field.inputValue(), note);
+    await field.fill("");
+    await save.tap();
+    await synced();
+    assert.ok(await add.isVisible() && await text.isHidden() && await field.isHidden());
+    assert.ok(await card.locator(".lesson-sources[open] > p").isVisible());
+    assert.ok(await reference.evaluate(el => el.open));
+    assert.ok(await card.evaluate(el => el.scrollWidth <= el.clientWidth));
+  });
+
   it("fits wrapped understanding notes on input, opening favorites and rotating the phone", async t => {
     const { page, login, synced } = await open(t);
     await page.goto("/chapters/rc/");
@@ -343,6 +414,8 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await card.locator("[data-favorite-toggle]").click();
     await synced();
     await toggle.click();
+    await waitForRCImageFallback(card);
+    await card.getByRole("button", { name: "＋ 理解メモ" }).click();
     const empty = await height();
     await field.fill("一行目\n二行目\n三行目");
     assert.equal(await height(), empty);
@@ -352,10 +425,14 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     const note = "コンクリートは圧縮力を、鉄筋は引張力を負担する。".repeat(40);
     await field.fill(note);
     assert.ok(await height() > phone.height);
-    await card.getByText("メモを保存").click();
+    await card.getByRole("button", { name: "保存", exact: true }).click();
     await synced();
     await page.goto("/favorites/");
     await toggle.click();
+    await waitForRCImageFallback(card);
+    assert.equal(await card.locator(".note-text").textContent(), note);
+    assert.ok(await field.isHidden());
+    await card.getByRole("button", { name: "理解メモを編集" }).click();
     assert.equal(await field.inputValue(), note);
     const portrait = await height();
     assert.ok(portrait > phone.height);
@@ -405,6 +482,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       await page.mouse.up();
     };
     await toggle.click();
+    await card.getByRole("button", { name: "＋ 理解メモ" }).click();
     const height = () => field.evaluate(el => el.clientHeight);
     assert.equal(await field.evaluate(el => getComputedStyle(el).resize), "vertical");
     const empty = await height();
@@ -445,6 +523,8 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await page.goto("/favorites/");
     const card = page.locator('article[data-chapter="rc"]');
     await card.locator("[data-answer-disclosure] > summary").click();
+    await waitForRCImageFallback(card);
+    await card.getByRole("button", { name: "＋ 理解メモ" }).click();
     const field = card.locator(".understanding-note textarea");
     await field.fill("書きかけ");
     await field.evaluate(el => el.scrollIntoView({ block: "center" }));
@@ -552,12 +632,25 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await image.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector(".lesson-images img")?.naturalWidth > 0);
     assert.ok(await image.isVisible());
-    assert.equal(await reference.locator("a").getAttribute("href"), "https://source.test/minimum");
+    const caption = reference.locator("figcaption");
+    assert.equal(await caption.textContent(), "孔の中心から縁までの寸法です。");
+    const point = await caption.boundingBox();
+    assert.ok(point.y + point.height <= (await image.boundingBox()).y);
+    assert.equal(await reference.locator("button").count(), 1);
+    assert.equal(await reference.locator("button > img").count(), 1);
+    assert.equal(await reference.locator("a").count(), 0);
+    const credit = card.locator(".lesson-sources .image-sources a");
+    assert.equal(await credit.getAttribute("href"), "https://source.test/minimum");
+    assert.ok(await credit.isHidden());
     await reference.locator("summary").click();
     assert.ok(await image.isHidden());
+    await card.locator(".lesson-sources > summary").click();
+    assert.ok(await credit.isVisible());
     await reference.locator("summary").click();
     await image.waitFor();
     assert.equal(await image.count(), 1);
+    assert.equal(await credit.count(), 1);
+    assert.ok(await credit.isVisible());
   });
 
   it("keeps rule experiments separate from answers", async t => {
@@ -634,11 +727,13 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await demo("brace").locator(".demo-drawing button").last().click();
     await page.locator(".image-viewer[open] svg").waitFor();
     await page.locator(".image-viewer header button").click();
-    const reference = cards.filter({ has: demo("edge-min") }).locator(".lesson-images");
-    await reference.scrollIntoViewIfNeeded();
-    await reference.locator(".explanation-image a").waitFor();
-    assert.equal(await cards.locator(".lesson-images:visible").count(), 1);
-    await page.waitForFunction(() => !document.querySelector(".lesson-images img"));
+    const edge = cards.filter({ has: demo("edge-min") });
+    const credit = edge.locator('.lesson-sources a[href="https://source.test/minimum"]');
+    await edge.locator(".lesson-sources > summary").click();
+    await credit.waitFor();
+    await edge.locator(".lesson-images").waitFor({ state: "hidden" });
+    assert.equal(await cards.locator(".lesson-images:visible").count(), 0);
+    assert.equal(await edge.locator(".explanation-image").count(), 0);
     assert.ok(requests.includes("/minimum"));
     assert.ok(await demo("edge-min").isVisible());
   });
@@ -794,6 +889,35 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.deepEqual(await image.boundingBox(), original);
   }
 
+  it("pairs each reference with its own caption above it and lists both credits in order", async t => {
+    const { page, login } = await open(t);
+    await page.route("https://image.test/*", route => route.fulfill({
+      contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160"/>',
+    }));
+    await page.goto("/chapters/rc/#structure.rc.beam-flexure-shear");
+    await login.waitFor();
+    const card = page.locator('[data-study-id="structure.rc.beam-flexure-shear"]');
+    await card.locator("[data-answer-disclosure] > summary").click();
+    const frames = card.locator(".lesson-images figure");
+    await frames.nth(1).scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll(".lesson-images img")]
+      .filter(img => img.naturalWidth > 0).length === 2);
+    for (const frame of await frames.all()) {
+      const caption = frame.locator("figcaption");
+      const image = frame.locator("img");
+      assert.equal(await caption.textContent(), await image.getAttribute("alt"));
+      const point = await caption.boundingBox();
+      assert.ok(point.y + point.height <= (await image.boundingBox()).y);
+      assert.equal(await frame.locator("button").count(), 1);
+    }
+    await card.locator(".lesson-images > summary").click();
+    await card.locator(".lesson-sources > summary").click();
+    const credits = card.locator(".lesson-sources .image-sources a:visible");
+    assert.deepEqual(await credits.evaluateAll(links => links.map(link => link.href)),
+      ["https://source.test/beam", "https://source.test/other"]);
+    assert.ok(await card.evaluate(el => el.scrollWidth <= el.clientWidth));
+  });
+
   it("shows images below the explanation text, supports pinching and keeps sources on failure", async (t) => {
     const { context, page, login, requests } = await open(t);
     const path = "/api/v1/explanation-images/rc";
@@ -828,9 +952,14 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await image.waitFor();
     const explanation = await card.locator(".three-point").boundingBox();
     assert.ok(explanation.y + explanation.height <= (await image.boundingBox()).y);
-    await card.locator("figure + figure a").scrollIntoViewIfNeeded();
-    await card.locator("figure + figure button").first().waitFor({ state: "detached" });
-    assert.equal(await card.locator("figure + figure a").getAttribute("href"), "https://source.test/other");
+    await card.locator(".lesson-sources > summary").click();
+    const credits = card.locator(".lesson-sources .image-sources a");
+    await credits.nth(1).waitFor();
+    await reference.locator('img[alt="表示できない図"]').waitFor({ state: "detached" });
+    assert.equal(await reference.locator("figure").count(), 1);
+    assert.deepEqual(await credits.evaluateAll(links => links.map(link => link.href)),
+      ["https://source.test/beam", "https://source.test/other"]);
+    assert.deepEqual(await credits.allTextContents(), ["参考画像1　source.test ↗", "参考画像2　source.test ↗"]);
     assert.equal(await image.getAttribute("alt"), "梁端のひび割れを確認。");
     await image.tap();
     const dialog = page.locator(".image-viewer[open]");
@@ -844,6 +973,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await eye.click();
     await eye.click();
     await image.waitFor();
+    assert.equal(await credits.count(), 2);
     assert.equal(requests.filter(p => p === path).length, 1);
   });
 
@@ -1408,6 +1538,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await context.setOffline(false);
     await synced();
     const answer = cards.first().locator("[data-answer-disclosure]");
+    await answer.getByRole("button", { name: "＋ 理解メモ" }).click();
     const memo = answer.locator("textarea");
     await memo.fill("入力中");
     await memo.evaluate(async (field) => {
@@ -1503,18 +1634,14 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.equal(await count.textContent(), "（2問）");
     assert.match(await cards.first().locator("[data-principle-link]").getAttribute("href"), /\/chapters\/rc\/#/);
     await cards.first().locator("[data-answer-skip]").click();
-    // Failed mock images collapse to source links and can move Save mid-click.
-    const reference = cards.first().locator(".lesson-images");
-    await reference.waitFor();
-    if (await reference.evaluate(node => node.open)) {
-      await reference.locator("figure + figure a").scrollIntoViewIfNeeded();
-      await reference.locator("img").first().waitFor({ state: "detached" });
-    }
+    await waitForRCImageFallback(cards.first());
     const memo = cards.first().locator(".understanding-note textarea");
+    await cards.first().getByRole("button", { name: "＋ 理解メモ" }).click();
     await memo.fill("保存したメモ");
-    await cards.first().getByText("メモを保存").click();
+    await cards.first().getByRole("button", { name: "保存", exact: true }).click();
     await synced();
     assert.ok(requests.includes("/api/v1/explanation-images/rc"));
+    await cards.first().getByRole("button", { name: "理解メモを編集" }).click();
     await memo.fill("まだ編集中");
     await cards.first().locator(star).click();
     assert.equal(await count.textContent(), "（1問）");

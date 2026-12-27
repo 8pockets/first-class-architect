@@ -65,13 +65,14 @@ async (page) => {
   }
   async function reveal(card) {
     await card.locator("details[data-answer-disclosure]").evaluate((disclosure) => { disclosure.open = true; });
-    await card.locator(".understanding-note textarea").waitFor();
-    return card.locator(".understanding-note textarea");
+    const field = card.locator(".understanding-note textarea");
+    if (await field.isHidden()) await card.locator(".note-edit").click();
+    return field;
   }
   async function saveNote(card, value) {
     const field = await reveal(card);
     await field.fill(value);
-    await card.getByRole("button", { name: "メモを保存" }).click();
+    await card.getByRole("button", { name: "保存", exact: true }).click();
   }
   async function refresh(p) {
     const response = p.waitForResponse((r) => r.url() === base + "api/v1/steel/state" && r.ok());
@@ -193,6 +194,8 @@ async (page) => {
     await pc.getByText(/未同期の記録は再ログイン後に送信/).waitFor();
     check(await pc.locator("#study-resume").isHidden(), "Logged-out page displayed a private set");
     check(await pc.locator(".understanding-note textarea").first().inputValue() === "", "Private note was left in the logged-out DOM");
+    check(await pc.locator(".note-text").evaluateAll(notes => notes.every(note => !note.textContent)),
+      "Private memo text was left in the logged-out DOM");
 
     await b.setOffline(false);
     await synced(phone);

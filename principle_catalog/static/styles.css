@@ -936,14 +936,16 @@ figcaption { font-size: .75rem; color: var(--ink-soft); }
 .explanation-search-button::after { content: "↗"; font-size: .875rem; }
 .three-point dt { margin: 16px 0 4px; font-size: .8125rem; font-weight: 600; color: var(--blue); }
 .three-point dd { line-break: strict; }
-.understanding-note, .prerequisite-links, .practice-panel {
+.prerequisite-links, .practice-panel {
   margin-top: 20px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
   font-size: .875rem;
 }
-[data-understanding-note] { order: 1; }
-.understanding-note label { font-weight: 550; }
+.understanding-note { font-size: .875rem; border-top: 1px solid var(--line); }
+.lesson-sources + .understanding-note { border-top: 0; }
+.note-edit { background: transparent; min-height: 48px; padding: 0; border-radius: 6px; }
+.note-text { white-space: pre-wrap; overflow-wrap: anywhere; padding-bottom: 12px; }
 .understanding-note textarea { overflow-y: hidden; }
 .understanding-note textarea, .prompt-copy-fallback textarea {
   display: block;
@@ -954,8 +956,12 @@ figcaption { font-size: .75rem; color: var(--ink-soft); }
   line-height: 1.5;
   font-weight: 400;
 }
-.understanding-note-actions { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; color: var(--ink-soft); font-size: .75rem; gap: 6px; }
-.understanding-note-actions button { flex: none; background: var(--wash); color: var(--blue); font-size: .8125rem; }
+.understanding-note-actions { display: flex; align-items: center; justify-content: end; color: var(--ink-soft); font-size: .75rem; gap: 6px; }
+.understanding-note-actions [role="status"] { margin-right: auto; }
+.understanding-note-actions button { flex: none; font-size: .8125rem; }
+.understanding-note-actions .note-cancel { background: transparent; color: var(--ink-soft); padding-inline: 8px; }
+.understanding-note textarea:not([hidden]) + .understanding-note-actions { padding-bottom: 10px; }
+.understanding-note textarea[hidden] + .understanding-note-actions button { display: none; }
 .understanding-note-actions [data-error="true"] { color: var(--red); }
 .card-tools-content { font-size: .875rem; }
 .card-tools-content > * + * { margin-top: 10px; }

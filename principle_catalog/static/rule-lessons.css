@@ -17,8 +17,8 @@
 .rule-lesson .three-point > div:last-child dt { margin-top: 0; }
 .rule-lesson .three-point > div:nth-last-child(2) dt { color: var(--notice-ink); }
 .rule-lesson p + p { margin-top: .65em; }
-.rule-lesson > details, .rule-lesson > .lesson-related { border-top: 1px solid var(--line); }
-.rule-lesson > details > summary, .rule-lesson > .lesson-related {
+.rule-lesson details, .rule-lesson > .lesson-related { border-top: 1px solid var(--line); }
+.rule-lesson details > summary, .rule-lesson > .lesson-related {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -27,8 +27,8 @@
   padding: 6px 0;
   font-size: .9rem;
 }
-.rule-lesson > details[open] { padding-bottom: 12px; }
-.rule-lesson > details > summary::after {
+.rule-lesson details[open] { padding-bottom: 12px; }
+.rule-lesson details > summary::after {
   content: "";
   flex: 0 0 auto;
   width: 8px;
@@ -38,8 +38,26 @@
   transform: rotate(45deg);
   margin-right: 6px;
 }
-.rule-lesson > details[open] > summary::after { transform: rotate(225deg); }
+.rule-lesson details[open] > summary::after { transform: rotate(225deg); }
 .lesson-sources p, .lesson-sources .authority-sources { font-size: .83rem; color: var(--ink-soft); }
+/* Account for the full closing bracket when a Japanese source title just fits. */
+.lesson-sources .authority-link { text-spacing-trim: space-all; }
+/* Only the controls share a row. Both expanded sections use the full card width. */
+@container question (min-width: 17rem) {
+  .lesson-footer { position: relative; }
+  .lesson-sources:has(+ .understanding-note:not([hidden])) > summary {
+    width: 50%;
+    justify-content: flex-start;
+  }
+  .lesson-sources + .understanding-note .note-edit {
+    position: absolute;
+    top: 1px;
+    right: 0;
+    width: 50%;
+    text-align: right;
+  }
+}
+.lesson-footer .understanding-note textarea { margin-top: 0; }
 .lesson-related::after { content: "→"; }
 .rule-lesson .three-point .lesson-figure { margin-top: 14px; }
 .lesson-figure .figure-zoom { background: #f8fbff; padding: 6px 0 10px; }
@@ -156,5 +174,5 @@
   .rule-demo .options button { padding: 5px 8px; min-width: 58px; }
 }
 @media print {
-  .rule-demo, .rule-lesson > details, .lesson-related { display: none !important; }
+  .rule-demo, .rule-lesson > details, .lesson-footer, .lesson-related { display: none !important; }
 }
