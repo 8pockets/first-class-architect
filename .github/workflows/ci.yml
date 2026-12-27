@@ -21,9 +21,13 @@ jobs:
     uses: ./.github/workflows/regression.yml
 
   browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit, chromium]
     uses: ./.github/workflows/regression.yml
     with:
-      browser: true
+      browser: ${{ matrix.browser }}
 
   catalog:
     runs-on: ubuntu-latest

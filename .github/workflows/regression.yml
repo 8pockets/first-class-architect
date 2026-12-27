@@ -4,8 +4,9 @@ on:
   workflow_call:
     inputs:
       browser:
-        type: boolean
-        default: false
+        description: Run the named PWA browser, or leave empty for Python regression tests.
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -50,6 +51,16 @@ jobs:
           npm exec -- wrangler deploy --env production --dry-run --outdir tmp/worker-bundle
       - name: Test PWA startup, offline answers and recovery
         if: inputs.browser
+        shell: bash
+        env:
+          ENGINE: ${{ inputs.browser }}
         run: |
-          npm exec -- playwright install --with-deps chromium webkit
-          npm run test:pwa
+          [[ "$ENGINE" == webkit || "$ENGINE" == chromium ]]
+          npm exec -- playwright install --with-deps "$ENGINE"
+          log="$RUNNER_TEMP/pwa-$ENGINE.tap"
+          NODE_OPTIONS="--test-name-pattern=^${ENGINE}$ --test-reporter=tap" npm run test:pwa | tee "$log"
+          # Node can exit successfully when the filter matches no tests.
+          grep -Fxq "# Subtest: $ENGINE" "$log"
+          grep -Fxq '# suites 1' "$log"
+          grep -Eq '^# pass [1-9][0-9]*$' "$log"
+          grep -Fxq '# skipped 0' "$log"

@@ -58,10 +58,24 @@ def test_fixed_catalog_jobs_do_not_supply_release_assets():
         assert any("principle_catalog validate" in step.get("run", "") for step in live)
 
 
+def test_ci_runs_each_pwa_browser_in_its_own_job():
+    browser = _workflow(CI_PATH)["jobs"]["browser"]
+    assert browser["uses"] == f"./{REGRESSION_PATH}"
+    assert sorted(browser["strategy"]["matrix"]["browser"]) == ["chromium", "webkit"]
+    assert browser["strategy"]["fail-fast"] == "false"
+    assert browser["with"]["browser"] == "${{ matrix.browser }}"
+
+    fixed = _workflow(REGRESSION_PATH)
+    assert fixed["on"]["workflow_call"]["inputs"]["browser"]["default"] == ""
+    steps = fixed["jobs"]["test"]["steps"]
+    pwa = next(step for step in steps if "npm run test:pwa" in step.get("run", ""))
+    assert pwa["env"]["ENGINE"] == "${{ inputs.browser }}"
+    assert 'playwright install --with-deps "$ENGINE"' in pwa["run"]
+    assert "--test-name-pattern=^${ENGINE}$" in pwa["run"]
+
+
 def test_ci_requires_current_catalog_fixed_scenarios_and_browser_before_deploy():
     jobs = _workflow(CI_PATH)["jobs"]
-    assert jobs["browser"]["uses"] == f"./{REGRESSION_PATH}"
-    assert jobs["browser"]["with"]["browser"] == "true"
     gate = jobs["validate"]
     assert gate["if"] == "always()"
     assert set(gate["needs"]) == {"catalog", "regression", "browser"}
