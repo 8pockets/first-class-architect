@@ -64,12 +64,14 @@ principles:
       B: 予熱は溶接開始前、パス間温度は下限を管理する
     correct: A
   conclusion: 厚板の低温割れに備えて開始前に予熱し、多パス溶接中はパス間温度が高くなりすぎないようにします。
-  reason: 冷たい厚板は溶接部から熱を奪いやすいため、最初に母材を温めて急冷を抑えます。一方、続けて溶接している間は熱が蓄積し、強度が低下するおそれがあります。
+  reason: |-
+    溶接を一度進めることを1パスといいます。厚板の溝は何パスにも分けて埋めます。最初の一回では、冷たい厚板が溶接部から熱を奪います。急に冷えると周りの鋼が硬くなりやすく、水素や収縮を引き止める力も重なると低温割れの危険が増します。始める前の予熱で冷え方を緩やかにします。
+    次の一回を始める直前の温度がパス間温度です。まだ熱い所を続けて加熱すると、今度は冷えるのに時間がかかりすぎます。溶接金属の結晶の粒が粗くなり、強度が低下するおそれがあるので、上限を超えていれば待ちます。
   display_content:
     lesson:
-      heading: 最初の一回と次の一回を分ける
-      mistake: 予熱が必要なときは、次のパスを始める前にも予熱温度を下回らないようにします。この下限は急冷による低温割れを防ぐためです。熱のたまりすぎによる強度低下を防ぐには上限を確認します。
-      takeaway: 予熱は溶接を始める前、パス間温度は次の一回の直前に測ります。急冷を防ぎながら、熱の重なりも抑えます。
+      heading: 最初は温めるのに、途中で冷ますのはなぜ？
+      mistake: 下限を設ける目的もあります。予熱を続ける必要があるときは、次の一回の前にも予熱温度を下回らないようにします。今回問われた熱のたまりすぎを防ぐには上限が必要です。
+      takeaway: 急に冷えて割れないように、開始前には予熱。熱が残りすぎないように、次の一回の前には上限を確認します。
       diagram: interpass-temperature
       related: S-K6-PREHEAT-LOWER-BOUND-VS-INTERPASS-UPPER-BOUND
   conditions:
@@ -99,6 +101,18 @@ principles:
       supports:
       - explanation
       - conditions
+    - kind: professional_body
+      title: 日本溶接協会・溶接管理技術者2級電子化教材
+      locator: 鋼の硬化と低温割れの要因
+      supports:
+      - explanation
+      url: https://www-it.jwes.or.jp/we2/pageindices/index279.html
+    - kind: professional_body
+      title: 日本溶接協会・溶接管理技術者2級電子化教材
+      locator: 〔2〕パス間温度と冷却、結晶粒と強度
+      supports:
+      - explanation
+      url: https://www-it.jwes.or.jp/we2/pageindices/index258.html
   prerequisites: []
   editorial_status: source_checked
   verification:

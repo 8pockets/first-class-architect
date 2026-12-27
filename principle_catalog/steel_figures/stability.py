@@ -45,7 +45,8 @@ def braced(count):
     return (
         guide("M10 62H150")
         + "".join(
-            path(f"M{10 + i * span} 62q{span / 2} {-span * 0.55} {span} 0", RED, 4) for i in range(count + 1)
+            path(f"M{10 + i * span} 62q{span / 2} {-span * 0.45 * (-1) ** i} {span} 0", RED, 4)
+            for i in range(count + 1)
         )
         + "".join(
             dot(10 + i * span, 62, 4, AMBER, ORANGE) + path(f"M{10 + i * span} 67v18", INK, 3)
@@ -62,6 +63,10 @@ def web_colors(column):
         + path("M80 55V92", RED if column else BLUE, 7)
         + path("M38 16H122", RED, 9)
         + path("M38 94H122", RED if column else BLUE, 9)
+        + path("M52 21H68M60 21V89M52 89H68", INK, 1.5)
+        + label(44, 60, "d")
+        + path("M76 38V70M84 38V70M84 55H109", INK, 1.5)
+        + label(122, 60, "t")
     )
 
 
@@ -92,6 +97,33 @@ def flange_stop(top):
         + path(f"M38 {110 - y}H122", BLUE, 10)
         + arrow(6, y, 35, y, ORANGE)
         + arrow(154, y, 125, y, ORANGE)
+    )
+
+
+def flange_forces(gap, length):
+    top, bottom = 55 - gap, 55 + gap
+    return (
+        path(f"M80 {top} V{bottom}", GRAY, 4)
+        + path(f"M23 {top}H137M23 {bottom}H137", PLATE, 11)
+        + arrow(80 + length / 2, top, 80 - length / 2, top, RED)
+        + arrow(80 - length / 2, bottom, 80 + length / 2, bottom, BLUE)
+        + path(f"M12 {top}h9m-5 0V{bottom}m-4 0h9", INK, 1.5)
+    )
+
+
+def sway_frame(rotation):
+    # Draw the same storey drift, with vertical or inclined end tangents.
+    offset = 12 if rotation else 0
+    return (
+        guide("M17 103V28H109V103")
+        + path("M5 103H121", GRAY, 3)
+        + path("M52 28H144", INK, 4)
+        + arrow(8, 12, 42, 12, ORANGE)
+        + "".join(
+            path(f"M{x} 103C{x + offset} 65 {x + 35 - offset} 66 {x + 35} 28", INK, 4)
+            + arrow(x + 35, 0, x + 35, 25, RED)
+            for x in (17, 109)
+        )
     )
 
 
@@ -134,6 +166,20 @@ FIGURES = {
             + label(180, 200, "変形を拡大。基準は荷重をかける前の高さ", GRAY, 13)
         ),
     ),
+    "beam-force-arm": (
+        "上下のフランジだけで同じ60kN·mの曲げを受ける例。力の間隔が0.6mなら各100kN、0.4mに詰めると各150kNの押し引きが必要。",
+        (
+            compare(
+                "力の間隔 0.6 m",
+                "力の間隔 0.4 m",
+                flange_forces(36, 60),
+                flange_forces(24, 90),
+                "上下に各 100 kN",
+                "上下に各 150 kN",
+                "同じ曲げ 60 kN·m。赤は圧縮、青は引張",
+            )
+        ),
+    ),
     "beam-stiffness": (
         "左右で長さ、支点、荷重、ヤング係数は同じ。断面二次モーメントIが半分の例では、中央の弾性たわみは2倍。",
         (
@@ -163,24 +209,16 @@ FIGURES = {
         ),
     ),
     "sway-frame": (
-        "柱頭の水平移動を止めた架構と、柱頭ごと横に動いて座屈する架構。右では階高より長い柱として評価する。",
+        "両方とも上の床は横に動ける。上下の柱端が回転しない理想条件では座屈長さは階高と等しい。端が回れば階高より長い。",
         (
             compare(
-                "柱頭の横移動を拘束",
-                "横に移動できる",
-                guide("M25 100V29H124V100")
-                + path("M25 100C25 61 57 54 25 29H124C156 54 124 61 124 100", INK, 4)
-                + path("M21 20V37H10M128 20V37H139", ORANGE, 4)
-                + arrow(25, 0, 25, 26, RED)
-                + arrow(124, 0, 124, 26, RED),
-                guide("M17 100V29H108V100")
-                + path("M17 100C17 56 54 68 54 29H145C145 68 108 56 108 100", INK, 4)
-                + arrow(17, 12, 54, 12, ORANGE)
-                + arrow(55, 0, 55, 26, RED)
-                + arrow(145, 0, 145, 26, RED),
-                "柱の途中が曲がる",
-                "階全体も横にずれる",
-                "破線は元の位置。変形を大きく描いた例",
+                "端の回転を止める",
+                "端に回転の余地あり",
+                sway_frame(False),
+                sway_frame(True),
+                "座屈長さ＝階高",
+                "座屈長さ＞階高",
+                "どちらも横移動できる。破線は元の位置",
             )
         ),
     ),
@@ -272,7 +310,7 @@ FIGURES = {
         ),
     ),
     "brace-spacing": (
-        "圧縮フランジを上から見る。中央の横支点を増やすと、横に逃げられる長さは半分になる。",
+        "圧縮フランジを上から見る。中央の横支点を増やすと、横に逃げられる長さは半分になる。板は中央で折れず、反対向きに滑らかに曲がる。",
         (
             compare(
                 "両端だけで支える",
@@ -332,16 +370,16 @@ FIGURES = {
         ),
     ),
     "brace-sign": (
-        "梁が下にたわむ正曲げで上側、負曲げで下側を圧縮。圧縮側を横から支える例。",
+        "梁が下にたわむ正曲げで上側、負曲げで下側を圧縮。圧縮は梁の長さ方向。橙の矢印で圧縮側を横から支える。",
         (
             compare(
-                "正曲げ",
-                "負曲げ",
+                "梁端から・正曲げ",
+                "梁端から・負曲げ",
                 flange_stop(True),
                 flange_stop(False),
                 "上側を横から支える",
                 "下側を横から支える",
-                "梁端から見た断面。赤は圧縮、青は引張",
+                "橙は横からの支え。赤は圧縮、青は引張",
             )
         ),
     ),
@@ -360,15 +398,15 @@ FIGURES = {
         ),
     ),
     "steel-brace-count": (
-        "弱軸まわりの細長比190の例。SN400Bの均等配置1箇所、SN490Bは3箇所にすると両方の上限が190になる。",
+        "弱軸まわりの細長比190の例。SN400Bの均等配置1箇所、SN490Bは3箇所にすると両方の上限が190になる。板は支点の前後で滑らかに曲がる。",
         (
             compare(
                 "SN400B",
                 "SN490B",
                 braced(1) + label(80, 14, "170＋20×1"),
                 braced(3) + label(80, 14, "130＋20×3"),
-                "中間 1 箇所",
-                "中間 3 箇所",
+                "1箇所で2区間",
+                "3箇所で4区間",
                 "同じ長さ・断面で細長比190の例。丸が支点",
             )
         ),
@@ -412,7 +450,7 @@ FIGURES = {
         ),
     ),
     "web-compression": (
-        "柱の軸圧縮ではウェブ全体、梁の純曲げではウェブの片側が圧縮される例。",
+        "柱の軸圧縮ではウェブ全体、梁の純曲げではウェブの片側が圧縮される例。dはフランジ内側の間隔、tはウェブの板厚。",
         (
             compare(
                 "柱の軸圧縮",
@@ -421,7 +459,7 @@ FIGURES = {
                 web_colors(False),
                 "ウェブ全体が圧縮",
                 "片側が圧縮",
-                "断面を正面から見る。赤は圧縮、青は引張",
+                "dは内のり、tは板厚。赤は圧縮、青は引張",
             )
         ),
     ),

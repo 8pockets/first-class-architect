@@ -91,12 +91,15 @@ principles:
       B: 緩みにくい
     correct: A
   conclusion: 普通ボルト接合は、外力が繰り返し作用すると緩みやすくなります。
-  reason: ボルトの軸と孔の間にはすき間があります。板が交互にずれると、孔の縁が軸を押す位置も入れ替わり、締付けが緩むきっかけになります。
+  reason: |-
+    二枚の板をボルトとナットで締め、板を左右にずらしてみます。普通ボルトの軸と孔の間にはすき間があり、力を反転させると軸が押す孔の縁も入れ替わります。
+    締めた直後は、わずかに引き伸ばされたボルトが元に戻ろうとして板を挟んでいます。板の横ずれを繰り返すうちに、ねじ山のかみ合う面や、ナットが板や座金に当たる面（座面）にもすべりが生じることがあります。
+    ナットがボルトに対して緩む向きに少しずつ回ると、ボルトの伸びが戻り、板を挟む力が弱まります。
   display_content:
     lesson:
-      heading: 力の向きが逆になるたびに起こること
-      mistake: ナットが付いていても、繰り返すずれまで止められるとは限りません。一度力を伝えられることと、締付けを保てることを分けて考えます。
-      takeaway: 軸と孔の間のすき間を見ます。押す向きが反転するたびに当たる側が替わり、緩みやすくなります。
+      heading: 孔の中で軸が動くと、なぜ締付けが弱まる？
+      mistake: 孔の縁に一度当たっただけで必ず緩むわけではありません。ナットが付いていても、横ずれが繰り返されると接触面のすべりを通じて締付けが弱まるおそれがあります。
+      takeaway: 板の横ずれ、座面やねじ面のすべり、ボルトの伸びの減少という順で追います。
       diagram: ordinary-contact
   conditions:
   - 普通ボルト接合
@@ -105,6 +108,13 @@ principles:
     pages:
     - 183
     question_codes: []
+    authoritative_sources:
+    - kind: professional_body
+      title: 日本機械学会論文集 85巻875号
+      locator: 2・2 ねじ面と座面のすべり、締結力の低下
+      supports:
+      - explanation
+      url: https://www.jstage.jst.go.jp/article/transjsme/85/875/85_19-00107/_pdf#page=3
   prerequisites:
   - S-K6-ORDINARY-BOLT-SHEAR-TRANSFER
   editorial_status: source_checked
