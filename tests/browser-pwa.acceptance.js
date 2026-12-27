@@ -137,7 +137,10 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     home.release();
     await page.locator("#overall-progress").waitFor();
     assert.ok(await login.isHidden());
-    assert.equal(await page.locator("[data-chapter-progress]:visible").count(), 2);
+    const chapterLinks = page.locator("[data-chapter-link]");
+    const count = await chapterLinks.count();
+    assert.ok(count >= 2);
+    assert.equal(await chapterLinks.locator("[data-chapter-progress]:visible").count(), count);
   });
 
   it("keeps the header aligned when a long chapter introduces a scrollbar", async t => {

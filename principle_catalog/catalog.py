@@ -899,6 +899,7 @@ def _load_lesson(value: Any, path: Path, label: str) -> Lesson:
         "slip", "bolts", "edge-min", "edge-max", "brace",
         "yield-ratio", "slenderness", "plate", "uplift", "damper",
         "rc-order", "rc-slab", "rc-vibration", "rc-modulus",
+        "timber-quantity", "timber-balance",
         "rc-span", "rc-spacing", "rc-moment", "rc-pitch",
     }:
         _fail(path, f"{label}.demo is unknown")

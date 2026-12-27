@@ -14,6 +14,7 @@ from principle_catalog.question_sheet import question_sheet_rows
 from principle_catalog.rc_diagrams import RC_DIAGRAMS
 from principle_catalog.site import _content_revision, _explanation, _question_revision
 from principle_catalog.steel_figures import STEEL_FIGURES
+from principle_catalog.timber_diagrams import TIMBER_DIAGRAMS
 
 
 @pytest.fixture(scope="module")
@@ -59,7 +60,7 @@ def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revis
         "slip", "bolts", "edge-min", "edge-max", "brace",
         "yield-ratio", "slenderness", "plate", "uplift", "damper",
     }
-    assert diagrams == set(DIAGRAMS) - set(RC_DIAGRAMS)
+    assert diagrams == set(DIAGRAMS) - set(RC_DIAGRAMS) - set(TIMBER_DIAGRAMS)
 
 
 def test_steel_figures_are_accessible_and_can_repeat_on_one_page():
@@ -134,37 +135,50 @@ def test_uniform_bracing_example_crosses_a_threshold_but_the_counterexample_does
     assert f"両方とも{ceil((205 - 170) / 20)}箇所" in lesson.more
 
 
+@pytest.mark.parametrize("chapter_id,types,drawings,expected_demos", [
+    ("rc", {"principle": 144, "rule": 36}, RC_DIAGRAMS, {
+        "rc-order", "rc-slab", "rc-vibration", "rc-modulus",
+        "rc-span", "rc-spacing", "rc-moment", "rc-pitch",
+    }),
+    ("timber", {"principle": 25, "rule": 27, "identification": 6}, TIMBER_DIAGRAMS, {
+        "timber-quantity", "timber-balance",
+    }),
+])
 @pytest.mark.usefixtures("loaded_sheet_chapters")
-def test_rc_cards_and_sheet_keep_each_lesson_and_only_the_approved_revision(steel, extra_chapters):
+def test_chapter_cards_and_sheet_keep_each_lesson_and_only_the_approved_revision(
+    steel, extra_chapters, chapter_id, types, drawings, expected_demos,
+):
     from collections import Counter
 
-    rc = next(c for c in extra_chapters if c.id == "rc")
-    assert Counter(item.type for item in rc.principles) == {"principle": 144, "rule": 36}
-    sheet = question_sheet_rows(steel, "rc", "https://test.example/")
+    chapter = next(c for c in extra_chapters if c.id == chapter_id)
+    assert Counter(item.type for item in chapter.principles) == types
+    sheet = question_sheet_rows(steel, chapter_id, "https://test.example/")
     text = {row[11].split("#")[1]: row[8] for row in sheet}
     demos, diagrams = set(), set()
-    for item in rc.principles:
-        facets = display_facets(rc, item)
+    for item in chapter.principles:
+        facets = display_facets(chapter, item)
         lesson = facets.lesson
         assert lesson and lesson.mistake and lesson.takeaway
-        assert item.review_revision.content == _content_revision(item, facets)
-        assert _question_revision(item, facets) == item.review_revision.revision
+        revision = _question_revision(item, facets)
+        if chapter_id == "rc":
+            assert item.review_revision.content == _content_revision(item, facets)
+            assert revision == item.review_revision.revision
+        else:
+            assert item.review_revision is None
+            assert revision == _content_revision(item, facets)
         changed = replace(item, question=replace(item.question, prompt=item.question.prompt + "（改題）"))
-        assert _question_revision(changed, facets) != item.review_revision.revision
-        rendered = _explanation(rc, item, facets)
+        assert _question_revision(changed, facets) != revision
+        rendered = _explanation(chapter, item, facets)
         assert 'class="lesson-sources"' in rendered and 'class="lesson-images"' in rendered
         assert_sheet_lesson(text[item.id], facets)
         if lesson.diagram:
             diagrams.add(lesson.diagram)
-            assert RC_DIAGRAMS[lesson.diagram][0] in rendered
+            assert drawings[lesson.diagram][0] in rendered
         if lesson.demo:
             demos.add(lesson.demo)
             assert f'data-demo="{lesson.demo}"' in rendered
-    assert diagrams == set(RC_DIAGRAMS)
-    assert demos == {
-        "rc-order", "rc-slab", "rc-vibration", "rc-modulus",
-        "rc-span", "rc-spacing", "rc-moment", "rc-pitch",
-    }
+    assert diagrams == set(drawings)
+    assert demos == expected_demos
 
 
 @pytest.mark.parametrize("kind", ["principle", "identification", "rule"])
