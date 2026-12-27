@@ -69,3 +69,14 @@ structure.planning.elastic: {rank: B, basis: 出題と理解, direct: true}
 structure.planning.square: {rank: A, basis: 出題と理解, direct: true}
 structure.planning.rotation: {rank: B, basis: 出題と理解, direct: true}
 structure.planning.free: {rank: B, basis: 出題と理解, direct: true}
+structure.planning.pc-sag: {rank: B, basis: 出題と理解, direct: true}
+structure.planning.fire-end: {rank: B, basis: 出題と理解, direct: true}
+structure.planning.rc-unit: {rank: B, basis: 出題と理解, direct: true}
+structure.planning.rc-shear: {rank: B, basis: 出題と理解, direct: true}
+structure.planning.elastic-beam: {rank: B, basis: 出題と理解, direct: true}
+structure.planning.wall-envelope: {rank: B, basis: 出題と理解, direct: true}
+structure.planning.shared-basement: {rank: A, basis: 出題と理解, direct: true}
+structure.planning.concrete-grade: {rank: C, basis: 出題と理解, direct: true}
+structure.planning.rc-height: {rank: B, basis: 出題と理解, direct: true}
+structure.planning.older-standard: {rank: B, basis: 出題と理解, direct: true}
+structure.planning.road-access: {rank: B, basis: 理解と応用, direct: false}
