@@ -83,6 +83,81 @@
   };
   const finished = () => Boolean(state && state.index >= state.items.length);
   const canResume = () => Boolean(state?.items.length && !finished());
+  const syncTimer = createStudyTimer();
+
+  function createStudyTimer() {
+    const timer = $("study-timer");
+    const display = $("study-elapsed");
+    const resultTime = $("result-time");
+    const resultElapsed = $("result-elapsed");
+    let key, set, storedSet, timeout;
+    let elapsed = null;
+    let startedAt = null;
+
+    // Only the latest set per account and chapter is resumable. Keep its time
+    // outside the synced session, and never infer time from its creation date.
+    function restore() {
+      try {
+        const saved = JSON.parse(window.localStorage.getItem(key));
+        if (typeof saved?.set === "string" && Number.isSafeInteger(saved.ms) && saved.ms >= 0) {
+          if (saved.set === set) elapsed = Math.max(elapsed ?? 0, saved.ms);
+          return saved.set;
+        }
+      } catch { /* A missing or unreadable timer must not block the set. */ }
+    }
+    function pause() {
+      if (startedAt === null) return;
+      window.clearTimeout(timeout);
+      elapsed += Math.floor(window.performance.now() - startedAt);
+      startedAt = null;
+      // A different tab may already have moved on to another set.
+      const latest = restore();
+      if (latest && latest !== set && latest !== storedSet) return;
+      try { window.localStorage.setItem(key, JSON.stringify({ set, ms: elapsed })); }
+      catch { /* Keep the time in memory if local storage is unavailable. */ }
+    }
+    function format(ms) {
+      const seconds = Math.floor(ms / 1000);
+      return [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, "0")).join(":");
+    }
+    function tick() {
+      const ms = elapsed + (window.performance.now() - startedAt);
+      display.textContent = format(ms);
+      timeout = window.setTimeout(tick, Math.ceil(1000 - ms % 1000));
+    }
+    function sync() {
+      const owner = cloud ? cloud.owner : "local";
+      const nextKey = owner && `architect-study-time:v1:${owner}:${chapter}`;
+      const sameSet = key === nextKey && set === activeSet;
+      const running = activeSet && owner && view === "study" && !finished() && document.visibilityState === "visible";
+      if (running && sameSet && startedAt !== null) return;
+      pause();
+      if (!activeSet || !owner) {
+        timer.hidden = resultTime.hidden = true;
+        return;
+      }
+      if (!sameSet) {
+        key = nextKey;
+        set = activeSet;
+        elapsed = null;
+      }
+      if (running || elapsed === null) storedSet = restore();
+      if (running) elapsed ??= 0;
+      timer.hidden = elapsed === null;
+      resultTime.hidden = elapsed === null || !finished();
+      if (running) {
+        startedAt = window.performance.now();
+        tick();
+      } else if (elapsed !== null) {
+        display.textContent = resultElapsed.textContent = format(elapsed);
+      }
+    }
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("pagehide", pause);
+    window.addEventListener("pageshow", sync);
+    return sync;
+  }
+
   const mixLabel = (selection) => {
     const count = selection.filter(({ kind }) => kind === "review").length;
     return `復習${count}問・新規${selection.length - count}問`;
@@ -128,7 +203,10 @@
     if (activeSet !== set) supplements.clear();
     activeSet = set;
     const enabled = Boolean(set);
-    if (!enabled) clearSetLabels();
+    if (!enabled) {
+      syncTimer();
+      clearSetLabels();
+    }
     document.body.classList.toggle("is-studying", enabled);
     bar.hidden = !enabled;
     if (!enabled) result.hidden = true;
@@ -177,6 +255,7 @@
     }, { rootMargin: "-74px 0px 0px" }).observe(resultNext);
   }
   const updateSessionText = () => {
+    syncTimer();
     if (!state) return;
     const done = finished();
     title.textContent = done ? "今回のセットを終了しました" : `${labels[state.tier]} · 今日の学習`;

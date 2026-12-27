@@ -337,6 +337,7 @@ def _action_icon(name: str) -> str:
         "right": '<path d="m9 5 7 7-7 7"/>',
         "search": '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
         "chart": '<path d="M5 20v-7m7 7V4m7 16V9" stroke-width="2.5"/>',
+        "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/>',
         "date": '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>',
         "rc": '<g transform="scale(0.5)"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="m8 18 16-8 16 8-16 9Z" fill="#fff"/><path d="m8 18 16 9v16L8 34Z" fill="#e6f1ff"/><path d="m40 18-16 9v16l16-9Z" fill="#bfdcff"/><path d="M14 18V8m10 5V3m10 15V8M24 23V13m-10 1 10-5 10 5-10 5Z"/><path d="M12 25h.2M19 31h.2m-5 2h.2m15-2h.2m5-4h.2m-1 6h.2" stroke-width="2"/></g></g>',
         "steel": '<g transform="scale(0.5)"><g stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="m6 29 17-10 18 8-17 11Z" fill="#e0edff"/><path d="m24 38 17-11v4L24 42Z" fill="#9bc6fd"/><path d="m17 34 17-10V10L17 20Z" fill="#a8d0ff"/><path d="M6 16 23 6l18 8-17 10Z" fill="#f1f7ff"/><path d="m24 24 17-10v4L24 28Z" fill="#b1d2fa"/><path d="m6 16 18 8v4l-7-3v10l7 3v4L6 34v-4l7 3V23l-7-3Z" fill="#fff"/></g></g>',
@@ -1799,7 +1800,10 @@ def _page(
       <h2 id="study-session-title" class="visually-hidden">今日の学習</h2>
       <div class="study-session-toolbar">
         <div class="study-session-counts">
-          <strong id="study-session-progress" role="status" aria-live="polite"></strong>
+          <div class="study-session-line">
+            <strong id="study-session-progress" role="status" aria-live="polite"></strong>
+            <span id="study-timer" role="timer" aria-label="学習時間" hidden>{_action_icon("clock")}<span id="study-elapsed"></span></span>
+          </div>
           <span id="study-session-mix"></span>
           <span id="study-session-daily" role="status"></span>
         </div>
@@ -1835,6 +1839,7 @@ def _page(
           <div><dt>不正解</dt><dd id="result-wrong"></dd></div>
           <div><dt>分からない</dt><dd id="result-unknown"></dd></div>
         </dl>
+        <p class="result-review" id="result-time" hidden>学習時間 <strong id="result-elapsed"></strong></p>
         <p class="result-review">要復習 <strong id="result-pending"></strong></p>
         <p id="result-unfinished" hidden>未完了の問題は、出題条件を満たすと次のセットにも出ます。</p>
       </div>

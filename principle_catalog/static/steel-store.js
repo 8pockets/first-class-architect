@@ -189,6 +189,7 @@ export function createSteelStore({ request, notify, device = {
   return {
     storage,
     get signedIn() { return !!active; },
+    get owner() { return active?.owner; },
     get favoriteDates() { return projection.favoriteDates; },
     get conflicts() { return projection.conflicts; },
     parents(key) { return projection.parents.get(key) ?? []; },
