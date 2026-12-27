@@ -207,7 +207,7 @@ def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, e
     ("steel", {"S": 36, "A": 74, "B": 135, "C": 66}, 116),
     ("rc", {"S": 6, "A": 63, "B": 82, "C": 29}, 38),
     ("timber", {"S": 7, "A": 20, "B": 26, "C": 5}, 10),
-    ("loads", {"S": 15, "A": 33, "B": 53, "C": 3}, 21),
+    ("loads", {"S": 17, "A": 33, "B": 51, "C": 3}, 15),
     ("planning", {"S": 1, "A": 28, "B": 49, "C": 3}, 19),
 ])
 @pytest.mark.usefixtures("loaded_sheet_chapters")
