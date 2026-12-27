@@ -27,7 +27,6 @@ from principle_catalog.catalog import (
     load_public_progress,
     validate_print_registry_history,
 )
-from principle_catalog.chapters import load_chapters
 from principle_catalog.models import PublicProgressProjection
 from principle_catalog.progress import _coarse_status, public_progress_from_local
 from principle_catalog.site import build_site
@@ -94,9 +93,7 @@ def _print_registry_digest(assignments: dict[str, int]) -> str:
     return hashlib.sha256(canonical).hexdigest()
 
 
-def test_manifest_covers_every_requested_pdf_page() -> None:
-    catalog = load_catalog()
-
+def test_manifest_covers_every_requested_pdf_page(catalog) -> None:
     assert catalog.manifest.source_sha256 == EXPECTED_SHA256
     assert catalog.manifest.first_page == 158
     assert catalog.manifest.last_page == 215
@@ -114,8 +111,7 @@ def test_manifest_covers_every_requested_pdf_page() -> None:
     )
 
 
-def test_manifest_preserves_the_archived_r1_print_registry() -> None:
-    catalog = load_catalog()
+def test_manifest_preserves_the_archived_r1_print_registry(catalog) -> None:
     archived = catalog.question_editions.editions["K6-R1"]
 
     assert catalog.manifest.next_print_number == 117
@@ -209,8 +205,7 @@ def test_new_print_number_cannot_be_reserved_for_an_unpublished_item(
         validate_print_registry_history(previous_manifest, manifest_path)
 
 
-def test_every_audited_content_page_and_table_row_is_cataloged() -> None:
-    catalog = load_catalog()
+def test_every_audited_content_page_and_table_row_is_cataloged(catalog) -> None:
     covered_pages = {page for item in catalog.principles for page in item.source.pages}
     content_pages = set(catalog.manifest.audited_pages) - set(
         catalog.audit.page_kinds["chapter_cover"]
@@ -223,8 +218,7 @@ def test_every_audited_content_page_and_table_row_is_cataloged() -> None:
     assert set(catalog.audit.primary_question_codes) <= question_codes
 
 
-def test_catalog_has_unique_ordered_ids_and_valid_prerequisites() -> None:
-    catalog = load_catalog()
+def test_catalog_has_unique_ordered_ids_and_valid_prerequisites(catalog) -> None:
     ids = [item.id for item in catalog.principles]
 
     assert len(ids) == len(set(ids))
@@ -242,8 +236,7 @@ def test_catalog_has_unique_ordered_ids_and_valid_prerequisites() -> None:
     not LOCAL_STUDY_STATE.exists(),
     reason="private local study state is intentionally absent in CI",
 )
-def test_existing_study_items_are_stable_catalog_ids() -> None:
-    catalog = load_catalog()
+def test_existing_study_items_are_stable_catalog_ids(catalog) -> None:
     catalog_ids = {item.id for item in catalog.principles} | set(
         catalog.migration.retired
     )
@@ -255,8 +248,7 @@ def test_existing_study_items_are_stable_catalog_ids() -> None:
     assert study_ids <= catalog_ids
 
 
-def test_source_checked_entries_have_balanced_binary_questions_and_three_point_content() -> None:
-    catalog = load_catalog()
+def test_source_checked_entries_have_balanced_binary_questions_and_three_point_content(catalog) -> None:
     checked = list(display_principles(catalog, published_only=True))
 
     assert len(checked) == catalog.manifest.expected_status_counts["source_checked"]
@@ -328,9 +320,9 @@ def test_repeating_answer_position_patterns_are_rejected(
     assert _has_repeating_answer_period(answer_key)
 
 
-def test_public_progress_is_exact_coarse_projection_of_local_state() -> None:
+def test_public_progress_is_exact_coarse_projection_of_local_state(catalog) -> None:
     actual = load_public_progress().items
-    catalog_ids = {item.id for item in load_catalog().principles}
+    catalog_ids = {item.id for item in catalog.principles}
 
     if LOCAL_STUDY_STATE.exists():
         assert actual == public_progress_from_local()
@@ -355,14 +347,15 @@ def test_public_progress_file_contains_no_private_study_fields() -> None:
     assert not any(field in text for field in forbidden)
 
 
-def test_build_publishes_only_source_checked_entries(tmp_path: Path) -> None:
-    output = tmp_path / "site"
-    published, planned = build_site(
-        output,
-        "https://8pockets.github.io/first-class-architect/",
-    )
-    catalog = load_catalog()
-    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
+def test_build_publishes_only_source_checked_entries(
+    public_build,
+    extra_chapters,
+    steel_cards,
+    steel_html,
+    catalog,
+) -> None:
+    html = steel_html
+    _, (published, planned) = public_build
 
     expected_published = [
         item for item in catalog.principles if item.editorial_status == "source_checked"
@@ -371,7 +364,7 @@ def test_build_publishes_only_source_checked_entries(tmp_path: Path) -> None:
         item for item in catalog.principles if item.editorial_status != "source_checked"
     ]
     chapter_question_count = sum(
-        len(chapter.principles) for chapter in load_chapters(catalog.taxonomy.display_schema)
+        len(chapter.principles) for chapter in extra_chapters
     )
     assert published == len(expected_published) + chapter_question_count
     assert planned == len(catalog.principles) + chapter_question_count
@@ -386,24 +379,22 @@ def test_build_publishes_only_source_checked_entries(tmp_path: Path) -> None:
     assert html.count("正解と解説を見る") == published
     assert html.count("正解と解説を閉じる") == published
     assert html.count('class="answer-key"') == published
-    assert all(item.principle in html for item in expected_published)
-    assert all(
-        item.question
-        and item.question.prompt in html
-        and item.question.choice_a in html
-        and item.question.choice_b in html
-        for item in expected_published
-    )
+    for item in expected_published:
+        card = steel_cards[item.code]
+        assert item.principle in card
+        assert item.question is not None
+        assert item.question.prompt in card
+        assert item.question.choice_a in card
+        assert item.question.choice_b in card
     assert all(f'id="{item.code}"' not in html for item in unpublished)
 
 
 def test_build_embeds_each_current_edition_reference_in_its_question_card(
-    tmp_path: Path,
+    steel_cards,
+    steel_html,
+    catalog,
 ) -> None:
-    output = tmp_path / "site"
-    build_site(output, "https://8pockets.github.io/first-class-architect/")
-    catalog = load_catalog()
-    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
+    html = steel_html
     published = list(display_principles(catalog, published_only=True))
     current = catalog.question_editions.editions[catalog.question_editions.current]
     expected_labels = [current.reference(item.id) for item in published]
@@ -414,9 +405,7 @@ def test_build_embeds_each_current_edition_reference_in_its_question_card(
     ) == expected_labels
 
     for item in published:
-        card = html.split(f'id="{item.code}"', maxsplit=1)[1].split(
-            "</article>", maxsplit=1
-        )[0]
+        card = steel_cards[item.code]
         reference = current.reference(item.id)
         assert (
             f'<span data-print-position>問{current.assignments[item.id]}</span> '
@@ -425,30 +414,24 @@ def test_build_embeds_each_current_edition_reference_in_its_question_card(
         )
 
 
-def test_learning_pages_allow_zoom_for_readability(
-    tmp_path: Path,
-) -> None:
-    output = tmp_path / "site"
-    build_site(output, "https://8pockets.github.io/first-class-architect/")
+def test_learning_pages_allow_zoom_for_readability(public_site) -> None:
     expected = (
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
     )
-    pages = [output / name for name in ("index.html", "404.html", "chapters/steel/index.html", "chapters/rc/index.html", "favorites/index.html")]
+    pages = [public_site / name for name in ("index.html", "404.html", "chapters/steel/index.html", "chapters/rc/index.html", "favorites/index.html")]
     for page in pages:
         html = page.read_text(encoding="utf-8")
         assert html.count('name="viewport"') == 1
         assert expected in html
 
-    css = (output / "assets/styles.css").read_text(encoding="utf-8")
+    css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
     root = _css_declarations(css, ":root")
     assert root["touch-action"] == "manipulation"
 
 
-def test_research_page_allows_zoom_for_readability(tmp_path: Path) -> None:
-    output = tmp_path / "site"
-    build_site(output, "https://8pockets.github.io/first-class-architect/")
-    html = (output / "research/index.html").read_text(encoding="utf-8")
-    css = (output / "assets/styles.css").read_text(encoding="utf-8")
+def test_research_page_allows_zoom_for_readability(public_site) -> None:
+    html = (public_site / "research/index.html").read_text(encoding="utf-8")
+    css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
 
     assert '<html lang="ja" class="research-document">' in html
     assert (
@@ -461,20 +444,19 @@ def test_research_page_allows_zoom_for_readability(tmp_path: Path) -> None:
 
 
 def test_build_places_each_question_before_its_three_point_answer_and_searches_it(
-    tmp_path: Path,
+    steel_cards,
+    catalog,
 ) -> None:
-    output = tmp_path / "site"
-    build_site(output, "https://8pockets.github.io/first-class-architect/")
-    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
-    catalog = load_catalog()
     published = display_principles(catalog, published_only=True)
-
+    titles = {
+        topic.id: topic.title
+        for group in catalog.taxonomy.groups
+        for topic in group.subtopics
+    }
     for item in published:
         assert item.question is not None
         facets = display_facets(catalog, item)
-        card = html.split(f'id="{item.code}"', maxsplit=1)[1].split(
-            "</article>", maxsplit=1
-        )[0]
+        card = steel_cards[item.code]
         card_body = card.split(">", maxsplit=1)[1]
         prompt = escape(item.question.prompt)
         choice_a = escape(item.question.choice_a)
@@ -485,7 +467,7 @@ def test_build_places_each_question_before_its_three_point_answer_and_searches_i
         ].split(">", maxsplit=1)[0]
 
         subtopic = catalog.taxonomy.assignments[item.id]
-        neutral_title = next(topic.title for group in catalog.taxonomy.groups for topic in group.subtopics if topic.id == subtopic)
+        neutral_title = titles[subtopic]
         heading = f"<h3>{escape(neutral_title)}</h3>"
         assert card_body.index(heading) < card_body.index(
             '<div class="practice-question"'
@@ -543,11 +525,12 @@ def test_build_places_each_question_before_its_three_point_answer_and_searches_i
             assert all(escape(value.lower()) in search_text for value in facet.values)
 
 
-def test_confirmed_choices_are_buttons_that_control_their_answer(tmp_path: Path) -> None:
-    output = tmp_path / "site"
-    build_site(output, "https://8pockets.github.io/first-class-architect/")
-    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
-    catalog = load_catalog()
+def test_confirmed_choices_are_buttons_that_control_their_answer(
+    steel_cards,
+    steel_html,
+    catalog,
+) -> None:
+    html = steel_html
     published = display_principles(catalog, published_only=True)
 
     assert html.count('class="choice-button"') == len(published) * 2
@@ -555,9 +538,7 @@ def test_confirmed_choices_are_buttons_that_control_their_answer(tmp_path: Path)
     assert html.count('<details id="answer-') == len(published)
 
     for item in published:
-        card = html.split(f'id="{item.code}"', maxsplit=1)[1].split(
-            "</article>", maxsplit=1
-        )[0]
+        card = steel_cards[item.code]
         answer_id = f"answer-{item.code}"
         assert card.count('class="choice-button"') == 2
         assert card.count('data-answer-choice') == 2
@@ -581,12 +562,8 @@ def test_confirmed_choices_are_buttons_that_control_their_answer(tmp_path: Path)
         assert f'data-correct-choice="{item.question.correct}"' in card
 
 
-def test_confirmed_choice_buttons_preserve_screen_and_print_design(
-    tmp_path: Path,
-) -> None:
-    output = tmp_path / "site"
-    build_site(output, "https://8pockets.github.io/first-class-architect/")
-    css = (output / "assets/styles.css").read_text(encoding="utf-8")
+def test_confirmed_choice_buttons_preserve_screen_and_print_design(public_site) -> None:
+    css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
 
     button = _css_declarations(css, ".choice-button")
     assert button["display"] == "grid"
@@ -615,12 +592,10 @@ def test_confirmed_choice_buttons_preserve_screen_and_print_design(
     assert printed_focus["outline"] == "none"
 
 
-def test_build_is_public_read_only_and_privacy_bounded(tmp_path: Path) -> None:
-    output = tmp_path / "site"
-    build_site(output, "https://8pockets.github.io/first-class-architect/")
-    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
-    script = (output / "assets/catalog.js").read_text(encoding="utf-8")
-    css = (output / "assets/styles.css").read_text(encoding="utf-8")
+def test_build_is_public_read_only_and_privacy_bounded(public_site, steel_html) -> None:
+    html = steel_html
+    script = (public_site / "assets/catalog.js").read_text(encoding="utf-8")
+    css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
 
     for label in ("答えの決め手", "間違えやすい点", "覚え方"):
         assert html.count(f"<dt>{label}</dt>") == 311
@@ -644,14 +619,14 @@ def test_build_is_public_read_only_and_privacy_bounded(tmp_path: Path) -> None:
 
 
 def test_answer_disclosure_is_closed_by_default_and_accessible_on_screen(
-    tmp_path: Path,
+    public_site,
+    steel_html,
+    catalog,
 ) -> None:
-    output = tmp_path / "site"
-    build_site(output, "https://8pockets.github.io/first-class-architect/")
-    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
-    css = (output / "assets/styles.css").read_text(encoding="utf-8")
+    html = steel_html
+    css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
 
-    published_count = len(display_principles(load_catalog(), published_only=True))
+    published_count = len(display_principles(catalog, published_only=True))
     assert html.count('<details id="answer-') == published_count
     assert len(
         re.findall(
@@ -696,12 +671,11 @@ def test_answer_disclosure_is_closed_by_default_and_accessible_on_screen(
 
 
 def test_controls_expose_one_accessible_visible_answer_bulk_toggle(
-    tmp_path: Path,
+    public_site,
+    steel_html,
 ) -> None:
-    output = tmp_path / "site"
-    build_site(output, "https://8pockets.github.io/first-class-architect/")
-    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
-    css = (output / "assets/styles.css").read_text(encoding="utf-8")
+    html = steel_html
+    css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
 
     opening = (
         '<button class="answer-toggle-button" id="toggle-visible-answers" '
@@ -718,12 +692,8 @@ def test_controls_expose_one_accessible_visible_answer_bulk_toggle(
     assert 'id="catalog-heading"' in html and 'id="to-results"' in html
 
 
-def test_screen_typography_prioritizes_the_practice_question(
-    tmp_path: Path,
-) -> None:
-    output = tmp_path / "site"
-    build_site(output, "https://8pockets.github.io/first-class-architect/")
-    css = (output / "assets/styles.css").read_text(encoding="utf-8")
+def test_screen_typography_prioritizes_the_practice_question(public_site) -> None:
+    css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
 
     title = _css_declarations(css, ".card-header h3")
     question = _css_declarations(css, ".practice-question-text")
@@ -733,12 +703,8 @@ def test_screen_typography_prioritizes_the_practice_question(
     assert question["line-height"] == "1.8"
 
 
-def test_print_styles_make_a_compact_a4_two_column_question_sheet(
-    tmp_path: Path,
-) -> None:
-    output = tmp_path / "site"
-    build_site(output, "https://8pockets.github.io/first-class-architect/")
-    css = (output / "assets/styles.css").read_text(encoding="utf-8")
+def test_print_styles_make_a_compact_a4_two_column_question_sheet(public_site) -> None:
+    css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
     print_rules = css.split("@media print", maxsplit=1)[1]
 
     page = _css_declarations(css, "@page")
@@ -789,11 +755,9 @@ def test_print_styles_make_a_compact_a4_two_column_question_sheet(
     assert ".answer-disclosure" in print_rules
 
 
-def test_nested_404_uses_repository_absolute_asset_urls(tmp_path: Path) -> None:
-    output = tmp_path / "site"
+def test_nested_404_uses_repository_absolute_asset_urls(public_site) -> None:
     base_url = "https://8pockets.github.io/first-class-architect/"
-    build_site(output, base_url)
-    html = (output / "404.html").read_text(encoding="utf-8")
+    html = (public_site / "404.html").read_text(encoding="utf-8")
 
     assert f'{base_url}assets/styles.css' in html
     assert f'{base_url}assets/chapter-legacy.js' in html
@@ -1084,8 +1048,8 @@ def test_unknown_public_progress_id_fails_the_build(
 
 def test_study_sync_appends_checked_items_without_changing_existing_state(
     tmp_path: Path,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     existing = next(
         item for item in catalog.principles if item.editorial_status == "source_checked"
     )
@@ -1164,9 +1128,9 @@ def test_public_progress_ignores_items_from_other_catalogs(tmp_path: Path) -> No
     assert public_progress_from_local(path) == {}
 
 
-def test_public_progress_rejects_duplicate_local_ids(tmp_path: Path) -> None:
+def test_public_progress_rejects_duplicate_local_ids(tmp_path: Path, catalog) -> None:
     item = next(
-        item for item in load_catalog().principles if item.editorial_status == "source_checked"
+        item for item in catalog.principles if item.editorial_status == "source_checked"
     )
     state = {
         "items": [
@@ -1181,8 +1145,7 @@ def test_public_progress_rejects_duplicate_local_ids(tmp_path: Path) -> None:
         public_progress_from_local(path)
 
 
-def test_study_brief_always_shows_answer_and_three_points() -> None:
-    catalog = load_catalog()
+def test_study_brief_always_shows_answer_and_three_points(catalog) -> None:
     item = next(
         item for item in catalog.principles if item.editorial_status == "source_checked" and item.type == "principle"
     )
@@ -1199,8 +1162,7 @@ def test_study_brief_always_shows_answer_and_three_points() -> None:
         assert all(part in brief for part in facet.values)
 
 
-def test_study_brief_keeps_an_empty_typed_third_facet_visible(monkeypatch) -> None:
-    catalog = load_catalog()
+def test_study_brief_keeps_an_empty_typed_third_facet_visible(monkeypatch, catalog) -> None:
     # Current steel rules all have a lesson. Older chapters can still omit qualifiers.
     item = next(candidate for candidate in catalog.principles if candidate.type == "rule")
     item = replace(item, display_content=replace(item.display_content, lesson=None, numbers_exceptions=()))
@@ -1215,8 +1177,7 @@ def test_study_brief_keeps_an_empty_typed_third_facet_visible(monkeypatch) -> No
     assert f"## {tertiary.label}\n\n—" in brief
 
 
-def test_study_brief_reveal_is_a_backward_compatible_noop() -> None:
-    catalog = load_catalog()
+def test_study_brief_reveal_is_a_backward_compatible_noop(catalog) -> None:
     item = next(
         item for item in catalog.principles if item.editorial_status == "source_checked" and item.type == "principle"
     )
@@ -1238,9 +1199,9 @@ def test_study_brief_reveal_is_a_backward_compatible_noop() -> None:
     assert all(line in brief for line in item.reason.splitlines())
 
 
-def test_study_brief_cli_reveal_flag_keeps_the_same_visible_content() -> None:
+def test_study_brief_cli_reveal_flag_keeps_the_same_visible_content(catalog) -> None:
     item = next(
-        item for item in load_catalog().principles if item.editorial_status == "source_checked" and item.type == "principle"
+        item for item in catalog.principles if item.editorial_status == "source_checked" and item.type == "principle"
     )
     hidden = subprocess.run(
         [sys.executable, "-m", "principle_catalog", "study-brief", item.id],
@@ -1269,8 +1230,10 @@ def test_study_brief_cli_reveal_flag_keeps_the_same_visible_content() -> None:
     assert "## 答えの決め手" in revealed
 
 
-def test_study_brief_rejects_items_without_a_source_checked_question(monkeypatch: pytest.MonkeyPatch) -> None:
-    catalog = load_catalog()
+def test_study_brief_rejects_items_without_a_source_checked_question(
+    monkeypatch: pytest.MonkeyPatch,
+    catalog,
+) -> None:
     item = replace(catalog.principles[0], editorial_status="source_gap", question=None)
     fixture_catalog = replace(catalog, principles=(item, *catalog.principles[1:]))
     monkeypatch.setattr("principle_catalog.study.load_catalog", lambda: fixture_catalog)

@@ -343,9 +343,10 @@ def test_identity_history_rejects_a_multigeneration_migration_cycle(
 
 def test_identity_history_and_catalog_resolver_follow_multigeneration_migrations_to_active_leaves(
     tmp_path: Path,
+    catalog,
 ) -> None:
     root = _copied_catalog_root(tmp_path)
-    original_catalog = load_catalog()
+    original_catalog = catalog
     previous_identities = tmp_path / "previous-identities.yaml"
     previous_migration = tmp_path / "previous-migration.yaml"
     shutil.copyfile(root / "identities.yaml", previous_identities)
@@ -562,8 +563,7 @@ def test_catalog_rejects_current_question_edition_below_highest_revision(
         load_catalog(root / "manifest.yaml")
 
 
-def test_immutable_key_and_public_code_resolve_the_same_active_card() -> None:
-    catalog = load_catalog()
+def test_immutable_key_and_public_code_resolve_the_same_active_card(catalog) -> None:
     item = next(
         item
         for item in catalog.principles
@@ -579,17 +579,14 @@ def test_immutable_key_and_public_code_resolve_the_same_active_card() -> None:
     assert item.code.startswith("structure.steel.")
 
 
-def test_every_active_card_has_one_unique_public_code() -> None:
-    catalog = load_catalog()
+def test_every_active_card_has_one_unique_public_code(catalog) -> None:
     codes = [item.code for item in catalog.principles]
 
     assert len(codes) == len(set(codes)) == len(catalog.principles)
     assert set(catalog.identities.active) == {item.id for item in catalog.principles}
 
 
-def test_retired_migrations_preserve_their_original_section() -> None:
-    catalog = load_catalog()
-
+def test_retired_migrations_preserve_their_original_section(catalog) -> None:
     assert {
         key: record.legacy_section
         for key, record in catalog.migration.retired.items()
@@ -607,8 +604,7 @@ def test_retired_migrations_preserve_their_original_section() -> None:
     }
 
 
-def test_split_legacy_identifier_returns_all_targets_and_never_picks_one() -> None:
-    catalog = load_catalog()
+def test_split_legacy_identifier_returns_all_targets_and_never_picks_one(catalog) -> None:
     retired_key, migration = next(
         (key, record)
         for key, record in catalog.migration.retired.items()
@@ -625,8 +621,7 @@ def test_split_legacy_identifier_returns_all_targets_and_never_picks_one() -> No
         study_brief(retired_key)
 
 
-def test_study_brief_accepts_key_code_and_alias_with_the_same_visible_content() -> None:
-    catalog = load_catalog()
+def test_study_brief_accepts_key_code_and_alias_with_the_same_visible_content(catalog) -> None:
     alias, targets = next(
         (alias, targets)
         for alias, targets in catalog.migration.aliases.items()
@@ -652,10 +647,10 @@ def test_study_brief_accepts_key_code_and_alias_with_the_same_visible_content() 
     assert study_brief(item.code, reveal=True) == by_key
 
 
-def test_study_brief_cli_accepts_public_code() -> None:
+def test_study_brief_cli_accepts_public_code(catalog) -> None:
     item = next(
         item
-        for item in load_catalog().principles
+        for item in catalog.principles
         if item.editorial_status == "source_checked"
     )
 
@@ -672,8 +667,8 @@ def test_study_brief_cli_accepts_public_code() -> None:
 
 def test_sync_preserves_retired_key_history_without_inheriting_split_progress(
     tmp_path: Path,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     retired_key, migration = next(
         (key, record)
         for key, record in catalog.migration.retired.items()
@@ -707,8 +702,9 @@ def test_sync_preserves_retired_key_history_without_inheriting_split_progress(
 
 def test_public_projection_ignores_preserved_retired_key_history(
     tmp_path: Path,
+    catalog,
 ) -> None:
-    retired_key = next(iter(load_catalog().migration.retired))
+    retired_key = next(iter(catalog.migration.retired))
     path = tmp_path / "state.json"
     path.write_text(
         json.dumps(

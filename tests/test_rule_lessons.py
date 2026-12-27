@@ -7,8 +7,7 @@ from xml.etree import ElementTree
 import pytest
 
 from principle_catalog import catalog
-from principle_catalog.catalog import CatalogError, display_facets, load_catalog
-from principle_catalog.chapters import load_chapters
+from principle_catalog.catalog import CatalogError, display_facets
 from principle_catalog.lesson_diagrams import DIAGRAMS, render_diagram
 from principle_catalog.models import RuleDisplayContent
 from principle_catalog.question_sheet import question_sheet_rows
@@ -18,8 +17,8 @@ from principle_catalog.steel_figures import STEEL_FIGURES
 
 
 @pytest.fixture(scope="module")
-def steel():
-    return load_catalog()
+def steel(catalog_source):
+    return catalog_source
 
 
 def assert_sheet_lesson(text, facets):
@@ -135,10 +134,10 @@ def test_uniform_bracing_example_crosses_a_threshold_but_the_counterexample_does
     assert f"両方とも{ceil((205 - 170) / 20)}箇所" in lesson.more
 
 
-def test_rc_cards_and_sheet_keep_each_lesson_and_only_the_approved_revision(steel):
+def test_rc_cards_and_sheet_keep_each_lesson_and_only_the_approved_revision(steel, extra_chapters):
     from collections import Counter
 
-    rc = next(c for c in load_chapters(steel.taxonomy.display_schema) if c.id == "rc")
+    rc = next(c for c in extra_chapters if c.id == "rc")
     assert Counter(item.type for item in rc.principles) == {"principle": 144, "rule": 36}
     sheet = question_sheet_rows(steel, "rc", "https://test.example/")
     text = {row[11].split("#")[1]: row[8] for row in sheet}

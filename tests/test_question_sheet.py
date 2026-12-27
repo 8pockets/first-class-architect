@@ -4,13 +4,14 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
 import yaml
 
 from principle_catalog.__main__ import main
-from principle_catalog.catalog import CatalogError, display_principles, load_catalog
+from principle_catalog.catalog import CatalogError, display_principles
 from principle_catalog.chapters import load_chapters
 from principle_catalog.figures import question_figure
 from principle_catalog.lesson_diagrams import render_diagram
@@ -22,8 +23,29 @@ BASE_URL = "https://example.org/study/"
 
 
 @pytest.fixture(scope="module")
-def catalog():
-    return load_catalog()
+def rc_source():
+    return yaml.safe_load(Path("data/principles/chapters/rc.yaml").read_text())
+
+
+@pytest.fixture(scope="module")
+def rc_sample(rc_source):
+    # Keep invalid-input cases independent of the number of published questions.
+    by_id = {item["id"]: item for section in rc_source["sections"] for item in section["principles"]}
+    items = [deepcopy(by_id[key]) for key in (
+        "beam-flexure-shear", "beam-shear-reserve",
+        "beam-bar-strength-anchorage-length", "slab-thickness-short-span",
+    )]
+    for item in items:
+        item.pop("prerequisites", None)
+        item["display_content"]["lesson"].pop("related", None)
+    items[1]["prerequisites"] = [items[0]["id"]]
+    section = {**rc_source["sections"][0], "principles": items}
+    return {**rc_source, "sections": [section]}
+
+
+@pytest.fixture
+def small_chapter(rc_sample):
+    return deepcopy(rc_sample)
 
 
 @pytest.mark.parametrize("field, reference", [
@@ -34,9 +56,8 @@ def catalog():
     ("reason", "テキストを参照"),
     ("applicability", "教材の表による"),
 ])
-def test_study_text_cannot_require_external_material(catalog, tmp_path, field, reference):
-    data = yaml.safe_load(Path("data/principles/chapters/rc.yaml").read_text())
-    items = [item for section in data["sections"] for item in section["principles"]]
+def test_study_text_cannot_require_external_material(catalog, tmp_path, field, reference, small_chapter):
+    items = small_chapter["sections"][0]["principles"]
     item = next(i for i in items if i["type"] == ("rule" if field == "applicability" else "principle"))
     if field == "applicability":
         item["display_content"][field].append(reference)
@@ -47,7 +68,7 @@ def test_study_text_cannot_require_external_material(catalog, tmp_path, field, r
     else:
         item["question"]["choices"] = {"A": "比較する条件", "B": "比較する対象"}
         item["question"]["choices"][field] = reference
-    (tmp_path / "rc.yaml").write_text(yaml.safe_dump(data, allow_unicode=True))
+    (tmp_path / "rc.yaml").write_text(yaml.safe_dump(small_chapter, allow_unicode=True))
     with pytest.raises(CatalogError, match="self-contained"):
         load_chapters(catalog.taxonomy.display_schema, tmp_path)
 
@@ -165,10 +186,10 @@ def test_export_question_sheet_cli(catalog, monkeypatch, capsys):
 
 
 @pytest.mark.parametrize("chapter", ["steel", "rc"])
-def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter):
+def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, extra_chapters):
     sheet = export_question_sheet(catalog, chapter, BASE_URL)
     items = (display_principles(catalog, published_only=True) if chapter == "steel" else
-             next(c for c in load_chapters(catalog.taxonomy.display_schema) if c.id == chapter).principles)
+             next(c for c in extra_chapters if c.id == chapter).principles)
     keys = sheet["learning_ids"]
     assert len(keys) == len(set(keys.values())) == len(sheet["rows"])
     assert [keys[row[12]] for row in reversed(sheet["rows"])] == [item.id for item in reversed(items)]
@@ -199,12 +220,17 @@ def test_every_prerequisite_and_available_lower_layer_is_introduced_first(catalo
     assert sorted(order.values()) == list(range(1, len(rows) + 1))
     assert sum(len(prior) for prior in deps.values()) == links
     positions = {row[0]: order[row[12]] for row in rows}
+    first_positions = {}
+    for number, group, section, layer, *_ in rows:
+        key = (group, section, layer)
+        position = positions[number]
+        first_positions[key] = min(first_positions.get(key, position), position)
     layers = ("骨格", "標準", "発展")
     for number, group, section, layer, *_, key in rows:
         assert all(positions[ref] < positions[number] for ref in deps[key])
         for lower in layers[:layers.index(layer)]:
-            earlier = [positions[r[0]] for r in rows if r[1:4] == (group, section, lower)]
-            assert not earlier or min(earlier) < positions[number]
+            earlier = first_positions.get((group, section, lower))
+            assert earlier is None or earlier < positions[number]
     if chapter == "rc":
         key = "RC-K7-BEAM-SHEAR-RESERVE"
         subset = export_question_sheet(catalog, chapter, BASE_URL, [key])
@@ -220,10 +246,9 @@ def test_every_prerequisite_and_available_lower_layer_is_introduced_first(catalo
     (["slab-thickness-short-span"], "later tier"),
     (["beam-shear-reserve", "beam-shear-reserve"], "duplicates"),
 ])
-def test_chapter_rejects_impossible_prerequisites(catalog, tmp_path, bad, reason):
-    data = yaml.safe_load(Path("data/principles/chapters/rc.yaml").read_text())
-    data["sections"][0]["principles"][0]["prerequisites"] = bad
-    (tmp_path / "rc.yaml").write_text(yaml.safe_dump(data, allow_unicode=True))
+def test_chapter_rejects_impossible_prerequisites(catalog, tmp_path, bad, reason, small_chapter):
+    small_chapter["sections"][0]["principles"][0]["prerequisites"] = bad
+    (tmp_path / "rc.yaml").write_text(yaml.safe_dump(small_chapter, allow_unicode=True))
     with pytest.raises(CatalogError, match=reason):
         load_chapters(catalog.taxonomy.display_schema, tmp_path)
 
@@ -245,9 +270,9 @@ def test_priority_must_cover_exactly_the_registered_questions(catalog, tmp_path,
         learning_priority.load_priorities("steel", (item,))
 
 
-def test_new_chapter_number_is_independent_of_its_display_order(catalog, tmp_path, monkeypatch):
+def test_new_chapter_number_is_independent_of_its_display_order(catalog, tmp_path, monkeypatch, rc_source):
     original_rows = question_sheet_rows(catalog, "rc", BASE_URL)
-    chapter = yaml.safe_load(Path("data/principles/chapters/rc.yaml").read_text())
+    chapter = deepcopy(rc_source)
     sections = chapter["sections"]
     slabs = next(i for i, section in enumerate(sections) if section["id"] == "floor-slabs")
     sections.insert(0, sections.pop(slabs))
@@ -267,11 +292,10 @@ def test_new_chapter_number_is_independent_of_its_display_order(catalog, tmp_pat
         assert current[1:] == prior[1:]
 
 
-def test_numbered_chapter_rejects_duplicate_question_numbers(catalog, tmp_path):
-    chapter = yaml.safe_load(Path("data/principles/chapters/rc.yaml").read_text())
-    cards = chapter["sections"][0]["principles"]
+def test_numbered_chapter_rejects_duplicate_question_numbers(catalog, tmp_path, small_chapter):
+    cards = small_chapter["sections"][0]["principles"]
     cards[1]["number"] = cards[0]["number"]
-    (tmp_path / "rc.yaml").write_text(yaml.safe_dump(chapter, allow_unicode=True))
+    (tmp_path / "rc.yaml").write_text(yaml.safe_dump(small_chapter, allow_unicode=True))
     with pytest.raises(CatalogError, match="number must be positive and unique"):
         load_chapters(catalog.taxonomy.display_schema, tmp_path)
 
@@ -319,10 +343,10 @@ def test_blind_review_selects_existing_questions_without_answers_or_hints(tmp_pa
     assert not (out / "priority.yaml").exists()
 
 
-def test_unassessed_draft_can_be_reviewed_before_publication(tmp_path):
+def test_unassessed_draft_can_be_reviewed_before_publication(tmp_path, rc_source):
     root = Path.cwd()
     script = root / ".agents/skills/architect-questions/scripts/review.py"
-    chapter = yaml.safe_load((root / "data/principles/chapters/rc.yaml").read_text())
+    chapter = deepcopy(rc_source)
     section = chapter["sections"][0]
     number = 1 + max(r["number"] for s in chapter["sections"] for r in s["principles"])
     item = dict(section["principles"][0], id="review-sample", number=number)

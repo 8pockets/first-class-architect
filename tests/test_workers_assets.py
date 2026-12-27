@@ -72,7 +72,9 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
     manifest = json.loads((worker / "assets/review-items.json").read_text())
     rc_html = (worker / "chapters/rc/index.html").read_text()
     home_items = json.loads(re.search(r'id="chapter-items">(.+?)</script>', top).group(1))
+    anchors = {}
     for chapter_id, chapter_html in (("rc", rc_html), ("steel", html)):
+        anchors[chapter_id] = set(re.findall(r'\sid="([^"]+)"', chapter_html))
         cards = re.findall(
             pattern + r'[^>]*data-section="([^"]+)"[^>]*data-introduction-order="(\d+)"'
             r'[^>]*data-prerequisites="([^"]*)"[^>]*data-coverage-tier="(\d)"[^>]*data-learning-priority="([SABC])"',
@@ -107,8 +109,9 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path):
         assert ('id="steel-login"' in favorites) == (build == worker)
     assert sum(item["chapter"] == "rc" for item in manifest) == 180
     assert {(x["itemId"], x["revision"]) for x in manifest} == set(re.findall(pattern, html + rc_html))
-    assert all(x["sectionTitle"] and f'id="{x["anchor"]}"' in (html if x["chapter"] == "steel" else rc_html)
-               for x in manifest)
+    for item in manifest:
+        assert item["sectionTitle"]
+        assert item["anchor"] in anchors[item["chapter"]]
     assert (worker / ".assetsignore").read_text() == "/.principle-catalog-output\n"
     assert not (pages / "learning").exists()
     assert not (pages / "assets/adaptive-learning.js").exists()

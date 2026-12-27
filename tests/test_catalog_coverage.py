@@ -69,8 +69,7 @@ def _refresh_scheme_digest(scheme: dict[str, object]) -> None:
     scheme["content_sha256"] = _scheme_digest(scheme)
 
 
-def test_coverage_views_are_cumulative_filters_of_the_existing_display_order() -> None:
-    catalog = load_catalog()
+def test_coverage_views_are_cumulative_filters_of_the_existing_display_order(catalog) -> None:
     published = display_principles(catalog, published_only=True)
 
     foundation = coverage_principles(catalog, ceiling=1)
@@ -93,9 +92,7 @@ def test_coverage_views_are_cumulative_filters_of_the_existing_display_order() -
     )
 
 
-def test_manifest_uses_the_fixed_independently_audited_coverage_projection() -> None:
-    catalog = load_catalog()
-
+def test_manifest_uses_the_fixed_independently_audited_coverage_projection(catalog) -> None:
     assert catalog.manifest.projection_paths["coverage_tiers"] == (
         CATALOG_ROOT / "coverage-tiers.yaml"
     )
@@ -111,8 +108,7 @@ def test_manifest_uses_the_fixed_independently_audited_coverage_projection() -> 
     }
 
 
-def test_original_coverage_scheme_preserves_the_agreed_balancing_constraints() -> None:
-    catalog = load_catalog()
+def test_original_coverage_scheme_preserves_the_agreed_balancing_constraints(catalog) -> None:
     scheme = catalog.coverage.schemes["steel-coverage-v1"]
 
     assert scheme.constraints.tier_counts == {1: 32, 2: 42, 3: 42}
@@ -134,8 +130,7 @@ def test_original_coverage_scheme_preserves_the_agreed_balancing_constraints() -
     ) == list(range(1, 117))
 
 
-def test_current_coverage_constraints_match_the_current_published_questions() -> None:
-    catalog = load_catalog()
+def test_current_coverage_constraints_match_the_current_published_questions(catalog) -> None:
     scheme = catalog.coverage.schemes[catalog.coverage.current]
     published = display_principles(catalog, published_only=True)
     assert set(scheme.assignments) == {item.id for item in published}
@@ -265,8 +260,7 @@ def test_current_coverage_scheme_must_assign_every_published_question(
         load_catalog(root / "manifest.yaml")
 
 
-def test_same_tier_prerequisites_must_be_introduced_first(tmp_path: Path) -> None:
-    catalog = load_catalog()
+def test_same_tier_prerequisites_must_be_introduced_first(tmp_path: Path, catalog) -> None:
     current = catalog.coverage.schemes[catalog.coverage.current]
     by_id = {item.id: item for item in catalog.principles}
     dependent, prerequisite = next(
@@ -301,8 +295,7 @@ def test_same_tier_prerequisites_must_be_introduced_first(tmp_path: Path) -> Non
         load_catalog(root / "manifest.yaml")
 
 
-def test_prerequisite_cannot_be_in_a_later_coverage_tier(tmp_path: Path) -> None:
-    catalog = load_catalog()
+def test_prerequisite_cannot_be_in_a_later_coverage_tier(tmp_path: Path, catalog) -> None:
     current = catalog.coverage.schemes[catalog.coverage.current]
     by_id = {item.id: item for item in catalog.principles}
     prerequisite, dependent = next(
@@ -392,8 +385,8 @@ def test_coverage_introduction_order_enforces_the_answer_run_limit(
 
 def test_foundation_requires_one_representative_per_published_subtopic(
     tmp_path: Path,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     current = catalog.coverage.schemes[catalog.coverage.current]
     dependents = {
         prerequisite
@@ -443,8 +436,7 @@ def test_foundation_requires_one_representative_per_published_subtopic(
         load_catalog(root / "manifest.yaml")
 
 
-def test_new_candidates_unlock_tiers_from_initial_introduction_only() -> None:
-    catalog = load_catalog()
+def test_new_candidates_unlock_tiers_from_initial_introduction_only(catalog) -> None:
     introduced = coverage_introduction_order(catalog)
     state = {
         "items": [
@@ -484,8 +476,7 @@ def test_new_candidates_unlock_tiers_from_initial_introduction_only() -> None:
     assert unlocked_coverage_tier(catalog, state) == 3
 
 
-def test_missing_study_records_remain_not_started_and_explicit_ceiling_is_pure() -> None:
-    catalog = load_catalog()
+def test_missing_study_records_remain_not_started_and_explicit_ceiling_is_pure(catalog) -> None:
     state = {"items": []}
 
     before = repr(state)
@@ -496,8 +487,7 @@ def test_missing_study_records_remain_not_started_and_explicit_ceiling_is_pure()
     assert unlocked_coverage_tier(catalog, state) == 1
 
 
-def test_new_candidates_reject_duplicate_coverage_records() -> None:
-    catalog = load_catalog()
+def test_new_candidates_reject_duplicate_coverage_records(catalog) -> None:
     key = coverage_introduction_order(catalog, ceiling=1)[0].id
     state = {
         "items": [
@@ -510,8 +500,7 @@ def test_new_candidates_reject_duplicate_coverage_records() -> None:
         new_study_candidates(catalog, state)
 
 
-def test_new_candidates_reject_unknown_coverage_statuses() -> None:
-    catalog = load_catalog()
+def test_new_candidates_reject_unknown_coverage_statuses(catalog) -> None:
     foundation = coverage_introduction_order(catalog, ceiling=1)
     state = {
         "items": [
@@ -524,8 +513,7 @@ def test_new_candidates_reject_unknown_coverage_statuses() -> None:
         unlocked_coverage_tier(catalog, state)
 
 
-def test_new_candidates_do_not_return_or_reinterpret_review_queue_items() -> None:
-    catalog = load_catalog()
+def test_new_candidates_do_not_return_or_reinterpret_review_queue_items(catalog) -> None:
     introduced = coverage_introduction_order(catalog, ceiling=1)
     urgent = introduced[0]
     state = {
@@ -542,7 +530,7 @@ def test_new_candidates_do_not_return_or_reinterpret_review_queue_items() -> Non
     assert state["items"][0]["status"] == "failed_retest_due"
 
 
-def test_new_study_candidates_cli_lists_eligible_new_items_only(tmp_path) -> None:
+def test_new_study_candidates_cli_lists_eligible_new_items_only(tmp_path, catalog) -> None:
     state_path = tmp_path / "state.json"
     state_path.write_text('{"items": []}\n', encoding="utf-8")
 
@@ -564,7 +552,7 @@ def test_new_study_candidates_cli_lists_eligible_new_items_only(tmp_path) -> Non
 
     lines = completed.stdout.splitlines()
     assert lines[0].startswith("eligible new items only")
-    assert len(lines[1:]) == len(coverage_principles(load_catalog(), ceiling=1))
+    assert len(lines[1:]) == len(coverage_principles(catalog, ceiling=1))
     assert state_path.read_text(encoding="utf-8") == '{"items": []}\n'
 
 

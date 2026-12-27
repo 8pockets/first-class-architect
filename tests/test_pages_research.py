@@ -14,9 +14,9 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 import pytest
 import yaml
 
+from card_markup import cards_by_code
 import principle_catalog.site as site_module
-from principle_catalog.catalog import CatalogError, display_principles, display_question_reference, load_catalog
-from principle_catalog.chapters import load_chapters
+from principle_catalog.catalog import CatalogError, display_principles, display_question_reference
 from principle_catalog.models import (
     ResearchCoverageRecord,
     ResearchCoverageRevision,
@@ -73,16 +73,6 @@ def _build(tmp_path: Path) -> tuple[str, str, Path]:
     root = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
     research = (output / "research/index.html").read_text(encoding="utf-8")
     return root, research, output
-
-
-def _research_card(html: str, code: str) -> str:
-    opening = f'<article class="research-card" id="{code}"'
-    return html.split(opening, maxsplit=1)[1].split("</article>", maxsplit=1)[0]
-
-
-def _root_card(html: str, code: str) -> str:
-    opening = f'<article class="principle-card" id="{code}"'
-    return html.split(opening, maxsplit=1)[1].split("</article>", maxsplit=1)[0]
 
 
 def _assert_explanation_beside_answer(card: str) -> None:
@@ -308,8 +298,7 @@ def _retire_research_item(
     )
 
 
-def test_research_queries_preserve_the_initial_fire_special_pilot_snapshot() -> None:
-    catalog = load_catalog()
+def test_research_queries_preserve_the_initial_fire_special_pilot_snapshot(catalog) -> None:
     registry = load_research_queries(catalog)
     backlog = yaml.safe_load(
         Path("data/principles/steel/research-backlog.yaml").read_text(encoding="utf-8")
@@ -436,8 +425,8 @@ def test_research_queries_preserve_the_initial_fire_special_pilot_snapshot() -> 
 
 def test_research_query_loader_rejects_unknown_keys_and_unsafe_queries(
     tmp_path: Path,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     unknown = tmp_path / "unknown.yaml"
     unknown.write_text(
         "version: 1\nreleases: []\nitems:\n  S-K6-NOT-A-REAL-KEY:\n"
@@ -484,8 +473,8 @@ def test_research_query_loader_rejects_unknown_keys_and_unsafe_queries(
 
 def test_research_query_history_keeps_old_terms_and_uses_the_latest_revision(
     tmp_path: Path,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     key = PILOT_KEYS[0]
     history = tmp_path / "history.yaml"
     _write_query_history_registry(
@@ -516,8 +505,8 @@ def test_research_query_history_keeps_old_terms_and_uses_the_latest_revision(
 
 def test_research_release_snapshots_reject_rewrites_and_unreleased_history(
     tmp_path: Path,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     raw = yaml.safe_load(RESEARCH_QUERIES_PATH.read_text(encoding="utf-8"))
     key = PILOT_KEYS[0]
 
@@ -548,8 +537,8 @@ def test_research_release_snapshots_reject_rewrites_and_unreleased_history(
 
 def test_research_release_watermarks_reject_drops_decreases_and_route_removal(
     tmp_path: Path,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     key = PILOT_KEYS[0]
     history = tmp_path / "history.yaml"
     revisions = (
@@ -618,8 +607,7 @@ def test_research_release_watermarks_reject_drops_decreases_and_route_removal(
         load_research_queries(fixture_catalog, unpublished_route)
 
 
-def test_research_registry_supports_a_route_only_release(tmp_path: Path) -> None:
-    catalog = load_catalog()
+def test_research_registry_supports_a_route_only_release(tmp_path: Path, catalog) -> None:
     key = PILOT_KEYS[0]
     code = catalog.identities.active[key].code
     record = ResearchQueryRecord(
@@ -692,8 +680,7 @@ def test_research_registry_supports_a_route_only_release(tmp_path: Path) -> None
     assert registry.items[key].research_route_history == ("steel-search-v2",)
 
 
-def test_research_page_renders_candidate_questions_with_closed_type_specific_answers() -> None:
-    catalog = load_catalog()
+def test_research_page_renders_candidate_questions_with_closed_type_specific_answers(catalog) -> None:
     queries = load_research_queries(catalog)
     catalog, questions, coverage = _sample_question_and_coverage_registries(catalog)
 
@@ -749,10 +736,11 @@ def test_research_page_renders_candidate_questions_with_closed_type_specific_ans
         "rule": ("暫定規定", "暫定適用範囲", "暫定数値・例外"),
         "identification": ("暫定定義", "暫定識別条件", "暫定混同注意"),
     }
+    cards = cards_by_code(research, "research-card")
     for tier, (key, question_record) in enumerate(questions.items.items(), start=1):
         item = next(candidate for candidate in catalog.principles if candidate.id == key)
         question = question_record.current
-        card = _research_card(research, item.code)
+        card = cards[item.code]
         disclosure_start = card.index(
             f'<details id="research-answer-{item.code}" '
             'class="research-answer-disclosure" '
@@ -810,8 +798,8 @@ def test_research_page_renders_candidate_questions_with_closed_type_specific_ans
 def test_build_loads_research_registries_and_copies_the_interaction_asset(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     catalog, questions, coverage = _sample_question_and_coverage_registries(catalog)
     monkeypatch.setattr(site_module, "load_catalog", lambda: catalog)
     # This deliberately demoted three-card projection is not the audited
@@ -840,15 +828,15 @@ def test_build_loads_research_registries_and_copies_the_interaction_asset(
     )
 
 
-def test_research_choices_are_buttons_that_control_their_answer() -> None:
-    catalog = load_catalog()
+def test_research_choices_are_buttons_that_control_their_answer(catalog) -> None:
     queries = load_research_queries(catalog)
     catalog, questions, coverage = _sample_question_and_coverage_registries(catalog)
     research = _research_page(BASE_URL, catalog, queries, questions, coverage)
 
+    cards = cards_by_code(research, "research-card")
     for key in questions.items:
         item = next(candidate for candidate in catalog.principles if candidate.id == key)
-        card = _research_card(research, item.code)
+        card = cards[item.code]
         answer_id = f"research-answer-{item.code}"
         assert card.count('class="research-choice-button"') == 2
         assert card.count('data-research-answer-choice') == 2
@@ -863,9 +851,8 @@ def test_research_choices_are_buttons_that_control_their_answer() -> None:
         assert "data-correct" not in card
 
 
-def test_research_choices_use_the_shared_palette_and_touch_targets(tmp_path: Path) -> None:
-    _, _, output = _build(tmp_path)
-    css = (output / "assets/styles.css").read_text(encoding="utf-8")
+def test_research_choices_use_the_shared_palette_and_touch_targets(public_site) -> None:
+    css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
 
     button = re.search(r"\.research-choice-button\s*\{([^}]*)\}", css)
     assert button is not None
@@ -887,24 +874,8 @@ def test_research_choices_use_the_shared_palette_and_touch_targets(tmp_path: Pat
     assert "outline: 3px solid var(--blue-dark)" in focus.group(1)
 
 
-def test_research_question_controls_remain_readable_and_tappable_on_mobile(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    catalog = load_catalog()
-    catalog, questions, coverage = _sample_question_and_coverage_registries(catalog)
-    monkeypatch.setattr(
-        site_module,
-        "load_research_questions",
-        lambda actual_catalog: questions,
-    )
-    monkeypatch.setattr(
-        site_module,
-        "load_research_coverage",
-        lambda actual_catalog, actual_questions: coverage,
-    )
-    _, _, output = _build(tmp_path)
-    css = (output / "assets/styles.css").read_text(encoding="utf-8")
+def test_research_question_controls_remain_readable_and_tappable_on_mobile(public_site) -> None:
+    css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
 
     select = re.search(r"#research-coverage-filter\s*\{([^}]*)\}", css)
     disclosure = re.search(
@@ -952,10 +923,12 @@ def test_research_question_controls_remain_readable_and_tappable_on_mobile(
 
 
 def test_research_page_shows_exact_provisional_content_and_keeps_root_confirmed_only(
-    tmp_path: Path,
+    public_site,
+    steel_html,
+    catalog,
 ) -> None:
-    root, research, output = _build(tmp_path)
-    catalog = load_catalog()
+    root = steel_html
+    research = (public_site / "research/index.html").read_text(encoding="utf-8")
     by_key = {item.id: item for item in catalog.principles}
     registry = load_research_queries(catalog)
     questions = load_research_questions(catalog)
@@ -975,7 +948,7 @@ def test_research_page_shows_exact_provisional_content_and_keeps_root_confirmed_
     )
 
     assert {
-        page.relative_to(output).as_posix() for page in output.rglob("*.html")
+        page.relative_to(public_site).as_posix() for page in public_site.rglob("*.html")
     } == {
         "index.html", "404.html", "research/index.html", "chapters/steel/index.html", "chapters/rc/index.html",
         "favorites/index.html", "mastery/index.html",
@@ -1028,13 +1001,13 @@ def test_research_page_shows_exact_provisional_content_and_keeps_root_confirmed_
     assert research.count("data-research-answer-choice") == len(visible_keys) * 2
     assert research.count('<details id="research-answer-') == len(visible_keys)
 
-    codes = re.findall(r'<article class="research-card" id="([^"]+)"', research)
-    assert codes == [by_key[key].code for key in visible_keys]
+    cards = cards_by_code(research, "research-card")
+    assert list(cards) == [by_key[key].code for key in visible_keys]
     for key in visible_keys:
         item = by_key[key]
         record = questions.items[key]
         question = record.current
-        card = _research_card(research, item.code)
+        card = cards[item.code]
         assert item.id not in research
         assert f'<article class="principle-card" id="{item.code}"' not in root
         assert escape(item.principle) in card
@@ -1098,8 +1071,7 @@ def test_research_page_shows_exact_provisional_content_and_keeps_root_confirmed_
         assert f'href="#{item.code}"' in card
 
 
-def test_research_cards_use_canonical_display_order_not_registry_order() -> None:
-    catalog = load_catalog()
+def test_research_cards_use_canonical_display_order_not_registry_order(catalog) -> None:
     registry = load_research_queries(catalog)
     questions = load_research_questions(catalog)
     coverage = load_research_coverage(catalog, questions)
@@ -1132,11 +1104,8 @@ def test_research_cards_use_canonical_display_order_not_registry_order() -> None
     assert actual_codes == expected_codes
 
 
-def test_root_research_entry_is_excluded_from_the_question_sheet(
-    tmp_path: Path,
-) -> None:
-    _, _, output = _build(tmp_path)
-    css = (output / "assets/styles.css").read_text(encoding="utf-8")
+def test_root_research_entry_is_excluded_from_the_question_sheet(public_site) -> None:
+    css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
     print_rules = css.split("@media print", maxsplit=1)[1]
     match = re.search(r"\.research-entry\s*\{([^}]*)\}", print_rules)
 
@@ -1144,11 +1113,8 @@ def test_root_research_entry_is_excluded_from_the_question_sheet(
     assert "display: none !important" in match.group(1)
 
 
-def test_research_page_content_is_excluded_from_print(
-    tmp_path: Path,
-) -> None:
-    _, _, output = _build(tmp_path)
-    css = (output / "assets/styles.css").read_text(encoding="utf-8")
+def test_research_page_content_is_excluded_from_print(public_site) -> None:
+    css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
     print_rules = css.split("@media print", maxsplit=1)[1]
     hidden = re.search(
         r"\.research-warning,\s*"
@@ -1165,8 +1131,8 @@ def test_research_page_content_is_excluded_from_print(
 def test_confirmed_card_with_queries_adds_one_explanation_button_inside_answer(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     item = next(
         candidate
         for candidate in catalog.principles
@@ -1197,7 +1163,7 @@ def test_confirmed_card_with_queries_adds_one_explanation_button_inside_answer(
     )
 
     root, _, output = _build(tmp_path)
-    card = _root_card(root, item.code)
+    card = cards_by_code(root)[item.code]
     action_opening = '<div class="explanation-search-action">'
     action = card.split(action_opening, maxsplit=1)[1].split("</div>", maxsplit=1)[0]
 
@@ -1246,13 +1212,13 @@ def test_confirmed_card_with_queries_adds_one_explanation_button_inside_answer(
     assert "display: none !important" in hidden.group(1)
 
 
-def test_added_chapters_search_by_public_topic_inside_each_answer(tmp_path: Path) -> None:
-    _, _, output = _build(tmp_path)
-    for chapter in load_chapters(load_catalog().taxonomy.display_schema):
-        html = (output / "chapters" / chapter.id / "index.html").read_text(encoding="utf-8")
+def test_added_chapters_search_by_public_topic_inside_each_answer(public_site, extra_chapters) -> None:
+    for chapter in extra_chapters:
+        html = (public_site / "chapters" / chapter.id / "index.html").read_text(encoding="utf-8")
+        cards = cards_by_code(html)
         assert len(_explanation_search_links(html)) == len(chapter.principles)
         for item in chapter.principles:
-            card = _root_card(html, item.code)
+            card = cards[item.code]
             answer = card.split('class="answer-content">', 1)[1].split("</details>", 1)[0]
             _assert_explanation_beside_answer(answer)
             [(href, _, label, text)] = _explanation_search_links(answer)
@@ -1263,10 +1229,13 @@ def test_added_chapters_search_by_public_topic_inside_each_answer(tmp_path: Path
 
 
 def test_every_card_has_one_direct_explanation_search_and_no_visible_search_trails(
-    tmp_path: Path,
+    public_site,
+    steel_cards,
+    steel_html,
+    catalog,
 ) -> None:
-    root, research, output = _build(tmp_path)
-    catalog = load_catalog()
+    root = steel_html
+    research = (public_site / "research/index.html").read_text(encoding="utf-8")
     by_key = {item.id: item for item in catalog.principles}
     registry = load_research_queries(catalog)
     provisional_records = {
@@ -1302,8 +1271,9 @@ def test_every_card_has_one_direct_explanation_search_and_no_visible_search_trai
     assert len(links) + len(root_links) == len(catalog.principles)
     assert research.count('href="https://www.google.com/search?') == len(provisional_records)
     assert root.count('href="https://www.google.com/search?') == len(confirmed_records)
+    research_cards = cards_by_code(research, "research-card")
     for key in provisional_records:
-        card = _research_card(research, by_key[key].code)
+        card = research_cards[by_key[key].code]
         assert card.count('class="explanation-search-button"') == 1
         assert card.index("</dl>") < card.index(
             '<div class="explanation-search-action">'
@@ -1312,7 +1282,7 @@ def test_every_card_has_one_direct_explanation_search_and_no_visible_search_trai
             '<footer class="card-source research-card-source">'
         )
     for key in confirmed_records:
-        card = _root_card(root, by_key[key].code)
+        card = steel_cards[by_key[key].code]
         assert card.count('class="explanation-search-button"') == 1
     actual_research_queries = {
         parse_qs(urlsplit(unescape(href)).query, strict_parsing=True)["q"][0]
@@ -1372,7 +1342,7 @@ def test_every_card_has_one_direct_explanation_search_and_no_visible_search_trai
     else:
         assert research.count(disclosure) == 0
 
-    css = (output / "assets/styles.css").read_text(encoding="utf-8")
+    css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
     focus = re.search(
         r"\.explanation-search-button:focus-visible\s*\{([^}]*)\}",
         css,
@@ -1398,10 +1368,8 @@ def test_every_card_has_one_direct_explanation_search_and_no_visible_search_trai
     assert "display: none !important" in print_button.group(1)
 
 
-def test_research_page_excludes_learning_and_private_state_features(
-    tmp_path: Path,
-) -> None:
-    _, research, output = _build(tmp_path)
+def test_research_page_excludes_learning_and_private_state_features(public_site) -> None:
+    research = (public_site / "research/index.html").read_text(encoding="utf-8")
     forbidden_research_markup = (
         'class="practice-question"',
         'class="binary-choices"',
@@ -1427,15 +1395,14 @@ def test_research_page_excludes_learning_and_private_state_features(
     assert '<script id="appearance">' in research
     assert f'src="{BASE_URL}assets/research.js"' in research
     assert "assets/catalog.js" not in research
-    for page in output.rglob("*.html"):
+    for page in public_site.rglob("*.html"):
         html = page.read_text(encoding="utf-8")
         assert "/Users/" not in html
         assert ".study" not in html
         assert "2026_構造_文章問題.pdf" not in html
 
 
-def test_source_checked_query_entry_keeps_a_target_only_research_route() -> None:
-    catalog = load_catalog()
+def test_source_checked_query_entry_keeps_a_target_only_research_route(catalog) -> None:
     questions = load_research_questions(catalog)
     coverage = load_research_coverage(catalog, questions)
     item = next(candidate for candidate in catalog.principles if candidate.id == PILOT_KEYS[0])
@@ -1466,8 +1433,7 @@ def test_source_checked_query_entry_keeps_a_target_only_research_route() -> None
     assert f'href="{BASE_URL}#{item.code}"' in research
 
 
-def test_retired_research_route_follows_a_merge_to_a_confirmed_card() -> None:
-    catalog = load_catalog()
+def test_retired_research_route_follows_a_merge_to_a_confirmed_card(catalog) -> None:
     questions = load_research_questions(catalog)
     coverage = load_research_coverage(catalog, questions)
     item = next(candidate for candidate in catalog.principles if candidate.id == PILOT_KEYS[0])
@@ -1507,8 +1473,7 @@ def test_retired_research_route_follows_a_merge_to_a_confirmed_card() -> None:
     assert escape(target.principle) in transition
 
 
-def test_retired_research_split_exposes_only_previously_public_targets() -> None:
-    catalog = load_catalog()
+def test_retired_research_split_exposes_only_previously_public_targets(catalog) -> None:
     original_queries = load_research_queries(catalog)
     questions = load_research_questions(catalog)
     coverage = load_research_coverage(catalog, questions)

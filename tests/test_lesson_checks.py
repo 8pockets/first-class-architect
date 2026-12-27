@@ -12,12 +12,11 @@ from principle_catalog.question_sheet import export_question_sheet
 
 
 @pytest.fixture(scope="module")
-def books():
-    steel = catalog.load_catalog()
-    extra = chapters.load_chapters(steel.taxonomy.display_schema)
+def books(catalog_source, extra_chapters):
+    steel = catalog_source
     sheets = {key: json.dumps(export_question_sheet(steel, key, "https://preview.invalid/"))
               for key in ("steel", "rc")}
-    return steel, extra, sheets
+    return steel, extra_chapters, sheets
 
 
 @pytest.fixture

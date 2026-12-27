@@ -1,0 +1,50 @@
+"""Shared inputs for read-only checks. Tests that change inputs build their own sites."""
+
+from copy import deepcopy
+from pathlib import Path
+
+import pytest
+
+from principle_catalog.catalog import load_catalog
+from principle_catalog.chapters import load_chapters
+from principle_catalog.models import Catalog
+from principle_catalog.site import build_site
+from card_markup import cards_by_code
+
+
+@pytest.fixture(scope="session")
+def catalog_source() -> Catalog:
+    return load_catalog()
+
+
+@pytest.fixture
+def catalog(catalog_source) -> Catalog:
+    # Frozen dataclasses still contain mutable registries and assignments.
+    return deepcopy(catalog_source)
+
+
+@pytest.fixture(scope="session")
+def extra_chapters(catalog_source):
+    return load_chapters(catalog_source.taxonomy.display_schema)
+
+
+@pytest.fixture(scope="session")
+def public_build(tmp_path_factory):
+    output = tmp_path_factory.mktemp("pages") / "site"
+    counts = build_site(output, "https://8pockets.github.io/first-class-architect/")
+    return output, counts
+
+
+@pytest.fixture(scope="session")
+def public_site(public_build) -> Path:
+    return public_build[0]
+
+
+@pytest.fixture(scope="session")
+def steel_html(public_site) -> str:
+    return (public_site / "chapters/steel/index.html").read_text(encoding="utf-8")
+
+
+@pytest.fixture(scope="session")
+def steel_cards(steel_html):
+    return cards_by_code(steel_html)

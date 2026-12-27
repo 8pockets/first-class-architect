@@ -2,7 +2,7 @@ import pytest
 import yaml
 from dataclasses import replace
 
-from principle_catalog.catalog import CatalogError, load_catalog
+from principle_catalog.catalog import CatalogError
 from principle_catalog.exam_coverage import EXAM_COVERAGE_PATH, load_exam_coverage
 from principle_catalog.figures import FIGURE_IDS, question_figure
 
@@ -15,8 +15,8 @@ def altered_audit(tmp_path, edit):
     return path
 
 
-def test_ten_year_audit_distinguishes_screening_and_semantic_verification():
-    audit = load_exam_coverage(load_catalog())
+def test_ten_year_audit_distinguishes_screening_and_semantic_verification(catalog):
+    audit = load_exam_coverage(catalog)
     assert audit.years == tuple(range(2017, 2027))
     assert audit.questions == 300
     assert audit.steel_questions == 86
@@ -31,23 +31,22 @@ def test_ten_year_audit_distinguishes_screening_and_semantic_verification():
     (lambda d: d['summary'].update(questions_text_screened=299), 'count mismatch'),
     (lambda d: d['sources'][0].update(url='https://example.com/search'), 'official source'),
 ])
-def test_incomplete_or_inconsistent_screening_is_rejected(tmp_path, edit, message):
+def test_incomplete_or_inconsistent_screening_is_rejected(tmp_path, edit, message, catalog):
     with pytest.raises(CatalogError, match=message):
-        load_exam_coverage(load_catalog(), altered_audit(tmp_path,edit))
+        load_exam_coverage(catalog, altered_audit(tmp_path,edit))
 
 
-def test_a_keyword_link_alone_cannot_be_declared_verified(tmp_path):
+def test_a_keyword_link_alone_cannot_be_declared_verified(tmp_path, catalog):
     def edit(data):
         claim = next(q['claims'][0] for q in data['questions'] if q.get('claims'))
         claim['coverage'] = 'verified'
         claim.pop('verified_cards', None)
         claim.pop('verification_note', None)
     with pytest.raises(CatalogError, match='semantic review note'):
-        load_exam_coverage(load_catalog(), altered_audit(tmp_path, edit))
+        load_exam_coverage(catalog, altered_audit(tmp_path, edit))
 
 
-def test_hysteresis_claim_requires_an_actual_figure_question(tmp_path):
-    catalog = load_catalog()
+def test_hysteresis_claim_requires_an_actual_figure_question(tmp_path, catalog):
     plain = next(item.code for item in catalog.principles if not item.question.figure)
     def edit(data):
         question = next(q for q in data['questions'] if q['year']==2023 and q['question']==18)
@@ -68,8 +67,7 @@ def test_original_figures_are_versioned_accessible_and_allowlisted():
         question_figure('<svg onload="alert(1)">')
 
 
-def test_changed_teaching_content_requires_semantic_re_review():
-    catalog = load_catalog()
+def test_changed_teaching_content_requires_semantic_re_review(catalog):
     data = yaml.safe_load(EXAM_COVERAGE_PATH.read_text())
     code = next(iter(data['verified_card_revisions']))
     altered = replace(catalog, principles=tuple(
