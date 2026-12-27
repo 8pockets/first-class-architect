@@ -3,6 +3,9 @@
 
   // Pure calculations. The values used by the question stay separate from the experiment.
   const baseline = {
+    "loads-speed": { speed: 36 },
+    "loads-rt": { period: 1.2 },
+    "loads-depth": { depth: 24 },
     "timber-quantity": { length: 13 },
     "timber-balance": { smaller: 0.8 },
     "rc-order": { limit: 0.8 },
@@ -86,6 +89,12 @@
         s,
       );
     switch (kind) {
+      case "loads-speed":
+        return track("speed", "基準風速", 30, 46, 1, [30, 33, 36, 45], s, lessons[kind].format);
+      case "loads-rt":
+        return track("period", "設計用一次固有周期", 0.1, 2.4, 0.1, [0.4, 0.6, 0.9, 1.2, 1.6], s, lessons[kind].format);
+      case "loads-depth":
+        return track("depth", "地盤面からの深さ", 0, 32, 1, [0, 10, 20, 24, 32], s, lessons[kind].format);
       case "timber-quantity":
         return track("length", "存在壁量", 10, 18, 1, [11, 13, 14, 15], s, lessons[kind].format);
       case "timber-balance":
@@ -460,7 +469,52 @@
   // In tenths, the larger side is 16. All selectable ratios are exact multiples of 1/16.
   const wallRatio = smaller => Math.round(smaller * 10) / 16;
 
+  const pressureRatio = v => (v / 30) ** 2;
+  const pressureText = v => Number(pressureRatio(v).toFixed(3)) + "倍";
+  const rt = t => t <= 0.6 ? 1 : t < 1.2 ? 1 - 0.2 * (t / 0.6 - 1) ** 2 : 0.96 / t;
+  const rtText = t => rt(t).toFixed(3);
+  const underground = d => 0.1 * (1 - Math.min(d, 20) / 40);
+  const intensityText = d => underground(d).toFixed(4);
+
   const lessons = {
+    "loads-speed": {
+      lab: "風速が1.5倍なら、速度圧は？",
+      prompt: "Eを固定し、30m/sのときを1倍とします。倍率は小数第4位を四捨五入します。",
+      format: v => v + " m/s",
+      art: ({ speed }) => plot({ horizontal: "基準風速（m/s）", vertical: "速度圧の倍率",
+        ticks: [30, 34, 38, 42, 46], ceiling: 2.4, value: speed, result: pressureRatio, format: pressureText }),
+      result: ({ speed }) => ["30m/sのときの", pressureText(speed),
+        "風速の比を2回掛けます。(" + speed + " ÷ 30)² で求めた値です。"],
+      table: ({ speed }) => comparison([
+        ["基準風速", "36m/s", speed + "m/s"], ["倍率", pressureText(36), pressureText(speed)],
+      ]),
+    },
+    "loads-rt": {
+      lab: "Rtが1から下がり始めるのは？",
+      prompt: "第二種地盤のTcを0.6秒に固定します。Rtは小数第4位を四捨五入します。",
+      format: t => t.toFixed(1) + " 秒",
+      art: ({ period }) => plot({ horizontal: "設計用一次固有周期（秒）", vertical: "振動特性係数 Rt",
+        ticks: [0, 0.6, 1.2, 1.8, 2.4], ceiling: 1, value: period, result: rt, format: rtText }),
+      result: ({ period }) => ["振動特性係数 Rt", rtText(period), period <= 0.6 ?
+        "Tcまでは横ばいです。" : period < 1.2 ? "Tcを超え、2Tcに向かって曲線を描いて下がります。" :
+        "2Tc以上では、0.96を周期の秒数で割ります。"],
+      table: ({ period }) => comparison([
+        ["周期", "1.2秒", period.toFixed(1) + "秒"], ["Rt", rtText(1.2), rtText(period)],
+      ]),
+    },
+    "loads-depth": {
+      lab: "深くすると、どこまで下がる？",
+      prompt: "地震地域係数Zを1に固定し、実際の深さと式に入るHを比べます。",
+      format: d => d + " m",
+      art: ({ depth }) => plot({ horizontal: "地盤面からの深さ（m）", vertical: "水平震度の下限",
+        ticks: [0, 8, 16, 20, 24, 32], ceiling: 0.1, value: depth, result: underground, format: intensityText }),
+      result: ({ depth }) => ["水平震度の下限", intensityText(depth), depth < 20 ?
+        "実際の深さをそのまま使います。" : "深さ20mから先は、Hを20に保ちます。"],
+      table: ({ depth }) => comparison([
+        ["深さ", "24m", depth + "m"], ["H", "20", Math.min(20, depth)],
+        ["下限", intensityText(24), intensityText(depth)],
+      ]),
+    },
     "timber-quantity": {
       lab: "両方の必要量に届くのは何mから？",
       prompt: "地震11m、風14mを固定して、用意した壁の量を変えます。",
