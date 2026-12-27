@@ -12,7 +12,6 @@ from types import SimpleNamespace
 import pytest
 import yaml
 
-from principle_catalog.catalog import load_catalog
 from principle_catalog import __main__ as cli
 from principle_catalog.models import CoverageAssignment
 from principle_catalog.research_questions import (
@@ -41,8 +40,10 @@ def _write_yaml(path: Path, document: object) -> None:
     )
 
 
-def _tiny_catalog():
-    catalog = load_catalog()
+@pytest.fixture(scope="module")
+def tiny_catalog(catalog_source):
+    """Four fixed entries cover the publication states and display types."""
+    catalog = catalog_source
     selected = {PUBLISHED, *RESEARCH_KEYS}
     fixture_types = {PRINCIPLE: "principle", IDENTIFICATION: "identification", RULE: "rule"}
     principles = tuple(
@@ -307,8 +308,8 @@ def _coverage_document(catalog) -> dict[str, object]:
     return document
 
 
-def test_versioned_research_ledgers_load_a_complete_tiny_catalog(tmp_path: Path) -> None:
-    catalog = _tiny_catalog()
+def test_versioned_research_ledgers_load_a_complete_tiny_catalog(tmp_path: Path, tiny_catalog) -> None:
+    catalog = tiny_catalog
     questions_path = tmp_path / "research-questions.yaml"
     coverage_path = tmp_path / "research-coverage-tiers.yaml"
     _write_yaml(questions_path, _question_document(catalog))
@@ -327,8 +328,8 @@ def test_versioned_research_ledgers_load_a_complete_tiny_catalog(tmp_path: Path)
     assert coverage.items[RULE].current.tier == 3
 
 
-def test_public_release_digest_helpers_accept_raw_production_documents() -> None:
-    catalog = _tiny_catalog()
+def test_public_release_digest_helpers_accept_raw_production_documents(tiny_catalog) -> None:
+    catalog = tiny_catalog
     questions = _question_document(catalog)
     question_release = questions["releases"][0]
     assert research_question_release_sha256(
@@ -350,8 +351,9 @@ def test_public_release_digest_helpers_accept_raw_production_documents() -> None
 
 def test_research_questions_require_every_active_unconfirmed_item_once(
     tmp_path: Path,
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     document = _question_document(catalog)
     del document["items"][RULE]
     del document["releases"][0]["revisions"][RULE]
@@ -363,8 +365,8 @@ def test_research_questions_require_every_active_unconfirmed_item_once(
         load_research_questions(catalog, path)
 
 
-def test_research_question_code_is_immutable_catalog_identity(tmp_path: Path) -> None:
-    catalog = _tiny_catalog()
+def test_research_question_code_is_immutable_catalog_identity(tmp_path: Path, tiny_catalog) -> None:
+    catalog = tiny_catalog
     document = _question_document(catalog)
     document["items"][PRINCIPLE]["code"] = "structure.steel.changed"
     _refresh_releases(document, "questions")
@@ -383,8 +385,9 @@ def test_research_question_state_and_answer_must_agree(
     tmp_path: Path,
     state: str,
     answer: str | None,
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     document = _question_document(catalog)
     revision = document["items"][PRINCIPLE]["revision_history"][0]
     revision["state"] = state
@@ -428,8 +431,9 @@ def test_research_question_quality_constraints(
     tmp_path: Path,
     mutate,
     message: str,
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     document = _question_document(catalog)
     mutate(document["items"][PRINCIPLE]["revision_history"][0])
     _refresh_releases(document, "questions")
@@ -440,8 +444,8 @@ def test_research_question_quality_constraints(
         load_research_questions(catalog, path)
 
 
-def test_type_specific_details_must_match_the_catalog_type(tmp_path: Path) -> None:
-    catalog = _tiny_catalog()
+def test_type_specific_details_must_match_the_catalog_type(tmp_path: Path, tiny_catalog) -> None:
+    catalog = tiny_catalog
     document = _question_document(catalog)
     document["items"][RULE]["revision_history"][0]["details"] = {
         "conclusion": "誤った形",
@@ -500,8 +504,9 @@ def test_evidence_records_have_kind_specific_provenance(
     tmp_path: Path,
     evidence: list[dict[str, str]],
     message: str,
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     document = _question_document(catalog)
     document["items"][PRINCIPLE]["revision_history"][0]["evidence"] = evidence
     _refresh_releases(document, "questions")
@@ -514,8 +519,9 @@ def test_evidence_records_have_kind_specific_provenance(
 
 def test_provisional_answer_requires_ledger_official_or_two_independent_explanations(
     tmp_path: Path,
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     document = _question_document(catalog)
     revision = document["items"][PRINCIPLE]["revision_history"][0]
     revision["evidence"] = [
@@ -552,8 +558,9 @@ def test_provisional_answer_requires_ledger_official_or_two_independent_explanat
 
 def test_pending_question_allows_codex_question_and_details_support(
     tmp_path: Path,
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     document = _question_document(catalog)
     revision = document["items"][PRINCIPLE]["revision_history"][0]
     revision["state"] = "pending"
@@ -579,8 +586,9 @@ def test_pending_question_allows_codex_question_and_details_support(
 
 def test_question_revisions_are_contiguous_released_and_digest_bound(
     tmp_path: Path,
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     document = _question_document(catalog)
     second = deepcopy(document["items"][PRINCIPLE]["revision_history"][0])
     second["revision"] = 3
@@ -600,8 +608,8 @@ def test_question_revisions_are_contiguous_released_and_digest_bound(
         load_research_questions(catalog, path)
 
 
-def test_question_history_accepts_append_and_rejects_rewrite(tmp_path: Path) -> None:
-    catalog = _tiny_catalog()
+def test_question_history_accepts_append_and_rejects_rewrite(tmp_path: Path, tiny_catalog) -> None:
+    catalog = tiny_catalog
     previous = _question_document(catalog)
     current = deepcopy(previous)
     second = deepcopy(current["items"][PRINCIPLE]["revision_history"][0])
@@ -645,8 +653,9 @@ def _loaded_questions(catalog, tmp_path: Path):
 
 def test_candidate_coverage_assigns_every_question_and_global_foundation(
     tmp_path: Path,
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     questions = _loaded_questions(catalog, tmp_path)
     path = tmp_path / "coverage.yaml"
     _write_yaml(path, _coverage_document(catalog))
@@ -658,8 +667,9 @@ def test_candidate_coverage_assigns_every_question_and_global_foundation(
 
 def test_candidate_coverage_rejects_missing_items_and_unknown_reasons(
     tmp_path: Path,
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     questions = _loaded_questions(catalog, tmp_path)
     document = _coverage_document(catalog)
     del document["items"][RULE]
@@ -682,8 +692,9 @@ def test_candidate_coverage_rejects_missing_items_and_unknown_reasons(
 
 def test_candidate_foundation_is_exactly_one_per_global_subtopic(
     tmp_path: Path,
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     questions = _loaded_questions(catalog, tmp_path)
     document = _coverage_document(catalog)
     document["items"][PRINCIPLE]["revision_history"][0] = {
@@ -699,8 +710,8 @@ def test_candidate_foundation_is_exactly_one_per_global_subtopic(
         load_research_coverage(catalog, questions, path)
 
 
-def test_candidate_prerequisite_cannot_be_in_a_later_tier(tmp_path: Path) -> None:
-    catalog = _tiny_catalog()
+def test_candidate_prerequisite_cannot_be_in_a_later_tier(tmp_path: Path, tiny_catalog) -> None:
+    catalog = tiny_catalog
     questions = _loaded_questions(catalog, tmp_path)
     document = _coverage_document(catalog)
     document["items"][IDENTIFICATION]["revision_history"][0] = {
@@ -723,8 +734,9 @@ def test_candidate_prerequisite_cannot_be_in_a_later_tier(tmp_path: Path) -> Non
 
 def test_candidate_coverage_history_accepts_append_and_rejects_rewrite(
     tmp_path: Path,
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     questions = _loaded_questions(catalog, tmp_path)
     previous = _coverage_document(catalog)
     current = deepcopy(previous)
@@ -774,8 +786,9 @@ def test_candidate_coverage_history_accepts_append_and_rejects_rewrite(
 
 def test_promoted_items_leave_active_but_keep_append_only_history(
     tmp_path: Path,
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     promoted_principles = tuple(
         replace(item, editorial_status="source_checked")
         if item.id == PRINCIPLE
@@ -862,8 +875,9 @@ def test_promoted_items_leave_active_but_keep_append_only_history(
 
 def test_retired_items_leave_active_but_keep_typed_append_only_history(
     tmp_path: Path,
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     retired_identity = catalog.identities.active[PRINCIPLE]
     retired_catalog = replace(
         catalog,
@@ -945,8 +959,9 @@ def test_retired_items_leave_active_but_keep_typed_append_only_history(
 
 def test_history_allows_a_new_active_item_only_in_an_appended_release(
     tmp_path: Path,
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     complete_questions = _question_document(catalog)
     previous_questions = deepcopy(complete_questions)
     del previous_questions["items"][RULE]
@@ -1006,8 +1021,7 @@ def test_history_allows_a_new_active_item_only_in_an_appended_release(
     )
 
 
-def test_production_research_ledgers_keep_the_approved_v1_snapshot() -> None:
-    catalog = load_catalog()
+def test_production_research_ledgers_keep_the_approved_v1_snapshot(catalog) -> None:
     questions = load_research_questions(catalog)
     coverage = load_research_coverage(catalog, questions)
     assert coverage.active_keys == questions.active_keys
@@ -1105,8 +1119,9 @@ def test_production_research_ledgers_keep_the_approved_v1_snapshot() -> None:
 def test_validate_cli_loads_both_fixed_research_ledgers(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     calls: list[tuple[str, object]] = []
     questions = SimpleNamespace(
         items={key: object() for key in RESEARCH_KEYS},
@@ -1163,8 +1178,9 @@ def test_verify_research_questions_cli_compares_previous_with_fixed_current(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     previous = tmp_path / "previous-questions.yaml"
     calls: list[tuple[object, Path, Path]] = []
     monkeypatch.setattr(cli, "load_catalog", lambda: catalog)
@@ -1199,8 +1215,9 @@ def test_verify_research_coverage_cli_validates_paired_question_history(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
+    tiny_catalog,
 ) -> None:
-    catalog = _tiny_catalog()
+    catalog = tiny_catalog
     previous_coverage = tmp_path / "previous-coverage.yaml"
     previous_questions = tmp_path / "previous-questions.yaml"
     current_questions = object()

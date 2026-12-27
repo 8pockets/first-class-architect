@@ -7,12 +7,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from principle_catalog.catalog import CatalogError, load_catalog
+from principle_catalog.catalog import CatalogError
 from principle_catalog.practice import PRACTICE_PATH, load_practice, render_practice
-
-
-def _variant_rows():
-    return [variant for rows in load_practice(load_catalog()).values() for variant in rows]
 
 
 def _write_practice(tmp_path: Path, mutate) -> Path:
@@ -23,8 +19,7 @@ def _write_practice(tmp_path: Path, mutate) -> Path:
     return path
 
 
-def test_practice_has_separate_stable_identity_and_source_bounded_content() -> None:
-    catalog = load_catalog()
+def test_practice_has_separate_stable_identity_and_source_bounded_content(catalog) -> None:
     grouped = load_practice(catalog)
     rows = [variant for variants in grouped.values() for variant in variants]
     parents = {item.id: item for item in catalog.principles}
@@ -54,30 +49,29 @@ def test_practice_has_separate_stable_identity_and_source_bounded_content() -> N
     ("choices", {"A": "同じ", "B": "同じ"}, "distinct choices"),
     ("choices", {"A": "答え"}, "non-empty A and B"),
 ])
-def test_practice_rejects_invalid_contract(tmp_path, field, value, match) -> None:
+def test_practice_rejects_invalid_contract(tmp_path, field, value, match, catalog) -> None:
     path = _write_practice(tmp_path, lambda doc: doc["variants"][0].__setitem__(field, value))
     with pytest.raises(CatalogError, match=match):
-        load_practice(load_catalog(), path)
+        load_practice(catalog, path)
 
 
-def test_practice_rejects_duplicate_ids_and_unexpected_fields(tmp_path) -> None:
+def test_practice_rejects_duplicate_ids_and_unexpected_fields(tmp_path, catalog) -> None:
     duplicate = _write_practice(tmp_path, lambda doc: doc["variants"].append(doc["variants"][0]))
     with pytest.raises(CatalogError, match="unique stable slug"):
-        load_practice(load_catalog(), duplicate)
+        load_practice(catalog, duplicate)
     unknown = _write_practice(tmp_path, lambda doc: doc["variants"][0].__setitem__("raw_svg", "<svg>"))
     with pytest.raises(CatalogError, match="unexpected fields"):
-        load_practice(load_catalog(), unknown)
+        load_practice(catalog, unknown)
 
 
-def test_practice_rejects_duplicate_yaml_keys(tmp_path) -> None:
+def test_practice_rejects_duplicate_yaml_keys(tmp_path, catalog) -> None:
     path = tmp_path / "practice.yaml"
     path.write_text("version: 1\nversion: 1\nvariants: []\n", encoding="utf-8")
     with pytest.raises(CatalogError, match="invalid YAML"):
-        load_practice(load_catalog(), path)
+        load_practice(catalog, path)
 
 
-def test_practice_revision_changes_only_changed_variant(tmp_path) -> None:
-    catalog = load_catalog()
+def test_practice_revision_changes_only_changed_variant(tmp_path, catalog) -> None:
     before = {row.id: row for rows in load_practice(catalog).values() for row in rows}
     path = _write_practice(tmp_path, lambda doc: doc["variants"][0].__setitem__("explanation", "計算の説明を変更。"))
     after = {row.id: row for rows in load_practice(catalog, path).values() for row in rows}
@@ -86,8 +80,8 @@ def test_practice_revision_changes_only_changed_variant(tmp_path) -> None:
     assert all(before[key].item_id == after[key].item_id for key in before)
 
 
-def test_practice_markup_is_optional_separate_accessible_and_escaped() -> None:
-    rows = _variant_rows()
+def test_practice_markup_is_optional_separate_accessible_and_escaped(catalog) -> None:
+    rows = [variant for rows in load_practice(catalog).values() for variant in rows]
     markup = "".join(render_practice(row) for row in rows)
     assert markup.count("data-practice-panel") == 6
     assert markup.count("data-practice-choice=") == 12
@@ -111,8 +105,7 @@ def test_practice_markup_is_optional_separate_accessible_and_escaped() -> None:
         render_practice(replace(rows[0], figure="<svg>"))
 
 
-def test_main_explanations_include_worked_lines_and_actual_distinctions() -> None:
-    catalog = load_catalog()
+def test_main_explanations_include_worked_lines_and_actual_distinctions(catalog) -> None:
     items = {item.id: item for item in catalog.principles}
     area = items["S-K6-FILLET-WELD-EFFECTIVE-AREA"].display_content
     length = items["S-K6-FILLET-WELD-EFFECTIVE-LENGTH"].display_content

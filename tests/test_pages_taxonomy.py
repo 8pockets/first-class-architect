@@ -10,11 +10,12 @@ from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
+import pytest
+
 import principle_catalog.site as site_module
 from principle_catalog.catalog import (
     display_facets,
     display_principles,
-    load_catalog,
     load_public_progress,
     resolve_principle,
 )
@@ -220,12 +221,12 @@ def _patch_research_registries_for_catalog(
 
 
 def test_pages_outline_contains_exactly_the_groups_and_subtopics_with_public_cards(
-    tmp_path: Path,
+    steel_html,
+    catalog,
 ) -> None:
     outline = _TaxonomyOutline()
-    outline.feed(_built_html(tmp_path))
+    outline.feed(steel_html)
 
-    catalog = load_catalog()
     published_subtopics = {catalog.taxonomy.assignments[item.id]
                           for item in display_principles(catalog, published_only=True)}
     assert len(outline.group_depths) == sum(any(topic.id in published_subtopics for topic in group.subtopics)
@@ -235,11 +236,11 @@ def test_pages_outline_contains_exactly_the_groups_and_subtopics_with_public_car
 
 
 def test_pages_use_the_prerequisite_aware_public_order_and_taxonomy_counts(
-    tmp_path: Path,
+    steel_html,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     published = display_principles(catalog, published_only=True)
-    html = _built_html(tmp_path)
+    html = steel_html
     article_codes = re.findall(r'<article class="principle-card" id="([^"]+)"', html)
     group_count = len(catalog.taxonomy.groups)
     subtopic_count = sum(len(group.subtopics) for group in catalog.taxonomy.groups)
@@ -263,24 +264,25 @@ def test_pages_use_the_prerequisite_aware_public_order_and_taxonomy_counts(
 
 
 def test_card_uses_public_code_and_edition_reference_with_legacy_anchor(
-    tmp_path: Path,
+    steel_cards,
+    steel_html,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     item = display_principles(catalog, published_only=True)[0]
     edition = catalog.question_editions.editions[catalog.question_editions.current]
     reference = edition.reference(item.id)
-    html = _built_html(tmp_path)
+    html = steel_html
 
     assert f'id="{item.code}"' in html
     assert f'<p class="card-id">{reference}</p>' in html
     assert f'<p class="card-id">{item.code}</p>' in html
     assert (
         f'id="{item.id}" data-legacy-anchor '
-        f'data-canonical-fragment="{item.code}"' in html
+        f'data-canonical-fragment="{item.code}"' in steel_cards[item.code]
     )
     assert f'href="#{item.code}" data-principle-link' in html
     assert f'<span data-print-position>問1</span> [{reference}]' in html
-    card = _card_html(html, item.code)
+    card = steel_cards[item.code]
     assert f'id="{item.id}" data-legacy-anchor' in card
     search_text = unescape(
         re.search(r'data-search="([^"]*)"', card).group(1)  # type: ignore[union-attr]
@@ -289,22 +291,24 @@ def test_card_uses_public_code_and_edition_reference_with_legacy_anchor(
 
 
 def test_every_central_identity_route_lands_on_a_card_or_explicit_notice(
-    tmp_path: Path,
+    steel_cards,
+    steel_html,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     published = {
         item.id: item
         for item in display_principles(catalog, published_only=True)
     }
-    html = _built_html(tmp_path)
+    html = steel_html
 
     identifiers = _identity_identifiers(catalog, set(published))
     html_ids = re.findall(r'\sid="([^"]+)"', html)
-    assert len(html_ids) == len(set(html_ids))
+    unique_ids = set(html_ids)
+    assert len(html_ids) == len(unique_ids)
     for identifier in identifiers:
         resolution = resolve_principle(catalog, identifier)
         escaped_identifier = escape(identifier)
-        assert len(re.findall(rf'\sid="{re.escape(escaped_identifier)}"', html)) == 1
+        assert escaped_identifier in unique_ids
 
         if resolution.is_split:
             opening = (
@@ -319,11 +323,11 @@ def test_every_central_identity_route_lands_on_a_card_or_explicit_notice(
             item = resolution.require_one()
             if item.id in published:
                 if identifier == item.code:
-                    assert f'<article class="principle-card" id="{identifier}"' in html
+                    assert identifier in steel_cards
                 else:
                     assert (
                         f'id="{escaped_identifier}" data-legacy-anchor '
-                        f'data-canonical-fragment="{item.code}"' in html
+                        f'data-canonical-fragment="{item.code}"' in steel_cards[item.code]
                     )
                 notice = ""
             else:
@@ -341,7 +345,7 @@ def test_every_central_identity_route_lands_on_a_card_or_explicit_notice(
             if item.id in published:
                 if resolution.is_split:
                     assert f'href="#{item.code}"' in notice
-                card = _card_html(html, item.code)
+                card = steel_cards[item.code]
                 search_text = unescape(
                     re.search(r'data-search="([^"]*)"', card).group(1)  # type: ignore[union-attr]
                 )
@@ -366,11 +370,12 @@ def test_every_central_identity_route_lands_on_a_card_or_explicit_notice(
         assert escape(split_target.principle) not in html
 
 
+@pytest.mark.fixed_catalog
 def test_issued_active_card_that_becomes_private_keeps_only_generic_routes(
     tmp_path: Path,
     monkeypatch,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     public_progress = load_public_progress()
     item = next(
         candidate
@@ -479,11 +484,12 @@ def test_issued_active_card_that_becomes_private_keeps_only_generic_routes(
     assert escape(item.principle) not in html
 
 
+@pytest.mark.fixed_catalog
 def test_never_published_card_does_not_gain_public_routes_when_retired(
     tmp_path: Path,
     monkeypatch,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     issued_keys = {
         key
         for edition in catalog.question_editions.editions.values()
@@ -552,11 +558,12 @@ def test_never_published_card_does_not_gain_public_routes_when_retired(
     assert escape(item.principle) not in html
 
 
+@pytest.mark.fixed_catalog
 def test_explicit_alias_of_an_issued_retired_identity_keeps_a_public_route(
     tmp_path: Path,
     monkeypatch,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     issued_keys = {
         key
         for edition in catalog.question_editions.editions.values()
@@ -593,11 +600,12 @@ def test_explicit_alias_of_an_issued_retired_identity_keeps_a_public_route(
     )[1].split("</section>", maxsplit=1)[0]
 
 
+@pytest.mark.fixed_catalog
 def test_historical_split_stays_an_index_after_its_leaves_converge(
     tmp_path: Path,
     monkeypatch,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     published = {
         item.id: item
         for item in display_principles(catalog, published_only=True)
@@ -668,9 +676,9 @@ def test_historical_split_stays_an_index_after_its_leaves_converge(
 
 
 def test_every_prior_section_fragment_lists_its_exact_taxonomy_destinations(
-    tmp_path: Path,
+    steel_html,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     published = {
         item.id: item
         for item in display_principles(catalog, published_only=True)
@@ -706,7 +714,7 @@ def test_every_prior_section_fragment_lists_its_exact_taxonomy_destinations(
     assert k6_00_merge_targets <= routes["K6-00"]
     assert k6_06_merge_targets <= routes["K6-06"]
 
-    html = _built_html(tmp_path)
+    html = steel_html
     for section_id, targets in routes.items():
         opening = (
             f'<section class="redistribution-index legacy-route" '
@@ -740,10 +748,8 @@ def test_every_prior_section_fragment_lists_its_exact_taxonomy_destinations(
     )[1].split("</section>", maxsplit=1)[0]
 
 
-def test_legacy_route_notices_are_hidden_until_their_fragment_is_targeted(
-    tmp_path: Path,
-) -> None:
-    html = _built_html(tmp_path)
+def test_legacy_route_notices_are_hidden_until_their_fragment_is_targeted(steel_html) -> None:
+    html = steel_html
     css = Path(site_module.__file__).with_name("static").joinpath("styles.css").read_text(
         encoding="utf-8"
     )
@@ -759,18 +765,17 @@ def test_legacy_route_notices_are_hidden_until_their_fragment_is_targeted(
 
 
 def test_published_cards_put_correct_answer_and_semantic_facets_in_disclosure(
-    tmp_path: Path,
+    steel_cards,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     published = display_principles(catalog, published_only=True)
     examples = {
         item_type: next(item for item in published if item.type == item_type)
         for item_type in ("principle", "rule", "identification")
     }
-    html = _built_html(tmp_path)
 
     for item in examples.values():
-        card = _card_html(html, item.code)
+        card = steel_cards[item.code]
         facets = display_facets(catalog, item)
         assert (
             f'<details id="answer-{item.code}" class="answer-disclosure" '
@@ -794,8 +799,7 @@ def test_published_cards_put_correct_answer_and_semantic_facets_in_disclosure(
                 assert f"<dt>{escape(facet.label)}</dt><dd>—</dd>" in card
 
 
-def test_pdf_provenance_is_visible_searchable_and_filterable(tmp_path: Path) -> None:
-    catalog = load_catalog()
+def test_pdf_provenance_is_visible_searchable_and_filterable(steel_cards, steel_html, catalog) -> None:
     item = next(
         item
         for item in display_principles(catalog, published_only=True)
@@ -804,8 +808,8 @@ def test_pdf_provenance_is_visible_searchable_and_filterable(tmp_path: Path) -> 
     page_kinds = tuple(
         dict.fromkeys(catalog.audit.kind_for_page(page) for page in item.source.pages)
     )
-    html = _built_html(tmp_path)
-    card = _card_html(html, item.code)
+    html = steel_html
+    card = steel_cards[item.code]
     search_text = unescape(
         re.search(r'data-search="([^"]*)"', card).group(1)  # type: ignore[union-attr]
     )
@@ -832,11 +836,12 @@ def test_pdf_provenance_is_visible_searchable_and_filterable(tmp_path: Path) -> 
         assert f'<option value="{kind}">' in html
 
 
+@pytest.mark.fixed_catalog
 def test_authoritative_source_is_visible_searchable_and_filterable(
     tmp_path: Path,
     monkeypatch,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     item = display_principles(catalog, published_only=True)[0]
     authority = AuthoritativeSource(
         kind="law",

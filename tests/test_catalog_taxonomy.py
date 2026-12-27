@@ -52,8 +52,7 @@ def _find_section_item(
     raise AssertionError("matching catalog item not found")
 
 
-def test_display_taxonomy_assigns_every_active_card_once_to_9_by_47_tree() -> None:
-    catalog = load_catalog()
+def test_display_taxonomy_assigns_every_active_card_once_to_9_by_47_tree(catalog) -> None:
     taxonomy = catalog.taxonomy
     subtopics = [
         subtopic
@@ -75,8 +74,7 @@ def test_display_taxonomy_assigns_every_active_card_once_to_9_by_47_tree() -> No
         )
 
 
-def test_physical_source_collection_is_not_used_as_display_taxonomy() -> None:
-    catalog = load_catalog()
+def test_physical_source_collection_is_not_used_as_display_taxonomy(catalog) -> None:
     formerly_cross_cutting = next(
         item for item in catalog.principles if item.section_id == "K6-00"
     )
@@ -90,9 +88,7 @@ def test_physical_source_collection_is_not_used_as_display_taxonomy() -> None:
     )
 
 
-def test_display_order_is_deterministic_and_prerequisite_first() -> None:
-    catalog = load_catalog()
-
+def test_display_order_is_deterministic_and_prerequisite_first(catalog) -> None:
     ordered = display_principles(catalog)
     repeated = display_principles(catalog)
     positions = {item.id: index for index, item in enumerate(ordered)}
@@ -115,8 +111,7 @@ def test_display_order_is_deterministic_and_prerequisite_first() -> None:
         )
 
 
-def test_current_question_edition_covers_each_published_card_once() -> None:
-    catalog = load_catalog()
+def test_current_question_edition_covers_each_published_card_once(catalog) -> None:
     editions = catalog.question_editions
     current = editions.editions[editions.current]
     published = {
@@ -145,13 +140,13 @@ def test_current_question_edition_covers_each_published_card_once() -> None:
     ]
 
 
-def test_archived_question_edition_can_reference_a_retired_key() -> None:
-    catalog = load_catalog()
+def test_archived_question_edition_can_reference_a_retired_key(catalog) -> None:
     archived = catalog.question_editions.editions["K6-R1"]
 
     assert set(archived.assignments) & set(catalog.migration.retired)
 
 
+@pytest.mark.fixed_catalog
 def test_question_edition_history_rejects_rewriting_a_past_assignment(
     tmp_path: Path,
 ) -> None:
@@ -173,6 +168,7 @@ def test_question_edition_history_rejects_rewriting_a_past_assignment(
         validate_question_edition_history(previous, current)
 
 
+@pytest.mark.fixed_catalog
 def test_taxonomy_change_requires_its_own_audit_hash(tmp_path: Path) -> None:
     root = tmp_path / "steel"
     shutil.copytree(CATALOG_ROOT, root)
@@ -188,6 +184,7 @@ def test_taxonomy_change_requires_its_own_audit_hash(tmp_path: Path) -> None:
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_question_order_has_its_own_audit_hash(
     tmp_path: Path,
 ) -> None:
@@ -205,6 +202,7 @@ def test_question_order_has_its_own_audit_hash(
         load_catalog(manifest_path)
 
 
+@pytest.mark.fixed_catalog
 def test_prerequisite_change_requires_only_its_audit_hash(tmp_path: Path) -> None:
     root = tmp_path / "steel"
     shutil.copytree(CATALOG_ROOT, root)
@@ -236,8 +234,10 @@ def test_prerequisite_change_requires_only_its_audit_hash(tmp_path: Path) -> Non
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_physical_collection_reordering_does_not_change_semantic_audits(
     tmp_path: Path,
+    catalog,
 ) -> None:
     root = tmp_path / "steel"
     shutil.copytree(CATALOG_ROOT, root)
@@ -268,13 +268,11 @@ def test_physical_collection_reordering_does_not_change_semantic_audits(
     reordered = load_catalog(root / "manifest.yaml")
 
     assert reordered.manifest.question_audit_sha256 == (
-        load_catalog().manifest.question_audit_sha256
+        catalog.manifest.question_audit_sha256
     )
 
 
-def test_source_model_exposes_pdf_and_optional_authoritative_source_kinds() -> None:
-    catalog = load_catalog()
-
+def test_source_model_exposes_pdf_and_optional_authoritative_source_kinds(catalog) -> None:
     assert all(("pdf" in item.source.kinds) == bool(item.source.pages) for item in catalog.principles)
     supplemental = [item for item in catalog.principles if not item.source.pages]
     assert supplemental
@@ -291,8 +289,7 @@ def test_source_model_exposes_pdf_and_optional_authoritative_source_kinds() -> N
     assert all(item.verification.explanation_completeness for item in catalog.principles)
 
 
-def test_every_published_rule_and_identification_has_typed_display_content() -> None:
-    catalog = load_catalog()
+def test_every_published_rule_and_identification_has_typed_display_content(catalog) -> None:
     typed_items = [
         item
         for item in catalog.principles
@@ -326,8 +323,7 @@ def test_every_published_rule_and_identification_has_typed_display_content() -> 
                   if facets.lesson else ("定義", "識別条件", "混同注意"))
 
 
-def test_unpublished_untyped_item_keeps_generic_labels() -> None:
-    catalog = load_catalog()
+def test_unpublished_untyped_item_keeps_generic_labels(catalog) -> None:
     item = replace(next(
         item
         for item in catalog.principles
@@ -345,6 +341,7 @@ def test_unpublished_untyped_item_keeps_generic_labels() -> None:
     assert facets.secondary.values == (item.reason,)
 
 
+@pytest.mark.fixed_catalog
 def test_published_typed_display_content_is_required_and_exact(tmp_path: Path) -> None:
     root = tmp_path / "steel"
     shutil.copytree(CATALOG_ROOT, root)
@@ -379,6 +376,7 @@ def test_published_typed_display_content_is_required_and_exact(tmp_path: Path) -
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_typed_display_content_change_requires_content_reaudit(tmp_path: Path) -> None:
     root = tmp_path / "steel"
     shutil.copytree(CATALOG_ROOT, root)
@@ -397,8 +395,10 @@ def test_typed_display_content_change_requires_content_reaudit(tmp_path: Path) -
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_optional_authoritative_source_and_review_fields_are_loaded(
     tmp_path: Path,
+    catalog,
 ) -> None:
     root = tmp_path / "steel"
     shutil.copytree(CATALOG_ROOT, root)
@@ -449,7 +449,7 @@ def test_optional_authoritative_source_and_review_fields_are_loaded(
 
     item = next(
         item
-        for item in _load_section(selected_path, load_catalog().manifest)
+        for item in _load_section(selected_path, catalog.manifest)
         if item.id == selected["id"]
     )
 

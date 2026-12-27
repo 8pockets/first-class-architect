@@ -7,9 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from principle_catalog.catalog import coverage_introduction_order, display_principles, load_catalog
-from principle_catalog.research import load_research_queries
-from principle_catalog.site import _page, build_site
+from principle_catalog.catalog import coverage_introduction_order, display_principles
 
 
 BASE_URL = "https://8pockets.github.io/first-class-architect/"
@@ -39,10 +37,8 @@ class Markup(HTMLParser):
 
 
 @pytest.fixture(scope="module")
-def page():
-    catalog = load_catalog()
-    html = _page(BASE_URL, catalog, load_research_queries(catalog))
-    return catalog, html, Markup(html)
+def page(catalog_source, steel_html):
+    return catalog_source, steel_html, Markup(steel_html)
 
 
 def test_entry_is_progressively_enhanced_and_keeps_existing_cards(page):
@@ -284,8 +280,6 @@ def test_card_action_icons_keep_accessible_names_and_native_disclosures(page):
             assert action["attrs"].get("aria-label", "").startswith(("もう一度解く：", "解説依頼文をコピー："))
 
 
-def test_new_script_assets_are_copied_to_static_release(tmp_path):
-    output = tmp_path / "site"
-    build_site(output, BASE_URL)
+def test_new_script_assets_are_copied_to_static_release(public_site):
     for name in ("study-session.js", "study-ui.js", "practice-ui.js"):
-        assert (output / "assets" / name).read_text(encoding="utf-8") == (Path("principle_catalog/static") / name).read_text(encoding="utf-8")
+        assert (public_site / "assets" / name).read_text(encoding="utf-8") == (Path("principle_catalog/static") / name).read_text(encoding="utf-8")

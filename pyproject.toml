@@ -15,3 +15,6 @@ dev = [
 [tool.pytest.ini_options]
 addopts = "-q"
 testpaths = ["tests"]
+markers = [
+    "fixed_catalog: exercise a scenario with the fixed CI data instead of checking the current publication",
+]

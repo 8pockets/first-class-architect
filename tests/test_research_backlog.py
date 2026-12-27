@@ -4,7 +4,6 @@ from pathlib import Path
 
 import yaml
 
-from principle_catalog.catalog import load_catalog
 
 
 BACKLOG_PATH = Path("data/principles/steel/research-backlog.yaml")
@@ -16,8 +15,7 @@ def _backlog() -> dict[str, object]:
     return loaded
 
 
-def test_public_coverage_backlog_is_the_exact_unpublished_primary_code_gap() -> None:
-    catalog = load_catalog()
+def test_public_coverage_backlog_is_the_exact_unpublished_primary_code_gap(catalog) -> None:
     backlog = _backlog()["public_coverage_backlog"]
     assert isinstance(backlog, dict)
     codes = backlog["primary_question_codes"]
@@ -42,8 +40,7 @@ def test_public_coverage_backlog_is_the_exact_unpublished_primary_code_gap() -> 
     assert len(codes) == len(set(codes))
 
 
-def test_resolved_topic_backlog_preserves_the_original_fire_and_special_load_scope() -> None:
-    catalog = load_catalog()
+def test_resolved_topic_backlog_preserves_the_original_fire_and_special_load_scope(catalog) -> None:
     data = _backlog()
     backlog = data["initial_snapshot"]["topic_backlog"]
     assert isinstance(backlog, dict)
@@ -76,8 +73,9 @@ def test_resolved_topic_backlog_preserves_the_original_fire_and_special_load_sco
     assert data["topic_backlog"]["status"] == "resolved"
 
 
-def test_resolved_authoritative_backlog_uses_allowed_sources_and_preserves_original_keys() -> None:
-    catalog = load_catalog()
+def test_resolved_authoritative_backlog_uses_allowed_sources_and_preserves_original_keys(
+    catalog,
+) -> None:
     data = _backlog()
     policy = data["policy"]
     backlog = data["initial_snapshot"]["authoritative_source_backlog"]
@@ -104,8 +102,7 @@ def test_resolved_authoritative_backlog_uses_allowed_sources_and_preserves_origi
     assert data["authoritative_source_backlog"]["status"] == "resolved"
 
 
-def test_atomicity_source_gap_is_resolved_without_deleting_its_original_audit_trail() -> None:
-    catalog = load_catalog()
+def test_atomicity_source_gap_is_resolved_without_deleting_its_original_audit_trail(catalog) -> None:
     data = _backlog()
     backlog = data["initial_snapshot"]["source_gap_backlog"]
     assert isinstance(backlog, dict)
@@ -127,11 +124,11 @@ def test_atomicity_source_gap_is_resolved_without_deleting_its_original_audit_tr
     assert data["source_gap_backlog"]["status"] == "resolved"
 
 
-def test_backlog_resolution_retains_the_initial_30_primary_codes_and_a_report() -> None:
+def test_backlog_resolution_retains_the_initial_30_primary_codes_and_a_report(catalog) -> None:
     data = _backlog()
     original = data["initial_snapshot"]["public_coverage_backlog"]
     assert original["count"] == len(original["primary_question_codes"]) == 30
     assert len(set(original["primary_question_codes"])) == 30
-    assert set(original["primary_question_codes"]) <= set(load_catalog().audit.primary_question_codes)
+    assert set(original["primary_question_codes"]) <= set(catalog.audit.primary_question_codes)
     assert data["status"] == "resolved"
     assert Path(data["resolution_report"]).is_file()

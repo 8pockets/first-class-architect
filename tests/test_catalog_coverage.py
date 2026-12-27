@@ -69,8 +69,7 @@ def _refresh_scheme_digest(scheme: dict[str, object]) -> None:
     scheme["content_sha256"] = _scheme_digest(scheme)
 
 
-def test_coverage_views_are_cumulative_filters_of_the_existing_display_order() -> None:
-    catalog = load_catalog()
+def test_coverage_views_are_cumulative_filters_of_the_existing_display_order(catalog) -> None:
     published = display_principles(catalog, published_only=True)
 
     foundation = coverage_principles(catalog, ceiling=1)
@@ -93,9 +92,7 @@ def test_coverage_views_are_cumulative_filters_of_the_existing_display_order() -
     )
 
 
-def test_manifest_uses_the_fixed_independently_audited_coverage_projection() -> None:
-    catalog = load_catalog()
-
+def test_manifest_uses_the_fixed_independently_audited_coverage_projection(catalog) -> None:
     assert catalog.manifest.projection_paths["coverage_tiers"] == (
         CATALOG_ROOT / "coverage-tiers.yaml"
     )
@@ -111,8 +108,7 @@ def test_manifest_uses_the_fixed_independently_audited_coverage_projection() -> 
     }
 
 
-def test_original_coverage_scheme_preserves_the_agreed_balancing_constraints() -> None:
-    catalog = load_catalog()
+def test_original_coverage_scheme_preserves_the_agreed_balancing_constraints(catalog) -> None:
     scheme = catalog.coverage.schemes["steel-coverage-v1"]
 
     assert scheme.constraints.tier_counts == {1: 32, 2: 42, 3: 42}
@@ -134,8 +130,7 @@ def test_original_coverage_scheme_preserves_the_agreed_balancing_constraints() -
     ) == list(range(1, 117))
 
 
-def test_current_coverage_constraints_match_the_current_published_questions() -> None:
-    catalog = load_catalog()
+def test_current_coverage_constraints_match_the_current_published_questions(catalog) -> None:
     scheme = catalog.coverage.schemes[catalog.coverage.current]
     published = display_principles(catalog, published_only=True)
     assert set(scheme.assignments) == {item.id for item in published}
@@ -148,6 +143,7 @@ def test_current_coverage_constraints_match_the_current_published_questions() ->
     assert scheme.constraints.foundation_covers_all_published_subtopics is True
 
 
+@pytest.mark.fixed_catalog
 def test_manifest_rejects_coverage_projection_path_substitution(tmp_path: Path) -> None:
     root = _copy_catalog(tmp_path)
     shadow = root / "shadow-coverage-tiers.yaml"
@@ -164,6 +160,7 @@ def test_manifest_rejects_coverage_projection_path_substitution(tmp_path: Path) 
         load_catalog(manifest_path)
 
 
+@pytest.mark.fixed_catalog
 def test_catalog_rejects_unknown_coverage_reasons(tmp_path: Path) -> None:
     root = _copy_catalog(tmp_path)
     path = root / "coverage-tiers.yaml"
@@ -180,6 +177,7 @@ def test_catalog_rejects_unknown_coverage_reasons(tmp_path: Path) -> None:
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_catalog_rejects_coverage_assignment_changed_without_scheme_digest(
     tmp_path: Path,
 ) -> None:
@@ -207,6 +205,7 @@ def test_catalog_rejects_coverage_assignment_changed_without_scheme_digest(
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_catalog_rejects_noncontiguous_coverage_introduction_order(
     tmp_path: Path,
 ) -> None:
@@ -225,6 +224,7 @@ def test_catalog_rejects_noncontiguous_coverage_introduction_order(
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_catalog_rejects_coverage_projection_without_independent_audit(
     tmp_path: Path,
 ) -> None:
@@ -241,6 +241,7 @@ def test_catalog_rejects_coverage_projection_without_independent_audit(
         load_catalog(manifest_path)
 
 
+@pytest.mark.fixed_catalog
 def test_current_coverage_scheme_must_assign_every_published_question(
     tmp_path: Path,
 ) -> None:
@@ -265,8 +266,8 @@ def test_current_coverage_scheme_must_assign_every_published_question(
         load_catalog(root / "manifest.yaml")
 
 
-def test_same_tier_prerequisites_must_be_introduced_first(tmp_path: Path) -> None:
-    catalog = load_catalog()
+@pytest.mark.fixed_catalog
+def test_same_tier_prerequisites_must_be_introduced_first(tmp_path: Path, catalog) -> None:
     current = catalog.coverage.schemes[catalog.coverage.current]
     by_id = {item.id: item for item in catalog.principles}
     dependent, prerequisite = next(
@@ -301,8 +302,8 @@ def test_same_tier_prerequisites_must_be_introduced_first(tmp_path: Path) -> Non
         load_catalog(root / "manifest.yaml")
 
 
-def test_prerequisite_cannot_be_in_a_later_coverage_tier(tmp_path: Path) -> None:
-    catalog = load_catalog()
+@pytest.mark.fixed_catalog
+def test_prerequisite_cannot_be_in_a_later_coverage_tier(tmp_path: Path, catalog) -> None:
     current = catalog.coverage.schemes[catalog.coverage.current]
     by_id = {item.id: item for item in catalog.principles}
     prerequisite, dependent = next(
@@ -343,6 +344,7 @@ def test_prerequisite_cannot_be_in_a_later_coverage_tier(tmp_path: Path) -> None
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_coverage_answer_targets_are_validated_against_questions(
     tmp_path: Path,
 ) -> None:
@@ -360,6 +362,7 @@ def test_coverage_answer_targets_are_validated_against_questions(
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_coverage_type_targets_are_validated_against_cards(tmp_path: Path) -> None:
     root = _copy_catalog(tmp_path)
     path = root / "coverage-tiers.yaml"
@@ -375,6 +378,7 @@ def test_coverage_type_targets_are_validated_against_cards(tmp_path: Path) -> No
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_coverage_introduction_order_enforces_the_answer_run_limit(
     tmp_path: Path,
 ) -> None:
@@ -390,10 +394,11 @@ def test_coverage_introduction_order_enforces_the_answer_run_limit(
         load_catalog(root / "manifest.yaml")
 
 
+@pytest.mark.fixed_catalog
 def test_foundation_requires_one_representative_per_published_subtopic(
     tmp_path: Path,
+    catalog,
 ) -> None:
-    catalog = load_catalog()
     current = catalog.coverage.schemes[catalog.coverage.current]
     dependents = {
         prerequisite
@@ -443,8 +448,7 @@ def test_foundation_requires_one_representative_per_published_subtopic(
         load_catalog(root / "manifest.yaml")
 
 
-def test_new_candidates_unlock_tiers_from_initial_introduction_only() -> None:
-    catalog = load_catalog()
+def test_new_candidates_unlock_tiers_from_initial_introduction_only(catalog) -> None:
     introduced = coverage_introduction_order(catalog)
     state = {
         "items": [
@@ -484,8 +488,7 @@ def test_new_candidates_unlock_tiers_from_initial_introduction_only() -> None:
     assert unlocked_coverage_tier(catalog, state) == 3
 
 
-def test_missing_study_records_remain_not_started_and_explicit_ceiling_is_pure() -> None:
-    catalog = load_catalog()
+def test_missing_study_records_remain_not_started_and_explicit_ceiling_is_pure(catalog) -> None:
     state = {"items": []}
 
     before = repr(state)
@@ -496,8 +499,7 @@ def test_missing_study_records_remain_not_started_and_explicit_ceiling_is_pure()
     assert unlocked_coverage_tier(catalog, state) == 1
 
 
-def test_new_candidates_reject_duplicate_coverage_records() -> None:
-    catalog = load_catalog()
+def test_new_candidates_reject_duplicate_coverage_records(catalog) -> None:
     key = coverage_introduction_order(catalog, ceiling=1)[0].id
     state = {
         "items": [
@@ -510,8 +512,7 @@ def test_new_candidates_reject_duplicate_coverage_records() -> None:
         new_study_candidates(catalog, state)
 
 
-def test_new_candidates_reject_unknown_coverage_statuses() -> None:
-    catalog = load_catalog()
+def test_new_candidates_reject_unknown_coverage_statuses(catalog) -> None:
     foundation = coverage_introduction_order(catalog, ceiling=1)
     state = {
         "items": [
@@ -524,8 +525,7 @@ def test_new_candidates_reject_unknown_coverage_statuses() -> None:
         unlocked_coverage_tier(catalog, state)
 
 
-def test_new_candidates_do_not_return_or_reinterpret_review_queue_items() -> None:
-    catalog = load_catalog()
+def test_new_candidates_do_not_return_or_reinterpret_review_queue_items(catalog) -> None:
     introduced = coverage_introduction_order(catalog, ceiling=1)
     urgent = introduced[0]
     state = {
@@ -542,7 +542,8 @@ def test_new_candidates_do_not_return_or_reinterpret_review_queue_items() -> Non
     assert state["items"][0]["status"] == "failed_retest_due"
 
 
-def test_new_study_candidates_cli_lists_eligible_new_items_only(tmp_path) -> None:
+@pytest.mark.fixed_catalog
+def test_new_study_candidates_cli_lists_eligible_new_items_only(tmp_path, catalog) -> None:
     state_path = tmp_path / "state.json"
     state_path.write_text('{"items": []}\n', encoding="utf-8")
 
@@ -564,10 +565,11 @@ def test_new_study_candidates_cli_lists_eligible_new_items_only(tmp_path) -> Non
 
     lines = completed.stdout.splitlines()
     assert lines[0].startswith("eligible new items only")
-    assert len(lines[1:]) == len(coverage_principles(load_catalog(), ceiling=1))
+    assert len(lines[1:]) == len(coverage_principles(catalog, ceiling=1))
     assert state_path.read_text(encoding="utf-8") == '{"items": []}\n'
 
 
+@pytest.mark.fixed_catalog
 def test_coverage_history_allows_only_append_only_new_versions(tmp_path: Path) -> None:
     previous = tmp_path / "previous.yaml"
     current = tmp_path / "current.yaml"
@@ -594,6 +596,7 @@ def test_coverage_history_allows_only_append_only_new_versions(tmp_path: Path) -
         validate_coverage_tier_history(previous, current)
 
 
+@pytest.mark.fixed_catalog
 def test_coverage_history_rejects_rewriting_an_existing_scheme(
     tmp_path: Path,
 ) -> None:
@@ -627,6 +630,7 @@ def test_coverage_history_rejects_rewriting_an_existing_scheme(
         validate_coverage_tier_history(previous, current)
 
 
+@pytest.mark.fixed_catalog
 def test_current_coverage_scheme_must_be_the_highest_version(
     tmp_path: Path,
 ) -> None:

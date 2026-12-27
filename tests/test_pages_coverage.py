@@ -6,17 +6,10 @@ import re
 from collections import Counter
 from dataclasses import replace
 from html import unescape
-from pathlib import Path
 
-from principle_catalog.catalog import display_principles, load_catalog
+from principle_catalog.catalog import display_principles
 from principle_catalog.research import load_research_queries
-from principle_catalog.site import _taxonomy_nav, _taxonomy_sections, build_site
-
-
-def _built_html(tmp_path: Path) -> str:
-    output = tmp_path / "site"
-    build_site(output, "https://8pockets.github.io/first-class-architect/")
-    return (output / "chapters/steel/index.html").read_text(encoding="utf-8")
+from principle_catalog.site import _taxonomy_nav, _taxonomy_sections
 
 
 def _card_openings(html: str) -> list[str]:
@@ -24,10 +17,10 @@ def _card_openings(html: str) -> list[str]:
 
 
 def test_pages_default_to_all_cards_and_expose_single_and_cumulative_coverage_filters(
-    tmp_path: Path,
+    steel_html,
+    catalog,
 ) -> None:
-    html = _built_html(tmp_path)
-    catalog = load_catalog()
+    html = steel_html
     cards = _card_openings(html)
 
     assert '<select id="coverage-filter">' in html
@@ -84,10 +77,7 @@ def test_pages_default_to_all_cards_and_expose_single_and_cumulative_coverage_fi
     assert html.count(f"{catalog.question_editions.current} Q") >= len(cards)
 
 
-def test_zero_public_fire_group_shows_only_aggregate_pending_coverage(
-    tmp_path: Path,
-) -> None:
-    catalog = load_catalog()
+def test_zero_public_fire_group_shows_only_aggregate_pending_coverage(catalog) -> None:
     queries = load_research_queries(catalog)
     fire_subtopics = {
         subtopic.id

@@ -10,13 +10,11 @@ import pytest
 import yaml
 
 from principle_catalog.catalog import (
-    CatalogError, _load_section, display_facets, display_principles, load_catalog,
+    CatalogError, _load_section, display_facets, display_principles,
 )
 from principle_catalog.models import AuthoritativeSource, DisplayFacet
 from principle_catalog.research import ResearchQueryPair
-from principle_catalog.site import _card, _content_revision, _question_revision, build_site
-
-BASE_URL = "https://8pockets.github.io/first-class-architect/"
+from principle_catalog.site import _card, _content_revision, _question_revision
 
 
 def _render(catalog, item, *, facets=None, number=1, reference="K6-R99 Q001"):
@@ -63,8 +61,7 @@ class _InitialAccessibleText(HTMLParser):
             self.values.append(data)
 
 
-def test_question_revision_tracks_question_and_taught_content_not_number_or_order():
-    catalog = load_catalog()
+def test_question_revision_tracks_question_and_taught_content_not_number_or_order(catalog):
     item = display_principles(catalog, published_only=True)[0]
     baseline = _revision(_render(catalog, item))
     assert baseline == _revision(_render(catalog, replace(item, order=item.order + 1), number=999, reference="K6-R100 Q999"))
@@ -84,8 +81,7 @@ def test_question_revision_tracks_question_and_taught_content_not_number_or_orde
     assert baseline == _revision(_render(catalog, replace(item, source=replace(item.source, question_codes=()))))
 
 
-def test_rewording_preserves_only_reviewed_content_and_keeps_new_objectives_separate():
-    catalog = load_catalog()
+def test_rewording_preserves_only_reviewed_content_and_keeps_new_objectives_separate(catalog):
     items = {item.id: item for item in catalog.principles}
     for item in items.values():
         if not item.review_revision:
@@ -107,8 +103,7 @@ def test_rewording_preserves_only_reviewed_content_and_keeps_new_objectives_sepa
         assert _revision(_render(catalog, items[key])) != previous
 
 
-def test_answer_title_and_semantic_code_do_not_leak_via_initial_text_or_accessible_labels():
-    catalog = load_catalog()
+def test_answer_title_and_semantic_code_do_not_leak_via_initial_text_or_accessible_labels(catalog):
     item = replace(display_principles(catalog, published_only=True)[0],
                    principle="ANSWER_TITLE_SENTINEL", code="structure.steel.answer-name-sentinel")
     item = replace(item, source=replace(item.source, authoritative_sources=(
@@ -137,12 +132,14 @@ def test_answer_title_and_semantic_code_do_not_leak_via_initial_text_or_accessib
     assert 'data-answer-choice="A"' in html and 'data-answer-choice="B"' in html
 
 
-def test_browser_history_keeps_local_records_without_manual_controls_or_outbound_requests(tmp_path: Path):
-    build_site(tmp_path / "site", BASE_URL)
-    output = tmp_path / "site"
-    html = (output / "chapters/steel/index.html").read_text(encoding="utf-8")
-    history = (output / "assets/answer-history.js").read_text(encoding="utf-8")
-    script = (output / "assets/catalog.js").read_text(encoding="utf-8")
+def test_browser_history_keeps_local_records_without_manual_controls_or_outbound_requests(
+    public_site,
+    steel_html,
+    catalog,
+):
+    html = steel_html
+    history = (public_site / "assets/answer-history.js").read_text(encoding="utf-8")
+    script = (public_site / "assets/catalog.js").read_text(encoding="utf-8")
     assert html.index('assets/answer-history.js') < html.index('assets/catalog.js')
     for asset in ("answer-history.js", "catalog.js"):
         tag = re.search(rf'<script[^>]+src="[^"]*/assets/{re.escape(asset)}(?:\?v=[a-f0-9]{{12}})?"[^>]*>', html)
@@ -158,7 +155,7 @@ def test_browser_history_keeps_local_records_without_manual_controls_or_outbound
     for value in ("all", "unanswered", "review", "priority", "history"):
         select = html.split('<select id="review-filter">', 1)[1].split("</select>", 1)[0]
         assert f'value="{value}"' in select
-    published_count = len(display_principles(load_catalog(), published_only=True))
+    published_count = len(display_principles(catalog, published_only=True))
     for marker in ('data-study-id="', 'data-question-revision="', "data-answer-result", "data-answer-status-details",
                    "data-answer-retry", "data-answer-history-list", "data-retention hidden", "data-recall-rating hidden"):
         assert html.count(marker) == published_count
@@ -166,9 +163,8 @@ def test_browser_history_keeps_local_records_without_manual_controls_or_outbound
     assert re.findall(r'data-rating="(\d)"', html) == ["1", "2", "3", "4"]
 
 
-def test_print_sheet_hides_history_result_retry_and_answers_without_choice_scoring_colors(tmp_path: Path):
-    build_site(tmp_path / "site", BASE_URL)
-    css = (tmp_path / "site/assets/styles.css").read_text(encoding="utf-8")
+def test_print_sheet_hides_history_result_retry_and_answers_without_choice_scoring_colors(public_site):
+    css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
     print_css = css.split("@media print", 1)[1]
     for selector in (".answer-feedback", ".answer-history", ".answer-retry", ".study-history-controls",
                      ".answer-disclosure", ".retention", ".recall-rating"):
@@ -190,8 +186,7 @@ def test_print_sheet_hides_history_result_retry_and_answers_without_choice_scori
     assert "data-answer-feedback" not in print_css
 
 
-def _typed_fixture(tmp_path, item_type):
-    catalog = load_catalog()
+def _typed_fixture(catalog, tmp_path, item_type):
     for path in catalog.manifest.section_files:
         document = yaml.safe_load(path.read_text(encoding="utf-8"))
         candidate = next((item for item in document["principles"]
@@ -201,13 +196,17 @@ def _typed_fixture(tmp_path, item_type):
             candidate["reason"] = "教材に記載なし"
             candidate["verification"] = {"statement_source": "verified", "explanation_completeness": "complete", "conditions_completeness": "complete"}
             fixture = tmp_path / f"{item_type}.yaml"
-            return catalog, document, candidate, fixture
+            return document, candidate, fixture
     raise AssertionError(f"missing {item_type} fixture")
 
 
 @pytest.mark.parametrize("item_type", ["rule", "identification"])
-def test_typed_legacy_reason_gap_is_allowed_only_with_explicit_verified_display(tmp_path: Path, item_type):
-    catalog, document, item, fixture = _typed_fixture(tmp_path, item_type)
+def test_typed_legacy_reason_gap_is_allowed_only_with_explicit_verified_display(
+    tmp_path: Path,
+    item_type,
+    catalog,
+):
+    document, item, fixture = _typed_fixture(catalog, tmp_path, item_type)
     def load():
         fixture.write_text(yaml.safe_dump(document, allow_unicode=True, sort_keys=False), encoding="utf-8")
         return _load_section(fixture, catalog.manifest)
@@ -225,8 +224,8 @@ def test_typed_legacy_reason_gap_is_allowed_only_with_explicit_verified_display(
         load()
 
 
-def test_principle_reason_gap_remains_rejected(tmp_path: Path):
-    catalog, document, item, fixture = _typed_fixture(tmp_path, "principle")
+def test_principle_reason_gap_remains_rejected(tmp_path: Path, catalog):
+    document, item, fixture = _typed_fixture(catalog, tmp_path, "principle")
     fixture.write_text(yaml.safe_dump(document, allow_unicode=True, sort_keys=False), encoding="utf-8")
     with pytest.raises(CatalogError, match="source gap"):
         _load_section(fixture, catalog.manifest)

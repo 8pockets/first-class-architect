@@ -5,6 +5,7 @@ import yaml
 
 CI_PATH = Path(".github/workflows/ci.yml")
 PAGES_PATH = Path(".github/workflows/pages.yml")
+REGRESSION_PATH = Path(".github/workflows/regression.yml")
 
 
 def _workflow(path: Path) -> dict[str, object]:
@@ -31,6 +32,47 @@ def test_ci_runs_for_pull_requests_without_write_permissions() -> None:
     assert "--frozen" not in text
 
 
+def test_fixed_catalog_jobs_do_not_supply_release_assets():
+    fixed = _workflow(REGRESSION_PATH)
+    assert fixed["permissions"] == {"contents": "read"}
+    steps = fixed["jobs"]["test"]["steps"]
+    assert not any("upload" in step.get("uses", "") for step in steps)
+    checkout = next(step for step in steps if step["name"] == "Checkout")
+    assert checkout["with"]["fetch-depth"] == "0"
+    commands = [step.get("run", "") for step in steps]
+    restore = commands.index('git restore --source="$FIXTURE_COMMIT" --worktree -- data')
+    assert len(steps[restore]["env"]["FIXTURE_COMMIT"]) == 40
+    assert restore < commands.index("uv run --locked python -m pytest -m fixed_catalog")
+    browser = next(n for n, command in enumerate(commands) if "npm run test:pwa" in command)
+    build = next(n for n, command in enumerate(commands) if "build --target workers" in command)
+    assert restore < build < browser
+    assert steps[build]["if"] == steps[browser]["if"] == "inputs.browser"
+
+    for path, job_name in ((CI_PATH, "catalog"), (PAGES_PATH, "build")):
+        jobs = _workflow(path)["jobs"]
+        assert jobs["regression"]["uses"] == f"./{REGRESSION_PATH}"
+        assert "with" not in jobs["regression"]
+        live = jobs[job_name]["steps"]
+        assert not any("git restore" in step.get("run", "") for step in live)
+        assert any(step.get("run") == 'uv run --locked python -m pytest -m "not fixed_catalog"' for step in live)
+        assert any("principle_catalog validate" in step.get("run", "") for step in live)
+
+
+def test_ci_requires_current_catalog_fixed_scenarios_and_browser_before_deploy():
+    jobs = _workflow(CI_PATH)["jobs"]
+    assert jobs["browser"]["uses"] == f"./{REGRESSION_PATH}"
+    assert jobs["browser"]["with"]["browser"] == "true"
+    gate = jobs["validate"]
+    assert gate["if"] == "always()"
+    assert set(gate["needs"]) == {"catalog", "regression", "browser"}
+    for job in gate["needs"]:
+        assert "needs" not in jobs[job]
+        assert 'test "${{ needs.' + job + '.result }}" = success' in gate["steps"][0]["run"]
+    assert jobs["deploy-production"]["needs"] == "validate"
+    upload = next(step for step in jobs["catalog"]["steps"] if "upload-artifact" in step.get("uses", ""))
+    assert upload["with"]["path"] == "_site-worker/"
+
+
 def test_pages_deploys_only_main_and_separates_permissions() -> None:
     workflow = _workflow(PAGES_PATH)
     triggers = workflow["on"]
@@ -49,9 +91,8 @@ def test_pages_deploys_only_main_and_separates_permissions() -> None:
         "pages": "write",
         "id-token": "write",
     }
-    assert jobs["deploy"]["needs"] == "build"
+    assert set(jobs["deploy"]["needs"]) == {"build", "regression"}
     build_steps = jobs["build"]["steps"]
-    assert any(step.get("run") == "uv run --locked python -m pytest" for step in build_steps)
     for script in ("catalog.js", "answer-history.js", "research.js"):
         assert any(
             f"node --check principle_catalog/static/{script}" in step.get("run", "").splitlines()
@@ -83,7 +124,7 @@ def test_pages_uses_pinned_actions_and_no_auth_secrets() -> None:
 
 
 def test_ci_and_pages_reject_changes_to_existing_print_numbers() -> None:
-    for path, job_name in ((CI_PATH, "validate"), (PAGES_PATH, "build")):
+    for path, job_name in ((CI_PATH, "catalog"), (PAGES_PATH, "build")):
         workflow = _workflow(path)
         steps = workflow["jobs"][job_name]["steps"]
         checkout = next(step for step in steps if step.get("name") == "Checkout")
@@ -108,7 +149,7 @@ def test_ci_and_pages_reject_changes_to_existing_print_numbers() -> None:
 
 
 def test_ci_and_pages_preserve_every_issued_question_edition() -> None:
-    for path, job_name in ((CI_PATH, "validate"), (PAGES_PATH, "build")):
+    for path, job_name in ((CI_PATH, "catalog"), (PAGES_PATH, "build")):
         workflow = _workflow(path)
         steps = workflow["jobs"][job_name]["steps"]
         previous = next(
@@ -139,7 +180,7 @@ def test_ci_and_pages_preserve_every_issued_question_edition() -> None:
 
 
 def test_ci_and_pages_preserve_identity_and_migration_history() -> None:
-    for path, job_name in ((CI_PATH, "validate"), (PAGES_PATH, "build")):
+    for path, job_name in ((CI_PATH, "catalog"), (PAGES_PATH, "build")):
         workflow = _workflow(path)
         steps = workflow["jobs"][job_name]["steps"]
         previous = next(
@@ -172,7 +213,7 @@ def test_ci_and_pages_preserve_identity_and_migration_history() -> None:
 
 
 def test_ci_and_pages_preserve_every_coverage_tier_scheme() -> None:
-    for path, job_name in ((CI_PATH, "validate"), (PAGES_PATH, "build")):
+    for path, job_name in ((CI_PATH, "catalog"), (PAGES_PATH, "build")):
         workflow = _workflow(path)
         steps = workflow["jobs"][job_name]["steps"]
         previous = next(

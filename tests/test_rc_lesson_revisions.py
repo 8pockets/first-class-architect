@@ -5,15 +5,13 @@ from xml.etree import ElementTree
 
 import pytest
 
-from principle_catalog.catalog import display_facets, load_catalog
-from principle_catalog.chapters import load_chapters
+from principle_catalog.catalog import display_facets
 from principle_catalog.lesson_diagrams import render_diagram
 
 
 @pytest.fixture(scope="module")
-def cards():
-    schema = load_catalog().taxonomy.display_schema
-    rc = next(c for c in load_chapters(schema) if c.id == "rc")
+def cards(extra_chapters):
+    rc = next(c for c in extra_chapters if c.id == "rc")
     return {p.id.removeprefix("structure.rc."): (p.question, display_facets(rc, p).lesson)
             for p in rc.principles}
 
