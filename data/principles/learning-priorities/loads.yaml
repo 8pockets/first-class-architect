@@ -28,7 +28,7 @@ structure.loads.profile: {rank: A, basis: 出題と理解, direct: true}
 structure.loads.gust: {rank: A, basis: 出題と理解, direct: true}
 structure.loads.gust-roughness: {rank: B, basis: 出題と理解, direct: true}
 structure.loads.gust-height: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.net-pressure: {rank: B, basis: 理解と応用, direct: false}
+structure.loads.net-pressure: {rank: B, basis: 出題と理解, direct: true}
 structure.loads.shape: {rank: B, basis: 出題と理解, direct: true}
 structure.loads.cladding: {rank: S, basis: 出題と理解, direct: true}
 structure.loads.local: {rank: A, basis: 出題と理解, direct: true}
@@ -37,8 +37,8 @@ structure.loads.low-roof: {rank: B, basis: 出題と理解, direct: true}
 structure.loads.period: {rank: S, basis: 出題と理解, direct: true}
 structure.loads.modes: {rank: A, basis: 出題と理解, direct: true}
 structure.loads.damping: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.spectrum: {rank: B, basis: 理解と応用, direct: false}
-structure.loads.inertia: {rank: A, basis: 理解と応用, direct: false}
+structure.loads.spectrum: {rank: A, basis: 出題と理解, direct: true}
+structure.loads.inertia: {rank: S, basis: 出題と理解, direct: true}
 structure.loads.weight: {rank: S, basis: 出題と理解, direct: true}
 structure.loads.shear: {rank: S, basis: 出題と理解, direct: true}
 structure.loads.zone: {rank: A, basis: 出題と理解, direct: true}
@@ -57,10 +57,10 @@ structure.loads.product: {rank: A, basis: 出題と理解, direct: true}
 structure.loads.basement: {rank: A, basis: 出題と理解, direct: true}
 structure.loads.depth: {rank: B, basis: 理解と応用, direct: false}
 structure.loads.transfer: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.cantilever: {rank: B, basis: 理解と応用, direct: false}
+structure.loads.cantilever: {rank: B, basis: 出題と理解, direct: true}
 structure.loads.tank: {rank: B, basis: 出題と理解, direct: true}
 structure.loads.capacity: {rank: A, basis: 理解と応用, direct: false}
-structure.loads.collapse: {rank: B, basis: 理解と応用, direct: false}
+structure.loads.collapse: {rank: S, basis: 出題と理解, direct: true}
 structure.loads.required: {rank: S, basis: 不可欠な前提, direct: true}
 structure.loads.ductile: {rank: S, basis: 出題と理解, direct: true}
 structure.loads.irregular: {rank: A, basis: 出題と理解, direct: true}
@@ -68,7 +68,7 @@ structure.loads.per-floor: {rank: A, basis: 出題と理解, direct: true}
 structure.loads.wall-share: {rank: A, basis: 出題と理解, direct: true}
 structure.loads.brittle: {rank: A, basis: 出題と理解, direct: true}
 structure.loads.push: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.mechanism: {rank: B, basis: 理解と応用, direct: false}
+structure.loads.mechanism: {rank: B, basis: 出題と理解, direct: true}
 structure.loads.timing: {rank: B, basis: 出題と理解, direct: true}
 structure.loads.deformation: {rank: B, basis: 出題と理解, direct: true}
 structure.loads.limits: {rank: A, basis: 出題と理解, direct: true}
