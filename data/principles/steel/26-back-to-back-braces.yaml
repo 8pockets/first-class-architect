@@ -20,7 +20,8 @@ principles:
     lesson:
       heading: 引く力の中心はどこを通る？
       mistake: 二本に増えても、左右のずれが同じ向きに加算されるわけではありません。対称に置くことが効きます。ボルト孔による欠損は残ります。
-      takeaway: 偏心は部材の本数より、合力の通る位置で判断する。
+      takeaway: 板の中心に破線を引き、左右の引張力を一本にまとめます。力も配置も対称なら、合力は破線上です。
+      diagram: angle-symmetry
       related: S-K6-BRACE-ECCENTRIC-JOINT-EFFECTS
   conditions:
   - 山形鋼又は溝形鋼を背中合わせに2本使用

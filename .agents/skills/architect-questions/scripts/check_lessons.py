@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 
@@ -33,13 +34,32 @@ def compare(before, after):
     return changed, sources
 
 
+def compare_visuals(chapter_id, reviews, chapter, published, learning_ids):
+    from principle_catalog.catalog import display_facets
+    from principle_catalog.lesson_diagrams import render_diagram
+
+    require(learning_ids == {key: item.id for key, item in published.items()},
+            "問題IDと学習IDの対応が台帳と一致しません")
+    expected = {}
+    for item in published.values():
+        lesson = display_facets(chapter, item).lesson
+        expected[item.id] = [render_diagram(lesson.diagram) if lesson and lesson.diagram else None,
+                             lesson.demo if lesson and lesson.demo else None]
+    builds = [path.parent.parent for path in reviews]
+    run = subprocess.run(["node", Path(__file__).with_name("lesson_visuals.cjs"), chapter_id, *builds],
+                         input=json.dumps(expected, ensure_ascii=False), text=True, capture_output=True)
+    require(run.returncode == 0, f"解説図・操作例の照合に失敗しました。{run.stderr.strip()}")
+    question_ids = {value: key for key, value in learning_ids.items()}
+    return {kind: sorted(question_ids[item] for item in ids) for kind, ids in json.loads(run.stdout).items()}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chapter", required=True)
     parser.add_argument("--before", type=Path, required=True, help="改訂前の章全体のexport-question-sheet出力")
     parser.add_argument("--after", type=Path, required=True, help="改訂後の同じ出力")
     parser.add_argument("--reviews", type=Path, nargs=2, metavar=("PRE", "POST"),
-                        help="改訂前後のビルドから得たassets/review-items.json")
+                        help="改訂前後のビルドのassets/review-items.json。同じビルドの解説図・操作例も比較する")
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--types", nargs="+", choices=("principle", "identification", "rule"),
                            help="指定した型の公開問題すべてと改訂範囲が一致するか確認")
@@ -51,7 +71,7 @@ def main():
     from principle_catalog.question_sheet import question_sheet_id, question_sheet_rows
 
     before, after = load(args.before), load(args.after)
-    changed, sources = compare(before, after)
+    text, sources = compare(before, after)
     catalog = load_catalog()
     chapters = {c.id: c for c in load_chapters(catalog.taxonomy.display_schema)}
     chapter = {"steel": catalog, **chapters}[args.chapter]
@@ -59,6 +79,18 @@ def main():
     published = {question_sheet_id(chapter, p): p for p in chapter.principles
                  if p.editorial_status == "source_checked"}
     require(rows.keys() == published.keys(), "公開問題と問題一覧のIDが一致しません")
+    changed = text.copy()
+    visuals = None
+    if args.reviews:
+        pre, post = map(load, args.reviews)
+        require(pre == post, "学習版・学習キー・設問などの復習用データが一致しません")
+        ids = [(row["questionId"], row["itemId"]) for row in post if row["chapter"] == args.chapter]
+        require(len(ids) == len(rows) and dict(ids) == after["learning_ids"],
+                "復習用データの問題ID・学習IDが問題一覧と一致しません")
+        visuals = compare_visuals(args.chapter, args.reviews, chapter, published, after["learning_ids"])
+        changed.update(visuals["diagram"], visuals["demo"])
+    else:
+        print("--reviews 未指定のため問題一覧のみ照合。解説図・操作例・学習版は未確認です。", file=sys.stderr)
     types = {"rule"} if args.all_rules else set(args.types or [])
     if types:
         missing = types - {p.type for p in published.values()}
@@ -87,11 +119,8 @@ def main():
                 counts[field] += int(bool(getattr(lesson, field)))
         require({r[12] for r in expected} == touched, "変更箇所と検査対象のIDが一致しません")
     report = {"chapter": args.chapter, "questions": len(rows), "types": by_type, "rules": by_type["rule"],
-              "changed": len(changed), "sources": len(sources), **counts}
+              "changed": len(changed), "text": len(text), "visuals": visuals, "sources": len(sources), **counts}
     if args.reviews:
-        pre, post = map(load, args.reviews)
-        require(pre == post and any(row["chapter"] == args.chapter for row in post),
-                "学習版・学習キー・設問などの復習用データが一致しません")
         report["review_items_unchanged"] = len(post)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 

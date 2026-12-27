@@ -20,7 +20,8 @@ principles:
     lesson:
       heading: 摩擦面を押す力はどうなる？
       mistake: 締付けによるボルト張力と、板を引き離す外力は、どちらも「引張」と呼びますが、板を押す力への作用は逆です。
-      takeaway: 引張力が板を締めるのか、引き離すのかを確かめる。
+      takeaway: 引き離す力が増すと板を押さえる力が減り、横ずれを止める摩擦の余裕も減ります。
+      diagram: clamp-loss
       table:
       - - 引張力の由来
         - 接触面への効果
@@ -101,7 +102,8 @@ principles:
     lesson:
       heading: 繰り返すたびに板がすべるか
       mistake: 繰返し荷重で注意すべき疲労と、すべり耐力の低減は別の検討です。低減が不要でも母材の疲労は確かめます。
-      takeaway: すべりの有無と、繰返しで生じる疲労を分けて判定する。
+      takeaway: 往復するのは力か、板そのものか。すべり耐力以下では、繰り返すという理由だけで低減しません。
+      diagram: repeated-force
       related: S-K6-FRICTION-JOINT-POST-SLIP-RUPTURE-MODEL
   conditions:
   - 高力ボルト摩擦接合
@@ -173,7 +175,8 @@ principles:
     lesson:
       heading: 同じ力を面で受けるか、縁で受けるか
       mistake: ボルト孔があることと、孔の縁に力の伝達が集中することは別です。応力集中が完全になくなるという意味でもありません。
-      takeaway: 力が渡る面積が広いほど、一か所の負担は軽くなる。
+      takeaway: 力を渡す場所に注目。面で広く渡せば、孔の縁だけで押し合う場合より力が集中しにくくなります。
+      diagram: friction-bearing
       related: S-K6-ORDINARY-BOLT-SHEAR-TRANSFER
   conditions:
   - 主に摩擦接合を用いる場合

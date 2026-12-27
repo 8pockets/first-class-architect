@@ -121,7 +121,8 @@ principles:
     lesson:
       heading: 板ごとに伝える力を対応させる
       mistake: 上下の板と中央の板の役割を逆にすると、溶接形式も入れ替わります。これは一般的な例で、ウェブにも完全溶込みを用いる設計はあります。
-      takeaway: 曲げを受け渡すフランジから溶接の組合せを考える。
+      takeaway: 曲げによる引張・圧縮が大きい上下の板は厚さいっぱい。縦板は両脇にすみ肉を置くのが設問の納まりです。
+      diagram: flange-weld
       table:
       - - 部位
         - 主な働き
@@ -180,7 +181,8 @@ principles:
     lesson:
       heading: H形断面のどこに溶接線が走る？
       mistake: 完全溶込み溶接を使う代表例は、梁の端でフランジを柱側につなぎ、曲げによる引張力や圧縮力を伝える箇所です。今回つなぐ相手は同じ梁のウェブです。
-      takeaway: フランジの相手がウェブか柱側の部材か、先に確かめましょう。
+      takeaway: Hの字の内側の四隅を探し、そのまま梁の長さ方向へたどります。そこが組立用の溶接線です。
+      diagram: built-h-weld
       table:
       - - 接合する場所
         - 通常の溶接方法
@@ -254,7 +256,8 @@ principles:
     lesson:
       heading: 次の層を置くとどこに残る？
       mistake: 次の層で再び熱を加えても、全部が溶けた金属の外に出る保証はありません。表面に出ているうちに清掃します。
-      takeaway: 層を重ねる前の清掃で、内部の巻込みを防ぐ。
+      takeaway: 前の層がまだ表面に見えているうちにスラグを取り除きます。次の層を重ねると内部に残ります。
+      diagram: slag-inclusion
       related: S-K6-WELD-DEFECT-SLAG-INCLUSION
   conditions:
   - 鋼材のアーク溶接
@@ -300,7 +303,8 @@ principles:
     lesson:
       heading: 盛り上がりと鋼板の境目を見る
       mistake: 一体につながっていることは、断面の各点に同じ大きさの応力が働くことまで保証しません。特に繰返し荷重ではき裂の起点に注意します。
-      takeaway: つながり方を確認したら、次に輪郭が急変する場所を見る。
+      takeaway: つながっていることと、力が均等に流れることは別です。板から溶接への形の変わり目を探します。
+      diagram: toe-shape
       related: S-K6-FULL-PENETRATION-WELD-DEFINITION-REPEATED-STRESS
   conditions:
   - 適切な溶接形状と品質を確保すること
@@ -310,6 +314,13 @@ principles:
     - 187
     - 192
     question_codes: []
+    authoritative_sources:
+    - kind: professional_body
+      title: 日本溶接協会・溶接管理技術者教材
+      locator: 溶接止端の応力集中と疲労強度。代表値は主教材の継手区分による
+      supports:
+      - explanation
+      url: https://www-it.jwes.or.jp/we2/pageindices/index163.html
   prerequisites: []
   editorial_status: source_checked
   verification:
@@ -373,7 +384,8 @@ principles:
     lesson:
       heading: 熱い部分と冷たい部分の動きを追う
       mistake: 鋼板を一体に接合できることと、冷えた後に元の形を保つことは別です。加熱と冷却は板全体に均一には起きません。
-      takeaway: 一部を熱してつなぐと、冷えて縮む側へ引かれる。
+      takeaway: 熱を入れた側の縮みが大きいと板が傾きます。継ぎ目付近と離れた所で、温度の履歴を比べます。
+      diagram: weld-distortion
       related: S-K6-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER
   conditions:
   - 溶接施工
@@ -393,7 +405,8 @@ principles:
     lesson:
       heading: 表面がきれいでも残る欠陥は？
       mistake: 目視で確かめられるのは外から見える形や傷です。外観検査の合格を、板の厚さ全体の健全性にまで広げられません。
-      takeaway: 外から見えない境界を、内側からの反射で探す。
+      takeaway: 外から見えるのは表面までです。内部は超音波を送り、途中で跳ね返る位置を調べます。
+      diagram: ultrasonic-echo
       related: S-K6-WELD-NDT-INTERNAL-VS-SURFACE-DEFECTS
   conditions:
   - 建築鉄骨の溶接部検査
@@ -433,7 +446,8 @@ principles:
     lesson:
       heading: 電流の変化が空気に届くまで
       mistake: 電流の最大値が同じでも、そこまで急に変わるか、徐々に変わるかで空気の振動は変わります。波形に関係なく一定とはいえません。
-      takeaway: 音を比べるときは電流の大きさに加えて変化の速さを見る。
+      takeaway: 波形の立ち上がりを見ます。同じ最大電流でも緩やかに切り替えれば、空気を急に揺らす作用を抑えられます。
+      diagram: arc-pulse
   conditions:
   - パルスアーク溶接
   - ボルト締結作業との一律の音量比較は行わない

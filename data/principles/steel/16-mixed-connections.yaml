@@ -20,7 +20,8 @@ principles:
     lesson:
       heading: 先に摩擦面を密着させられるか
       mistake: 溶接を先に行うと、熱による変形で後から摩擦面を十分に密着させられないおそれがあります。その場合は全応力を溶接に負担させます。
-      takeaway: 許容耐力を加算できるかは、すみ肉溶接の前に摩擦面を締め付けたかで判断します。
+      takeaway: 力を足す前に施工の順序を確認。高力ボルトを先に本締めして面を密着させた場合に、溶接と加算します。
+      diagram: sequence-friction
       table:
       - - 施工の順序
         - 許容耐力の扱い
@@ -87,7 +88,8 @@ principles:
     lesson:
       heading: 二つの溶接に力をどう振り分ける？
       mistake: 突合せの方が強い場合でも、すみ肉の分担がゼロになるわけではありません。この例で突合せだけに90kNを負担させると、許容耐力80kNを超えます。
-      takeaway: 2種類の溶接で分担するときは、各溶接が伝えられる力の比を使います。
+      takeaway: 先に許容耐力の比を決めます。2対1なら90kNを3等分してから、2個分と1個分に分けます。
+      diagram: weld-sharing
       related: S-K6-MIXED-WELD-ORDINARY-BOLT-LOAD-SHARING
   verification:
     statement_source: verified
@@ -106,6 +108,13 @@ principles:
     - 191
     question_codes:
     - '05163'
+    authoritative_sources:
+    - kind: professional_body
+      title: 高力ボルト協会・高力ボルトのQ&A
+      locator: 高力ボルト摩擦接合と溶接との併用、施工順序と耐力の加算
+      supports:
+      - explanation
+      url: https://www.kouriki-bolt.jp/qa/faq
   prerequisites:
   - S-K6-ORDINARY-BOLT-SHEAR-TRANSFER
   - S-K6-WELD-TYPE-IDENTIFICATION
@@ -119,13 +128,16 @@ principles:
   display_content:
     rule: 普通ボルトと溶接を併用する新設の継手では、溶接だけで60kNを伝えられるようにします。
     applicability:
-    - 最初にボルトの種類を確認します。今回の普通ボルトでは、接合部の許容耐力を求めるときに、ボルトの分を溶接の耐力に足せません。
+    - 重ねた鋼板を左右に引いてみましょう。溶接した場所は初めからつながっているので、ごく小さなずれから力を受けます。
+    - 普通ボルトの軸と孔の縁にはすき間があります。板がずれて孔の縁が軸を押して初めて、そこで力を渡せます。その時点では溶接がすでに力を受けています。
+    - 同じずれ量で両方の耐力をそろって発揮できるとは限らないため、今回の新設継手では普通ボルトの分を加算しません。
     numbers_exceptions:
-    - 伝える力は60kNです。普通ボルトの負担として差し引ける分は0kNなので、溶接に必要な許容耐力は60kN−0kN＝60kN以上です。
+    - 設計で差し引ける分は0kNです。溶接には60kN−0kN＝60kN以上の許容耐力が必要です。
     lesson:
-      heading: 普通ボルトが力を受け始めるタイミング
+      heading: 溶接と普通ボルトは、同時に効き始める？
       mistake: 30kNずつなら合計は60kNです。ところが設計で算入できるのは溶接の30kNですから、必要な60kNに対して60kN−30kN＝30kN足りません。
-      takeaway: 耐力を足す前に、併用した接合方法で分担を認められるか確認しましょう。
+      takeaway: 同じだけずれたとき、どこがもう力を受けているかを考える。
+      diagram: bolt-clearance
       more: 高力ボルト摩擦接合と溶接を併用する場合は扱いが変わります。高力ボルトを先に締め付けてから溶接する場合に、両者の許容耐力を加算できます。
       related: S-K6-EXISTING-RIVET-JOINT-WELDED-EXTENSION-LOAD-SHARING
       more_title: 高力ボルト摩擦接合の場合

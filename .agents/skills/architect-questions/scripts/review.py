@@ -3,6 +3,8 @@
 import argparse
 from collections import Counter, defaultdict
 from contextlib import chdir
+from dataclasses import replace
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -208,7 +210,65 @@ def blind_question(row, figure, figures):
     return "\n\n".join(parts)
 
 
+def author_preview(chapter, export):
+    """試作した問だけを、学習記録に接続しない単独のHTMLにする。"""
+    from principle_catalog.catalog import display_facets
+    from principle_catalog.figures import question_figure
+    from principle_catalog.site import _asset_text, _authoritative_sources, _explanation
+
+    # Limit related links to cards that actually exist in this file.
+    ids = set(export["learning_ids"].values())
+    items = {item.id: item for item in chapter.principles if item.id in ids}
+    chapter = replace(chapter, principles=tuple(items.values()))
+    cards = []
+    for row in export["rows"]:
+        item = items[export["learning_ids"][row[12]]]
+        facets = display_facets(chapter, item)
+        explanation = _explanation(chapter, item, facets)
+        if not facets.lesson:
+            explanation += _authoritative_sources(item)
+        choices = "".join(
+            f'<li><div class="choice-button"><span class="choice-label">{label}</span>'
+            f'<span class="choice-text">{escape(text)}</span></div></li>'
+            for label, text in (("A", row[5]), ("B", row[6]))
+        )
+        cards.append(f"""<article class="principle-card" id="{escape(item.code)}" data-study-id="{escape(item.id)}">
+  <header class="card-header"><h2>{escape(row[0])}　{escape(row[2])}</h2></header>
+  <p class="practice-question-text">{escape(row[4])}</p>
+  {question_figure(item.question.figure)}
+  <ul class="binary-choices">{choices}</ul>
+  <details class="answer-disclosure" data-answer-disclosure open>
+    <summary><span class="disclosure-label-closed">解説を開く</span>
+      <span class="disclosure-label-open">解説を閉じる</span></summary>
+    <div class="answer-content">
+      <div class="answer-row"><p class="answer-key"><span>正解</span><strong>{escape(row[7])}</strong></p></div>
+      <h4>{escape(item.principle)}</h4>
+      {explanation}
+    </div>
+  </details>
+</article>""")
+    styles = "\n".join(_asset_text(name) for name in ("heroui.css", "styles.css", "rule-lessons.css"))
+    return f"""<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作問者用｜{escape(chapter.title)}の試作</title>
+<style>{styles}
+.binary-choices .choice-button {{ cursor: default; }}
+</style></head><body>
+<main class="study-card-list">
+<header><h1>{escape(chapter.title)}　試作 {len(cards)}問</h1>
+<p>作問者用・仮番号。正解と解説を含みます。採点や履歴の保存は行いません。</p></header>
+{''.join(cards)}
+</main>
+<script>{_asset_text("figure-viewer.js")}</script>
+<script>{_asset_text("rule-demos.js")}</script>
+</body></html>
+"""
+
+
 def review(args):
+    from lesson_audit import lesson_checks
+
     repo = args.repo.resolve()
     require((repo / "principle_catalog/question_sheet.py").is_file(),
             "共通出力を持つ first-class-architect のルートを --repo で指定してください")
@@ -292,7 +352,11 @@ def review(args):
                 export = {"headers": QUESTION_SHEET_HEADERS, "rows": new,
                           "learning_ids": {r[12]: staged["learning_ids"][r[12]] for r in new},
                           "prerequisites": {r[12]: staged["prerequisites"][r[12]] for r in new}}
+                chapter = next(c for c in load_chapters(catalog.taxonomy.display_schema) if c.id == cid)
+                preview = author_preview(chapter, export)
     args.out.mkdir(parents=True, exist_ok=False)
+    if export:
+        (args.out / "author-preview.html").write_text(preview, encoding="utf-8")
     for name, data in [("report.json", report), ("export.json", export)]:
         if data is not None:
             (args.out / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -304,22 +368,26 @@ def review(args):
             f"# {title}\n\n" + "\n".join(blind.values()), encoding="utf-8")
         checks = [
             "# 作問者用の再判定表", "",
-            "設問と図だけでA・Bを別々に判定する。正しい肢が一つに定まらなければ保留し、修正後に解き直す。", "",
+            "設問・設問図・選択肢だけで全問のA・Bの仮判定と理由を記録する。その後に原典と登録正答を照合し、初回の記録を残す。", "",
             "| 問題番号 | 固定条件と問う量 | Aの判定と理由 | Bの判定と理由 | 境界・反例と検算 | 原典照合と採否 |",
             "|---|---|---|---|---|---|",
             *(f"| {number} | | | | | |" for number in blind),
         ]
         (args.out / "answer-checks.md").write_text("\n".join(checks) + "\n", encoding="utf-8")
+        (args.out / "lesson-checks.md").write_text(lesson_checks(blind), encoding="utf-8")
     if args.plan or draft is not None:
         (args.out / "priority.yaml").write_text(
             yaml.safe_dump(priority_template(plan, index, all_rows, items),
                            allow_unicode=True, sort_keys=False), encoding="utf-8")
         print("priority.yaml に照合表を保存しました。本試験での直接出題は未判定です。")
     print("形式検証済み", report["chapters"], "番号なし・集計外", report["excluded_unnumbered"])
-    for word, entry in report["existing"]["cues"].items():
-        print(f"既存の「{word}」片側 {entry['one_side']}問、うち誤答側 {entry['incorrect']}問")
-    if export:
-        print(f"試作 {len(blind)}問、既存との設問重複候補を含む群 {len(report['overlap'])}件")
+    if blind:
+        print(f"再判定 {len(blind)}問。解答者には questions.md と参照先の設問図だけを渡してください。")
+        if export:
+            print("作問者用の author-preview.html は両肢の判定を記録した後に開いてください。")
+    else:
+        for word, entry in report["existing"]["cues"].items():
+            print(f"既存の「{word}」片側 {entry['one_side']}問、うち誤答側 {entry['incorrect']}問")
     print(f"原典の内容・初見の判定は別途必要です。出力先 {args.out}")
 
 

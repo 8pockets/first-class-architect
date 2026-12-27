@@ -135,7 +135,8 @@ principles:
     lesson:
       heading: 基礎の中でボルトが抜けないようにする
       mistake: 20倍未満にできるかは、付着力を考慮し、ボルトの抜け出しとコンクリートの破壊に対して安全かを確かめて判断します。今回はその確認をしていません。
-      takeaway: 基礎の中に20径。先端の定着方法も確かめる。
+      takeaway: 基礎上面をゼロにして、埋まった区間を測ります。径24mmなら20径は480mmで、先端の定着も必要です。
+      diagram: anchor-depth
       more: この定着の条項は、告示冒頭の構造計算による適用除外の対象から外れています。定着の項目自身にある安全確認の条件を読みます。
       related: S-K6-COLUMN-BASE-NOTIFICATION-1456
       more_title: 安全確認と適用除外の関係
@@ -307,7 +308,8 @@ principles:
     lesson:
       heading: 摩擦とボルトが効き始める時点を比べる
       mistake: 130kNは80kNと50kNの合計です。両方が同じずれの時点で最大の抵抗を発揮するとは限らないので、全量を同時には見込みません。
-      takeaway: 摩擦とボルトは、足し算をする前に大きさを比べる。
+      takeaway: すべり始めと、孔の縁がボルトに当たった後を区別します。設問では80kNと50kNを比べ、大きい方を使います。
+      diagram: base-slip
       related: S-K6-EXPOSED-BASE-ANCHOR-HOLE-CLEARANCE
   verification:
     statement_source: verified
@@ -325,7 +327,8 @@ principles:
     lesson:
       heading: 基礎の上からどこまで覆う？
       mistake: 800mmは柱幅の2倍です。柱を基礎の中に埋め込むときの深さと取り違えると、根巻きの高さが200mm不足します。
-      takeaway: 基礎の上に巻く高さは、柱幅の2.5倍以上。
+      takeaway: 基礎の上面に線を引きます。上に巻くなら大きい方の柱幅の2.5倍、基礎内に埋める深さとは測る向きが逆です。
+      diagram: base-heights
       more: 根巻きの上端は、鉄骨柱からコンクリートへ力が集中して伝わる場所です。上端付近では帯筋を密に配置し、コンクリートを外側から拘束します。
       related: S-K6-EMBEDDED-BASE-MINIMUM-DEPTH
       more_title: 根巻き上端に帯筋を多く入れる理由
@@ -422,7 +425,8 @@ principles:
     lesson:
       heading: 設計する対象は上部の骨組か柱脚か
       mistake: 実物の柱脚には回転抵抗が残ります。柱脚自体を調べるときまでピンとすると、アンカーボルトや底板に働く曲げの影響が抜け落ちます。
-      takeaway: 上部の断面にはピンの仮定、柱脚部には実際の回転抵抗を考える。
+      takeaway: 上部の断面を決めるときは柱頭側の曲げに注目します。柱脚自体を設計するときは、回転を止める力も拾います。
+      diagram: base-rotation
       table:
       - - 設計対象
         - この条件での扱い

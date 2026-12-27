@@ -54,7 +54,8 @@ principles:
     lesson:
       heading: 力を伝える二つの面を整える
       mistake: 油や塗料を残したままでは、通常の処理面で見込むすべりにくさを当てにできません。締付け力だけでは決まりません。
-      takeaway: 締める前に、重ねる面の状態を整える。
+      takeaway: 押し付ける力が同じでも、間に油などが残ればそこで滑ります。重ねる前に両方の面を確認します。
+      diagram: surface-treatment
       related: S-K6-FRICTION-JOINT-SLIP-COEFFICIENT
   principle: 摩擦接合面の表面状態
   question:
@@ -115,14 +116,16 @@ principles:
   display_content:
     rule: 部分溶込み溶接を検討できるのは、静的なせん断力だけを伝える側です。
     applicability:
-    - 部分溶込み溶接は、板厚の一部までを溶け込ませる方法です。まず、溶接した線に対して、どの向きに力がかかるかを確かめます。
-    - せん断は部材同士をずらす力です。今回は繰り返さず、ずらす力だけを伝えるので、必要な耐力を確保できるか検討できます。
+    - 部分溶込み溶接は、板厚の途中までを溶かしてつなぎます。奥には、向かい合う面がつながっていない部分が残ります。
+    - 溶接線に直角に両側を引くと、このすき間が開き、その先端の狭い範囲に力が集中します。荷重が一度でも、この向きの引張を伝える場所には使いません。
+    - 溶接線に沿ってずらす静的なせん断だけなら、すき間を直接開く働きがなく、溶け込んだ範囲で必要な耐力を確保できるか検討できます。
     numbers_exceptions:
-    - 溶接線を軸にして継目を曲げる場合や、繰返し荷重を受ける箇所にも部分溶込み溶接は使いません。
+    - 溶接線を軸に継目を曲げる場合や、繰返し荷重を受ける箇所も対象外です。
     lesson:
-      heading: 力が継目をどう動かそうとするか
+      heading: 溶け残った境目を開く力か、ずらす力か？
       mistake: 溶接線と直角に引っ張ると、継目を開く向きに力が働きます。この向きの引張を伝える箇所は、荷重を繰り返さなくても対象外です。
       takeaway: 継目をずらすのか、開くのか、その力が繰り返すのかを調べましょう。
+      diagram: partial-load
       related: S-K6-PARTIAL-PENETRATION-EFFECTIVE-THROAT-DEDUCTION
   verification:
     statement_source: verified
@@ -138,8 +141,8 @@ principles:
     lesson:
       heading: 柱の一面だけが押されたら？
       mistake: 剛性が低いとは同じ力で大きく変形することです。補強で局所の変形が減るので、仕口の剛性は上がります。
-      takeaway: 同じ力でへこみにくくなれば、剛性は高い。
-      diagram: diaphragm
+      takeaway: 同じ力で鋼管の面がどれだけ動くかを比べます。水平の補強板を介して隣の面にも力を渡すと、たわみを抑えられます。
+      diagram: tube-distribution
       related: S-K6-THROUGH-DIAPHRAGM-CONSTRUCTION-AND-WELD
   principle: 柱梁仕口のダイアフラムの役割と形式
   question:
@@ -179,7 +182,8 @@ principles:
     lesson:
       heading: 斜材の先で力が渡る相手を探す
       mistake: 各部材をばらばらに支えるだけでは、節点で部材から部材へ力が渡りません。共通の鋼板に集めることに意味があります。
-      takeaway: 複数の部材の端を節点でつなぐ鋼板がガセットプレート。
+      takeaway: 筋かいの端から力をたどります。柱と梁の角で斜材を受け止める共通の板がガセットプレートです。
+      diagram: brace-gusset
       related: S-K6-SPLICE-PLATE-TRANSFERS-FORCE
   principle: ガセットプレートの用途
   question:
@@ -211,7 +215,8 @@ principles:
     lesson:
       heading: 引張力を運ぶ断面を切ってみる
       mistake: ボルト継手と同じ控除をすると、残っている鋼板まで差し引くことになります。溶接部自体が力を伝えられるかは別に確認します。
-      takeaway: 断面を横切る実際の欠損だけを見つける。
+      takeaway: 断面を一度切ってみます。切り口に孔の空白がなければ、ボルト孔の分を引く必要はありません。
+      diagram: net-section
       related: S-K6-ANGLE-CHANNEL-BRACE-EFFECTIVE-AREA
   conditions:
   - ボルト孔を設けない溶接継手と孔を設けるボルト継手の比較
@@ -264,7 +269,8 @@ principles:
     lesson:
       heading: 断面の奥に溶けていない部分が残るか
       mistake: 完全溶込み溶接は接合部の全厚を溶かし合わせます。完全溶込みを指定したのに奥まで届かなかった場合は、設計した部分溶込みとは違い、溶込み不足です。
-      takeaway: 開先の有無より、意図した溶込みの深さで判定する。
+      takeaway: 表側のビードだけで決めず、厚さ方向にたどって裏側まで一体かを確かめます。
+      diagram: penetration-depth
       related: S-K6-WELD-INSPECTION-DIFFICULTY
   verification:
     statement_source: verified

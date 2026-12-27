@@ -259,6 +259,26 @@
       a,
     );
   }
+  function localBuckling(thickness) {
+    // The section changes with the slider. The adjacent sketch illustrates a mode,
+    // not a buckling load or a computed deflection.
+    const section = (y, t, name) =>
+      words(84, y - 15, name + "  " + t + " mm", ink) +
+      box(24, y - t / 2, 120, t, "url(#webplate)", ink);
+    const red = "#b63133";
+    return drawing("web", "幅120mmの板の断面。最初は12mm、試算は" + thickness +
+      "mm。右は長さ方向に押されて板の一部が面外に波打つ模式図。", 168,
+      metric(24, 144, 28, "板幅 120 mm") +
+      section(73, 12, "最初") + section(126, thickness, "選択中") +
+      stroke(169, 10, 169, 143, "#c9d8e7") +
+      words(261, 21, "長さ方向に圧縮", ink) +
+      path("M214 82H308", secondary, 1.5, "none", dash) +
+      path("M214 82C230 82 232 48 247 48S267 115 283 115S295 82 308 82", accent, 4) +
+      path("M181 82h30m-9 -5 9 5-9 5M341 82h-30m9 -5-9 5 9 5", red, 2.5) +
+      words(261, 138, "一部が面外に曲がる", accent) +
+      words(177, 160, "右は局部座屈の形を横から見た例（変形を誇張）", secondary, "middle", 12)
+    );
+  }
   function plateSide(s) {
     const e = edgeMax(s),
       t = s.thickness,
@@ -534,7 +554,7 @@
       lab: "同じ幅で板を薄くすると？",
       prompt: "例として板幅 b を120 mmに固定します。板厚を変えて比を読みましょう。",
       example: "例　板厚 12 mm",
-      art: ({ thickness }) => plot({ horizontal: "板厚 t（mm）", vertical: "幅厚比 b/t",
+      art: ({ thickness }) => localBuckling(thickness) + plot({ horizontal: "板厚 t（mm）", vertical: "幅厚比 b/t",
         ticks: [4, 6, 8, 10, 12, 14, 16], ceiling: 30, value: thickness, result: widthRatio, format: ratioText }),
       result: ({ thickness }) => ["幅厚比 b/t", ratioText(thickness),
         `120 mm ÷ ${thickness} mm ${roundedRatio(thickness) ? "≒" : "＝"} ${digit(widthRatio(thickness))}。板厚が小さいほど、幅厚比が大きくなります。`],
@@ -571,12 +591,15 @@
       result: (s) => [
         "通常面のすべり係数",
         "0.45",
-        s.faces === 2 ? "摩擦面は2面。係数は一面のときと同じです。" : "摩擦面は1面。ここが比較の出発点です。",
+        s.faces === 2
+          ? "張力200 kNの例では、一面の長期許容耐力は60 kN。二面なら60 × 2 ＝ 120 kNで、すべり係数は同じです。"
+          : "張力200 kNの例では、一面の長期許容耐力は0.45 × 200 ÷ 1.5 ＝ 60 kNです。",
       ],
       table: (s) =>
         comparison([
           ["摩擦面", "二面", facesName(s.faces)],
           ["すべり係数", "0.45", "0.45"],
+          ["1本の長期許容耐力", "120 kN", 60 * s.faces + " kN"],
         ]),
     },
     bolts: {

@@ -20,7 +20,8 @@ principles:
     lesson:
       heading: 力を渡せる長さに注目する
       mistake: 孔の総数が増えても、同じ一列のボルトを長手方向に増やすだけなら、一つの直角断面を横切る孔の数は増えません。
-      takeaway: 孔を同じ断面で数え、突出脚は力を渡せる長さで見る。
+      takeaway: 破線で切ると、引く孔はどちらも一つ。長手に3本並べると、突出脚のうち力を受け持てる範囲が広がります。
+      diagram: angle-holes
       more_title: 本数によらず半分を引く場合は？
       more: 許容応力度計算で突出脚の半分を一律に引く略算なら、今回のように孔欠損が同じとき、控除する面積も変わりません。
       related: S-K6-ANGLE-CHANNEL-BRACE-EFFECTIVE-AREA

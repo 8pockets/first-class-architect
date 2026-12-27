@@ -4,11 +4,13 @@ from html import escape
 
 from principle_catalog.rc_diagrams import RC_DIAGRAMS
 from principle_catalog.steel_diagrams import STEEL_DIAGRAMS
+from principle_catalog.steel_figures import STEEL_FIGURES
 
 # All diagrams use a 360-unit wide canvas. Keep measurements in the labels
 # and descriptions so they remain legible with magnification or a screen reader.
 DIAGRAMS = {
     **STEEL_DIAGRAMS,
+    **STEEL_FIGURES,
     **RC_DIAGRAMS,
     "elastic-slope": (
         "弾性範囲の例。SN400とSN490の直線は重なる。ひずみ0.05％でともに102.5N/mm²。",

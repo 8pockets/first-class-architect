@@ -67,7 +67,8 @@ principles:
     lesson:
       heading: 閉じた鋼管の内側へどう入る？
       mistake: 外側に板を突き出すためなら、内側での作業を前提とした説明に合いません。柱を切ったという事実だけで通し形式と決めないことが大切です。
-      takeaway: 内ダイアフラムでは、柱を切っても完成後の補強板は内側にある。
+      takeaway: 柱を切るのは内側に手を入れるためです。完成した断面で、補強板の端が管のどこに収まるかを見ます。
+      diagram: inner-diaphragm
       related: S-K6-THROUGH-DIAPHRAGM-CONSTRUCTION-AND-WELD
   principle: 内ダイアフラム形式の製作手順
   question:

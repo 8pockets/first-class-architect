@@ -59,7 +59,8 @@ principles:
     lesson:
       heading: 溶接線をたどり、始点と終点の分を引く
       mistake: まわし溶接を全長に含めても、始点と終点は残ります。132mmをそのまま使うと、両端の12mmまで有効と見込んでしまいます。
-      takeaway: まず角を曲がった部分も数え、次に始点と終点の分を引きましょう。
+      takeaway: 曲がり角を通り過ぎて、一本の溶接線の本当の両端を探します。各端でサイズ一つ分を引きます。
+      diagram: return-length
       related: S-K6-FILLET-WELD-EFFECTIVE-AREA
   principle: すみ肉溶接の有効長さ
   question:
@@ -120,8 +121,8 @@ principles:
     lesson:
       heading: 直角の頂点から垂線を下ろす
       mistake: 表面の最も高い点まで測ると、余盛まで耐力に含め、力を伝える断面を大きく見積もってしまいます。
-      takeaway: 盛り上がりを取り除いた三角形に垂線を引く。
-      diagram: fillet
+      takeaway: 膨らみを取り除いた三角形を先に描きます。根元から斜辺までの最短距離が有効のど厚です。
+      diagram: fillet-reinforcement
       related: S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT
   verification:
     statement_source: verified
