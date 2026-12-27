@@ -174,12 +174,12 @@ async (page) => {
     await answer(pc, 1);
     const unknownCard = activeCard(phone, 2);
     const unknownButton = unknownCard.getByRole("button", { name: "分からない", exact: true });
-    const scrollBeforeUnknown = await unknownButton.evaluate((button) => {
-      button.scrollIntoView({ block: "center", behavior: "instant" });
-      return window.scrollY;
-    });
+    await unknownButton.evaluate(button => button.scrollIntoView({ block: "center", behavior: "instant" }));
+    // Progress updates above the card can change scrollY while the question stays in place.
+    const cardTop = () => unknownCard.evaluate(card => card.getBoundingClientRect().top);
+    const topBeforeUnknown = await cardTop();
     await unknownButton.click();
-    check(Math.abs(await phone.evaluate(() => window.scrollY) - scrollBeforeUnknown) <= 1, "Unknown answer moved the viewport");
+    check(Math.abs(await cardTop() - topBeforeUnknown) <= 1, "Opening an explanation moved the question");
     check(await unknownCard.locator("[data-answer-disclosure]").evaluate((answer) => answer.open), "Unknown answer didn't reveal its explanation");
     await waitProgress(pc, 2);
     await waitProgress(phone, 2);
