@@ -148,7 +148,7 @@ main > *, .catalog, .study-card-list, .card-grid, .principle-card { min-width: 0
   box-shadow: var(--shadow);
   border-radius: var(--surface-radius);
 }
-.list-heading, .study-dashboard-heading, .chapter-title, .chapter-plan, .progress-caption,
+.list-heading, .study-dashboard-heading, .chapter-title, .progress-caption,
 .plan-mix, .filter-actions, .sheet-heading, .result-review, .study-weakness div > * {
   display: flex;
   align-items: center;
@@ -226,7 +226,7 @@ main > *, .catalog, .study-card-list, .card-grid, .principle-card { min-width: 0
 }
 @media screen and (min-width: 740px) {
   .study-loading { padding-top: 26px; }
-  [data-study-loading="page"] :is(.chapter-home, [data-chapter]) .loading-pair,
+  [data-study-loading="page"] [data-chapter] .loading-pair,
   .chapter-home .study-loading > .loading-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chapter-home .study-loading > .loading-panel i:last-child { display: none; }
 }
@@ -338,31 +338,118 @@ main > *, .catalog, .study-card-list, .card-grid, .principle-card { min-width: 0
   padding: 0;
   list-style: none;
 }
-.chapter-card { height: 100%; }
-.chapter-title h2 { flex: 1; font-size: 1.0625rem; text-wrap: balance; }
-.chapter-title > svg { color: var(--ink-soft); }
-.chapter-icon, .round-icon {
+@media (min-width: 360px) {
+  .chapter-list, .chapter-home .loading-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* A long chapter name grows the title row of both cards without moving their daily plans apart. */
+.chapter-list > li, .chapter-card {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+.chapter-card { row-gap: 11px; overflow-wrap: anywhere; }
+.chapter-title { align-self: center; gap: 7px; }
+.chapter-title h2 { flex: 1; min-width: 0; font-size: .9375rem; line-height: 1.4; word-break: keep-all; }
+.chapter-title > svg { width: 15px; color: var(--ink-soft); }
+.chapter-number {
   display: grid;
   place-items: center;
   flex: none;
-  width: 42px;
-  height: 42px;
+  min-width: 27px;
+  min-height: 27px;
+  padding-inline: 3px;
+  border-radius: 8px;
   background: var(--wash);
   color: var(--blue);
-  border-radius: 13px;
+  font-weight: 700;
 }
-.chapter-icon svg { width: 36px; height: 36px; }
-.chapter-plan { margin-block: 14px; font-size: .8125rem; font-weight: 550; }
-.chapter-plan strong { font-weight: 580; color: var(--blue); }
-[data-chapter-mastery], [data-chapter-count] {
-  color: var(--ink-soft);
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  margin-top: 14px;
+.chapter-progress { display: grid; align-content: start; gap: 11px; }
+.chapter-plan {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  min-height: 65px;
+  padding: 6px 3px;
+  background: var(--wash);
+  color: var(--blue);
+  border-radius: 12px;
   font-size: .75rem;
+  line-height: 1.4;
+  font-weight: 550;
 }
-[data-chapter-mastery] { font-weight: 600; color: var(--ink); }
-[data-chapter-weakness] { margin-top: 3px; font-size: .75rem; color: var(--ink-soft); }
+[data-chapter-plan] {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  min-height: 1.8125rem;
+}
+[data-chapter-plan] strong, [data-chapter-plan] span { white-space: nowrap; }
+[data-chapter-plan] strong { font-size: .8125rem; }
+[data-chapter-plan] b { font-size: 1.625rem; margin-inline: 2px; line-height: 1.1; }
+[data-chapter-plan] .action-icon { display: none; }
+.chapter-plan[data-state="complete"] {
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 10%, var(--card));
+}
+.chapter-plan:not([data-state="remaining"]) [data-chapter-plan] { align-items: center; }
+.chapter-plan[data-state="complete"] .action-icon {
+  display: block;
+  border-radius: 50%;
+  padding: 2px;
+  stroke-width: 3;
+  background: var(--green);
+  color: var(--card);
+}
+.chapter-plan[data-state="complete"] strong { font-size: 1.125rem; }
+.chapter-plan[data-state="empty"] { color: var(--ink-soft); background: var(--paper); }
+.chapter-plan[data-state="empty"] strong { font-size: 1rem; }
+.chapter-stats, [data-chapter-count] {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  font-size: .75rem;
+  line-height: 1.45;
+}
+.chapter-stats { display: grid; gap: 3px; }
+.chapter-stats > div, .chapter-progress .progress-caption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 3px;
+}
+.chapter-stats dt, [data-chapter-count] { color: var(--ink-soft); }
+.chapter-stats dd { font-size: .78125rem; font-weight: 550; }
+[data-chapter-mastery] dd { font-weight: 650; }
+.chapter-progress .progress-caption > span + span { white-space: nowrap; }
+.chapter-progress .progress-caption strong { margin: 0; }
+@media (min-width: 360px) and (max-width: 739px) {
+  .chapter-home :is(main, .study-loading) { --gutter: 12px; }
+  .chapter-list, .chapter-home .loading-pair { gap: 10px; }
+  .chapter-card, .chapter-home .loading-pair .loading-panel { padding: 12px; border-radius: 18px; }
+  .chapter-progress .progress-pair > div + div { margin-top: 10px; }
+  .chapter-progress .progress-caption { font-size: .75rem; line-height: 1.4; margin-bottom: 5px; }
+  .chapter-progress .progress-caption strong { font-size: .8125rem; }
+  .chapter-progress progress { height: 5px; }
+}
+@media (min-width: 360px) and (max-width: 381px) {
+  .chapter-home :is(main, .study-loading) { --gutter: 10px; }
+  .chapter-list, .chapter-home .loading-pair { gap: 8px; }
+  .chapter-card, .chapter-home .loading-pair .loading-panel { padding: 10px; }
+  .chapter-title h2 { font-size: .875rem; }
+}
+@media (min-width: 360px) and (max-width: 429px) {
+  [data-chapter-link="rc"] .chapter-title { gap: 3px; }
+  [data-chapter-link="rc"] .chapter-number { min-width: 25px; }
+  [data-chapter-link="rc"] .chapter-title h2 { font-size: .8125rem; letter-spacing: -.04em; }
+  [data-chapter-link="rc"] .chapter-title > svg { width: 12px; }
+}
+@media (max-width: 359px) {
+  .chapter-plan { display: flex; align-items: center; justify-content: space-between; min-height: 51px; padding: 10px 12px; }
+}
 .progress-pair > div + div { margin-top: 12px; }
 .progress-caption { align-items: baseline; margin-bottom: 6px; font-size: .8125rem; font-weight: 500; }
 .progress-caption > span + span { color: var(--ink-soft); font-size: .75rem; }
@@ -388,6 +475,7 @@ progress::-moz-progress-bar { background: var(--fill); border-radius: 99px; }
 .study-dashboard-heading h2 { display: flex; align-items: center; gap: 8px; }
 .study-dashboard-heading { margin-top: -6px; }
 #study-tier {
+  height: 44px; /* WebKit's native select can ignore the shared min-height. */
   border: none;
   color: var(--blue);
   background: var(--wash);
@@ -522,7 +610,16 @@ a.mastery-row { color: var(--ink); }
 .empty-state { padding: 36px var(--pad); text-align: center; }
 .empty-state p { color: var(--ink-soft); font-size: .8125rem; margin-top: 8px; }
 .empty-state a { display: inline-flex; min-height: 44px; align-items: center; margin-top: 8px; font-weight: 550; }
-.round-icon { margin: 0 auto 12px; border-radius: 50%; width: 49px; height: 49px; }
+.round-icon {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  width: 49px;
+  height: 49px;
+  background: var(--wash);
+  color: var(--blue);
+}
 .round-icon svg { width: 24px; height: 24px; }
 .catalog-group > .section-heading, .catalog-section > .section-heading { display: none; }
 .catalog-group + .catalog-group, .catalog-section + .catalog-section { margin-top: var(--gap); }
@@ -1088,7 +1185,7 @@ html:has(.study-session-menu[open], .catalog-about[open]) { overflow: hidden; }
 @media (min-width: 740px) {
   :root { --gutter: 26px; --pad: 22px; --gap: 18px; }
   main { padding-top: 26px; }
-  .chapter-list, .study-dashboard, #overall-progress .progress-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .study-dashboard, #overall-progress .progress-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .chapter-title h2 { font-size: 1.125rem; }
   #overall-progress .progress-pair > div { margin: 0; }
   .study-dashboard:has(.study-progress-summary[open]) { align-items: start; }
@@ -1114,7 +1211,6 @@ html:has(.study-session-menu[open], .catalog-about[open]) { overflow: hidden; }
   :root { --gutter: 10px; --pad: 13px; }
   .site-header h1 { font-size: 1.0625rem; }
   [data-chapter] .site-header h1 > span:last-child { display: none; }
-  .chapter-title h2 { font-size: .9375rem; }
   #study-tier { font-size: .6875rem; }
   .study-session-counts { font-size: .65625rem; }
   #study-session-progress { font-size: .875rem; line-height: 1.7; }

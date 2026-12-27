@@ -45,8 +45,8 @@
 
 | 設定 | 記載内容 |
 | --- | --- |
-| `version`、`id`、`title`、`order` | 形式の版は `1`。チャプターIDはファイル名と一致させ、英小文字で始まる40文字以内の小文字・数字・ハイフンの文字列とする。`steel` は既存の鉄骨専用。`title` がTOPの名前、正の整数 `order` が鉄骨に続く追加チャプターの表示順。同じ `order` ではID順。 |
-| `question_edition` | 問題一覧を作る章には教材の章番号と問題版を `K7-R1` の形式で指定する。`K6` は鉄骨、`K7` はRC造。版を進める場合も `K7` のような章コードを維持する。 |
+| `version`、`id`、`title`、`order` | 形式の版は `1`。チャプターIDはファイル名と一致させ、英小文字で始まる40文字以内の小文字・数字・ハイフンの文字列とする。`steel` は既存の鉄骨専用。`title` がTOPの名前。追加章は正の整数 `order`、同じ値ではIDの順に読み込む。 |
+| `question_edition` | 問題一覧を作る章には教材の章番号と問題版を `K7-R1` の形式で指定する。TOP・お気に入り・習熟度別では鉄骨（`K6`）も含めて `K` の後ろの章番号順に並ぶ。問題版のない章は末尾に読み込み順で並ぶ。版を進める場合も `K7` のような章コードを維持する。 |
 | `sections` | 小項目の `id`、`title`、出題する `principles`。小項目には一問以上を置く。 |
 | `principles` の各項目 | 固定の `id`、`type`、`tier`、題名 `principle`、`question`、`conclusion`、`reason`、`conditions`、`sources`。問題版がある章では正の整数 `number` を重複なく割り当てる。規定・識別には型に合う `display_content` も記載する。 |
 | `question` | 設問を `prompt`、選択肢を `choices.A` と `choices.B`、正解の記号を `correct` に記載する。 |

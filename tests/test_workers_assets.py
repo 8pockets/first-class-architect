@@ -1,6 +1,7 @@
 import json
 import re
 import struct
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
@@ -76,6 +77,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, cat
     manifest = json.loads((worker / "assets/review-items.json").read_text())
     home_items = json.loads(re.search(r'id="chapter-items">(.+?)</script>', top).group(1))
     assert home_items.keys() == chapters.keys()
+    assert list(dict.fromkeys(q["chapter"] for q in manifest)) == list(chapters)
     anchors = {}
     revisions = set()
     for chapter_id, items in chapters.items():
@@ -199,6 +201,13 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
         "sections": [{**first_section, "principles": first_section["principles"][:1]}],
     }
     (directory / "example.yaml").write_text(yaml.safe_dump(example, allow_unicode=True))
+    # A lower textbook number can be added after steel, RC and even K13.
+    early = {**example, "id": "early", "title": "先の章", "order": 40, "question_edition": "K4-R2"}
+    (directory / "early.yaml").write_text(yaml.safe_dump(early, allow_unicode=True))
+    unnumbered = {**deepcopy(example), "id": "draft", "title": "番号未定", "order": 1}
+    del unnumbered["question_edition"]
+    del unnumbered["sections"][0]["principles"][0]["number"]
+    (directory / "draft.yaml").write_text(yaml.safe_dump(unnumbered, allow_unicode=True))
     load_chapters = site.load_chapters
     monkeypatch.setattr(site, "load_chapters", lambda schema: load_chapters(schema, directory))
     output = tmp_path / "worker"
@@ -206,9 +215,13 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
     top = (output / "index.html").read_text()
     chapter = (output / "chapters/example/index.html").read_text()
     favorites = (output / "favorites/index.html").read_text()
-    assert 'data-favorite-chapter="example"' in favorites
     mastery = (output / "mastery/index.html").read_text()
-    assert 'data-favorite-chapter="example"' in mastery
+    order = ["early", "steel", "rc", "example", "draft"]
+    assert re.findall(r'data-chapter-link="([^"]+)"', top) == order
+    assert re.findall(r'<span class="chapter-number">(\d+)</span>', top) == ["04", "06", "07", "13"]
+    for collection in (favorites, mastery):
+        assert re.findall(r'data-favorite-chapter="([^"]*)"', collection) == ["", *order]
+        assert list(json.loads(re.search(r'id="favorite-items">(.+?)</script>', collection).group(1))) == order
     assert 'id="mastery-filter"' in mastery and 'id="study-mastery"' in chapter
     assert 'id="overall-mastery"' in top and 'id="mastery-list-link"' in top
     metadata = json.loads(re.search(r'id="mastery-items">(.+?)</script>', mastery).group(1))

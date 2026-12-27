@@ -18,6 +18,19 @@ const store = history.createStore({
   storage, sessionId: "chapters", uuid: () => crypto.randomUUID(),
 });
 
+function renderDailyPlan(plan, { remaining, total }) {
+  plan.dataset.state = !total ? "empty" : remaining ? "remaining" : "complete";
+  const status = plan.querySelector("strong");
+  if (remaining) {
+    const count = document.createElement("b");
+    count.textContent = remaining;
+    status.replaceChildren("残り", count, "問");
+  } else {
+    status.textContent = total ? "完了" : "出題なし";
+  }
+  plan.querySelector("span").textContent = total ? ` / 全${total}問` : "";
+}
+
 function render() {
   let counts;
   const levels = history.masteryNames.map(() => 0);
@@ -56,15 +69,13 @@ function render() {
     const totals = byChapter.get(link.dataset.chapterLink);
     link.querySelector("[data-chapter-count]").hidden = !!totals;
     link.querySelector("[data-chapter-progress]").hidden = !totals;
-    link.querySelector("[data-chapter-mastery]").textContent = totals ? engine.masteryCaption(totals.levels) : "";
-    if (totals) {
-      engine.renderProgress(link.querySelector(".progress-pair"), totals);
-      const { remaining, total } = totals.daily;
-      link.querySelector("[data-chapter-plan]").textContent = !total ? "出題なし" :
-        remaining ? `残り${remaining}問 / 全${total}問` : `全${total}問 完了`;
-      link.querySelector("[data-chapter-weakness]").textContent =
-        `苦手 ${totals.priority}問 ／ 独力で試した ${totals.tried}問`;
-    }
+    if (!totals) continue;
+    renderDailyPlan(link.querySelector(".chapter-plan"), totals.daily);
+    engine.renderProgress(link.querySelector(".progress-pair"), totals);
+    const { average } = history.masteryStats(totals.levels);
+    link.querySelector("[data-chapter-mastery] dd").textContent = engine.formatMastery(average);
+    link.querySelector("[data-chapter-weakness] dd").textContent = `${totals.priority}問`;
+    link.querySelector("[data-chapter-tried] dd").textContent = `${totals.tried}問`;
   }
 }
 

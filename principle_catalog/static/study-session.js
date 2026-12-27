@@ -323,9 +323,8 @@
     update(container.querySelector("[data-important]"), counts.importantStarted, counts.importantTotal);
   }
 
-  function masteryCaption(counts) {
-    const { average } = historyApi().masteryStats(counts);
-    return average === null ? "平均習熟度 —" : `平均習熟度 Lv.${average.toFixed(1)}`;
+  function formatMastery(average) {
+    return average === null ? "—" : `Lv.${average.toFixed(1)}`;
   }
 
   function renderMastery(panel, counts, linkLevel) {
@@ -340,8 +339,8 @@
       title.textContent = coverage.textContent = "";
       return;
     }
-    const { measured, total } = historyApi().masteryStats(counts);
-    title.textContent = masteryCaption(counts);
+    const { average, measured, total } = historyApi().masteryStats(counts);
+    title.textContent = `平均習熟度 ${formatMastery(average)}`;
     coverage.textContent = `判定済み ${measured} / ${total}問`;
     const rows = counts.map((count, level) => {
       const row = document.createElement(count ? "a" : "span");
@@ -388,7 +387,7 @@
 
   const api = Object.freeze({ STORAGE_KEY, MAX_ITEMS, newQuestionOrder, selectItems, createSession, validateSession,
     sessionIdentity, sessionKey, sessionChapter, validateChapterSession, setIndex, markDone, reconcileSession,
-    analyze, summarizeProgress, renderProgress, renderMastery, masteryCaption, createStore });
+    analyze, summarizeProgress, renderProgress, renderMastery, formatMastery, createStore });
   scope.ArchitectStudySession = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(globalThis);
