@@ -2,6 +2,7 @@
 
 from html import escape
 
+from principle_catalog.construction_diagrams import CONSTRUCTION_DIAGRAMS
 from principle_catalog.load_diagrams import LOAD_DIAGRAMS
 from principle_catalog.planning_diagrams import PLANNING_DIAGRAMS
 from principle_catalog.rc_diagrams import RC_DIAGRAMS
@@ -12,6 +13,7 @@ from principle_catalog.timber_diagrams import TIMBER_DIAGRAMS
 # All diagrams use a 360-unit wide canvas. Keep measurements in the labels
 # and descriptions so they remain legible with magnification or a screen reader.
 DIAGRAMS = {
+    **CONSTRUCTION_DIAGRAMS,
     **STEEL_DIAGRAMS,
     **STEEL_FIGURES,
     **RC_DIAGRAMS,

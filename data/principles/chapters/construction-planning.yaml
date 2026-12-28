@@ -1,0 +1,1536 @@
+version: 1
+id: construction-planning
+title: 施工計画
+order: 60
+question_edition: C1-R1
+sections:
+- id: documents
+  title: 設計図書と手続
+  principles:
+  - id: common
+    number: 1
+    type: identification
+    tier: 1
+    principle: 共通仕様と品質
+    question:
+      prompt: 複数の庁舎で同じ水準の塗装を求める。共通して使う下地処理の規定を収める仕様書について、正しい結論はどちらか。
+      choices:
+        A: 標準仕様書に収める
+        B: 特記仕様書に収める
+      correct: A
+    conclusion: 各現場で繰り返し使う基本の仕様は標準仕様書にまとめます。
+    reason: 同じ塗料でも、さびを残したまま塗ると仕上がりが変わります。準備の手順まで共通にして、工事ごとの品質のばらつきを抑えます。
+    conditions:
+    - 個々の工事だけで変える条件は、その工事の特記仕様書などに示します。
+    display_content:
+      definition: 各現場で繰り返し使う基本の仕様は標準仕様書にまとめます。
+      distinguishing_conditions:
+      - 同じ塗料でも、さびを残したまま塗ると仕上がりが変わります。準備の手順まで共通にして、工事ごとの品質のばらつきを抑えます。
+      - 個々の工事だけで変える条件は、その工事の特記仕様書などに示します。
+      lesson:
+        heading: 隣の庁舎でも使う決まりか
+        mistake: 細かい規定も多くの現場に共通なら標準にできます。細かさでは区別できません。
+        takeaway: 共通の土台は標準、今回の指定は特記。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P4 24012
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.1.1・1.1.2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: specified
+    number: 2
+    type: identification
+    tier: 2
+    principle: 特記の所在
+    prerequisites:
+    - common
+    question:
+      prompt: 公共建築工事標準仕様書で、ドアの色は「特記」によるとある。特記仕様書は無記載だが、設計図の建具表に色番号がある。この指定の扱いについて、正しい結論はどちらか。
+      choices:
+        A: 図面の色番号は特記に含まれない
+        B: 図面の色番号も特記に含まれる
+      correct: B
+    conclusion: 設計図の建具表に明示した色番号も特記です。
+    reason: 建具表は扉ごとの仕様を一覧にした図面の一部です。個別の指定は図面のほか、特記仕様書や現場説明書、質問回答書にも書けます。
+    conditions:
+    - 設計図書の間で色の指定に食い違いがない場合です。
+    display_content:
+      definition: 設計図の建具表に明示した色番号も特記です。
+      distinguishing_conditions:
+      - 建具表は扉ごとの仕様を一覧にした図面の一部です。個別の指定は図面のほか、特記仕様書や現場説明書、質問回答書にも書けます。
+      - 設計図書の間で色の指定に食い違いがない場合です。
+      lesson:
+        heading: 特記はどこを探す？
+        mistake: 名称に「特記」と付く書類だけを探すと、図面の指定を見落とします。
+        takeaway: 特記は書類の名前より指定の内容で読む。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P5 28011
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.1.2（特記）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: priority
+    number: 3
+    type: rule
+    tier: 1
+    principle: 質問回答書と特記
+    question:
+      prompt: 公共建築工事標準仕様書を適用する。床材の品種について特記仕様書と契約に含む質問回答書が食い違い、優先順位の別段の指定はない。適用する記載について、正しい結論はどちらか。
+      choices:
+        A: 特記仕様書を優先する
+        B: 質問回答書を優先する
+      correct: B
+    conclusion: 質問回答書の記載を優先します。
+    reason: 入札時の疑問に対する正式な回答も、工事の条件を決める設計図書です。この仕様書は、相違があるときにまず質問回答書を見る順序を定めています。
+    conditions:
+    - 契約で別の順序を定めたときは、その定めを確認します。疑義が残る場合は監督職員と協議します。
+    display_content:
+      rule: 質問回答書の記載を優先します。
+      applicability:
+      - 入札時の疑問に対する正式な回答も、工事の条件を決める設計図書です。この仕様書は、相違があるときにまず質問回答書を見る順序を定めています。
+      - 契約で別の順序を定めたときは、その定めを確認します。疑義が残る場合は監督職員と協議します。
+      numbers_exceptions: []
+      lesson:
+        heading: 床材の指示が二つあるとき
+        mistake: 担当者の口頭の返事を、契約に組み込まれた質問回答書と同じには扱えません。
+        takeaway: 正式な回答を先に照合する。
+        table:
+        - - 順位
+          - 設計図書
+        - - '1'
+          - 質問回答書
+        - - '2'
+          - 現場説明書
+        - - '3'
+          - 特記仕様書
+        - - '4'
+          - 図面
+        - - '5'
+          - 標準仕様書
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P3 03021、P4 26022
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.1.1(4)
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: drawing
+    number: 4
+    type: rule
+    tier: 2
+    principle: 特記と設計図
+    prerequisites:
+    - priority
+    question:
+      prompt: 公共建築工事標準仕様書の通常の優先順位に従う。防水層の仕様は特記仕様書と設計図で異なり、質問回答書と現場説明書には記載がない。優先する図書について、正しい結論はどちらか。
+      choices:
+        A: 特記仕様書を優先する
+        B: 設計図を優先する
+      correct: A
+    conclusion: この組合せでは特記仕様書の記載が優先です。
+    reason: 上位の質問回答書と現場説明書に指定がないので、次の特記仕様書まで下ります。図面による指示はその次です。
+    conditions:
+    - 同じ範囲の仕様が食い違い、優先順位に特別の定めがない場合です。
+    display_content:
+      rule: この組合せでは特記仕様書の記載が優先です。
+      applicability:
+      - 上位の質問回答書と現場説明書に指定がないので、次の特記仕様書まで下ります。図面による指示はその次です。
+      - 同じ範囲の仕様が食い違い、優先順位に特別の定めがない場合です。
+      numbers_exceptions: []
+      lesson:
+        heading: 先に見る二つが空欄なら？
+        mistake: 詳細な納まりが描かれていても、図面の細かさで順位は上がりません。
+        takeaway: 回答、現場説明、特記、図面、標準の順で探す。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P4 26022
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.1.1(4)
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: consent
+    number: 5
+    type: identification
+    tier: 1
+    principle: 提出と承諾
+    question:
+      prompt: 公共建築工事標準仕様書を適用する。施工者は書面で申し出て、監督職員に内容を説明し書類を渡した。受領の連絡だけがあり、内容への了解はまだない。手続について、正しい結論はどちらか。
+      choices:
+        A: 提出は済み、承諾はまだである
+        B: 提出も承諾も済んでいる
+      correct: A
+    conclusion: 書類を提出しても、受領の連絡だけでは承諾は得られていません。
+    reason: 提出は施工者が説明して差し出す行為です。承諾には、監督職員がその内容を了解したと書面で示す段階が要ります。
+    conditions:
+    - ここでは受領の記録に、内容を認める意思表示が含まれていません。
+    display_content:
+      definition: 書類を提出しても、受領の連絡だけでは承諾は得られていません。
+      distinguishing_conditions:
+      - 提出は施工者が説明して差し出す行為です。承諾には、監督職員がその内容を了解したと書面で示す段階が要ります。
+      - ここでは受領の記録に、内容を認める意思表示が含まれていません。
+      lesson:
+        heading: 誰が何をしたかで分ける
+        mistake: 受領印が示すのは届いたことです。印の有無だけで内容への了解を判断できません。
+        takeaway: 提出は渡す側、承諾は了解する側。
+        table:
+        - - 手続
+          - する人
+          - 確認する点
+        - - 提出
+          - 施工者
+          - 説明して渡したか
+        - - 承諾
+          - 監督職員
+          - 書面で了解したか
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P3 03011
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.1.2（承諾・提出）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: patent
+    number: 6
+    type: rule
+    tier: 3
+    principle: 発注者との協議
+    question:
+      prompt: 公共建築工事標準仕様書を適用する工事で、施工上の必要から新しい固定方法を考案した。施工者が特許を出願するときの発注者との協議について、正しい結論はどちらか。
+      choices:
+        A: 出願を済ませてから協議する
+        B: 出願に先立って協議する
+      correct: B
+    conclusion: 施工者は特許を出願する前に発注者と協議します。
+    reason: この工事を進めるために生まれた工夫です。権利を求める手続に進む前に、発注者とその取扱いを話し合う機会を設けます。
+    conditions:
+    - 当該工事の施工上の必要から考案した材料や施工方法などが対象です。
+    display_content:
+      rule: 施工者は特許を出願する前に発注者と協議します。
+      applicability:
+      - この工事を進めるために生まれた工夫です。権利を求める手続に進む前に、発注者とその取扱いを話し合う機会を設けます。
+      - 当該工事の施工上の必要から考案した材料や施工方法などが対象です。
+      numbers_exceptions: []
+      lesson:
+        heading: 出願の前に誰と話す？
+        mistake: 既に他者が持つ特許を使う手続とは場面が違います。また、協議するだけで権利の帰属が決まるわけでもありません。
+        takeaway: 現場発の考案は出願前に発注者と協議。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P3 07014
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.1.11
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+- id: quality
+  title: 施工計画書と品質
+  principles:
+  - id: overall
+    number: 7
+    type: identification
+    tier: 1
+    principle: 総合計画に含める事項
+    question:
+      prompt: 工事全体の施工方針をまとめる。複数の工種で共用する搬入路や仮囲いの基本計画をどこに載せるかについて、正しい結論はどちらか。
+      choices:
+        A: 総合施工計画書に含める
+        B: 工種別施工計画書だけに載せる
+      correct: A
+    conclusion: 工事全体で使う仮設の計画は、総合施工計画書に含めます。
+    reason: 搬入路を一つの工種だけで決めると、別の班が資材を運べなくなります。施工の大きな流れ、品質の目標や重点管理事項と一緒に、共通の使い方を決めます。
+    conditions:
+    - 各作業の具体的な施工手順や確認時期は、工種別に掘り下げます。
+    display_content:
+      definition: 工事全体で使う仮設の計画は、総合施工計画書に含めます。
+      distinguishing_conditions:
+      - 搬入路を一つの工種だけで決めると、別の班が資材を運べなくなります。施工の大きな流れ、品質の目標や重点管理事項と一緒に、共通の使い方を決めます。
+      - 各作業の具体的な施工手順や確認時期は、工種別に掘り下げます。
+      lesson:
+        heading: 一つの搬入口を何班で使う？
+        mistake: 一時的に使う設備でも、工事全体を左右するものは総合仮設に含みます。
+        takeaway: 共用する場所と全体方針は総合で決める。
+        table:
+        - - 書類
+          - 搬入の例
+        - - 総合
+          - 車両の共通経路
+        - - 工種別
+          - 鉄筋を降ろす手順
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P2 01013、P2 04012
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.2.2(1)・(3)
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: adapt
+    number: 8
+    type: principle
+    tier: 1
+    principle: 現場固有条件
+    question:
+      prompt: 同じ工法で建てる二つの店舗のうち、今回だけ道路が狭く大型車が入れない。前の現場の工種別施工計画書を使う場合、搬入計画について、正しい結論はどちらか。
+      choices:
+        A: 同じ工法なので大型車の計画を引き継ぐ
+        B: 今回の道幅に合わせて車両と便数を組み直す
+      correct: B
+    conclusion: 今回の道路を通れる車両に変え、運ぶ回数や時刻を組み直します。
+    reason: 小さな車では一度に積める量が減ります。荷下ろしの人員や時間も変わるので、工法が同じでも前の手順では作業が止まりかねません。
+    conditions:
+    - 必要な資材量は同じで、今回の経路には車両の大きさに制約があります。
+    display_content:
+      lesson:
+        heading: 車が小さくなると何が変わる？
+        mistake: 共通のひな形を使うこと自体はできます。現場ごとに変わる条件を空欄のままにしないことが大切です。
+        takeaway: ひな形を使っても現場の条件で手順を引き直す。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P2 22011、P3 01011
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: trade
+    number: 9
+    type: rule
+    tier: 1
+    principle: 工種別の時期
+    prerequisites:
+    - overall
+    question:
+      prompt: 公共建築工事標準仕様書を適用する。防水の工種別施工計画書で、防水層を覆う前の確認箇所と時期を定める。省略の承諾はない。提出時期について、正しい結論はどちらか。
+      choices:
+        A: 防水の施工を始めた後に提出する
+        B: 防水の施工を始める前に提出する
+      correct: B
+    conclusion: 防水工事に取りかかる前に、監督職員へ提出します。
+    reason: 防水層を保護材で覆うと、継ぎ目を直接見られなくなります。総合計画を踏まえ、施工手順と、どの段階で何を確かめるかを先に決めておきます。
+    conditions:
+    - 工種ごとの計画を作成・提出する通常の扱いです。
+    display_content:
+      rule: 防水工事に取りかかる前に、監督職員へ提出します。
+      applicability:
+      - 防水層を保護材で覆うと、継ぎ目を直接見られなくなります。総合計画を踏まえ、施工手順と、どの段階で何を確かめるかを先に決めておきます。
+      - 工種ごとの計画を作成・提出する通常の扱いです。
+      numbers_exceptions: []
+      lesson:
+        heading: 見えなくなる前にどこを確認する？
+        mistake: 工事全体の着手日と、個々の工種の着手日は違います。工種別では該当する作業の開始が基準です。
+        takeaway: その工種を始める前に、確認の時点まで決める。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P2 26021、P2 25011、P3 28014
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.2.2(3)
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: omit
+    number: 10
+    type: rule
+    tier: 2
+    principle: 省略例外
+    prerequisites:
+    - trade
+    - consent
+    question:
+      prompt: 公共建築工事標準仕様書を適用する。施工者は工事量が少ないため、ある工種の施工計画書の作成・提出を省きたい。例外を適用する手続について、正しい結論はどちらか。
+      choices:
+        A: 監督職員の承諾を先に受ける
+        B: 施工者の判断だけで省略する
+      correct: A
+    conclusion: 省略するには、あらかじめ監督職員の承諾を受けます。
+    reason: 小さな施工範囲でも、防水端部などは建物の品質を左右します。作業量だけを理由に、確認手順の記載が不要とは決められません。
+    conditions:
+    - ここでの例外は工種別施工計画書に関するものです。実際の品質確保は必要です。
+    display_content:
+      rule: 省略するには、あらかじめ監督職員の承諾を受けます。
+      applicability:
+      - 小さな施工範囲でも、防水端部などは建物の品質を左右します。作業量だけを理由に、確認手順の記載が不要とは決められません。
+      - ここでの例外は工種別施工計画書に関するものです。実際の品質確保は必要です。
+      numbers_exceptions: []
+      lesson:
+        heading: 小さな工事なら省ける？
+        mistake: 終わった後に報告しても、事前に例外を認めてもらったことにはなりません。
+        takeaway: 工種別の省略には先に承諾。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P3 03012
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.2.2(3)ただし書
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: target
+    number: 11
+    type: identification
+    tier: 1
+    principle: 品質計画と管理
+    question:
+      prompt: コンクリート工事で、求める強度と、誰がいつ試験結果を確認するかを施工前に文書にした。この文書の内容の位置付けについて、正しい結論はどちらか。
+      choices:
+        A: 品質計画に当たる
+        B: 品質管理の実施記録に当たる
+      correct: A
+    conclusion: 目標と、その達成を確かめる方法や体制を決めたものが品質計画です。
+    reason: 強度の目標だけでは、誰も結果を確かめないまま工事が進むおそれがあります。試験の時期と担当者を決め、実際に測って目標に合うよう管理します。
+    conditions:
+    - 計画を書いている段階と、施工中に管理して結果を記録する段階を区別します。
+    display_content:
+      definition: 目標と、その達成を確かめる方法や体制を決めたものが品質計画です。
+      distinguishing_conditions:
+      - 強度の目標だけでは、誰も結果を確かめないまま工事が進むおそれがあります。試験の時期と担当者を決め、実際に測って目標に合うよう管理します。
+      - 計画を書いている段階と、施工中に管理して結果を記録する段階を区別します。
+      lesson:
+        heading: 試験をする前に決められるのは？
+        mistake: 計画にも管理方法は書きます。「管理」の文字だけで実施記録と判断しないようにします。
+        takeaway: 目標と確かめ方を計画し、現場で管理する。
+        table:
+        - - 段階
+          - 強度の例
+        - - 計画
+          - 目標値と試験時期を決める
+        - - 管理
+          - 測定値を判定し対処する
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P2 24013、P3 05022
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.1.2（品質計画・品質管理）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: approve
+    number: 12
+    type: rule
+    tier: 1
+    principle: 品質計画の承諾
+    prerequisites:
+    - consent
+    - target
+    question:
+      prompt: 公共建築工事標準仕様書を適用する。工種別施工計画書を提出した。仕上がり精度の目標や管理体制を定めた品質計画の部分について、正しい結論はどちらか。
+      choices:
+        A: 提出で足り、承諾を要しない
+        B: 提出に加えて監督職員の承諾を受ける
+      correct: B
+    conclusion: 品質計画に係る部分には、監督職員の承諾が要ります。
+    reason: 例えば床の平らさをどの範囲で測るかは、完成した床をどう判定するかに関わります。その判断の基準や管理方法について、内容の了解を得ます。
+    conditions:
+    - 総合施工計画書でも工種別施工計画書でも、品質計画に関わる部分が対象です。
+    display_content:
+      rule: 品質計画に係る部分には、監督職員の承諾が要ります。
+      applicability:
+      - 例えば床の平らさをどの範囲で測るかは、完成した床をどう判定するかに関わります。その判断の基準や管理方法について、内容の了解を得ます。
+      - 総合施工計画書でも工種別施工計画書でも、品質計画に関わる部分が対象です。
+      numbers_exceptions: []
+      lesson:
+        heading: 渡した後に了解を得る範囲は？
+        mistake: 書類全体を提出することと、その中の所定の部分で承諾を受けることは両立します。
+        takeaway: 品質計画は提出の先に承諾がある。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P3 03011、P3 05022
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.2.2(4)
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: revision
+    number: 13
+    type: rule
+    tier: 2
+    principle: 変更後の承諾
+    prerequisites:
+    - approve
+    question:
+      prompt: 公共建築工事標準仕様書を適用する。承諾済みの品質計画で、品質を確認する試験方法を変更する。品質目標そのものは変えない。この変更について、正しい結論はどちらか。
+      choices:
+        A: 変更する品質計画の承諾を受け直す
+        B: 当初の承諾だけで変更を実施する
+      correct: A
+    conclusion: 試験方法を変える場合も、品質計画の変更について監督職員の承諾を受けます。
+    reason: 同じ目標でも、試験方法が変われば見つけられる不具合の範囲が変わることがあります。当初の了解が対象にしたのは、変更前の確認方法です。
+    conditions:
+    - 誤字の訂正ではなく、承諾を受けた管理方法そのものを変える場合です。
+    display_content:
+      rule: 試験方法を変える場合も、品質計画の変更について監督職員の承諾を受けます。
+      applicability:
+      - 同じ目標でも、試験方法が変われば見つけられる不具合の範囲が変わることがあります。当初の了解が対象にしたのは、変更前の確認方法です。
+      - 誤字の訂正ではなく、承諾を受けた管理方法そのものを変える場合です。
+      numbers_exceptions: []
+      lesson:
+        heading: 目標が同じなら変更してよい？
+        mistake: 数値目標だけに注目すると、管理方法も品質計画の一部だと見落としがちです。
+        takeaway: 確かめ方を変えるときも承諾を取り直す。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P3 03011
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.2.2(4)
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: temporary
+    number: 14
+    type: rule
+    tier: 2
+    principle: 仮設の承認範囲
+    prerequisites:
+    - overall
+    question:
+      prompt: 一般の建築工事で、仮設の資材置場の配置は契約や設計図書に指定がなく、品質計画にも関わらない。総合施工計画書に記載したこの配置と、監理者の承認の関係について、正しい結論はどちらか。
+      choices:
+        A: 記載したので承認対象になる
+        B: 記載だけでは承認対象にならない
+      correct: B
+    conclusion: 指定のない仮設物の配置は、総合施工計画書に書いただけでは監理者の承認対象になりません。
+    reason: 施工のためにどこを使い、どう仮設するかは、特別の定めがなければ施工者が責任を持って選ぶ手段です。全体の調整のために記載する目的と、承認を求める目的は異なります。
+    conditions:
+    - 設計図書に指定がある場合や、別に必要な安全上の手続は個別に確認します。
+    display_content:
+      rule: 指定のない仮設物の配置は、総合施工計画書に書いただけでは監理者の承認対象になりません。
+      applicability:
+      - 施工のためにどこを使い、どう仮設するかは、特別の定めがなければ施工者が責任を持って選ぶ手段です。全体の調整のために記載する目的と、承認を求める目的は異なります。
+      - 設計図書に指定がある場合や、別に必要な安全上の手続は個別に確認します。
+      numbers_exceptions: []
+      lesson:
+        heading: 計画に載せると承認も必要？
+        mistake: 監理者の承認対象から外れても、施工者が安全を確保する責任は残ります。
+        takeaway: 仮設は指定の有無と決める責任を確かめる。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P2 07013、P2 22012、P5 27014
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: preparation
+  title: 施工図と工事の準備
+  principles:
+  - id: coordination
+    number: 15
+    type: principle
+    tier: 1
+    principle: 総合図の順序
+    question:
+      prompt: 天井内で梁と空調ダクトが交差する。意匠・構造・設備を重ねて納まりを検討する総合図と、各工種の施工図を確定する順序について、正しい結論はどちらか。
+      choices:
+        A: 各施工図を確定してから総合図で初めて調整する
+        B: 総合図で調整してから各施工図を確定する
+      correct: B
+    conclusion: 総合図で分野間の取り合いを調整してから、各工種の施工図を確定します。
+    reason: 構造図だけではダクトの位置が、設備図だけでは梁の下の空間が分かりにくいことがあります。同じ断面に重ねると、通す高さを変える必要に気付けます。
+    conditions:
+    - 総合図の検討用に、先に各分野の検討図を用意することはあります。
+    display_content:
+      lesson:
+        heading: 梁の下にダクトは通る？
+        mistake: 検討図を描き始める順と、工事に使う寸法を確定する順を混同しないようにします。
+        takeaway: 重ねて干渉を見つけ、各図に戻して確定する。
+        diagram: construction-duct
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P3 04013
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.2.3(2)
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: tiling
+    number: 16
+    type: principle
+    tier: 2
+    principle: タイル割り
+    prerequisites:
+    - coordination
+    question:
+      prompt: 鉄筋コンクリート造の外壁で、窓の両側を端数のないタイル割りにしたい。開口の躯体寸法を調整できる段階で、タイルと目地の割付けを決める時期について、正しい結論はどちらか。
+      choices:
+        A: 開口を示す躯体図の確定前に決める
+        B: コンクリートを打ち終えた後に決める
+      correct: A
+    conclusion: タイルと目地の割付けを先に検討し、必要な寸法を躯体図に反映します。
+    reason: タイルの幅と目地の幅を足した繰返し寸法で、窓際に残る幅が決まります。コンクリートで窓の位置が固定されてからでは、細い端物が残っても開口を動かしにくくなります。
+    conditions:
+    - 設計上許される範囲で、必要な調整や承認を経て開口寸法を決めます。
+    display_content:
+      lesson:
+        heading: 最後に貼るタイルを先に割るのはなぜ？
+        mistake: 施工の順は躯体が先です。寸法を決めるときは、仕上がりから逆に考えます。
+        takeaway: 割付けから逆算して窓の位置を決める。
+        diagram: construction-tile
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P2 02022
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: formwork
+    number: 17
+    type: principle
+    tier: 2
+    principle: 型枠加工図
+    question:
+      prompt: 壁に段差と窓がある。確定した躯体図をもとに、せき板の分割位置や寸法を示す型枠の工作図を用意する時期について、正しい結論はどちらか。
+      choices:
+        A: 型枠の加工を始める前に用意する
+        B: 型枠の加工を終えた後に用意する
+      correct: A
+    conclusion: 型枠を加工する前に、躯体図から割付けや加工寸法を決めます。
+    reason: せき板は、打ち込んだコンクリートに直接触れる板です。隣の板との重なりや開口の位置を決めてから切り出せば、組み立てたときに窓の形が合います。
+    conditions:
+    - ここで扱う工作図は加工と組立てに使う図です。所定の提出手続も着手前に組み込みます。
+    display_content:
+      lesson:
+        heading: 窓の角で二枚の板が合うか
+        mistake: 躯体図にある壁の完成寸法を、そのまま板一枚の切断寸法にできるとは限りません。
+        takeaway: 躯体の形から、型枠をどう分けるかへ。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P2 26092
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: sleeve
+    number: 18
+    type: principle
+    tier: 2
+    principle: 設備干渉
+    prerequisites:
+    - coordination
+    question:
+      prompt: 鉄骨梁のウェブに、設計で認められた配管用の孔を工場で開ける。鉄骨工作図の孔位置と設備施工図の配管位置との照合について、正しい結論はどちらか。
+      choices:
+        A: 鉄骨の建方後に初めて照合する
+        B: 鉄骨工作図の承認前に照合する
+      correct: B
+    conclusion: 鉄骨工作図を承認する前に、配管と孔の位置を突き合わせます。
+    reason: ウェブは梁の上下の板をつなぐ部分です。工場で孔を開けてしまうと、配管とずれても現場で勝手に孔を広げられません。製作寸法を決める前の調整が必要です。
+    conditions:
+    - 孔の位置や補強は構造上の制約も満たす必要があります。
+    display_content:
+      lesson:
+        heading: 配管の中心が孔からずれたら？
+        mistake: 鉄骨と設備で別々に図面が整っても、互いの位置が合う保証はありません。
+        takeaway: 孔を加工する前に、通す物の図と重ねる。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P5 20032
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: plant
+    number: 19
+    type: rule
+    tier: 2
+    principle: 工場製作着手
+    question:
+      prompt: 工場で製作する金属製建具について、製作図が監理者の承認対象である。現場の取付けまでに余裕がある場合、承認を得る期限について、正しい結論はどちらか。
+      choices:
+        A: 工場で製作を開始する前とする
+        B: 製作後、現場に搬入する前とする
+      correct: A
+    conclusion: 製作図は工場で加工に入る前に承認を得ます。
+    reason: 枠を切断すると建具の幅がほぼ決まります。現場に運ぶ前に寸法違いが分かっても、切った枠を元の長さに戻せず、作り直しになります。
+    conditions:
+    - 承認の対象は加工寸法を指示する製作図です。完成品の受入検査とは別の手続です。
+    display_content:
+      rule: 製作図は工場で加工に入る前に承認を得ます。
+      applicability:
+      - 枠を切断すると建具の幅がほぼ決まります。現場に運ぶ前に寸法違いが分かっても、切った枠を元の長さに戻せず、作り直しになります。
+      - 承認の対象は加工寸法を指示する製作図です。完成品の受入検査とは別の手続です。
+      numbers_exceptions: []
+      lesson:
+        heading: 枠の寸法が固定されるのはいつ？
+        mistake: 現場作業の初日を基準にすると、工場で先に始まる加工を見落とします。
+        takeaway: 製作図の期限は最初の加工から逆算する。
+        table:
+        - - 段階
+          - 見るもの
+        - - 製作前
+          - 製作図の寸法
+        - - 搬入時
+          - 届いた製品の状態
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P5 27012
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: supplier
+    number: 20
+    type: rule
+    tier: 2
+    principle: 施工者による選定
+    question:
+      prompt: 一般の建築工事で、専門工事業者の候補は設計図書に挙がっていない。監理者と事前に協議し、要求品質を確保できる業者を選ぶ責任について、正しい結論はどちらか。
+      choices:
+        A: 監理者が選定の責任を負う
+        B: 施工者が選定の責任を負う
+      correct: B
+    conclusion: 必要な技術と施工能力を備えた専門工事業者を、施工者の責任で選びます。
+    reason: 工事を請け負った施工者は、作業を専門業者に任せた部分も含めて仕上がりを確保します。そこで実績や人員を確認して、必要な仕事を任せられるかを判断します。
+    conditions:
+    - 候補の指定がない場合も、要求された品質や工事内容を満たす能力を確かめます。
+    display_content:
+      rule: 必要な技術と施工能力を備えた専門工事業者を、施工者の責任で選びます。
+      applicability:
+      - 工事を請け負った施工者は、作業を専門業者に任せた部分も含めて仕上がりを確保します。そこで実績や人員を確認して、必要な仕事を任せられるかを判断します。
+      - 候補の指定がない場合も、要求された品質や工事内容を満たす能力を確かめます。
+      numbers_exceptions: []
+      lesson:
+        heading: 相談した相手が決めるのか
+        mistake: 監理者との協議を経ても、それだけで選定の責任が移るわけではありません。
+        takeaway: 候補の指定を見て、選定の責任は施工者に。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P5 03013
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: nominated
+    number: 21
+    type: rule
+    tier: 2
+    principle: 専門工事業者の候補指定
+    question:
+      prompt: 防水工事を担当する専門工事業者について、設計図書は甲・乙の二社を選定候補に指定している。同じ技術力を持つ丙社が安い見積りを出した。指定の変更がない場合の選定範囲について、正しい結論はどちらか。
+      choices:
+        A: 甲・乙の中から選ぶ
+        B: 甲・乙に丙も加えて選ぶ
+      correct: A
+    conclusion: 指定が有効な間は、候補に挙がった甲・乙の中から選びます。
+    reason: 施工者が選定する場合にも、選んでよい範囲は契約で決まります。施工能力が同じという評価だけでは、候補として指定されたことにはなりません。
+    conditions:
+    - 候補を限定する指定であり、単なる施工実績の例示ではない場合です。
+    display_content:
+      rule: 指定が有効な間は、候補に挙がった甲・乙の中から選びます。
+      applicability:
+      - 施工者が選定する場合にも、選んでよい範囲は契約で決まります。施工能力が同じという評価だけでは、候補として指定されたことにはなりません。
+      - 候補を限定する指定であり、単なる施工実績の例示ではない場合です。
+      numbers_exceptions: []
+      lesson:
+        heading: 安くて同じ技術力なら候補を増やせる？
+        mistake: 丙社を提案することと、指定を変えずに丙社を選ぶことは別です。
+        takeaway: 指定の範囲を確認してから能力や価格を比べる。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P5 25012
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: material
+    number: 22
+    type: rule
+    tier: 2
+    principle: 指定範囲の選択
+    question:
+      prompt: 設計図書に同等の床材が三つ、選択できる製品として指定された。選定について特別の定めはない。一般的な選び方について、正しい結論はどちらか。
+      choices:
+        A: 監理者が三つの中から選び施工者へ通知する
+        B: 施工者が三つの中から選び監理者へ報告する
+      correct: B
+    conclusion: 指定された候補の中から施工者が一つ選び、監理者に報告します。
+    reason: 選べる範囲は設計図書で決まっています。施工者はその中で調達や施工の条件を比べ、実際に使うものを監理者が確認できるようにします。
+    conditions:
+    - 指定外の製品を同等品と考えて使う場合は別の手続になります。
+    display_content:
+      rule: 指定された候補の中から施工者が一つ選び、監理者に報告します。
+      applicability:
+      - 選べる範囲は設計図書で決まっています。施工者はその中で調達や施工の条件を比べ、実際に使うものを監理者が確認できるようにします。
+      - 指定外の製品を同等品と考えて使う場合は別の手続になります。
+      numbers_exceptions: []
+      lesson:
+        heading: 三つ書いてあれば誰が一つに絞る？
+        mistake: 候補が複数でも、一覧にない製品まで自由に選べることにはなりません。
+        takeaway: 候補の範囲は設計図書、選択と報告は施工者。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P5 04031
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: reject
+    number: 23
+    type: rule
+    tier: 1
+    principle: 不合格材料
+    question:
+      prompt: 公共建築工事標準仕様書が適用される。監督職員の検査を要する材料が、搬入時の検査で不合格となった。個別の搬出指示はまだない。施工者の処置について、正しい結論はどちらか。
+      choices:
+        A: 直ちに工事現場の外へ搬出する
+        B: 現場で保管し個別の搬出指示を待つ
+      correct: A
+    conclusion: 検査で不合格と決まった材料は、直ちに現場外へ搬出します。
+    reason: 置場で合格品と混ざると、別の班が誤って使うおそれがあります。この検査で不合格となった時点で、搬出の条件が成立しています。
+    conditions:
+    - 検査結果がまだ出ていない材料や、保管中に傷んだ材料の手続とは区別します。
+    display_content:
+      rule: 検査で不合格と決まった材料は、直ちに現場外へ搬出します。
+      applicability:
+      - 置場で合格品と混ざると、別の班が誤って使うおそれがあります。この検査で不合格となった時点で、搬出の条件が成立しています。
+      - 検査結果がまだ出ていない材料や、保管中に傷んだ材料の手続とは区別します。
+      numbers_exceptions: []
+      lesson:
+        heading: 不合格の札を付けておけばよい？
+        mistake: 札を付けて分けるだけでは、現場外への搬出まで終えたことになりません。
+        takeaway: 検査で不合格なら追加指示を待たず場外へ。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P5 05023
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.4.4(3)・1.4.6
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: stock
+    number: 24
+    type: principle
+    tier: 3
+    principle: 直付けと仮置き
+    question:
+      prompt: 工場製のプレキャストコンクリート部材をトラックから直接取り付ける。強風で揚重を中断することがあり、搬入済みの部材は返送できない。仮置場の計画について、正しい結論はどちらか。
+      choices:
+        A: 中断時に備えて仮置場を計画する
+        B: 直接取り付けるので仮置場を計画しない
+      correct: A
+    conclusion: 直接取り付ける予定でも、作業が止まったときの仮置場を確保しておきます。
+    reason: トラックは到着しても、クレーンが止まると部材を取り付けられません。安全に荷下ろしできる段階に備え、部材を安定して支えられる場所を決めておきます。
+    conditions:
+    - 揚重を中止すべき状態での荷下ろしを認めるものではありません。
+    display_content:
+      lesson:
+        heading: 到着と取付けの間に時間差ができたら？
+        mistake: 通常の流れだけを追うと、中断中に部材が滞留する場所を見落とします。
+        takeaway: 直付けの計画にも中断時の置場を。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P4 27013
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: crack
+    number: 25
+    type: principle
+    tier: 3
+    principle: 乾燥収縮の補修
+    question:
+      prompt: コンクリート壁の乾燥収縮による軽微なひび割れを仕上げ前に補修する。緊急性はなく、補修後の養生期間も確保できる。さらに進む収縮の影響を抑える工程について、正しい結論はどちらか。
+      choices:
+        A: 脱型直後に近い時期に補修を終える
+        B: 仕上げ前のできるだけ遅い時期に補修する
+      correct: B
+    conclusion: 仕上げまでに必要な養生時間を確保しつつ、補修はできるだけ後に置きます。
+    reason: コンクリートは乾いて水分が抜けるにつれて縮みます。早く埋めると、その後の収縮で再び開いたり、別の場所に割れが出たりすることがあります。
+    conditions:
+    - 原因を調査して、構造や漏水の面で直ちに処置する必要がないと確認した場合です。
+    display_content:
+      lesson:
+        heading: 一度埋めた割れがまた開くのは？
+        mistake: 遅くするのは収縮が進む時間を取るためです。補修材が固まる時間まで削ることはできません。
+        takeaway: 収縮を待つ時間と補修後の養生時間を分ける。
+        diagram: construction-shrink
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P5 24014
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: schedule
+  title: 実施工程表と概成工期
+  principles:
+  - id: schedule
+    number: 26
+    type: rule
+    tier: 1
+    principle: 実施工程表の承諾
+    prerequisites:
+    - consent
+    question:
+      prompt: 公共建築工事標準仕様書を適用する。工事全体の実施工程表を作成した。監督職員の承諾を受ける時期について、正しい結論はどちらか。
+      choices:
+        A: 工事に着手した後とする
+        B: 工事に着手する前とする
+      correct: B
+    conclusion: 実施工程表は工事に着手する前に作成し、監督職員の承諾を受けます。
+    reason: 実施工程表は各作業の時期や順序を具体化した全体の日程です。開始前に調整しておけば、別工事の搬入や検査の日と重なるときも、作業に入る前に組み直せます。
+    conditions:
+    - 当初の工程を定める場面です。施工中の進捗報告とは区別します。
+    display_content:
+      rule: 実施工程表は工事に着手する前に作成し、監督職員の承諾を受けます。
+      applicability:
+      - 実施工程表は各作業の時期や順序を具体化した全体の日程です。開始前に調整しておけば、別工事の搬入や検査の日と重なるときも、作業に入る前に組み直せます。
+      - 当初の工程を定める場面です。施工中の進捗報告とは区別します。
+      numbers_exceptions: []
+      lesson:
+        heading: 初日の前に何をそろえる？
+        mistake: 工事が始まってから実績を記録する表だけでは、関係者の日程を先に合わせられません。
+        takeaway: 実施工程表は着手前に承諾まで。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P4 24011
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.2.1(1)・(2)
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: lead
+    number: 27
+    type: principle
+    tier: 2
+    principle: 事前作業日数
+    prerequisites:
+    - plant
+    question:
+      prompt: 外壁パネルの製作に12日かかる。製作図の承認には提出後4日を要し、承認後に製作を始める。休日と運搬を除き、二つの作業は重ねない。製作完了の何日前までに図面を提出するかについて、正しい結論はどちらか。
+      choices:
+        A: 16日前までに提出する
+        B: 12日前までに提出する
+      correct: A
+    conclusion: 製作完了の16日前までに図面を提出します。
+    reason: 完成日から12日戻ると製作開始日です。その時点で承認済みであるためには、さらに4日戻す必要があります。12＋4＝16日です。
+    conditions:
+    - 製作図を描く期間や、天候による作業中断を見込む場合は別に加えます。
+    display_content:
+      lesson:
+        heading: 工場が動き出すまでの4日間
+        mistake: 12日前の提出では製作開始日に審査が始まり、完成は4日遅れます。
+        takeaway: 直列の準備日数も完成日から逆算する。
+        table:
+        - - 完了まで
+          - 必要な状態
+        - - 16日前
+          - 製作図を提出
+        - - 12日前
+          - 承認を得て製作開始
+        - - 0日前
+          - 製作完了
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P4 22013
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: change
+    number: 28
+    type: rule
+    tier: 1
+    principle: 変更手続
+    prerequisites:
+    - schedule
+    question:
+      prompt: 公共建築工事標準仕様書を適用する。契約に基づく条件変更で、承諾済みの実施工程表を直ちに修正した。変更部分の施工と、変更した工程表に対する監督職員の承諾の順序について、正しい結論はどちらか。
+      choices:
+        A: 承諾を受けてから変更部分を施工する
+        B: 変更部分を施工しながら承諾を受ける
+      correct: A
+    conclusion: 変更部分に着手する前に、変更した実施工程表について承諾を受けます。
+    reason: 例えば掘削の順を変えると、その場所を使える日は別の工事にも影響します。予定を直しただけで掘り始めると、調整前に現場の条件が変わってしまいます。
+    conditions:
+    - 契約書に基づく条件変更などで工程表の変更が必要になった場合です。
+    display_content:
+      rule: 変更部分に着手する前に、変更した実施工程表について承諾を受けます。
+      applicability:
+      - 例えば掘削の順を変えると、その場所を使える日は別の工事にも影響します。予定を直しただけで掘り始めると、調整前に現場の条件が変わってしまいます。
+      - 契約書に基づく条件変更などで工程表の変更が必要になった場合です。
+      numbers_exceptions: []
+      lesson:
+        heading: 新しい工程でいつ動ける？
+        mistake: 直ちに行うのは工程表の変更です。変更工事をすぐ始めてよいという意味にはなりません。
+        takeaway: 直ちに修正、変更部分の着手前に承諾。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P4 01014、P4 04023、P4 24011
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.2.1(3)・(4)
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: commission
+    number: 29
+    type: identification
+    tier: 1
+    principle: 概成の状態
+    question:
+      prompt: 公共建築工事で概成工期が定められた。建物本体は仕上がったが、関連する電気工事が未完で、建物を使う状態を想定した総合試運転調整を始められない。概成の状態について、正しい結論はどちらか。
+      choices:
+        A: 概成に必要な状態に達している
+        B: 概成に必要な状態に達していない
+      correct: B
+    conclusion: 総合試運転調整に支障があるため、まだ概成の状態に達していません。
+    reason: 総合試運転調整では、例えば電源を入れて換気機器と制御装置の連動を確かめます。本体が完成していても、電気が来ていなければ一緒に動かせません。
+    conditions:
+    - 概成工期は、対象となる関連工事も含め、この試運転調整に支障がない状態にしておく期限です。
+    display_content:
+      definition: 総合試運転調整に支障があるため、まだ概成の状態に達していません。
+      distinguishing_conditions:
+      - 総合試運転調整では、例えば電源を入れて換気機器と制御装置の連動を確かめます。本体が完成していても、電気が来ていなければ一緒に動かせません。
+      - 概成工期は、対象となる関連工事も含め、この試運転調整に支障がない状態にしておく期限です。
+      lesson:
+        heading: 外観が完成したら概成か
+        mistake: 試運転を終える期限と考えるのも早合点です。試運転を行える状態かを見ます。
+        takeaway: 見た目の完成度より一緒に動かせるか。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P4 04014
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.1.2（概成工期）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: power
+    number: 30
+    type: rule
+    tier: 2
+    principle: 試運転と受電の明示
+    prerequisites:
+    - commission
+    question:
+      prompt: 公共建築工事標準仕様書を適用し、概成工期が特記された。実施工程表等に概成工期と総合試運転調整の工程を記した。建物に電気を受け入れる受電日の明記について、正しい結論はどちらか。
+      choices:
+        A: 受電日も明記する必要がある
+        B: 受電日の明記は省略できる
+      correct: A
+    conclusion: 概成工期、受電日、総合試運転調整に必要な工程を明記します。
+    reason: 受電は建物側に電気が届くようになる節目です。機器がそろっても電源を使えなければ連動を試せないので、試運転の日程と照らせるようにします。
+    conditions:
+    - この三つの明記を求める規定は、概成工期が特記された場合に適用します。
+    display_content:
+      rule: 概成工期、受電日、総合試運転調整に必要な工程を明記します。
+      applicability:
+      - 受電は建物側に電気が届くようになる節目です。機器がそろっても電源を使えなければ連動を試せないので、試運転の日程と照らせるようにします。
+      - この三つの明記を求める規定は、概成工期が特記された場合に適用します。
+      numbers_exceptions: []
+      lesson:
+        heading: 試運転の日だけ決めれば足りる？
+        mistake: 機器の据付日が決まっても受電日まで決まるわけではありません。
+        takeaway: 概成、受電、総合試運転の三つを工程に。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P4 04014
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.2.1(6)
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+- id: network
+  title: ネットワーク工程表
+  principles:
+  - id: dummy
+    number: 31
+    type: identification
+    tier: 1
+    principle: ダミー
+    question:
+      prompt: アローダイアグラムで、破線の矢印がダミーを表している。この矢印が結ぶ二つの結合点について、正しい結論はどちらか。
+      choices:
+        A: 前後関係を示し、所要日数を1日加える
+        B: 前後関係を示し、所要日数は加えない
+      correct: B
+    conclusion: ダミーは作業の前後関係だけを示し、所要日数は0日です。
+    reason: 丸で描く結合点は、そこに入る作業が全て終わった節目です。破線を引くと、矢印の先で始まる作業は、破線の根元の節目を待つ必要が生まれます。
+    conditions:
+    - 矢印を作業、丸を結合点とする工程図で、ダミーと指定された矢印を扱います。
+    display_content:
+      definition: ダミーは作業の前後関係だけを示し、所要日数は0日です。
+      distinguishing_conditions:
+      - 丸で描く結合点は、そこに入る作業が全て終わった節目です。破線を引くと、矢印の先で始まる作業は、破線の根元の節目を待つ必要が生まれます。
+      - 矢印を作業、丸を結合点とする工程図で、ダミーと指定された矢印を扱います。
+      lesson:
+        heading: 0日なのに矢印が要るのは？
+        mistake: 0日だからと消すと、必要な前の作業が終わる前に次の作業を始められる図になってしまいます。
+        takeaway: 時間は足さず、順序を伝える。
+        diagram: construction-dummy
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P6（ネットワーク工程表の解説）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: join
+    number: 32
+    type: principle
+    tier: 1
+    principle: 合流の最早時刻
+    question:
+      prompt: 時刻0日に、作業ア（4日）とイ（6日）を並行して始める。二つが終わるとすぐに作業ウ（3日）を始める。全ての作業が終了する最も早い時刻について、正しい結論はどちらか。
+      choices:
+        A: 時刻9日に終了する
+        B: 時刻13日に終了する
+      correct: A
+    conclusion: 最も早い終了は時刻9日です。
+    reason: アが時刻4日に終わっても、イはあと2日かかります。二つがそろう時刻6日が、ウを始められる最も早い時刻です。そこから3日進めて6＋3＝9日です。
+    conditions:
+    - 作業日数は時刻0日からの経過時間で数えます。アとイは互いを待たずに進められます。
+    display_content:
+      lesson:
+        heading: 二つの班を待つのは何日？
+        mistake: 4＋6＋3＝13日は、三つを順番に行う場合の値です。並行した4日を二重に数えています。
+        takeaway: 前から追う合流点では到着の遅い側を取る。
+        demo: construction-join
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P6（ネットワーク工程表の解説）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: backward
+    number: 33
+    type: principle
+    tier: 2
+    principle: 分岐の最遅時刻
+    question:
+      prompt: ある結合点から並行して始められる作業アとイがある。アは4日かかり時刻12日までに、イは3日かかり時刻9日までに終える必要がある。両作業を開始可能にしておく最も遅い時刻について、正しい結論はどちらか。
+      choices:
+        A: 時刻8日までに開始可能にする
+        B: 時刻6日までに開始可能にする
+      correct: B
+    conclusion: この結合点の最遅時刻は時刻6日です。
+    reason: 最遅時刻は、締切に間に合うぎりぎりの時刻です。アから逆算すると12−4＝8日、イからは9−3＝6日です。二つの制限を守れるのは、早い方の6日までです。
+    conditions:
+    - どちらの作業にもこの結合点への到達が必要で、二つを並行して行えます。
+    display_content:
+      lesson:
+        heading: 二つの締切から戻ると？
+        mistake: 時刻8日を選ぶとイは早くても時刻11日終了となり、締切を2日超えます。
+        takeaway: 後ろから戻る分岐点では小さい時刻を取る。
+        table:
+        - - 枝
+          - 締切から逆算
+          - 開始の限度
+        - - ア
+          - 12−4
+          - 8日
+        - - イ
+          - 9−3
+          - 6日
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P7（ネットワーク工程表の解説）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: critical
+    number: 34
+    type: identification
+    tier: 1
+    principle: 工期を決める経路
+    prerequisites:
+    - join
+    question:
+      prompt: 並行できる二つの経路が同時に始まり、全作業の終了を待って引き渡す。北側経路は計11日、南側経路は計8日。指定工期を最短工期と等しくしたとき、クリティカルパスについて、正しい結論はどちらか。
+      choices:
+        A: 8日の南側経路が該当する
+        B: 11日の北側経路が該当する
+      correct: B
+    conclusion: 全体の最短工期を決める11日の北側経路がクリティカルパスです。
+    reason: 南側が時刻8日に終わっても北側を3日待ちます。北側にはその待ち時間がなく、1日延びると引渡しも1日遅れます。この条件では、工期を延ばさずに使える余裕は北側で0日です。
+    conditions:
+    - ここでは各経路が独立し、順序と所要日数以外の制約はありません。
+    display_content:
+      definition: 全体の最短工期を決める11日の北側経路がクリティカルパスです。
+      distinguishing_conditions:
+      - 南側が時刻8日に終わっても北側を3日待ちます。北側にはその待ち時間がなく、1日延びると引渡しも1日遅れます。この条件では、工期を延ばさずに使える余裕は北側で0日です。
+      - ここでは各経路が独立し、順序と所要日数以外の制約はありません。
+      lesson:
+        heading: 最短工期を決めるのは長い方？
+        mistake: 短い道を一つ選んで通る問題とは違い、建物の引渡しには全ての経路の完了が必要です。
+        takeaway: 最後に終わる経路が工期を決める。
+        diagram: construction-critical
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P4 04011、P5 27241
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: total
+    number: 35
+    type: principle
+    tier: 2
+    principle: トータルフロート
+    prerequisites:
+    - backward
+    question:
+      prompt: 所要4日の作業について、開始側の結合点の最早時刻は2日、終了側の結合点の最遅時刻は9日である。工期を延ばさずにこの作業が使えるトータルフロートについて、正しい結論はどちらか。
+      choices:
+        A: 3日である
+        B: 7日である
+      correct: A
+    conclusion: トータルフロートは3日です。
+    reason: 最も早く始めると2＋4＝6日で作業が終わります。工期を守るために許される終了の限度は9日なので、差の9−6＝3日だけ遅らせられます。
+    conditions:
+    - トータルフロートは全体の期限を守れる余裕です。ほかの作業が既に余裕を使っている場合は再計算します。
+    display_content:
+      lesson:
+        heading: 2日から9日まで全部が余裕？
+        mistake: 9−2＝7日には、作業そのものに要する4日も含まれます。
+        takeaway: 終了側の最遅時刻から、その作業の最早終了を引く。
+        diagram: construction-total
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P7（ネットワーク工程表の解説）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: free
+    number: 36
+    type: principle
+    tier: 2
+    principle: フリーフロート
+    prerequisites:
+    - join
+    question:
+      prompt: ある作業は最も早く始めると時刻6日に終わる。別の作業も合流するため、直後の作業の最早開始は時刻7日、合流点の最遅時刻は9日である。直後の作業の最早開始を遅らせないフリーフロートについて、正しい結論はどちらか。
+      choices:
+        A: 3日である
+        B: 1日である
+      correct: B
+    conclusion: フリーフロートは1日です。
+    reason: この作業だけが時刻6日に終わっても、もう一つの作業を待つので次は時刻7日まで始まりません。この待ち時間7−6＝1日なら使っても、後続の最早開始は変わりません。
+    conditions:
+    - ここでは他の作業は最も早い予定どおり進み、合流後に待ち時間の指定はありません。
+    display_content:
+      lesson:
+        heading: 誰を待たせずに済む余裕か
+        mistake: 9−6＝3日は工期を守るための余裕です。3日使うと、次の作業は時刻7日に開始できません。
+        takeaway: 終了側の最早時刻から、その作業の最早終了を引く。
+        diagram: construction-free
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P8（ネットワーク工程表の解説）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: split
+    number: 37
+    type: principle
+    tier: 3
+    principle: 後続に影響する余裕
+    prerequisites:
+    - total
+    - free
+    question:
+      prompt: ある作業のトータルフロートは4日、フリーフロートは1日である。工期は守れるが後続作業の最早開始に影響する余裕部分の日数について、正しい結論はどちらか。
+      choices:
+        A: 3日である
+        B: 5日である
+      correct: A
+    conclusion: 後続の最早開始に影響する部分は3日です。
+    reason: 工期を守れる4日のうち、最初の1日は後続の開始に影響しません。残りの4−1＝3日を使うと後続の開始も動きます。この部分をディペンディングフロートといいます。
+    conditions:
+    - 当初の最早日程を基準に、この作業だけの遅れを考えます。
+    display_content:
+      lesson:
+        heading: 二つの余裕は別々に使える？
+        mistake: 後続を待たせない1日は、全体で使える4日の中に既に含まれます。4＋1とは数えません。
+        takeaway: 全余裕の内訳は自由に使える分と後続に響く分。
+        diagram: construction-split
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P8（ネットワーク工程表の解説）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: delay
+    number: 38
+    type: principle
+    tier: 2
+    principle: 工期延伸
+    prerequisites:
+    - critical
+    question:
+      prompt: 互いに独立した二つの経路が同時に始まり、長い方は10日、短い方は7日で終わる予定である。短い方だけが予定より5日遅れる。他の変更がない場合の最短工期の延びについて、正しい結論はどちらか。
+      choices:
+        A: 2日延びる
+        B: 5日延びる
+      correct: A
+    conclusion: 最短工期は10日から12日へ、2日延びます。
+    reason: 短い経路には最初に10−7＝3日の余裕があります。5日のうち3日をその余裕で吸収し、残る2日が工期に響きます。遅れた後は7＋5＝12日の経路が工期を決めます。
+    conditions:
+    - 二つの経路がともに終われば工事は完了し、他に期限や資源の制約はありません。
+    display_content:
+      lesson:
+        heading: 途中の遅れがそのまま工期に出る？
+        mistake: 遅れがちょうど3日なら二つが並び、工期は10日のままです。そこを超える分だけ延びます。
+        takeaway: 遅れた後に最長の経路を選び直す。
+        demo: construction-delay
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P9-10（演習図の掲載コード 15011）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: shorten
+    number: 39
+    type: principle
+    tier: 3
+    principle: 複数経路の短縮
+    prerequisites:
+    - critical
+    question:
+      prompt: 同時に始まる独立した二つの経路がどちらも12日で、全作業の完了に12日かかる。一方だけを2日短縮し、もう一方は変更しない。変更後の最短工期について、正しい結論はどちらか。
+      choices:
+        A: 10日になる
+        B: 12日のままである
+      correct: B
+    conclusion: もう一方が12日かかるので、工期は12日のままです。
+    reason: 最も長い経路が二つあれば、どちらもクリティカルパスです。一方を10日にしても、もう一方の完了を2日待ちます。変更後の長い方を取り直すと12日です。
+    conditions:
+    - 短縮した作業はもう一方の経路と共有していません。短縮による他の作業への影響もないものとします。
+    display_content:
+      lesson:
+        heading: 最長が二つ並んでいたら？
+        mistake: 二つの経路に共通する作業を短縮できる場合は、両経路が同時に短くなることもあります。
+        takeaway: 全ての最長経路に短縮が届くか確かめる。
+        table:
+        - - 経路
+          - 変更前
+          - 変更後
+        - - 一方
+          - 12日
+          - 10日
+        - - もう一方
+          - 12日
+          - 12日
+        - - 工期
+          - 12日
+          - 12日
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P9-10（演習図の掲載コード 15011）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: shared
+    number: 40
+    type: principle
+    tier: 3
+    principle: 直列作業の余裕の共有
+    prerequisites:
+    - split
+    question:
+      prompt: 作業ア（2日）を終えてからイ（4日）を行う。時刻0日に着手し、この二つを時刻9日までに終えればよい。アが予定より2日長引き、終了直後にイを始める。イに残る余裕について、正しい結論はどちらか。
+      choices:
+        A: 3日残る
+        B: 1日残る
+      correct: B
+    conclusion: イに残る余裕は1日です。
+    reason: 当初は2＋4＝6日で終わるため、期限まで3日あります。アで2日を使うと、イの開始は時刻4日、終了は時刻8日です。残りは9−8＝1日です。
+    conditions:
+    - 二つの作業は直列で、イをアと並行させることはできません。途中に別の締切はありません。
+    display_content:
+      lesson:
+        heading: アとイに3日ずつある？
+        mistake: アの遅れはそのままイの開始を押します。同じ経路の余裕を二つの作業で重ねて使うことはできません。
+        takeaway: 先で使った日数を引いて、後ろの余裕を数え直す。
+        table:
+        - - 時点
+          - イの開始
+          - 残る余裕
+        - - 当初
+          - 2日
+          - 3日
+        - - アの延長後
+          - 4日
+          - 1日
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／施工計画（章別版）
+      locator: PDF P8（ネットワーク工程表の解説）
+      supports:
+      - statement
+      - explanation
+      - conditions
