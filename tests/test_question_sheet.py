@@ -189,7 +189,7 @@ def test_export_question_sheet_cli(catalog, monkeypatch, capsys):
     assert "直接出題は未確認" in export["priorities"][question_id]["note"]
 
 
-@pytest.mark.parametrize("chapter", ["steel", "rc", "timber", "loads", "planning"])
+@pytest.mark.parametrize("chapter", ["steel", "rc", "timber", "loads", "planning", "construction-planning"])
 @pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, extra_chapters):
     sheet = export_question_sheet(catalog, chapter, BASE_URL)
@@ -209,6 +209,7 @@ def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, e
     ("timber", {"S": 7, "A": 20, "B": 26, "C": 5}, 10),
     ("loads", {"S": 17, "A": 33, "B": 51, "C": 3}, 15),
     ("planning", {"S": 1, "A": 28, "B": 49, "C": 3}, 19),
+    ("construction-planning", {"S": 3, "A": 16, "B": 19, "C": 2}, 15),
 ])
 @pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_priorities_are_keyed_by_sheet_id(catalog, chapter, counts, provisional):
@@ -219,7 +220,10 @@ def test_priorities_are_keyed_by_sheet_id(catalog, chapter, counts, provisional)
     assert sum("暫定評価" in cell["note"] for cell in cells.values()) == provisional
 
 
-@pytest.mark.parametrize("chapter,links", [("rc", 77), ("steel", 112), ("timber", 30), ("loads", 74), ("planning", 29)])
+@pytest.mark.parametrize("chapter,links", [
+    ("rc", 77), ("steel", 112), ("timber", 30), ("loads", 74), ("planning", 29),
+    ("construction-planning", 23),
+])
 @pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_every_prerequisite_and_available_lower_layer_is_introduced_first(catalog, chapter, links):
     sheet = export_question_sheet(catalog, chapter, BASE_URL)

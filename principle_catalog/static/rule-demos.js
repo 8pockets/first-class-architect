@@ -3,6 +3,8 @@
 
   // Pure calculations. The values used by the question stay separate from the experiment.
   const baseline = {
+    "construction-join": { days: 4 },
+    "construction-delay": { late: 5 },
     "planning-limit": { drift: 20 },
     "planning-center": { east: 2 },
     "planning-pdelta": { delta: 30 },
@@ -95,6 +97,10 @@
         s,
       );
     switch (kind) {
+      case "construction-join":
+        return track("days", "アの所要日数", 2, 10, 1, [2, 4, 6, 8, 10], s, v => v + "日");
+      case "construction-delay":
+        return track("late", "当初7日の経路の遅れ", 0, 7, 1, [0, 2, 3, 5, 7], s, v => v + "日");
       case "planning-limit":
         return track("drift", "上下の床のずれ", 0, 30, 1, [15, 20, 25, 26], s, v => v + " mm");
       case "planning-center":
@@ -525,7 +531,51 @@
       (delta ? metric(98, x, 156, delta + " mm", 20) : words(98, 176, "0 mm", accent)));
   }
 
+  function parallelSchedule(first, second, next) {
+    const end = Math.max(first, second);
+    const x = n => 56 + n * 19;
+    const bar = (name, n, y) =>
+      words(30, y + 5, name) + box(x(0), y - 13, 19 * n, 26, "#cae3ff", blue, 3) +
+      words(x(n / 2), y + 5, n + "日") +
+      (n < end ? stroke(x(n), y, x(end), y, secondary, 2, 'stroke-dasharray="4 3"') : "");
+    const title = next ? "アとイの合流は" + end + "日、ウの終了は" + (end + next) + "日"
+      : "変えた経路は" + first + "日、固定した経路は10日。工期" + end + "日";
+    return drawing("schedule", title, next ? 166 : 137,
+      words(x(0), 20, "0日") + words(x(end), 20, end + "日", accent) +
+      stroke(x(0), 27, x(0), 105) + bar(next ? "ア" : "変更", first, 47) +
+      bar(next ? "イ" : "固定", second, 88) +
+      stroke(x(end), 26, x(end), next ? 140 : 106, accent, 2) +
+      (next ? box(x(end), 118, next * 19, 26, "#ffe4b8", accent, 3) +
+        words(x(end + next / 2), 136, "ウ 3日") + words(x(end + next), 162, (end + next) + "日") :
+        words(177, 128, "工期を決めるのは" + (first === second ? "両経路" : first > second ? "変更した経路" : "固定した経路"))));
+  }
+
   const lessons = {
+    "construction-join": {
+      lab: "合流する時刻を動かす",
+      format: v => v + "日",
+      prompt: "イを6日、ウを3日に固定します。アを6日より長くして、ウが動き始める時刻を見てみましょう。破線は待ち時間です。",
+      art: ({ days }) => parallelSchedule(days, 6, 3),
+      result: ({ days }) => ["最短工期", Math.max(days, 6) + 3 + "日",
+        "アとイがそろう" + Math.max(days, 6) + "日後から、ウに3日かかります。"],
+      table: ({ days }) => comparison([
+        ["ア", "4日", days + "日"], ["合流", "6日", Math.max(days, 6) + "日"],
+        ["工期", "9日", Math.max(days, 6) + 3 + "日"],
+      ]),
+    },
+    "construction-delay": {
+      lab: "どこまで遅れを吸収できる？",
+      format: v => v + "日",
+      prompt: "片方の経路は10日で固定します。もう一方の遅れを3日の前後で動かして、待ち時間を示す破線を見比べましょう。",
+      art: ({ late }) => parallelSchedule(7 + late, 10, 0),
+      result: ({ late }) => ["工期の延び", Math.max(0, late - 3) + "日",
+        late <= 3 ? "もう一方も10日以内に終わるので、工期は変わりません。" :
+          "3日の余裕を超えた分だけ遅れ、工期は" + (7 + late) + "日です。"],
+      table: ({ late }) => comparison([
+        ["遅れ", "5日", late + "日"], ["工期", "12日", Math.max(10, 7 + late) + "日"],
+        ["延び", "2日", Math.max(0, late - 3) + "日"],
+      ]),
+    },
     "planning-limit": {
       lab: "横ずれはどこまで許される？",
       prompt: "例として階高3,000mmに固定し、著しい損傷のおそれがない場合の緩和と原則を比べます。",

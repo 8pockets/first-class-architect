@@ -16,16 +16,19 @@ npm exec -- wrangler deploy --env production --dry-run --outdir tmp/worker-bundl
 npm run test:worker-runtime
 npm exec -- playwright install chromium webkit
 npm run test:pwa
+npm run test:subjects
 npm run dev:mock
 ```
 
 `test:pwa` は一時的なHTTPSモックを自動起動し、WebKitとChromiumで起動、再試行、通信断・復帰、回答の同期と画面復元を確認する。PRと本番配信前の検証でも実行する。
 
+`test:subjects` は構造計画と施工計画が入った現行ビルドを使う。科目別の模擬ブックで、途中セットを残した復習、科目切り替え後の再開、工程表の操作例、一方のブックだけが書き込めない場合の再送を検証する。
+
 `dev:mock` は `http://127.0.0.1:8765/` にサイトを配信し、Google認証とSheetsを合成データで再現する。Playwrightのモックログイン用の応答は8767で配信する。各試験の前にモックを再起動すると、合成記録が初期化される。
 
 - TOPと各チャプター、`/research/` の旧調査リンクを開く。`/learning/` はTOPへ転送される。`/api/v1/health` は `200`、未ログインの `/api/v1/steel/state` は `401` を確認する。
 - Playwrightでログイン、回答・同期、再読み込み、途中セットの再開を確認する。 [統合台帳](../tests/browser-steel.acceptance.js) · [URLと履歴](../tests/browser-study-navigation.acceptance.js)
-- [構造別TOPの受け入れ試験](../tests/browser-chapters.acceptance.js) はWorker版とPages形式のビルドを使う。後者は別のターミナルで以下のように起動する。
+- [構造TOPの受け入れ試験](../tests/browser-chapters.acceptance.js) はWorker版とPages形式のビルドを使う。後者は別のターミナルで以下のように起動する。
 
 ```sh
 uv run --locked python -m principle_catalog build --output tmp/pages-root/first-class-architect

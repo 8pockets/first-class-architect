@@ -217,8 +217,8 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
     del unnumbered["question_edition"]
     del unnumbered["sections"][0]["principles"][0]["number"]
     (directory / "draft.yaml").write_text(yaml.safe_dump(unnumbered, allow_unicode=True))
-    construction = {**example, "id": "construction-planning", "title": "施工計画", "question_edition": "C1-R1"}
-    (directory / "construction-planning.yaml").write_text(yaml.safe_dump(construction, allow_unicode=True))
+    construction = {**example, "id": "construction-example", "title": "施工計画", "question_edition": "C1-R1"}
+    (directory / "construction-example.yaml").write_text(yaml.safe_dump(construction, allow_unicode=True))
     load_chapters = site.load_chapters
     monkeypatch.setattr(site, "load_chapters", lambda schema: load_chapters(schema, directory))
     output = tmp_path / "worker"
@@ -229,12 +229,12 @@ def test_chapter_data_alone_adds_a_chapter_to_the_top_and_build(tmp_path, monkey
     mastery = (output / "mastery/index.html").read_text()
     construction_top = (output / "subjects/construction/index.html").read_text()
     assert 'data-subject-link="construction"' in top
-    assert 'data-chapter-link="construction-planning"' in construction_top
+    assert 'data-chapter-link="construction-example"' in construction_top
     assert 'data-chapter-link="steel"' not in construction_top
-    assert 'construction.planning.' not in favorites + mastery + top
+    assert 'construction.example.' not in favorites + mastery + top
     for page in ["favorites", "mastery"]:
         listing = (output / f"subjects/construction/{page}/index.html").read_text()
-        assert "construction.planning.beam-flexure-shear" in listing
+        assert "construction.example.beam-flexure-shear" in listing
         assert "structure.example." not in listing
     order = ["early", "steel", "rc", "example", "draft"]
     assert re.findall(r'data-chapter-link="([^"]+)"', top) == order

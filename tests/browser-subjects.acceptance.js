@@ -1,11 +1,11 @@
-// Run against a current (or synthetic) multi-subject Worker build with two books.
+// Run against the current multi-subject Worker build with two mock books.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium, webkit } from "playwright";
 import { googleMock } from "../worker/test/mock-google.mjs";
 import { mockLoginScript, startMockSite } from "../worker/test/mock-runtime.mjs";
 
-for (const engine of [chromium, webkit]) test(engine.name() + " separates subjects and preserves the paused set", async t => {
+async function openSite(engine, t) {
   const sheets = await googleMock();
   const runtime = startMockSite(sheets, { https: true });
   t.after(() => runtime.dispose());
@@ -28,6 +28,11 @@ for (const engine of [chromium, webkit]) test(engine.name() + " separates subjec
   await page.goto("/");
   await page.getByText("モックでログイン").click();
   await ready();
+  return { page, ready, sheets, errors };
+}
+
+for (const engine of [chromium, webkit]) test(engine.name() + " separates subjects and preserves the paused set", async t => {
+  const { page, ready, sheets, errors } = await openSite(engine, t);
   const before = await page.locator("#overall-progress [data-all] [data-total]").innerText();
   await page.locator('[data-subject-link="construction"]').click();
   await ready();
@@ -74,5 +79,94 @@ for (const engine of [chromium, webkit]) test(engine.name() + " separates subjec
   await ready();
   assert.equal(await page.locator("#overall-progress [data-all] [data-total]").innerText(), before);
   assert.equal(await page.locator("#due-chapters").isVisible(), false);
+  assert.deepEqual(errors, []);
+});
+
+for (const engine of [chromium, webkit]) test(engine.name() + " studies construction and resumes independently", async t => {
+  const { page, ready, sheets, errors } = await openSite(engine, t);
+  const cards = page.locator("#study-card-list > .principle-card:visible");
+  await page.goto("/chapters/planning/");
+  await ready();
+  await page.locator("#study-start").click();
+  await cards.nth(9).waitFor();
+  const structure = await cards.first().getAttribute("data-study-id");
+  assert.match(structure, /^structure\.planning\./);
+  await ready();
+  await page.goto("/subjects/construction/");
+  await ready();
+  await page.locator('[data-chapter-link="construction-planning"]').click();
+  await ready();
+  await page.locator("#study-start").click();
+  await cards.nth(9).waitFor();
+  const first = await cards.first().getAttribute("data-study-id");
+  assert.ok(await cards.evaluateAll(list => list.every(c => c.dataset.studyId.startsWith("construction.planning."))));
+  await cards.first().locator('[data-answer-choice="A"]').click();
+  await ready();
+  assert.equal(sheets.construction.filter(row => row[2] === "answer" && row[3] === first).length, 1);
+  assert.ok(sheets.steel.slice(1).every(row => !row[3]?.startsWith("construction.")));
+  await page.goto("/chapters/planning/");
+  await ready();
+  await page.locator("#study-resume").click();
+  await cards.first().waitFor();
+  assert.equal(await cards.first().getAttribute("data-study-id"), structure);
+  await page.goto("/chapters/construction-planning/");
+  await ready();
+  await page.locator("#study-resume").click();
+  await cards.first().waitFor();
+  assert.equal(await cards.first().getAttribute("data-study-id"), first);
+  await page.goto("/chapters/construction-planning/?view=list");
+  await ready();
+  const trials = page.locator(".principle-card:visible .rule-demo");
+  assert.equal(await trials.locator("svg").count(), 0);
+  const cases = [
+    ["join", "9日", [[2, "9日"], [6, "9日"], [8, "11日"], [10, "13日"]]],
+    ["delay", "2日", [[0, "0日"], [3, "0日"], [7, "4日"]]],
+  ];
+  for (const [id, initial, examples] of cases) {
+    const demo = trials.and(page.locator(`[data-demo="construction-${id}"]`));
+    await demo.evaluate(el => { el.closest("[data-answer-disclosure]").open = true; });
+    const result = demo.locator(".demo-result strong");
+    assert.equal(await result.innerText(), initial);
+    for (const [value, expected] of examples) {
+      await demo.locator(`button[data-value="${value}"]`).click();
+      assert.equal(await result.innerText(), expected);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    }
+    await demo.locator("[data-demo-reset]").click();
+    assert.equal(await result.innerText(), initial);
+    assert.ok(await demo.locator(".demo-comparison").isHidden());
+  }
+  assert.deepEqual(errors, []);
+});
+
+for (const engine of [chromium, webkit]) test(engine.name() + " retries only the failed subject after switching", async t => {
+  const { page, ready, sheets, errors } = await openSite(engine, t);
+  const current = page.locator("#study-card-list > .principle-card:visible").first();
+  await page.goto("/chapters/construction-planning/");
+  await ready();
+  await page.locator("#study-start").click();
+  await current.waitFor();
+  await ready();
+  const blocked = "**/api/v1/construction/sync";
+  await page.route(blocked, route => route.fulfill({ status: 503, json: {} }));
+  const failed = page.waitForResponse(res => res.url().endsWith("/construction/sync") && res.status() === 503);
+  const paused = await current.getAttribute("data-study-id");
+  await current.locator('[data-answer-choice="B"]').click();
+  await failed;
+  assert.equal(sheets.construction.filter(row => row[2] === "answer").length, 0);
+  await page.goto("/chapters/planning/");
+  await page.waitForFunction(() => window.ArchitectSteel?.signedIn);
+  await page.locator("#study-start").click();
+  await current.waitFor();
+  const other = await current.getAttribute("data-study-id");
+  await current.locator('[data-answer-choice="A"]').click();
+  await page.waitForFunction(() => !Object.keys(localStorage).some(k => k.startsWith("architect-steel-sync:v1:")));
+  assert.equal(sheets.steel.filter(row => row[2] === "answer" && row[3] === other).length, 1);
+  assert.ok(await page.evaluate(() => Object.keys(localStorage).some(k => k.startsWith("architect-construction-sync:v1:"))));
+  await page.unroute(blocked);
+  await page.reload();
+  await ready();
+  assert.equal(sheets.construction.filter(row => row[2] === "answer" && row[3] === paused).length, 1);
+  assert.equal(sheets.steel.filter(row => row[2] === "answer").length, 1);
   assert.deepEqual(errors, []);
 });
