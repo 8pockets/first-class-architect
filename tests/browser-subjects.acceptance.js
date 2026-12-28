@@ -114,6 +114,17 @@ for (const engine of [chromium, webkit]) test(engine.name() + " studies construc
   await cards.first().locator('[data-answer-choice="B"]').click();
   await ready();
   assert.equal(sheets.construction.filter(row => row[2] === "answer" && row[3] === site).length, 1);
+  await page.goto("/subjects/construction/");
+  await ready();
+  await page.locator('[data-chapter-link="construction-filings"]').click();
+  await ready();
+  await page.locator("#study-start").click();
+  await cards.nth(9).waitFor();
+  const filing = await cards.first().getAttribute("data-study-id");
+  assert.match(filing, /^construction\.filings\./);
+  await cards.first().locator('[data-answer-choice="A"]').click();
+  await ready();
+  assert.equal(sheets.construction.filter(row => row[2] === "answer" && row[3] === filing).length, 1);
   assert.ok(sheets.steel.slice(1).every(row => !row[3]?.startsWith("construction.")));
   await page.goto("/chapters/planning/");
   await ready();
@@ -130,6 +141,11 @@ for (const engine of [chromium, webkit]) test(engine.name() + " studies construc
   await page.locator("#study-resume").click();
   await cards.first().waitFor();
   assert.equal(await cards.first().getAttribute("data-study-id"), site);
+  await page.goto("/chapters/construction-filings/");
+  await ready();
+  await page.locator("#study-resume").click();
+  await cards.first().waitFor();
+  assert.equal(await cards.first().getAttribute("data-study-id"), filing);
   await page.goto("/chapters/construction-site/?view=list");
   await ready();
   const contract = page.locator('[data-demo="construction-contract"]');
@@ -144,28 +160,37 @@ for (const engine of [chromium, webkit]) test(engine.name() + " studies construc
   }
   await contract.locator("[data-demo-reset]").click();
   assert.equal(await role.innerText(), "監理技術者");
-  await page.goto("/chapters/construction-planning/?view=list");
-  await ready();
-  const trials = page.locator(".principle-card:visible .rule-demo");
-  assert.equal(await trials.locator("svg").count(), 0);
-  const cases = [
+  async function checkDemos(chapter, cases) {
+    await page.goto("/chapters/construction-" + chapter + "/?view=list");
+    await ready();
+    const trials = page.locator(".principle-card:visible .rule-demo");
+    assert.equal(await trials.count(), cases.length);
+    assert.equal(await trials.locator("svg").count(), 0);
+    for (const [id, initial, examples] of cases) {
+      const demo = trials.and(page.locator(`[data-demo="construction-${id}"]`));
+      await demo.evaluate(el => { el.closest("[data-answer-disclosure]").open = true; });
+      const result = demo.locator(".demo-result strong");
+      assert.equal(await result.innerText(), initial);
+      for (const [value, expected] of examples) {
+        await demo.locator(`button[data-value="${value}"]`).click();
+        assert.equal(await result.innerText(), expected);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      }
+      assert.ok(await demo.locator("[data-demo-reset]").isEnabled());
+      await demo.locator("[data-demo-reset]").click();
+      assert.equal(await result.innerText(), initial);
+      assert.ok(await demo.locator("[data-demo-reset]").isDisabled());
+      assert.ok(await demo.locator(".demo-comparison").isHidden());
+    }
+  }
+  await checkDemos("planning", [
     ["join", "9日", [[2, "9日"], [6, "9日"], [8, "11日"], [10, "13日"]]],
     ["delay", "2日", [[0, "0日"], [3, "0日"], [7, "4日"]]],
-  ];
-  for (const [id, initial, examples] of cases) {
-    const demo = trials.and(page.locator(`[data-demo="construction-${id}"]`));
-    await demo.evaluate(el => { el.closest("[data-answer-disclosure]").open = true; });
-    const result = demo.locator(".demo-result strong");
-    assert.equal(await result.innerText(), initial);
-    for (const [value, expected] of examples) {
-      await demo.locator(`button[data-value="${value}"]`).click();
-      assert.equal(await result.innerText(), expected);
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-    }
-    await demo.locator("[data-demo-reset]").click();
-    assert.equal(await result.innerText(), initial);
-    assert.ok(await demo.locator(".demo-comparison").isHidden());
-  }
+  ]);
+  await checkDemos("filings", [
+    ["scaffold", "期間で除外", [[60, "届出が必要"], [40, "期間で除外"], [59, "期間で除外"], [80, "届出が必要"]]],
+    ["removal", "2件の届出", [[10, "届出なし"], [11, "除却届のみ"], [80, "2件の届出"], [79, "除却届のみ"]]],
+  ]);
   assert.deepEqual(errors, []);
 });
 
