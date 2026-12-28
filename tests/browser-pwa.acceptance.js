@@ -327,9 +327,19 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     const value = JSON.stringify({ version: 1, createdAt: "2026-12-01T12:00:00.000Z", day: "2026-12-01",
       tier: 1, mode: "mixed", index: 0, items: [{ itemId: "Q1", revision: "v1", kind: "new" }], done: [] });
     await context.setOffline(true);
-    await Promise.all([page, other].map(tab => tab.evaluate(([k, v]) => window.ArchitectSteel.storage.setItem(k, v), [key, value])));
-    const pending = await page.evaluate(() => Object.keys(localStorage)
-      .filter(k => k.startsWith("architect-steel-sync:")).flatMap(k => JSON.parse(localStorage[k])));
+    // The offline handler rebuilds each tab's view from the shared queue.
+    // Both tabs must have finished that step before either writes.
+    const tabs = [page, other];
+    await Promise.all(tabs.map(tab => tab.locator("#steel-sync-status")
+      .getByText("Sheetsに未接続", { exact: true }).waitFor({ state: "attached" })));
+    await Promise.all(tabs.map(tab => tab.evaluate(([k, v]) => window.ArchitectSteel.storage.setItem(k, v), [key, value])));
+    // A write in the other browser process may not be visible yet.
+    const queued = await page.waitForFunction(() => {
+      const records = Object.keys(localStorage).filter(k => k.startsWith("architect-steel-sync:"))
+        .flatMap(k => JSON.parse(localStorage[k]));
+      return records.length >= 2 && records;
+    });
+    const pending = await queued.jsonValue();
     assert.equal(new Set(pending.map(op => op.id)).size, 2);
     assert.deepEqual(pending.map(op => op.parents), [[], []]);
     await context.setOffline(false);
