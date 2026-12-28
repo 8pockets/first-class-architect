@@ -3111,11 +3111,3 @@ sections:
       - explanation
       - conditions
       url: https://laws.e-gov.go.jp/law/339AC0000000170
-    - kind: government_spec
-      title: 経済産業省 自家用電気工作物の工事計画届出
-      locator: 工事計画届出・着工時期
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.safety-kinki.meti.go.jp/electric/jikayou/koujikeikaku.html
