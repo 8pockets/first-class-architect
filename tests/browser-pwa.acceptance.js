@@ -7,6 +7,7 @@ import { mockLoginScript, startMockSite } from "../worker/test/mock-runtime.mjs"
 
 // The fixed CI catalog contains K6-R3 as its current edition.
 const hasArchive = existsSync("_site-worker/chapters/steel/k6-r3/index.html");
+const hasRCArchive = existsSync("_site-worker/chapters/rc/k7-r1/index.html");
 const edgeKey = hasArchive ? "S-K6-EDGE-PROCESS" : "S-K6-BOLT-MINIMUM-EDGE-DISTANCE";
 const state = "/api/v1/steel/state";
 const gsi = "https://accounts.google.com/gsi/client";
@@ -326,9 +327,19 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     const value = JSON.stringify({ version: 1, createdAt: "2026-12-01T12:00:00.000Z", day: "2026-12-01",
       tier: 1, mode: "mixed", index: 0, items: [{ itemId: "Q1", revision: "v1", kind: "new" }], done: [] });
     await context.setOffline(true);
-    await Promise.all([page, other].map(tab => tab.evaluate(([k, v]) => window.ArchitectSteel.storage.setItem(k, v), [key, value])));
-    const pending = await page.evaluate(() => Object.keys(localStorage)
-      .filter(k => k.startsWith("architect-steel-sync:")).flatMap(k => JSON.parse(localStorage[k])));
+    // The offline handler rebuilds each tab's view from the shared queue.
+    // Both tabs must have finished that step before either writes.
+    const tabs = [page, other];
+    await Promise.all(tabs.map(tab => tab.locator("#steel-sync-status")
+      .getByText("Sheetsに未接続", { exact: true }).waitFor({ state: "attached" })));
+    await Promise.all(tabs.map(tab => tab.evaluate(([k, v]) => window.ArchitectSteel.storage.setItem(k, v), [key, value])));
+    // A write in the other browser process may not be visible yet.
+    const queued = await page.waitForFunction(() => {
+      const records = Object.keys(localStorage).filter(k => k.startsWith("architect-steel-sync:"))
+        .flatMap(k => JSON.parse(localStorage[k]));
+      return records.length >= 2 && records;
+    });
+    const pending = await queued.jsonValue();
     assert.equal(new Set(pending.map(op => op.id)).size, 2);
     assert.deepEqual(pending.map(op => op.parents), [[], []]);
     await context.setOffline(false);
@@ -825,23 +836,32 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
 
   it("compares RC boundary cases without changing answers or saving a trial", async t => {
     const { page, login } = await open(t);
-    await page.goto("/chapters/rc/?view=list");
-    await login.waitFor();
-    const demos = page.locator(".principle-card:visible .rule-demo");
-    const expected = {
+    const current = {
       "rc-order": ["せん断が先", { 1: "同時に到達", 1.2: "曲げが先" }],
       "rc-slab": ["80mm", { 3200: "80mm", 3400: "85mm", 4800: "120mm" }],
-      "rc-vibration": ["検討が必要", { 149: "検討が必要", 151: "省略できる" }],
       "rc-modulus": ["1.26倍", { 24: "1.00倍", 60: "1.36倍" }],
       "rc-span": ["150kN", { 3: "200kN", 6: "100kN" }],
-      "rc-spacing": ["100mm", { 1000: "100mm", 1001: "150mm" }],
       "rc-moment": ["324kN・m", { 75: "310.5kN・m", 100: "297kN・m" }],
+    };
+    const original = {
+      ...current,
+      "rc-vibration": ["検討が必要", { 149: "検討が必要", 151: "省略できる" }],
+      "rc-spacing": ["100mm", { 1000: "100mm", 1001: "150mm" }],
       "rc-pitch": ["220mm", { 480: "240mm", 500: "250mm", 520: "250mm" }],
     };
-    assert.equal(await demos.count(), Object.keys(expected).length);
+    await checkRCDemos(page, login, "/chapters/rc/", hasRCArchive ? current : original);
+    if (hasRCArchive) await checkRCDemos(page, login, "/chapters/rc/k7-r1/", original);
+  });
+
+  async function checkRCDemos(page, login, path, expected) {
+    await page.goto(path + "?view=list");
+    await login.waitFor();
+    const demos = page.locator(".principle-card:visible .rule-demo");
+    const count = Object.keys(expected).length;
+    assert.equal(await demos.count(), count);
     assert.equal(await demos.locator("svg").count(), 0);
     await demos.evaluateAll(nodes => nodes.forEach(node => node.closest("[data-answer-disclosure]").open = true));
-    await page.waitForFunction(() => document.querySelectorAll(".rule-demo .demo-result").length === 8);
+    await page.waitForFunction(n => document.querySelectorAll(".rule-demo .demo-result").length === n, count);
     const results = await demos.evaluateAll((panels, expected) => {
       const snapshot = () => JSON.stringify([
         [...document.querySelectorAll(".answer-key, [data-answer-result]")].map(node => node.textContent),
@@ -866,7 +886,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     }, expected);
     assert.deepEqual(results.cases, expected);
     assert.ok(results.unchanged);
-  });
+  }
 
   async function checkImagePinch(page, dialog) {
     const image = dialog.locator("img");

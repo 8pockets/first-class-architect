@@ -57,7 +57,7 @@
   const byId = new Map(catalog.cards.map((card) => [card.dataset.studyId, card]));
   const archive = $("current-edition");
   const previous = $("previous-edition");
-  const legacy = JSON.parse($("steel-history")?.textContent || "{}").legacy;
+  const legacy = JSON.parse(($("chapter-history") || $("steel-history"))?.textContent || "{}").legacy;
   let resumePrevious = false;
   let store = null;
   let state = null;

@@ -109,7 +109,7 @@
 | Q108 | 2つの上限を同時に守る理由を、反例とグラフから説明できるか。 |
 | Q191 | [告示第1791号 第二第一号](https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006622.pdf#page=2)の区分を示し、5/7 ちょうどで両方の計算結果が一致することを確認できるか。 |
 
-## RC造の見直し例
+## RC造の見直し例（旧版 K7-R1）
 
 | 問題 | つまずきやすい点 | 画面での確認 |
 | --- | --- | --- |
@@ -135,7 +135,7 @@
 - `lesson.heading` は学習者が抱く具体的な疑問や、最初の動作を表す小見出し。`lesson.mistake` は誤答が成り立たない理由を、選択肢の具体的な数値や語句とともに示す。`lesson.takeaway` は復習で思い出す短い一文。3つとも必須の文字列。
 - 補足が必要なら `lesson.more_title` と `lesson.more` を対で置く。見出しを読むだけで何が分かるかを伝える。比較が必要なら `lesson.table` に見出し1行とデータ2行以上、各行同じ2〜4列の文字列配列を置く。各行の先頭は行見出し。数値も単位付きの文字列にする。
 - `lesson.diagram` には `principle_catalog/lesson_diagrams.py` に登録した自作模式図を指定できる。`lesson.demo` は設問の値と初期条件が一致する操作例に限る。鉄骨構造の `slip`、`bolts`、`edge-min`、`edge-max`、`brace` はそれぞれ Q102・103・107・108・191。原理では `yield-ratio`（Q007）、`slenderness`（Q053）、`plate`（Q076・084）、`uplift`（Q249）、`damper`（Q303）がある。具体的な入力を設問が与えていない場合は、初期値、リセット、比較表で例と明示する。新しい条件には別の例と計算テストを追加する。図と操作例はどちらか一方を選ぶ。自由記述のHTMLや外部スクリプトは入れない。
-- RC造の図は `principle_catalog/rc_diagrams.py` に置く。操作例は `rc-order`（Q001）、`rc-slab`（Q007）、`rc-vibration`（Q011）、`rc-modulus`（Q019）、`rc-span`（Q074）、`rc-spacing`（Q102）、`rc-moment`（Q166）、`rc-pitch`（Q178）。新しい操作例は `catalog.py` で許可し、`static/rule-demos.js` の初期値・入力範囲・判定と、境界を確かめるブラウザテストをそろえる。
+- RC造の図は `principle_catalog/rc_diagrams.py` に置く。K7-R2の操作例は `rc-order`（Q001）、`rc-span`（Q002）、`rc-slab`（Q019）、`rc-modulus`（Q026）、`rc-moment`（Q120）。旧版K7-R1では `rc-vibration`（Q011）、`rc-spacing`（Q102）、`rc-pitch`（Q178）も使う。新しい操作例は `catalog.py` で許可し、`static/rule-demos.js` の初期値・入力範囲・判定と、境界を確かめるブラウザテストをそろえる。
 - `lesson.related` には同じ章の別の問題の学習IDを1つ指定できる。鉄骨は `S-K6-...`、追加章は `structure.章ID.問題ID`。同じ問題が前提にあれば前提だけを表示する。学習順には影響させない。
 - 表示順は「答えの決め手 → 図または操作例 → 個別の小見出しと本文 → 比較表 → 間違えやすい点 → 覚え方 → 補足や参考画像 → 根拠・出典 → 関連問題」。空の項目は置かない。補足に加えた数値も根拠を記録する。鉄骨なら `source.authoritative_sources`、追加章なら `sources` に資料名・条項やページ・HTTPSの参照先・支える範囲を書く。
 - 出典を照合して台帳の監査値を更新し、同じ判断を保つ改訂は公開中の学習版と新しい内容の対応を確認する。設問や正答に疑義があるときは説明文で隠さず報告する。問題一覧の出力、検索、コピー、実際のカードで同じ説明が見えることを検証する。

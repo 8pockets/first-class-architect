@@ -38,6 +38,8 @@ def rc_sample(rc_source):
     for item in items:
         item.pop("prerequisites", None)
         item["display_content"]["lesson"].pop("related", None)
+    # Keep the cycle case in the same tier regardless of editorial changes.
+    items[1]["tier"] = items[0]["tier"]
     items[1]["prerequisites"] = [items[0]["id"]]
     section = {**rc_source["sections"][0], "principles": items}
     return {**rc_source, "sections": [section]}
@@ -123,8 +125,8 @@ def test_rc_sheet_exports_typed_explanation_and_source(catalog):
 
     rows = question_sheet_rows(catalog, "rc", BASE_URL, (study_id, first))
     assert [row[12] for row in rows] == [first, rule]
-    assert rows[0][:4] == ("K7-R1 Q001", "鉄筋コンクリート構造（RC造）", "梁の設計", "骨格")
-    assert rows[1][0] == "K7-R1 Q003"
+    assert rows[0][:4] == ("K7-R2 Q001", "鉄筋コンクリート構造（RC造）", "梁の降伏とせん断余裕", "骨格")
+    assert rows[1][0] == "K7-R2 Q006"
     assert rows[0][8].startswith("答えの決め手：")
     assert rows[1][8].startswith("答えの決め手：")
     assert "\n鉄筋から柱へ渡す力を比べる：" in rows[1][8]
@@ -139,17 +141,14 @@ def test_rc_sheet_exports_typed_explanation_and_source(catalog):
 @pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_rc_floor_slabs_keep_their_numbers_and_learning_links(catalog):
     rows = question_sheet_rows(catalog, "rc", BASE_URL)
-    slabs = [row for row in rows if row[2] == "床スラブ"]
+    slabs = [row for row in rows if row[2] == "床の厚さと荷重の伝達"]
     expected = [
-        ("K7-R1 Q006", "slab-diaphragm-stiffness", "骨格", "A"),
-        ("K7-R1 Q007", "slab-thickness-short-span", "標準", "B"),
-        ("K7-R1 Q008", "cantilever-slab-support-thickness", "標準", "A"),
-        ("K7-R1 Q009", "secondary-beam-deflection", "骨格", "B"),
-        ("K7-R1 Q010", "slab-depth-deflection", "標準", "A"),
-        ("K7-R1 Q011", "slab-serviceability", "発展", "A"),
-        ("K7-R1 Q012", "slab-bar-spacing", "標準", "A"),
-        ("K7-R1 Q013", "slab-shrinkage-steel", "発展", "B"),
-        ("K7-R1 Q014", "cantilever-vertical-motion", "骨格", "A"),
+        ("K7-R2 Q018", "slab-diaphragm-stiffness", "骨格", "A"),
+        ("K7-R2 Q019", "slab-thickness-short-span", "標準", "B"),
+        ("K7-R2 Q020", "cantilever-slab-support-thickness", "標準", "A"),
+        ("K7-R2 Q021", "cantilever-vertical-motion", "標準", "A"),
+        ("K7-R2 Q022", "slab-depth-deflection", "発展", "A"),
+        ("K7-R2 Q023", "diaphragm-wall-force", "発展", "A"),
     ]
     for row, (number, slug, tier, answer) in zip(slabs, expected, strict=True):
         assert (row[0], row[3], row[7]) == (number, tier, answer)
@@ -160,7 +159,7 @@ def test_rc_floor_slabs_keep_their_numbers_and_learning_links(catalog):
 @pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_rc_published_numbers_sources_and_learning_keys(catalog):
     rows = question_sheet_rows(catalog, "rc", BASE_URL)
-    assert sorted(row[0] for row in rows) == [f"K7-R1 Q{n:03d}" for n in range(1, 181)]
+    assert sorted(row[0] for row in rows) == [f"K7-R2 Q{n:03d}" for n in range(1, 121)]
     assert len({row[12] for row in rows}) == len(rows)
     assert len({row[4] for row in rows}) == len(rows)
     for row in rows:
@@ -205,7 +204,7 @@ def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, e
 
 @pytest.mark.parametrize("chapter,counts,provisional", [
     ("steel", {"S": 42, "A": 79, "B": 29}, 11),
-    ("rc", {"S": 6, "A": 63, "B": 82, "C": 29}, 38),
+    ("rc", {"S": 13, "A": 61, "B": 43, "C": 3}, 10),
     ("timber", {"S": 7, "A": 20, "B": 26, "C": 5}, 10),
     ("loads", {"S": 17, "A": 33, "B": 51, "C": 3}, 15),
     ("planning", {"S": 1, "A": 28, "B": 49, "C": 3}, 19),
@@ -223,7 +222,7 @@ def test_priorities_are_keyed_by_sheet_id(catalog, chapter, counts, provisional)
 
 
 @pytest.mark.parametrize("chapter,links", [
-    ("rc", 77), ("steel", 47), ("timber", 30), ("loads", 74), ("planning", 29),
+    ("rc", 71), ("steel", 47), ("timber", 30), ("loads", 74), ("planning", 29),
     ("construction-planning", 23), ("construction-site", 23), ("construction-filings", 28),
 ])
 @pytest.mark.usefixtures("loaded_sheet_chapters")
@@ -250,7 +249,7 @@ def test_every_prerequisite_and_available_lower_layer_is_introduced_first(catalo
     if chapter == "rc":
         key = "RC-K7-BEAM-SHEAR-RESERVE"
         subset = export_question_sheet(catalog, chapter, BASE_URL, [key])
-        assert subset["prerequisites"] == {key: ["K7-R1 Q001", "K7-R1 Q074"]}
+        assert subset["prerequisites"] == {key: ["K7-R2 Q001", "K7-R2 Q002"]}
         assert subset["introduction_order"] == {key: order[key]}
         assert order[key] > 2
 
@@ -300,14 +299,15 @@ def test_new_chapter_number_is_independent_of_its_display_order(catalog, tmp_pat
     monkeypatch.setattr("principle_catalog.question_sheet.load_chapters", lambda schema: load_chapters(schema, tmp_path))
 
     reordered_rows = question_sheet_rows(catalog, "rc", BASE_URL)
-    assert reordered_rows[0][0] == "K7-R1 Q006"
+    edition = chapter["question_edition"]
+    assert reordered_rows[0][0] == ("K7-R1 Q006" if edition == "K7-R1" else "K7-R2 Q018")
     assert {row[12]: row for row in reordered_rows} == {row[12]: row for row in original_rows}
 
-    chapter["question_edition"] = "K7-R2"
+    chapter["question_edition"] = "K7-R3"
     path.write_text(yaml.safe_dump(chapter, allow_unicode=True))
     next_edition_rows = question_sheet_rows(catalog, "rc", BASE_URL)
     for prior, current in zip(reordered_rows, next_edition_rows, strict=True):
-        assert current[0] == prior[0].replace("K7-R1", "K7-R2")
+        assert current[0] == prior[0].replace(edition, "K7-R3")
         assert current[1:] == prior[1:]
 
 
@@ -338,7 +338,7 @@ def assert_blank_lesson_checks(out, numbers):
 
 
 @pytest.mark.fixed_catalog
-def test_blind_review_selects_existing_questions_without_answers_or_hints(tmp_path, catalog):
+def test_blind_review_selects_existing_questions_without_answers_or_hints(tmp_path, catalog, rc_source):
     script = Path(".agents/skills/architect-questions/scripts/review.py")
     out = tmp_path / "blind"
     edition = catalog.question_editions.current
@@ -348,7 +348,8 @@ def test_blind_review_selects_existing_questions_without_answers_or_hints(tmp_pa
         "S-K6-WIDER-FLANGE-REDUCES-BRACING-DEMAND",
         "S-K6-EXAM-SN-THICKNESS-F",
     )
-    numbers = ["K7-R1 Q001", *(f"{edition} Q{issued[key]:03d}" for key in steel_keys), "K7-R1 Q024"]
+    rc = rc_source["question_edition"]
+    numbers = [f"{rc} Q001", *(f"{edition} Q{issued[key]:03d}" for key in steel_keys), f"{rc} Q024"]
     result = subprocess.run([sys.executable, str(script), "--out", str(out), "--blind", *numbers],
                             check=True, capture_output=True, text=True)
     assert "誤答側" not in result.stdout
@@ -401,7 +402,9 @@ def test_unassessed_draft_can_be_reviewed_before_publication(tmp_path, rc_source
     assert preview["learning_ids"] == {"RC-K7-REVIEW-SAMPLE": "structure.rc.review-sample",
                                        "RC-K7-REVIEW-WITH-FIGURE": "structure.rc.review-with-figure"}
     report = json.loads((out / "report.json").read_text())
-    assert report["study_order"]["rc"]["links"] >= 77
+    assert report["study_order"]["rc"]["links"] == sum(
+        len(item.get("prerequisites", [])) for s in rc_source["sections"] for item in s["principles"]
+    )
     assert report["study_order"]["steel"]["order_checked"]
     assert len(preview["rows"][0]) == 13
     assert "review-sample" in (out / "priority.yaml").read_text()
