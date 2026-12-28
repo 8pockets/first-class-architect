@@ -9,10 +9,10 @@ const origin = "https://study.test";
 const home = origin + "/chapters/steel/";
 const savedKey = "architect-steel-study-session:v1";
 
-test("K6-R3 records and unfinished sets survive the 150-question release", async () => {
+test("the chapter keeps its layout and links to K6-R3 records and unfinished sets", async () => {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const page = await browser.newPage({ viewport: { width: 992, height: 844 } });
     page.setDefaultTimeout(8000);
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
@@ -24,7 +24,25 @@ test("K6-R3 records and unfinished sets survive the 150-question release", async
       const html = readFileSync(path, "utf8").replaceAll("https://8pockets.github.io/first-class-architect/", origin + "/");
       return route.fulfill({ contentType: "text/html", body: html });
     });
-    await page.goto(home + "k6-r3/");
+    await page.goto(home);
+    const daily = page.locator(".daily-card");
+    const progress = page.locator(".progress-card");
+    const previous = page.locator("#previous-edition");
+    await previous.waitFor();
+    const left = await daily.boundingBox(), right = await progress.boundingBox();
+    assert.equal(left.y, right.y, "The archive link must not displace the progress card");
+    assert.ok(left.x + left.width <= right.x);
+    const mastery = page.locator("#study-mastery summary");
+    await mastery.click();
+    assert.ok((await daily.boundingBox()).height <= left.height, "Expanded progress must not stretch the daily card");
+    await mastery.click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    const top = await daily.boundingBox(), bottom = await progress.boundingBox();
+    assert.equal(top.x, bottom.x);
+    assert.ok(top.y + top.height <= bottom.y);
+    assert.ok((await previous.boundingBox()).height >= 44);
+    await previous.click();
+    await page.waitForURL(home + "k6-r3/");
     assert.equal(await page.locator("[data-study-id]").count(), 311);
     assert.equal(await page.locator("#study-start").isHidden(), true);
     const state = await page.evaluate(() => {
