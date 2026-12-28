@@ -687,7 +687,7 @@ a.mastery-row { color: var(--ink); }
   font-size: 1.0625rem;
   font-weight: 580;
   line-height: 1.8;
-  text-wrap: pretty;
+  text-wrap: wrap;
   line-break: strict;
   padding: 16px var(--inset);
 }

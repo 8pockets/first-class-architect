@@ -704,6 +704,7 @@ def test_screen_typography_prioritizes_the_practice_question(public_site) -> Non
     assert title["font-size"] == ".75rem"
     assert question["font-size"] == "1.0625rem"
     assert question["line-height"] == "1.8"
+    assert question["text-wrap"] == "wrap"
 
 
 def test_print_styles_make_a_compact_a4_two_column_question_sheet(public_site) -> None:
