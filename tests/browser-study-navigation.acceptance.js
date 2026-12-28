@@ -61,7 +61,7 @@ async (page) => {
     const group = params(guest).get("scope");
     check(group?.startsWith("group-"), "The group link did not set a scope");
     const groupIds = await ids(guest);
-    check(groupIds.length > 0 && groupIds.length < 311, "Group URL did not filter the questions");
+    check(groupIds.length > 0 && groupIds.length < 150, "Group URL did not filter the questions");
     await guest.reload();
     await guest.waitForFunction((count) => Number(document.getElementById("visible-count").textContent) === count, groupIds.length);
     check(matches(await ids(guest), groupIds), "Group reload changed the displayed questions");
@@ -133,7 +133,7 @@ async (page) => {
     check(await search.inputValue() === "座屈" && await review.inputValue() === "all", "Back did not remove only the last filter");
     await pc.goBack();
     await pc.waitForURL(listUrl);
-    check(await search.inputValue() === "" && (await ids(pc)).length === 311, "Typing generated intermediate history entries");
+    check(await search.inputValue() === "" && (await ids(pc)).length === 150, "Typing generated intermediate history entries");
     for (const url of [searchUrl, filteredUrl, studyUrl]) {
       await pc.goForward();
       await pc.waitForURL(url);

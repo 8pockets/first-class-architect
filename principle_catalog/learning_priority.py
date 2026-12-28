@@ -32,8 +32,9 @@ class LearningPriority:
 
 def load_priorities(
     chapter_id: str, items: tuple[Principle, ...], *, published_subset: bool = False,
+    path: Path | None = None,
 ) -> dict[str, LearningPriority]:
-    path = PRIORITY_PATH / f"{chapter_id}.yaml"
+    path = path or PRIORITY_PATH / f"{chapter_id}.yaml"
     # An additional chapter can be previewed before its first assessment.
     if not path.exists() and chapter_id not in ("steel", "rc"):
         return {}

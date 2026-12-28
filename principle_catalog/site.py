@@ -846,6 +846,13 @@ def _identity_routes(
         for item in resolution.principles:
             if item.id in published_keys:
                 search_aliases[item.id].add(identifier)
+        if not resolution.principles:
+            anchor = escape(identifier)
+            notices.append(
+                f'<section class="migration-notice legacy-route" id="{anchor}" data-unpublished-route>'
+                f'<h2>旧版に保存した問題です</h2><a href="k6-r3/#{anchor}">旧版の問題と記録を開く</a></section>'
+            )
+            continue
         if resolution.is_split:
             notices.append(
                 _migration_notice(
@@ -929,6 +936,8 @@ def _legacy_section_routes(
                     f'<li data-subtopic-destination="{escape(subtopic.id)}">'
                     f"{destination}<span>{' / '.join(status_parts)}</span></li>"
                 )
+        if not destinations:
+            destinations.append(f'<li><a href="k6-r3/#section-{escape(section_id)}">旧版の項目へ</a></li>')
         heading = (
             "本試験知識（横断）の再分類先"
             if section_id == "K6-00"
@@ -1127,7 +1136,11 @@ def _research_migration_transition(
             f"<span>{destination}</span></li>"
         )
 
-    if operation == "split":
+    if not resolution.principles:
+        message = "この調査項目は旧版に保存しています。"
+        url = urljoin(base_url, f"chapters/steel/k6-r3/#{publication.code}")
+        visible_targets.append(f'<li><a href="{escape(url)}">旧版の問題と記録</a></li>')
+    elif operation == "split":
         message = "この調査項目は複数の項目へ分割されました。"
     elif operation == "merge":
         message = "この調査項目は別の項目へ統合されました。"
@@ -1490,12 +1503,21 @@ _PROGRESS_ROWS = """
         </div>"""
 
 
+def _uses_steel_archive(catalog: Catalog) -> bool:
+    # Renumbering alone does not retire questions or require an archived site.
+    return any(
+        record.progress_policy in {"archive_only", "carry_equivalent"}
+        for record in catalog.migration.retired.values()
+    )
+
+
 def _page(
     base_url: str,
     catalog: Catalog | ChapterCatalog,
     research_queries: ResearchQueryRegistry | None = None,
     exam_audit: ExamCoverageAudit | None = None,
     *,
+    archive: Path | None = None,
     worker: bool = False,
 ) -> str:
     if isinstance(catalog, ChapterCatalog):
@@ -1513,9 +1535,11 @@ def _page(
     else:
         chapter_id, title = "steel", "鉄骨構造"
         published = display_principles(catalog, published_only=True)
-        projection = load_public_progress()
+        if archive:
+            title = "鉄骨構造（旧版 K6-R3）"
+        projection = load_public_progress(archive / "public_progress.yaml") if archive else load_public_progress()
         validate_public_progress(catalog, projection)
-        practice_variants = load_practice(catalog)
+        practice_variants = load_practice(catalog, archive / "practice.yaml") if archive else load_practice(catalog)
         current_edition = catalog.question_editions.editions[catalog.question_editions.current]
         legacy_anchor_aliases, legacy_search_aliases, identity_route_notices = _identity_routes(catalog)
         legacy_section_routes = _legacy_section_routes(catalog, published)
@@ -1528,7 +1552,9 @@ def _page(
         placeholder = "例：座屈、アンカーボルト、溶接"
     if not published:
         raise ValueError("no source-checked principles are available for publication")
-    priorities = load_priorities(chapter_id, published, published_subset=True)
+    priorities = load_priorities(
+        chapter_id, published, published_subset=True, path=archive / "priorities.yaml" if archive else None,
+    )
     type_counts = Counter(item.type for item in published)
     progress_counts = Counter(
         projection.items.get(item.id, "unstarted") for item in published
@@ -1548,6 +1574,13 @@ def _page(
         for topic in sorted(group.subtopics, key=lambda topic: topic.order)
         if topic.id in subtopics
     )
+    edition_link = ""
+    if archive:
+        edition_link = ('<p class="edition-link">旧版の記録と途中セットです。'
+                        '<a href="../" id="current-edition">新版の問題へ戻る</a></p>'
+                        '<details id="archive-records"><summary>旧版のお気に入り・メモ・回答</summary><ul></ul></details>')
+    elif chapter_id == "steel" and _uses_steel_archive(catalog):
+        edition_link = '<p class="edition-link"><a id="previous-edition" href="k6-r3/">旧版の問題・お気に入り・メモ</a></p>'
     canonical_url = urljoin(base_url, f"chapters/{chapter_id}/")
     og_url = urljoin(base_url, "assets/og.png")
     link_base = "/" if worker else base_url
@@ -1651,7 +1684,7 @@ def _page(
     {f'''<details class="exam-scope">
       <summary>教材・本試験との対応範囲</summary>
       <p><a href="{escape(exam_audit.index_url)}" target="_blank" rel="noopener noreferrer">2017–2026年の公式問題</a>の構造{exam_audit.questions}問・全選択肢から鉄骨関連{exam_audit.steel_questions}問を選別。学習目標{exam_audit.objectives}件のうち、成立条件と設問の対応を{exam_audit.verified}件確認しています。</p>
-      <p>一般力学の基礎問題は別枠です。過去10年の対応は将来の全出題や合格を保証しません。図は独自の学習用模式図で、試験原図の転載ではありません。</p>
+      <p>このうち、解説だけで扱う論点は直接の対応件数に含めていません。一般力学の基礎問題は別枠です。過去10年の対応は将来の全出題や合格を保証しません。図は独自の学習用模式図で、試験原図の転載ではありません。</p>
     </details>''' if exam_audit else ''}
       </div>
     </details>
@@ -1662,6 +1695,7 @@ def _page(
   {_loading_placeholder("chapter")}
   <main>
     <section id="study-dashboard" class="study-dashboard" aria-labelledby="study-dashboard-title" hidden>
+      {edition_link}
       <div class="daily-card card card--default">
       <div class="study-dashboard-heading">
         <h2 id="study-dashboard-title">{_action_icon("date")}今日の学習</h2>
@@ -1899,6 +1933,38 @@ def _page(
 </body>
 </html>
 """
+
+
+def _steel_history(catalog: Catalog, archived: Catalog) -> dict:
+    """Project only reviewed equivalents. Old content and private records keep their keys."""
+    previous = {item.id: item for item in archived.principles}
+    active = {item.id: item for item in catalog.principles}
+    equivalents = {}
+    legacy = {}
+    issued = catalog.question_editions.editions["K6-R3"].assignments
+    for key, item in previous.items():
+        if key not in issued:
+            continue
+        old_tier = _study_order(archived, item)[0].tier
+        if key not in active or _study_order(catalog, active[key])[0].tier > old_tier:
+            legacy[key] = old_tier
+        record = catalog.migration.retired.get(key)
+        if not record or record.progress_policy != "carry_equivalent":
+            continue
+        target = active[record.targets[0]]
+        old_target = previous[target.id]
+        if _question_revision(target, display_facets(catalog, target)) != _question_revision(
+            old_target, display_facets(archived, old_target),
+        ):
+            # A later change of judgment invalidates this particular carry-over.
+            continue
+        if target.question.correct != item.question.correct:
+            raise ValueError(f"Cannot carry a different answer position from {key}")
+        equivalents[key] = {
+            "fromRevision": _question_revision(item, display_facets(archived, item)),
+            "itemId": target.id, "revision": _question_revision(target, display_facets(catalog, target)),
+        }
+    return {"equivalents": equivalents, "legacy": legacy}
 
 
 def _review_items(chapters: list[tuple[str, str, Catalog | ChapterCatalog, tuple[Principle, ...]]]) -> list[dict]:
@@ -2167,6 +2233,12 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
     if worker and urlsplit(base_url).path != "/":
         raise ValueError("Workers base URL must be an HTTPS origin followed by /")
     catalog = load_catalog()
+    archive = catalog_module.MANIFEST_PATH.parent / "archive" / "k6-r3"
+    archived = None
+    transitions = {"equivalents": {}, "legacy": {}}
+    if _uses_steel_archive(catalog):
+        archived = catalog_module.load_catalog(archive / "manifest.yaml")
+        transitions = _steel_history(catalog, archived)
     chapters = load_chapters(catalog.taxonomy.display_schema)
     exam_audit = load_exam_coverage(catalog)
     research_queries = load_research_queries(catalog)
@@ -2206,6 +2278,18 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
                 chapter_pages[f"{folder}{name}/index.html"] = _collection_page(
                     base_url, rows, worker=worker, subject=subject, mastery=name == "mastery",
                 )
+        if archived:
+            for name in ("chapters/steel/index.html", "index.html", "favorites/index.html", "mastery/index.html"):
+                if name not in chapter_pages:
+                    continue
+                payload = transitions if name.startswith("chapters/") else {"equivalents": transitions["equivalents"]}
+                data = json.dumps(payload, separators=(",", ":")).replace("<", "\\u003c")
+                chapter_pages[name] = chapter_pages[name].replace(
+                    "</head>", f'<script type="application/json" id="steel-history">{data}</script></head>',
+                )
+            chapter_pages["chapters/steel/k6-r3/index.html"] = _page(
+                base_url, archived, archive=archive, worker=worker,
+            )
         for name, html in chapter_pages.items():
             page_path = temp / name
             page_path.parent.mkdir(parents=True, exist_ok=True)
@@ -2242,8 +2326,14 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
             for asset in _TRANSFER_ASSETS:
                 (assets / asset).write_text(_asset_text(asset), encoding="utf-8")
         if worker:
+            reviews = _review_items(index_chapters)
+            by_key = {item["itemId"]: item for item in reviews}
+            for old_id, target in transitions["equivalents"].items():
+                by_key[target["itemId"]].setdefault("equivalent", []).append({
+                    "itemId": old_id, "revision": target["fromRevision"],
+                })
             (assets / "review-items.json").write_text(
-                json.dumps(_review_items(index_chapters), ensure_ascii=False, separators=(",", ":")), encoding="utf-8",
+                json.dumps(reviews, ensure_ascii=False, separators=(",", ":")), encoding="utf-8",
             )
             for asset in _STEEL_ASSETS:
                 (assets / asset).write_text(_asset_text(asset), encoding="utf-8")

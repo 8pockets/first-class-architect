@@ -36,11 +36,11 @@ def assert_sheet_lesson(text, facets):
     assert text == "\n".join(blocks)
 
 
-def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revisions(steel):
+def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revisions(steel, steel_r3):
     from collections import Counter
 
     assert Counter(item.type for item in steel.principles) == {
-        "principle": 104, "identification": 65, "rule": 142,
+        "principle": 65, "identification": 15, "rule": 70,
     }
     rows = {row[-1]: row[8] for row in question_sheet_rows(steel, "steel", "https://test.example/")}
     demos, diagrams = set(), set()
@@ -48,8 +48,12 @@ def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revis
         facets = display_facets(steel, item)
         lesson = facets.lesson
         assert lesson and lesson.mistake and lesson.takeaway
-        assert item.review_revision.content == _content_revision(item, facets)
-        assert _question_revision(item, facets) == item.review_revision.revision
+        if item.id in steel_r3.identities.active:
+            assert item.review_revision.content == _content_revision(item, facets)
+            assert _question_revision(item, facets) == item.review_revision.revision
+        else:
+            assert item.review_revision is None
+            assert _question_revision(item, facets) == _content_revision(item, facets)
         rendered = _explanation(steel, item, facets)
         assert 'class="lesson-sources"' in rendered
         assert ("<table" in rendered) == bool(lesson.table)
@@ -60,9 +64,11 @@ def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revis
         if lesson.diagram:
             diagrams.add(lesson.diagram)
     assert demos == {
-        "slip", "bolts", "edge-min", "edge-max", "brace",
-        "yield-ratio", "slenderness", "plate", "uplift", "damper",
+        "slip", "bolts", "edge-min", "brace",
+        "slenderness", "plate", "uplift", "damper",
     }
+    diagrams.update(display_facets(steel_r3, item).lesson.diagram for item in steel_r3.principles
+                    if display_facets(steel_r3, item).lesson.diagram)
     assert diagrams == set(DIAGRAMS).difference(
         RC_DIAGRAMS, TIMBER_DIAGRAMS, LOAD_DIAGRAMS, PLANNING_DIAGRAMS, CONSTRUCTION_DIAGRAMS, SITE_DIAGRAMS,
     )
@@ -79,7 +85,8 @@ def test_steel_figures_are_accessible_and_can_repeat_on_one_page():
         assert svg.find(".//text") is not None, name
 
 
-def test_steel_lesson_examples_distinguish_the_quantities_in_the_sheet_and_figure(steel):
+def test_steel_lesson_examples_distinguish_the_quantities_in_the_sheet_and_figure(steel_r3):
+    steel = steel_r3
     rows = {row[0].split()[1]: row for row in question_sheet_rows(steel, "steel", "https://test.example/")}
     items = {item.id: item for item in steel.principles}
 
@@ -104,7 +111,8 @@ def test_steel_lesson_examples_distinguish_the_quantities_in_the_sheet_and_figur
     assert "帯板" in figure("Q267") and "斜材" not in figure("Q267")
 
 
-def test_steel_questions_disambiguate_limits_before_the_lesson_opens(steel):
+def test_steel_questions_disambiguate_limits_before_the_lesson_opens(steel_r3):
+    steel = steel_r3
     rows = {row[0].split()[1]: row for row in question_sheet_rows(steel, "steel", "https://test.example/")}
     # The limiting sway case allows equality. Both choices must test shortening.
     prompt, a, b, correct = rows["Q054"][4:8]

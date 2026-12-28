@@ -2119,3 +2119,19 @@ dialog::backdrop { background: var(--backdrop); }
   border-top: 2px solid var(--ink-soft); transform: rotate(45deg); margin-right: 4px; }
 .due-actions { justify-content: space-between; }
 .due-actions a { display: flex; align-items: center; min-height: 44px; }
+
+.edition-link, #archive-records {
+  margin: .25rem 0 .7rem;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+#archive-records ul {
+  max-height: 38vh;
+  overflow: auto;
+  padding-left: 1.5rem;
+}
+#archive-records a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

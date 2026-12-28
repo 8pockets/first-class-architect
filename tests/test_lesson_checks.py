@@ -44,7 +44,7 @@ def check(books, tmp_path, monkeypatch, capsys):
     return run
 
 
-def test_all_edited_lessons_are_checked_without_a_type_filter(check):
+def test_all_edited_lessons_are_checked_without_a_type_filter(check, books):
     def replace_all(old, new):
         for row in old:
             row[8] = "改訂前"
@@ -54,8 +54,12 @@ def test_all_edited_lessons_are_checked_without_a_type_filter(check):
     assert rc["types"] == {"principle": 144, "rule": 36}
     assert rc == check("rc", replace_all, "--types", "principle", "rule")
     steel = check("steel", replace_all)
-    assert steel["changed"] == steel["lessons"] == 311
-    assert steel["types"] == {"principle": 104, "identification": 65, "rule": 142}
+    legacy = books[0].question_editions.current == "K6-R3"
+    assert steel["changed"] == steel["lessons"] == (311 if legacy else 150)
+    assert steel["types"] == (
+        {"principle": 104, "identification": 65, "rule": 142} if legacy
+        else {"principle": 65, "identification": 15, "rule": 70}
+    )
 
 
 def test_partial_edits_include_source_changes_and_reject_missing_principle(check):
@@ -155,17 +159,20 @@ def test_visual_only_edits_include_non_initial_states_and_shared_demos(books, ch
         return str(path)
 
     # Change only Q024's old SVG and a comparison table reached after changing
-    # the plate thickness. Q076 and Q084 use the same control. Card order is immaterial.
+    # the plate thickness. Q076 merged into Q084. Card order is immaterial.
     old = "".join(reversed(cards)).replace(render_diagram("plate-cooling"), render_diagram("jacket-shear"))
     before = build("pre", old, script.replace('["幅厚比", "10", ratioText(thickness)]', '["幅厚比", "旧", "値"]'))
     after = build("post", "".join(cards), script)
     flags = "--reviews", before, after
     report = check("steel", lambda old, new: None, *flags)
-    assert report["changed"] == report["lessons"] == 3
+    plates = ["S-K6-STEEL-THIN-SECTION-BUCKLING"]
+    if steel.question_editions.current == "K6-R3":
+        plates.insert(0, "S-K6-20-LOCAL-BUCKLING")
+    assert report["changed"] == report["lessons"] == 1 + len(plates)
     assert report["text"] == report["sources"] == 0
     assert report["visuals"] == {
         "diagram": ["S-K6-EXAM-SN-THICKNESS-F"],
-        "demo": ["S-K6-20-LOCAL-BUCKLING", "S-K6-STEEL-THIN-SECTION-BUCKLING"],
+        "demo": plates,
     }
     with pytest.raises(ValueError, match="変更対象"):
         check("steel", lambda old, new: None, *flags, "--all-rules")

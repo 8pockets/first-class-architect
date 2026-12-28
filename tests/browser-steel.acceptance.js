@@ -96,8 +96,8 @@ async (page) => {
     await guest.waitForURL(base);
     await guest.locator('[data-chapter-link="steel"]').click();
     await guest.locator("#study-start").waitFor();
-    check(await guest.locator(".principle-card").count() === 311, "The public catalog didn't contain 311 cards");
-    check(await guest.locator(".practice-panel").count() === 6 &&
+    check(await guest.locator(".principle-card").count() === 150, "The public catalog didn't contain 150 cards");
+    check(await guest.locator(".practice-panel").count() === 5 &&
       await guest.locator("[data-practice-choice]").count() === 0, "Additional materials still accepted answers");
     const guestCard = guest.locator(".principle-card:visible").first();
     await guestCard.locator("[data-answer-disclosure] > summary").click();
@@ -106,7 +106,7 @@ async (page) => {
     await guest.getByText("学習を始めるにはGoogleでログインしてください。").waitFor();
     check(await guest.locator("#study-session").isHidden(), "Guest could start a set");
     check((await guest.request.get(base + "api/v1/steel/state")).status() === 401, "Guest could read protected state");
-    results.push("公開311問・追加資料6件・ゲスト閲覧・旧URL・ゲスト保護");
+    results.push("公開150問・追加資料5件・ゲスト閲覧・旧URL・ゲスト保護");
 
     await pc.goto(base + "chapters/steel/");
     await login(pc);
@@ -372,7 +372,7 @@ async (page) => {
     await guest.locator("#catalog-browser > summary").click();
     await guest.locator("#catalog-search").fill("火災");
     check(await guest.locator(".principle-card:visible").count() > 0 &&
-      await guest.locator(".principle-card:visible").count() < 311, "Search didn't filter the catalog");
+      await guest.locator(".principle-card:visible").count() < 150, "Search didn't filter the catalog");
     await guest.emulateMedia({ media: "print" });
     check(await guest.locator(".steel-account").isHidden(), "Print included the account controls");
     await guest.emulateMedia({ media: "screen" });

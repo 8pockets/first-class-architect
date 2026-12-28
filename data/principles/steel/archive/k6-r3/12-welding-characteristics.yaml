@@ -1,0 +1,493 @@
+version: 1
+section:
+  id: K6-12
+  title: 溶接接合の特徴
+  order: 13
+principles:
+- id: S-K6-TACK-WELD-MINIMUM-BEAD
+  order: 1
+  type: rule
+  display_content:
+    rule: 板厚12mmで本溶接がガスシールドアーク溶接なので、組立溶接の最小ビード長は40mmです。
+    applicability:
+    - 組立溶接は、本溶接の前に部材の位置を保つための溶接です。ビード長は、溶接したひと続きの部分を、溶接線に沿って測った長さです。
+    - 表の行は板厚、列は後で行う本溶接の方法で選びます。板厚が異なるときは、厚い方の板で判定します。
+    numbers_exceptions:
+    - 12mmは6mmを超えるので、下の行を読みます。「ガスシールド」の列と交わる40mmが最小値です。6mmちょうどなら上の行で30mmです。
+    lesson:
+      heading: 板厚と本溶接の方法を順に確認する
+      mistake: 70mmは、同じ板厚で本溶接をサブマージアーク溶接にした場合の最小値です。今回も70mmなら長さは足りますが、最小値を尋ねています。
+      takeaway: 組立溶接の長さを決めるときは、板厚と本溶接の方法を組にして読みます。
+      table:
+      - - 板厚
+        - ガスシールド
+        - サブマージ
+      - - 6mm以下
+        - 30mm
+        - 50mm
+      - - 6mm超
+        - 40mm
+        - 70mm
+      more: 被覆アーク溶接とセルフシールドアーク溶接も、ガスシールドアーク溶接と同じ列を使います。ビードが極端に短いと周囲の冷たい鋼材で急に冷え、硬くなって粘りを失い、割れやすくなります。
+      related: S-K6-MINIMIZE-WELD-DISTORTION-AND-RESIDUAL-STRESS
+      more_title: ほかの溶接方法の下限
+  principle: 組立溶接のショートビード防止
+  question:
+    prompt: 板厚12mmの鋼板を組み立て、本溶接をガスシールドアーク溶接で行う。組立溶接の最小ビード長として正しい結論はどちらか。
+    choices:
+      A: 70mmとする
+      B: 40mmとする
+    correct: B
+  conclusion: 本溶接が被覆アーク・ガスシールドアーク・セルフシールドアーク溶接の場合、組立溶接の最小ビード長は板厚6mm以下で30mm、6mm超で40mmとする。サブマージアーク溶接の場合はそれぞれ50mm、70mmとする。
+  reason: 極端に短いビードは周囲の冷たい鋼材で急冷・硬化し、靭性が低下して応力や低温で割れやすくなるため。
+  conditions:
+  - 組立溶接のビード長
+  - 本溶接の方法を区別する
+  - 異なる板厚を接合するときは厚い方の板厚で判定する
+  source:
+    pages:
+    - 162
+    - 187
+    question_codes:
+    - 施工06143
+    - 施工23142
+    - '07162'
+    - '24173'
+    - '30154'
+    authoritative_sources:
+    - kind: government_spec
+      title: 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 7.6.5(4)、表7.6.1（p.78）
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+      supports:
+      - statement
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 7章6節 溶接接合、冊子78〜79頁
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf#page=84
+      supports:
+      - explanation
+      - conditions
+  prerequisites:
+  - S-K6-PREHEAT-PREVENTS-LOW-TEMPERATURE-CRACKING
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-BEAM-FLANGE-WEB-FORCE-SHARING
+  order: 2
+  type: principle
+  principle: 梁継手のフランジ・ウェブ応力分担
+  question:
+    prompt: H形鋼梁の継手・柱梁仕口でフランジが主に負担すると仮定する応力として、正しい結論はどちらか。
+    choices:
+      A: せん断力を主に負担する
+      B: 曲げモーメントを主に負担する
+    correct: B
+  conclusion: H形鋼梁では、上下のフランジが一組になって主に曲げモーメントを伝えます。
+  reason: 梁を曲げると片方のフランジは引っ張られ、もう片方は押されます。この逆向きの力が梁の上下に離れて働くことで、回そうとする作用に抵抗します。
+  display_content:
+    lesson:
+      heading: 上下の力が作る回転を考える
+      mistake: 切り口を上下にずらそうとするせん断力を主に渡すのは、中央の縦板であるウェブです。曲げとせん断で分担が異なります。
+      takeaway: 上下で押し引きする一組の力が曲げを運ぶ。
+      diagram: h-beam
+      related: S-K6-H-SECTION-WEB-SHEAR
+  conditions:
+  - H形鋼梁の継手・柱梁仕口
+  - フランジ・ウェブの応力分担を仮定して設計する場合
+  source:
+    pages:
+    - 187
+    - 207
+    question_codes: []
+  prerequisites: []
+  editorial_status: source_checked
+- id: S-K6-BOX-COLUMN-H-BEAM-WELD-TYPES
+  order: 102
+  type: principle
+  principle: 角形鋼管柱・H形鋼梁仕口の溶接形式
+  question:
+    prompt: 箱形断面柱へH形鋼梁を剛接合する場合の一般的な溶接形式として、正しい結論はどちらか。
+    choices:
+      A: フランジを両面すみ肉溶接、ウェブを完全溶込み溶接とする。
+      B: フランジを完全溶込み溶接、ウェブを両面すみ肉溶接とする。
+    correct: B
+  conclusion: 箱形柱にH形鋼梁を剛接合する一般的な納まりでは、フランジを完全溶込み、ウェブを両面すみ肉で溶接します。
+  reason: 上下のフランジは曲げによる大きな引張力と圧縮力を柱へ渡すので、板厚全体をつなぎます。ウェブは主にせん断力を渡すので、縦板の両側にすみ肉溶接を設けます。
+  display_content:
+    lesson:
+      heading: 板ごとに伝える力を対応させる
+      mistake: 上下の板と中央の板の役割を逆にすると、溶接形式も入れ替わります。これは一般的な例で、ウェブにも完全溶込みを用いる設計はあります。
+      takeaway: 曲げによる引張・圧縮が大きい上下の板は厚さいっぱい。縦板は両脇にすみ肉を置くのが設問の納まりです。
+      diagram: flange-weld
+      table:
+      - - 部位
+        - 主な働き
+        - 一般的な溶接
+      - - フランジ
+        - 曲げを伝える
+        - 完全溶込み
+      - - ウェブ
+        - せん断を伝える
+        - 両面すみ肉
+      related: S-K6-BEAM-END-STRENGTH-SECTION-LOSS-AND-TUBE-DEFORMATION
+  conditions:
+  - 箱形断面柱とH形鋼梁の剛接合
+  - 梁側のフランジ・ウェブ接合形式を選ぶ場合
+  source:
+    pages:
+    - 167
+    - 187
+    question_codes:
+    - '20172'
+    - '23173'
+    - '26163'
+  prerequisites: []
+  editorial_status: source_checked
+- id: S-K6-BUILT-UP-H-SECTION-FLANGE-WEB-FILLET
+  order: 3
+  type: rule
+  principle: 組立H形鋼のフランジ・ウェブ接合
+  conclusion: 通常の組立H形鋼を製作するフランジとウェブの長手方向接合には、すみ肉溶接を用いる。梁端のフランジと柱の接合とは区別する。
+  reason: 教材に記載なし
+  conditions:
+  - 通常の組立H形鋼の断面製作
+  - 特別に完全溶込みを要求する設計は別扱い
+  source:
+    pages:
+    - 187
+    question_codes:
+    - '20172'
+    - '23173'
+    - '26163'
+  prerequisites:
+  - S-K6-WELD-TYPE-IDENTIFICATION
+  editorial_status: source_checked
+  question:
+    prompt: 通常の組立H形鋼でフランジ板とウェブ板の長手方向を接合する方法について、正しい結論はどちらか。
+    choices:
+      A: すみ肉溶接
+      B: 梁端と同じ完全溶込み溶接
+    correct: A
+  display_content:
+    rule: 通常の組立H形鋼では、フランジ板とウェブ板がつくる隅を、材の長手方向にすみ肉溶接します。
+    applicability:
+    - 梁を端から見たとき、上下の板がフランジ、上下をつなぐ中央の板がウェブです。板を組み合わせると、ウェブの両側に直角の隅ができます。
+    - すみ肉溶接は、この隅を断面が三角形になるように埋める方法です。ここでは梁の長さに沿って板同士をつなぎます。
+    numbers_exceptions: []
+    lesson:
+      heading: H形断面のどこに溶接線が走る？
+      mistake: 完全溶込み溶接を使う代表例は、梁の端でフランジを柱側につなぎ、曲げによる引張力や圧縮力を伝える箇所です。今回つなぐ相手は同じ梁のウェブです。
+      takeaway: Hの字の内側の四隅を探し、そのまま梁の長さ方向へたどります。そこが組立用の溶接線です。
+      diagram: built-h-weld
+      table:
+      - - 接合する場所
+        - 通常の溶接方法
+      - - 梁の長さに沿う板の隅
+        - すみ肉溶接
+      - - 梁端のフランジと柱側
+        - 完全溶込み溶接
+      more: 設計で完全溶込みを指定する場合は、その指定に従います。ここでは通常の組立H形鋼の製作を比べています。
+      related: S-K6-PARTIAL-PENETRATION-WELD-APPLICABILITY
+      more_title: 溶込みの指定がある場合
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-WELD-BEAD-DEFINITION
+  order: 4
+  type: identification
+  principle: 溶接ビード
+  conclusion: ビードは1回の溶接パスによって作られる溶接金属である。パスは1回分の溶接操作であり、ビードそのものやその長さではない。
+  reason: 教材に記載なし
+  conditions:
+  - ビード・パス・ビード長を区別する場合
+  source:
+    pages:
+    - 187
+    question_codes: []
+    authoritative_sources:
+    - kind: professional_body
+      title: 日本溶接協会 溶接管理技術者2級電子化教材
+      locator: 冊子P177（電子版179/332）、3.7.1〔5〕ビードの定義
+      url: https://www-it.jwes.or.jp/we2/pageindices/index179.html
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  question:
+    prompt: 1回の溶接操作の結果、継手に形成された溶接金属を指す用語について、正しい結論はどちらか。
+    choices:
+      A: パス
+      B: ビード
+    correct: B
+  display_content:
+    definition: 1回の溶接作業で継手に残る、筋状に固まった金属がビードです。
+    distinguishing_conditions:
+    - 溶接する道具を継ぎ目に沿って一度進めると、通った跡に溶接金属の筋が残ります。「1回の操作」がパスで、「その結果できた筋」がビードです。
+    lesson:
+      heading: 作業と出来上がったものを区別する
+      mistake: どちらにも1回という数え方が出てきます。設問で求めているのは操作の回数ではなく、形成された金属の名称です。
+      takeaway: パスを重ねると、ビードが積み上がる。
+      table:
+      - - 着目点
+        - 用語
+      - - 1回の溶接操作
+        - パス
+      - - 1回でできた金属の筋
+        - ビード
+      related: S-K6-WELD-PASS-AND-MULTIPASS-IDENTIFICATION
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-WELD-CONSTRUCTION-DEFECT-RISK
+  order: 5
+  type: principle
+  principle: 溶接施工不良と欠陥
+  conclusion: 前の層に残ったスラグは、次の層を溶接する前に取り除きます。
+  reason: スラグは溶接金属の表面を覆う非金属の物質です。付着したまま新しい金属を重ねると、層と層の間に閉じ込められ、金属同士が連続しない部分ができます。
+  display_content:
+    lesson:
+      heading: 次の層を置くとどこに残る？
+      mistake: 次の層で再び熱を加えても、全部が溶けた金属の外に出る保証はありません。表面に出ているうちに清掃します。
+      takeaway: 前の層がまだ表面に見えているうちにスラグを取り除きます。次の層を重ねると内部に残ります。
+      diagram: slag-inclusion
+      related: S-K6-WELD-DEFECT-SLAG-INCLUSION
+  conditions:
+  - 鋼材のアーク溶接
+  - 外観検査だけで内部の健全性を保証しない
+  source:
+    pages:
+    - 187
+    question_codes: []
+    authoritative_sources:
+    - kind: government_spec
+      title: 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 7.6.6、7.6.7(1)(キ)、7.6.10（清掃・層間スラグ・内部欠陥）
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  question:
+    prompt: 多層溶接で前層のスラグが残る状態のまま次層を施工する計画について、正しい結論はどちらか。
+    choices:
+      A: スラグ巻込みの原因となるため除去する
+      B: 次層の加熱で消えると考えて残してよい
+    correct: A
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-WELD-CONTINUOUS-STRESS-FLOW
+  order: 6
+  type: principle
+  principle: 溶接接合の連続性と応力集中
+  question:
+    prompt: 部材を連続的に一体化した溶接接合で、溶接止端などの局部的な応力集中を扱う。正しい結論はどちらか。
+    choices:
+      A: 接合の連続性とは別に検討する
+      B: 接合が連続するため検討を省略する
+    correct: A
+  conclusion: 溶接で部材を連続させても、溶接の端で力が集中するかは別に検討します。
+  reason: 溶接の盛り上がりが母材表面と出会う線を止端と呼びます。ここで輪郭が急に変わると、力の通り道が狭い範囲に集まり、平均より高い応力が生じます。
+  display_content:
+    lesson:
+      heading: 盛り上がりと鋼板の境目を見る
+      mistake: 一体につながっていることは、断面の各点に同じ大きさの応力が働くことまで保証しません。特に繰返し荷重ではき裂の起点に注意します。
+      takeaway: つながっていることと、力が均等に流れることは別です。板から溶接への形の変わり目を探します。
+      diagram: toe-shape
+      related: S-K6-FULL-PENETRATION-WELD-DEFINITION-REPEATED-STRESS
+  conditions:
+  - 適切な溶接形状と品質を確保すること
+  - 全体的な力の伝達と局部的な応力集中を区別する
+  source:
+    pages:
+    - 187
+    - 192
+    question_codes: []
+    authoritative_sources:
+    - kind: professional_body
+      title: 日本溶接協会・溶接管理技術者教材
+      locator: 溶接止端の応力集中と疲労強度。代表値は主教材の継手区分による
+      supports:
+      - explanation
+      url: https://www-it.jwes.or.jp/we2/pageindices/index163.html
+  prerequisites: []
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-WELD-FORM-FLEXIBILITY
+  order: 7
+  type: principle
+  principle: 溶接接合の形式自由度
+  conclusion: 一方の板をもう一方の板に立てて作るT継手は、すみ肉溶接などで接合できます。
+  reason: 水平な板の途中に別の板の端を当てると、断面はT字形になります。二枚が出会う直角の隅に、三角形状の溶接金属を置いて力を渡せます。
+  display_content:
+    lesson:
+      heading: 板の並びと溶接の形を順に見る
+      mistake: 突合せ継手は、同じ面に並べた二枚の端同士を向かい合わせる形式です。溶接に使える板の配置はそれだけに限りません。
+      takeaway: Tは板の配置、すみ肉は隅を埋める溶接の形。
+      diagram: joint
+      related: S-K6-FILLET-WELD-DEFINITION-REPEATED-STRESS
+  conditions:
+  - 溶接継手の形式選択
+  - 施工可能性と検査可能性を確認する
+  source:
+    pages:
+    - 187
+    question_codes: []
+    authoritative_sources:
+    - kind: professional_body
+      title: 日本溶接協会 溶接管理技術者2級電子化教材
+      locator: 冊子P177（電子版179/332）、3.7.2 溶接継手の種類
+      url: https://www-it.jwes.or.jp/we2/pageindices/index179.html
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  question:
+    prompt: 鋼材をT字形に組み合わせる溶接継手の形式について、正しい結論はどちらか。
+    choices:
+      A: T継手としてすみ肉等で接合できる
+      B: 同一平面の突合せ継手に限られる
+    correct: A
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-WELD-HEAT-DISTORTION
+  order: 8
+  type: principle
+  principle: 溶接熱とひずみ
+  question:
+    prompt: 溶接施工時の熱が接合部の変形に与える影響として、正しい結論はどちらか。
+    choices:
+      A: ひずみが生じにくい
+      B: ひずみが生じやすい
+    correct: B
+  conclusion: 溶接では継ぎ目付近だけが強く熱せられてから冷えるため、ひずみが生じやすくなります。
+  reason: |-
+    板の上面にだけ溶接の熱を加えます。熱くなった部分は伸びようとしますが、まだ冷たい周囲の板が押し返します。高温で軟らかくなった部分は、この押す力でつぶれ、力を除いても戻らない変形が残ることがあります。
+    冷えると、熱で膨らんだ分は戻ります。押しつぶされた分は残るので、上面側は下面側よりも短くなろうとします。つながったままの板は、短くなる上面を内側にして反ります。これが溶接で生じる変形の一例です。
+  display_content:
+    lesson:
+      heading: 冷えて元の温度に戻っても、なぜ板が反る？
+      mistake: 板全体を均一に温め、自由に伸び縮みさせる場合とは違います。溶接では一部だけが熱くなり、周囲がその動きを妨げるのが決め手です。
+      takeaway: 冷えたあとでどちらの面が短くなろうとするかを考えます。その面が反りの内側です。
+      diagram: weld-distortion
+      related: S-K6-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER
+  conditions:
+  - 溶接施工
+  source:
+    pages:
+    - 187
+    question_codes: []
+    authoritative_sources:
+    - kind: professional_body
+      title: 日本溶接協会・溶接管理技術者2級電子化教材
+      locator: 3.6.1 図3.26、加熱中の圧縮塑性ひずみと冷却後の残留応力
+      supports:
+      - explanation
+      url: https://www-it.jwes.or.jp/we2/pageindices/index168.html
+    - kind: professional_body
+      title: 日本溶接協会・溶接構造の力学と設計
+      locator: 第3章、収縮の偏りと溶接変形
+      supports:
+      - explanation
+      url: https://www-it.jwes.or.jp/lecture_note/pdf/public/3-4.pdf#page=6
+  prerequisites: []
+  editorial_status: source_checked
+- id: S-K6-WELD-INSPECTION-DIFFICULTY
+  order: 9
+  type: principle
+  principle: 溶接箇所の検査
+  conclusion: 外観検査だけでは内部の溶込み不足は分からないので、超音波探傷試験で調べます。
+  reason: 開先の奥まで金属が溶け合っていなくても、最後の層で覆われると表面からは見えません。鋼材の中に超音波を送り、内側の境界から戻る反射を調べます。
+  display_content:
+    lesson:
+      heading: 表面がきれいでも残る欠陥は？
+      mistake: 目視で確かめられるのは外から見える形や傷です。外観検査の合格を、板の厚さ全体の健全性にまで広げられません。
+      takeaway: 外から見えるのは表面までです。内部は超音波を送り、途中で跳ね返る位置を調べます。
+      diagram: ultrasonic-echo
+      related: S-K6-WELD-NDT-INTERNAL-VS-SURFACE-DEFECTS
+  conditions:
+  - 建築鉄骨の溶接部検査
+  - 検査方法・範囲・合否基準は仕様に従う
+  source:
+    pages:
+    - 187
+    question_codes: []
+    authoritative_sources:
+    - kind: government_spec
+      title: 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 7.6.10～7.6.12（外観・内部欠陥・超音波探傷）
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  question:
+    prompt: 鉄骨の完全溶込み溶接で外観検査に合格した。内部に溶込み不足がないかを調べるための検査方法について、正しい結論はどちらか。
+    choices:
+      A: 超音波探傷試験で確認する
+      B: 目視による外観検査で確認する
+    correct: A
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-WELD-NO-CONSTRUCTION-NOISE
+  order: 10
+  type: principle
+  principle: 溶接施工時の騒音
+  conclusion: 電流の移り変わりを緩やかにすると、アークの急な変動が小さくなり、音を抑えられる場合があります。
+  reason: パルスアーク溶接では大きい電流と小さい電流を繰り返し切り替えます。放電している部分が急に膨らんだり縮んだりすると、周囲の空気が振動して音になります。
+  display_content:
+    lesson:
+      heading: 電流の変化が空気に届くまで
+      mistake: 電流の最大値が同じでも、そこまで急に変わるか、徐々に変わるかで空気の振動は変わります。波形に関係なく一定とはいえません。
+      takeaway: 波形の立ち上がりを見ます。同じ最大電流でも緩やかに切り替えれば、空気を急に揺らす作用を抑えられます。
+      diagram: arc-pulse
+  conditions:
+  - パルスアーク溶接
+  - ボルト締結作業との一律の音量比較は行わない
+  source:
+    pages:
+    - 187
+    question_codes: []
+    authoritative_sources:
+    - kind: professional_body
+      title: 日本溶接協会 接合・溶接技術Q&A（2012年新規）
+      locator: Q-07-01-16、パルスアーク形態の変動による発音・波形による低減
+      url: https://www-it.jwes.or.jp/qa/details.jsp?pg_no=0070010160
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  question:
+    prompt: パルスアーク溶接で電流波形を急変から緩やかな変化へ変えるとき、アーク音について、正しい結論はどちらか。
+    choices:
+      A: 波形は関係せず音の大きさは一定である
+      B: アークの急変が弱まり音を低減し得る
+    correct: B
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete

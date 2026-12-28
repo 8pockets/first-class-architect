@@ -288,7 +288,7 @@
   const refreshHistory = () => {
     if (!historyStore) return false;
     try {
-      const events = historyAPI.groupByItem(historyStore.read());
+      const events = historyAPI.groupByItem(historyAPI.projectEvents(historyStore.read()));
       resetStaleAttempts();
       for (const card of cards) renderHistory(card, events.get(card.dataset.studyId) ?? []);
       publish("architect:history", null);
@@ -1115,7 +1115,7 @@
     },
     readEvents() {
       if (!historyStore) throw new Error("回答履歴を利用できません。保存設定を確認してください。");
-      return historyStore.read();
+      return historyAPI.projectEvents(historyStore.read());
     },
     showCards(itemIds, { ordered = false, preserveAnswers = false } = {}) {
       catalogProjection = false;

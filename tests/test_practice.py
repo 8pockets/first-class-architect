@@ -24,11 +24,11 @@ def test_practice_has_separate_stable_identity_and_source_bounded_content(catalo
     rows = [variant for variants in grouped.values() for variant in variants]
     parents = {item.id: item for item in catalog.principles}
 
-    assert len(catalog.principles) == 311
-    assert len(rows) == 6
-    assert len({row.item_id for row in rows}) == 6
-    assert sum(row.figure is not None for row in rows) == 3
-    assert sum(row.correct == "A" for row in rows) == 3
+    assert len(catalog.principles) == 150
+    assert len(rows) == 5
+    assert len({row.item_id for row in rows}) == 5
+    assert sum(row.figure is not None for row in rows) == 2
+    assert sum(row.correct == "A" for row in rows) == 2
     for row in rows:
         assert row.item_id.startswith(f"practice:{parents[row.parent_id].code}:")
         assert re.fullmatch(r"[a-zA-Z0-9._:-]{1,200}", row.item_id)
@@ -83,10 +83,10 @@ def test_practice_revision_changes_only_changed_variant(tmp_path, catalog) -> No
 def test_practice_markup_is_optional_separate_accessible_and_escaped(catalog) -> None:
     rows = [variant for rows in load_practice(catalog).values() for variant in rows]
     markup = "".join(render_practice(row) for row in rows)
-    assert markup.count("data-practice-panel") == 6
-    assert markup.count("data-practice-choice=") == 12
-    assert markup.count("data-practice-answer") == 6
-    assert markup.count('role="img"') == 3
+    assert markup.count("data-practice-panel") == 5
+    assert markup.count("data-practice-choice=") == 10
+    assert markup.count("data-practice-answer") == 5
+    assert markup.count('role="img"') == 2
     assert "本体の成績とは別" in markup
     assert "data-study-id=" not in markup
     assert 'data-answer-choice=' not in markup
@@ -105,8 +105,11 @@ def test_practice_markup_is_optional_separate_accessible_and_escaped(catalog) ->
         render_practice(replace(rows[0], figure="<svg>"))
 
 
-def test_main_explanations_include_worked_lines_and_actual_distinctions(catalog) -> None:
-    items = {item.id: item for item in catalog.principles}
+def test_main_explanations_include_worked_lines_and_actual_distinctions(catalog, steel_r3) -> None:
+    active = {item.id: item for item in catalog.principles}
+    lesson = active["S-K6-FILLET-WELD-EFFECTIVE-AREA"].display_content.lesson
+    assert "まわし溶接" in lesson.more and "サイズの2倍" in lesson.more
+    items = {item.id: item for item in steel_r3.principles}
     area = items["S-K6-FILLET-WELD-EFFECTIVE-AREA"].display_content
     length = items["S-K6-FILLET-WELD-EFFECTIVE-LENGTH"].display_content
     throat = items["S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT"].display_content

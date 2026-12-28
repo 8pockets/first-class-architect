@@ -69,7 +69,7 @@ function render() {
       const now = new Date();
       const day = (cloud?.day ?? history.localDay)(now);
       const events = new Map(Object.keys(chapters).map(chapter => [chapter, []]));
-      for (const event of store.read()) events.get(chapterOf.get(event.itemId))?.push(event);
+      for (const event of history.projectEvents(store.read())) events.get(chapterOf.get(event.itemId))?.push(event);
       const overall = { total: 0, unanswered: 0, importantTotal: 0, importantStarted: 0 };
       for (const [chapter, questions] of Object.entries(chapters)) {
         const session = engine.createStore({ storage, chapter }).read();

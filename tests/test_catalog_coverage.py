@@ -138,7 +138,7 @@ def test_current_coverage_constraints_match_the_current_published_questions(cata
     for tier in (1, 2, 3):
         members = [item for item in published if coverage_assignment(catalog, item).tier == tier]
         assert scheme.constraints.answer_counts[tier] == Counter(item.question.correct for item in members)
-        assert scheme.constraints.type_counts[tier] == Counter(item.type for item in members)
+        assert Counter(scheme.constraints.type_counts[tier]) == Counter(item.type for item in members)
     assert scheme.constraints.max_same_answer_run == 3
     assert scheme.constraints.foundation_covers_all_published_subtopics is True
 

@@ -23,6 +23,8 @@ principles:
       takeaway: すべる前は接触面、すべって当たった後は孔と軸を見る。
       diagram: bearing
       related: S-K6-FRICTION-JOINT-POST-SLIP-RUPTURE-MODEL
+      more_title: 鋼材のつなぎ方
+      more: 溶接は鋼材を一体化します。普通ボルトでは孔の壁を押して力を渡します。摩擦接合はすべり前に板同士が一緒に動くため、初期のずれが小さい接合です。
   conditions:
   - 高力ボルト摩擦接合
   - すべり発生前
@@ -32,61 +34,21 @@ principles:
     pages:
     - 160
     - 179
+    - 181
+    - 183
     - 184
     question_codes:
     - '02163'
     - '06163'
     - '07163'
     - '18172'
+    - '25171'
     - '27181'
     - '30171'
   prerequisites: []
   editorial_status: source_checked
-- id: S-K6-FRICTION-SURFACE-PREPARATION
-  order: 2
-  type: rule
-  display_content:
-    rule: 通常の高力ボルト摩擦接合では、黒皮・塗料・油・塵埃を取り除いてから鋼板を重ねます。
-    applicability:
-    - ボルトを締めると、鋼板どうしが強く押し合います。この接触面の摩擦で力を伝えるので、板の間に何が残っているかが大切です。黒皮は鋼材の表面にできる酸化皮膜です。
-    numbers_exceptions:
-    - 通常面で確保するすべり係数は0.45です。赤錆を利用する処理でも、はがれやすい浮き錆は除きます。
-    lesson:
-      heading: 力を伝える二つの面を整える
-      mistake: 油や塗料を残したままでは、通常の処理面で見込むすべりにくさを当てにできません。締付け力だけでは決まりません。
-      takeaway: 押し付ける力が同じでも、間に油などが残ればそこで滑ります。重ねる前に両方の面を確認します。
-      diagram: surface-treatment
-      related: S-K6-FRICTION-JOINT-SLIP-COEFFICIENT
-  principle: 摩擦接合面の表面状態
-  question:
-    prompt: 通常の高力ボルト摩擦接合で、摩擦面の表面状態について、正しい結論はどちらか。
-    choices:
-      A: 黒皮・塗料・油・塵埃を除去する
-      B: 黒皮・塗料・油・塵埃を残す
-    correct: A
-  conclusion: 摩擦面は黒皮・塗料・油・塵埃を除去し、浮き錆ではない赤錆程度に処理する。
-  reason: 所定のすべり係数0.45を確保するため。
-  conditions:
-  - 通常の高力ボルト摩擦接合面
-  - 高力ボルト摩擦接合の摩擦面
-  source:
-    pages:
-    - 161
-    - 179
-    - 184
-    question_codes:
-    - '02163'
-    - '06163'
-    - '07163'
-    - '18172'
-    - '19252'
-    - '27181'
-    - '30171'
-  prerequisites:
-  - S-K6-FRICTION-JOINT-PRE-SLIP-FORCE-TRANSFER
-  editorial_status: source_checked
 - id: S-K6-PARTIAL-PENETRATION-WELD-APPLICABILITY
-  order: 3
+  order: 2
   type: rule
   principle: 部分溶込み溶接を用いてよい応力状態
   conclusion: 部分溶込み溶接は、溶接線直角方向の引張、溶接線を軸とする曲げ、又は繰返し荷重を受ける部分には用いない。せん断力を伝える場合も、応力状態と必要耐力を確認する。
@@ -104,8 +66,14 @@ principles:
     - '05161'
     - '22172'
     - '24171'
-  prerequisites:
-  - S-K6-WELD-TYPE-IDENTIFICATION
+    authoritative_sources:
+    - kind: professional_body
+      title: 日本溶接協会 溶接管理技術者2級電子化教材
+      locator: 冊子P177（電子版179/332）、3.7.2 溶接継手の種類
+      url: https://www-it.jwes.or.jp/we2/pageindices/index179.html
+      supports:
+      - explanation
+  prerequisites: []
   editorial_status: source_checked
   question:
     prompt: 静的なせん断力だけを伝える接合と、溶接線に直交する引張力を伝える接合を比べ、部分溶込み溶接を検討できる側について、正しい結論はどちらか。
@@ -125,14 +93,15 @@ principles:
       heading: 溶け残った境目を開く力か、ずらす力か？
       mistake: 溶接線と直角に引っ張ると、継目を開く向きに力が働きます。この向きの引張を伝える箇所は、荷重を繰り返さなくても対象外です。
       takeaway: 継目をずらすのか、開くのか、その力が繰り返すのかを調べましょう。
-      diagram: partial-load
-      related: S-K6-PARTIAL-PENETRATION-EFFECTIVE-THROAT-DEDUCTION
+      diagram: root-opening
+      more_title: T字に取り付ける場合
+      more: T継手は部材の並び方です。部分溶込みを使えば奥に未溶着部が残ります。片側だけで力を渡すと力の通り道がずれ、せん断を想定しても付加曲げで根元が開くことがあります。
   verification:
     statement_source: verified
     explanation_completeness: complete
     conditions_completeness: complete
 - id: S-K6-SQUARE-TUBE-COLUMN-DIAPHRAGM-TYPES
-  order: 4
+  order: 3
   type: identification
   display_content:
     definition: ダイアフラムは梁からの力を柱のほかの面にも広げ、柱と梁が出会う仕口の剛性を高めます。
@@ -143,7 +112,8 @@ principles:
       mistake: 剛性が低いとは同じ力で大きく変形することです。補強で局所の変形が減るので、仕口の剛性は上がります。
       takeaway: 同じ力で鋼管の面がどれだけ動くかを比べます。水平の補強板を介して隣の面にも力を渡すと、たわみを抑えられます。
       diagram: tube-distribution
-      related: S-K6-THROUGH-DIAPHRAGM-CONSTRUCTION-AND-WELD
+      more_title: 鋼管をどこで切るか
+      more: 通しダイアフラムは梁フランジの高さで鋼管を切り、間に板を挟みます。内ダイアフラムは鋼管の内側へ納める板で、切断位置や組立手順が異なります。
   principle: 柱梁仕口のダイアフラムの役割と形式
   question:
     prompt: 角形鋼管柱と梁の仕口に設けるダイアフラムの役割について、正しい結論はどちらか。
@@ -169,110 +139,5 @@ principles:
     - '25181'
     - '28152'
     - '29182'
-  prerequisites:
-  - S-K6-STEEL-CONNECTION-TYPE-IDENTIFICATION
+  prerequisites: []
   editorial_status: source_checked
-- id: S-K6-GUSSET-PLATE-MEMBER-CONNECTION
-  order: 5
-  type: identification
-  display_content:
-    definition: ガセットプレートは、節点に集まる筋かいやトラス材を一枚の鋼板でつなぐ部品です。
-    distinguishing_conditions:
-    - 柱と梁の隅に鋼板を取り付け、そこに斜材の端をボルトや溶接でつなぎます。斜材の軸力は鋼板を介して柱や梁へ流れます。
-    lesson:
-      heading: 斜材の先で力が渡る相手を探す
-      mistake: 各部材をばらばらに支えるだけでは、節点で部材から部材へ力が渡りません。共通の鋼板に集めることに意味があります。
-      takeaway: 筋かいの端から力をたどります。柱と梁の角で斜材を受け止める共通の板がガセットプレートです。
-      diagram: brace-gusset
-      related: S-K6-SPLICE-PLATE-TRANSFERS-FORCE
-  principle: ガセットプレートの用途
-  question:
-    prompt: 柱梁の隅角部やトラス節点に用いるガセットプレートの用途について、正しい結論はどちらか。
-    choices:
-      A: 集まる部材を接合せず個別に支持する
-      B: 集まる部材を一枚の鋼板で接合する
-    correct: B
-  conclusion: ガセットプレートは、柱梁の隅角部やトラス節点などに集まる部材を接合するための鋼板である。
-  reason: 集まる部材同士を一つの接合板で結ぶため。
-  conditions:
-  - ブレース納まり・トラス節点など複数部材の接合部
-  - 柱と筋かい、またはトラス部材などが一点付近へ集まる接合部
-  source:
-    pages:
-    - 179
-    - 199
-    question_codes: []
-  prerequisites:
-  - S-K6-STEEL-CONNECTION-TYPE-IDENTIFICATION
-  editorial_status: source_checked
-- id: S-K6-WELD-NO-SECTION-LOSS-HIGH-RIGIDITY
-  order: 6
-  type: principle
-  principle: 溶接接合の断面欠損と剛性
-  conclusion: 溶接だけでつなぎ、ボルト孔を設けないので、孔の分だけ断面積を差し引く必要はありません。
-  reason: ボルト継手では孔を横切る断面に鋼材がない部分があり、その分だけ力を伝える面積が減ります。溶接のみで板をつなげば、同じ断面にその穴はありません。
-  display_content:
-    lesson:
-      heading: 引張力を運ぶ断面を切ってみる
-      mistake: ボルト継手と同じ控除をすると、残っている鋼板まで差し引くことになります。溶接部自体が力を伝えられるかは別に確認します。
-      takeaway: 断面を一度切ってみます。切り口に孔の空白がなければ、ボルト孔の分を引く必要はありません。
-      diagram: net-section
-      related: S-K6-ANGLE-CHANNEL-BRACE-EFFECTIVE-AREA
-  conditions:
-  - ボルト孔を設けない溶接継手と孔を設けるボルト継手の比較
-  - スカラップ等の切欠きや溶接欠陥は別に検討する
-  source:
-    pages:
-    - 179
-    - 187
-    question_codes: []
-  prerequisites:
-  - S-K6-STEEL-CONNECTION-TYPE-IDENTIFICATION
-  editorial_status: source_checked
-  question:
-    prompt: 同じ引張材の継手を、ボルト孔を設けない溶接だけで構成したとき、有効断面の検討について、正しい結論はどちらか。
-    choices:
-      A: ボルト孔分の断面控除は生じない
-      B: ボルト孔分と同じ断面控除を行う
-    correct: A
-  verification:
-    statement_source: verified
-    explanation_completeness: complete
-    conditions_completeness: complete
-- id: S-K6-WELD-TYPE-IDENTIFICATION
-  order: 7
-  type: identification
-  principle: 溶接接合の種類
-  conclusion: 建築鉄骨の溶接では、接合部全厚まで溶け込ませる完全溶込み、母材の隅角部に盛るすみ肉、全厚まで溶け込ませない部分溶込みを区別する。
-  reason: 教材に記載なし
-  conditions:
-  - 継手の外形だけでなく溶込み範囲を識別する場合
-  source:
-    pages:
-    - 179
-    - 187
-    question_codes:
-    - '24171'
-  prerequisites:
-  - S-K6-STEEL-CONNECTION-TYPE-IDENTIFICATION
-  editorial_status: source_checked
-  question:
-    prompt: 母材の接合部全厚までは溶け込ませない開先溶接の分類について、正しい結論はどちらか。
-    choices:
-      A: 完全溶込み溶接
-      B: 部分溶込み溶接
-    correct: B
-  display_content:
-    definition: 開先を設けても、接合する板の厚さ全体まで溶け込ませない形式は部分溶込み溶接です。
-    distinguishing_conditions:
-    - 開先は、溶接のために板の縁を加工して作る溝です。溝の表面が埋まって見えても、接合面の奥まで一体になっているとは限りません。
-    lesson:
-      heading: 断面の奥に溶けていない部分が残るか
-      mistake: 完全溶込み溶接は接合部の全厚を溶かし合わせます。完全溶込みを指定したのに奥まで届かなかった場合は、設計した部分溶込みとは違い、溶込み不足です。
-      takeaway: 表側のビードだけで決めず、厚さ方向にたどって裏側まで一体かを確かめます。
-      diagram: penetration-depth
-      related: S-K6-WELD-INSPECTION-DIFFICULTY
-  verification:
-    statement_source: verified
-    explanation_completeness: complete
-    conditions_completeness: complete

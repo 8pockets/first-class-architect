@@ -26,7 +26,7 @@ AuthoritativeSourceKind = Literal[
 SourceSupport = Literal["statement", "explanation", "conditions"]
 StatementSourceStatus = Literal["verified", "gap", "unreviewed"]
 CompletenessStatus = Literal["complete", "partial", "missing", "unreviewed"]
-MigrationOperation = Literal["split", "merge", "rename"]
+MigrationOperation = Literal["split", "merge", "rename", "archive"]
 QuestionEditionStatus = Literal["archived", "current"]
 CoverageTier = Literal[1, 2, 3]
 CoverageSchemeStatus = Literal["archived", "current"]
@@ -249,6 +249,9 @@ class SourceAudit:
     table_row_count: int
     primary_question_codes: tuple[str, ...]
     page_kinds: dict[str, tuple[int, ...]]
+
+    archive_pages: tuple[int, ...] = ()
+    archive_codes: tuple[str, ...] = ()
 
     def kind_for_page(self, page: int) -> str:
         for kind, pages in self.page_kinds.items():

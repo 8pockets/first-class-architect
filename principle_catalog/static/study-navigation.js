@@ -99,5 +99,5 @@
     };
   }
 
-  globalThis.ArchitectStudyNavigation = Object.freeze({ createNavigation, sessionView: (view) => SESSION_VIEWS.includes(view) });
+  globalThis.ArchitectStudyNavigation = Object.freeze({ createNavigation, routeHref, sessionView: (view) => SESSION_VIEWS.includes(view) });
 })();

@@ -1,0 +1,42 @@
+version: 1
+section:
+  id: K6-26
+  title: 背中合わせ二丁使い
+  order: 27
+principles:
+- id: S-K6-DOUBLE-ANGLE-BRACE-REDUCES-ECCENTRICITY
+  order: 1
+  type: principle
+  principle: 山形鋼筋かいの両側対称配置
+  question:
+    prompt: 山形鋼・溝形鋼を背中合わせに2本使い、ガセットプレートの両側へ対称に取り付けた引張材について、偏心引張の影響として正しい結論はどちらか。
+    choices:
+      A: 片側へ1本取り付ける場合より小さくなる
+      B: 片側へ1本取り付ける場合より大きくなる
+    correct: A
+  conclusion: 鋼板の両側に同じ部材を対称に付けると、片側だけに付けるより偏心引張の影響が小さくなります。
+  reason: ガセットプレートの片側に一本だけ付けると、部材の中心と力が渡る面にずれが生じ、引張に曲げが加わります。両側に同じ部材を付けて等しく引けば、二つの力の合力は鋼板の中央に近づきます。
+  display_content:
+    lesson:
+      heading: 引く力の中心はどこを通る？
+      mistake: 二本に増えても、左右のずれが同じ向きに加算されるわけではありません。対称に置くことが効きます。ボルト孔による欠損は残ります。
+      takeaway: 板の中心に破線を引き、左右の引張力を一本にまとめます。力も配置も対称なら、合力は破線上です。
+      diagram: angle-symmetry
+      related: S-K6-BRACE-ECCENTRIC-JOINT-EFFECTS
+  conditions:
+  - 山形鋼又は溝形鋼を背中合わせに2本使用
+  - ガセットプレートの両側に対称接合した引張材
+  - 対称配置による偏心の低減と、孔欠損の控除を区別する
+  source:
+    pages:
+    - 170
+    - 201
+    question_codes:
+    - '29252'
+  prerequisites:
+  - S-K6-GUSSET-PLATE-MEMBER-CONNECTION
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete

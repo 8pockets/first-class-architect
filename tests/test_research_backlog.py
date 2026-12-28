@@ -34,13 +34,14 @@ def test_public_coverage_backlog_is_the_exact_unpublished_primary_code_gap(catal
     ]
 
     assert backlog["priority"] == 1
-    assert backlog["count"] == len(codes) == 0
-    assert backlog["status"] == "resolved"
+    assert backlog["count"] == len(codes) == 7
+    assert backlog["status"] == "archive_only"
     assert codes == expected
     assert len(codes) == len(set(codes))
 
 
-def test_resolved_topic_backlog_preserves_the_original_fire_and_special_load_scope(catalog) -> None:
+def test_resolved_topic_backlog_preserves_the_original_fire_and_special_load_scope(steel_r3) -> None:
+    catalog = steel_r3
     data = _backlog()
     backlog = data["initial_snapshot"]["topic_backlog"]
     assert isinstance(backlog, dict)
@@ -74,8 +75,9 @@ def test_resolved_topic_backlog_preserves_the_original_fire_and_special_load_sco
 
 
 def test_resolved_authoritative_backlog_uses_allowed_sources_and_preserves_original_keys(
-    catalog,
+    steel_r3,
 ) -> None:
+    catalog = steel_r3
     data = _backlog()
     policy = data["policy"]
     backlog = data["initial_snapshot"]["authoritative_source_backlog"]

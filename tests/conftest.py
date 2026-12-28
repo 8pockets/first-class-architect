@@ -17,6 +17,11 @@ def catalog_source() -> Catalog:
     return load_catalog()
 
 
+@pytest.fixture(scope="session")
+def steel_r3():
+    return load_catalog(Path("data/principles/steel/archive/k6-r3/manifest.yaml"))
+
+
 @pytest.fixture
 def catalog(catalog_source) -> Catalog:
     # Frozen dataclasses still contain mutable registries and assignments.

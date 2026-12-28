@@ -29,7 +29,7 @@ from principle_catalog.research_questions import (
 PUBLISHED = "S-K6-FRAME-H-SECTION-AXIS-ROLE"
 PRINCIPLE = "S-K6-H-SECTION-FLANGE-BENDING"
 IDENTIFICATION = "S-K6-COLUMN-BASE-TYPES-FIXITY-ORDER"
-RULE = "S-K6-COLUMN-BASE-NOTIFICATION-1456"
+RULE = "S-K6-EXPOSED-BASE-ANCHOR-EMBEDMENT-LENGTH"
 RESEARCH_KEYS = (PRINCIPLE, IDENTIFICATION, RULE)
 
 
@@ -47,7 +47,8 @@ def tiny_catalog(catalog_source):
     selected = {PUBLISHED, *RESEARCH_KEYS}
     fixture_types = {PRINCIPLE: "principle", IDENTIFICATION: "identification", RULE: "rule"}
     principles = tuple(
-        replace(item, editorial_status="source_gap", question=None, type=fixture_types[item.id])
+        replace(item, editorial_status="source_gap", question=None, type=fixture_types[item.id],
+                prerequisites=(IDENTIFICATION,) if item.id == RULE else ())
         if item.id in fixture_types else item
         for item in catalog.principles if item.id in selected
     )
