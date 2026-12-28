@@ -217,8 +217,9 @@ def test_every_audited_content_page_and_table_row_is_cataloged(catalog) -> None:
         code for item in catalog.principles for code in item.source.question_codes
     }
 
-    assert content_pages <= covered_pages
-    assert set(catalog.audit.primary_question_codes) <= question_codes
+    assert content_pages - covered_pages == set(catalog.audit.archive_pages) == {213}
+    assert set(catalog.audit.primary_question_codes) - question_codes == set(catalog.audit.archive_codes)
+    assert len(catalog.audit.archive_codes) == 7
 
 
 def test_catalog_has_unique_ordered_ids_and_valid_prerequisites(catalog) -> None:
@@ -601,7 +602,7 @@ def test_build_is_public_read_only_and_privacy_bounded(public_site, steel_html) 
     css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
 
     for label in ("答えの決め手", "間違えやすい点", "覚え方"):
-        assert html.count(f"<dt>{label}</dt>") == 311
+        assert html.count(f"<dt>{label}</dt>") == 150
     assert "Cookie・外部解析なし" in html
     assert "/Users/" not in html
     assert ".study" not in html

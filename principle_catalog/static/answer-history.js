@@ -142,6 +142,18 @@
   }
 
   // Group an already validated journal once for all cards in a list.
+  // Never rewrite journal entries or backup files. Only exact, reviewed
+  // source revisions can participate in a current question's statistics.
+  const transitions = JSON.parse(scope.document?.getElementById?.("steel-history")?.textContent || "{}");
+  function projectEvents(events, equivalents = transitions.equivalents) {
+    if (!equivalents) return events;
+    return events.map(event => {
+      const route = equivalents[event.itemId];
+      if (route?.fromRevision !== event.revision) return event;
+      return { ...event, itemId: route.itemId, revision: route.revision };
+    });
+  }
+
   function groupByItem(events) {
     const byItem = new Map();
     for (const event of events) {
@@ -269,7 +281,7 @@
       entry.revision === event.revision && entry.day === event.day;
     function view(itemId, revision) {
       const event = base("view", itemId, revision);
-      const existing = read().find(exposure(event));
+      const existing = projectEvents(read()).find(exposure(event));
       return existing ?? save(event);
     }
     function answer({ itemId, revision, attemptId, choice, correctChoice }) {
@@ -280,12 +292,12 @@
         if (existing.itemId !== itemId || existing.revision !== revision) throw new Error("回答試行IDが競合しています。");
         return existing;
       }
-      const independent = !events.some(exposure(event));
+      const independent = !projectEvents(events).some(exposure(event));
       return save({ ...event, attemptId, choice, correctChoice, correct: grade(choice, correctChoice), independent });
     }
     function rate({ itemId, revision, answerId, rating }) {
       const event = base("rating", itemId, revision);
-      const summary = summarize(read(), itemId, revision, event.day);
+      const summary = summarize(projectEvents(read()), itemId, revision, event.day);
       if (!summary.rateableAnswer || summary.rateableAnswer.id !== answerId) {
         throw new Error("手応えは自力で正解した当日、解き直す前まで変更できます。");
       }
@@ -323,6 +335,6 @@
   }
 
   scope.ArchitectAnswerHistory = Object.freeze({ PREFIX, MAX_IMPORT_BYTES, UNKNOWN_CHOICE, GOOD, createStore, validateEvent,
-    masteryNames, masteryLevel, masteryStats, groupByItem,
+    masteryNames, masteryLevel, masteryStats, groupByItem, projectEvents,
     parseBackup, mergeEvents, summarize, ratingIntervals, matchesFilter, localDay, compareEvents: order });
 })(globalThis);

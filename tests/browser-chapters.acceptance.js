@@ -74,7 +74,7 @@ async (page) => {
     const chapterOrder = await phone.locator("[data-chapter-link]").evaluateAll(links =>
       links.map(link => link.querySelector(".chapter-number").textContent + "-" + link.dataset.chapterLink));
     check(chapterOrder.join() === "04-loads,05-planning,06-steel,07-rc,10-timber", "Unexpected textbook order");
-    await expectText(chapter(phone, "steel"), "全311問");
+    await expectText(chapter(phone, "steel"), "全150問");
     await expectText(chapter(phone, "rc"), "全180問");
     await expectText(chapter(phone, "timber"), "全58問");
     await expectText(chapter(phone, "loads"), "全104問");
@@ -87,8 +87,8 @@ async (page) => {
     await synced(phone);
     check(await phone.locator("#steel-transfer").count() === 0, "Home still has transfer controls");
     await expectText(chapter(phone, "steel").locator("[data-chapter-started]"), "0");
-    await expectProgress(phone.locator("#overall-progress"), [0, 734], [0, 285]);
-    await expectProgress(chapter(phone, "steel"), [0, 311], [0, 110]);
+    await expectProgress(phone.locator("#overall-progress"), [0, 573], [0, 296]);
+    await expectProgress(chapter(phone, "steel"), [0, 150], [0, 121]);
     await expectProgress(chapter(phone, "rc"), [0, 180], [0, 69]);
     await expectProgress(chapter(phone, "timber"), [0, 58], [0, 27]);
     await expectProgress(chapter(phone, "loads"), [0, 104], [0, 50]);
@@ -96,7 +96,7 @@ async (page) => {
     check(await noOverflow(phone), "Signed-in progress overflowed at 320px");
     await chapter(phone, "steel").click();
     await synced(phone);
-    await expectProgress(phone.locator("#study-progress"), [0, 311], [0, 110]);
+    await expectProgress(phone.locator("#study-progress"), [0, 150], [0, 121]);
     check(await phone.locator("#study-tier").inputValue() === "3", "First steel visit did not use all tiers");
     check(await phone.locator("#study-tier").evaluate(el => el.getBoundingClientRect().height >= 44),
       "Study scope lost its tap area");
@@ -118,7 +118,7 @@ async (page) => {
     await synced(phone);
     await returnToChapters(phone);
     await expectText(chapter(phone, "steel").locator("[data-chapter-started]"), "1");
-    await expectProgress(phone.locator("#overall-progress"), [1, 734], [1, 285]);
+    await expectProgress(phone.locator("#overall-progress"), [1, 573], [1, 296]);
 
     await chapter(phone, "rc").click();
     await synced(phone);
@@ -177,7 +177,7 @@ async (page) => {
     await synced(phone);
     await returnToChapters(phone);
     await expectText(chapter(phone, "rc").locator("[data-chapter-started]"), "1");
-    await expectProgress(phone.locator("#overall-progress"), [11, 734], [11, 285]);
+    await expectProgress(phone.locator("#overall-progress"), [11, 573], [11, 296]);
     await expectText(chapter(phone, "rc").locator("[data-chapter-plan]"), "残り9問 / 全10問");
     async function checkDemos(id, cases) {
       await phone.goto(worker + "chapters/" + id + "/?view=list");
@@ -313,7 +313,7 @@ async (page) => {
     await expectProgress(desktop.locator("#study-progress"), [2, 180], [1, 69]);
     await desktop.getByRole("link", { name: "ホームに戻る", exact: true }).click();
     await expectProgress(chapter(desktop, "rc"), [2, 180], [1, 69]);
-    await expectProgress(desktop.locator("#overall-progress"), [2, 734], [1, 285]);
+    await expectProgress(desktop.locator("#overall-progress"), [2, 573], [1, 296]);
     await expectText(chapter(desktop, "steel").locator("[data-chapter-started]"), "0");
     // Device-only favorites work under a subdirectory, including pre-timestamp entries.
     await desktop.goto(pages + "chapters/rc/");

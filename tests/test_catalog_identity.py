@@ -595,10 +595,15 @@ def test_every_active_card_has_one_unique_public_code(catalog) -> None:
     assert set(catalog.identities.active) == {item.id for item in catalog.principles}
 
 
-def test_retired_migrations_preserve_their_original_section(catalog) -> None:
+def test_retired_migrations_preserve_their_original_section(catalog, steel_r3) -> None:
+    new_retirements = set(catalog.migration.retired) - set(steel_r3.migration.retired)
+    assert len(new_retirements) == 175
+    assert {item.id: item.section_id for item in steel_r3.principles if item.id in new_retirements} == {
+        key: catalog.migration.retired[key].legacy_section for key in new_retirements
+    }
     assert {
         key: record.legacy_section
-        for key, record in catalog.migration.retired.items()
+        for key, record in catalog.migration.retired.items() if key not in new_retirements
     } == {
         "S-K6-BOX-COLUMN-H-BEAM-RIGID-JOINT-WELD-TYPES": "K6-12",
         "S-K6-BRACE-FRAME-HYSTERESIS-BY-SLENDERNESS": "K6-38",

@@ -310,6 +310,9 @@ def test_every_central_identity_route_lands_on_a_card_or_explicit_notice(
         escaped_identifier = escape(identifier)
         assert escaped_identifier in unique_ids
 
+        if not resolution.principles:
+            assert f'href="k6-r3/#{escaped_identifier}"' in html
+            continue
         if resolution.is_split:
             opening = (
                 f'<section class="migration-notice legacy-route" '
@@ -709,10 +712,12 @@ def test_every_prior_section_fragment_lists_its_exact_taxonomy_destinations(
         if record.operation == "merge" and record.legacy_section == "K6-06"
         for target in record.targets
     }
-    assert len(k6_00_merge_targets) == 2
-    assert len(k6_06_merge_targets) == 2
-    assert k6_00_merge_targets <= routes["K6-00"]
-    assert k6_06_merge_targets <= routes["K6-06"]
+    assert len(k6_00_merge_targets) == 17
+    assert len(k6_06_merge_targets) == 5
+    for section, keys in (("K6-00", k6_00_merge_targets), ("K6-06", k6_06_merge_targets)):
+        # A previous merge target may itself have been retired since publication.
+        for key in keys:
+            assert set(resolve_principle(catalog, key).keys) <= routes[section]
 
     html = steel_html
     for section_id, targets in routes.items():

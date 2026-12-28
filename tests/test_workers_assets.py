@@ -55,17 +55,17 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, cat
                 assert 'data-icon="home"' in content
                 assert f'<a class="chapter-menu-link" href="{home}"><svg' in content
                 assert '</svg>ホームに戻る</a>' in content
-    assert html.count("追加資料：") == 6
+    assert html.count("追加資料：") == 5
     assert "data-practice-choice" not in html
     assert (worker / "404.html").read_text() == top
-    assert 'href="/#structure.steel.fire-strength-fireproofing"' in (worker / "research/index.html").read_text()
+    assert 'href="/#structure.steel.exam-steel-heat-yield"' in (worker / "research/index.html").read_text()
 
     subjects = {subject_for(key) for key in chapters}
     subject_pages = {home_path(key) + name + "index.html" for key in subjects for name in ("", "favorites/", "mastery/")}
     pattern = r'data-study-id="([^"]+)"\s+data-question-revision="([^"]+)"'
     assert {file.relative_to(worker).as_posix() for file in worker.rglob("*") if file.is_file()} == {
         *subject_pages, "index.html", "404.html", "research/index.html", ".assetsignore",
-        *chapter_pages,
+        *chapter_pages, "chapters/steel/k6-r3/index.html",
         "favorites/index.html", "mastery/index.html", "assets/favorites.js", "assets/favorite-page.js",
         "assets/chapter-legacy.js", "assets/chapter-home.js", "assets/review-items.json",
         ".principle-catalog-output", "assets/answer-history.js", "assets/catalog.js",

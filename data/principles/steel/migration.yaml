@@ -119,3 +119,1012 @@ retired:
     - S-K6-WRAPPED-BASE-MOMENT-DISTRIBUTION
     - S-K6-WRAPPED-BASE-SHEAR-Q2-GREATER-THAN-Q1
     progress_policy: reset_targets_to_unstarted
+  S-K6-H-SECTION-WEB-SHEAR:
+    operation: merge
+    legacy_section: K6-01
+    targets:
+    - S-K6-BEAM-FLANGE-WEB-FORCE-SHARING
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-DUCTILITY-PREVENTS-BRITTLE-FRACTURE:
+    operation: merge
+    legacy_section: K6-01
+    targets:
+    - S-K6-EXAM-CHARPY-ENERGY
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-STRUCTURE-DEFINITION:
+    operation: merge
+    legacy_section: K6-06
+    targets:
+    - S-K6-FRICTION-JOINT-PRE-SLIP-FORCE-TRANSFER
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-YOUNGS-MODULUS-STRENGTH-INDEPENDENT:
+    operation: merge
+    legacy_section: K6-02
+    targets:
+    - S-K6-ELASTIC-DEFLECTION-NOT-REDUCED-BY-HIGHER-STEEL-GRADE
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-YOUNGS-MODULUS-VS-CONCRETE:
+    operation: merge
+    legacy_section: K6-02
+    targets:
+    - S-K6-ELASTIC-DEFLECTION-NOT-REDUCED-BY-HIGHER-STEEL-GRADE
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-PHOSPHORUS-TOUGHNESS:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-SULFUR-TOUGHNESS
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-CONCRETE-EXPANSION:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-ALUMINUM-EXPANSION
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-SN490-F40:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-SN-THICKNESS-F
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-LONG-TERM-BEARING-ALLOWABLE-STRESS:
+    operation: merge
+    legacy_section: K6-07
+    targets:
+    - S-K6-STEEL-ALLOWABLE-STRESS-DURATION
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-MATERIAL-STRENGTH-JIS-FACTOR:
+    operation: merge
+    legacy_section: K6-02
+    targets:
+    - S-K6-STEEL-F-VALUE-DEFINITION
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-SUS-F:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-SUS-OFFSET
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-CORROSION-PROTECTION:
+    operation: archive
+    legacy_section: K6-06
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-SN-CHARPY-GRADE:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-SN-A-USE
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-SN-TOLERANCE:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-SN-YIELD-RANGE
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-BCR-BCP-PROCESS:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-COLD-FORMING
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-BCR-YIELD-RATIO:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-BCR295-SYMBOL
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-BCP325-STRENGTH:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-BCR295-SYMBOL
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-EAF-CARBON:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-BEAM-TYPES-ROLLED-BUILT-UP:
+    operation: merge
+    legacy_section: K6-21
+    targets:
+    - S-K6-H-SECTION-STRONG-WEAK-AXIS-RIGIDITY
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-BEAM-COMMON-SECTIONS:
+    operation: merge
+    legacy_section: K6-17
+    targets:
+    - S-K6-H-SECTION-STRONG-WEAK-AXIS-RIGIDITY
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-BEAM-DEPTH-SPAN-RANGE:
+    operation: merge
+    legacy_section: K6-17
+    targets:
+    - S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-BEAM-DESIGN-ACTIONS:
+    operation: merge
+    legacy_section: K6-17
+    targets:
+    - S-K6-BEAM-FLANGE-WEB-FORCE-SHARING
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-BEAM-DEFLECTION-CHECK:
+    operation: merge
+    legacy_section: K6-17
+    targets:
+    - S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-BEAM-DEFLECTION-LIMITS:
+    operation: merge
+    legacy_section: K6-17
+    targets:
+    - S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION
+    progress_policy: preserve_active_target_only
+  S-K6-HIGH-STRENGTH-STEEL-BEAM-DEFLECTION-CHECK:
+    operation: merge
+    legacy_section: K6-00
+    targets:
+    - S-K6-HIGHER-STRENGTH-STEEL-REDUCES-DEPTH-ONLY-STRENGTH-GOVERNS
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-BUCKLING-MODE-IDENTIFICATION:
+    operation: merge
+    legacy_section: K6-06
+    targets:
+    - S-K6-19-LATERAL-BUCKLING
+    progress_policy: preserve_active_target_only
+  S-K6-18-SLENDERNESS:
+    operation: merge
+    legacy_section: K6-18
+    targets:
+    - S-K6-RADIUS-COMPRESSION
+    progress_policy: preserve_active_target_only
+  S-K6-EFFECTIVE-SLENDERNESS-MAXIMUMS:
+    operation: merge
+    legacy_section: K6-18
+    targets:
+    - S-K6-H-SECTION-COLUMN-WEAK-AXIS-GOVERNS-BUCKLING
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-COMPRESSION-CAPACITY-BUCKLING:
+    operation: merge
+    legacy_section: K6-03
+    targets:
+    - S-K6-18-ELASTIC-STRENGTH
+    progress_policy: preserve_active_target_only
+  S-K6-BUILT-UP-COLUMN-NON-SOLID-AXIS-SLENDERNESS-INCREASE:
+    operation: merge
+    legacy_section: K6-00
+    targets:
+    - S-K6-H-SECTION-COLUMN-WEAK-AXIS-GOVERNS-BUCKLING
+    progress_policy: preserve_active_target_only
+  S-K6-BEAM-LATERAL-BUCKLING-COUNTERMEASURES:
+    operation: merge
+    legacy_section: K6-03
+    targets:
+    - S-K6-H-SECTION-STRONG-AXIS-LATERAL-RESTRAINT
+    progress_policy: preserve_active_target_only
+  S-K6-H-SECTION-AXIS-LATERAL-BUCKLING:
+    operation: merge
+    legacy_section: K6-03
+    targets:
+    - S-K6-19-LATERAL-BUCKLING
+    progress_policy: preserve_active_target_only
+  S-K6-LATERAL-BRACING-ENABLES-FULL-PLASTIC-MOMENT:
+    operation: merge
+    legacy_section: K6-00
+    targets:
+    - S-K6-FIRST-STAGE-BENDING-CHECK-NOT-PLASTIC-BRACING-CHECK
+    progress_policy: preserve_active_target_only
+  S-K6-HIGHER-STRENGTH-REQUIRES-MORE-UNIFORM-BRACING:
+    operation: merge
+    legacy_section: K6-19
+    targets:
+    - S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS
+    progress_policy: carry_equivalent
+  S-K6-20-LOCAL-BUCKLING:
+    operation: merge
+    legacy_section: K6-20
+    targets:
+    - S-K6-STEEL-THIN-SECTION-BUCKLING
+    progress_policy: carry_equivalent
+  S-K6-STIFFENER-ROLE-BY-POSITION-AND-STRESS:
+    operation: archive
+    legacy_section: K6-22
+    targets: []
+    progress_policy: archive_only
+  S-K6-STEEL-DIAMETER-THICKNESS-RATIO-SMALLER-PREFERRED:
+    operation: merge
+    legacy_section: K6-02
+    targets:
+    - S-K6-STEEL-THIN-SECTION-BUCKLING
+    progress_policy: preserve_active_target_only
+  S-K6-WIDTH-THICKNESS-LIMIT-MEANING:
+    operation: merge
+    legacy_section: K6-20
+    targets:
+    - S-K6-WIDTH-THICKNESS-LIMIT-DECREASES-WITH-STRENGTH
+    progress_policy: preserve_active_target_only
+  S-K6-FA-H-BEAM-FLANGE-WEB-WIDTH-THICKNESS-LIMITS:
+    operation: merge
+    legacy_section: K6-20
+    targets:
+    - S-K6-PLATE-SUPPORT
+    progress_policy: preserve_active_target_only
+  S-K6-ORDINARY-BOLT-HOLE-CLEARANCE:
+    operation: merge
+    legacy_section: K6-08
+    targets:
+    - S-K6-M22-HOLE
+    progress_policy: preserve_active_target_only
+  S-K6-ORDINARY-BOLT-HOLE-DIAMETER-AIJ:
+    operation: archive
+    legacy_section: K6-08
+    targets: []
+    progress_policy: archive_only
+  S-K6-STEEL-CONNECTION-TYPE-IDENTIFICATION:
+    operation: archive
+    legacy_section: K6-01
+    targets: []
+    progress_policy: archive_only
+  S-K6-ORDINARY-BOLT-CLEARANCE-LOOSENING:
+    operation: merge
+    legacy_section: K6-08
+    targets:
+    - S-K6-ORDINARY-BOLT-SHEAR-TRANSFER
+    progress_policy: preserve_active_target_only
+  S-K6-ORDINARY-BOLTS-PROHIBITED-FOR-REPEATED-LOAD:
+    operation: merge
+    legacy_section: K6-00
+    targets:
+    - S-K6-ORDINARY-BOLT-SHEAR-TRANSFER
+    progress_policy: preserve_active_target_only
+  S-K6-ORDINARY-BOLT-THREAD-PROJECTION:
+    operation: archive
+    legacy_section: K6-08
+    targets: []
+    progress_policy: archive_only
+  S-K6-ORDINARY-BOLT-WASHER-UNDER-NUT:
+    operation: archive
+    legacy_section: K6-08
+    targets: []
+    progress_policy: archive_only
+  S-K6-FRICTION-SURFACE-PREPARATION:
+    operation: merge
+    legacy_section: K6-04
+    targets:
+    - S-K6-GAP-FILLER
+    progress_policy: preserve_active_target_only
+  S-K6-HIGH-STRENGTH-BOLT-SLIP-RIGIDITY:
+    operation: merge
+    legacy_section: K6-08
+    targets:
+    - S-K6-FRICTION-JOINT-PRE-SLIP-FORCE-TRANSFER
+    progress_policy: preserve_active_target_only
+  S-K6-HIGH-STRENGTH-BOLT-CONNECTION-TYPES:
+    operation: merge
+    legacy_section: K6-01
+    targets:
+    - S-K6-FRICTION-JOINT-SHEAR-TENSION-INTERACTION
+    progress_policy: preserve_active_target_only
+  S-K6-HIGH-STRENGTH-BOLT-CONSTRUCTION-ADVANTAGE:
+    operation: archive
+    legacy_section: K6-09
+    targets: []
+    progress_policy: archive_only
+  S-K6-HIGH-STRENGTH-BOLT-STRESS-DISTRIBUTION:
+    operation: merge
+    legacy_section: K6-09
+    targets:
+    - S-K6-FRICTION-JOINT-POST-SLIP-RUPTURE-MODEL
+    progress_policy: preserve_active_target_only
+  S-K6-HIGH-STRENGTH-BOLT-TENSILE-STRENGTH-RATIO:
+    operation: archive
+    legacy_section: K6-09
+    targets: []
+    progress_policy: archive_only
+  S-K6-HIGH-STRENGTH-BOLT-ALLOWABLE-SHEAR-TABLE:
+    operation: merge
+    legacy_section: K6-11
+    targets:
+    - S-K6-SLIP-PLANES
+    progress_policy: preserve_active_target_only
+  S-K6-HIGH-STRENGTH-BOLT-HOLE-CLEARANCE:
+    operation: merge
+    legacy_section: K6-11
+    targets:
+    - S-K6-M22-HOLE
+    progress_policy: preserve_active_target_only
+  S-K6-HIGH-STRENGTH-BOLT-MINIMUM-PITCH:
+    operation: merge
+    legacy_section: K6-11
+    targets:
+    - S-K6-EDGE-PROCESS
+    progress_policy: preserve_active_target_only
+  S-K6-BOLT-EDGE-DISTANCE-TERM-IDENTIFICATION:
+    operation: merge
+    legacy_section: K6-11
+    targets:
+    - S-K6-EDGE-PROCESS
+    progress_policy: preserve_active_target_only
+  S-K6-BOLT-MINIMUM-EDGE-DISTANCE:
+    operation: merge
+    legacy_section: K6-11
+    targets:
+    - S-K6-EDGE-PROCESS
+    progress_policy: preserve_active_target_only
+  S-K6-BOLT-MAXIMUM-EDGE-DISTANCE:
+    operation: archive
+    legacy_section: K6-11
+    targets: []
+    progress_policy: archive_only
+  S-K6-FRICTION-JOINT-GAP-FILLER-RULE:
+    operation: merge
+    legacy_section: K6-00
+    targets:
+    - S-K6-GAP-FILLER
+    progress_policy: preserve_active_target_only
+  S-K6-HIGH-STRENGTH-BOLT-PRODUCT-TYPES:
+    operation: archive
+    legacy_section: K6-10
+    targets: []
+    progress_policy: archive_only
+  S-K6-F10T-TENSILE-STRENGTH-MEANING:
+    operation: merge
+    legacy_section: K6-11
+    targets:
+    - S-K6-SLIP-PLANES
+    progress_policy: preserve_active_target_only
+  S-K6-TORSHEAR-BOLT-PINTAIL-SECONDARY-TIGHTENING:
+    operation: archive
+    legacy_section: K6-10
+    targets: []
+    progress_policy: archive_only
+  S-K6-ALUMINUM-FRICTION-JOINT-GALVANIZED-BOLTS:
+    operation: archive
+    legacy_section: K6-00
+    targets: []
+    progress_policy: archive_only
+  S-K6-TORSHEAR-BOLT-ROTATION-MARKING-INSPECTION:
+    operation: archive
+    legacy_section: K6-10
+    targets: []
+    progress_policy: archive_only
+  S-K6-F14T-CLAMPING-FORCE-REDUCES-BOLT-COUNT:
+    operation: merge
+    legacy_section: K6-00
+    targets:
+    - S-K6-SLIP-PLANES
+    progress_policy: preserve_active_target_only
+  S-K6-FATIGUE-CHECK-CYCLE-THRESHOLD:
+    operation: merge
+    legacy_section: K6-10
+    targets:
+    - S-K6-EXAM-FATIGUE-STEEL-GRADE
+    progress_policy: preserve_active_target_only
+  S-K6-WELD-METAL-COMPOSITION:
+    operation: merge
+    legacy_section: K6-37
+    targets:
+    - S-K6-SHORT-BEAD
+    progress_policy: preserve_active_target_only
+  S-K6-HEAT-AFFECTED-ZONE-IDENTIFICATION:
+    operation: merge
+    legacy_section: K6-37
+    targets:
+    - S-K6-SHORT-BEAD
+    progress_policy: preserve_active_target_only
+  S-K6-WELD-BEAD-DEFINITION:
+    operation: merge
+    legacy_section: K6-12
+    targets:
+    - S-K6-MULTIPASS-HEAT-INPUT-INTERPASS-UPPER-CONTROL
+    progress_policy: preserve_active_target_only
+  S-K6-WELD-CONTINUOUS-STRESS-FLOW:
+    operation: merge
+    legacy_section: K6-12
+    targets:
+    - S-K6-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE
+    progress_policy: preserve_active_target_only
+  S-K6-WELD-NO-SECTION-LOSS-HIGH-RIGIDITY:
+    operation: merge
+    legacy_section: K6-04
+    targets:
+    - S-K6-BRACE-BOLT-COUNT-INCREASES-EFFECTIVE-AREA
+    progress_policy: preserve_active_target_only
+  S-K6-WELD-FORM-FLEXIBILITY:
+    operation: merge
+    legacy_section: K6-12
+    targets:
+    - S-K6-PARTIAL-PENETRATION-WELD-APPLICABILITY
+    progress_policy: preserve_active_target_only
+  S-K6-WELD-TYPE-IDENTIFICATION:
+    operation: merge
+    legacy_section: K6-04
+    targets:
+    - S-K6-PARTIAL-PENETRATION-WELD-APPLICABILITY
+    progress_policy: preserve_active_target_only
+  S-K6-WELD-NO-CONSTRUCTION-NOISE:
+    operation: archive
+    legacy_section: K6-12
+    targets: []
+    progress_policy: archive_only
+  S-K6-WELD-ALLOWABLE-STRESS-FULL-PENETRATION:
+    operation: merge
+    legacy_section: K6-02
+    targets:
+    - S-K6-BUTT-ALLOWABLE
+    progress_policy: preserve_active_target_only
+  S-K6-WELD-ALLOWABLE-STRESS-NONFULL-PENETRATION:
+    operation: merge
+    legacy_section: K6-02
+    targets:
+    - S-K6-WELD-THROAT-ALLOWABLE-SHEAR-INDEPENDENT-OF-JOINT-FORM
+    progress_policy: carry_equivalent
+  S-K6-END-TABS-SECURE-SOUND-WELD-ENDS:
+    operation: merge
+    legacy_section: K6-13
+    targets:
+    - S-K6-FULL-PENETRATION-WELD-EFFECTIVE-THROAT
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-END-TAB-RETENTION-CONDITIONS:
+    operation: archive
+    legacy_section: K6-13
+    targets: []
+    progress_policy: archive_only
+  S-K6-FULL-PENETRATION-WELD-DEFINITION-REPEATED-STRESS:
+    operation: merge
+    legacy_section: K6-13
+    targets:
+    - S-K6-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE
+    progress_policy: preserve_active_target_only
+  S-K6-FULL-PENETRATION-WELD-ANATOMY:
+    operation: archive
+    legacy_section: K6-13
+    targets: []
+    progress_policy: archive_only
+  S-K6-FULL-PENETRATION-WELD-EFFECTIVE-LENGTH:
+    operation: merge
+    legacy_section: K6-13
+    targets:
+    - S-K6-FILLET-WELD-EFFECTIVE-AREA
+    progress_policy: preserve_active_target_only
+  S-K6-WELD-BACK-GOUGING-PURPOSE:
+    operation: archive
+    legacy_section: K6-13
+    targets: []
+    progress_policy: archive_only
+  S-K6-WELD-BACKING-BAR-ROOT-GAP:
+    operation: archive
+    legacy_section: K6-13
+    targets: []
+    progress_policy: archive_only
+  S-K6-STEEL-END-TAB-TACK-WELD-TO-BACKING:
+    operation: merge
+    legacy_section: K6-00
+    targets:
+    - S-K6-FULL-PENETRATION-WELD-EFFECTIVE-THROAT
+    progress_policy: preserve_active_target_only
+  S-K6-FILLET-WELD-EFFECTIVE-LENGTH:
+    operation: merge
+    legacy_section: K6-14
+    targets:
+    - S-K6-FILLET-WELD-EFFECTIVE-AREA
+    progress_policy: preserve_active_target_only
+  S-K6-BUILT-UP-H-SECTION-FLANGE-WEB-FILLET:
+    operation: merge
+    legacy_section: K6-12
+    targets:
+    - S-K6-BOX-COLUMN-H-BEAM-WELD-TYPES
+    progress_policy: preserve_active_target_only
+  S-K6-FILLET-WELD-DEFINITION-REPEATED-STRESS:
+    operation: merge
+    legacy_section: K6-14
+    targets:
+    - S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT
+    progress_policy: preserve_active_target_only
+  S-K6-FILLET-WELD-ANATOMY:
+    operation: merge
+    legacy_section: K6-14
+    targets:
+    - S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT
+    progress_policy: preserve_active_target_only
+  S-K6-PARTIAL-PENETRATION-EFFECTIVE-THROAT-DEDUCTION:
+    operation: archive
+    legacy_section: K6-00
+    targets: []
+    progress_policy: archive_only
+  S-K6-WELD-DEFECT-BLOWHOLE:
+    operation: archive
+    legacy_section: K6-15
+    targets: []
+    progress_policy: archive_only
+  S-K6-WELD-BASIC-SYMBOL-SHAPES:
+    operation: archive
+    legacy_section: K6-37
+    targets: []
+    progress_policy: archive_only
+  S-K6-WELD-DEFECT-PIT:
+    operation: archive
+    legacy_section: K6-15
+    targets: []
+    progress_policy: archive_only
+  S-K6-WELD-DEFECT-SLAG-INCLUSION:
+    operation: archive
+    legacy_section: K6-15
+    targets: []
+    progress_policy: archive_only
+  S-K6-WELD-CONSTRUCTION-DEFECT-RISK:
+    operation: archive
+    legacy_section: K6-12
+    targets: []
+    progress_policy: archive_only
+  S-K6-WELD-DEFECT-OVERLAP:
+    operation: archive
+    legacy_section: K6-15
+    targets: []
+    progress_policy: archive_only
+  S-K6-WELD-DEFECT-UNDERCUT:
+    operation: archive
+    legacy_section: K6-15
+    targets: []
+    progress_policy: archive_only
+  S-K6-WELD-SCALLOP-DEFINITION:
+    operation: merge
+    legacy_section: K6-15
+    targets:
+    - S-K6-NO-SCALLOP-IMPROVES-BEAM-END-DUCTILITY
+    progress_policy: preserve_active_target_only
+  S-K6-WELD-SYMBOL-ARROW-SIDE-POSITION:
+    operation: archive
+    legacy_section: K6-15
+    targets: []
+    progress_policy: archive_only
+  S-K6-WELD-INSPECTION-DIFFICULTY:
+    operation: archive
+    legacy_section: K6-12
+    targets: []
+    progress_policy: archive_only
+  S-K6-WELD-NDT-INTERNAL-VS-SURFACE-DEFECTS:
+    operation: archive
+    legacy_section: K6-00
+    targets: []
+    progress_policy: archive_only
+  S-K6-PREHEAT-PREVENTS-LOW-TEMPERATURE-CRACKING:
+    operation: merge
+    legacy_section: K6-36
+    targets:
+    - S-K6-MULTIPASS-HEAT-INPUT-INTERPASS-UPPER-CONTROL
+    progress_policy: preserve_active_target_only
+  S-K6-TACK-WELD-MINIMUM-BEAD:
+    operation: merge
+    legacy_section: K6-12
+    targets:
+    - S-K6-SHORT-BEAD
+    progress_policy: preserve_active_target_only
+  S-K6-WELD-PASS-AND-MULTIPASS-IDENTIFICATION:
+    operation: merge
+    legacy_section: K6-36
+    targets:
+    - S-K6-MULTIPASS-HEAT-INPUT-INTERPASS-UPPER-CONTROL
+    progress_policy: preserve_active_target_only
+  S-K6-WELD-HEAT-DISTORTION:
+    operation: merge
+    legacy_section: K6-12
+    targets:
+    - S-K6-MINIMIZE-WELD-DISTORTION-AND-RESIDUAL-STRESS
+    progress_policy: preserve_active_target_only
+  S-K6-MIXED-BUTT-FILLET-WELD-LOAD-SHARING:
+    operation: merge
+    legacy_section: K6-16
+    targets:
+    - S-K6-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER
+    progress_policy: preserve_active_target_only
+  S-K6-MIXED-WELD-ORDINARY-BOLT-LOAD-SHARING:
+    operation: merge
+    legacy_section: K6-16
+    targets:
+    - S-K6-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER
+    progress_policy: preserve_active_target_only
+  S-K6-EXISTING-RIVET-JOINT-WELDED-EXTENSION-LOAD-SHARING:
+    operation: archive
+    legacy_section: K6-00
+    targets: []
+    progress_policy: archive_only
+  S-K6-BRACE-BALANCED-DIRECTIONAL-LAYOUT:
+    operation: merge
+    legacy_section: K6-24
+    targets:
+    - S-K6-EXAM-ROUTE2-STIFFNESS
+    progress_policy: preserve_active_target_only
+  S-K6-BRACE-SECTION-USE-IDENTIFICATION:
+    operation: merge
+    legacy_section: K6-24
+    targets:
+    - S-K6-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING
+    progress_policy: preserve_active_target_only
+  S-K6-VERTICAL-HORIZONTAL-BRACE-ROLES:
+    operation: merge
+    legacy_section: K6-24
+    targets:
+    - S-K6-BRACE-HORIZONTAL-LOAD-AXIAL-FORCE
+    progress_policy: preserve_active_target_only
+  S-K6-BRACE-CAPACITY-DESIGN-JOINT-OVERSTRENGTH:
+    operation: merge
+    legacy_section: K6-24
+    targets:
+    - S-K6-BRACE-SEQUENCE
+    progress_policy: preserve_active_target_only
+  S-K6-GUSSET-PLATE-MEMBER-CONNECTION:
+    operation: merge
+    legacy_section: K6-04
+    targets:
+    - S-K6-BRACE-SIDE-FILLET-WELD-FORCE-TRANSFER
+    progress_policy: preserve_active_target_only
+  S-K6-NONSEISMIC-TRUSS-JOINT-MINIMUM-STRENGTH:
+    operation: merge
+    legacy_section: K6-00
+    targets:
+    - S-K6-COLUMN-SPLICE-MINIMUM-DESIGN-STRENGTH
+    progress_policy: preserve_active_target_only
+  S-K6-ANGLE-CHANNEL-BRACE-EFFECTIVE-AREA:
+    operation: merge
+    legacy_section: K6-25
+    targets:
+    - S-K6-BRACE-BOLT-COUNT-INCREASES-EFFECTIVE-AREA
+    progress_policy: preserve_active_target_only
+  S-K6-BRACE-ECCENTRIC-JOINT-EFFECTS:
+    operation: merge
+    legacy_section: K6-25
+    targets:
+    - S-K6-DOUBLE-ANGLE-BRACE-REDUCES-ECCENTRICITY
+    progress_policy: preserve_active_target_only
+  S-K6-BRACE-SLENDERNESS-AND-DEFORMATION-CAPACITY:
+    operation: merge
+    legacy_section: K6-00
+    targets:
+    - S-K6-BRACE-DUCTILITY
+    progress_policy: preserve_active_target_only
+  S-K6-BRACE-SHARE-SEISMIC-STRESS-AMPLIFICATION:
+    operation: merge
+    legacy_section: K6-38
+    targets:
+    - S-K6-SHARE-AMPLIFY
+    progress_policy: preserve_active_target_only
+  S-K6-ECCENTRIC-K-BRACE-ENERGY-DISSIPATION:
+    operation: merge
+    legacy_section: K6-00
+    targets:
+    - S-K6-HYSTERESIS-LOOP-AREA-ENERGY-ABSORPTION
+    progress_policy: preserve_active_target_only
+  S-K6-MOMENT-FRAME-HYSTERESIS:
+    operation: merge
+    legacy_section: K6-38
+    targets:
+    - S-K6-BRACE-HYSTERESIS-BY-SLENDERNESS
+    progress_policy: preserve_active_target_only
+  S-K6-BEAM-END-MOMENT-STRENGTH-FLANGE-PLUS-WEB:
+    operation: merge
+    legacy_section: K6-00
+    targets:
+    - S-K6-BEAM-END-STRENGTH-SECTION-LOSS-AND-TUBE-DEFORMATION
+    progress_policy: preserve_active_target_only
+  S-K6-HORIZONTAL-HAUNCH-REDUCES-BEAM-END-STRESS:
+    operation: merge
+    legacy_section: K6-00
+    targets:
+    - S-K6-NO-SCALLOP-IMPROVES-BEAM-END-DUCTILITY
+    progress_policy: preserve_active_target_only
+  S-K6-SN490-BEAM-COLUMN-JOINT-OVERSTRENGTH:
+    operation: merge
+    legacy_section: K6-00
+    targets:
+    - S-K6-BRACE-SEQUENCE
+    progress_policy: preserve_active_target_only
+  S-K6-INTERNAL-DIAPHRAGM-CONSTRUCTION:
+    operation: merge
+    legacy_section: K6-34
+    targets:
+    - S-K6-SQUARE-TUBE-COLUMN-DIAPHRAGM-TYPES
+    progress_policy: preserve_active_target_only
+  S-K6-THROUGH-DIAPHRAGM-CONSTRUCTION-AND-WELD:
+    operation: merge
+    legacy_section: K6-34
+    targets:
+    - S-K6-SQUARE-TUBE-COLUMN-DIAPHRAGM-TYPES
+    progress_policy: preserve_active_target_only
+  S-K6-BEAM-SPLICE-METHODS-FIELD-SHOP:
+    operation: merge
+    legacy_section: K6-21
+    targets:
+    - S-K6-COLUMN-SPLICE-NEAR-MIDSTORY
+    progress_policy: preserve_active_target_only
+  S-K6-FILLER-PLATE-EQUALIZES-THICKNESS:
+    operation: merge
+    legacy_section: K6-22
+    targets:
+    - S-K6-GAP-FILLER
+    progress_policy: preserve_active_target_only
+  S-K6-SPLICE-FRICTION-JOINT-SELECTION:
+    operation: archive
+    legacy_section: K6-32
+    targets: []
+    progress_policy: archive_only
+  S-K6-JOINT-SPLICE-LOCATION-FABRICATION:
+    operation: merge
+    legacy_section: K6-31
+    targets:
+    - S-K6-COLUMN-SPLICE-NEAR-MIDSTORY
+    progress_policy: preserve_active_target_only
+  S-K6-SPLICE-PLATE-TRANSFERS-FORCE:
+    operation: merge
+    legacy_section: K6-22
+    targets:
+    - S-K6-GAP-FILLER
+    progress_policy: preserve_active_target_only
+  S-K6-BOX-COLUMN-FIELD-BUTT-WELD-WITH-BACKING:
+    operation: merge
+    legacy_section: K6-00
+    targets:
+    - S-K6-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS
+    progress_policy: preserve_active_target_only
+  S-K6-COLUMN-BASE-NOTIFICATION-1456:
+    operation: merge
+    legacy_section: K6-29
+    targets:
+    - S-K6-EXPOSED-BASE-ANCHOR-EMBEDMENT-LENGTH
+    progress_policy: preserve_active_target_only
+  S-K6-EXPOSED-BASE-MODEL-BY-DESIGN-TARGET:
+    operation: merge
+    legacy_section: K6-05
+    targets:
+    - S-K6-BASE-TOP-MOMENT
+    progress_policy: preserve_active_target_only
+  S-K6-EXPOSED-BASE-ANCHOR-AREA-RATIO:
+    operation: merge
+    legacy_section: K6-05
+    targets:
+    - S-K6-EXPOSED-BASE-ANCHOR-EMBEDMENT-LENGTH
+    progress_policy: preserve_active_target_only
+  S-K6-EXPOSED-BASE-ANCHOR-HOLE-CLEARANCE:
+    operation: merge
+    legacy_section: K6-05
+    targets:
+    - S-K6-EXPOSED-BASE-ANCHOR-EMBEDMENT-LENGTH
+    progress_policy: preserve_active_target_only
+  S-K6-EXPOSED-BASE-PLATE-MINIMUM-THICKNESS:
+    operation: merge
+    legacy_section: K6-05
+    targets:
+    - S-K6-EXPOSED-BASE-ANCHOR-EMBEDMENT-LENGTH
+    progress_policy: preserve_active_target_only
+  S-K6-EXPOSED-BASE-ANCHOR-LOCKING:
+    operation: archive
+    legacy_section: K6-05
+    targets: []
+    progress_policy: archive_only
+  S-K6-ANCHOR-BOLT-RESISTANCE-TYPES:
+    operation: archive
+    legacy_section: K6-00
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXPOSED-BASE-CAPACITY-DESIGN-DS-PENALTY:
+    operation: merge
+    legacy_section: K6-00
+    targets:
+    - S-K6-DUCTILE-ANCHOR-BOLT-TYPES-AND-YIELD-SEQUENCE
+    progress_policy: preserve_active_target_only
+  S-K6-ENCASED-BASE-BOTTOM-PIN-MOMENT-TRANSFER:
+    operation: merge
+    legacy_section: K6-29
+    targets:
+    - S-K6-WRAPPED-BASE-MOMENT-DISTRIBUTION
+    progress_policy: preserve_active_target_only
+  S-K6-EMBEDDED-BASE-MINIMUM-DEPTH:
+    operation: merge
+    legacy_section: K6-05
+    targets:
+    - S-K6-EMBEDDED-MODEL
+    progress_policy: preserve_active_target_only
+  S-K6-EMBEDDED-BASE-EFFECTIVE-FIXED-POINT:
+    operation: merge
+    legacy_section: K6-05
+    targets:
+    - S-K6-EMBEDDED-MODEL
+    progress_policy: preserve_active_target_only
+  S-K6-STEEL-FIRE-STRENGTH-FIREPROOFING:
+    operation: merge
+    legacy_section: K6-06
+    targets:
+    - S-K6-EXAM-STEEL-HEAT-YIELD
+    progress_policy: preserve_active_target_only
+  S-K6-FIREPROOFING-REQUIRED-ABOVE-250C:
+    operation: merge
+    legacy_section: K6-30
+    targets:
+    - S-K6-EXAM-STEEL-HEAT-YIELD
+    progress_policy: preserve_active_target_only
+  S-K6-FIRE-LOAD-FIXED-PLUS-LIVE-COMBUSTIBLES:
+    operation: archive
+    legacy_section: K6-00
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-HEAT-TENSILE-F:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-STEEL-HEAT-YIELD
+    progress_policy: preserve_active_target_only
+  S-K6-FIREPROOFING-BOARD-ATTACHMENT:
+    operation: archive
+    legacy_section: K6-30
+    targets: []
+    progress_policy: archive_only
+  S-K6-FIREPROOFING-CAST-IN:
+    operation: archive
+    legacy_section: K6-30
+    targets: []
+    progress_policy: archive_only
+  S-K6-FIREPROOFING-PLASTER-FINISH:
+    operation: archive
+    legacy_section: K6-30
+    targets: []
+    progress_policy: archive_only
+  S-K6-FIREPROOFING-SPRAY-APPLIED:
+    operation: archive
+    legacy_section: K6-30
+    targets: []
+    progress_policy: archive_only
+  S-K6-OVERHEAD-CRANE-SEISMIC-WEIGHT:
+    operation: archive
+    legacy_section: K6-00
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-COMPOSITE-FULL:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-COMPOSITE-STUD-FORCE
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-DECK-INPLANE:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-COMPOSITE-STUD
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-DECK-DEFORMATION:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-COMPOSITE-WIDTH
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-CFT-CONFINEMENT:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-CFT-CIRCLE
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-CFT-FIRE:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-CFT-BUCKLING
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-SRC-CRACK-STIFFNESS:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-SRC-ELASTIC-STIFFNESS
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-SRC-WEB-TYPE:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-SRC-SHEAR
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-SRC-WEB-HOLE:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-BEAM-FLANGE-WEB-FORCE-SHARING
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-MIXED-RC-S-TRANSFER:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-CFT-TRANSFER
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-MIXED-DIRECTION-RULES:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-ROUTE-DIRECTION
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-ROUTE11-SCALE:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-ROUTE12-SCALE
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-ROUTE12-ONE-STORY:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-ROUTE12-SCALE
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-ROUTE13-HEIGHT:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-ROUTE12-SCALE
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-ROUTE11-CHECKS:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-ROUTE12-ECCENTRICITY
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-ROUTE13-DRIFT:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-ROUTE1-CO
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-ROUTE-CEILING:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-ROUTE12-ECCENTRICITY
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-ROUTE-UPPER-SELECTION:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-ROUTE-DIRECTION
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-DAMPER-YIELD-SEQUENCE:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-DAMPER-LY225
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-DAMPER-HIGH-STRENGTH-FRAME:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-DAMPER-LY225
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-DAMPER-CONNECTION:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-SUPPORT-EFFICIENCY
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-DAMPER-LAYOUT:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-SUPPORT-EFFICIENCY
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-DAMPER-PANEL-ANGLE:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-SUPPORT-EFFICIENCY
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-DAMPER-RESIDUAL:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-DAMPER-PLASTICITY
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-STEEL-DAMPING:
+    operation: merge
+    legacy_section: K6-39
+    targets:
+    - S-K6-EXAM-STEEL-PERIOD
+    progress_policy: preserve_active_target_only
+  S-K6-EXAM-STEEL-RETROFIT:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only

@@ -1,167 +1,126 @@
 version: 1
 verified_card_revisions:
-  structure.steel.angle-channel-brace-effective-area: e0ddaa07a64d431c02578a7627a388893fc68076ff31528e2756cdcdcef27892
-  structure.steel.beam-deflection-check-omission: 29c5c585b085482ef599cb616e42cfa5d89e0eb94f481ad225cc995397a51716
-  structure.steel.beam-end-strength-section-loss-and-tube-deformation: 94a46be4d265228bf1527b80aec12116cf506b7c6d7503c265cdd101168d586d
-  structure.steel.beam-lateral-buckling: b5cc5e66125d72b383da9dcbac5871da0b28e47e532155602da9d93f189dd8ab
-  structure.steel.bolt-minimum-edge-distance: 42cb696a677b8ccabae5a107d0711955fc225bda2f9cd36cb6d921871548d62d
-  structure.steel.brace-bolt-count-increases-effective-area: 6b9aa76e87c47ad9270165b800ab88662730f4ff3935cd9cbda27c177c179c84
-  structure.steel.brace-capacity-design-joint-overstrength: ac9afbdc892190d5ea0a8b1db7befa7ebb8c35dbbf619a78627edc7bb9d541dc
-  structure.steel.brace-hysteresis-by-slenderness: 3a0817b9183e50afb8f20a732a90fa7302732c9dcd14e11448c643885401f1f2
-  structure.steel.brace-share-seismic-stress-amplification: a74bdc1993f1c63752f6de19da81305af52ce29dd6563a24017b9d6a6a90aa91
-  structure.steel.brace-side-fillet-weld-force-transfer: bce8ae933cbd956e1024dc6b4dce4527a8abdf1e40a9c646cab777af8e185e57
-  structure.steel.brace-slenderness-and-deformation-capacity: 2d8b74d1dbcca245a52e615bc75b4932d06d9f1dd35ee85ce7ae530e620d5c54
-  structure.steel.brace-tension-yield-compression-buckling: c8ba2a1330d605a2f3a9720e6ce4a64df4b2d3bb005df44567912291d0bac21e
+  structure.steel.beam-deflection-check-omission: 48dc9703d343c849179582033d2d91ff81ad74d2a85dfc5414989e5da31c4637
+  structure.steel.beam-end-strength-section-loss-and-tube-deformation: cbc3c46da9de68481e9af498ca2afad6b0b3c7e018c4141e622ba79cb6347fd5
+  structure.steel.beam-lateral-buckling: e71ce2cfa0d812456776b5a54aff542e30ca0df3d4a912338e00e56a35ba6bac
+  structure.steel.brace-bolt-count-increases-effective-area: 7ab23399e1cbea2617690eefc69db94a5844e00e1cce79c37430a1d666366229
+  structure.steel.brace-ductility: adaedd90bc515248dc0144afc51ba773a4b982ecefc1010544b19f3ef2eab44a
+  structure.steel.brace-hysteresis-by-slenderness: f5f7c681feae57e2e148eef66e16d57581d949d4c03ed682bb146903680ab802
+  structure.steel.brace-sequence: 2b1c3df56bf3035ce5841b08be6779ea88d35adfc6306b092dbad5dd8b736b4b
+  structure.steel.brace-side-fillet-weld-force-transfer: 58348a0f81e1485b12accf4f897dba4196e96cebb37a98bf2199fdb9e530a7ae
+  structure.steel.brace-tension-yield-compression-buckling: 697794de8e522ffeb17a088c9cc210b81f0fe50230d5ac841b2de5a072ae52a5
   structure.steel.brace-to-hollow-column-diaphragm-reinforcement: 1b1bfdd21aa52327c778ac780e2065e0b0e0b676ca6c22ee1d0f22e35a1ca0e3
-  structure.steel.braced-frame-column-brace-capacity-sum: f2bc0a641576e22e63e5b06b43715d4cb48f9ec953f90dad29b57c72b51e2f71
   structure.steel.buckling-restrained-brace-force-roles: bee2da9780b8844ef91883689fcd26925ace426387fec95882f078b2b7f37892
-  structure.steel.column-splice-near-midstory: 698e55a49cc5d09ada747a783e1b075615870af4689c4db008bfc6b98cecb187
-  structure.steel.column-web-width-thickness-stricter-than-beam: fbc06d40cbcf6b485f52988438b351db0e7f3934ffa014c1eaa5f9c825aee1e1
-  structure.steel.combined-bolt-weld-construction-order: 586531827ce08138f279eae651ab5a6cdaca94e520e71f3309e84efb2ead2c49
-  structure.steel.compression-elastic-buckling-strength-independence: 7c8adc648e74a2cc8b6fa5475e2be3bca29de07cb7245a19c72f22f72d0fad30
-  structure.steel.compression-member-slenderness: a9b360479c2ce7f2085c9c937d815bb542a42e32daeba00f41c6f235213ad906
-  structure.steel.diaphragm-flange-misalignment-limit: 57264ec304bd807cdc0a671c10b86ab591f49605e92a4e875908396438b93b4f
-  structure.steel.dissimilar-steel-weld-weaker-base-governs: fc1263186566f85f8aceb6f41579f61d29491a5d8886ef3cee4317d9c7d96747
-  structure.steel.double-angle-brace-reduces-eccentricity: e778dfdeb7991d0dac3aaa4e6460eb787b4a6038a94f88045f4be474e8ecf4e5
-  structure.steel.ductile-anchor-bolt-types-and-yield-sequence: bc61c937d2264d70defced58924542f99d98f7be91b7d1805c9997eacbdb09b2
-  structure.steel.elastic-deflection-not-reduced-by-higher-steel-grade: e9403ce749e1ec3653e8918acf59bebf9b695ac0d4d2b1d6c61f713dc915d77a
-  structure.steel.embedded-base-effective-fixed-point: d6a9200358a11bf2bf8e2ed064580e2cd8538af62deab223e99d7b97a6e0119c
+  structure.steel.butt-allowable: 1b444798f3a5a4f39984d2c9f10f8bd937344984771a030dc0009d09ed74892f
+  structure.steel.column-splice-near-midstory: 7b61b90504497ad9ae0151047ded8897c67c7e68afab781c1f8043f95850a5d3
+  structure.steel.column-web-width-thickness-stricter-than-beam: 1a183dad9b1339cd579268dea2a0729ba317f2c12e95c3d2cb64990a8124df59
+  structure.steel.combined-bolt-weld-construction-order: 1181f90ad5d652563d2808ab58a95a438f581cea07ab244b9d11cf4e0ff3fa86
+  structure.steel.compression-elastic-buckling-strength-independence: 8092d54adb92d49019e3f2f7a1871df62cfb4dc05a3bf86fd1255ace3829f52f
+  structure.steel.diaphragm-flange-misalignment-limit: e143c1e4f7d75beec35b3db04028d3cfc554d3fce7b316a72a20be820f9fa4f3
+  structure.steel.dissimilar-steel-weld-weaker-base-governs: f0ee668ac092dfd217d0330921b486f5a3cfca1376e8cc1412208e1016dc968a
+  structure.steel.double-angle-brace-reduces-eccentricity: 15c0050b402d53c43cfab7cbe76dad6f1be5b7e1f7f9312e2cbcc56681acfd5d
+  structure.steel.ductile-anchor-bolt-types-and-yield-sequence: c7ea004e95c4f2fbac7412afabb913f77bc3c886654c070c3200d87ef3f45b37
+  structure.steel.edge-process: 3c9bd1b5401d63c5ff231f6eba2412a182d6242836777829451ce01976042a90
+  structure.steel.elastic-deflection-not-reduced-by-higher-steel-grade: 25ff25f947570b78caab8e334e58053ad0be0c926028ab177bbdbad01f2e7a41
   structure.steel.embedded-base-force-transfer: 38e4e5e794b5573359e98331a9a8ba23fbb2580b9da3b790797f1e2fecc0a783
-  structure.steel.exam-aluminum-expansion: 3b5453a5f0f3ec2855173e476c96dd6dd960ccf4685cb04408344df137fb32aa
-  structure.steel.exam-bcp325-strength: 12e2236d21b5e512b848ca44efdd9622ad22f0f2f01bd6bfc781a5847b619a7e
-  structure.steel.exam-bcr-yield-ratio: 0747824a114a4651707b19c6a39a71caae816109b883173777c4da8b559dc03e
-  structure.steel.exam-bcr295-symbol: e1c80ec703aa1f3a76958d223af4213bbf1407956057f655caafb99db9945482
+  structure.steel.embedded-model: 16718a75f836d3205630fa5f5f778f6f10027c5183f6a0b1ff5ad65767499b37
+  structure.steel.exam-aluminum-expansion: b170af22bd9de1ee18bccb2a20d10cb069b482774ac1d82a9a93cd725e49b9ac
+  structure.steel.exam-bcr295-symbol: 5e964293be12b9402dc47ed38cc19618502472c7787c3953673b5e336a746e56
   structure.steel.exam-carbon-weldability: 56ebb8d6badfa001ab1cf5e676a05abaf4d2f1d8db6e5c9a9330f1f6cd561f59
-  structure.steel.exam-cft-buckling: a0e49effea84f118c2b83a78719eaed0b9ef362ceea7e4a4bda4353a9c8c1f5f
-  structure.steel.exam-cft-circle: f626659fab3ca482476f32f43a28bd4c23a1125e19dba98af1ffe792316cde00
-  structure.steel.exam-cft-confinement: 9da5cd082dd3a2717ebbe5b4e544bdb607b221031be09a3e4cd6458fa20d4458
-  structure.steel.exam-cft-fire: 97061f4ed9558d96d846b2246811ec7d5268511218dc288fe749091b64de2385
-  structure.steel.exam-cft-transfer: 60e759d75cfcf4a1b5c3623276f2cf9464fca1cda382a22fd5976385d77d949f
-  structure.steel.exam-cft-width-thickness: 1b80e10b8238824cd5a6a6573d12275f9598274231d932ca4428374d73579393
-  structure.steel.exam-charpy-energy: aca774a0615bdaeeb6097500ecda07a273b78da9a6007fe8e3bf3f0aece71329
-  structure.steel.exam-cold-forming: cf79477ea04f9824e7f942d8dc67b046c585f7ccd9aef89b80a5af277b80d6a4
-  structure.steel.exam-cold-route1: 9ce824a1cb580ac99e417b2cbfc526cd433e14db84da520ae2da124b17cc48fb
+  structure.steel.exam-cft-circle: 2bf110061384da92fde286c60b0eba9f3b6d2b0ac03e47ea8b750ebabf969aad
+  structure.steel.exam-cft-transfer: 858a302bfccec2737fa4429028edd0e7548349ee5a0b88c5c1718625d20f4ace
+  structure.steel.exam-cft-width-thickness: 46d54bde774ec609b4c037f2660cda7a96c72d2eeb2071fbcebccda54e8535c0
+  structure.steel.exam-charpy-energy: a3fa96e39abe08935ce68088a5a93db7c7b7dd579934e5b23999149347bba8a3
+  structure.steel.exam-cold-forming: bb276aeada9c50ee969a91bdceff1b61cb8e1694b854dfb349349bd1051183a0
+  structure.steel.exam-cold-route1: 37d4fac19d773b5ee02fb989a097e6ee8e12c2f108a62b02cefbaeacb114cf8e
   structure.steel.exam-cold-route2-ratio: 2747b3a9a563990964ae42424b3d8ee8541be3310c49ab6aa7b72159afb62e35
-  structure.steel.exam-cold-route3-local: 745ea91a17151021bd700b32e2754b1779de4e19ea8fec55d6d0189bf5e80cac
-  structure.steel.exam-composite-bottom-flange: 5054e09a1413ad9fd9695915820e43544e505c1079d22d0f2f21abb5a6405c7c
-  structure.steel.exam-composite-full: 5efb60017eaac4ad1e62ce88773b0aeab1c60f27322033e0c0a45270695fbb96
-  structure.steel.exam-composite-stud: b15a86b25da0ee651b4613d5f1d2db1358e0ed497ac16395fc881c9f5a0e6494
-  structure.steel.exam-composite-stud-force: 71222f357319a4914a294c83ea66d53755bcca72d21f273b37d617fa023c7266
-  structure.steel.exam-composite-top-flange: 4448a51b2e34099740b7a7861e3eaa56832520b9b828c5d1acf11c7b3a5aa266
-  structure.steel.exam-composite-width: ffdba90a8d11a018c92644fa8238c3ab3359fbc1c3c9e07971f11188de4bd475
-  structure.steel.exam-concrete-expansion: e221130d9b5f55016e532319ad2a0c7ca83e74078af9af04fcf3e7847121b062
-  structure.steel.exam-damper-brace-stud: 8923f4637773412513763110d64deefc76e355d3105f1372653a7dbc69d7a45a
-  structure.steel.exam-damper-connection: f4e085138d7028ddf8b66811686abdf34f7a54337c6027dc7d5854e00a524e68
-  structure.steel.exam-damper-fatigue: 8255894739a4e5ac8567853eb0e22896796705298a3ab8961dfe3068479bac16
-  structure.steel.exam-damper-high-strength-frame: ea84cdb3d6450b3a37d82a9ac8be0d0b51bd96300cf661be9efae23fe10a164e
-  structure.steel.exam-damper-layout: bd8342f1ca6c1283a9acea6f48f2bfe28b2694de91c804975fe748f9977354ea
-  structure.steel.exam-damper-ly225: 01c9c4af3a9cdfc9e5c0b71bf5da00b1fe48586686033aed51d5b3f91ebcf26c
-  structure.steel.exam-damper-panel-angle: 837357dfc36d933f47789e64d1e977c8228bd2fbb7e21238886b7e9abc8919af
-  structure.steel.exam-damper-plasticity: aa12c198cece9be9a1b0cab1f27e7238bcb10131f7b65195e853edf33679e18c
-  structure.steel.exam-damper-residual: a2f65e8de9f7cf3ea729498e8ea6bb930c2d08b79bab0dc3d3f87dcdb5013461
-  structure.steel.exam-damper-yield-sequence: 5623865152d0bd3dc9da626627d3937fd35c2b761d1000bc48338c6d16931a8b
-  structure.steel.exam-deck-deformation: 2ef5d201e8315e6bfefee7159523cde00b2559fd96cc8e3fcad83580993a4d43
-  structure.steel.exam-deck-inplane: 271d5d21cf27383887ee43899b2584e1030f80b408773020eb9f6e08c45a30e0
-  structure.steel.exam-ds-member: cc18b1fc2ad64b2c4cf2eece99c5c95cc769f7afdf187c577e85fe11ec1f0942
-  structure.steel.exam-eaf-carbon: 928e47e89304539801ec4dfa094f82601f9d32fa56c0e84f5403b6aaf54170e9
-  structure.steel.exam-fatigue-steel-grade: 74b7ea54f7cb40bbbb698cd5c3f42c30889e74d4e0b5cad658260cd945e4339b
-  structure.steel.exam-floor-frequency: 347ac0705464932bf91ce6a631fd1b198cbc85f6c759fea1c42d55a828c2929d
-  structure.steel.exam-heat-tensile-f: 4c8a87dbc3d184d7f9e8d5b3e85aeae28d6a5706af36c0f795555f83c57a9e06
+  structure.steel.exam-cold-route3-local: 8687cdd94282717d7cbb291d9b20413da9e8b1f59d9ef8f635203b7962002a81
+  structure.steel.exam-composite-bottom-flange: 61435f93897da061ec94be1c9809d6d2f5ed494a14306e23f9f6720f0c5ff4c0
+  structure.steel.exam-composite-stud-force: 229c80ade40b49b0d4efb7ae83fc04697018d82bea030c8aa71b8d61efd8a9d6
+  structure.steel.exam-composite-top-flange: 6dfeceb0bb98dc61427230fff92eb179e5329e8d1bd5d678bbe95656acf4f64f
+  structure.steel.exam-composite-width: 75db669341aed802eaf4e0ebb15d1a94f109beb6b231464cd8d36a62e723997c
+  structure.steel.exam-damper-brace-stud: 81d719873e1f02aa2bf7fa3d1166193ac9c5a3ecb15b517aa8bba66a1ce0695b
+  structure.steel.exam-damper-fatigue: eaff833373e46a1b0f829f4694da1d40eb2a1c0ab54426a54e741711c0b77af5
+  structure.steel.exam-damper-ly225: c9f455b32463105a963903701da8a59acdf10b668d119d438d3938a1e026b7fc
+  structure.steel.exam-damper-plasticity: d6c51e3f7467f345c2b8da983f7ee8bde61594737396b93ad85d17ebc1368bbb
+  structure.steel.exam-ds-member: fd85500c7407404d3013f65aabef7e2981f913bf4d9b3af271b3c251ad70b0eb
+  structure.steel.exam-fatigue-steel-grade: 9517838b3d7e87d36356081bd4637c9c874a1fefbe569a73c54896756d9dfdb1
+  structure.steel.exam-floor-frequency: 2f45867c6b3c11c854db5b589b8a557ea00b512615e497845f17994dfa89aab9
   structure.steel.exam-light-building-wind: 66965e921054ae8aff0595bcce90ed68c4ae3653eca7243f8cb1789f291d1e3b
   structure.steel.exam-mixed-core: 31ac6e6ada45b65d172d240527e478669d2af0593494d38d0896f6701e45908d
-  structure.steel.exam-mixed-direction-rules: 5a5bfccf9c038265be8b294fdebc4aaf0abe270868023c2b5b84147c2235b9aa
-  structure.steel.exam-mixed-rc-s-transfer: c95933d18b42f97471104a2f8bd7312ef0cda75b4bae5b3b8655cd830f8bc7c1
   structure.steel.exam-mixed-vertical-ds: b1eff14d9d06ec9fd73e47b98ca0f08cce05794d1e12ee7953314173d6f20785
   structure.steel.exam-panel-ds: 23474a72ba6e29504f863a1032a40b21fb856afc0544d4efe8048d38ce2b2a3c
-  structure.steel.exam-panel-early-yield: f0454267fa6e1820cf4312a9b8abdf47c70b50f69468e44b56a9776e10b5acd1
-  structure.steel.exam-phosphorus-toughness: 298ac3771822a13feda29865b87cfaa8cfe0a37d6bd76dd446defeb7a0ff3215
-  structure.steel.exam-pile-corrosion: e2edea95b8ad2eebb321dca95dde5a3662b19c53ffa969ed87efac6fde76d85e
+  structure.steel.exam-panel-early-yield: e4779e15fd2878ba1d3bb0adadb2e98ec474c28f768a03d3d4333f6f2cc05766
+  structure.steel.exam-pile-corrosion: 271dcd4783797816ee998fc97fe7ada6556de7bb068b48cba1b930d41910d3c4
   structure.steel.exam-route-brace-end: c32f8248765ff0bd892583804fd9cad0a6a0a325028e9de8672b3d4955044911
-  structure.steel.exam-route-ceiling: c660e9d46559f1d640520af052c52237fc10197b2771b7cde72000ffceea1fe8
-  structure.steel.exam-route-direction: ea6833459726b574f2df51309f06a240b2a5d16af6df45d8fcd09098a33e08f0
-  structure.steel.exam-route-upper-selection: a04d7ad93ca792adf2c9e343d5335486b65d33047c548b76d50224951eae0b31
-  structure.steel.exam-route1-co: 1ca886e2acda7a50f304385466053f2dd52de4c0501bde5345928bf6f9f07041
-  structure.steel.exam-route11-checks: d995da09efbce5f00ce91d7ba0e90be1e0775a1276a1e55cb90436c5cf545922
-  structure.steel.exam-route11-scale: 98d3947fd5d3f53649d13d4ea3df017b1251a4cd4568b2b281329bef1e31b7a3
+  structure.steel.exam-route-direction: dfbdc1d36de5a43d95e72490116e38d2178f3e55b4350b8c997fe8e1e9bfc595
+  structure.steel.exam-route1-co: cde1432a2a16f3c1ddad3e799742b4a2643f4b3a9c6bdf312b662403515ab952
   structure.steel.exam-route12-bracing: 5c67919254e4d54b43a7e364eba1c4bd8f54021d92fe55a6a49cfe5eb94bed8e
-  structure.steel.exam-route12-eccentricity: c7295446e9a28a4ad45f98e46988e3d8a76450849843452fe955c084f5bb8f67
-  structure.steel.exam-route12-one-story: 67c5c57a403c96bb8068ea513e3b7453e7fef056f9e93167dde6d85d7a40c5c4
-  structure.steel.exam-route12-scale: 2f26062e42b30809610aec5285f55d4dd18e5770cdcffd0f0ce512b759f7c88a
-  structure.steel.exam-route2-aspect: c2786708cd10c8c0b706888abead75457f1b2948f0fab9516e248a61d0c00a31
-  structure.steel.exam-route2-co: cfd29224cb958834c484dfd1ee04fc2cd049682c5c48532b38d6396a00500739
-  structure.steel.exam-route2-stiffness: 564a5e165fd151ff1487838a0f32292c6f64da7e6eb151c28514acf15387c523
-  structure.steel.exam-sn-a-use: 89c18934b81c55340eb05afed581918bd0e09f6e823a858ca8065e5a605b7b39
+  structure.steel.exam-route12-eccentricity: 304c9ae41ba3a390579a6ef1eaf36d5999ad2207e44229c3d123be19fb8a793d
+  structure.steel.exam-route12-scale: f858d641bf024c60082193e61760a1a2adfcc2bb6e5f0a5af2ae51bf912cea2d
+  structure.steel.exam-route2-aspect: 766c831b8d0eb21a7ec8f2a704db2cd462a9d74a4efde96ae6980deb81897d42
+  structure.steel.exam-route2-co: 16c038afcccb50bb3c2b5f0c0be3e3c8c24d1ac7b9c6952a28fc6bcb12372dc5
+  structure.steel.exam-sn-a-use: 91e7f28b681421f17a3482de70e756aa839b331a65a9eeb25160e7911d0cd9ea
   structure.steel.exam-sn-c-thickness: 478baa671b5cc2fd2423cb6a56e938500ba1ef24e373371b28284c0d408477fa
-  structure.steel.exam-sn-charpy-grade: 261f5498ac14e4118aa6ea8735a209f6854938d8992c96e8797991ee7f0852a6
-  structure.steel.exam-sn-thickness-f: 90f590cb8953631390a8a35840a21bd504b602a230ebb20cc49ddddca1795fd2
-  structure.steel.exam-sn-tolerance: 5893b59d1a52405c98fcf6c0a21d3af6fb6dd38d76e4322e47a2ecd22c09ad28
-  structure.steel.exam-sn-yield-range: d07669c7d0b031e45ad55b27a2fcaa3c869357863d60ae49a47313bd093e33ac
-  structure.steel.exam-sn490-f40: 0406b92dab935f43e3a93b4cc1e30b0c5bca2930b7dc422d0d0f506f41c6df36
-  structure.steel.exam-sn490-symbol: 8986b098219e01f0b0300f08ed30fe372f3977f83deb001177d7b1c9c3bf74d8
-  structure.steel.exam-src-allowable-shear: 16ea52de467c0ea1f32fe78fcaf01d114b96b9831d04768bedd3664ab7effc74
-  structure.steel.exam-src-bending: c2186e1d1dbb98cf195c37af9478d0112dcf3be591e62e491030dc8b5cd31f6b
-  structure.steel.exam-src-elastic-stiffness: 4b65761a33ea9bc542759f64ab621859e92db991b48516269ae97748b7a5fc9c
+  structure.steel.exam-sn-thickness-f: 0f8177fafc7aca4a4013545ee1d43ae787d1b51fd167ef984f30daafd0900e00
+  structure.steel.exam-sn-yield-range: 47784b7afe0c408e9d945b82aa24a51dcebfdd671641a36145ad4979d3f919fe
+  structure.steel.exam-sn490-symbol: 2f3874c9a1b2c50660414c3a819ea2216feb62a82f30ada24c409fe8df72975b
+  structure.steel.exam-src-allowable-shear: 6fd15d012e0fba44201920cc492547f9cf0c882897de1786837e547221f45aa2
+  structure.steel.exam-src-bending: b94e0981467bc44d1c490aa99ff796b4995ac53c9397818f146e32dd745fc0af
+  structure.steel.exam-src-elastic-stiffness: 57d59e3ae0bb2da96a6d676993889b0269c6f8e04421cb82de413b012a699daa
   structure.steel.exam-src-embedded-min: 421e8c6b6959f0c1e3361c843176f7e7f5fa75f1be3442b341291f3f6ff9f5ae
-  structure.steel.exam-src-nonembedded-ds: c85d59caecd606524eddac52413bb3ecc36551740dd8b5c9f73764ca78a63c70
+  structure.steel.exam-src-nonembedded-ds: f3970a2b8d7c9f29d7203afec9058e2a4eae58ff2a5d5c2f1edd599d9a54e273
   structure.steel.exam-src-nonembedded-sum: 4c97117b738b3d4a2d69174aaedbb2e8720dce622c7ddda95aacf9d7064d1f0c
-  structure.steel.exam-src-shear: aef1607e634d39af427c68d8b7406bd82ef4ce1cdfa13a9940a94244de1b5d2e
-  structure.steel.exam-src-tension-base: 7ebb592eb458eb9e0fa647e9ba7d321770ed341cbd60c0db232508e31a528e56
-  structure.steel.exam-src-web-hole: 910aeb37aec6d01f4064226b05d57720e7216db74066286859124f7ef4906dce
-  structure.steel.exam-src-web-type: 5c38ac066a8e8cfa573169b0eeba2fbc7ba93982543e628c7b50bb7803a03581
+  structure.steel.exam-src-shear: 813f0155a9abb640acef94a0e21e26a0ee96ddfdbccdcf8ba6cff37ef646f45b
+  structure.steel.exam-src-tension-base: dc546175d0a28e2045385499858477970b71f0401a902d91cc3b7f50f6267a19
   structure.steel.exam-steel-anisotropy: 0780ec975e22734f01c476569635dcb2c051b839cbd4f292f1b416ca348a7a5c
-  structure.steel.exam-steel-damping: a66f9cb75abbefc0a6c3560766e72aa31375252b881afbec4c653161fcd4399a
-  structure.steel.exam-steel-period: 407aa8505d2628bc8561eb0570ed1b360fe321d9d574ac60dd010459f9576181
-  structure.steel.exam-steel-retrofit: 8b4a08481a08191ca4fa99b3b827dea8435e13c43bd1baf7ff9200ed2bd575a1
-  structure.steel.exam-sulfur-toughness: 8bd5ce8979aeac6f23030be4b5ba356ed94da4ff1f3c9de5c13ca2c93d96380d
-  structure.steel.exam-sus-f: 21efebfbcd2583fd4bc0b38a19e59a2c1b0e72daa91c60565ee8ead32168f092
-  structure.steel.exam-sus-offset: 4f700ae554995056f4e6ed28e7b6ce0268006d8f427e588cf62823e4e0249932
+  structure.steel.exam-steel-period: 505d714fe8844d321f0711420cf99eace56eb381d0645268ed6c23582f579342
+  structure.steel.exam-sulfur-toughness: c1700f86293ad11a793b60923de41481a80f42536d8ceabfedd4c2b53df64fe9
+  structure.steel.exam-sus-offset: 80182f0a576d6770a2c077f0313b8d478b37ba68db929804abdf95a8088b08fc
   structure.steel.exam-tmcp-thick-plate: b5a70cb9ef656110ee7172ce214e9d989fe00fcaa5feab79368ce9566ef3aa76
-  structure.steel.exposed-base-anchor-embedment-length: 14d5b8955714e45440274c46401336eb19cd1e76d43b1943c8a757b5944d5028
-  structure.steel.exposed-base-model-by-design-target: fb15f5759ca9db66ad2d0aabc012b3670e43401f38a34f642b2b77437741758b
-  structure.steel.exposed-base-rc-analogy-for-axial-and-bending: 0289e524be563e8d30f3ea812d2d405e0418a0b3eeb91c2595e9cc8bf06e0107
-  structure.steel.exposed-base-shear-capacity-not-additive: 6a5b5005d743aa91a74f275798dbcebdd6290b1df5902eff386a2d68aa1425be
-  structure.steel.fa-h-beam-flange-web-width-thickness-limits: 5b440d519c964e0292053bf0f0c61d6331bb40bde9c3c9e6b98fd5e3ea82b3ad
-  structure.steel.fatigue-check-cycle-threshold: e79cde3820f1fb27f15b2ef7d3c27af48974dcfeb5014d9fcfa69e5908eb324c
-  structure.steel.first-stage-bending-check-not-plastic-bracing-check: ce862a79fdb30670731cb3db3833903c11947a50b89cdac1c82399a5df7e5365
-  structure.steel.floor-horizontal-truss-secondary-beam-axial-force: 34f3e561aadbdd983a77d22eea00c2edf4d6f2a8cc267223deb92d7ec7f67177
+  structure.steel.exposed-base-anchor-embedment-length: 472388a72d11b6cf4a793792d11db0c4f983d322f5b8ad44db9fa56ffd9fbfc5
+  structure.steel.exposed-base-rc-analogy-for-axial-and-bending: 60f148e399d621f1f1c07cdab3d7506eaad16798ab1dac88b6251cfce4fd9bda
+  structure.steel.exposed-base-shear-capacity-not-additive: de32456abe3ba9d3d507511b08af015535b7accd069e74e69cffa5b2d4b26d2f
+  structure.steel.first-stage-bending-check-not-plastic-bracing-check: 22a6108b901c7e69fb88424323ccdeccec9240211bd53e0ceebe97f9f1122052
+  structure.steel.floor-horizontal-truss-secondary-beam-axial-force: 17201ce0c3eb99a0a09c32be41572425772ddece8962c4c9b6521bd140c0ec13
   structure.steel.frame-column-buckling-length-restraint: 6727af0aa19cedd8dc577146df3a044d3f62e54497895043de3b78836ed519c0
-  structure.steel.friction-joint-gap-filler-rule: af6f4cd3e4302ce84aa17e47e08c731e9916f9448fe8870f2f09f559edce9b31
-  structure.steel.friction-joint-post-slip-rupture-model: a28fc25e0e9137f94d6ef78a81cac859744c0a87126c4f0e9f387c0306e1440c
-  structure.steel.friction-joint-pre-slip-force-transfer: 01958ba35ebe973ab2e2e0ebabeda5a018b2d44f3521eb1405f9386ffb06b6fc
-  structure.steel.friction-joint-repeated-load-below-slip: 7cd5bcf6110eeb6158776dca815dd548265cd6f8321eb757c134a3432219c775
-  structure.steel.friction-joint-shear-tension-interaction: 4b1627977094cc1e1ce5f1c4b4cc88b75ffa6c496433d65a6d208ca78bb717d4
-  structure.steel.friction-joint-slip-coefficient: af9c0e0195fb1bc5384aff503bef4c17f1fc0244badc9e3a54ad303eb46a7081
-  structure.steel.full-plastic-lateral-bracing-placement-methods: 59137862cfd60823560f10ee1b4a346f98ce9a2d3628001dda82dafa720b1f84
-  structure.steel.h-beam-allowable-bending-inputs: d4f846f11c6ec0459bfecd3f4fab66f0e2bb9776cfeff184d856e172bb5f6f18
-  structure.steel.high-strength-bolt-allowable-shear-table: 557399ddd8c31bbdca01ba7865d0b69eeaff571c924018774c191eb703083637
-  structure.steel.high-strength-bolt-hole-clearance: 9a0fb6c0b73e2029dba4960e8810887e52a1ec2f89baeeaea9082abf5667d1a8
-  structure.steel.higher-strength-requires-more-uniform-bracing: 3b1f97c3218599552b9d69d6316f3009dea8ecbd706d84345f56a8a80bee197b
-  structure.steel.higher-strength-steel-reduces-depth-only-strength-governs: a5e24891bc8319b27a9be29804c9a001e7969f145549caa2ce73ce03b3f4d9d2
-  structure.steel.lateral-brace-strength-and-stiffness: 37c0a6e826fbf30256eab74337fafa05d18689866de3332ad701923d183e902f
-  structure.steel.lateral-bracing-enables-full-plastic-moment: b3ee765b69030feb4ad85cc42a6a9e5e4723efb982d276b58193d690d46899e5
+  structure.steel.friction-joint-post-slip-rupture-model: e8a64121937121eae066c73ef96316bd41db63b9cceb451347c1c636e36ab071
+  structure.steel.friction-joint-pre-slip-force-transfer: e82261ee2176d954049d8affc0113b4ab7b11a7c7bdbd4bf396e5c995b2dbe8c
+  structure.steel.friction-joint-repeated-load-below-slip: 3ad2bf20e85a702f9f2443de2ab2c0a1ba18179e419c4c4434a8122731e0dc62
+  structure.steel.friction-joint-shear-tension-interaction: 7acd3a72822de8f980ff13c1f9356911bde0a0be58bff50caa8014776261aa42
+  structure.steel.friction-joint-slip-coefficient: 29c8c8e952415555b4e624b3ae2f598be82b77a46139951f1230d8db38ddd09e
+  structure.steel.full-plastic-lateral-bracing-placement-methods: bc99d3d3f50102ecdd8e884762fb2e71584e01956d028008d839c1548c558e59
+  structure.steel.gap-filler: ce18b3e55b9e9343dbd7a6f3a2236d43db476842ec15276439f6a0a913511138
+  structure.steel.h-beam-allowable-bending-inputs: 89f4d343d7dd7d9c0e41fc68502f7bb0972cb00c6b3a7486731df3b2aa5c06b8
+  structure.steel.h-section-strong-axis-lateral-restraint: 13ed18b3daf1df7730f4cedc2f50c2776f312eed34c0e47806a046301a6aa68c
+  structure.steel.higher-strength-steel-reduces-depth-only-strength-governs: 368b163641ff26effacce9fdd694754b2fb239fa047d5038621996288df0c4b0
+  structure.steel.lateral-brace-strength-and-stiffness: afc3c4a6c63b356add1a26f5c4288daf0e23cfb5d46be1354fbf7b62b4cd8add
   structure.steel.lateral-local-buckling-interaction: 49ccde98238dd7959f2e9c1eba9e5dfdb92a7aa846417d8ee0f5de43d5c58207
   structure.steel.limit-slenderness-strength-relation: 7022a7e78b7ab0796bf09e7a854f254d742c6c7b9dae1532c41cc3868f07a769
-  structure.steel.member-local-buckling-width-thickness: 3f92bbb7feec625cecff3ab8c70e391f4ebec2053a3cab4e5217a71cb98bdad7
-  structure.steel.moment-frame-hysteresis: 479f2248f6569a04b199a97a76a7430f9668a9ddea0e9044090fd001eb42cf83
-  structure.steel.multipass-heat-input-interpass-upper-control: 52e6429f8e1e72f72611a1e39035257a2c043dd177bd4ceb7687478eaa99d28c
-  structure.steel.no-lateral-buckling-section-allowable-bending: 63bec45897ed48ccc4eef37cfa083d31b250e3680f242c5eae384179967aacca
-  structure.steel.no-scallop-improves-beam-end-ductility: 8c2d121c660fb8bacc0655806e60910c927981949eb0f53ba916a9d9b51e3551
-  structure.steel.partial-penetration-weld-applicability: e22de5d785b9f92d86f943ee70759cbaf001d16938e2a5d5ae80c5bf6c36c7c4
-  structure.steel.reference-fatigue-strength-joint-type: bbbcabecba7d9af9c000308e201a4be467ecb63b859f388b8876c6c07a8b5bb9
-  structure.steel.square-tube-column-diaphragm-types: 6aa4169b8c6d6dbf68a8d74a8f658096c0326e603bd3d5851f5767e7a7eac728
-  structure.steel.tack-weld-minimum-bead: 58d47a09f2e1f4d438bb9d28041ff5a8d8fd8318b464c7cdac08606bf6a5d139
-  structure.steel.through-diaphragm-thickness-mismatch-prevention: f447e42b31f499d69d42a4abd36eb055860275e784fd0dc4326816030c0526d7
-  structure.steel.weld-allowable-stress-full-penetration: 613f227e018994f20b3331451af534e10c695729ff26edbc0ed99a3572e38564
-  structure.steel.weld-throat-allowable-shear-independent-of-joint-form: c6db89f900ab35e03213836b03c4fdefb10572744103b473171e8f903cc5d5f9
-  structure.steel.wider-flange-reduces-bracing-demand: e0875468e7aae9f4a8f6eb6f8fef1439a64a838f90b5c797432d891d9bbcee3d
-  structure.steel.width-thickness-limit-decreases-with-strength: 28303e2051b2a77fbe4ae950ad3be66985d08b62c39784b55ebf52a01c171f66
-  structure.steel.wrapped-base-ductile-failure-mode: 1cc421159cdb3d2e3b6d8609f556561d99887239b6dcfdc0214020d5185add65
-  structure.steel.wrapped-base-height-and-top-confinement: fc26de6ffb82f43d0d9bd8bf692feca4f722ca5046b45f8b4e0c0c9a96400ca5
-  structure.steel.wrapped-base-moment-distribution: b24096190807fcdffae79b33cd60161f81a4875997f87a96af2f9e9afbe63c0c
-  structure.steel.wrapped-base-shear-q2-greater-than-q1: 6ba82c5967468fa1855273cb574f13f804bba4380223ff419f9d8bb883f82b7b
+  structure.steel.m22-hole: 8eb5510b7b00ea37488e1fd4cda906e3acbb7d99f09520fe2ad2b19f7901203e
+  structure.steel.multipass-heat-input-interpass-upper-control: a29eda3b14b5dea8510a8ceed6fb3a38a437065216616ad9d7f661af8e9f9a93
+  structure.steel.no-lateral-buckling-section-allowable-bending: 4ce45ba82d0c946e1b7b773bf429a0042c52f581b202e5f5b5ed7eae894fe38a
+  structure.steel.no-scallop-improves-beam-end-ductility: 7989f31065584fdec3c2bc6f44a12deb903e337852f79e3100159dd1df2fd11d
+  structure.steel.plate-support: fa94d958b7a30728436002ed9e47d49c6eeefba2bdc58d7030d2fc98bb540ab9
+  structure.steel.radius-compression: 1c0e0877de1cef5bbdd00f1de5bda1eee86f64bf8618f7030b9aa979dfc0a5d0
+  structure.steel.reference-fatigue-strength-joint-type: 3707e34a7d7ffc339a6b171204e302d1cd31b6627dd7ad2260491754be624750
+  structure.steel.share-amplify: 614aa2f391f79271c6198aab51a60e2a2823105b8a0dc367cabcb0f29c982570
+  structure.steel.short-bead: 156874bef7f524d67eaa61214f518133dc6fa510bea6b69292d0f292d4c46708
+  structure.steel.slip-planes: 97519af489ca8fa57f59776e89e3e760d6f45c5c2d1c05297b189d4a91b4d56d
+  structure.steel.support-efficiency: f89a231805e1b06c6d422208f07c0084070513cbf0a8362814d206e68b88b159
+  structure.steel.thin-section-buckling: 571edcaf46f7db8eae0923197f9c403a8fd2f4da8dea001f7c51d6148b3d6b15
+  structure.steel.through-diaphragm-thickness-mismatch-prevention: b8655c1b9ab7cb0aa84c2ff5b28405f9085b7da7e5eebd0d39fedf67bfab8931
+  structure.steel.uniform-bracing-slenderness-formulas: 051911ae2dfb83b1d16974eade5f0fd231904caf0494fe00eeb6e99c82b4c1b6
+  structure.steel.weld-throat-allowable-shear-independent-of-joint-form: 7e1c78a594a3832da3e74852e8e223cac31cb5f30ebc391859eab611084566f2
+  structure.steel.wider-flange-reduces-bracing-demand: aa47cdc4cf31f86e483f112ad010adbf1765ed4b6802d889d4fda1c6910d2ee7
+  structure.steel.width-thickness-limit-decreases-with-strength: c626f67cccc97587a5760b17268019a95712c0033632219219db8914435d1ab4
+  structure.steel.wrapped-base-ductile-failure-mode: 477dd8a43c538c930d2e0d695fffb519a3a216a0245c6665a74bc345ea3b4a0a
+  structure.steel.wrapped-base-height-and-top-confinement: be0d77eb54dcedad66dc279dcafc7a354101a0544693c06dd41db696006a06bd
+  structure.steel.wrapped-base-moment-distribution: 2c81de28f9010d1038f11b16304422a9e4588f87246aa02f9c6b20a813b69f08
+  structure.steel.wrapped-base-shear-q2-greater-than-q1: a2b27f22e0c20df35cb8092c634b2b60806bde4e1d4c002ea137c2d5900828e2
   structure.steel.x-brace-tension-compression-capacity: 18fc6321d663d21bc3de6d43e69404e6dcc3b88d33537d73414f035ff3e2d2ae
-  structure.steel.yield-ratio-smaller-preferred: a93a4d066465530a3fc526bb050c1397e2c045738b4cc9caecf3a81c9aca48f4
-audit_date: '2026-10-06'
+  structure.steel.yield-ratio-smaller-preferred: d091d94844c6467334d94094f10c40fc99769f929a850263d834117219ad661f
+audit_date: '2026-12-28'
 audit_status: semantic_review_complete
 scope:
   years:
@@ -417,15 +376,17 @@ summary:
     steel_cross_topic: 36
   learning_objective_records: 265
   coverage_counts:
-    verified: 265
-  fully_verified_learning_objectives: 265
-  open_objective_groups: 0
+    verified: 194
+    mapped_unverified: 68
+    gap: 3
+  fully_verified_learning_objectives: 194
+  open_objective_groups: 71
   caveat: 300問の全選択肢を対象に範囲選別した。これは学習サイトの網羅完了や全図の検証完了を意味しない。
 review_method:
 - 公式PDFの学科IV全30問×10年の全4肢をテキストで確認し、関連/除外理由を記録。
 - 関連論点ごとにカードの対象・条件・結論を手作業で意味照合。単語一致は対応としない。
 - 履歴図は公式原図を目視し、自作図設問を確認。一般構造力学の図計算は前提分野として別枠に記録。
-- 既存又は補完カードの説明で対応するものを含む。265件すべてを265個の独立した小テストにしたという意味ではない。
+- K6-R4では正解に同じ判断を必要とする設問のみを直接対応とする。解説内だけで触れる論点は含めない。
 questions:
 - year: 2017
   question: 1
@@ -620,27 +581,25 @@ questions:
     objective: 筋かいの接合部破断と軸降伏の先後
     modality: text
     candidate_cards:
-    - structure.steel.brace-capacity-design-joint-overstrength
+    - structure.steel.brace-sequence
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.brace-capacity-design-joint-overstrength: source_checked
+      structure.steel.brace-sequence: source_checked
     verified_cards:
-    - structure.steel.brace-capacity-design-joint-overstrength
-    verification_note: 原問題の「筋かいの接合部破断と軸降伏の先後」を、次の適用条件付き説明と照合：筋かい端部・接合部の破断耐力を、使用する筋かい断面の軸部降伏耐力より十分大きくし、炭素鋼では1.2倍以上、ステンレス鋼では1.5倍以上とする。
+    - structure.steel.brace-sequence
+    verification_note: 筋かいの接合部破断と軸降伏の先後。直接問う判断は筋かい軸部降伏と端部破断の順序。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 突出脚無効長さ
     modality: text
     candidate_cards:
-    - structure.steel.angle-channel-brace-effective-area
+    - structure.steel.brace-bolt-count-increases-effective-area
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.angle-channel-brace-effective-area: source_checked
-    verified_cards:
-    - structure.steel.angle-channel-brace-effective-area
-    verification_note: 原問題の「突出脚無効長さ」を、次の適用条件付き説明と照合：片側接合の山形鋼・溝形鋼引張ブレースでボルト孔欠損と突出脚の無効部分を控除する。許容応力度計算で突出脚の半分を引く略算と本数別の評価を区別する。
+      structure.steel.brace-bolt-count-increases-effective-area: source_checked
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 横移動拘束と柱座屈長さ
@@ -648,12 +607,10 @@ questions:
     candidate_cards:
     - structure.steel.frame-column-buckling-length-restraint
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
       structure.steel.frame-column-buckling-length-restraint: source_checked
-    verified_cards:
-    - structure.steel.frame-column-buckling-length-restraint
-    verification_note: 原問題の「横移動拘束と柱座屈長さ」を、次の適用条件付き説明と照合：節点の水平移動を許すと、両端の回転を完全に止めた理想条件で階高と等しく、端に回転の余地があると階高より長くなる。水平移動を拘束した理想柱では両端ピンで階高、両端固定で階高の半分。
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 梁端を重点とする横補剛
@@ -666,7 +623,7 @@ questions:
       structure.steel.full-plastic-lateral-bracing-placement-methods: source_checked
     verified_cards:
     - structure.steel.full-plastic-lateral-bracing-placement-methods
-    verification_note: 原問題の「梁端を重点とする横補剛」を、次の適用条件付き説明と照合：保有耐力横補剛には、梁全長へ均等配置する方法と、梁端など曲げモーメントが大きい部分へ多く配置する方法がある。
+    verification_note: 梁端を重点とする横補剛。直接問う判断は保有耐力横補剛の配置方法。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2017
   question: 16
@@ -690,7 +647,7 @@ questions:
       structure.steel.ductile-anchor-bolt-types-and-yield-sequence: source_checked
     verified_cards:
     - structure.steel.ductile-anchor-bolt-types-and-yield-sequence
-    verification_note: 原問題の「伸び能力のあるアンカーボルト」を、次の適用条件付き説明と照合：ABR（転造ねじ）・ABM（切削ねじ）は、ねじ部破断に先立ち軸部全断面が降伏・塑性変形する伸び能力を持つ。
+    verification_note: 伸び能力のあるアンカーボルト。直接問う判断は伸び能力のあるアンカーボルト。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 根巻き柱脚の曲げとせん断
@@ -706,7 +663,7 @@ questions:
     verified_cards:
     - structure.steel.wrapped-base-moment-distribution
     - structure.steel.wrapped-base-shear-q2-greater-than-q1
-    verification_note: 原問題の「根巻き柱脚の曲げとせん断」を、次の適用条件付き説明と照合：鉄骨柱の曲げモーメントは根巻きRC頂部で最大となり、ベースプレートへ向かって小さくなる／根巻き部に作用するせん断力Q2は、根巻きRCより上部の鉄骨柱に作用するせん断力Q1より大きい。
+    verification_note: 根巻き柱脚の曲げとせん断。直接問う判断は根巻き柱脚内の曲げモーメント分布、根巻き柱脚の上部・根巻き部せん断力の関係。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 根巻き高さ
@@ -719,20 +676,20 @@ questions:
       structure.steel.wrapped-base-height-and-top-confinement: source_checked
     verified_cards:
     - structure.steel.wrapped-base-height-and-top-confinement
-    verification_note: 原問題の「根巻き高さ」を、次の適用条件付き説明と照合：根巻き高さは柱の大きい見付け幅の2.5倍以上とし、上端部の帯筋を密に配置する。
+    verification_note: 根巻き高さ。直接問う判断は根巻き柱脚の高さと上端拘束。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 埋込み柱脚の固定位置
     modality: text
     candidate_cards:
-    - structure.steel.embedded-base-effective-fixed-point
+    - structure.steel.embedded-model
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.embedded-base-effective-fixed-point: source_gap
+      structure.steel.embedded-model: source_checked
     verified_cards:
-    - structure.steel.embedded-base-effective-fixed-point
-    verification_note: 原問題の「埋込み柱脚の固定位置」を、次の適用条件付き説明と照合：埋込み柱脚は、ベースプレート位置ではなく、基礎コンクリートまたは地中梁上端から柱幅の1.5倍下がった位置を固定点として計算する。
+    - structure.steel.embedded-model
+    verification_note: 埋込み柱脚の固定位置。直接問う判断は埋込み柱脚の固定点と基礎上端。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2017
   question: 17
@@ -749,14 +706,14 @@ questions:
     objective: 主架構の高性能鋼材選択
     modality: text
     candidate_cards:
-    - structure.steel.exam-damper-high-strength-frame
+    - structure.steel.exam-damper-ly225
     required_objectives:
     - material-special
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-damper-high-strength-frame
-    verification_note: 原問題の「主架構の高性能鋼材選択」を、次の適用条件付き説明と照合：主架構を弾性に保つ目的では、SN490より基準強度が高い鋼材の利用が有効となる場合がある。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-damper-ly225: source_checked
   - choice: 2
     objective: 低降伏点鋼ダンパー
     modality: text
@@ -767,20 +724,24 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-damper-ly225
-    verification_note: 原問題の「低降伏点鋼ダンパー」を、次の適用条件付き説明と照合：低降伏点鋼LY225は、低い降伏点と優れた伸び能力を生かして履歴型ダンパーに用いられる。
+    verification_note: 低降伏点鋼ダンパー。直接問う判断は低降伏点鋼の選択。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-damper-ly225: source_checked
   - choice: 3
     objective: ダンパー取付部の剛性
     modality: text
     candidate_cards:
-    - structure.steel.exam-damper-connection
+    - structure.steel.support-efficiency
     required_objectives:
     - damper-connection
     coverage: verified
     verified_cards:
-    - structure.steel.exam-damper-connection
-    verification_note: 原問題の「ダンパー取付部の剛性」を、次の適用条件付き説明と照合：取付部・支持部材の剛性を確保すると、層間変位をダンパーの有効変形として伝えやすくなる。
+    - structure.steel.support-efficiency
+    verification_note: ダンパー取付部の剛性。直接問う判断は取付部の剛性とダンパーの効率。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.support-efficiency: source_checked
   - choice: 4
     objective: 鋼材ダンパーの累積疲労
     modality: text
@@ -791,8 +752,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-damper-fatigue
-    verification_note: 原問題の「鋼材ダンパーの累積疲労」を、次の適用条件付き説明と照合：鋼材ダンパーでは一回の最大強度だけでなく、繰返し塑性変形による累積損傷度や疲労を検討する。
+    verification_note: 鋼材ダンパーの累積疲労。直接問う判断は鋼材ダンパーの繰返し検討。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-damper-fatigue: source_checked
 - year: 2017
   question: 18
   pdf_page: 14
@@ -814,20 +777,20 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-cold-forming
-    verification_note: 原問題の「冷間成形加工の材質変化」を、次の適用条件付き説明と照合：小さな曲げ半径での冷間曲げは加工硬化を生じ、強度を高める一方で変形能力を低下させる。
+    verification_note: 冷間成形加工の材質変化。直接問う判断は鋼材の冷間曲げ加工。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cold-forming: source_checked
   - choice: 2
     objective: 角形鋼管柱のダイアフラム形式
     modality: text
     candidate_cards:
     - structure.steel.square-tube-column-diaphragm-types
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
       structure.steel.square-tube-column-diaphragm-types: source_checked
-    verified_cards:
-    - structure.steel.square-tube-column-diaphragm-types
-    verification_note: 原問題の「角形鋼管柱のダイアフラム形式」を、次の適用条件付き説明と照合：梁が取り付く柱部分には仕口剛性を高めるダイアフラムを設け、角形鋼管柱の形式は外ダイアフラム、通しダイアフラム、内ダイアフラムの3種類である。
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 柱継手位置
@@ -840,22 +803,25 @@ questions:
       structure.steel.column-splice-near-midstory: source_checked
     verified_cards:
     - structure.steel.column-splice-near-midstory
-    verification_note: 原問題の「柱継手位置」を、次の適用条件付き説明と照合：柱・梁の継手は部材に生じる力が小さい位置へ設ける。
+    verification_note: 柱継手位置。直接問う判断は柱・梁の継手位置と作用力。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 冷間成形柱のルート1-1
     modality: text
     candidate_cards:
-    - structure.steel.exam-cold-route1
     - structure.steel.exam-route1-co
+    - structure.steel.exam-cold-route1
     required_objectives:
     - cold-formed-routes
     coverage: verified
     verified_cards:
-    - structure.steel.exam-cold-route1
     - structure.steel.exam-route1-co
-    verification_note: 原問題の「冷間成形柱のルート1-1」を、次の適用条件付き説明と照合：ルート1で冷間成形角形鋼管柱を用いる場合、Coを0.3以上とした計算に加え、鋼管の種類等に応じて柱の地震時応力を割り増す／鉄骨造のルート1-1・1-2・1-3は、原則としてCoを0.3以上として地震力を算定する。
+    - structure.steel.exam-cold-route1
+    verification_note: 冷間成形柱のルート1-1。直接問う判断はルート1の地震力算定、冷間成形柱のルート1。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route1-co: source_checked
+      structure.steel.exam-cold-route1: source_checked
 - year: 2017
   question: 19
   pdf_page: 14
@@ -921,34 +887,34 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-composite-width
-    verification_note: 原問題の「合成梁の床スラブ有効幅」を、次の適用条件付き説明と照合：合成梁の曲げ剛性用の床スラブ有効幅は、RC梁の曲げ剛性用の有効幅と同じとしてよい。
+    verification_note: 合成梁の床スラブ有効幅。直接問う判断は合成梁のスラブ有効幅。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-composite-width: source_checked
   - choice: 2
     objective: デッキ合成スラブの力伝達
     modality: text
     candidate_cards:
-    - structure.steel.exam-deck-inplane
+    - structure.steel.exam-composite-stud
     required_objectives:
     - composite-deck
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-deck-inplane
-    verification_note: 原問題の「デッキ合成スラブの力伝達」を、次の適用条件付き説明と照合：鋼製デッキプレートとコンクリートが一体に働く合成スラブでは、面内せん断力の伝達も期待できる。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-composite-stud: source_checked
   - choice: 3
     objective: CFTの塑性変形と耐火
     modality: text
     candidate_cards:
     - structure.steel.exam-cft-buckling
-    - structure.steel.exam-cft-fire
     required_objectives:
     - cft-behavior
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-cft-buckling
-    - structure.steel.exam-cft-fire
-    verification_note: 原問題の「CFTの塑性変形と耐火」を、次の適用条件付き説明と照合：CFT柱では充填コンクリートが鋼管の局部座屈を抑え、一般に中空鋼管柱より塑性変形能力を高める／CFT柱は、内部コンクリートの温度上昇が抑えられること等により、中空鋼管柱に比べ耐火性能の向上を期待できる。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cft-buckling: source_checked
   - choice: 4
     objective: RCコアとS外周架構
     modality: text
@@ -956,11 +922,11 @@ questions:
     - structure.steel.exam-mixed-core
     required_objectives:
     - mixed-frame
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-mixed-core
-    verification_note: 原問題の「RCコアとS外周架構」を、次の適用条件付き説明と照合：この混合架構は、RCコア壁を主な水平抵抗要素、外周S骨組を主に鉛直荷重を負担する部分として計画でき、大スパン化に適する。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-mixed-core: source_checked
   excluded_choices: []
 - year: 2017
   question: 24
@@ -995,7 +961,7 @@ questions:
       structure.steel.x-brace-tension-compression-capacity: source_checked
     verified_cards:
     - structure.steel.x-brace-tension-compression-capacity
-    verification_note: 原問題の「X筋かいの引張圧縮耐力」を、次の適用条件付き説明と照合：X形筋かいで圧縮側を考慮する場合は、一対の耐力を圧縮筋かい座屈時水平力の2倍とする方法、または引張側耐力と圧縮側座屈後安定耐力を合算する方法がある。
+    verification_note: X筋かいの引張圧縮耐力。直接問う判断はX形筋かいの引張側・圧縮側耐力の合算。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 二丁合わせ山形鋼筋かい
@@ -1008,7 +974,7 @@ questions:
       structure.steel.double-angle-brace-reduces-eccentricity: source_checked
     verified_cards:
     - structure.steel.double-angle-brace-reduces-eccentricity
-    verification_note: 原問題の「二丁合わせ山形鋼筋かい」を、次の適用条件付き説明と照合：山形鋼・溝形鋼を背中合わせに2本使い、ガセットプレートの両側へ対称に取り付けると、片側1本の場合より偏心引張の影響を小さくできる。
+    verification_note: 二丁合わせ山形鋼筋かい。直接問う判断は山形鋼筋かいの両側対称配置。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: SRC非埋込み柱脚の耐力
@@ -1020,20 +986,22 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-src-nonembedded-sum
-    verification_note: 原問題の「SRC非埋込み柱脚の耐力」を、次の適用条件付き説明と照合：SRC非埋込み柱脚は、ベースプレート下面側のアンカーボルト・コンクリートによる抵抗と、周囲のRC部分の抵抗を作用軸力と整合させて累加する。
+    verification_note: SRC非埋込み柱脚の耐力。直接問う判断はSRC非埋込み柱脚の曲げ耐力。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-src-nonembedded-sum: source_checked
   - choice: 4
     objective: 圧縮材の断面二次半径
     modality: text
     candidate_cards:
-    - structure.steel.compression-member-slenderness
+    - structure.steel.radius-compression
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.compression-member-slenderness: source_checked
+      structure.steel.radius-compression: source_checked
     verified_cards:
-    - structure.steel.compression-member-slenderness
-    verification_note: 原問題の「圧縮材の断面二次半径」を、次の適用条件付き説明と照合：圧縮材の細長比はλ=Lk/iで表し、座屈長さLkが短いほど、また断面二次半径iが大きいほど細長比は小さくなり、全体座屈しにくく許容圧縮応力度は大きくなる。
+    - structure.steel.radius-compression
+    verification_note: 圧縮材の断面二次半径。直接問う判断は断面二次半径と許容圧縮応力度。
     coverage_level: learning_claim_in_card_question_or_explanation
   excluded_choices: []
 - year: 2017
@@ -1054,11 +1022,11 @@ questions:
     - structure.steel.exam-damper-plasticity
     required_objectives:
     - damper-role
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-damper-plasticity
-    verification_note: 原問題の「免震層の鋼材ダンパー」を、次の適用条件付き説明と照合：鋼材履歴型ダンパーは繰返し塑性変形による履歴エネルギー吸収を利用する。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-damper-plasticity: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -1104,17 +1072,15 @@ questions:
     modality: text
     candidate_cards:
     - structure.steel.exam-sn-thickness-f
-    - structure.steel.exam-sus-f
-    - structure.steel.exam-sn490-f40
+    - structure.steel.exam-sus-offset
     required_objectives:
     - material-sn-strength
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-sn-thickness-f
-    - structure.steel.exam-sus-f
-    - structure.steel.exam-sn490-f40
-    verification_note: SN400Bの40mm以下のF=235を補足本文、短期許容引張応力度=Fを既存強度カードで確認。SN490Bの数値を代用しない。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sn-thickness-f: source_checked
+      structure.steel.exam-sus-offset: source_checked
   - choice: 2
     objective: 鋼材の方向別強度
     modality: text
@@ -1125,8 +1091,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-steel-anisotropy
-    verification_note: 原問題の「鋼材の方向別強度」を、次の適用条件付き説明と照合：熱間圧延鋼材は異方性をもち、一般に板厚方向の強度は圧延方向やその直角方向より小さい傾向がある。
+    verification_note: 鋼材の方向別強度。直接問う判断は圧延鋼材の方向別性質。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-steel-anisotropy: source_checked
   - choice: 3
     objective: 衝撃吸収エネルギー
     modality: text
@@ -1137,8 +1105,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-charpy-energy
-    verification_note: 原問題の「衝撃吸収エネルギー」を、次の適用条件付き説明と照合：シャルピー吸収エネルギーは切欠き試験片の破壊に要したエネルギーであり、大きいほど衝撃的な脆性破壊に抵抗する能力が高い。
+    verification_note: 衝撃吸収エネルギー。直接問う判断はシャルピー吸収エネルギー。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-charpy-energy: source_checked
   - choice: 4
     objective: アルミニウムと鋼の熱膨張
     modality: text
@@ -1149,8 +1119,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-aluminum-expansion
-    verification_note: 原問題の「アルミニウムと鋼の熱膨張」を、次の適用条件付き説明と照合：常温付近のアルミニウム合金の線膨張係数は炭素鋼の約2倍である。
+    verification_note: アルミニウムと鋼の熱膨張。直接問う判断は鋼とアルミニウムの熱膨張。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-aluminum-expansion: source_checked
 - year: 2017
   question: 30
   pdf_page: 18
@@ -1173,7 +1145,7 @@ questions:
       structure.steel.no-lateral-buckling-section-allowable-bending: source_checked
     verified_cards:
     - structure.steel.no-lateral-buckling-section-allowable-bending
-    verification_note: 原問題の「角形鋼管の許容曲げ」を、次の適用条件付き説明と照合：鋼管・箱形断面、又は弱軸曲げを受ける対称H形断面は、幅厚比・径厚比の制限を満たせば、材長にかかわらず許容曲げ応力度を許容引張応力度と同じ値にできる。
+    verification_note: 角形鋼管の許容曲げ。直接問う判断は横座屈しない断面の許容曲げ応力度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 鋼管杭の腐食代
@@ -1185,8 +1157,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-pile-corrosion
-    verification_note: 原問題の「鋼管杭の腐食代」を、次の適用条件付き説明と照合：強い酸性でない一般的な地盤では、鋼管杭の腐食代として通常1mm程度を見込む。
+    verification_note: 鋼管杭の腐食代。直接問う判断は鋼管杭の腐食への配慮。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-pile-corrosion: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -1303,8 +1277,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-steel-period
-    verification_note: 原問題の「S造の略算固有周期」を、次の適用条件付き説明と照合：鉄骨造の設計用一次固有周期は、略算ではT=0.03h[s]とする。
+    verification_note: S造の略算固有周期。直接問う判断は鉄骨造の略算固有周期。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-steel-period: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -1406,12 +1382,10 @@ questions:
     candidate_cards:
     - structure.steel.multipass-heat-input-interpass-upper-control
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
       structure.steel.multipass-heat-input-interpass-upper-control: source_checked
-    verified_cards:
-    - structure.steel.multipass-heat-input-interpass-upper-control
-    verification_note: 原問題の「パス間温度」を、次の適用条件付き説明と照合：多パス溶接では入熱量とパス間温度を規定上限以内に管理する。
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 溶接形式とせん断許容値
@@ -1424,7 +1398,7 @@ questions:
       structure.steel.weld-throat-allowable-shear-independent-of-joint-form: source_checked
     verified_cards:
     - structure.steel.weld-throat-allowable-shear-independent-of-joint-form
-    verification_note: 原問題の「溶接形式とせん断許容値」を、次の適用条件付き説明と照合：同じ基準強度なら、完全溶込み・部分溶込み・すみ肉の各溶接で、のど断面の許容せん断応力度は等しい。
+    verification_note: 溶接形式とせん断許容値。直接問う判断は溶接継目の形式と許容せん断応力度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: スカラップと塑性変形
@@ -1437,20 +1411,20 @@ questions:
       structure.steel.no-scallop-improves-beam-end-ductility: source_checked
     verified_cards:
     - structure.steel.no-scallop-improves-beam-end-ductility
-    verification_note: 原問題の「スカラップと塑性変形」を、次の適用条件付き説明と照合：梁ウェブのスカラップ底はひずみが集中しやすいため、ノンスカラップ工法又はひずみを緩和する形状にすると塑性変形能力の向上を期待できる。
+    verification_note: スカラップと塑性変形。直接問う判断はスカラップと梁端の塑性変形能力。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 短い組立溶接ビード
     modality: text
     candidate_cards:
-    - structure.steel.tack-weld-minimum-bead
+    - structure.steel.short-bead
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.tack-weld-minimum-bead: source_checked
+      structure.steel.short-bead: source_checked
     verified_cards:
-    - structure.steel.tack-weld-minimum-bead
-    verification_note: 原問題の「短い組立溶接ビード」を、次の適用条件付き説明と照合：本溶接が被覆アーク・ガスシールドアーク・セルフシールドアーク溶接の場合、組立溶接の最小ビード長は板厚6mm以下で30mm、6mm超で40mmとする。
+    - structure.steel.short-bead
+    verification_note: 短い組立溶接ビード。直接問う判断は短いビードの急冷と割れ。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2018
   question: 16
@@ -1467,14 +1441,14 @@ questions:
     objective: フランジとウェブの幅厚比
     modality: text
     candidate_cards:
-    - structure.steel.fa-h-beam-flange-web-width-thickness-limits
+    - structure.steel.plate-support
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.fa-h-beam-flange-web-width-thickness-limits: source_gap
+      structure.steel.plate-support: source_checked
     verified_cards:
-    - structure.steel.fa-h-beam-flange-web-width-thickness-limits
-    verification_note: 原問題の「フランジとウェブの幅厚比」を、次の適用条件付き説明と照合：FA材の炭素鋼H形鋼梁では、フランジ上限は9√(235/F)、ウェブ上限は60√(235/F)で、ウェブの上限が大きい。
+    - structure.steel.plate-support
+    verification_note: フランジとウェブの幅厚比。直接問う判断はフランジとウェブの幅厚比上限の比較。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 鋼種と幅厚比
@@ -1487,7 +1461,7 @@ questions:
       structure.steel.width-thickness-limit-decreases-with-strength: source_checked
     verified_cards:
     - structure.steel.width-thickness-limit-decreases-with-strength
-    verification_note: 原問題の「鋼種と幅厚比」を、次の適用条件付き説明と照合：塑性変形能力確保のための幅厚比上限は、基準強度Fが大きいほど小さく厳しくなる。
+    verification_note: 鋼種と幅厚比。直接問う判断は基準強度と幅厚比上限。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 横補剛材の剛性と強度
@@ -1500,7 +1474,7 @@ questions:
       structure.steel.lateral-brace-strength-and-stiffness: source_checked
     verified_cards:
     - structure.steel.lateral-brace-strength-and-stiffness
-    verification_note: 原問題の「横補剛材の剛性と強度」を、次の適用条件付き説明と照合：横補剛材は強度と剛性の両方を持たせ、圧縮側合力の2%以上の集中横力に耐え、剛性は圧縮側合力の5倍を横補剛区間長で除した値以上を目安とする。
+    verification_note: 横補剛材の剛性と強度。直接問う判断は中間横補剛材に必要な強度と剛性。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 横補剛配置
@@ -1513,7 +1487,7 @@ questions:
       structure.steel.full-plastic-lateral-bracing-placement-methods: source_checked
     verified_cards:
     - structure.steel.full-plastic-lateral-bracing-placement-methods
-    verification_note: 原問題の「横補剛配置」を、次の適用条件付き説明と照合：保有耐力横補剛には、梁全長へ均等配置する方法と、梁端など曲げモーメントが大きい部分へ多く配置する方法がある。
+    verification_note: 横補剛配置。直接問う判断は保有耐力横補剛の配置方法。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2018
   question: 17
@@ -1537,7 +1511,7 @@ questions:
       structure.steel.friction-joint-pre-slip-force-transfer: source_checked
     verified_cards:
     - structure.steel.friction-joint-pre-slip-force-transfer
-    verification_note: 原問題の「摩擦接合の伝達機構」を、次の適用条件付き説明と照合：すべりが生じるまでは、締付け力による接触面の摩擦で応力を伝え、ボルト軸部のせん断や母材支圧には期待しない。
+    verification_note: 摩擦接合の伝達機構。直接問う判断は高力ボルト摩擦接合のすべり前の伝力機構。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: せん断と引張の組合せ
@@ -1550,7 +1524,7 @@ questions:
       structure.steel.friction-joint-shear-tension-interaction: source_checked
     verified_cards:
     - structure.steel.friction-joint-shear-tension-interaction
-    verification_note: 原問題の「せん断と引張の組合せ」を、次の適用条件付き説明と照合：せん断力と引張力を同時に受ける摩擦接合では、引張力の大きさに応じて許容せん断耐力を低減する。
+    verification_note: せん断と引張の組合せ。直接問う判断は高力ボルト摩擦接合のせん断・引張相互作用。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: ボルト溶接併用順序
@@ -1558,25 +1532,23 @@ questions:
     candidate_cards:
     - structure.steel.combined-bolt-weld-construction-order
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
       structure.steel.combined-bolt-weld-construction-order: source_checked
-    verified_cards:
-    - structure.steel.combined-bolt-weld-construction-order
-    verification_note: 原問題の「ボルト溶接併用順序」を、次の適用条件付き説明と照合：高力ボルト摩擦接合とすみ肉溶接を一つの継手で併用し、先にボルトを本締めする場合は許容耐力を加算できる。溶接が先なら溶接に全応力を負担させる。
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 摩擦面数と許容値
     modality: text
     candidate_cards:
-    - structure.steel.high-strength-bolt-allowable-shear-table
+    - structure.steel.slip-planes
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.high-strength-bolt-allowable-shear-table: source_checked
+      structure.steel.slip-planes: source_checked
     verified_cards:
-    - structure.steel.high-strength-bolt-allowable-shear-table
-    verification_note: 原問題の「摩擦面数と許容値」を、次の適用条件付き説明と照合：ボルト張力Tに対し、一面摩擦は長期0.3T・短期0.45T、二面摩擦は長期0.6T・短期0.9Tとする。
+    - structure.steel.slip-planes
+    verification_note: 摩擦面数と許容値。直接問う判断は摩擦面数と本数による許容せん断耐力の比較。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2018
   question: 18
@@ -1599,20 +1571,22 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-route-brace-end
-    verification_note: 原問題の「ルート1-1の筋かい接合」を、次の適用条件付き説明と照合：ルート1・2でも、筋かいが塑性変形する前に端部や接合部で破断しないよう、保有耐力接合を確保する。
+    verification_note: ルート1-1の筋かい接合。直接問う判断はルート1・2の筋かい接合。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route-brace-end: source_checked
   - choice: 2
     objective: ルート2の筋かい応力割増し
     modality: text
     candidate_cards:
-    - structure.steel.brace-share-seismic-stress-amplification
+    - structure.steel.share-amplify
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.brace-share-seismic-stress-amplification: source_checked
+      structure.steel.share-amplify: source_checked
     verified_cards:
-    - structure.steel.brace-share-seismic-stress-amplification
-    verification_note: 原問題の「ルート2の筋かい応力割増し」を、次の適用条件付き説明と照合：鉄骨造のルート2の地上階で地震時応力の割増し倍率の下限は、筋かい水平力分担率βが5/7以下なら1＋0.7β、5/7を超えるときは1.5。
+    - structure.steel.share-amplify
+    verification_note: ルート2の筋かい応力割増し。直接問う判断はルート2で筋かい分担率に応じた割増しが必要か。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: Dsと部材種別
@@ -1624,8 +1598,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-ds-member
-    verification_note: 原問題の「Dsと部材種別」を、次の適用条件付き説明と照合：鉄骨造のDsには筋かいの有効細長比や柱・梁の幅厚比等で評価する塑性変形能力が関係する。
+    verification_note: Dsと部材種別。直接問う判断は鉄骨造のDsと部材性能。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-ds-member: source_checked
   - choice: 4
     objective: 角形鋼管柱の筋かい取付補強
     modality: text
@@ -1637,7 +1613,7 @@ questions:
       structure.steel.brace-to-hollow-column-diaphragm-reinforcement: source_checked
     verified_cards:
     - structure.steel.brace-to-hollow-column-diaphragm-reinforcement
-    verification_note: 原問題の「角形鋼管柱の筋かい取付補強」を、次の適用条件付き説明と照合：冷間成形角形鋼管柱に筋かいを接合するときは、通し・内・外ダイアフラムなどで局部変形を防ぐ。
+    verification_note: 角形鋼管柱の筋かい取付補強。直接問う判断は中空角形鋼管柱への筋かい接合補強。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2018
   question: 19
@@ -1698,14 +1674,18 @@ questions:
     objective: 鋼材ダンパーと塑性化
     modality: text
     candidate_cards:
-    - structure.steel.exam-damper-yield-sequence
+    - structure.steel.exam-damper-plasticity
+    - structure.steel.exam-damper-ly225
     required_objectives:
     - damper-role
     coverage: verified
     verified_cards:
-    - structure.steel.exam-damper-yield-sequence
-    verification_note: 原問題の「鋼材ダンパーと塑性化」を、次の適用条件付き説明と照合：鋼材ダンパーを小さな層間変形から主架構に先行して塑性化させることで、主架構の損傷を抑えながらエネルギーを吸収させる。
+    - structure.steel.exam-damper-plasticity
+    verification_note: 鋼材ダンパーと塑性化。直接問う判断は鋼材ダンパーの働き。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-damper-plasticity: source_checked
+      structure.steel.exam-damper-ly225: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -1745,20 +1725,20 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-route-direction
-    verification_note: 原問題の「方向別の耐震ルート」を、次の適用条件付き説明と照合：鉄骨造の耐震計算ルートは、適用条件を満たせば方向ごとに異なるものを採用できる。
+    verification_note: 方向別の耐震ルート。直接問う判断は方向別の計算ルート。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route-direction: source_checked
   - choice: 3
     objective: 崩壊時の保有水平耐力
     modality: text
     candidate_cards:
     - structure.steel.braced-frame-column-brace-capacity-sum
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.braced-frame-column-brace-capacity-sum: source_gap
-    verified_cards:
-    - structure.steel.braced-frame-column-brace-capacity-sum
-    verification_note: 原問題の「崩壊時の保有水平耐力」を、次の適用条件付き説明と照合：X形筋かい付きラーメンの水平耐力は、同一の層間変形・崩壊状態におけるラーメンと筋かいの負担水平力を合算して評価する。
+      structure.steel.braced-frame-column-brace-capacity-sum: source_checked
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   excluded_choices:
   - choice: 2
@@ -1786,22 +1766,26 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-damper-brace-stud
-    verification_note: 原問題の「ダンパー配置形式と効率」を、次の適用条件付き説明と照合：一般にブレース型は層間変位をダンパーへ直接伝えやすく、間柱型より効率よく働かせやすい。
+    verification_note: ダンパー配置形式と効率。直接問う判断はダンパーの取付形式。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-damper-brace-stud: source_checked
   - choice: 4
     objective: CFTの軸力比幅厚比
     modality: text
     candidate_cards:
-    - structure.steel.exam-cft-buckling
     - structure.steel.exam-cft-width-thickness
+    - structure.steel.exam-cft-buckling
     required_objectives:
     - cft-behavior
     coverage: verified
     verified_cards:
-    - structure.steel.exam-cft-buckling
     - structure.steel.exam-cft-width-thickness
-    verification_note: 原問題の「CFTの軸力比幅厚比」を、次の適用条件付き説明と照合：CFT柱では充填コンクリートが鋼管の局部座屈を抑え、一般に中空鋼管柱より塑性変形能力を高める／CFT柱では充填コンクリートによる局部座屈抑制等を踏まえて、鋼管の幅厚比や軸力比の制限を緩和できる場合がある。
+    verification_note: CFTの軸力比幅厚比。直接問う判断はCFT柱の幅厚比の扱い。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cft-width-thickness: source_checked
+      structure.steel.exam-cft-buckling: source_checked
   excluded_choices:
   - choice: 2
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -1847,11 +1831,11 @@ questions:
     - structure.steel.exam-carbon-weldability
     required_objectives:
     - material-chemistry
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-carbon-weldability
-    verification_note: 原問題の「炭素量と伸び」を、次の適用条件付き説明と照合：構造用炭素鋼では、炭素量の増加は強度・硬さを高める一方で、溶接性や伸び能力を低下させる傾向がある。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-carbon-weldability: source_checked
   - choice: 2
     objective: 低降伏点鋼の用途
     modality: text
@@ -1862,8 +1846,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-damper-ly225
-    verification_note: 原問題の「低降伏点鋼の用途」を、次の適用条件付き説明と照合：低降伏点鋼LY225は、低い降伏点と優れた伸び能力を生かして履歴型ダンパーに用いられる。
+    verification_note: 低降伏点鋼の用途。直接問う判断は低降伏点鋼の選択。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-damper-ly225: source_checked
   - choice: 3
     objective: 降伏比の算定
     modality: calculation
@@ -1871,12 +1857,10 @@ questions:
     - structure.steel.yield-ratio-smaller-preferred
     required_objectives:
     - applied-numerical-question
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.yield-ratio-smaller-preferred: source_gap
-    verified_cards:
-    - structure.steel.yield-ratio-smaller-preferred
-    verification_note: 原問題の「降伏比の算定」を、次の適用条件付き説明と照合：降伏比は降伏点を引張強さで割った値である。 数値を変えた独自設問で、比の計算又は摩擦面数と必要本数への適用を問う。
+      structure.steel.yield-ratio-smaller-preferred: source_checked
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: SN材の降伏点上下限
@@ -1888,8 +1872,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-sn-yield-range
-    verification_note: 原問題の「SN材の降伏点上下限」を、次の適用条件付き説明と照合：SN490B鋼板の板厚12mm以上40mm以下では、降伏点又は耐力に下限・上限がある。
+    verification_note: SN材の降伏点上下限。直接問う判断はSN材の降伏点の規定。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sn-yield-range: source_checked
 - year: 2018
   question: 30
   pdf_page: 17
@@ -2101,7 +2087,7 @@ questions:
       structure.steel.floor-horizontal-truss-secondary-beam-axial-force: source_checked
     verified_cards:
     - structure.steel.floor-horizontal-truss-secondary-beam-axial-force
-    verification_note: 原問題の「床トラス小梁の軸力」を、次の適用条件付き説明と照合：床の水平せん断力を小梁と水平ブレースのトラスで伝える場合、小梁を軸力部材としても検討する。
+    verification_note: 床トラス小梁の軸力。直接問う判断は小梁・水平ブレース床トラスの小梁軸力。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 鋼管の許容曲げ
@@ -2114,20 +2100,20 @@ questions:
       structure.steel.no-lateral-buckling-section-allowable-bending: source_checked
     verified_cards:
     - structure.steel.no-lateral-buckling-section-allowable-bending
-    verification_note: 原問題の「鋼管の許容曲げ」を、次の適用条件付き説明と照合：鋼管・箱形断面、又は弱軸曲げを受ける対称H形断面は、幅厚比・径厚比の制限を満たせば、材長にかかわらず許容曲げ応力度を許容引張応力度と同じ値にできる。
+    verification_note: 鋼管の許容曲げ。直接問う判断は横座屈しない断面の許容曲げ応力度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 鋼種と横補剛数
     modality: text
     candidate_cards:
-    - structure.steel.higher-strength-requires-more-uniform-bracing
+    - structure.steel.uniform-bracing-slenderness-formulas
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.higher-strength-requires-more-uniform-bracing: source_checked
+      structure.steel.uniform-bracing-slenderness-formulas: source_checked
     verified_cards:
-    - structure.steel.higher-strength-requires-more-uniform-bracing
-    verification_note: 原問題の「鋼種と横補剛数」を、次の適用条件付き説明と照合：均等配置で同じ箇所数なら、弱軸細長比の上限はSN490Bの方が40小さい。SN400Bの上限で鋼種を替えると補剛を増やす必要がある。
+    - structure.steel.uniform-bracing-slenderness-formulas
+    verification_note: 鋼種と横補剛数。直接問う判断は均等配置横補剛の細長比条件。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 圧縮材中間補剛の設計力
@@ -2136,11 +2122,11 @@ questions:
     - structure.steel.lateral-brace-strength-and-stiffness
     required_objectives:
     - compression-bracing-force
-    coverage: verified
-    verified_cards:
-    - structure.steel.lateral-brace-strength-and-stiffness
-    verification_note: 原問題の「圧縮材中間補剛の設計力」を、次の適用条件付き説明と照合：横補剛材は強度と剛性の両方を持たせ、圧縮側合力の2%以上の集中横力に耐え、剛性は圧縮側合力の5倍を横補剛区間長で除した値以上を目安とする。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.lateral-brace-strength-and-stiffness: source_checked
 - year: 2019
   question: 16
   pdf_page: 11
@@ -2163,7 +2149,7 @@ questions:
       structure.steel.limit-slenderness-strength-relation: source_checked
     verified_cards:
     - structure.steel.limit-slenderness-strength-relation
-    verification_note: 原問題の「限界細長比と強度」を、次の適用条件付き説明と照合：応力度が基準強度Fの60%となる弾性座屈・非弾性座屈の境界を限界細長比といい、Λ=√(π²E/(0.6F))である。
+    verification_note: 限界細長比と強度。直接問う判断は限界細長比と基準強度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 幅厚比と強度
@@ -2176,33 +2162,31 @@ questions:
       structure.steel.width-thickness-limit-decreases-with-strength: source_checked
     verified_cards:
     - structure.steel.width-thickness-limit-decreases-with-strength
-    verification_note: 原問題の「幅厚比と強度」を、次の適用条件付き説明と照合：塑性変形能力確保のための幅厚比上限は、基準強度Fが大きいほど小さく厳しくなる。
+    verification_note: 幅厚比と強度。直接問う判断は基準強度と幅厚比上限。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: フランジとウェブの幅厚比
     modality: text
     candidate_cards:
-    - structure.steel.fa-h-beam-flange-web-width-thickness-limits
+    - structure.steel.plate-support
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.fa-h-beam-flange-web-width-thickness-limits: source_gap
+      structure.steel.plate-support: source_checked
     verified_cards:
-    - structure.steel.fa-h-beam-flange-web-width-thickness-limits
-    verification_note: 原問題の「フランジとウェブの幅厚比」を、次の適用条件付き説明と照合：FA材の炭素鋼H形鋼梁では、フランジ上限は9√(235/F)、ウェブ上限は60√(235/F)で、ウェブの上限が大きい。
+    - structure.steel.plate-support
+    verification_note: フランジとウェブの幅厚比。直接問う判断はフランジとウェブの幅厚比上限の比較。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 筋かい保有耐力接合
     modality: text
     candidate_cards:
-    - structure.steel.brace-capacity-design-joint-overstrength
+    - structure.steel.brace-sequence
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.brace-capacity-design-joint-overstrength: source_checked
-    verified_cards:
-    - structure.steel.brace-capacity-design-joint-overstrength
-    verification_note: 原問題の「筋かい保有耐力接合」を、次の適用条件付き説明と照合：筋かい端部・接合部の破断耐力を、使用する筋かい断面の軸部降伏耐力より十分大きくし、炭素鋼では1.2倍以上、ステンレス鋼では1.5倍以上とする。
+      structure.steel.brace-sequence: source_checked
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2019
   question: 17
@@ -2226,7 +2210,7 @@ questions:
       structure.steel.through-diaphragm-thickness-mismatch-prevention: source_checked
     verified_cards:
     - structure.steel.through-diaphragm-thickness-mismatch-prevention
-    verification_note: 原問題の「ダイアフラム板厚内の梁フランジ溶接」を、次の適用条件付き説明と照合：梁フランジは通しダイアフラムの板厚内部に納めて突合せ溶接する。
+    verification_note: ダイアフラム板厚内の梁フランジ溶接。直接問う判断は通しダイアフラムの食い違い防止板厚。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 異鋼種溶接
@@ -2239,33 +2223,33 @@ questions:
       structure.steel.dissimilar-steel-weld-weaker-base-governs: source_checked
     verified_cards:
     - structure.steel.dissimilar-steel-weld-weaker-base-governs
-    verification_note: 原問題の「異鋼種溶接」を、次の適用条件付き説明と照合：異なる種類・品質の鋼材を溶接する場合、溶接部の基準強度には接合鋼材の基準強度のうち小さい値を用いる。
+    verification_note: 異鋼種溶接。直接問う判断は異種鋼材の突合せ溶接の許容応力度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 肌すきの処理
     modality: text
     candidate_cards:
-    - structure.steel.friction-joint-gap-filler-rule
+    - structure.steel.gap-filler
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.friction-joint-gap-filler-rule: source_checked
+      structure.steel.gap-filler: source_checked
     verified_cards:
-    - structure.steel.friction-joint-gap-filler-rule
-    verification_note: 原問題の「肌すきの処理」を、次の適用条件付き説明と照合：高力ボルト摩擦接合では、肌すきが1mm以下ならフィラー処理は不要、1mmを超えると両面を摩擦面処理したフィラープレートを挿入する。
+    - structure.steel.gap-filler
+    verification_note: 肌すきの処理。直接問う判断は肌すきとフィラープレートの要否。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 縁端距離と切断方法
     modality: text
     candidate_cards:
-    - structure.steel.bolt-minimum-edge-distance
+    - structure.steel.edge-process
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.bolt-minimum-edge-distance: source_gap
+      structure.steel.edge-process: source_checked
     verified_cards:
-    - structure.steel.bolt-minimum-edge-distance
-    verification_note: 原問題の「縁端距離と切断方法」を、次の適用条件付き説明と照合：最小縁端距離はボルトの軸径と縁の加工方法で決まる。軸径20mmでは、せん断切断縁34mmと圧延縁26mmを区別する。
+    - structure.steel.edge-process
+    verification_note: 縁端距離と切断方法。直接問う判断は切断方法と必要な縁端距離。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2019
   question: 18
@@ -2282,16 +2266,18 @@ questions:
     objective: BCR柱ルート1-1
     modality: text
     candidate_cards:
-    - structure.steel.exam-cold-route1
     - structure.steel.exam-route1-co
+    - structure.steel.exam-cold-route1
     required_objectives:
     - cold-formed-routes
     coverage: verified
     verified_cards:
-    - structure.steel.exam-cold-route1
     - structure.steel.exam-route1-co
-    verification_note: 原問題の「BCR柱ルート1-1」を、次の適用条件付き説明と照合：ルート1で冷間成形角形鋼管柱を用いる場合、Coを0.3以上とした計算に加え、鋼管の種類等に応じて柱の地震時応力を割り増す／鉄骨造のルート1-1・1-2・1-3は、原則としてCoを0.3以上として地震力を算定する。
+    verification_note: BCR柱ルート1-1。直接問う判断はルート1の地震力算定。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route1-co: source_checked
+      structure.steel.exam-cold-route1: source_checked
   - choice: 2
     objective: BCR柱ルート1-2
     modality: text
@@ -2300,12 +2286,12 @@ questions:
     - structure.steel.exam-route12-eccentricity
     required_objectives:
     - cold-formed-routes
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-cold-route1
-    - structure.steel.exam-route12-eccentricity
-    verification_note: BCR柱のCo=0.3と柱応力割増しに加え、ルート1-2の剛性率・層間変形角の数値確認不要と偏心率確認必要を区別。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cold-route1: source_checked
+      structure.steel.exam-route12-eccentricity: source_checked
   - choice: 3
     objective: 柱梁耐力比
     modality: text
@@ -2316,8 +2302,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-cold-route2-ratio
-    verification_note: 原問題の「柱梁耐力比」を、次の適用条件付き説明と照合：冷間成形角形鋼管柱のルート2では、最上階柱頭と1階柱脚を除く接合部で柱の曲げ耐力の和を梁の1.5倍以上にする。
+    verification_note: 柱梁耐力比。直接問う判断は冷間成形柱の柱梁耐力比。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cold-route2-ratio: source_checked
   - choice: 4
     objective: 局部崩壊時の柱耐力低減
     modality: text
@@ -2328,8 +2316,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-cold-route3-local
-    verification_note: 原問題の「局部崩壊時の柱耐力低減」を、次の適用条件付き説明と照合：局部崩壊と判定された場合は、通常の保有水平耐力確認に加え、所定の柱の耐力を低減して算定した保有水平耐力が必要値以上となることも確認する。
+    verification_note: 局部崩壊時の柱耐力低減。直接問う判断は冷間成形柱の局部崩壊。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cold-route3-local: source_checked
 - year: 2019
   question: 19
   pdf_page: 12
@@ -2397,8 +2387,11 @@ questions:
     verified_cards:
     - structure.steel.exam-composite-top-flange
     - structure.steel.exam-composite-bottom-flange
-    verification_note: 原問題の「合成梁上下フランジ座屈」を、次の適用条件付き説明と照合：十分に緊結されたRCスラブは圧縮側上フランジの変形を拘束し、局部座屈や横座屈を抑制する／負曲げで圧縮側となる下フランジは上面のスラブで直接拘束されず、局部座屈等の検討が必要である。
+    verification_note: 合成梁上下フランジ座屈。直接問う判断は合成梁の上フランジ、合成梁の下フランジ。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-composite-top-flange: source_checked
+      structure.steel.exam-composite-bottom-flange: source_checked
   - choice: 2
     objective: スタッドに伝える水平せん断
     modality: text
@@ -2409,8 +2402,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-composite-stud-force
-    verification_note: 原問題の「スタッドに伝える水平せん断」を、次の適用条件付き説明と照合：スタッドの設計用水平せん断力は、曲げ終局時の合成断面の圧縮力と引張力の釣合いから求める。
+    verification_note: スタッドに伝える水平せん断。直接問う判断は合成梁のスタッドの設計力。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-composite-stud-force: source_checked
   - choice: 3
     objective: SRC最下階柱脚形式
     modality: text
@@ -2421,8 +2416,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-src-tension-base
-    verification_note: 原問題の「SRC最下階柱脚形式」を、次の適用条件付き説明と照合：地震時に引張軸力が生じるSRC造の最下階柱脚は、原則として埋込み形式とする。
+    verification_note: SRC最下階柱脚形式。直接問う判断はSRC造の最下階柱脚。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-src-tension-base: source_checked
   - choice: 4
     objective: SRC柱終局耐力の累加
     modality: text
@@ -2433,8 +2430,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-src-shear
-    verification_note: 原問題の「SRC柱終局耐力の累加」を、次の適用条件付き説明と照合：SRC柱のせん断終局耐力では、鉄骨部分とRC部分それぞれについて曲げ又はせん断で決まる耐力の小さい方を採り、それらを累加する。
+    verification_note: SRC柱終局耐力の累加。直接問う判断はSRC柱のせん断終局耐力。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-src-shear: source_checked
   excluded_choices: []
 - year: 2019
   question: 24
@@ -2462,26 +2461,26 @@ questions:
     objective: ダンパー配置計画
     modality: text
     candidate_cards:
-    - structure.steel.exam-damper-layout
+    - structure.steel.support-efficiency
     required_objectives:
     - damper-connection
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-damper-layout
-    verification_note: 原問題の「ダンパー配置計画」を、次の適用条件付き説明と照合：ダンパーの効果は総数だけでなく配置にも左右される。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.support-efficiency: source_checked
   - choice: 3
     objective: 履歴型ダンパーと残留変形
     modality: text
     candidate_cards:
-    - structure.steel.exam-damper-residual
+    - structure.steel.exam-damper-plasticity
     required_objectives:
     - damper-role
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-damper-residual
-    verification_note: 原問題の「履歴型ダンパーと残留変形」を、次の適用条件付き説明と照合：履歴型ダンパーは主架構より低い耐力で働かせる。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-damper-plasticity: source_checked
   - choice: 4
     objective: 金属履歴ダンパーの疲労
     modality: text
@@ -2492,8 +2491,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-damper-fatigue
-    verification_note: 原問題の「金属履歴ダンパーの疲労」を、次の適用条件付き説明と照合：鋼材ダンパーでは一回の最大強度だけでなく、繰返し塑性変形による累積損傷度や疲労を検討する。
+    verification_note: 金属履歴ダンパーの疲労。直接問う判断は鋼材ダンパーの繰返し検討。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-damper-fatigue: source_checked
   excluded_choices:
   - choice: 2
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -2551,8 +2552,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-sn-thickness-f
-    verification_note: 原問題の「SN材の板厚と基準強度」を、次の適用条件付き説明と照合：SN490Bの基準強度は板厚40mmを境に変わる。
+    verification_note: SN材の板厚と基準強度。直接問う判断はSN材の板厚と許容値。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sn-thickness-f: source_checked
   - choice: 2
     objective: SN-Cの板厚方向性能
     modality: text
@@ -2563,20 +2566,22 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-sn-c-thickness
-    verification_note: 原問題の「SN-Cの板厚方向性能」を、次の適用条件付き説明と照合：SN材C種はB種の性能に加えて板厚方向の絞り値が規定され、板厚方向に引張力を受ける部材に適する。
+    verification_note: SN-Cの板厚方向性能。直接問う判断はSN材のB種とC種。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sn-c-thickness: source_checked
   - choice: 3
     objective: BCRの降伏比規定
     modality: text
     candidate_cards:
-    - structure.steel.exam-bcr-yield-ratio
+    - structure.steel.exam-bcr295-symbol
     required_objectives:
     - material-hollow-sections
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-bcr-yield-ratio
-    verification_note: 原問題の「BCRの降伏比規定」を、次の適用条件付き説明と照合：BCR295には、適用板厚に応じて降伏比の上限が規定されている。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-bcr295-symbol: source_checked
   - choice: 4
     objective: SUS304Aのオフセット耐力
     modality: text
@@ -2587,8 +2592,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-sus-offset
-    verification_note: 原問題の「SUS304Aのオフセット耐力」を、次の適用条件付き説明と照合：建築構造用SUS304Aでは0.1％オフセット耐力を用いる。
+    verification_note: SUS304Aのオフセット耐力。直接問う判断はSUS304Aの基準強度の指標。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sus-offset: source_checked
 - year: 2019
   question: 30
   pdf_page: 17
@@ -2800,20 +2807,20 @@ questions:
       structure.steel.frame-column-buckling-length-restraint: source_checked
     verified_cards:
     - structure.steel.frame-column-buckling-length-restraint
-    verification_note: 原問題の「水平移動と座屈長さ」を、次の適用条件付き説明と照合：節点の水平移動を許すと、両端の回転を完全に止めた理想条件で階高と等しく、端に回転の余地があると階高より長くなる。水平移動を拘束した理想柱では両端ピンで階高、両端固定で階高の半分。
+    verification_note: 水平移動と座屈長さ。直接問う判断はラーメン柱の水平移動拘束と座屈長さ。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 筋かい細長比と変形能力
     modality: text
     candidate_cards:
-    - structure.steel.brace-slenderness-and-deformation-capacity
+    - structure.steel.brace-ductility
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.brace-slenderness-and-deformation-capacity: source_checked
+      structure.steel.brace-ductility: source_checked
     verified_cards:
-    - structure.steel.brace-slenderness-and-deformation-capacity
-    verification_note: 原問題の「筋かい細長比と変形能力」を、次の適用条件付き説明と照合：有効細長比が小さい筋かいは、中程度の筋かいより座屈しにくく、許容圧縮応力度と変形性能が高い。
+    - structure.steel.brace-ductility
+    verification_note: 筋かい細長比と変形能力。直接問う判断は筋かいの細長比と塑性変形能力。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 弾性座屈領域の鋼種変更
@@ -2826,7 +2833,7 @@ questions:
       structure.steel.compression-elastic-buckling-strength-independence: source_checked
     verified_cards:
     - structure.steel.compression-elastic-buckling-strength-independence
-    verification_note: 原問題の「弾性座屈領域の鋼種変更」を、次の適用条件付き説明と照合：細長比λが限界細長比Λ以上の弾性座屈領域では、許容圧縮応力度はヤング係数Eとλで決まり、基準強度Fを高くしても変わらない。
+    verification_note: 弾性座屈領域の鋼種変更。直接問う判断は弾性座屈領域と鋼材強度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 降伏比と塑性変形
@@ -2836,10 +2843,10 @@ questions:
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.yield-ratio-smaller-preferred: source_gap
+      structure.steel.yield-ratio-smaller-preferred: source_checked
     verified_cards:
     - structure.steel.yield-ratio-smaller-preferred
-    verification_note: 原問題の「降伏比と塑性変形」を、次の適用条件付き説明と照合：降伏比は降伏点を引張強さで割った値である。
+    verification_note: 降伏比と塑性変形。直接問う判断は降伏比の大小。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2020
   question: 16
@@ -2863,7 +2870,7 @@ questions:
       structure.steel.brace-bolt-count-increases-effective-area: source_checked
     verified_cards:
     - structure.steel.brace-bolt-count-increases-effective-area
-    verification_note: 原問題の「高力ボルト本数と有効断面」を、次の適用条件付き説明と照合：片側接合でボルト本数別の無効長さを用いるとき、同じ断面で材軸方向に2本から3本に増やすと孔欠損は同じで突出脚の控除分が小さくなる。
+    verification_note: 高力ボルト本数と有効断面。直接問う判断は筋かい接合のボルト本数と有効断面積。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: すべり前の繰返し応力
@@ -2876,7 +2883,7 @@ questions:
       structure.steel.friction-joint-repeated-load-below-slip: source_checked
     verified_cards:
     - structure.steel.friction-joint-repeated-load-below-slip
-    verification_note: 原問題の「すべり前の繰返し応力」を、次の適用条件付き説明と照合：すべり耐力以下の繰返し応力なら、ボルト張力低下や摩擦面変化によるすべり耐力の低減を考慮せず、母材について疲労設計する。
+    verification_note: すべり前の繰返し応力。直接問う判断はすべり耐力以下の繰返し応力と摩擦接合。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: すべり前の力伝達
@@ -2889,23 +2896,22 @@ questions:
       structure.steel.friction-joint-pre-slip-force-transfer: source_checked
     verified_cards:
     - structure.steel.friction-joint-pre-slip-force-transfer
-    verification_note: 原問題の「すべり前の力伝達」を、次の適用条件付き説明と照合：すべりが生じるまでは、締付け力による接触面の摩擦で応力を伝え、ボルト軸部のせん断や母材支圧には期待しない。
+    verification_note: すべり前の力伝達。直接問う判断は高力ボルト摩擦接合のすべり前の伝力機構。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 摩擦面数とすべり係数
     modality: text
     candidate_cards:
     - structure.steel.friction-joint-slip-coefficient
-    - structure.steel.high-strength-bolt-allowable-shear-table
+    - structure.steel.slip-planes
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.friction-joint-slip-coefficient: source_gap
-      structure.steel.high-strength-bolt-allowable-shear-table: source_checked
+      structure.steel.friction-joint-slip-coefficient: source_checked
+      structure.steel.slip-planes: source_checked
     verified_cards:
     - structure.steel.friction-joint-slip-coefficient
-    - structure.steel.high-strength-bolt-allowable-shear-table
-    verification_note: 原問題の「摩擦面数とすべり係数」を、次の適用条件付き説明と照合：許容耐力算定のすべり係数は摩擦面数によらず0.45で、溶融亜鉛めっきの場合は0.40とする／ボルト張力Tに対し、一面摩擦は長期0.3T・短期0.45T、二面摩擦は長期0.6T・短期0.9Tとする。
+    verification_note: 摩擦面数とすべり係数。直接問う判断は高力ボルト摩擦接合のすべり係数。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2020
   question: 17
@@ -2922,14 +2928,14 @@ questions:
     objective: 筋かい接合部の耐力順序
     modality: text
     candidate_cards:
-    - structure.steel.brace-capacity-design-joint-overstrength
+    - structure.steel.brace-sequence
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.brace-capacity-design-joint-overstrength: source_checked
+      structure.steel.brace-sequence: source_checked
     verified_cards:
-    - structure.steel.brace-capacity-design-joint-overstrength
-    verification_note: 原問題の「筋かい接合部の耐力順序」を、次の適用条件付き説明と照合：筋かい端部・接合部の破断耐力を、使用する筋かい断面の軸部降伏耐力より十分大きくし、炭素鋼では1.2倍以上、ステンレス鋼では1.5倍以上とする。
+    - structure.steel.brace-sequence
+    verification_note: 筋かい接合部の耐力順序。直接問う判断は筋かい軸部降伏と端部破断の順序。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 横座屈の変形
@@ -2939,10 +2945,10 @@ questions:
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.beam-lateral-buckling: source_gap
+      structure.steel.beam-lateral-buckling: source_checked
     verified_cards:
     - structure.steel.beam-lateral-buckling
-    verification_note: 原問題の「横座屈の変形」を、次の適用条件付き説明と照合：強軸曲げを受けるH形鋼等の開断面梁では、圧縮フランジの面外移動と断面のねじれが連成する横座屈に注意する。
+    verification_note: 横座屈の変形。直接問う判断は梁の横座屈。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 鋼種と弾性変形
@@ -2955,20 +2961,20 @@ questions:
       structure.steel.elastic-deflection-not-reduced-by-higher-steel-grade: source_checked
     verified_cards:
     - structure.steel.elastic-deflection-not-reduced-by-higher-steel-grade
-    verification_note: 原問題の「鋼種と弾性変形」を、次の適用条件付き説明と照合：同一断面・同一材長ならSN400からSN490へ替えても弾性たわみは小さくならない。
+    verification_note: 鋼種と弾性変形。直接問う判断は鋼種の高強度化と弾性たわみ。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 幅厚比と局部座屈
     modality: text
     candidate_cards:
-    - structure.steel.member-local-buckling-width-thickness
+    - structure.steel.thin-section-buckling
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.member-local-buckling-width-thickness: source_checked
+      structure.steel.thin-section-buckling: source_checked
     verified_cards:
-    - structure.steel.member-local-buckling-width-thickness
-    verification_note: 原問題の「幅厚比と局部座屈」を、次の適用条件付き説明と照合：板要素の幅厚比b/tが大きいほど局部座屈しやすく、幅厚比を小さくすると局部座屈を抑えて塑性化後の変形能力・靭性を確保しやすい。
+    - structure.steel.thin-section-buckling
+    verification_note: 幅厚比と局部座屈。直接問う判断は薄い鋼部材と座屈。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2020
   question: 18
@@ -2985,14 +2991,14 @@ questions:
     objective: ルート1-1でも必要な特定天井確認
     modality: text
     candidate_cards:
-    - structure.steel.exam-route-ceiling
+    - structure.steel.exam-route12-eccentricity
     required_objectives:
     - route-nonstructural
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-route-ceiling
-    verification_note: 原問題の「ルート1-1でも必要な特定天井確認」を、次の適用条件付き説明と照合：ルート1-1であっても、特定天井があれば特定天井の技術基準に適合することを確かめる。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route12-eccentricity: source_checked
   - choice: 2
     objective: BCRとBCPの応力割増し
     modality: text
@@ -3000,11 +3006,11 @@ questions:
     - structure.steel.exam-cold-route1
     required_objectives:
     - cold-formed-routes
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-cold-route1
-    verification_note: 同じ柱梁接合形式でBCRの割増し係数がBCPより大きい条件を補足本文で確認。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cold-route1: source_checked
   - choice: 3
     objective: ルート2の塔状比
     modality: text
@@ -3015,8 +3021,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-route2-aspect
-    verification_note: 原問題の「ルート2の塔状比」を、次の適用条件付き説明と照合：鉄骨造ルート2は地上部分の塔状比を4以下とする。
+    verification_note: ルート2の塔状比。直接問う判断はルート2の塔状比。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route2-aspect: source_checked
   - choice: 4
     objective: ルート3局部崩壊の柱耐力
     modality: text
@@ -3027,8 +3035,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-cold-route3-local
-    verification_note: 原問題の「ルート3局部崩壊の柱耐力」を、次の適用条件付き説明と照合：局部崩壊と判定された場合は、通常の保有水平耐力確認に加え、所定の柱の耐力を低減して算定した保有水平耐力が必要値以上となることも確認する。
+    verification_note: ルート3局部崩壊の柱耐力。直接問う判断は冷間成形柱の局部崩壊。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cold-route3-local: source_checked
 - year: 2020
   question: 19
   pdf_page: 14
@@ -3094,8 +3104,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-src-elastic-stiffness
-    verification_note: 原問題の「SRC剛性評価」を、次の適用条件付き説明と照合：SRC架構の応力計算で鋼材の剛比への影響が小さい場合は、全断面にコンクリートのヤング係数を用いて部材剛性を評価できる。
+    verification_note: SRC剛性評価。直接問う判断はSRC架構の応力計算用剛性。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-src-elastic-stiffness: source_checked
   - choice: 4
     objective: CFT内部の力伝達
     modality: text
@@ -3106,8 +3118,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-cft-transfer
-    verification_note: 原問題の「CFT内部の力伝達」を、次の適用条件付き説明と照合：充填コンクリートに力を負担させるには、鋼管との間で応力が伝わるよう設計する。
+    verification_note: CFT内部の力伝達。直接問う判断はCFT柱の鋼管とコンクリート。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cft-transfer: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -3153,11 +3167,11 @@ questions:
     - structure.steel.exam-cft-buckling
     required_objectives:
     - cft-behavior
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-cft-buckling
-    verification_note: 原問題の「CFTの剛性と塑性変形」を、次の適用条件付き説明と照合：CFT柱では充填コンクリートが鋼管の局部座屈を抑え、一般に中空鋼管柱より塑性変形能力を高める。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cft-buckling: source_checked
   - choice: 3
     objective: 露出柱脚のせん断耐力
     modality: text
@@ -3166,10 +3180,10 @@ questions:
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.exposed-base-shear-capacity-not-additive: source_gap
+      structure.steel.exposed-base-shear-capacity-not-additive: source_checked
     verified_cards:
     - structure.steel.exposed-base-shear-capacity-not-additive
-    verification_note: 原問題の「露出柱脚のせん断耐力」を、次の適用条件付き説明と照合：露出柱脚のせん断耐力は、ベースプレート下面の摩擦耐力とアンカーボルトせん断耐力のうち大きい方とし、両者を加算しない。
+    verification_note: 露出柱脚のせん断耐力。直接問う判断は露出柱脚のせん断耐力。
     coverage_level: learning_claim_in_card_question_or_explanation
   excluded_choices:
   - choice: 1
@@ -3219,8 +3233,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-charpy-energy
-    verification_note: 原問題の「シャルピー値と脆性破壊」を、次の適用条件付き説明と照合：シャルピー吸収エネルギーは切欠き試験片の破壊に要したエネルギーであり、大きいほど衝撃的な脆性破壊に抵抗する能力が高い。
+    verification_note: シャルピー値と脆性破壊。直接問う判断はシャルピー吸収エネルギー。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-charpy-energy: source_checked
   - choice: 2
     objective: SN490の記号
     modality: text
@@ -3231,8 +3247,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-sn490-symbol
-    verification_note: 原問題の「SN490の記号」を、次の適用条件付き説明と照合：SN490Bの490は引張強さの下限値490N/mm²を表す。
+    verification_note: SN490の記号。直接問う判断はSN490Bの数値の意味。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sn490-symbol: source_checked
   - choice: 3
     objective: アルミニウムの熱膨張
     modality: text
@@ -3243,20 +3261,22 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-aluminum-expansion
-    verification_note: 原問題の「アルミニウムの熱膨張」を、次の適用条件付き説明と照合：常温付近のアルミニウム合金の線膨張係数は炭素鋼の約2倍である。
+    verification_note: アルミニウムの熱膨張。直接問う判断は鋼とアルミニウムの熱膨張。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-aluminum-expansion: source_checked
   - choice: 4
     objective: ステンレスと炭素鋼の比較
     modality: text
     candidate_cards:
-    - structure.steel.exam-sus-f
+    - structure.steel.exam-sus-offset
     required_objectives:
     - material-special
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-sus-f
-    verification_note: 原問題の「ステンレスと炭素鋼の比較」を、次の適用条件付き説明と照合：建築構造用SUS304Aの基準強度は235N/mm²であり、SN400Bの該当板厚のFと同じ値である。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sus-offset: source_checked
 - year: 2020
   question: 30
   pdf_page: 17
@@ -3372,14 +3392,14 @@ questions:
     objective: S造とRC造の減衰
     modality: text
     candidate_cards:
-    - structure.steel.exam-steel-damping
+    - structure.steel.exam-steel-period
     required_objectives:
     - steel-damping
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-steel-damping
-    verification_note: 原問題の「S造とRC造の減衰」を、次の適用条件付き説明と照合：一般的な内部粘性減衰の設定では、鉄骨造の方がRC造より小さく、代表例としてS造2％、RC造3％が用いられる。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-steel-period: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -3486,7 +3506,7 @@ questions:
       structure.steel.frame-column-buckling-length-restraint: source_checked
     verified_cards:
     - structure.steel.frame-column-buckling-length-restraint
-    verification_note: 原問題の「移動可能架構の座屈長さ」を、次の適用条件付き説明と照合：節点の水平移動を許すと、両端の回転を完全に止めた理想条件で階高と等しく、端に回転の余地があると階高より長くなる。水平移動を拘束した理想柱では両端ピンで階高、両端固定で階高の半分。
+    verification_note: 移動可能架構の座屈長さ。直接問う判断はラーメン柱の水平移動拘束と座屈長さ。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 鋼種と幅厚比
@@ -3499,7 +3519,7 @@ questions:
       structure.steel.width-thickness-limit-decreases-with-strength: source_checked
     verified_cards:
     - structure.steel.width-thickness-limit-decreases-with-strength
-    verification_note: 原問題の「鋼種と幅厚比」を、次の適用条件付き説明と照合：塑性変形能力確保のための幅厚比上限は、基準強度Fが大きいほど小さく厳しくなる。
+    verification_note: 鋼種と幅厚比。直接問う判断は基準強度と幅厚比上限。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 降伏比と靱性
@@ -3509,10 +3529,10 @@ questions:
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.yield-ratio-smaller-preferred: source_gap
+      structure.steel.yield-ratio-smaller-preferred: source_checked
     verified_cards:
     - structure.steel.yield-ratio-smaller-preferred
-    verification_note: 原問題の「降伏比と靱性」を、次の適用条件付き説明と照合：降伏比は降伏点を引張強さで割った値である。
+    verification_note: 降伏比と靱性。直接問う判断は降伏比の大小。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 横補剛配置
@@ -3525,7 +3545,7 @@ questions:
       structure.steel.full-plastic-lateral-bracing-placement-methods: source_checked
     verified_cards:
     - structure.steel.full-plastic-lateral-bracing-placement-methods
-    verification_note: 原問題の「横補剛配置」を、次の適用条件付き説明と照合：保有耐力横補剛には、梁全長へ均等配置する方法と、梁端など曲げモーメントが大きい部分へ多く配置する方法がある。
+    verification_note: 横補剛配置。直接問う判断は保有耐力横補剛の配置方法。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2021
   question: 16
@@ -3542,27 +3562,25 @@ questions:
     objective: 肌すきとフィラープレート
     modality: text
     candidate_cards:
-    - structure.steel.friction-joint-gap-filler-rule
+    - structure.steel.gap-filler
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.friction-joint-gap-filler-rule: source_checked
+      structure.steel.gap-filler: source_checked
     verified_cards:
-    - structure.steel.friction-joint-gap-filler-rule
-    verification_note: 原問題の「肌すきとフィラープレート」を、次の適用条件付き説明と照合：高力ボルト摩擦接合では、肌すきが1mm以下ならフィラー処理は不要、1mmを超えると両面を摩擦面処理したフィラープレートを挿入する。
+    - structure.steel.gap-filler
+    verification_note: 肌すきとフィラープレート。直接問う判断は肌すきとフィラープレートの要否。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 二面摩擦の短期許容値
     modality: text
     candidate_cards:
-    - structure.steel.high-strength-bolt-allowable-shear-table
+    - structure.steel.slip-planes
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.high-strength-bolt-allowable-shear-table: source_checked
-    verified_cards:
-    - structure.steel.high-strength-bolt-allowable-shear-table
-    verification_note: 原問題の「二面摩擦の短期許容値」を、次の適用条件付き説明と照合：ボルト張力Tに対し、一面摩擦は長期0.3T・短期0.45T、二面摩擦は長期0.6T・短期0.9Tとする。
+      structure.steel.slip-planes: source_checked
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 溶接形式とせん断許容値
@@ -3575,7 +3593,7 @@ questions:
       structure.steel.weld-throat-allowable-shear-independent-of-joint-form: source_checked
     verified_cards:
     - structure.steel.weld-throat-allowable-shear-independent-of-joint-form
-    verification_note: 原問題の「溶接形式とせん断許容値」を、次の適用条件付き説明と照合：同じ基準強度なら、完全溶込み・部分溶込み・すみ肉の各溶接で、のど断面の許容せん断応力度は等しい。
+    verification_note: 溶接形式とせん断許容値。直接問う判断は溶接継目の形式と許容せん断応力度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 梁端耐力とスカラップ欠損
@@ -3588,7 +3606,7 @@ questions:
       structure.steel.beam-end-strength-section-loss-and-tube-deformation: source_checked
     verified_cards:
     - structure.steel.beam-end-strength-section-loss-and-tube-deformation
-    verification_note: 原問題の「梁端耐力とスカラップ欠損」を、次の適用条件付き説明と照合：梁端最大耐力は、フランジ・ウェブを完全溶込み溶接しても、鋼管フランジの面外変形とスカラップ等の断面欠損を考慮して算定する。
+    verification_note: 梁端耐力とスカラップ欠損。直接問う判断は角形鋼管柱・H形鋼梁仕口の梁端最大耐力。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2021
   question: 17
@@ -3605,27 +3623,27 @@ questions:
     objective: 露出柱脚の設計応力
     modality: text
     candidate_cards:
-    - structure.steel.exposed-base-model-by-design-target
+    - structure.steel.base-top-moment
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.exposed-base-model-by-design-target: source_checked
-    verified_cards:
-    - structure.steel.exposed-base-model-by-design-target
-    verification_note: 原問題の「露出柱脚の設計応力」を、次の適用条件付き説明と照合：アンカーボルト本数が少ない露出柱脚はほぼピンだが完全なピンではない。
+      structure.steel.base-top-moment: source_checked
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 圧縮フランジの横補剛
     modality: text
     candidate_cards:
-    - structure.steel.lateral-bracing-enables-full-plastic-moment
+    - structure.steel.h-section-strong-axis-lateral-restraint
+    - structure.steel.first-stage-bending-check-not-plastic-bracing-check
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.lateral-bracing-enables-full-plastic-moment: source_checked
+      structure.steel.h-section-strong-axis-lateral-restraint: source_checked
+      structure.steel.first-stage-bending-check-not-plastic-bracing-check: source_checked
     verified_cards:
-    - structure.steel.lateral-bracing-enables-full-plastic-moment
-    verification_note: 原問題の「圧縮フランジの横補剛」を、次の適用条件付き説明と照合：圧縮側フランジの横変位を拘束する横補剛を設け、梁端が十分回転変形するまで横座屈を防ぐ。
+    - structure.steel.h-section-strong-axis-lateral-restraint
+    verification_note: 圧縮フランジの横補剛。直接問う判断は強軸曲げを受けるH形鋼の横座屈対応。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 強度鋼による梁せい変更
@@ -3638,7 +3656,7 @@ questions:
       structure.steel.higher-strength-steel-reduces-depth-only-strength-governs: source_checked
     verified_cards:
     - structure.steel.higher-strength-steel-reduces-depth-only-strength-governs
-    verification_note: 原問題の「強度鋼による梁せい変更」を、次の適用条件付き説明と照合：強度で断面が決まる場合は鋼材の強度を上げると梁せいを小さくできることがある。剛性とたわみには別途余裕が必要。
+    verification_note: 強度鋼による梁せい変更。直接問う判断は強度支配部材での高強度鋼による断面縮小。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 角形鋼管小梁の曲げ
@@ -3646,12 +3664,10 @@ questions:
     candidate_cards:
     - structure.steel.no-lateral-buckling-section-allowable-bending
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
       structure.steel.no-lateral-buckling-section-allowable-bending: source_checked
-    verified_cards:
-    - structure.steel.no-lateral-buckling-section-allowable-bending
-    verification_note: 原問題の「角形鋼管小梁の曲げ」を、次の適用条件付き説明と照合：鋼管・箱形断面、又は弱軸曲げを受ける対称H形断面は、幅厚比・径厚比の制限を満たせば、材長にかかわらず許容曲げ応力度を許容引張応力度と同じ値にできる。
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2021
   question: 18
@@ -3668,14 +3684,14 @@ questions:
     objective: ルート1-1の確認項目
     modality: text
     candidate_cards:
-    - structure.steel.exam-route11-checks
+    - structure.steel.exam-route12-eccentricity
     required_objectives:
     - route-checks
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-route11-checks
-    verification_note: 原問題の「ルート1-1の確認項目」を、次の適用条件付き説明と照合：ルート1-1では、偏心率・剛性率・層間変形角の数値確認は要求されない。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route12-eccentricity: source_checked
   - choice: 2
     objective: ルート1-2の横補剛
     modality: text
@@ -3686,20 +3702,22 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-route12-bracing
-    verification_note: 原問題の「ルート1-2の横補剛」を、次の適用条件付き説明と照合：ルート1-2の大梁は保有耐力横補剛を満たす必要があり、許容曲げ応力度を計算するだけでは代替できない。
+    verification_note: ルート1-2の横補剛。直接問う判断はルート1-2の梁の横補剛。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route12-bracing: source_checked
   - choice: 3
     objective: ルート2筋かい分担率
     modality: text
     candidate_cards:
-    - structure.steel.brace-share-seismic-stress-amplification
+    - structure.steel.share-amplify
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.brace-share-seismic-stress-amplification: source_checked
+      structure.steel.share-amplify: source_checked
     verified_cards:
-    - structure.steel.brace-share-seismic-stress-amplification
-    verification_note: 原問題の「ルート2筋かい分担率」を、次の適用条件付き説明と照合：鉄骨造のルート2の地上階で地震時応力の割増し倍率の下限は、筋かい水平力分担率βが5/7以下なら1＋0.7β、5/7を超えるときは1.5。
+    - structure.steel.share-amplify
+    verification_note: ルート2筋かい分担率。直接問う判断はルート2で筋かい分担率に応じた割増しが必要か。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: Dsと柱梁パネル
@@ -3711,8 +3729,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-panel-ds
-    verification_note: 原問題の「Dsと柱梁パネル」を、次の適用条件付き説明と照合：通常の鉄骨造ルート3のDs算定では、柱梁接合部パネルの耐力を考慮する必要はない。
+    verification_note: Dsと柱梁パネル。直接問う判断は柱梁接合部パネルとDs。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-panel-ds: source_checked
 - year: 2021
   question: 19
   pdf_page: 13
@@ -3778,20 +3798,22 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-src-embedded-min
-    verification_note: 原問題の「SRC埋込み柱脚の耐力」を、次の適用条件付き説明と照合：SRC埋込み柱脚の鉄骨部分の曲げ終局耐力は、鉄骨断面の耐力と埋込み部の耐力の小さい方とする。
+    verification_note: SRC埋込み柱脚の耐力。直接問う判断はSRC埋込み柱脚の鉄骨部分。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-src-embedded-min: source_checked
   - choice: 4
     objective: SRC鉄骨形式と靱性
     modality: text
     candidate_cards:
-    - structure.steel.exam-src-web-type
+    - structure.steel.exam-src-shear
     required_objectives:
     - src-strength
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-src-web-type
-    verification_note: 原問題の「SRC鉄骨形式と靱性」を、次の適用条件付き説明と照合：充腹形の鉄骨はウェブがせん断に抵抗し、格子形に比べて、ひび割れ後の剛性や靱性の確保に有利である。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-src-shear: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -3818,8 +3840,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-damper-plasticity
-    verification_note: 原問題の「履歴型鋼材ダンパーの塑性化」を、次の適用条件付き説明と照合：鋼材履歴型ダンパーは繰返し塑性変形による履歴エネルギー吸収を利用する。
+    verification_note: 履歴型鋼材ダンパーの塑性化。直接問う判断は鋼材ダンパーの働き。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-damper-plasticity: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -3841,15 +3865,13 @@ questions:
   - choice: 3
     objective: RC耐震改修の鉄骨ブレース
     modality: text
-    candidate_cards:
-    - structure.steel.exam-steel-retrofit
+    candidate_cards: []
     required_objectives:
     - steel-retrofit
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-steel-retrofit
-    verification_note: 原問題の「RC耐震改修の鉄骨ブレース」を、次の適用条件付き説明と照合：枠付き鉄骨ブレースの増設は建物の水平耐力を高める補強方法である。
+    coverage: gap
+    verification_note: 今回の鉄骨構造の直接出題の対象外。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit: {}
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -3872,14 +3894,14 @@ questions:
     objective: RC柱S梁の力伝達
     modality: text
     candidate_cards:
-    - structure.steel.exam-mixed-rc-s-transfer
+    - structure.steel.exam-cft-transfer
     required_objectives:
     - mixed-frame
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-mixed-rc-s-transfer
-    verification_note: 原問題の「RC柱S梁の力伝達」を、次の適用条件付き説明と照合：RC柱・S梁の混合構造では、異種部材間の応力伝達を確認し、接合部のせん断、支圧、付着・定着等の破壊を防止する。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cft-transfer: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -3930,8 +3952,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-carbon-weldability
-    verification_note: 原問題の「炭素量と靱性溶接性」を、次の適用条件付き説明と照合：構造用炭素鋼では、炭素量の増加は強度・硬さを高める一方で、溶接性や伸び能力を低下させる傾向がある。
+    verification_note: 炭素量と靱性溶接性。直接問う判断は炭素量と鋼材の性能。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-carbon-weldability: source_checked
   - choice: 2
     objective: 圧延方向と板厚方向
     modality: text
@@ -3942,24 +3966,28 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-steel-anisotropy
-    verification_note: 原問題の「圧延方向と板厚方向」を、次の適用条件付き説明と照合：熱間圧延鋼材は異方性をもち、一般に板厚方向の強度は圧延方向やその直角方向より小さい傾向がある。
+    verification_note: 圧延方向と板厚方向。直接問う判断は圧延鋼材の方向別性質。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-steel-anisotropy: source_checked
   - choice: 3
     objective: SN490Bの規格値
     modality: text
     candidate_cards:
     - structure.steel.exam-sn490-symbol
-    - structure.steel.exam-sn490-f40
+    - structure.steel.exam-sn-thickness-f
     - structure.steel.exam-sn-yield-range
     required_objectives:
     - material-sn-strength
     coverage: verified
     verified_cards:
     - structure.steel.exam-sn490-symbol
-    - structure.steel.exam-sn490-f40
-    - structure.steel.exam-sn-yield-range
-    verification_note: 原問題の「SN490Bの規格値」を、次の適用条件付き説明と照合：SN490Bの490は引張強さの下限値490N/mm²を表す／板厚40mm以下のSN490BではF=325N/mm²であり、短期許容引張応力度はFに等しい／SN490B鋼板の板厚12mm以上40mm以下では、降伏点又は耐力に下限・上限がある。
+    verification_note: SN490Bの規格値。直接問う判断はSN490Bの数値の意味。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sn490-symbol: source_checked
+      structure.steel.exam-sn-thickness-f: source_checked
+      structure.steel.exam-sn-yield-range: source_checked
   - choice: 4
     objective: TMCP鋼と板厚
     modality: text
@@ -3970,8 +3998,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-tmcp-thick-plate
-    verification_note: 原問題の「TMCP鋼と板厚」を、次の適用条件付き説明と照合：建築構造用TMCP鋼は熱加工制御により、所定の製品範囲では板厚40mm超100mm以下でも40mm以下と同じ基準強度Fを確保できる。
+    verification_note: TMCP鋼と板厚。直接問う判断はTMCP鋼の厚板への適用。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-tmcp-thick-plate: source_checked
 - year: 2021
   question: 30
   pdf_page: 17
@@ -4184,10 +4214,10 @@ questions:
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.beam-deflection-check-omission: source_gap
+      structure.steel.beam-deflection-check-omission: source_checked
     verified_cards:
     - structure.steel.beam-deflection-check-omission
-    verification_note: 原問題の「たわみ確認と梁せい」を、次の適用条件付き説明と照合：梁せいが有効長さの1/15を超える場合と、ちょうど等しい場合を区別する。
+    verification_note: たわみ確認と梁せい。直接問う判断は梁たわみ検討の省略条件。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 埋込み柱脚の力伝達
@@ -4200,7 +4230,7 @@ questions:
       structure.steel.embedded-base-force-transfer: source_checked
     verified_cards:
     - structure.steel.embedded-base-force-transfer
-    verification_note: 原問題の「埋込み柱脚の力伝達」を、次の適用条件付き説明と照合：曲げモーメントとせん断力は埋込み部の上下の側面の支圧で、圧縮軸力はベースプレート下面から下部構造へ伝える。引抜きはこの経路の対象外。
+    verification_note: 埋込み柱脚の力伝達。直接問う判断は埋込み柱脚の応力伝達。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 冷間成形柱ルート1-1
@@ -4212,8 +4242,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-cold-route1
-    verification_note: 原問題の「冷間成形柱ルート1-1」を、次の適用条件付き説明と照合：ルート1で冷間成形角形鋼管柱を用いる場合、Coを0.3以上とした計算に加え、鋼管の種類等に応じて柱の地震時応力を割り増す。
+    verification_note: 冷間成形柱ルート1-1。直接問う判断は冷間成形柱のルート1。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cold-route1: source_checked
   - choice: 4
     objective: 一次設計と保有耐力横補剛
     modality: text
@@ -4225,7 +4257,7 @@ questions:
       structure.steel.first-stage-bending-check-not-plastic-bracing-check: source_checked
     verified_cards:
     - structure.steel.first-stage-bending-check-not-plastic-bracing-check
-    verification_note: 原問題の「一次設計と保有耐力横補剛」を、次の適用条件付き説明と照合：地震時に梁端が塑性化するH形鋼梁は、一次設計の許容曲げ応力度検討だけでは塑性変形能力を確認できず、二次設計で保有耐力横補剛を確認する。
+    verification_note: 一次設計と保有耐力横補剛。直接問う判断は一次設計の許容曲げ検討と保有耐力横補剛の区別。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2022
   question: 16
@@ -4249,7 +4281,7 @@ questions:
       structure.steel.limit-slenderness-strength-relation: source_checked
     verified_cards:
     - structure.steel.limit-slenderness-strength-relation
-    verification_note: 原問題の「限界細長比とF値」を、次の適用条件付き説明と照合：応力度が基準強度Fの60%となる弾性座屈・非弾性座屈の境界を限界細長比といい、Λ=√(π²E/(0.6F))である。
+    verification_note: 限界細長比とF値。直接問う判断は限界細長比と基準強度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 床鉛直振動と梁剛性
@@ -4261,20 +4293,22 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-floor-frequency
-    verification_note: 原問題の「床鉛直振動と梁剛性」を、次の適用条件付き説明と照合：梁の曲げ剛性が小さくなると、床の鉛直方向の固有周期が長くなり、固有振動数は低くなる。
+    verification_note: 床鉛直振動と梁剛性。直接問う判断は床の鉛直振動と梁剛性。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-floor-frequency: source_checked
   - choice: 3
     objective: 断面二次半径と圧縮許容値
     modality: text
     candidate_cards:
-    - structure.steel.compression-member-slenderness
+    - structure.steel.radius-compression
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.compression-member-slenderness: source_checked
+      structure.steel.radius-compression: source_checked
     verified_cards:
-    - structure.steel.compression-member-slenderness
-    verification_note: 原問題の「断面二次半径と圧縮許容値」を、次の適用条件付き説明と照合：圧縮材の細長比はλ=Lk/iで表し、座屈長さLkが短いほど、また断面二次半径iが大きいほど細長比は小さくなり、全体座屈しにくく許容圧縮応力度は大きくなる。
+    - structure.steel.radius-compression
+    verification_note: 断面二次半径と圧縮許容値。直接問う判断は断面二次半径と許容圧縮応力度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 弱軸曲げの許容値
@@ -4287,7 +4321,7 @@ questions:
       structure.steel.no-lateral-buckling-section-allowable-bending: source_checked
     verified_cards:
     - structure.steel.no-lateral-buckling-section-allowable-bending
-    verification_note: 原問題の「弱軸曲げの許容値」を、次の適用条件付き説明と照合：鋼管・箱形断面、又は弱軸曲げを受ける対称H形断面は、幅厚比・径厚比の制限を満たせば、材長にかかわらず許容曲げ応力度を許容引張応力度と同じ値にできる。
+    verification_note: 弱軸曲げの許容値。直接問う判断は横座屈しない断面の許容曲げ応力度。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2022
   question: 17
@@ -4311,7 +4345,7 @@ questions:
       structure.steel.wider-flange-reduces-bracing-demand: source_checked
     verified_cards:
     - structure.steel.wider-flange-reduces-bracing-demand
-    verification_note: 原問題の「フランジ幅と横補剛数」を、次の適用条件付き説明と照合：梁長・梁せい・断面積・ウェブ厚が同じで局部座屈がなければ、フランジ幅を広げると弱軸細長比は小さくなる。均等配置の必要箇所数は切上げ後の値が変わるときに減る。
+    verification_note: フランジ幅と横補剛数。直接問う判断はフランジ幅と横座屈・横補剛数。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 軽量建物の暴風時荷重組合せ
@@ -4323,23 +4357,22 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-light-building-wind
-    verification_note: 原問題の「軽量建物の暴風時荷重組合せ」を、次の適用条件付き説明と照合：軽量建物の柱継手・柱脚では、積載荷重を除くと引張り・引抜きに不利になる場合があるため、その荷重組合せも確認する。
+    verification_note: 軽量建物の暴風時荷重組合せ。直接問う判断は軽量鉄骨建物の柱脚荷重。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-light-building-wind: source_checked
   - choice: 3
     objective: 筋かい細長比と履歴特性
     modality: text
     candidate_cards:
-    - structure.steel.brace-slenderness-and-deformation-capacity
+    - structure.steel.brace-ductility
     - structure.steel.brace-hysteresis-by-slenderness
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.brace-slenderness-and-deformation-capacity: source_checked
+      structure.steel.brace-ductility: source_checked
       structure.steel.brace-hysteresis-by-slenderness: source_checked
-    verified_cards:
-    - structure.steel.brace-slenderness-and-deformation-capacity
-    - structure.steel.brace-hysteresis-by-slenderness
-    verification_note: 原問題の「筋かい細長比と履歴特性」を、次の適用条件付き説明と照合：有効細長比が小さい筋かいは、中程度の筋かいより座屈しにくく、許容圧縮応力度と変形性能が高い／細長比が大きいX形筋かい架構は小荷重で変形が進み原点付近のエネルギー吸収が小さい。
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 鋼管柱の筋かい取付補強
@@ -4352,7 +4385,7 @@ questions:
       structure.steel.brace-to-hollow-column-diaphragm-reinforcement: source_checked
     verified_cards:
     - structure.steel.brace-to-hollow-column-diaphragm-reinforcement
-    verification_note: 原問題の「鋼管柱の筋かい取付補強」を、次の適用条件付き説明と照合：冷間成形角形鋼管柱に筋かいを接合するときは、通し・内・外ダイアフラムなどで局部変形を防ぐ。
+    verification_note: 鋼管柱の筋かい取付補強。直接問う判断は中空角形鋼管柱への筋かい接合補強。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2022
   question: 18
@@ -4376,7 +4409,7 @@ questions:
       structure.steel.multipass-heat-input-interpass-upper-control: source_checked
     verified_cards:
     - structure.steel.multipass-heat-input-interpass-upper-control
-    verification_note: 原問題の「入熱量とパス間温度」を、次の適用条件付き説明と照合：多パス溶接では入熱量とパス間温度を規定上限以内に管理する。
+    verification_note: 入熱量とパス間温度。直接問う判断は入熱量・パス間温度と溶接部強度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: ノンスカラップの効果
@@ -4389,7 +4422,7 @@ questions:
       structure.steel.no-scallop-improves-beam-end-ductility: source_checked
     verified_cards:
     - structure.steel.no-scallop-improves-beam-end-ductility
-    verification_note: 原問題の「ノンスカラップの効果」を、次の適用条件付き説明と照合：梁ウェブのスカラップ底はひずみが集中しやすいため、ノンスカラップ工法又はひずみを緩和する形状にすると塑性変形能力の向上を期待できる。
+    verification_note: ノンスカラップの効果。直接問う判断はスカラップと梁端の塑性変形能力。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 摩擦接合の引張せん断相関
@@ -4402,20 +4435,18 @@ questions:
       structure.steel.friction-joint-shear-tension-interaction: source_checked
     verified_cards:
     - structure.steel.friction-joint-shear-tension-interaction
-    verification_note: 原問題の「摩擦接合の引張せん断相関」を、次の適用条件付き説明と照合：せん断力と引張力を同時に受ける摩擦接合では、引張力の大きさに応じて許容せん断耐力を低減する。
+    verification_note: 摩擦接合の引張せん断相関。直接問う判断は高力ボルト摩擦接合のせん断・引張相互作用。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 突出脚の無効部分
     modality: text
     candidate_cards:
-    - structure.steel.angle-channel-brace-effective-area
+    - structure.steel.brace-bolt-count-increases-effective-area
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.angle-channel-brace-effective-area: source_checked
-    verified_cards:
-    - structure.steel.angle-channel-brace-effective-area
-    verification_note: 原問題の「突出脚の無効部分」を、次の適用条件付き説明と照合：片側接合の山形鋼・溝形鋼引張ブレースでボルト孔欠損と突出脚の無効部分を控除する。許容応力度計算で突出脚の半分を引く略算と本数別の評価を区別する。
+      structure.steel.brace-bolt-count-increases-effective-area: source_checked
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2022
   question: 19
@@ -4482,20 +4513,22 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-src-allowable-shear
-    verification_note: 原問題の「SRC柱許容せん断の累加」を、次の適用条件付き説明と照合：SRC柱の短期許容せん断の検定では、鉄骨部分とRC部分のそれぞれについて、その許容せん断力が分担する設計用せん断力を下回らないようにする。
+    verification_note: SRC柱許容せん断の累加。直接問う判断はSRC柱の短期許容せん断。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-src-allowable-shear: source_checked
   - choice: 2
     objective: SRC柱梁接合部の配筋
     modality: text
     candidate_cards:
-    - structure.steel.exam-src-web-hole
+    - structure.steel.beam-flange-web-force-sharing
     required_objectives:
     - src-detail
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-src-web-hole
-    verification_note: 原問題の「SRC柱梁接合部の配筋」を、次の適用条件付き説明と照合：SRC接合部では必要な断面性能を確認して鉄骨ウェブに鉄筋の貫通孔を設けられるが、鉄骨フランジに同様の貫通孔を設けてはならない。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.beam-flange-web-force-sharing: source_checked
   excluded_choices:
   - choice: 3
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -4516,14 +4549,14 @@ questions:
     objective: ダンパー取付部変形のモデル化
     modality: text
     candidate_cards:
-    - structure.steel.exam-damper-connection
+    - structure.steel.support-efficiency
     required_objectives:
     - damper-connection
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-damper-connection
-    verification_note: 原問題の「ダンパー取付部変形のモデル化」を、次の適用条件付き説明と照合：取付部・支持部材の剛性を確保すると、層間変位をダンパーの有効変形として伝えやすくなる。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.support-efficiency: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -4552,8 +4585,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-route-direction
-    verification_note: 原問題の「方向別の耐震ルート」を、次の適用条件付き説明と照合：鉄骨造の耐震計算ルートは、適用条件を満たせば方向ごとに異なるものを採用できる。
+    verification_note: 方向別の耐震ルート。直接問う判断は方向別の計算ルート。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route-direction: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -4579,11 +4614,11 @@ questions:
     - structure.steel.exam-composite-stud
     required_objectives:
     - composite-stud
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-composite-stud
-    verification_note: 原問題の「S架構の床スラブ緊結」を、次の適用条件付き説明と照合：スタッド等のシアコネクターは鉄骨梁とRC床スラブの間でせん断力を伝え、一体として曲げに抵抗させる。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-composite-stud: source_checked
   excluded_choices:
   - choice: 2
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -4634,8 +4669,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-sulfur-toughness
-    verification_note: 原問題の「硫黄と靱性板厚方向性能」を、次の適用条件付き説明と照合：硫黄含有量が少ないほど、一般にシャルピー吸収エネルギーや板厚方向の絞り値は大きくなる。
+    verification_note: 硫黄と靱性板厚方向性能。直接問う判断は硫黄と板厚方向性能。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sulfur-toughness: source_checked
   - choice: 2
     objective: 冷間曲げと性能
     modality: text
@@ -4646,8 +4683,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-cold-forming
-    verification_note: 原問題の「冷間曲げと性能」を、次の適用条件付き説明と照合：小さな曲げ半径での冷間曲げは加工硬化を生じ、強度を高める一方で変形能力を低下させる。
+    verification_note: 冷間曲げと性能。直接問う判断は鋼材の冷間曲げ加工。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cold-forming: source_checked
   - choice: 3
     objective: SN-Cの板厚方向規定
     modality: text
@@ -4658,8 +4697,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-sn-c-thickness
-    verification_note: 原問題の「SN-Cの板厚方向規定」を、次の適用条件付き説明と照合：SN材C種はB種の性能に加えて板厚方向の絞り値が規定され、板厚方向に引張力を受ける部材に適する。
+    verification_note: SN-Cの板厚方向規定。直接問う判断はSN材のB種とC種。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sn-c-thickness: source_checked
   - choice: 4
     objective: SN-Aの適用
     modality: text
@@ -4670,8 +4711,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-sn-a-use
-    verification_note: 原問題の「SN-Aの適用」を、次の適用条件付き説明と照合：SN400Aは降伏後の変形能力を保証する材料ではなく、弾性範囲で使う部位を基本とする。
+    verification_note: SN-Aの適用。直接問う判断はSN材のA種の用途。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sn-a-use: source_checked
 - year: 2022
   question: 30
   pdf_page: 17
@@ -4794,8 +4837,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-steel-period
-    verification_note: 原問題の「S造の略算固有周期」を、次の適用条件付き説明と照合：鉄骨造の設計用一次固有周期は、略算ではT=0.03h[s]とする。
+    verification_note: S造の略算固有周期。直接問う判断は鉄骨造の略算固有周期。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-steel-period: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -4902,7 +4947,7 @@ questions:
       structure.steel.h-beam-allowable-bending-inputs: source_checked
     verified_cards:
     - structure.steel.h-beam-allowable-bending-inputs
-    verification_note: 原問題の「H梁許容曲げの入力」を、次の適用条件付き説明と照合：H形断面梁の許容曲げ応力度は、鋼種・断面寸法だけでなく曲げモーメント分布と圧縮フランジの支点間距離を考慮して算定する。
+    verification_note: H梁許容曲げの入力。直接問う判断はH形断面梁の許容曲げ応力度を決める要素。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 継手形式と疲労強さ
@@ -4915,7 +4960,7 @@ questions:
       structure.steel.reference-fatigue-strength-joint-type: source_checked
     verified_cards:
     - structure.steel.reference-fatigue-strength-joint-type
-    verification_note: 原問題の「継手形式と疲労強さ」を、次の適用条件付き説明と照合：梁フランジの代表的な継手区分の基準疲労強さ（2×10^6回に対応する応力範囲）は、高力ボルト摩擦接合部140N/mm²、完全溶込み溶接継手100N/mm²である。
+    verification_note: 継手形式と疲労強さ。直接問う判断は接合形式別の基準疲労強さ。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 柱継手の位置
@@ -4923,12 +4968,10 @@ questions:
     candidate_cards:
     - structure.steel.column-splice-near-midstory
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
       structure.steel.column-splice-near-midstory: source_checked
-    verified_cards:
-    - structure.steel.column-splice-near-midstory
-    verification_note: 原問題の「柱継手の位置」を、次の適用条件付き説明と照合：柱・梁の継手は部材に生じる力が小さい位置へ設ける。
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 露出柱脚のRC柱類似モデル
@@ -4941,7 +4984,7 @@ questions:
       structure.steel.exposed-base-rc-analogy-for-axial-and-bending: source_checked
     verified_cards:
     - structure.steel.exposed-base-rc-analogy-for-axial-and-bending
-    verification_note: 原問題の「露出柱脚のRC柱類似モデル」を、次の適用条件付き説明と照合：ベースプレート寸法をRC柱断面、引張側アンカーボルトを鉄筋とみなして許容応力度設計する。
+    verification_note: 露出柱脚のRC柱類似モデル。直接問う判断は軸力・曲げを受ける露出柱脚のRC柱類似設計。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2023
   question: 16
@@ -4960,25 +5003,23 @@ questions:
     candidate_cards:
     - structure.steel.partial-penetration-weld-applicability
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.partial-penetration-weld-applicability: source_gap
-    verified_cards:
-    - structure.steel.partial-penetration-weld-applicability
-    verification_note: 原問題の「部分溶込み適用制限」を、次の適用条件付き説明と照合：部分溶込み溶接は、溶接線直角方向の引張、溶接線を軸とする曲げ、又は繰返し荷重を受ける部分には用いない。
+      structure.steel.partial-penetration-weld-applicability: source_checked
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 母材対応の溶接許容値
     modality: text
     candidate_cards:
-    - structure.steel.weld-allowable-stress-full-penetration
+    - structure.steel.butt-allowable
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.weld-allowable-stress-full-penetration: source_gap
+      structure.steel.butt-allowable: source_checked
     verified_cards:
-    - structure.steel.weld-allowable-stress-full-penetration
-    verification_note: 原問題の「母材対応の溶接許容値」を、次の適用条件付き説明と照合：完全溶込み溶接部は、長期の圧縮・引張・曲げをF/1.5、長期せん断をF/(1.5√3)、短期の圧縮・引張・曲げをF、短期せん断をF/√3とする。
+    - structure.steel.butt-allowable
+    verification_note: 母材対応の溶接許容値。直接問う判断は完全溶込みで母材と同じ許容値を使う条件。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 高力ボルト溶接併用順序
@@ -4991,20 +5032,20 @@ questions:
       structure.steel.combined-bolt-weld-construction-order: source_checked
     verified_cards:
     - structure.steel.combined-bolt-weld-construction-order
-    verification_note: 原問題の「高力ボルト溶接併用順序」を、次の適用条件付き説明と照合：高力ボルト摩擦接合とすみ肉溶接を一つの継手で併用し、先にボルトを本締めする場合は許容耐力を加算できる。溶接が先なら溶接に全応力を負担させる。
+    verification_note: 高力ボルト溶接併用順序。直接問う判断は高力ボルト・溶接併用継手の施工順序。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 高力ボルト孔径
     modality: text
     candidate_cards:
-    - structure.steel.high-strength-bolt-hole-clearance
+    - structure.steel.m22-hole
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.high-strength-bolt-hole-clearance: source_gap
+      structure.steel.m22-hole: source_checked
     verified_cards:
-    - structure.steel.high-strength-bolt-hole-clearance
-    verification_note: 原問題の「高力ボルト孔径」を、次の適用条件付き説明と照合：高力ボルトの孔径は原則として軸径+2mm以下とし、軸径27mm以上で構造耐力上支障がない場合は+3mmまでとできる。
+    - structure.steel.m22-hole
+    verification_note: 高力ボルト孔径。直接問う判断はM22の高力ボルト孔径の上限。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2023
   question: 17
@@ -5023,12 +5064,10 @@ questions:
     candidate_cards:
     - structure.steel.width-thickness-limit-decreases-with-strength
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
       structure.steel.width-thickness-limit-decreases-with-strength: source_checked
-    verified_cards:
-    - structure.steel.width-thickness-limit-decreases-with-strength
-    verification_note: 原問題の「幅厚比と局部座屈降伏点」を、次の適用条件付き説明と照合：塑性変形能力確保のための幅厚比上限は、基準強度Fが大きいほど小さく厳しくなる。
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 鋼管柱許容曲げ
@@ -5041,20 +5080,20 @@ questions:
       structure.steel.no-lateral-buckling-section-allowable-bending: source_checked
     verified_cards:
     - structure.steel.no-lateral-buckling-section-allowable-bending
-    verification_note: 原問題の「鋼管柱許容曲げ」を、次の適用条件付き説明と照合：鋼管・箱形断面、又は弱軸曲げを受ける対称H形断面は、幅厚比・径厚比の制限を満たせば、材長にかかわらず許容曲げ応力度を許容引張応力度と同じ値にできる。
+    verification_note: 鋼管柱許容曲げ。直接問う判断は横座屈しない断面の許容曲げ応力度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: H梁フランジウェブ幅厚比
     modality: text
     candidate_cards:
-    - structure.steel.fa-h-beam-flange-web-width-thickness-limits
+    - structure.steel.plate-support
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.fa-h-beam-flange-web-width-thickness-limits: source_gap
+      structure.steel.plate-support: source_checked
     verified_cards:
-    - structure.steel.fa-h-beam-flange-web-width-thickness-limits
-    verification_note: 原問題の「H梁フランジウェブ幅厚比」を、次の適用条件付き説明と照合：FA材の炭素鋼H形鋼梁では、フランジ上限は9√(235/F)、ウェブ上限は60√(235/F)で、ウェブの上限が大きい。
+    - structure.steel.plate-support
+    verification_note: H梁フランジウェブ幅厚比。直接問う判断はフランジとウェブの幅厚比上限の比較。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 鋼種と梁たわみ
@@ -5067,7 +5106,7 @@ questions:
       structure.steel.elastic-deflection-not-reduced-by-higher-steel-grade: source_checked
     verified_cards:
     - structure.steel.elastic-deflection-not-reduced-by-higher-steel-grade
-    verification_note: 原問題の「鋼種と梁たわみ」を、次の適用条件付き説明と照合：同一断面・同一材長ならSN400からSN490へ替えても弾性たわみは小さくならない。
+    verification_note: 鋼種と梁たわみ。直接問う判断は鋼種の高強度化と弾性たわみ。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2023
   question: 18
@@ -5084,21 +5123,18 @@ questions:
     objective: 筋かいとラーメンの履歴図識別
     modality: mixed
     candidate_cards:
-    - structure.steel.brace-hysteresis-by-slenderness
-    - structure.steel.moment-frame-hysteresis
     - structure.steel.brace-tension-yield-compression-buckling
+    - structure.steel.brace-hysteresis-by-slenderness
     required_objectives:
     - hysteresis-diagram
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.brace-hysteresis-by-slenderness: source_checked
-      structure.steel.moment-frame-hysteresis: source_checked
       structure.steel.brace-tension-yield-compression-buckling: source_checked
+      structure.steel.brace-hysteresis-by-slenderness: source_checked
     verified_cards:
-    - structure.steel.brace-hysteresis-by-slenderness
-    - structure.steel.moment-frame-hysteresis
     - structure.steel.brace-tension-yield-compression-buckling
-    verification_note: 原問題の「筋かいとラーメンの履歴図識別」を、次の適用条件付き説明と照合：細長比が大きいX形筋かい架構は小荷重で変形が進み原点付近のエネルギー吸収が小さい／ラーメン架構は変形増大とともに履歴ループ・強度・エネルギー吸収能力が増え、その履歴を平行四辺形状に近似できる／ブレースは一般に引張側で降伏耐力を発揮するが、圧縮側は座屈耐力を考慮して算定し、耐力は引張降伏耐力より低下する。 3種の曲線を、面積・くびれ・圧縮側の耐力低下から区別する自作図2設問を確認。
+    - structure.steel.brace-hysteresis-by-slenderness
+    verification_note: 筋かいとラーメンの履歴図識別。直接問う判断はブレースの引張降伏と圧縮座屈、筋かい細長比による履歴特性の差。
     coverage_level: learning_claim_in_card_question_or_explanation
   diagram_review: complete
   visual_source_note: PDF12頁の全図・本文・選択肢・出所注記を画像で確認。図の転載はしない。
@@ -5162,14 +5198,14 @@ questions:
     objective: 完全合成梁のスタッド本数
     modality: text
     candidate_cards:
-    - structure.steel.exam-composite-full
+    - structure.steel.exam-composite-stud-force
     required_objectives:
     - composite-stud
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-composite-full
-    verification_note: 原問題の「完全合成梁のスタッド本数」を、次の適用条件付き説明と照合：完全合成梁では合成断面が全塑性曲げ耐力に達するまで一体に働くよう、十分なシアコネクターを設ける。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-composite-stud-force: source_checked
   - choice: 2
     objective: SRC最下階柱脚形式
     modality: text
@@ -5180,20 +5216,22 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-src-tension-base
-    verification_note: 原問題の「SRC最下階柱脚形式」を、次の適用条件付き説明と照合：地震時に引張軸力が生じるSRC造の最下階柱脚は、原則として埋込み形式とする。
+    verification_note: SRC最下階柱脚形式。直接問う判断はSRC造の最下階柱脚。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-src-tension-base: source_checked
   - choice: 3
     objective: RC柱S梁の接合部破壊
     modality: text
     candidate_cards:
-    - structure.steel.exam-mixed-rc-s-transfer
+    - structure.steel.exam-cft-transfer
     required_objectives:
     - mixed-frame
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-mixed-rc-s-transfer
-    verification_note: 原問題の「RC柱S梁の接合部破壊」を、次の適用条件付き説明と照合：RC柱・S梁の混合構造では、異種部材間の応力伝達を確認し、接合部のせん断、支圧、付着・定着等の破壊を防止する。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cft-transfer: source_checked
   - choice: 4
     objective: S外周架構RCコアの役割
     modality: text
@@ -5204,8 +5242,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-mixed-core
-    verification_note: 原問題の「S外周架構RCコアの役割」を、次の適用条件付き説明と照合：この混合架構は、RCコア壁を主な水平抵抗要素、外周S骨組を主に鉛直荷重を負担する部分として計画でき、大スパン化に適する。
+    verification_note: S外周架構RCコアの役割。直接問う判断はRCコアと外周S骨組。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-mixed-core: source_checked
   excluded_choices: []
 - year: 2023
   question: 24
@@ -5228,20 +5268,24 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-damper-plasticity
-    verification_note: 原問題の「鋼材ダンパーの弾性塑性と吸収」を、次の適用条件付き説明と照合：鋼材履歴型ダンパーは繰返し塑性変形による履歴エネルギー吸収を利用する。
+    verification_note: 鋼材ダンパーの弾性塑性と吸収。直接問う判断は鋼材ダンパーの働き。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-damper-plasticity: source_checked
   - choice: 3
     objective: ダンパー周辺変形と効率
     modality: text
     candidate_cards:
-    - structure.steel.exam-damper-connection
+    - structure.steel.support-efficiency
     required_objectives:
     - damper-connection
     coverage: verified
     verified_cards:
-    - structure.steel.exam-damper-connection
-    verification_note: 原問題の「ダンパー周辺変形と効率」を、次の適用条件付き説明と照合：取付部・支持部材の剛性を確保すると、層間変位をダンパーの有効変形として伝えやすくなる。
+    - structure.steel.support-efficiency
+    verification_note: ダンパー周辺変形と効率。直接問う判断は取付部の剛性とダンパーの効率。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.support-efficiency: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -5268,8 +5312,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-mixed-vertical-ds
-    verification_note: 原問題の「SRCとSの立面的混構造のDs」を、次の適用条件付き説明と照合：構造特性係数Dsは構造種別・階・計算方向に応じて定めるため、1階SRC・上階Sの混構造では、上階の必要保有水平耐力にはS造のDsを用いる。
+    verification_note: SRCとSの立面的混構造のDs。直接問う判断は上下階で異なる構造種別のDs。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-mixed-vertical-ds: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -5313,15 +5359,13 @@ questions:
   - choice: 2
     objective: 軽量コンクリートと鋼材の熱膨張
     modality: text
-    candidate_cards:
-    - structure.steel.exam-concrete-expansion
+    candidate_cards: []
     required_objectives:
     - material-comparison
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-concrete-expansion
-    verification_note: 原問題の「軽量コンクリートと鋼材の熱膨張」を、次の適用条件付き説明と照合：常温の軽量コンクリート1種の線膨張係数は、一般の鋼材とほぼ等しいとして扱うことが多い。
+    coverage: gap
+    verification_note: 今回の鉄骨構造の直接出題の対象外。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit: {}
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -5350,8 +5394,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-sn-yield-range
-    verification_note: B/C種の適用板厚等を前提とした降伏点レンジ・降伏比管理と想定降伏順序を確認。製品形状ごとの例外は一般化しない。
+    verification_note: SN材の降伏レンジとメカニズム。直接問う判断はSN材の降伏点の規定。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sn-yield-range: source_checked
   - choice: 2
     objective: SUS304Aのオフセット耐力
     modality: text
@@ -5362,8 +5408,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-sus-offset
-    verification_note: 原問題の「SUS304Aのオフセット耐力」を、次の適用条件付き説明と照合：建築構造用SUS304Aでは0.1％オフセット耐力を用いる。
+    verification_note: SUS304Aのオフセット耐力。直接問う判断はSUS304Aの基準強度の指標。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sus-offset: source_checked
   - choice: 3
     objective: 板厚と降伏点
     modality: text
@@ -5371,11 +5419,11 @@ questions:
     - structure.steel.exam-sn-thickness-f
     required_objectives:
     - material-sn-strength
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-sn-thickness-f
-    verification_note: 原問題の「板厚と降伏点」を、次の適用条件付き説明と照合：SN490Bの基準強度は板厚40mmを境に変わる。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sn-thickness-f: source_checked
   - choice: 4
     objective: 降伏比の数値計算
     modality: calculation
@@ -5383,12 +5431,10 @@ questions:
     - structure.steel.yield-ratio-smaller-preferred
     required_objectives:
     - applied-numerical-question
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.yield-ratio-smaller-preferred: source_gap
-    verified_cards:
-    - structure.steel.yield-ratio-smaller-preferred
-    verification_note: 原問題の「降伏比の数値計算」を、次の適用条件付き説明と照合：降伏比は降伏点を引張強さで割った値である。 数値を変えた独自設問で、比の計算又は摩擦面数と必要本数への適用を問う。
+      structure.steel.yield-ratio-smaller-preferred: source_checked
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2023
   question: 30
@@ -5601,7 +5647,7 @@ questions:
       structure.steel.lateral-local-buckling-interaction: source_checked
     verified_cards:
     - structure.steel.lateral-local-buckling-interaction
-    verification_note: 原問題の「横座屈と局部座屈」を、次の適用条件付き説明と照合：横座屈変形が生じると局部座屈しやすくなり、局部座屈が生じると部材耐力は急激に低下する。
+    verification_note: 横座屈と局部座屈。直接問う判断は横座屈変形と局部座屈・耐力低下。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 降伏比と塑性化領域
@@ -5611,10 +5657,10 @@ questions:
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.yield-ratio-smaller-preferred: source_gap
+      structure.steel.yield-ratio-smaller-preferred: source_checked
     verified_cards:
     - structure.steel.yield-ratio-smaller-preferred
-    verification_note: 原問題の「降伏比と塑性化領域」を、次の適用条件付き説明と照合：降伏比は降伏点を引張強さで割った値である。
+    verification_note: 降伏比と塑性化領域。直接問う判断は降伏比の大小。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 柱梁のウェブ幅厚比
@@ -5627,7 +5673,7 @@ questions:
       structure.steel.column-web-width-thickness-stricter-than-beam: source_checked
     verified_cards:
     - structure.steel.column-web-width-thickness-stricter-than-beam
-    verification_note: 原問題の「柱梁のウェブ幅厚比」を、次の適用条件付き説明と照合：基準強度Fが同じなら、ウェブ幅厚比の上限は梁より柱のほうが小さく厳しい。
+    verification_note: 柱梁のウェブ幅厚比。直接問う判断は柱・梁のウェブ幅厚比上限の差。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 根巻きの破壊モード
@@ -5640,7 +5686,7 @@ questions:
       structure.steel.wrapped-base-ductile-failure-mode: source_checked
     verified_cards:
     - structure.steel.wrapped-base-ductile-failure-mode
-    verification_note: 原問題の「根巻きの破壊モード」を、次の適用条件付き説明と照合：根巻き鉄筋コンクリートの主筋降伏による曲げ破壊を、支圧・斜め・付着ひび割れ破壊より先行させる。
+    verification_note: 根巻きの破壊モード。直接問う判断は根巻き柱脚の望ましい破壊モード。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2024
   question: 16
@@ -5664,7 +5710,7 @@ questions:
       structure.steel.dissimilar-steel-weld-weaker-base-governs: source_checked
     verified_cards:
     - structure.steel.dissimilar-steel-weld-weaker-base-governs
-    verification_note: 原問題の「異鋼種溶接の許容値」を、次の適用条件付き説明と照合：異なる種類・品質の鋼材を溶接する場合、溶接部の基準強度には接合鋼材の基準強度のうち小さい値を用いる。
+    verification_note: 異鋼種溶接の許容値。直接問う判断は異種鋼材の突合せ溶接の許容応力度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: ダイアフラム食い違い
@@ -5677,7 +5723,7 @@ questions:
       structure.steel.diaphragm-flange-misalignment-limit: source_checked
     verified_cards:
     - structure.steel.diaphragm-flange-misalignment-limit
-    verification_note: 原問題の「ダイアフラム食い違い」を、次の適用条件付き説明と照合：通しダイアフラムと梁フランジの突合せ継手で食い違い・仕口ずれが許容値を超える場合は、所定の耐力を有するよう適切に補強する。
+    verification_note: ダイアフラム食い違い。直接問う判断はダイアフラム・梁フランジ突合せ継手の食い違い。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 摩擦接合すべり前のせん断
@@ -5690,20 +5736,20 @@ questions:
       structure.steel.friction-joint-pre-slip-force-transfer: source_checked
     verified_cards:
     - structure.steel.friction-joint-pre-slip-force-transfer
-    verification_note: 原問題の「摩擦接合すべり前のせん断」を、次の適用条件付き説明と照合：すべりが生じるまでは、締付け力による接触面の摩擦で応力を伝え、ボルト軸部のせん断や母材支圧には期待しない。
+    verification_note: 摩擦接合すべり前のせん断。直接問う判断は高力ボルト摩擦接合のすべり前の伝力機構。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 切断方法と縁端距離
     modality: text
     candidate_cards:
-    - structure.steel.bolt-minimum-edge-distance
+    - structure.steel.edge-process
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.bolt-minimum-edge-distance: source_gap
+      structure.steel.edge-process: source_checked
     verified_cards:
-    - structure.steel.bolt-minimum-edge-distance
-    verification_note: 原問題の「切断方法と縁端距離」を、次の適用条件付き説明と照合：最小縁端距離はボルトの軸径と縁の加工方法で決まる。軸径20mmでは、せん断切断縁34mmと圧延縁26mmを区別する。
+    - structure.steel.edge-process
+    verification_note: 切断方法と縁端距離。直接問う判断は切断方法と必要な縁端距離。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2024
   question: 17
@@ -5720,14 +5766,14 @@ questions:
     objective: ルート1-1スパン条件
     modality: text
     candidate_cards:
-    - structure.steel.exam-route11-scale
+    - structure.steel.exam-route12-scale
     required_objectives:
     - route-selection
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-route11-scale
-    verification_note: 原問題の「ルート1-1スパン条件」を、次の適用条件付き説明と照合：ルート1-1の柱相互の間隔は6m以下である。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route12-scale: source_checked
   - choice: 2
     objective: ルート1-2と偏心率
     modality: text
@@ -5738,8 +5784,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-route12-eccentricity
-    verification_note: 原問題の「ルート1-2と偏心率」を、次の適用条件付き説明と照合：ルート1-2では、Coを0.3以上としても、各階の偏心率が0.15以下であることの確認が必要である。
+    verification_note: ルート1-2と偏心率。直接問う判断はルート1-2の偏心率。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route12-eccentricity: source_checked
   - choice: 3
     objective: ルート2塔状比
     modality: text
@@ -5750,20 +5798,20 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-route2-aspect
-    verification_note: 原問題の「ルート2塔状比」を、次の適用条件付き説明と照合：鉄骨造ルート2は地上部分の塔状比を4以下とする。
+    verification_note: ルート2塔状比。直接問う判断はルート2の塔状比。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route2-aspect: source_checked
   - choice: 4
     objective: 筋かい付き架構の保有耐力
     modality: text
     candidate_cards:
     - structure.steel.braced-frame-column-brace-capacity-sum
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.braced-frame-column-brace-capacity-sum: source_gap
-    verified_cards:
-    - structure.steel.braced-frame-column-brace-capacity-sum
-    verification_note: 原問題の「筋かい付き架構の保有耐力」を、次の適用条件付き説明と照合：X形筋かい付きラーメンの水平耐力は、同一の層間変形・崩壊状態におけるラーメンと筋かいの負担水平力を合算して評価する。
+      structure.steel.braced-frame-column-brace-capacity-sum: source_checked
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2024
   question: 18
@@ -5787,20 +5835,20 @@ questions:
       structure.steel.width-thickness-limit-decreases-with-strength: source_checked
     verified_cards:
     - structure.steel.width-thickness-limit-decreases-with-strength
-    verification_note: 原問題の「強度と幅厚比上限」を、次の適用条件付き説明と照合：塑性変形能力確保のための幅厚比上限は、基準強度Fが大きいほど小さく厳しくなる。
+    verification_note: 強度と幅厚比上限。直接問う判断は基準強度と幅厚比上限。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 筋かい保有耐力接合
     modality: text
     candidate_cards:
-    - structure.steel.brace-capacity-design-joint-overstrength
+    - structure.steel.brace-sequence
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.brace-capacity-design-joint-overstrength: source_checked
+      structure.steel.brace-sequence: source_checked
     verified_cards:
-    - structure.steel.brace-capacity-design-joint-overstrength
-    verification_note: 原問題の「筋かい保有耐力接合」を、次の適用条件付き説明と照合：筋かい端部・接合部の破断耐力を、使用する筋かい断面の軸部降伏耐力より十分大きくし、炭素鋼では1.2倍以上、ステンレス鋼では1.5倍以上とする。
+    - structure.steel.brace-sequence
+    verification_note: 筋かい保有耐力接合。直接問う判断は筋かい軸部降伏と端部破断の順序。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 保有耐力横補剛配置
@@ -5813,20 +5861,18 @@ questions:
       structure.steel.full-plastic-lateral-bracing-placement-methods: source_checked
     verified_cards:
     - structure.steel.full-plastic-lateral-bracing-placement-methods
-    verification_note: 原問題の「保有耐力横補剛配置」を、次の適用条件付き説明と照合：保有耐力横補剛には、梁全長へ均等配置する方法と、梁端など曲げモーメントが大きい部分へ多く配置する方法がある。
+    verification_note: 保有耐力横補剛配置。直接問う判断は保有耐力横補剛の配置方法。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 疲労検討の要否
     modality: text
     candidate_cards:
-    - structure.steel.fatigue-check-cycle-threshold
+    - structure.steel.exam-fatigue-steel-grade
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.fatigue-check-cycle-threshold: source_gap
-    verified_cards:
-    - structure.steel.fatigue-check-cycle-threshold
-    verification_note: 原問題の「疲労検討の要否」を、次の適用条件付き説明と照合：応力範囲が打切り限界を超え、繰返し数が1×10⁴回を超える部材・接合部を疲労検討の対象とする。
+      structure.steel.exam-fatigue-steel-grade: source_checked
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2024
   question: 19
@@ -5887,14 +5933,14 @@ questions:
     objective: CFTコンクリート拘束効果
     modality: text
     candidate_cards:
-    - structure.steel.exam-cft-confinement
+    - structure.steel.exam-cft-circle
     required_objectives:
     - cft-behavior
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-cft-confinement
-    verification_note: 短柱で試験等を確認した場合の拘束による圧縮強度割増しと、lk/D>12で考慮しない境界を同じカードで確認。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cft-circle: source_checked
   - choice: 2
     objective: SRC柱曲げ終局耐力
     modality: text
@@ -5905,20 +5951,22 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-src-bending
-    verification_note: 原問題の「SRC柱曲げ終局耐力」を、次の適用条件付き説明と照合：SRC柱の曲げ終局耐力は、作用軸力等の条件を踏まえ、鉄骨部分とRC部分の曲げ終局耐力を累加して算定する。
+    verification_note: SRC柱曲げ終局耐力。直接問う判断はSRC柱の曲げ終局耐力。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-src-bending: source_checked
   - choice: 3
     objective: デッキ合成スラブ長期変形
     modality: text
     candidate_cards:
-    - structure.steel.exam-deck-deformation
+    - structure.steel.exam-composite-width
     required_objectives:
     - composite-deck
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-deck-deformation
-    verification_note: 原問題の「デッキ合成スラブ長期変形」を、次の適用条件付き説明と照合：変形増大係数は鉄骨梁では1、デッキプレート版（デッキ合成スラブ）では1.5とされ、同じ係数ではない。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-composite-width: source_checked
   - choice: 4
     objective: 合成梁の床スラブ有効幅
     modality: text
@@ -5929,8 +5977,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-composite-width
-    verification_note: 原問題の「合成梁の床スラブ有効幅」を、次の適用条件付き説明と照合：合成梁の曲げ剛性用の床スラブ有効幅は、RC梁の曲げ剛性用の有効幅と同じとしてよい。
+    verification_note: 合成梁の床スラブ有効幅。直接問う判断は合成梁のスラブ有効幅。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-composite-width: source_checked
   excluded_choices: []
 - year: 2024
   question: 24
@@ -5953,22 +6003,24 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-damper-brace-stud
-    verification_note: 原問題の「鋼材ダンパー取付形式」を、次の適用条件付き説明と照合：一般にブレース型は層間変位をダンパーへ直接伝えやすく、間柱型より効率よく働かせやすい。
+    verification_note: 鋼材ダンパー取付形式。直接問う判断はダンパーの取付形式。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-damper-brace-stud: source_checked
   - choice: 2
     objective: ダンパー接合部の弾性維持
     modality: text
     candidate_cards:
-    - structure.steel.exam-damper-connection
-    - structure.steel.exam-damper-yield-sequence
+    - structure.steel.support-efficiency
+    - structure.steel.exam-damper-ly225
     required_objectives:
     - damper-connection
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-damper-connection
-    - structure.steel.exam-damper-yield-sequence
-    verification_note: 原問題の「ダンパー接合部の弾性維持」を、次の適用条件付き説明と照合：取付部・支持部材の剛性を確保すると、層間変位をダンパーの有効変形として伝えやすくなる／鋼材ダンパーを小さな層間変形から主架構に先行して塑性化させることで、主架構の損傷を抑えながらエネルギーを吸収させる。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.support-efficiency: source_checked
+      structure.steel.exam-damper-ly225: source_checked
   excluded_choices:
   - choice: 3
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -6033,26 +6085,26 @@ questions:
     objective: SN種別とシャルピー規定
     modality: text
     candidate_cards:
-    - structure.steel.exam-sn-charpy-grade
+    - structure.steel.exam-sn-a-use
     required_objectives:
     - material-sn-grades
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-sn-charpy-grade
-    verification_note: 原問題の「SN種別とシャルピー規定」を、次の適用条件付き説明と照合：SN材A種にはシャルピー吸収エネルギーの下限規定がない。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sn-a-use: source_checked
   - choice: 2
     objective: ステンレス基準強度
     modality: text
     candidate_cards:
-    - structure.steel.exam-sus-f
+    - structure.steel.exam-sus-offset
     required_objectives:
     - material-special
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-sus-f
-    verification_note: 原問題の「ステンレス基準強度」を、次の適用条件付き説明と照合：建築構造用SUS304Aの基準強度は235N/mm²であり、SN400Bの該当板厚のFと同じ値である。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sus-offset: source_checked
   - choice: 3
     objective: LY225と履歴型ダンパー
     modality: text
@@ -6063,20 +6115,22 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-damper-ly225
-    verification_note: 原問題の「LY225と履歴型ダンパー」を、次の適用条件付き説明と照合：低降伏点鋼LY225は、低い降伏点と優れた伸び能力を生かして履歴型ダンパーに用いられる。
+    verification_note: LY225と履歴型ダンパー。直接問う判断は低降伏点鋼の選択。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-damper-ly225: source_checked
   - choice: 4
     objective: BCP325の規定値
     modality: text
     candidate_cards:
-    - structure.steel.exam-bcp325-strength
+    - structure.steel.exam-bcr295-symbol
     required_objectives:
     - material-hollow-sections
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-bcp325-strength
-    verification_note: 原問題の「BCP325の規定値」を、次の適用条件付き説明と照合：板厚12mm以上のBCP325は引張強さの下限値が490N/mm²であり、325は降伏点又は耐力の下限値に関係する。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-bcr295-symbol: source_checked
 - year: 2024
   question: 30
   pdf_page: 18
@@ -6288,20 +6342,20 @@ questions:
       structure.steel.buckling-restrained-brace-force-roles: source_checked
     verified_cards:
     - structure.steel.buckling-restrained-brace-force-roles
-    verification_note: 原問題の「座屈拘束ブレースの役割」を、次の適用条件付き説明と照合：芯材が引張・圧縮軸力と塑性変形を負担し、周囲の座屈拘束材は芯材の座屈を防ぐ剛性・曲げ耐力を持つが軸力は負担しない。
+    verification_note: 座屈拘束ブレースの役割。直接問う判断は座屈拘束ブレースの芯材と拘束材の役割。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 筋かい細長比と塑性変形
     modality: text
     candidate_cards:
-    - structure.steel.brace-slenderness-and-deformation-capacity
+    - structure.steel.brace-ductility
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.brace-slenderness-and-deformation-capacity: source_checked
+      structure.steel.brace-ductility: source_checked
     verified_cards:
-    - structure.steel.brace-slenderness-and-deformation-capacity
-    verification_note: 原問題の「筋かい細長比と塑性変形」を、次の適用条件付き説明と照合：有効細長比が小さい筋かいは、中程度の筋かいより座屈しにくく、許容圧縮応力度と変形性能が高い。
+    - structure.steel.brace-ductility
+    verification_note: 筋かい細長比と塑性変形。直接問う判断は筋かいの細長比と塑性変形能力。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: ボルト本数と有効断面
@@ -6309,12 +6363,10 @@ questions:
     candidate_cards:
     - structure.steel.brace-bolt-count-increases-effective-area
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
       structure.steel.brace-bolt-count-increases-effective-area: source_checked
-    verified_cards:
-    - structure.steel.brace-bolt-count-increases-effective-area
-    verification_note: 原問題の「ボルト本数と有効断面」を、次の適用条件付き説明と照合：片側接合でボルト本数別の無効長さを用いるとき、同じ断面で材軸方向に2本から3本に増やすと孔欠損は同じで突出脚の控除分が小さくなる。
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 側面すみ肉の力伝達
@@ -6327,7 +6379,7 @@ questions:
       structure.steel.brace-side-fillet-weld-force-transfer: source_checked
     verified_cards:
     - structure.steel.brace-side-fillet-weld-force-transfer
-    verification_note: 原問題の「側面すみ肉の力伝達」を、次の適用条件付き説明と照合：筋かいの軸方向力は、側面すみ肉溶接のせん断力としてガセットプレートへ伝達できる。
+    verification_note: 側面すみ肉の力伝達。直接問う判断は筋かいとガセットプレートの側面すみ肉溶接。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2025
   question: 16
@@ -6351,20 +6403,20 @@ questions:
       structure.steel.weld-throat-allowable-shear-independent-of-joint-form: source_checked
     verified_cards:
     - structure.steel.weld-throat-allowable-shear-independent-of-joint-form
-    verification_note: 原問題の「溶接形式とせん断許容値」を、次の適用条件付き説明と照合：同じ基準強度なら、完全溶込み・部分溶込み・すみ肉の各溶接で、のど断面の許容せん断応力度は等しい。
+    verification_note: 溶接形式とせん断許容値。直接問う判断は溶接継目の形式と許容せん断応力度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: 組立溶接短ビード
     modality: text
     candidate_cards:
-    - structure.steel.tack-weld-minimum-bead
+    - structure.steel.short-bead
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.tack-weld-minimum-bead: source_checked
+      structure.steel.short-bead: source_checked
     verified_cards:
-    - structure.steel.tack-weld-minimum-bead
-    verification_note: 原問題の「組立溶接短ビード」を、次の適用条件付き説明と照合：本溶接が被覆アーク・ガスシールドアーク・セルフシールドアーク溶接の場合、組立溶接の最小ビード長は板厚6mm以下で30mm、6mm超で40mmとする。
+    - structure.steel.short-bead
+    verification_note: 組立溶接短ビード。直接問う判断は短いビードの急冷と割れ。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 摩擦接合の破断モデル
@@ -6377,20 +6429,18 @@ questions:
       structure.steel.friction-joint-post-slip-rupture-model: source_checked
     verified_cards:
     - structure.steel.friction-joint-post-slip-rupture-model
-    verification_note: 原問題の「摩擦接合の破断モデル」を、次の適用条件付き説明と照合：破断耐力の検討では、摩擦面がすべって支圧接合状態になり、ボルト軸部のせん断と母材支圧で応力を伝えるものとして扱える。
+    verification_note: 摩擦接合の破断モデル。直接問う判断は高力ボルト摩擦接合の破断耐力時の伝力機構。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 二面摩擦長期許容値
     modality: text
     candidate_cards:
-    - structure.steel.high-strength-bolt-allowable-shear-table
+    - structure.steel.slip-planes
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.high-strength-bolt-allowable-shear-table: source_checked
-    verified_cards:
-    - structure.steel.high-strength-bolt-allowable-shear-table
-    verification_note: 原問題の「二面摩擦長期許容値」を、次の適用条件付き説明と照合：ボルト張力Tに対し、一面摩擦は長期0.3T・短期0.45T、二面摩擦は長期0.6T・短期0.9Tとする。
+      structure.steel.slip-planes: source_checked
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2025
   question: 17
@@ -6407,14 +6457,14 @@ questions:
     objective: 適用可能ルートと上位ルート選択
     modality: text
     candidate_cards:
-    - structure.steel.exam-route-upper-selection
+    - structure.steel.exam-route-direction
     required_objectives:
     - route-selection
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-route-upper-selection
-    verification_note: 原問題の「適用可能ルートと上位ルート選択」を、次の適用条件付き説明と照合：ルート2を適用できる鉄骨造でも、ルート3による保有水平耐力計算を選択できる。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route-direction: source_checked
   - choice: 2
     objective: ルート2のCo
     modality: text
@@ -6425,8 +6475,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-route2-co
-    verification_note: 原問題の「ルート2のCo」を、次の適用条件付き説明と照合：鉄骨造ルート2ではCo=0.2以上を用いることができる。
+    verification_note: ルート2のCo。直接問う判断はルート2の地震力算定。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route2-co: source_checked
   - choice: 3
     objective: 剛性率と偏心率の区別
     modality: text
@@ -6434,11 +6486,11 @@ questions:
     - structure.steel.exam-route2-stiffness
     required_objectives:
     - seismic-stiffness-eccentricity
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-route2-stiffness
-    verification_note: 原問題の「剛性率と偏心率の区別」を、次の適用条件付き説明と照合：剛性率は高さ方向の剛性の不均衡に関係する。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route2-stiffness: source_checked
   - choice: 4
     objective: 部材種別とDs
     modality: text
@@ -6446,11 +6498,11 @@ questions:
     - structure.steel.exam-ds-member
     required_objectives:
     - seismic-ds
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-ds-member
-    verification_note: 原問題の「部材種別とDs」を、次の適用条件付き説明と照合：鉄骨造のDsには筋かいの有効細長比や柱・梁の幅厚比等で評価する塑性変形能力が関係する。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-ds-member: source_checked
 - year: 2025
   question: 18
   pdf_page: 12
@@ -6470,10 +6522,10 @@ questions:
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.yield-ratio-smaller-preferred: source_gap
+      structure.steel.yield-ratio-smaller-preferred: source_checked
     verified_cards:
     - structure.steel.yield-ratio-smaller-preferred
-    verification_note: 原問題の「降伏比と梁塑性変形」を、次の適用条件付き説明と照合：降伏比は降伏点を引張強さで割った値である。
+    verification_note: 降伏比と梁塑性変形。直接問う判断は降伏比の大小。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: H鋼弱軸許容曲げ
@@ -6486,33 +6538,33 @@ questions:
       structure.steel.no-lateral-buckling-section-allowable-bending: source_checked
     verified_cards:
     - structure.steel.no-lateral-buckling-section-allowable-bending
-    verification_note: 原問題の「H鋼弱軸許容曲げ」を、次の適用条件付き説明と照合：鋼管・箱形断面、又は弱軸曲げを受ける対称H形断面は、幅厚比・径厚比の制限を満たせば、材長にかかわらず許容曲げ応力度を許容引張応力度と同じ値にできる。
+    verification_note: H鋼弱軸許容曲げ。直接問う判断は横座屈しない断面の許容曲げ応力度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 鋼種と均等横補剛数
     modality: text
     candidate_cards:
-    - structure.steel.higher-strength-requires-more-uniform-bracing
+    - structure.steel.uniform-bracing-slenderness-formulas
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.higher-strength-requires-more-uniform-bracing: source_checked
+      structure.steel.uniform-bracing-slenderness-formulas: source_checked
     verified_cards:
-    - structure.steel.higher-strength-requires-more-uniform-bracing
-    verification_note: 原問題の「鋼種と均等横補剛数」を、次の適用条件付き説明と照合：均等配置で同じ箇所数なら、弱軸細長比の上限はSN490Bの方が40小さい。SN400Bの上限で鋼種を替えると補剛を増やす必要がある。
+    - structure.steel.uniform-bracing-slenderness-formulas
+    verification_note: 鋼種と均等横補剛数。直接問う判断は均等配置横補剛の細長比条件。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 断面二次半径と圧縮許容値
     modality: text
     candidate_cards:
-    - structure.steel.compression-member-slenderness
+    - structure.steel.radius-compression
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.compression-member-slenderness: source_checked
+      structure.steel.radius-compression: source_checked
     verified_cards:
-    - structure.steel.compression-member-slenderness
-    verification_note: 原問題の「断面二次半径と圧縮許容値」を、次の適用条件付き説明と照合：圧縮材の細長比はλ=Lk/iで表し、座屈長さLkが短いほど、また断面二次半径iが大きいほど細長比は小さくなり、全体座屈しにくく許容圧縮応力度は大きくなる。
+    - structure.steel.radius-compression
+    verification_note: 断面二次半径と圧縮許容値。直接問う判断は断面二次半径と許容圧縮応力度。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2025
   question: 19
@@ -6581,20 +6633,23 @@ questions:
     verified_cards:
     - structure.steel.exam-composite-top-flange
     - structure.steel.exam-composite-bottom-flange
-    verification_note: 原問題の「合成梁上下フランジ局部座屈」を、次の適用条件付き説明と照合：十分に緊結されたRCスラブは圧縮側上フランジの変形を拘束し、局部座屈や横座屈を抑制する／負曲げで圧縮側となる下フランジは上面のスラブで直接拘束されず、局部座屈等の検討が必要である。
+    verification_note: 合成梁上下フランジ局部座屈。直接問う判断は合成梁の上フランジ、合成梁の下フランジ。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-composite-top-flange: source_checked
+      structure.steel.exam-composite-bottom-flange: source_checked
   - choice: 3
     objective: 方向別SRCとRCの設計
     modality: text
     candidate_cards:
-    - structure.steel.exam-mixed-direction-rules
+    - structure.steel.exam-route-direction
     required_objectives:
     - mixed-seismic
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-mixed-direction-rules
-    verification_note: 原問題の「方向別SRCとRCの設計」を、次の適用条件付き説明と照合：方向によってSRC造とRC造とみなせる場合は、それぞれの方向について対応する構造計算等の規定を適用できる。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route-direction: source_checked
   - choice: 4
     objective: CFT内部の力伝達
     modality: text
@@ -6605,8 +6660,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-cft-transfer
-    verification_note: 原問題の「CFT内部の力伝達」を、次の適用条件付き説明と照合：充填コンクリートに力を負担させるには、鋼管との間で応力が伝わるよう設計する。
+    verification_note: CFT内部の力伝達。直接問う判断はCFT柱の鋼管とコンクリート。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cft-transfer: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -6625,14 +6682,14 @@ questions:
     objective: せん断パネル変形と層間変形
     modality: text
     candidate_cards:
-    - structure.steel.exam-damper-panel-angle
+    - structure.steel.support-efficiency
     required_objectives:
     - damper-connection
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-damper-panel-angle
-    verification_note: 原問題の「せん断パネル変形と層間変形」を、次の適用条件付き説明と照合：剛性の高い支持部材を介して配置したせん断パネルには変形が集中するため、そのせん断変形角は層間変形角より大きくなり得る。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.support-efficiency: source_checked
   excluded_choices:
   - choice: 2
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -6657,12 +6714,10 @@ questions:
     candidate_cards:
     - structure.steel.braced-frame-column-brace-capacity-sum
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.braced-frame-column-brace-capacity-sum: source_gap
-    verified_cards:
-    - structure.steel.braced-frame-column-brace-capacity-sum
-    verification_note: 原問題の「崩壊時の保有水平耐力」を、次の適用条件付き説明と照合：X形筋かい付きラーメンの水平耐力は、同一の層間変形・崩壊状態におけるラーメンと筋かいの負担水平力を合算して評価する。
+      structure.steel.braced-frame-column-brace-capacity-sum: source_checked
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 筋かい付き架構のDs
@@ -6671,11 +6726,11 @@ questions:
     - structure.steel.exam-ds-member
     required_objectives:
     - seismic-ds
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-ds-member
-    verification_note: 同じ柱梁部材群の通常の架構比較で、筋かい付きのDsを純ラーメンより小さく扱わないことを補足本文で確認。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-ds-member: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -6700,10 +6755,10 @@ questions:
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.exposed-base-shear-capacity-not-additive: source_gap
+      structure.steel.exposed-base-shear-capacity-not-additive: source_checked
     verified_cards:
     - structure.steel.exposed-base-shear-capacity-not-additive
-    verification_note: 原問題の「露出柱脚のせん断抵抗」を、次の適用条件付き説明と照合：露出柱脚のせん断耐力は、ベースプレート下面の摩擦耐力とアンカーボルトせん断耐力のうち大きい方とし、両者を加算しない。
+    verification_note: 露出柱脚のせん断抵抗。直接問う判断は露出柱脚のせん断耐力。
     coverage_level: learning_claim_in_card_question_or_explanation
   excluded_choices:
   - choice: 1
@@ -6755,46 +6810,46 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-charpy-energy
-    verification_note: 原問題の「シャルピー値と破壊」を、次の適用条件付き説明と照合：シャルピー吸収エネルギーは切欠き試験片の破壊に要したエネルギーであり、大きいほど衝撃的な脆性破壊に抵抗する能力が高い。
+    verification_note: シャルピー値と破壊。直接問う判断はシャルピー吸収エネルギー。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-charpy-energy: source_checked
   - choice: 2
     objective: SN490BのFと短期許容値
     modality: text
     candidate_cards:
-    - structure.steel.exam-sn490-f40
+    - structure.steel.exam-sn-thickness-f
     required_objectives:
     - material-sn-strength
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-sn490-f40
-    verification_note: 原問題の「SN490BのFと短期許容値」を、次の適用条件付き説明と照合：板厚40mm以下のSN490BではF=325N/mm²であり、短期許容引張応力度はFに等しい。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sn-thickness-f: source_checked
   - choice: 3
     objective: SNとSSの板厚許容差
     modality: text
     candidate_cards:
-    - structure.steel.exam-sn-tolerance
+    - structure.steel.exam-sn-yield-range
     required_objectives:
     - material-tolerance
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-sn-tolerance
-    verification_note: 原問題の「SNとSSの板厚許容差」を、次の適用条件付き説明と照合：SN400の厚さのマイナス許容差は、SS400と同一ではなく、より厳しく規定されている。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sn-yield-range: source_checked
   - choice: 4
     objective: リン硫黄と靱性
     modality: text
     candidate_cards:
-    - structure.steel.exam-phosphorus-toughness
     - structure.steel.exam-sulfur-toughness
     required_objectives:
     - material-chemistry
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-phosphorus-toughness
-    - structure.steel.exam-sulfur-toughness
-    verification_note: 原問題の「リン硫黄と靱性」を、次の適用条件付き説明と照合：リンは鋼材や溶接部の靱性を損なう要因となるため、構造用鋼材ではその含有量を小さく管理する／硫黄含有量が少ないほど、一般にシャルピー吸収エネルギーや板厚方向の絞り値は大きくなる。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sulfur-toughness: source_checked
 - year: 2025
   question: 30
   pdf_page: 17
@@ -6816,8 +6871,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-cft-circle
-    verification_note: 原問題の「CFT円形角形の拘束効果」を、次の適用条件付き説明と照合：一般にCFT短柱では、円形鋼管の方が角形鋼管よりコンクリートを均等に拘束でき、コンファインド効果が大きい。
+    verification_note: CFT円形角形の拘束効果。直接問う判断はCFT短柱の断面形と拘束。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cft-circle: source_checked
   - choice: 4
     objective: 鋼管杭の腐食代
     modality: text
@@ -6828,8 +6885,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-pile-corrosion
-    verification_note: 原問題の「鋼管杭の腐食代」を、次の適用条件付き説明と照合：強い酸性でない一般的な地盤では、鋼管杭の腐食代として通常1mm程度を見込む。
+    verification_note: 鋼管杭の腐食代。直接問う判断は鋼管杭の腐食への配慮。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-pile-corrosion: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -7037,8 +7096,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-fatigue-steel-grade
-    verification_note: 同一断面・同じ継手形式・総繰返し数という2026年の条件を保持し、公式問題の肢1と公式正答肢3を照合。
+    verification_note: 鋼種変更と疲労強さ。直接問う判断は鋼種変更と疲労の許容値。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-fatigue-steel-grade: source_checked
   - choice: 2
     objective: 弾性座屈と鋼種変更
     modality: text
@@ -7050,7 +7111,7 @@ questions:
       structure.steel.compression-elastic-buckling-strength-independence: source_checked
     verified_cards:
     - structure.steel.compression-elastic-buckling-strength-independence
-    verification_note: 原問題の「弾性座屈と鋼種変更」を、次の適用条件付き説明と照合：細長比λが限界細長比Λ以上の弾性座屈領域では、許容圧縮応力度はヤング係数Eとλで決まり、基準強度Fを高くしても変わらない。
+    verification_note: 弾性座屈と鋼種変更。直接問う判断は弾性座屈領域と鋼材強度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: SN板厚変更と許容値
@@ -7062,8 +7123,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-sn-thickness-f
-    verification_note: 原問題の「SN板厚変更と許容値」を、次の適用条件付き説明と照合：SN490Bの基準強度は板厚40mmを境に変わる。
+    verification_note: SN板厚変更と許容値。直接問う判断はSN材の板厚と許容値。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sn-thickness-f: source_checked
   - choice: 4
     objective: 鋼種変更と弾性たわみ
     modality: text
@@ -7075,7 +7138,7 @@ questions:
       structure.steel.elastic-deflection-not-reduced-by-higher-steel-grade: source_checked
     verified_cards:
     - structure.steel.elastic-deflection-not-reduced-by-higher-steel-grade
-    verification_note: 原問題の「鋼種変更と弾性たわみ」を、次の適用条件付き説明と照合：同一断面・同一材長ならSN400からSN490へ替えても弾性たわみは小さくならない。
+    verification_note: 鋼種変更と弾性たわみ。直接問う判断は鋼種の高強度化と弾性たわみ。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2026
   question: 16
@@ -7099,7 +7162,7 @@ questions:
       structure.steel.multipass-heat-input-interpass-upper-control: source_checked
     verified_cards:
     - structure.steel.multipass-heat-input-interpass-upper-control
-    verification_note: 原問題の「入熱とパス間温度」を、次の適用条件付き説明と照合：多パス溶接では入熱量とパス間温度を規定上限以内に管理する。
+    verification_note: 入熱とパス間温度。直接問う判断は入熱量・パス間温度と溶接部強度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: アンカー定着長さ
@@ -7112,21 +7175,21 @@ questions:
       structure.steel.exposed-base-anchor-embedment-length: source_checked
     verified_cards:
     - structure.steel.exposed-base-anchor-embedment-length
-    verification_note: 原問題の「アンカー定着長さ」を、次の適用条件付き説明と照合：所定の構造計算を行わない場合、定着長さはアンカーボルト径の20倍以上とし、先端をかぎ状に折り曲げるか定着金物を設ける。
+    verification_note: アンカー定着長さ。直接問う判断は露出柱脚アンカーボルトの定着長さ。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: ボルト本数と摩擦面数
     modality: calculation
     candidate_cards:
-    - structure.steel.high-strength-bolt-allowable-shear-table
+    - structure.steel.slip-planes
     required_objectives:
     - applied-numerical-question
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.high-strength-bolt-allowable-shear-table: source_checked
+      structure.steel.slip-planes: source_checked
     verified_cards:
-    - structure.steel.high-strength-bolt-allowable-shear-table
-    verification_note: 原問題の「ボルト本数と摩擦面数」を、次の適用条件付き説明と照合：ボルト張力Tに対し、一面摩擦は長期0.3T・短期0.45T、二面摩擦は長期0.6T・短期0.9Tとする。 数値を変えた独自設問で、比の計算又は摩擦面数と必要本数への適用を問う。
+    - structure.steel.slip-planes
+    verification_note: ボルト本数と摩擦面数。直接問う判断は摩擦面数と本数による許容せん断耐力の比較。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: すべり前の繰返し
@@ -7139,7 +7202,7 @@ questions:
       structure.steel.friction-joint-repeated-load-below-slip: source_checked
     verified_cards:
     - structure.steel.friction-joint-repeated-load-below-slip
-    verification_note: 原問題の「すべり前の繰返し」を、次の適用条件付き説明と照合：すべり耐力以下の繰返し応力なら、ボルト張力低下や摩擦面変化によるすべり耐力の低減を考慮せず、母材について疲労設計する。
+    verification_note: すべり前の繰返し。直接問う判断はすべり耐力以下の繰返し応力と摩擦接合。
     coverage_level: learning_claim_in_card_question_or_explanation
 - year: 2026
   question: 17
@@ -7157,15 +7220,15 @@ questions:
     modality: text
     candidate_cards:
     - structure.steel.exam-route12-scale
-    - structure.steel.exam-route12-one-story
     required_objectives:
     - route-selection
     coverage: verified
     verified_cards:
     - structure.steel.exam-route12-scale
-    - structure.steel.exam-route12-one-story
-    verification_note: 原問題の「ルート1-2の建物規模」を、次の適用条件付き説明と照合：ルート1-2の地上階数は2以下である／ルート1-2では、平屋建てについて延べ面積3,000m²以下の規模条件がある。
+    verification_note: ルート1-2の建物規模。直接問う判断はルート1-2の階数条件。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route12-scale: source_checked
   - choice: 2
     objective: ルート1-2と確認項目
     modality: text
@@ -7173,23 +7236,23 @@ questions:
     - structure.steel.exam-route12-eccentricity
     required_objectives:
     - route-checks
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-route12-eccentricity
-    verification_note: 原問題の「ルート1-2と確認項目」を、次の適用条件付き説明と照合：ルート1-2では、Coを0.3以上としても、各階の偏心率が0.15以下であることの確認が必要である。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-route12-eccentricity: source_checked
   - choice: 3
     objective: ルート2筋かい分担率
     modality: text
     candidate_cards:
-    - structure.steel.brace-share-seismic-stress-amplification
+    - structure.steel.share-amplify
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.brace-share-seismic-stress-amplification: source_checked
+      structure.steel.share-amplify: source_checked
     verified_cards:
-    - structure.steel.brace-share-seismic-stress-amplification
-    verification_note: 原問題の「ルート2筋かい分担率」を、次の適用条件付き説明と照合：鉄骨造のルート2の地上階で地震時応力の割増し倍率の下限は、筋かい水平力分担率βが5/7以下なら1＋0.7β、5/7を超えるときは1.5。
+    - structure.steel.share-amplify
+    verification_note: ルート2筋かい分担率。直接問う判断はルート2で筋かい分担率に応じた割増しが必要か。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 冷間成形柱梁耐力比
@@ -7201,8 +7264,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-cold-route2-ratio
-    verification_note: 原問題の「冷間成形柱梁耐力比」を、次の適用条件付き説明と照合：冷間成形角形鋼管柱のルート2では、最上階柱頭と1階柱脚を除く接合部で柱の曲げ耐力の和を梁の1.5倍以上にする。
+    verification_note: 冷間成形柱梁耐力比。直接問う判断は冷間成形柱の柱梁耐力比。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cold-route2-ratio: source_checked
 - year: 2026
   question: 18
   pdf_page: 13
@@ -7225,20 +7290,20 @@ questions:
       structure.steel.no-lateral-buckling-section-allowable-bending: source_checked
     verified_cards:
     - structure.steel.no-lateral-buckling-section-allowable-bending
-    verification_note: 原問題の「鋼管柱許容曲げ」を、次の適用条件付き説明と照合：鋼管・箱形断面、又は弱軸曲げを受ける対称H形断面は、幅厚比・径厚比の制限を満たせば、材長にかかわらず許容曲げ応力度を許容引張応力度と同じ値にできる。
+    verification_note: 鋼管柱許容曲げ。直接問う判断は横座屈しない断面の許容曲げ応力度。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 2
     objective: H梁フランジウェブ幅厚比
     modality: text
     candidate_cards:
-    - structure.steel.fa-h-beam-flange-web-width-thickness-limits
+    - structure.steel.plate-support
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
-      structure.steel.fa-h-beam-flange-web-width-thickness-limits: source_gap
+      structure.steel.plate-support: source_checked
     verified_cards:
-    - structure.steel.fa-h-beam-flange-web-width-thickness-limits
-    verification_note: 原問題の「H梁フランジウェブ幅厚比」を、次の適用条件付き説明と照合：FA材の炭素鋼H形鋼梁では、フランジ上限は9√(235/F)、ウェブ上限は60√(235/F)で、ウェブの上限が大きい。
+    - structure.steel.plate-support
+    verification_note: H梁フランジウェブ幅厚比。直接問う判断はフランジとウェブの幅厚比上限の比較。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 3
     objective: 幅厚比規定と降伏点
@@ -7246,12 +7311,10 @@ questions:
     candidate_cards:
     - structure.steel.width-thickness-limit-decreases-with-strength
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
       structure.steel.width-thickness-limit-decreases-with-strength: source_checked
-    verified_cards:
-    - structure.steel.width-thickness-limit-decreases-with-strength
-    verification_note: 原問題の「幅厚比規定と降伏点」を、次の適用条件付き説明と照合：塑性変形能力確保のための幅厚比上限は、基準強度Fが大きいほど小さく厳しくなる。
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: 柱梁接合部パネルと剛性
@@ -7263,8 +7326,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-panel-early-yield
-    verification_note: パネル単体ではなく骨組全体の剛性の即時低下を断定しない条件。公式問題の肢4と公式正答肢2を照合。
+    verification_note: 柱梁接合部パネルと剛性。直接問う判断は柱梁パネルの早期降伏。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-panel-early-yield: source_checked
 - year: 2026
   question: 19
   pdf_page: 13
@@ -7319,8 +7384,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-src-tension-base
-    verification_note: 原問題の「SRC柱脚形式」を、次の適用条件付き説明と照合：地震時に引張軸力が生じるSRC造の最下階柱脚は、原則として埋込み形式とする。
+    verification_note: SRC柱脚形式。直接問う判断はSRC造の最下階柱脚。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-src-tension-base: source_checked
   - choice: 2
     objective: SRC非埋込み柱脚とDs
     modality: text
@@ -7331,8 +7398,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-src-nonembedded-ds
-    verification_note: 原問題の「SRC非埋込み柱脚とDs」を、次の適用条件付き説明と照合：SRC造の非埋込み柱脚が曲げ降伏する場合は、当該柱をRC柱として扱って構造特性係数等を検討する。
+    verification_note: SRC非埋込み柱脚とDs。直接問う判断はSRC非埋込み柱脚と部材種別。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-src-nonembedded-ds: source_checked
   excluded_choices:
   - choice: 3
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -7393,7 +7462,7 @@ questions:
       structure.steel.x-brace-tension-compression-capacity: source_checked
     verified_cards:
     - structure.steel.x-brace-tension-compression-capacity
-    verification_note: 原問題の「X筋かいの変形適合」を、次の適用条件付き説明と照合：X形筋かいで圧縮側を考慮する場合は、一対の耐力を圧縮筋かい座屈時水平力の2倍とする方法、または引張側耐力と圧縮側座屈後安定耐力を合算する方法がある。
+    verification_note: X筋かいの変形適合。直接問う判断はX形筋かいの引張側・圧縮側耐力の合算。
     coverage_level: learning_claim_in_card_question_or_explanation
   - choice: 4
     objective: CFTの幅厚比緩和
@@ -7405,8 +7474,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-cft-width-thickness
-    verification_note: 原問題の「CFTの幅厚比緩和」を、次の適用条件付き説明と照合：CFT柱では充填コンクリートによる局部座屈抑制等を踏まえて、鋼管の幅厚比や軸力比の制限を緩和できる場合がある。
+    verification_note: CFTの幅厚比緩和。直接問う判断はCFT柱の幅厚比の扱い。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-cft-width-thickness: source_checked
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -7455,8 +7526,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-bcr295-symbol
-    verification_note: 原問題の「BCR295の記号」を、次の適用条件付き説明と照合：BCR295の295は降伏点又は耐力の下限値295N/mm²を表す。
+    verification_note: BCR295の記号。直接問う判断はBCR295の数値の意味。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-bcr295-symbol: source_checked
   - choice: 2
     objective: SN400Aの規定と適用
     modality: text
@@ -7464,23 +7537,23 @@ questions:
     - structure.steel.exam-sn-a-use
     required_objectives:
     - material-sn-grades
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-sn-a-use
-    verification_note: 原問題の「SN400Aの規定と適用」を、次の適用条件付き説明と照合：SN400Aは降伏後の変形能力を保証する材料ではなく、弾性範囲で使う部位を基本とする。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-sn-a-use: source_checked
   - choice: 3
     objective: 高温時引張強さとF値
     modality: text
     candidate_cards:
-    - structure.steel.exam-heat-tensile-f
+    - structure.steel.exam-steel-heat-yield
     required_objectives:
     - material-temperature
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-heat-tensile-f
-    verification_note: 常温〜400℃程度の引張強さとF値の比較であり降伏強度不変の主張ではない。公式問題の肢3と正答肢4を照合。
+    coverage: mapped_unverified
+    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-steel-heat-yield: source_checked
   - choice: 4
     objective: 鋼材の方向別強度
     modality: text
@@ -7491,8 +7564,10 @@ questions:
     coverage: verified
     verified_cards:
     - structure.steel.exam-steel-anisotropy
-    verification_note: 原問題の「鋼材の方向別強度」を、次の適用条件付き説明と照合：熱間圧延鋼材は異方性をもち、一般に板厚方向の強度は圧延方向やその直角方向より小さい傾向がある。
+    verification_note: 鋼材の方向別強度。直接問う判断は圧延鋼材の方向別性質。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit:
+      structure.steel.exam-steel-anisotropy: source_checked
 - year: 2026
   question: 30
   pdf_page: 17
@@ -7507,15 +7582,13 @@ questions:
   - choice: 2
     objective: 電炉材と環境負荷
     modality: text
-    candidate_cards:
-    - structure.steel.exam-eaf-carbon
+    candidate_cards: []
     required_objectives:
     - steel-environment
-    coverage: verified
-    verified_cards:
-    - structure.steel.exam-eaf-carbon
-    verification_note: 必要な品質・性能を満たす電炉材と資材製造段階に対象を限定。公式問題の肢2と公式正答肢3を照合。
+    coverage: gap
+    verification_note: 今回の鉄骨構造の直接出題の対象外。
     coverage_level: learning_claim_in_card_question_or_explanation
+    candidate_editorial_status_at_audit: {}
   excluded_choices:
   - choice: 1
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。

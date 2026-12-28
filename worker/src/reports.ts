@@ -1,9 +1,10 @@
-import { analyzeItems, jstDay, masteryNames, masteryStats, NOTE, projectJournal, recordKind } from "../../principle_catalog/static/steel-journal.js";
+import { analyzeItems, jstDay, masteryNames, masteryStats, projectEvents, NOTE, projectJournal, recordKind } from "../../principle_catalog/static/steel-journal.js";
 import { chapterSubject, sheetId, type Subject } from "./subjects.ts";
 import { sortedFavorites } from "../../principle_catalog/static/favorites.js";
 import { REPORT_LAYOUT, SheetsError, type Report, type SheetsClient } from "./sheets.ts";
 
 type Question = {
+  equivalent?: { itemId: string; revision: string }[];
   chapter: string; title: string; section: string; sectionTitle: string;
   itemId: string; revision: string; number: string; anchor: string; prompt: string;
 };
@@ -36,7 +37,11 @@ export async function reviewReports(questions: Question[], operations: Operation
   current: ReadonlyMap<number, string> = new Map()): Promise<Report[]> {
   if (!Array.isArray(questions) || !questions.length) throw new Error("Missing question metadata");
   const catalog = await fingerprint([origin, questions]);
-  const events = operations.filter(op => recordKind(op.key) === "history").map(op => JSON.parse(op.value!));
+  const equivalents = Object.fromEntries(questions.flatMap(q =>
+    (q.equivalent ?? []).map(old => [old.itemId, { fromRevision: old.revision, itemId: q.itemId, revision: q.revision }])));
+  const events = projectEvents(
+    operations.filter(op => recordKind(op.key) === "history").map(op => JSON.parse(op.value!)), equivalents,
+  );
   const { favoriteDates } = projectJournal(operations.filter(op => recordKind(op.key) === "favorite"));
   const notes = operations.filter(op => op.key.startsWith(NOTE) && favoriteDates.has(op.key.slice(NOTE.length)));
   const study = REPORT_LAYOUT + await fingerprint([catalog, jstDay(now), answerInputs(events)]);

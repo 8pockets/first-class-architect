@@ -1,9 +1,13 @@
+import { existsSync } from "node:fs";
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { chromium, webkit } from "playwright";
 import { googleMock } from "../worker/test/mock-google.mjs";
 import { mockLoginScript, startMockSite } from "../worker/test/mock-runtime.mjs";
 
+// The fixed CI catalog contains K6-R3 as its current edition.
+const hasArchive = existsSync("_site-worker/chapters/steel/k6-r3/index.html");
+const edgeKey = hasArchive ? "S-K6-EDGE-PROCESS" : "S-K6-BOLT-MINIMUM-EDGE-DISTANCE";
 const state = "/api/v1/steel/state";
 const gsi = "https://accounts.google.com/gsi/client";
 const phone = { width: 390, height: 844 };
@@ -12,7 +16,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
   let browser, runtime, base, loginScript, google;
   before(async () => {
     google = await googleMock({ imageRows: {
-      鉄骨構造の問題一覧: [["S-K6-BOLT-MINIMUM-EDGE-DISTANCE", "https://image.test/minimum",
+      鉄骨構造の問題一覧: [[edgeKey, "https://image.test/minimum",
         "https://source.test/minimum", "孔の中心から縁までの寸法です。"]],
       RC造の問題一覧: [["RC-K7-BEAM-FLEXURE-SHEAR", "https://image.test/beam", "https://source.test/beam",
         "梁端のひび割れを確認。", "https://image.test/missing", "https://source.test/other", "表示できない図"]],
@@ -342,7 +346,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await page.goto("/chapters/steel/?view=list&type=rule");
     await login.click();
     await synced();
-    const card = page.locator('.principle-card[data-study-id="S-K6-BOLT-MINIMUM-EDGE-DISTANCE"]');
+    const card = page.locator(`.principle-card[data-study-id="${edgeKey}"]`);
     const toggle = card.locator("[data-answer-disclosure] > summary");
     const reference = card.locator(".lesson-images");
     const source = card.locator(".lesson-sources > summary");
@@ -362,7 +366,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.ok(left.height >= 44 && right.height >= 44 && left.x + left.width <= right.x);
     assert.ok(Math.abs(left.y - right.y) <= 1);
     assert.ok((await related.boundingBox()).y - left.y <= 50);
-    assert.match(await related.textContent(), /ボルトの最大縁端距離/);
+    assert.match(await related.textContent(), hasArchive ? /M22の高力ボルト孔径の上限/ : /ボルトの最大縁端距離/);
     assert.ok(await field.isHidden() && await save.isHidden() && await cancel.isHidden());
 
     await source.tap();
@@ -653,148 +657,171 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.ok(await credit.isVisible());
   });
 
-  it("keeps rule experiments separate from answers", async t => {
-    const { page, login, requests } = await open(t);
-    await page.goto("/chapters/steel/?view=list&type=rule");
-    await login.waitFor();
-    const cards = page.locator(".principle-card:visible");
-    assert.equal(await cards.count(), 142);
-    assert.equal(await cards.locator(".rule-lesson").count(), 142);
-    assert.equal(await cards.locator(".rule-demo svg").count(), 0);
-    const demo = kind => page.locator(`[data-demo="${kind}"]`);
-    for (const kind of ["slip", "bolts", "edge-min", "edge-max", "brace"]) {
-      const card = cards.filter({ has: demo(kind) });
-      await card.locator("[data-answer-disclosure]").evaluate(node => { node.open = true; });
-      await demo(kind).locator(".demo-result").waitFor();
-    }
-    const readOriginal = () => page.evaluate(() => ({
-      answers: [...document.querySelectorAll(".answer-key, [data-answer-result]")].map(node => node.textContent),
-      stored: { ...localStorage },
-    }));
-    const initial = await readOriginal();
-    const checks = await page.evaluate(() => {
-      const results = {};
-      for (const panel of document.querySelectorAll(".rule-demo:not([hidden])")) {
-        const kind = panel.dataset.demo;
-        const select = (key, value) => panel.querySelector(`[data-param="${key}"][data-value="${value}"]`).click();
-        const value = () => panel.querySelector(".demo-result strong").textContent.replace(/\s/g, "");
-        const start = value();
-        const values = [];
-        if (kind === "slip") {
-          select("faces", 1);
-          values.push(value());
-        } else if (kind === "bolts") {
-          for (const faces of [1, 2]) for (const period of ["long", "short"]) {
-            select("faces", faces);
-            select("period", period);
+  for (const legacy of hasArchive ? [false, true] : [true]) {
+    const steelPath = legacy && hasArchive ? "/chapters/steel/k6-r3/" : "/chapters/steel/";
+    const edition = legacy ? "K6-R3" : "K6-R4";
+    it(edition + " keeps rule experiments separate from answers", async t => {
+      const { page, login, requests } = await open(t);
+      await page.goto(steelPath + "?view=list&type=rule");
+      await login.waitFor();
+      const cards = page.locator(".principle-card:visible");
+      assert.equal(await cards.count(), legacy ? 142 : 70);
+      assert.equal(await cards.locator(".rule-lesson").count(), legacy ? 142 : 70);
+      assert.equal(await cards.locator(".rule-demo svg").count(), 0);
+      const demo = kind => page.locator(`[data-demo="${kind}"]`);
+      const kinds = legacy ? ["slip", "bolts", "edge-min", "edge-max", "brace"] : ["slip", "edge-min", "brace"];
+      for (const kind of kinds) {
+        const card = cards.filter({ has: demo(kind) });
+        await card.locator("[data-answer-disclosure]").evaluate(node => { node.open = true; });
+        await demo(kind).locator(".demo-result").waitFor();
+      }
+      const readOriginal = () => page.evaluate(() => ({
+        answers: [...document.querySelectorAll(".answer-key, [data-answer-result]")].map(node => node.textContent),
+        stored: { ...localStorage },
+      }));
+      const initial = await readOriginal();
+      const checks = await page.evaluate(() => {
+        const results = {};
+        for (const panel of document.querySelectorAll(".rule-demo:not([hidden])")) {
+          const kind = panel.dataset.demo;
+          const select = (key, value) => panel.querySelector(`[data-param="${key}"][data-value="${value}"]`).click();
+          const value = () => panel.querySelector(".demo-result strong").textContent.replace(/\s/g, "");
+          const start = value();
+          const values = [];
+          if (kind === "slip") {
+            select("faces", 1);
             values.push(value());
-          }
-        } else if (kind === "edge-min") {
-          const input = panel.querySelector("select");
-          for (const option of input.options) {
-            input.value = option.value;
-            input.dispatchEvent(new Event("change"));
-            for (const finish of ["cut", "rolled"]) {
-              select("finish", finish);
+          } else if (kind === "bolts") {
+            for (const faces of [1, 2]) for (const period of ["long", "short"]) {
+              select("faces", faces);
+              select("period", period);
+              values.push(value());
+            }
+          } else if (kind === "edge-min") {
+            const input = panel.querySelector("select");
+            for (const option of input.options) {
+              input.value = option.value;
+              input.dispatchEvent(new Event("change"));
+              for (const finish of ["cut", "rolled"]) {
+                select("finish", finish);
+                values.push(value());
+              }
+            }
+          } else {
+            const input = panel.querySelector("input");
+            for (let n = +input.min; n <= +input.max; n += +input.step) {
+              input.value = n;
+              input.dispatchEvent(new Event("input"));
               values.push(value());
             }
           }
+          const changed = panel.querySelector(".demo-comparison").hidden === false;
+          panel.querySelector("[data-demo-reset]").click();
+          results[kind] = { values, reset: changed && start === value() &&
+            panel.querySelector(".demo-comparison").hidden && panel.querySelector("[data-demo-reset]").disabled };
+        }
+        return results;
+      });
+      for (const result of Object.values(checks)) assert.ok(result.reset);
+      assert.deepEqual(checks.slip.values, ["0.45"]);
+      if (legacy) assert.deepEqual(checks.bolts.values, ["5本以上", "4本以上", "3本以上", "2本以上"]);
+      assert.deepEqual(checks["edge-min"].values,
+        [22, 18, 28, 22, 34, 26, 38, 28, 44, 32, 49, 36].map(n => n + "mm以上"));
+      if (legacy) assert.deepEqual(checks["edge-max"].values,
+        Array.from({ length: 39 }, (_, i) => Math.min(72 + 6 * i, 150) + "mm以下"));
+      assert.deepEqual(checks.brace.values, ["1.0倍", "1.1倍", "1.2倍", "1.3倍", "1.4倍", "1.5倍", "1.5倍", "1.5倍"]);
+      assert.deepEqual(await readOriginal(), initial);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), phone.width);
+      await demo("brace").locator(".demo-drawing button").last().click();
+      await page.locator(".image-viewer[open] svg").waitFor();
+      await page.locator(".image-viewer header button").click();
+      if (legacy && hasArchive) return;
+      const edge = cards.filter({ has: demo("edge-min") });
+      const credit = edge.locator('.lesson-sources a[href="https://source.test/minimum"]');
+      await edge.locator(".lesson-sources > summary").click();
+      await credit.waitFor();
+      await edge.locator(".lesson-images").waitFor({ state: "hidden" });
+      assert.equal(await cards.locator(".lesson-images:visible").count(), 0);
+      assert.equal(await edge.locator(".explanation-image").count(), 0);
+      assert.ok(requests.includes("/minimum"));
+      assert.ok(await demo("edge-min").isVisible());
+    });
+
+    it(edition + " runs all principle experiments in isolation and leaves answers and storage untouched", async t => {
+      const { page, login } = await open(t);
+      await page.goto(steelPath + "?view=list&type=principle");
+      await login.waitFor();
+      const cards = page.locator(".principle-card:visible");
+      assert.equal(await cards.count(), legacy ? 104 : 65);
+      const experiments = cards.locator(".rule-demo");
+      assert.equal(await experiments.count(), legacy ? 6 : 5);
+      assert.equal(await experiments.locator("svg").count(), 0);
+      if (!legacy) {
+        const bolts = experiments.and(page.locator('[data-demo="bolts"]'));
+        await bolts.locator("xpath=ancestor::details[@data-answer-disclosure]").evaluate(node => { node.open = true; });
+        await bolts.locator(".demo-result").waitFor();
+        const values = await bolts.evaluate(panel => {
+          const results = [];
+          for (const faces of [1, 2]) for (const period of ["long", "short"]) {
+            panel.querySelector(`[data-param="faces"][data-value="${faces}"]`).click();
+            panel.querySelector(`[data-param="period"][data-value="${period}"]`).click();
+            results.push(panel.querySelector(".demo-result strong").textContent.replace(/\s/g, ""));
+          }
+          panel.querySelector("[data-demo-reset]").click();
+          return results;
+        });
+        assert.deepEqual(values, ["5本以上", "4本以上", "3本以上", "2本以上"]);
+      }
+      const snapshot = () => page.evaluate(() => ({
+        answers: [...document.querySelectorAll(".answer-key, [data-answer-result]")].map(el => el.textContent),
+        stored: { ...localStorage },
+      }));
+      await cards.filter({ has: page.locator(".rule-demo") }).locator("[data-answer-disclosure]")
+        .evaluateAll(nodes => nodes.forEach(node => { node.open = true; }));
+      await page.waitForFunction(count => document.querySelectorAll(".rule-demo .demo-result").length === count, legacy ? 6 : 5);
+      const before = await snapshot();
+      const isolated = experiments.and(page.locator(':not([data-demo="bolts"])'));
+      const results = await isolated.evaluateAll(panels => panels.map(panel => {
+        const result = () => panel.querySelector(".demo-result strong").textContent.replace(/\s/g, "");
+        const first = result(), samples = [];
+        const read = () => samples.push(result());
+        const slider = panel.querySelector("input");
+        if (slider) {
+          for (let i = +slider.min; i <= +slider.max; i += +slider.step) {
+            slider.value = i;
+            slider.dispatchEvent(new Event("input"));
+            read();
+          }
         } else {
-          const input = panel.querySelector("input");
-          for (let n = +input.min; n <= +input.max; n += +input.step) {
-            input.value = n;
-            input.dispatchEvent(new Event("input"));
-            values.push(value());
+          for (const button of panel.querySelectorAll("[data-value]")) {
+            button.click();
+            read();
           }
         }
-        const changed = panel.querySelector(".demo-comparison").hidden === false;
+        const compared = !panel.querySelector(".demo-comparison").hidden;
         panel.querySelector("[data-demo-reset]").click();
-        results[kind] = { values, reset: changed && start === value() &&
+        return { kind: panel.dataset.demo, samples, first, compared, reset: result() === first &&
           panel.querySelector(".demo-comparison").hidden && panel.querySelector("[data-demo-reset]").disabled };
+      }));
+      const expected = {
+        ...(legacy ? { "yield-ratio": ["65％", ["65％", "90％"]] } : {}),
+        slenderness: ["100", Array.from({ length: 26 }, (_, i) => String(25 + i * 5))],
+        plate: ["10", ["30", "24", "20", "約17.143", "15", "約13.333", "12", "約10.909", "10", "約9.231", "約8.571", "8", "7.5"]],
+        uplift: ["10kN", Array.from({ length: 31 }, (_, i) => (30 - i) + "kN")],
+        damper: ["7mm", Array.from({ length: 11 }, (_, i) => (10 - i) + "mm")],
+      };
+      assert.deepEqual(results.map(row => row.kind).sort(), [...Object.keys(expected), ...(legacy ? ["plate"] : [])].sort());
+      for (const row of results) {
+        assert.deepEqual([row.first, row.samples], expected[row.kind], row.kind);
+        assert.ok(row.compared && row.reset, row.kind);
       }
-      return results;
+      const plates = experiments.and(page.locator('[data-demo="plate"]'));
+      await plates.first().locator('button[data-value="6"]').click();
+      assert.equal(await plates.first().locator(".demo-result strong").textContent(), "20");
+      if (legacy) assert.equal(await plates.last().locator(".demo-result strong").textContent(), "10");
+      assert.deepEqual(await snapshot(), before);
     });
-    for (const result of Object.values(checks)) assert.ok(result.reset);
-    assert.deepEqual(checks.slip.values, ["0.45"]);
-    assert.deepEqual(checks.bolts.values, ["5本以上", "4本以上", "3本以上", "2本以上"]);
-    assert.deepEqual(checks["edge-min"].values,
-      [22, 18, 28, 22, 34, 26, 38, 28, 44, 32, 49, 36].map(n => n + "mm以上"));
-    assert.deepEqual(checks["edge-max"].values,
-      Array.from({ length: 39 }, (_, i) => Math.min(72 + 6 * i, 150) + "mm以下"));
-    assert.deepEqual(checks.brace.values, ["1.0倍", "1.1倍", "1.2倍", "1.3倍", "1.4倍", "1.5倍", "1.5倍", "1.5倍"]);
-    assert.deepEqual(await readOriginal(), initial);
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), phone.width);
-    await demo("brace").locator(".demo-drawing button").last().click();
-    await page.locator(".image-viewer[open] svg").waitFor();
-    await page.locator(".image-viewer header button").click();
-    const edge = cards.filter({ has: demo("edge-min") });
-    const credit = edge.locator('.lesson-sources a[href="https://source.test/minimum"]');
-    await edge.locator(".lesson-sources > summary").click();
-    await credit.waitFor();
-    await edge.locator(".lesson-images").waitFor({ state: "hidden" });
-    assert.equal(await cards.locator(".lesson-images:visible").count(), 0);
-    assert.equal(await edge.locator(".explanation-image").count(), 0);
-    assert.ok(requests.includes("/minimum"));
-    assert.ok(await demo("edge-min").isVisible());
-  });
-
-  it("runs all principle experiments in isolation and leaves answers and storage untouched", async t => {
-    const { page, login } = await open(t);
-    await page.goto("/chapters/steel/?view=list&type=principle");
-    await login.waitFor();
-    const cards = page.locator(".principle-card:visible");
-    assert.equal(await cards.count(), 104);
-    const experiments = cards.locator(".rule-demo");
-    assert.equal(await experiments.count(), 6);
-    assert.equal(await experiments.locator("svg").count(), 0);
-    const snapshot = () => page.evaluate(() => ({
-      answers: [...document.querySelectorAll(".answer-key, [data-answer-result]")].map(el => el.textContent),
-      stored: { ...localStorage },
-    }));
-    await cards.filter({ has: page.locator(".rule-demo") }).locator("[data-answer-disclosure]")
-      .evaluateAll(nodes => nodes.forEach(node => { node.open = true; }));
-    await page.waitForFunction(() => document.querySelectorAll(".rule-demo .demo-result").length === 6);
-    const before = await snapshot();
-    const results = await experiments.evaluateAll(panels => panels.map(panel => {
-      const result = () => panel.querySelector(".demo-result strong").textContent.replace(/\s/g, "");
-      const first = result(), samples = [];
-      const read = () => samples.push(result());
-      const slider = panel.querySelector("input");
-      if (slider) {
-        for (let i = +slider.min; i <= +slider.max; i += +slider.step) {
-          slider.value = i;
-          slider.dispatchEvent(new Event("input"));
-          read();
-        }
-      } else {
-        for (const button of panel.querySelectorAll("[data-value]")) {
-          button.click();
-          read();
-        }
-      }
-      const compared = !panel.querySelector(".demo-comparison").hidden;
-      panel.querySelector("[data-demo-reset]").click();
-      return { kind: panel.dataset.demo, samples, first, compared, reset: result() === first &&
-        panel.querySelector(".demo-comparison").hidden && panel.querySelector("[data-demo-reset]").disabled };
-    }));
-    const expected = {
-      "yield-ratio": ["65％", ["65％", "90％"]],
-      slenderness: ["100", Array.from({ length: 26 }, (_, i) => String(25 + i * 5))],
-      plate: ["10", ["30", "24", "20", "約17.143", "15", "約13.333", "12", "約10.909", "10", "約9.231", "約8.571", "8", "7.5"]],
-      uplift: ["10kN", Array.from({ length: 31 }, (_, i) => (30 - i) + "kN")],
-      damper: ["7mm", Array.from({ length: 11 }, (_, i) => (10 - i) + "mm")],
-    };
-    assert.deepEqual(results.map(row => row.kind).sort(), [...Object.keys(expected), "plate"].sort());
-    for (const row of results) {
-      assert.deepEqual([row.first, row.samples], expected[row.kind], row.kind);
-      assert.ok(row.compared && row.reset, row.kind);
-    }
-    const plates = experiments.and(page.locator('[data-demo="plate"]'));
-    await plates.first().locator('button[data-value="6"]').click();
-    assert.equal(await plates.first().locator(".demo-result strong").textContent(), "20");
-    assert.equal(await plates.last().locator(".demo-result strong").textContent(), "10");
-    assert.deepEqual(await snapshot(), before);
-  });
+  }
 
   it("compares RC boundary cases without changing answers or saving a trial", async t => {
     const { page, login } = await open(t);
@@ -1108,7 +1135,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
 
   it("distinguishes the four question priorities in both themes", async (t) => {
     const { page, login } = await open(t);
-    await page.goto("/chapters/steel/");
+    await page.goto("/chapters/rc/");
     await login.waitFor();
     for (const colorScheme of ["light", "dark"]) {
       await page.emulateMedia({ colorScheme });

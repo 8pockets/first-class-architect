@@ -15,10 +15,11 @@ principles:
       B: 座屈長さを階高より短くすることができる
     correct: A
   conclusion: 上下の床が相対的に横へ動けるラーメン架構では、柱の座屈長さを階高より短くすることはできません。
-  reason: |-
-    上下の床の間隔が階高です。座屈長さは、両端の横ずれを止め、端は自由に回る柱に置き換えたときの長さです。断面と材質をそろえ、同じ圧縮力で座屈する長さを探します。
+  reason: '上下の床の間隔が階高です。座屈長さは、両端の横ずれを止め、端は自由に回る柱に置き換えたときの長さです。断面と材質をそろえ、同じ圧縮力で座屈する長さを探します。
+
     下の床を止め、上の床を横へ動かしてみます。上下の端で柱の向きを鉛直に保っても、柱は途中で曲がる向きを変え、緩いS字を描いて横へずれられます。端の回転を完全に止めたこの理想条件が、横移動できる場合の下限で、座屈長さは階高と等しくなります。
-    実際の梁はたわむので、柱の端にも回転の余地があります。その分だけ小さな圧縮力で不安定になり、より長い柱に相当します。
+
+    実際の梁はたわむので、柱の端にも回転の余地があります。その分だけ小さな圧縮力で不安定になり、より長い柱に相当します。'
   display_content:
     lesson:
       heading: 柱の端が回らなくても、上の階は横に動ける？
@@ -44,7 +45,7 @@ principles:
     - '26174'
     - '29153'
   prerequisites:
-  - S-K6-18-SLENDERNESS
+  - S-K6-RADIUS-COMPRESSION
   editorial_status: source_checked
 - id: S-K6-TRUSS-MEMBER-IN-OUT-PLANE-BUCKLING-LENGTH
   order: 2
@@ -64,8 +65,7 @@ principles:
     question_codes:
     - '27171'
   prerequisites: []
-  related:
-  - S-K6-LATERAL-BRACING-ENABLES-FULL-PLASTIC-MOMENT
+  related: []
   editorial_status: source_checked
   question:
     prompt: 節点間距離2m、構面外の横補剛間隔4mのトラス圧縮弦材を精算せず評価するとき、構面外座屈長さについて、正しい結論はどちらか。
@@ -93,7 +93,7 @@ principles:
       - - 構面外
         - 横補剛間
         - 4m
-      related: S-K6-BEAM-LATERAL-BUCKLING-COUNTERMEASURES
+      related: S-K6-H-SECTION-STRONG-AXIS-LATERAL-RESTRAINT
       diagram: truss
   verification:
     statement_source: verified

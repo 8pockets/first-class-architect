@@ -184,10 +184,12 @@ _COVERAGE_TIER_DEFINITIONS = {
     2: ("standard", "標準"),
     3: ("advanced", "発展"),
 }
-_MIGRATION_OPERATIONS: set[str] = {"split", "merge", "rename"}
+_MIGRATION_OPERATIONS: set[str] = {"split", "merge", "rename", "archive"}
 _PROGRESS_POLICIES: set[str] = {
     "reset_targets_to_unstarted",
     "preserve_active_target_only",
+    "archive_only",
+    "carry_equivalent",
 }
 
 
@@ -714,7 +716,9 @@ def _load_manifest(path: Path) -> CatalogManifest:
 
 def _load_source_audit(path: Path, manifest: CatalogManifest) -> SourceAudit:
     data = _load_yaml(path)
-    _exact_keys(data, {"version", "table", "page_kinds"}, path, "source audit")
+    _exact_keys(data, {"version", "table", "page_kinds"} | (data.keys() & {"archive_only"}), path, "source audit")
+    archive = _mapping(data.get("archive_only", {"pages": [], "codes": []}), path, "archive_only")
+    _exact_keys(archive, {"pages", "codes"}, path, "archive_only")
     if _int(data["version"], path, "version") != 1:
         _fail(path, "version must be 1")
 
@@ -765,6 +769,8 @@ def _load_source_audit(path: Path, manifest: CatalogManifest) -> SourceAudit:
         table_row_count=row_count,
         primary_question_codes=primary_codes,
         page_kinds=page_kinds,
+        archive_pages=tuple(_int(p, path, "archive_only.pages") for p in _list(archive["pages"], path, "archive_only.pages")),
+        archive_codes=_string_list(archive["codes"], path, "archive_only.codes"),
     )
 
 
@@ -1492,7 +1498,9 @@ def _load_migration_registry(path: Path) -> MigrationRegistry:
         targets = _string_list(record["targets"], path, f"retired.{key}.targets")
         if operation == "split" and len(targets) < 2:
             _fail(path, f"retired.{key} split must have multiple targets")
-        if operation != "split" and len(targets) != 1:
+        if operation == "archive" and targets:
+            _fail(path, f"retired.{key} archive must have no targets")
+        if operation not in {"split", "archive"} and len(targets) != 1:
             _fail(path, f"retired.{key} {operation} must have one target")
         if any(not _ID.fullmatch(target) for target in targets):
             _fail(path, f"retired.{key}.targets must contain principle keys")
@@ -1503,7 +1511,11 @@ def _load_migration_registry(path: Path) -> MigrationRegistry:
             _fail(path, f"retired.{key}.progress_policy is not supported")
         if operation == "split" and progress_policy != "reset_targets_to_unstarted":
             _fail(path, f"retired.{key} split targets must reset to unstarted")
-        if operation == "merge" and progress_policy != "preserve_active_target_only":
+        if (operation == "archive") != (progress_policy == "archive_only"):
+            _fail(path, f"retired.{key} archive must preserve old records only")
+        if progress_policy == "carry_equivalent" and operation != "merge":
+            _fail(path, f"retired.{key} only an equivalent merge can carry progress")
+        if operation == "merge" and progress_policy not in {"preserve_active_target_only", "carry_equivalent"}:
             _fail(path, f"retired.{key} merge must preserve only the active target")
         legacy_section = _str(
             record["legacy_section"], path, f"retired.{key}.legacy_section"
@@ -2971,11 +2983,11 @@ def load_catalog(manifest_path: Path = MANIFEST_PATH) -> Catalog:
         audit.page_kinds["chapter_cover"]
     )
     missing_pages = sorted(required_content_pages - covered_pages)
-    if missing_pages:
+    if missing_pages != list(audit.archive_pages):
         _fail(manifest_path, f"content pages without catalog coverage: {missing_pages}")
     catalog_codes = {code for item in principles for code in item.source.question_codes}
     missing_codes = sorted(set(audit.primary_question_codes) - catalog_codes)
-    if missing_codes:
+    if missing_codes != list(audit.archive_codes):
         _fail(manifest_path, f"audited table codes without catalog coverage: {missing_codes}")
 
     sorted_principles = tuple(

@@ -1,0 +1,196 @@
+version: 1
+section:
+  id: K6-18
+  title: 全体座屈と細長比
+  order: 19
+principles:
+- id: S-K6-18-ELASTIC-STRENGTH
+  order: 1
+  type: principle
+  principle: 弾性座屈領域と鋼材強度
+  question:
+    prompt: 細長比λが限界細長比Λ以上で、断面・座屈長さ・ヤング係数Eが同じ圧縮材について、基準強度Fを高くしたときの許容圧縮応力度として正しい結論はどちらか。
+    choices:
+      A: 許容圧縮応力度は変わらない
+      B: 許容圧縮応力度は大きくなる
+    correct: A
+  conclusion: λがΛ以上の弾性座屈の範囲では、鋼材の基準強度Fを高くしても許容圧縮応力度は変わりません。
+  reason: |-
+    細長い圧縮材は、鋼材の強さを使い切る前に横へたわんで不安定になります。この領域では曲がりにくさと細長さが効きます。
+    設問ではヤング係数Eも、座屈長さと断面で決まる細長比λも一定です。強度を上げても座屈の起こりやすさは変わりません。
+  display_content:
+    lesson:
+      heading: 降伏と座屈のどちらが先か
+      mistake: 短い柱で強度を上げる効果を、細長い柱まで広げるのが誤りです。まずλが境界のどちら側かを確認します。
+      takeaway: 横へ曲がる限界が先なら、降伏点を上げても効果はありません。同じEとλでは弾性座屈の値が同じです。
+      diagram: elastic-buckling
+      more_title: 式から強度が消える理由
+      more: 弾性座屈の目安となるオイラーの座屈応力度はπ²E÷λ²です。ここにFは入りません。許容圧縮応力度を求めるときは、さらに安全率を考慮します。
+  conditions:
+  - 圧縮材
+  - 細長比λが限界細長比Λ以上
+  - 断面・座屈長さ・ヤング係数Eが同じ
+  source:
+    pages:
+    - 164
+    - 193
+    question_codes:
+    - '01161'
+    - '02153'
+  prerequisites:
+  - S-K6-18-SLENDERNESS
+  - S-K6-LIMIT-SLENDERNESS-STRENGTH-RELATION
+  editorial_status: source_checked
+- id: S-K6-18-SLENDERNESS
+  order: 2
+  type: principle
+  principle: 全体座屈と細長比
+  question:
+    prompt: 断面二次半径iが同じ圧縮材で座屈長さLkを短くしたとき、細長比λの変化として正しい結論はどちらか。
+    choices:
+      A: 細長比λは小さくなる
+      B: 細長比λは大きくなる
+    correct: A
+  conclusion: 断面二次半径iが同じなら、座屈長さLkを短くするほど細長比λは小さくなります。
+  reason: |-
+    細長比はλ＝Lk÷iです。Lkは座屈するときに曲がれる有効な長さ、iはその向きに断面がどれほど広がっているかを表す長さです。
+    例えばi＝40mmのとき、Lk＝4,000mmならλ＝100、途中を支えてLk＝2,000mmにできればλ＝50です。
+  display_content:
+    lesson:
+      heading: 座屈できる長さを断面の大きさで割る
+      mistake: 短くなるのは分子のLkです。分母のiが小さくなる場合と取り違えると、増減が逆になります。
+      takeaway: 細長比は長さ同士の比。単位をそろえて割る。
+      demo: slenderness
+      related: S-K6-H-SECTION-COLUMN-WEAK-AXIS-GOVERNS-BUCKLING
+  conditions:
+  - 圧縮材
+  - 鋼材・断面・材端支持条件の違いをLkとiで比較する場合
+  source:
+    pages:
+    - 164
+    - 165
+    - 177
+    - 193
+    question_codes:
+    - '01152'
+    - '04163'
+    - '05172'
+    - 07184
+    - '18162'
+    - '22152'
+    - '27164'
+    - '28172'
+    - '29254'
+    - '29302'
+  prerequisites: []
+  editorial_status: source_checked
+- id: S-K6-EFFECTIVE-SLENDERNESS-MAXIMUMS
+  order: 3
+  type: rule
+  principle: 圧縮材の有効細長比上限
+  conclusion: 圧縮材の有効細長比は、主要な柱を200以下、柱以外を250以下とする。220は主要な柱の上限200を超える。ラチス材の上限160とは区別する。
+  reason: 教材に記載なし
+  conditions:
+  - 圧縮力を負担する構造耐力上主要な部材
+  - 柱・柱以外の上限は施行令第65条
+  - 有効細長比の制限と圧縮耐力の照査は別に行う
+  source:
+    pages:
+    - 164
+    - 193
+    question_codes:
+    - '01152'
+    - '04163'
+    - '05172'
+    - 07184
+    - '18162'
+    - '22152'
+    - '23153'
+    - '28172'
+    - '29254'
+    - '29302'
+    authoritative_sources:
+    - kind: law
+      title: 建築基準法施行令（e-Gov現行本文、2026-10-06照合）
+      locator: 第65条（柱200・柱以外250）
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+      supports:
+      - statement
+      - conditions
+  prerequisites:
+  - S-K6-18-SLENDERNESS
+  editorial_status: source_checked
+  question:
+    prompt: 有効細長比220の圧縮材を主要な柱として用いる計画の上限照査について、正しい結論はどちらか。
+    choices:
+      A: 柱の上限200を超える
+      B: 柱の上限250以内に収まる
+    correct: A
+  display_content:
+    rule: 主要な柱の上限は200です。有効細長比220は、上限を20超えています。
+    applicability:
+    - 有効細長比は、座屈しやすさを表す指標です。同じ断面なら、横から支えられずに曲がれる長さが長いほど大きくなります。
+    numbers_exceptions:
+    - 施行令第65条の「以下」には上限そのものも含みます。200ならこの条件を満たし、201なら超過です。
+    lesson:
+      heading: 220を比べる相手は200か250か
+      mistake: 250は柱以外の圧縮材に使う上限です。220が250以下でも、主要な柱の条件は満たしません。
+      takeaway: まず柱かどうかを確認する。柱なら200以下。
+      table:
+      - - 圧縮材の種類
+        - 上限
+        - 220の判定
+      - - 主要な柱
+        - '200'
+        - 超える
+      - - 柱以外
+        - '250'
+        - 範囲内
+      related: S-K6-TRUSS-MEMBER-IN-OUT-PLANE-BUCKLING-LENGTH
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-LIMIT-SLENDERNESS-STRENGTH-RELATION
+  order: 4
+  type: principle
+  principle: 限界細長比と基準強度
+  question:
+    prompt: ヤング係数Eが同じ圧縮材で基準強度Fを大きくしたとき、限界細長比Λの変化として正しい結論はどちらか。
+    choices:
+      A: 限界細長比Λは大きくなる
+      B: 限界細長比Λは小さくなる
+    correct: B
+  conclusion: ヤング係数Eが一定なら、基準強度Fが高いほど境界を示す限界細長比Λは小さくなります。
+  reason: |-
+    限界細長比はΛ＝√｛π²E÷（0.6F）｝です。圧縮材が弾性座屈する応力度と、基準強度の60％が等しくなる境界を表します。
+    Fを大きくすると、根号の中の分母だけが大きくなります。割り算の結果も、その平方根も小さくなります。
+  display_content:
+    lesson:
+      heading: 境界を決める式でFを探す
+      mistake: 実際の細長比λは座屈長さと断面で決まります。材料を替えたときに動くのは、比較相手のΛです。
+      takeaway: 0.6Fの横線を高くすると交点は左へ。変わるのは限界のΛで、同じ部材のλは変わりません。
+      diagram: critical-slenderness
+      table:
+      - - 比べる量
+        - Fだけを大きくしたとき
+      - - 細長比λ
+        - 同じ
+      - - 限界細長比Λ
+        - 小さくなる
+      related: S-K6-18-ELASTIC-STRENGTH
+  conditions:
+  - 圧縮材の弾性座屈・非弾性座屈の境界
+  - 圧縮材の弾性座屈領域と非弾性座屈領域を区別する場合
+  source:
+    pages:
+    - 164
+    - 193
+    question_codes:
+    - '01161'
+    - '02153'
+    - '04161'
+    - '24152'
+    - '27163'
+  prerequisites: []
+  editorial_status: source_checked

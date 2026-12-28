@@ -80,11 +80,11 @@ def test_published_questions_stand_alone_and_keep_sources_and_embedded_figures(c
     assert any("教材" in row[9] for row in rows)
     assert any("図1" in row[5] and row[10] for row in rows)
     by_number = {row[0]: row for row in rows}
-    assert "たわみ" in by_number["K6-R3 Q047"][4]
-    bracing = by_number["K6-R3 Q075"]
+    assert "たわみ" in by_number["K6-R4 Q023"][4]
+    bracing = by_number["K6-R4 Q038"]
     assert all(value in bracing[4] for value in ("170＋20n", "130＋20n", "λ＝200"))
     assert "2箇所から4箇所" in bracing[8]
-    assert "許容値を超え" in by_number["K6-R3 Q208"][4]
+    assert "許容値を超え" in by_number["K6-R4 Q097"][4]
 
 
 def test_steel_sheet_preserves_number_key_and_public_link(catalog):
@@ -204,7 +204,7 @@ def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, e
 
 
 @pytest.mark.parametrize("chapter,counts,provisional", [
-    ("steel", {"S": 36, "A": 74, "B": 135, "C": 66}, 116),
+    ("steel", {"S": 42, "A": 79, "B": 29}, 11),
     ("rc", {"S": 6, "A": 63, "B": 82, "C": 29}, 38),
     ("timber", {"S": 7, "A": 20, "B": 26, "C": 5}, 10),
     ("loads", {"S": 17, "A": 33, "B": 51, "C": 3}, 15),
@@ -222,7 +222,7 @@ def test_priorities_are_keyed_by_sheet_id(catalog, chapter, counts, provisional)
 
 
 @pytest.mark.parametrize("chapter,links", [
-    ("rc", 77), ("steel", 112), ("timber", 30), ("loads", 74), ("planning", 29),
+    ("rc", 77), ("steel", 47), ("timber", 30), ("loads", 74), ("planning", 29),
     ("construction-planning", 23), ("construction-site", 23),
 ])
 @pytest.mark.usefixtures("loaded_sheet_chapters")
@@ -340,7 +340,14 @@ def assert_blank_lesson_checks(out, numbers):
 def test_blind_review_selects_existing_questions_without_answers_or_hints(tmp_path, catalog):
     script = Path(".agents/skills/architect-questions/scripts/review.py")
     out = tmp_path / "blind"
-    numbers = ["K7-R1 Q001", "K6-R3 Q189", "K6-R3 Q073", "K6-R3 Q024", "K7-R1 Q024"]
+    edition = catalog.question_editions.current
+    issued = catalog.question_editions.editions[edition].assignments
+    steel_keys = (
+        "S-K6-BRACE-HYSTERESIS-BY-SLENDERNESS",
+        "S-K6-WIDER-FLANGE-REDUCES-BRACING-DEMAND",
+        "S-K6-EXAM-SN-THICKNESS-F",
+    )
+    numbers = ["K7-R1 Q001", *(f"{edition} Q{issued[key]:03d}" for key in steel_keys), "K7-R1 Q024"]
     result = subprocess.run([sys.executable, str(script), "--out", str(out), "--blind", *numbers],
                             check=True, capture_output=True, text=True)
     assert "誤答側" not in result.stdout

@@ -44,6 +44,7 @@ from principle_catalog.subjects import home_path, subject_for
 
 
 BASE_URL = "https://8pockets.github.io/first-class-architect/"
+ACTIVE_RESEARCH_KEY = "S-K6-H-SECTION-FLANGE-BENDING"
 PILOT_KEYS = (
     "S-K6-FIRE-LOAD-FIXED-PLUS-LIVE-COMBUSTIBLES",
     "S-K6-STEEL-FIRE-STRENGTH-FIREPROOFING",
@@ -444,9 +445,9 @@ def test_research_query_loader_rejects_unknown_keys_and_unsafe_queries(
         load_research_queries(catalog, unknown)
 
     unsafe = tmp_path / "unsafe.yaml"
-    identity = catalog.identities.active[PILOT_KEYS[0]]
+    identity = catalog.identities.active[ACTIVE_RESEARCH_KEY]
     unsafe.write_text(
-        f"version: 1\nreleases: []\nitems:\n  {PILOT_KEYS[0]}:\n"
+        f"version: 1\nreleases: []\nitems:\n  {ACTIVE_RESEARCH_KEY}:\n"
         f"    code: {identity.code}\n"
         "    research_route_history: []\n"
         "    query_history:\n"
@@ -460,7 +461,7 @@ def test_research_query_loader_rejects_unknown_keys_and_unsafe_queries(
 
     reassigned = tmp_path / "reassigned.yaml"
     reassigned.write_text(
-        f"version: 1\nreleases: []\nitems:\n  {PILOT_KEYS[0]}:\n"
+        f"version: 1\nreleases: []\nitems:\n  {ACTIVE_RESEARCH_KEY}:\n"
         "    code: structure.steel.reassigned-public-code\n"
         "    research_route_history: []\n"
         "    query_history:\n"
@@ -478,7 +479,7 @@ def test_research_query_history_keeps_old_terms_and_uses_the_latest_revision(
     tmp_path: Path,
     catalog,
 ) -> None:
-    key = PILOT_KEYS[0]
+    key = ACTIVE_RESEARCH_KEY
     history = tmp_path / "history.yaml"
     _write_query_history_registry(
         history,
@@ -512,7 +513,7 @@ def test_research_release_snapshots_reject_rewrites_and_unreleased_history(
     catalog,
 ) -> None:
     raw = yaml.safe_load(RESEARCH_QUERIES_PATH.read_text(encoding="utf-8"))
-    key = PILOT_KEYS[0]
+    key = ACTIVE_RESEARCH_KEY
 
     rewritten = tmp_path / "rewritten.yaml"
     raw["items"][key]["query_history"][0]["authoritative"] += " 改変"
@@ -544,7 +545,7 @@ def test_research_release_watermarks_reject_drops_decreases_and_route_removal(
     tmp_path: Path,
     catalog,
 ) -> None:
-    key = PILOT_KEYS[0]
+    key = ACTIVE_RESEARCH_KEY
     history = tmp_path / "history.yaml"
     revisions = (
         ResearchQueryRevision(1, "first official source", "first explanation"),
@@ -614,7 +615,7 @@ def test_research_release_watermarks_reject_drops_decreases_and_route_removal(
 
 @pytest.mark.fixed_catalog
 def test_research_registry_supports_a_route_only_release(tmp_path: Path, catalog) -> None:
-    key = PILOT_KEYS[0]
+    key = ACTIVE_RESEARCH_KEY
     code = catalog.identities.active[key].code
     record = ResearchQueryRecord(
         code=code,
@@ -797,6 +798,7 @@ def test_research_page_renders_candidate_questions_with_closed_type_specific_ans
         "K6-R1",
         "K6-R2",
         "K6-R3",
+        "K6-R4",
     )
     assert not any(marker in research for marker in forbidden_formal_contracts)
 
@@ -814,7 +816,7 @@ def test_build_loads_research_registries_and_copies_the_interaction_asset(
     monkeypatch.setattr(site_module, "load_exam_coverage", lambda actual_catalog: None)
     # Optional practice has its own published-parent validation tests, and
     # cannot attach to the deliberately demoted parents in this fixture.
-    monkeypatch.setattr(site_module, "load_practice", lambda actual_catalog: {})
+    monkeypatch.setattr(site_module, "load_practice", lambda actual_catalog, *args: {})
     monkeypatch.setattr(
         site_module,
         "load_research_questions",
@@ -958,7 +960,7 @@ def test_research_page_shows_exact_provisional_content_and_keeps_root_confirmed_
     assert {
         page.relative_to(public_site).as_posix() for page in public_site.rglob("*.html")
     } == {
-        "index.html", "404.html", "research/index.html", "chapters/steel/index.html",
+        "index.html", "404.html", "research/index.html", "chapters/steel/index.html", "chapters/steel/k6-r3/index.html",
         *(f"chapters/{chapter.id}/index.html" for chapter in extra_chapters),
         *(home_path(subject_for(c.id)) + route + "index.html"
           for c in extra_chapters for route in ("", "favorites/", "mastery/")),
@@ -1399,6 +1401,7 @@ def test_research_page_excludes_learning_and_private_state_features(public_site)
         "K6-R1",
         "K6-R2",
         "K6-R3",
+        "K6-R4",
         'id="catalog-stats"',
         "<form",
     )
@@ -1417,7 +1420,7 @@ def test_research_page_excludes_learning_and_private_state_features(public_site)
 def test_source_checked_query_entry_keeps_a_target_only_research_route(catalog) -> None:
     questions = load_research_questions(catalog)
     coverage = load_research_coverage(catalog, questions)
-    item = next(candidate for candidate in catalog.principles if candidate.id == PILOT_KEYS[0])
+    item = next(candidate for candidate in catalog.principles if candidate.id == ACTIVE_RESEARCH_KEY)
     checked = replace(item, editorial_status="source_checked")
     changed_catalog = replace(
         catalog,
@@ -1448,7 +1451,7 @@ def test_source_checked_query_entry_keeps_a_target_only_research_route(catalog) 
 def test_retired_research_route_follows_a_merge_to_a_confirmed_card(catalog) -> None:
     questions = load_research_questions(catalog)
     coverage = load_research_coverage(catalog, questions)
-    item = next(candidate for candidate in catalog.principles if candidate.id == PILOT_KEYS[0])
+    item = next(candidate for candidate in catalog.principles if candidate.id == ACTIVE_RESEARCH_KEY)
     target = next(
         candidate
         for candidate in catalog.principles
@@ -1489,7 +1492,7 @@ def test_retired_research_split_exposes_only_previously_public_targets(catalog) 
     original_queries = load_research_queries(catalog)
     questions = load_research_questions(catalog)
     coverage = load_research_coverage(catalog, questions)
-    item = next(candidate for candidate in catalog.principles if candidate.id == PILOT_KEYS[1])
+    item = next(candidate for candidate in catalog.principles if candidate.id == "S-K6-H-SECTION-STRONG-WEAK-AXIS-RIGIDITY")
     confirmed = next(
         candidate
         for candidate in catalog.principles

@@ -4,164 +4,8 @@ section:
   title: 鋼材の材料特性
   order: 7
 principles:
-- id: S-K6-STEEL-BUCKLING-MODE-IDENTIFICATION
-  order: 1
-  type: identification
-  principle: 鋼部材の座屈形式
-  conclusion: 部材全体が横に曲がる曲げ座屈、断面を構成する板がはらみ出す局部座屈、梁の横移動とねじれが連成する横座屈を区別する。
-  reason: 教材に記載なし
-  conditions:
-  - 鋼部材で代表的な三つの座屈形式を識別する場合
-  - 全ての座屈形式を三つに限定する分類ではない
-  source:
-    pages:
-    - 181
-    question_codes: []
-  prerequisites: []
-  editorial_status: source_checked
-  question:
-    prompt: 圧縮されたH形鋼のフランジ板の一部分だけが波状にはらみ出す現象について、正しい結論はどちらか。
-    choices:
-      A: 部材全体の曲げ座屈
-      B: 局部座屈
-    correct: B
-  display_content:
-    definition: フランジの板の一部分だけが波打つので、局部座屈です。
-    distinguishing_conditions:
-    - H形鋼は薄い板を組み合わせた断面です。圧縮を受けた一枚の板が、部材全体の軸線はほぼ真っすぐなまま、板の面から膨らみ出すことがあります。
-    lesson:
-      heading: 変形が及ぶ範囲を見る
-      mistake: 曲げ座屈では柱の中心を結ぶ線が弓のように曲がります。板の一部にだけ生じた波とは変形の範囲が違います。
-      takeaway: 板の波か、部材全体の曲がりかを見分ける。
-      diagram: buckling
-      related: S-K6-20-LOCAL-BUCKLING
-  verification:
-    statement_source: verified
-    explanation_completeness: complete
-    conditions_completeness: complete
-- id: S-K6-STEEL-CORROSION-PROTECTION
-  order: 2
-  type: principle
-  principle: 鋼材の発錆と防錆処理
-  question:
-    prompt: 標準仕様書で特記のない鉄骨の錆止め塗装を計画する。コンクリートに密着する部分の扱いとして正しい結論はどちらか。
-    choices:
-      A: 一般の露出面と同じ範囲で塗装する
-      B: 原則の塗装範囲から除く
-    correct: B
-  conclusion: 特記がなければ、コンクリートに密着する鉄骨面は錆止め塗装の範囲から外します。
-  reason: 柱の一部がコンクリートで覆われる例で考えます。公共建築工事標準仕様書では、コンクリートに密着する部分や埋め込まれる部分を、原則として塗らない部分に挙げています。
-  display_content:
-    lesson:
-      heading: 仕上がった後の接触面を見分ける
-      mistake: 同じ柱でも、外気に触れる面とコンクリートに密着する面は扱いが違います。部材全体を一つの塗装範囲と考えると、除外部分を見落とします。
-      takeaway: 特記を見た上で、面ごとに何と接するかを確かめる。
-      table:
-      - - 部位
-        - 特記がない場合
-      - - 一般の露出面
-        - 塗装対象
-      - - コンクリートとの密着面
-        - 塗装から除外
-  conditions:
-  - 一般的な鋼材の防錆
-  - 塗装範囲と接合面・コンクリート接触面の条件を区別する
-  source:
-    pages:
-    - 181
-    question_codes: []
-    authoritative_sources:
-    - kind: government_spec
-      title: 公共建築工事標準仕様書（建築工事編）令和7年版
-      locator: 7.8.2(1)（塗装の範囲）
-      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
-      supports:
-      - statement
-      - conditions
-  prerequisites: []
-  editorial_status: source_checked
-  verification:
-    statement_source: verified
-    explanation_completeness: complete
-    conditions_completeness: complete
-- id: S-K6-STEEL-FIRE-STRENGTH-FIREPROOFING
-  order: 3
-  type: principle
-  principle: 鋼材の高温強度と耐火被覆
-  conclusion: 耐火被覆は火災の熱が鉄骨に届くのを遅らせ、鋼材の温度上昇を抑えます。
-  reason: 鋼材は高温になると強度や剛性が下がり、同じ荷重でも支えにくくなります。火と鉄骨の間に熱を伝えにくい層を入れることで、荷重を支えられる時間を延ばします。
-  display_content:
-    lesson:
-      heading: 火から鋼材までの順をたどる
-      mistake: 被覆を施しても、常温で鋼材が降伏し始める応力度は上がりません。変わるのは火災時の温まり方です。
-      takeaway: 同じ鋼材温度に水平線を引き、そこに達するまでの時間を比べます。被覆が熱を伝える速さを抑えます。
-      diagram: fire-coat
-      related: S-K6-FIREPROOFING-REQUIRED-ABOVE-250C
-  conditions:
-  - 火災時の鉄骨部材
-  - 必要な耐火性能と採用する仕様・検証方法に応じて対策する
-  - 鋼材温度300℃だけで全鋼部材の被覆要否を一律に決めない
-  source:
-    pages:
-    - 181
-    question_codes: []
-    authoritative_sources:
-    - kind: government_research
-      title: 建築研究所 BRI NEWS Vol.47（2009年10月）
-      locator: P3 鋼構造部材の耐火性・温度上昇による耐力低下
-      url: https://www.kenken.go.jp/japanese/contents/publications/epistura/pdf/47.pdf
-      supports:
-      - statement
-      - explanation
-      - conditions
-  prerequisites: []
-  editorial_status: source_checked
-  question:
-    prompt: 耐火被覆が鋼部材の耐火性能に寄与する主な仕組みについて、正しい結論はどちらか。
-    choices:
-      A: 常温時の鋼材の降伏点を高める
-      B: 鋼材への熱伝達を遅らせる
-    correct: B
-  verification:
-    statement_source: verified
-    explanation_completeness: complete
-    conditions_completeness: complete
-- id: S-K6-STEEL-STRUCTURE-DEFINITION
-  order: 6
-  type: identification
-  principle: 鉄骨構造の構成
-  conclusion: 形鋼や角形鋼管などの鋼材を、高力ボルトや溶接で接合して組み立てる構造を鉄骨構造という。
-  reason: 教材に記載なし
-  conditions:
-  - 鋼材で造られた形鋼・角形鋼管などを用いる場合
-  source:
-    pages:
-    - 181
-    question_codes: []
-  prerequisites: []
-  editorial_status: source_checked
-  question:
-    prompt: 形鋼や鋼管を接合して骨組を構成する鉄骨構造で、部材間の力を伝える代表的な接合法について、正しい結論はどちらか。
-    choices:
-      A: 重ね継手・付着による定着
-      B: 高力ボルト接合・溶接接合
-    correct: B
-  display_content:
-    definition: 鋼材同士をつないで力を渡す代表的な方法は、高力ボルト接合と溶接接合です。
-    distinguishing_conditions:
-    - 高力ボルトの摩擦接合は、板を強く締め付けて接触面の摩擦でずれを抑えます。溶接接合では、鋼材同士を金属で一体につないで力を渡します。
-    lesson:
-      heading: 継ぎ目で力が渡る仕組みを比べる
-      mistake: 鉄筋をコンクリートの中で重ね、付着を通じて力を伝えるのは鉄筋コンクリート造で使う方法です。鋼板を重ねるだけで付着が生まれるわけではありません。
-      takeaway: ボルトで押さえる面と、溶接で一つにつながる部分を指してみましょう。
-      diagram: joint-paths
-      related: S-K6-FRICTION-JOINT-SLIP-COEFFICIENT
-  verification:
-    statement_source: verified
-    explanation_completeness: complete
-    conditions_completeness: complete
 - id: S-K6-STEEL-THIN-SECTION-BUCKLING
-  order: 7
+  order: 1
   type: principle
   principle: 薄い鋼部材と座屈
   question:
@@ -171,22 +15,30 @@ principles:
       B: 局部座屈しにくくなる
     correct: A
   conclusion: 同じ幅で板厚だけを薄くすると、圧縮したときに板が波打ちやすくなります。
-  reason: 例として幅120mmの板を考えます。厚さ12mmなら幅厚比は120÷12＝10、6mmなら120÷6＝20です。厚さに対して幅が広くなり、面の外への曲がりを抑えにくくなります。
+  reason: 例として幅120mmの板を考えます。厚さ12mmなら幅厚比は120÷12＝10、6mmなら120÷6＝20です。厚さに対して幅が広くなり、面の外への曲がりを抑えにくくなります。板を面の外へ曲げると、一方の面が伸び他方が縮みます。薄くなると両面の距離が小さくなり、曲げに抵抗しにくくなるので、圧縮で波打ちやすくなります。
   display_content:
     lesson:
       heading: 板厚を半分にして比べる
       mistake: 薄くすると軽くなっても、圧縮に対して安定するわけではありません。ここで比べるのは板の自重よりも、圧縮を受けた板の変形です。
       takeaway: 同じ幅で厚さを半分にすると幅厚比は2倍。圧縮側の板が面の外にはらみやすくなります。
       demo: plate
-      related: S-K6-20-LOCAL-BUCKLING
+      more_title: 円形鋼管に置き換える
+      more: 円形鋼管では幅の代わりに外径を板厚で割ります。同じ外径で薄くすると径厚比も大きくなります。
   conditions:
   - 圧縮を受ける板要素
   - 材料・板幅などを同じにして板厚の影響を比較
   source:
     pages:
+    - 166
+    - 177
     - 181
+    - 195
     - 196
-    question_codes: []
+    question_codes:
+    - '02174'
+    - '23151'
+    - '25164'
+    - '28174'
   prerequisites: []
   editorial_status: source_checked
   verification:

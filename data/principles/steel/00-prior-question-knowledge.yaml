@@ -28,8 +28,7 @@ principles:
       - explanation
       - conditions
   prerequisites: []
-  related:
-  - S-K6-FULL-PENETRATION-WELD-DEFINITION-REPEATED-STRESS
+  related: []
   editorial_status: source_checked
   verification:
     statement_source: verified
@@ -46,7 +45,8 @@ principles:
       heading: 力が通る二つの鋼材のどちらに合わせる？
       mistake: 325N/mm²は強い方の母材の値です。溶接材料を強い方に合わせても、もう一方の母材の基準強度は上がりません。
       takeaway: 鋼材の組合せが変わったら、まず両方の基準強度を比べましょう。
-      related: S-K6-WELD-ALLOWABLE-STRESS-FULL-PENETRATION
+      related: S-K6-BUTT-ALLOWABLE
+      diagram: joint-series
   question:
     prompt: 基準強度235N/mm²と325N/mm²の鋼材を適切な材料で突合せ溶接する。溶接部に用いる基準強度について、正しい結論はどちらか。
     choices:
@@ -64,9 +64,9 @@ principles:
       B: 強軸方向をラーメン構造、弱軸方向をブレース構造とする。
     correct: B
   conclusion: 曲がりにくい強軸方向で柱と梁に曲げを負担させ、弱軸方向は筋かいで支えます。
-  reason: |-
-    ラーメン構造は柱と梁の角度が変わりにくいように接合し、柱や梁を曲げることで横からの力に抵抗します。
-    弱軸方向に斜めの筋かいを入れると、筋かいを伸ばす力や縮める力でも抵抗できます。柱の曲げに頼る度合いが減ります。
+  reason: 'ラーメン構造は柱と梁の角度が変わりにくいように接合し、柱や梁を曲げることで横からの力に抵抗します。
+
+    弱軸方向に斜めの筋かいを入れると、筋かいを伸ばす力や縮める力でも抵抗できます。柱の曲げに頼る度合いが減ります。'
   display_content:
     lesson:
       heading: 横から押すと、どこが抵抗する？
@@ -92,6 +92,7 @@ principles:
     applicability:
     - のど断面は、溶接部で力を伝えるとみなす断面です。許容せん断応力度は、その断面の1mm²当たりに、ずらす向きの力を何Nまで許すかという値です。
     - まず「長期せん断」の列を縦に読み、次に「短期せん断」の列で同じように3種類を比べます。
+    - 例えば長期のすみ肉も、完全溶込みと同じF/(1.5√3)です。同じ応力度を使えても、有効面積が違えば伝えられる力は変わります。
     numbers_exceptions:
     - 長期は3種類ともF/(1.5√3)です。短期はそれぞれを1.5倍するので、どれもF/√3になります。
     lesson:
@@ -112,11 +113,10 @@ principles:
         - F/(1.5√3)
         - F/√3
       more: せん断の許容値が同じでも、各形式を使える場所まで同じとは限りません。例えば部分溶込み溶接は、繰返し荷重を受ける箇所には使えません。
-      related: S-K6-WELD-ALLOWABLE-STRESS-NONFULL-PENETRATION
       more_title: 同じ許容値なら自由に選べる？
   principle: 溶接継目の形式と許容せん断応力度
   question:
-    prompt: 接合鋼材の基準強度Fが同じとき、完全溶込み・部分溶込み・すみ肉溶接ののど断面について、正しい結論はどちらか。
+    prompt: 同じ荷重期間で溶接部の基準強度Fも同じとする。完全溶込み・部分溶込み・すみ肉溶接の有効のど断面に用いる許容せん断応力度について、正しい結論はどちらか。
     choices:
       A: 溶接形式によらず許容せん断応力度は等しい。
       B: 溶接形式によって許容せん断応力度は異なる。
@@ -129,218 +129,28 @@ principles:
   source:
     pages:
     - 159
+    - 177
+    - 182
     question_codes:
     - '03163'
+    - '05162'
     - '07161'
     - '19153'
     - '20183'
     - '26164'
+    - '28154'
     - '30152'
-  prerequisites: []
-  editorial_status: source_checked
-- id: S-K6-ORDINARY-BOLTS-PROHIBITED-FOR-REPEATED-LOAD
-  order: 4
-  type: rule
-  display_content:
-    rule: 走行するクレーンの振動や衝撃を繰り返し受ける接合部に、普通ボルトは使いません。
-    applicability:
-    - クレーンが走る梁を走行桁といいます。桁を支える一つの接合部に注目します。車輪が近づくと、そこに伝わる下向きの力が大きくなり、遠ざかると小さくなります。次の車輪が来ればまた大きくなります。
-    - 普通ボルトのせん断接合では、板がずれて孔の縁がボルトの軸を押すことで力を渡します。振動や衝撃を繰り返し受けると、板のずれや締付けの緩みが問題になります。
-    numbers_exceptions: []
-    lesson:
-      heading: 車輪が通り過ぎると、接合部の力はどう変わる？
-      mistake: 力の向きが反転するのは繰返しの一例です。下向きの力が大きくなったり小さくなったりするだけでも、繰返し応力が生じます。一度の荷重に耐えることだけで普通ボルトを選べません。
-      takeaway: 一つの接合部で時間を追います。力の向きが同じでも、荷重の増減は繰り返されます。
-      diagram: crane-passage
-      related: S-K6-FATIGUE-CHECK-CYCLE-THRESHOLD
-  principle: 振動・衝撃・繰返し応力部のボルト選定
-  question:
-    prompt: クレーン走行桁など、振動・衝撃又は繰返し応力を受ける接合部のボルト選定として、正しい結論はどちらか。
-    choices:
-      A: 普通ボルトを使用してよい。
-      B: 普通ボルトを使用しない。
-    correct: B
-  conclusion: クレーン走行桁など振動・衝撃・繰返し応力を受ける接合部には、普通ボルトを使用しない。
-  reason: 普通ボルトは繰返し応力を受ける接合に適さないため。
-  conditions:
-  - 振動・衝撃又は繰返し応力を受ける部材接合部
-  source:
-    pages:
-    - 160
-    question_codes:
-    - '25171'
-  prerequisites:
-  - S-K6-ORDINARY-BOLT-SHEAR-TRANSFER
-  editorial_status: source_checked
-- id: S-K6-ALUMINUM-FRICTION-JOINT-GALVANIZED-BOLTS
-  order: 5
-  type: rule
-  display_content:
-    rule: アルミニウム合金材の摩擦接合には、一般に溶融亜鉛めっき高力ボルトを使います。
-    applicability:
-    - アルミ板と鋼のボルトをつなぐように水滴が付いた場面を考えます。金属どうしが触れ、水分を通して電流が流れると、電池のように働き、一方の金属が溶けやすくなります。これが異種金属の接触腐食です。
-    - 水に接した二つの金属の間に生じる電圧（電位差）が、この電流を流すもとです。鋼を亜鉛の層で覆うと、アルミに触れる相手が亜鉛に替わります。アルミと亜鉛の電位差は比較的小さく、湿り気が少なく塩分の影響も小さい大気中では、接触による腐食が進みにくい組合せです。
-    numbers_exceptions:
-    - 亜鉛の層も電気を通します。塩分を含む水に長く触れる場所や、めっきが傷んで鋼が露出した場所では、同じ効果を当然には見込めません。
-    lesson:
-      heading: 亜鉛も別の金属なのに、何が違う？
-      mistake: めっきのないボルトでは、アルミニウム合金と鋼が直接接します。強さが足りているだけでは接触腐食への対策になりません。
-      takeaway: 水滴の下で接する二つの金属を見ます。めっきが健全なら、アルミの相手は表面を覆う亜鉛です。
-      diagram: zinc-layer
-      related: S-K6-FRICTION-SURFACE-PREPARATION
-  principle: アルミニウム合金材の高力ボルト選定
-  question:
-    prompt: アルミニウム合金材を摩擦接合する場合、一般的に用いる高力ボルトとして、正しい結論はどちらか。
-    choices:
-      A: めっきのない高力ボルトを用いる。
-      B: 溶融亜鉛めっき高力ボルトを用いる。
-    correct: B
-  conclusion: アルミニウム合金材の摩擦接合には、一般に溶融亜鉛めっき高力ボルトを用いる。
-  reason: 接触腐食を防ぐため。
-  conditions:
-  - アルミニウム合金材の摩擦接合
-  source:
-    pages:
-    - 161
-    question_codes:
-    - '23291'
     authoritative_sources:
-    - kind: professional_body
-      title: 日本アルミニウム協会・ALST研究レポート28
-      locator: 第1章 序論、アルミニウム合金板と鋼製ボルトの異種金属接触腐食とめっき
+    - kind: law
+      title: 建築基準法施行令（e-Gov現行本文、2026-10-06照合）
+      locator: 第92条・第98条の突合せ以外欄
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
       supports:
       - explanation
-      url: https://www.aluminum.or.jp/wp-content/themes/dp-colors/img/ALST_report28.pdf#page=5
-    - kind: professional_body
-      title: American Galvanizers Association・Galvanized Steel with Aluminum Parts
-      locator: アルミニウムと亜鉛の電位差及び表面状態
-      supports:
-      - explanation
-      url: https://galvanizeit.org/knowledgebase/article/galvanized-steel-with-aluminum-parts
-    - kind: professional_body
-      title: American Galvanizers Association・Performance of Hot-Dip Galvanized Steel Products
-      locator: 異種金属と接触する亜鉛めっき鋼、環境による違い
-      supports:
-      - explanation
-      url: https://galvanizeit.org/uploads/publications/PerformancePub_web1.pdf#page=8
   prerequisites: []
   editorial_status: source_checked
-- id: S-K6-F14T-CLAMPING-FORCE-REDUCES-BOLT-COUNT
-  order: 6
-  type: principle
-  principle: F14T級超高力ボルトと接合部の小型化
-  question:
-    prompt: 適用可能な高力ボルト接合でF10TをF14T級へ変更した場合、接合部への影響として、正しい結論はどちらか。
-    choices:
-      A: 必要ボルト本数が増え、接合部は大型化する。
-      B: 必要ボルト本数を減らし、接合部を小型化できる。
-    correct: B
-  conclusion: 適用条件を満たすF14T級を使えば、必要な本数を減らし、継手を小さくできる場合があります。
-  reason: |-
-    左右の継手を同じ大きさの力で引きます。動かしたくないのは重ねた鋼板です。同じ径で比べると、F14T級ではF10Tより大きな締付け力を導入できます。
-    板を強く挟むと、同じ摩擦面でもすべり始めるまでに伝えられる力が増えます。1本あたりのすべり耐力が大きくなれば、同じ外力に必要な本数を減らせることがあります。
-  display_content:
-    lesson:
-      heading: 同じ力を、何本で受け渡せる？
-      mistake: 強くなったのはボルト1本の働きです。継手全体に作用する力は同じなので、必要本数を求める割り算では分母が大きくなります。配置や端からの距離の条件も別に確かめます。
-      takeaway: 必要な力を1本分の耐力で割り、端数を切り上げて比べます。例えば3.8本も3.1本も必要数は4本です。
-      diagram: bolt-count
-      related: S-K6-HIGH-STRENGTH-BOLT-ALLOWABLE-SHEAR-TABLE
-  conditions:
-  - F14T級の適用が可能な高力ボルト接合
-  source:
-    pages:
-    - 161
-    question_codes:
-    - '28161'
-  prerequisites: []
-  editorial_status: source_checked
-- id: S-K6-PARTIAL-PENETRATION-EFFECTIVE-THROAT-DEDUCTION
-  order: 7
-  type: rule
-  display_content:
-    rule: この被覆アーク溶接では、開先角度が60°未満なので、開先深さから3mm引いた値を有効のど厚とします。
-    applicability:
-    - 溶接のため板の端に設けた溝を開先といいます。溝の深さが開先深さ、そのうち計算上、力を伝えられると見込む厚さが有効のど厚です。
-    - 被覆アーク溶接では、被覆の付いた棒の先と鋼板の間にアークを飛ばし、その熱で鋼を溶かします。溝の開きが小さいと、棒の先を奥に向けようとしても側面が邪魔になり、溝の底を十分に溶かしにくくなります。
-    - レ形・K形・V形・X形の部分溶込み溶接で、設問の工法を使い、開先角度が60°未満なら3mmを差し引きます。3mmは計算上の控除量です。実際に溶け残る深さを測った値とは限りません。
-    numbers_exceptions:
-    - 例えば開先角度が50°で深さが10mmなら、50°＜60°なので、有効のど厚は10mm−3mm＝7mmです。
-    - 60°ちょうどは「60°未満」に含まれません。この条件による3mmの差引きは対象外です。
-    lesson:
-      heading: 狭い溝の底では、なぜ溶込みを割り引く？
-      mistake: 開先深さをそのまま有効とすると、底まで力を渡せると見込んでしまいます。まず溶接方法と開先の形を確かめ、60°ちょうどを「未満」に含めないようにします。
-      takeaway: 最初に開先角度、次に深さ。60°未満のときに深さから3mmを引きます。
-      diagram: bevel-angle
-      related: S-K6-PARTIAL-PENETRATION-WELD-APPLICABILITY
-  principle: 部分溶込み溶接の有効のど厚
-  question:
-    prompt: 被覆アーク溶接で開先角度60度未満のレ形・K形・V形・X形部分溶込み溶接について、正しい結論はどちらか。
-    choices:
-      A: 有効のど厚は開先深さそのものとする。
-      B: 有効のど厚は開先深さから3mm減じる。
-    correct: B
-  conclusion: 被覆アーク溶接で開先角度60度未満のレ形・K形・V形・X形部分溶込み溶接は、有効のど厚を開先深さから3mm減じる。
-  reason: 開先底部まで十分な溶込みを期待できないため。
-  conditions:
-  - 被覆アーク溶接
-  - 開先角度60度未満
-  - 部分溶込み溶接
-  source:
-    pages:
-    - 162
-    question_codes:
-    - '24171'
-    authoritative_sources:
-    - kind: professional_body
-      title: 日本溶接協会・溶接管理技術者2級電子化教材
-      locator: 〔9〕狭い開先と溶込み不良
-      supports:
-      - explanation
-      url: https://www-it.jwes.or.jp/we2/pageindices/index286.html
-  prerequisites: []
-  editorial_status: source_checked
-- id: S-K6-BEAM-END-MOMENT-STRENGTH-FLANGE-PLUS-WEB
-  order: 8
-  type: rule
-  principle: 梁端接合部の最大曲げ耐力の構成
-  conclusion: 角形鋼管柱とH形鋼梁の梁端接合部の最大曲げ耐力は、フランジ接合部とウェブ接合部の曲げ耐力の寄与を加算する。
-  reason: 教材に記載なし
-  conditions:
-  - 角形鋼管柱とH形鋼梁の梁端接合部
-  source:
-    pages:
-    - 163
-    question_codes:
-    - '03164'
-  prerequisites: []
-  editorial_status: source_checked
-  verification:
-    statement_source: verified
-    explanation_completeness: complete
-    conditions_completeness: complete
-  display_content:
-    rule: 梁端の最大曲げ耐力は、フランジとウェブの寄与を合わせた220kN·mです。
-    applicability:
-    - 梁の上下の板がフランジ、間の縦板がウェブです。梁端で曲げを伝えるとき、ウェブの上部と下部にも引張りと圧縮が生じるため、ウェブ接合部にも曲げを伝える働きがあります。
-    numbers_exceptions:
-    - 各部の影響を考慮した後の値が与えられているので、180kN·m＋40kN·m＝220kN·mです。
-    lesson:
-      heading: フランジとウェブが伝える曲げを足す
-      mistake: 180kN·mはフランジ分だけです。ウェブはせん断力を受け持つという知識から、曲げへの寄与までゼロにしないようにしましょう。
-      takeaway: 梁の中央の縦板も、上と下では反対向きの力を受けます。離れた二つの力は、部材を回す曲げを伝えます。
-      diagram: web-moment
-      more: ウェブ端の切欠き（スカラップ）や、角形鋼管の柱面が板の面外へ曲がることは、伝えられる力に影響します。完全溶込み溶接を使っても、これらの影響を考慮して各部の寄与を求めます。
-      related: S-K6-SN490-BEAM-COLUMN-JOINT-OVERSTRENGTH
-      more_title: ウェブの寄与を求める際の注意
-  question:
-    prompt: 角形鋼管柱とH形鋼梁の接合で、影響を考慮したフランジ・ウェブの曲げ耐力の寄与がそれぞれ180kN·m、40kN·mのとき、最大曲げ耐力について正しい結論はどちらか。
-    choices:
-      A: 180kN·mとしてウェブの寄与を除く
-      B: 220kN·mとしてウェブの寄与を含める
-    correct: B
 - id: S-K6-BEAM-END-STRENGTH-SECTION-LOSS-AND-TUBE-DEFORMATION
-  order: 9
+  order: 4
   type: principle
   principle: 角形鋼管柱・H形鋼梁仕口の梁端最大耐力
   question:
@@ -350,10 +160,11 @@ principles:
       B: 完全溶込み溶接なら、面外変形と断面欠損を考慮しない。
     correct: A
   conclusion: 完全溶込み溶接でも、柱の面がたわむ影響と、梁の切欠きで断面が減る影響を見込みます。
-  reason: |-
-    梁の端で、上下の横板（フランジ）だけでなく、中央の縦板（ウェブ）も曲げを伝えます。ウェブの上の方が柱を押すとき、下の方は柱を引きます。この離れた二つの力が曲げに抵抗します。
+  reason: '梁の端で、上下の横板（フランジ）だけでなく、中央の縦板（ウェブ）も曲げを伝えます。ウェブの上の方が柱を押すとき、下の方は柱を引きます。この離れた二つの力が曲げに抵抗します。
+
     相手は中が空洞の角形鋼管です。柱の平らな面は、押された所でへこみ、引かれた所で外へ膨らみます。梁端が同じだけ回転しても、その動きの一部を柱面のたわみが受け持つと、ウェブに十分な押し引きの力が生じにくくなります。
-    さらに梁端には、溶接線の交差を避けるためにウェブの隅を切り取った部分（スカラップ）がある場合があります。その分、力を伝える断面も減ります。
+
+    さらに梁端には、溶接線の交差を避けるためにウェブの隅を切り取った部分（スカラップ）がある場合があります。その分、力を伝える断面も減ります。'
   display_content:
     lesson:
       heading: 溶接が十分でも、力を受ける柱の面が動いたら？
@@ -361,6 +172,8 @@ principles:
       takeaway: 受け取る柱の面がたわむか、渡す梁の端に切欠きがあるか。溶接の両側を一つずつ確認します。
       diagram: joint-weak-spots
       related: S-K6-NO-SCALLOP-IMPROVES-BEAM-END-DUCTILITY
+      more_title: ウェブの負担分が減る例
+      more: 仮にフランジの寄与が80、ウェブが20なら合計100です。鋼管の面がたわんでウェブの寄与が半分になると、溶接が健全でも合計は90に下がります。
   conditions:
   - 角形鋼管柱とH形鋼梁の仕口
   - 梁端最大耐力の算定
@@ -379,56 +192,8 @@ principles:
       url: https://www.jstage.jst.go.jp/article/jssc1994/7/26/7_26_51/_pdf#page=1
   prerequisites: []
   editorial_status: source_checked
-- id: S-K6-EXISTING-RIVET-JOINT-WELDED-EXTENSION-LOAD-SHARING
-  order: 10
-  type: rule
-  principle: リベット既存継手を溶接補強する増築時の応力分担
-  conclusion: 既存のリベット継手の周囲を溶接補強する増築では、既存固定荷重をリベットに残し、増築分の固定荷重・積載荷重による応力を追加溶接へ負担させる設計ができる。
-  reason: 教材に記載なし
-  conditions:
-  - リベット継手を持つ既存建築物への増築
-  - 既存継手周囲を溶接補強
-  source:
-    pages:
-    - 163
-    question_codes:
-    - '18182'
-  prerequisites: []
-  editorial_status: source_checked
-  verification:
-    statement_source: verified
-    explanation_completeness: complete
-    conditions_completeness: complete
-  display_content:
-    rule: 既存の固定荷重をかけたまま補強するので、その荷重による力は既存のリベットに負担させます。
-    applicability:
-    - リベットは鋼板をつなぐ金具です。床の自重など、建物にかかり続ける固定荷重で、リベット継手はすでにわずかに変形しています。
-    - 荷重を残したまま周囲を溶接すると、その変形した位置で新しいつなぎ目が固まります。溶接部にとっては、ここが増築による変形の出発点です。既存の荷重を溶接部にも移すような、継手の新たな伸びはまだ生じていません。リベットも元の位置に戻っていません。
-    - 増築で荷重が増し、継手がそこからさらに変形すると、追加した溶接部もその分の力を受けます。補強前の荷重と増築分を分けて扱うのはこのためです。
-    numbers_exceptions: []
-    lesson:
-      heading: 溶接が固まった瞬間、継手はすでに伸びている？
-      mistake: 追加した溶接部に負担させられるのは、例えば増築で新たに加わる床の重さや積載荷重による力です。補強しただけで、既にリベットが受けていた力まで移るとは扱いません。
-      takeaway: 溶接した時点の位置に印を付けます。荷重を残したままなら、そこまでの負担は既存のリベットに残ります。
-      diagram: existing-load
-      more: 仮の支えに荷重を移して継手をいったん戻し、溶接後に載せ直すと、その荷重でも溶接後に変形が生じます。設問と施工順が違うため、力の分担を改めて検討します。
-      more_title: 先に荷重を取り除いたら？
-      table:
-      - - 荷重の種類
-        - 負担先の例
-      - - 補強前からの固定荷重
-        - 既存のリベット
-      - - 増築分の固定荷重・積載荷重
-        - 追加した溶接部
-      related: S-K6-MIXED-WELD-ORDINARY-BOLT-LOAD-SHARING
-  question:
-    prompt: 既存の固定荷重をリベット継手に作用させたまま、その周囲を溶接で補強して増築する。補強前からの固定荷重による応力の負担先について、正しい結論はどちらか。
-    choices:
-      A: 追加した溶接部に負担させる
-      B: 既存のリベットに負担させる
-    correct: B
 - id: S-K6-NO-SCALLOP-IMPROVES-BEAM-END-DUCTILITY
-  order: 11
+  order: 5
   type: principle
   principle: スカラップと梁端の塑性変形能力
   question:
@@ -445,64 +210,27 @@ principles:
       mistake: 切欠きがある方が動きやすく見えても、そこだけが先に割れると梁端全体は十分に回転できません。
       takeaway: 曲げで引き伸ばされる板を目でたどります。断面が急に変わる切欠きの縁は、割れの出発点になり得ます。
       diagram: scallop-strain
+      more_title: 切欠きと梁幅
+      more: スカラップはフランジの溶接作業のためウェブに設ける切欠きです。切欠きの縁に力が集中すると早く破断します。一方、水平ハンチは梁端の幅を広げて同じ力による応力度を下げます。
   conditions:
   - 柱梁接合部の梁端
   - 使用材料・溶接施工がノンスカラップに対応
   source:
     pages:
     - 163
+    - 175
+    - 190
     question_codes:
     - 04182
     - '18183'
     - '25183'
     - '26162'
+    - '27152'
     - '30153'
-  prerequisites:
-  - S-K6-WELD-SCALLOP-DEFINITION
-  editorial_status: source_checked
-- id: S-K6-WELD-NDT-INTERNAL-VS-SURFACE-DEFECTS
-  order: 12
-  type: identification
-  display_content:
-    definition: 内部の欠陥は超音波の反射で、表面に開いた欠陥は浸透液の出入りで調べます。
-    distinguishing_conditions:
-    - 超音波は鋼材の中を進み、欠陥の境界で反射します。浸透探傷では、表面から傷へ入った液を現像処理で吸い出して、細い傷も見えるようにします。
-    lesson:
-      heading: 試験に使うものが傷まで届くか
-      mistake: 表面に出口のない空洞へは浸透液が届きません。二つを逆にすると、内部の欠陥を検出できなくなります。
-      takeaway: 液が入れる傷か、音を内部まで届ける必要があるか。
-      diagram: pores
-      table:
-      - - 欠陥の位置
-        - 代表的な方法
-      - - 内部に閉じている
-        - 超音波探傷
-      - - 表面に開いている
-        - 浸透探傷
-      related: S-K6-WELD-INSPECTION-DIFFICULTY
-  principle: 溶接欠陥の位置と非破壊試験
-  question:
-    prompt: 特記がない完全溶込み溶接部で、内部欠陥と表面開口欠陥に用いる試験方法の組合せとして、正しい結論はどちらか。
-    choices:
-      A: 内部欠陥は浸透探傷、表面開口欠陥は超音波探傷で検出する。
-      B: 内部欠陥は超音波探傷、表面開口欠陥は浸透探傷で検出する。
-    correct: B
-  conclusion: 完全溶込み溶接の内部欠陥は超音波探傷で検査する。浸透探傷は表面開口欠陥だけを検出でき、磁粉探傷を内部欠陥検出に用いるとはしない。
-  reason: 浸透探傷は毛細管現象で表面から浸透液を欠陥へ入れるため、内部だけの欠陥には到達できない。
-  conditions:
-  - 完全溶込み溶接部
-  - 特記がない場合
-  - 内部欠陥又は表面開口欠陥
-  source:
-    pages:
-    - 163
-    question_codes:
-    - 施工21143
-    - '22171'
   prerequisites: []
   editorial_status: source_checked
 - id: S-K6-HIGHER-STRENGTH-STEEL-REDUCES-DEPTH-ONLY-STRENGTH-GOVERNS
-  order: 14
+  order: 6
   type: principle
   principle: 強度支配部材での高強度鋼による断面縮小
   question:
@@ -512,19 +240,21 @@ principles:
       B: 梁せいを小さくできる。
     correct: B
   conclusion: 強度で断面が決まり、たわみに余裕がある梁なら、SN490Bに替えて梁せいを小さくできる場合があります。
-  reason: |-
-    梁の断面の高さを梁せいといいます。H形鋼の上下の板をフランジといいます。上の板が押され、下の板が引かれる場面を考えます。上下の板だけで曲げを受けると近似すると、曲げモーメントは「片方の力×二つの力の間隔」です。
+  reason: '梁の断面の高さを梁せいといいます。H形鋼の上下の板をフランジといいます。上の板が押され、下の板が引かれる場面を考えます。上下の板だけで曲げを受けると近似すると、曲げモーメントは「片方の力×二つの力の間隔」です。
+
     例えば60kN·mの曲げを受けるなら、間隔が0.6mのときは60÷0.6＝100kN、0.4mなら60÷0.4＝150kNです。間隔を狭めるほど、上下の板には大きな力が必要です。
-    SN490Bに替えると、単位面積当たりに許される力が大きくなります。そこで強度に余裕が生まれ、梁せいを小さくできる場合があります。ただし板が断面の中央に近づくと、曲がりにくさは下がります。増えたたわみが元の余裕に収まるかも確かめます。
+
+    SN490Bに替えると、単位面積当たりに許される力が大きくなります。そこで強度に余裕が生まれ、梁せいを小さくできる場合があります。ただし板が断面の中央に近づくと、曲がりにくさは下がります。増えたたわみが元の余裕に収まるかも確かめます。'
   display_content:
     lesson:
       heading: 同じ曲げを、背の低い梁で受けるには？
       mistake: たわみで断面が決まっている梁では、鋼材の強度を上げてもヤング係数は増えません。今回は剛性に余裕があるのが決め手です。
       takeaway: 断面を小さくする前に、強度とたわみのどちらに余裕があるかを見る。
       diagram: beam-force-arm
-      more: 曲げモーメントを断面係数Zで割ると、上下の縁の応力度が求まります。たわみには、断面の中央から離れた所にどれだけ材料があるかを表す断面二次モーメントIが効きます。図の力の計算は距離の効果を示す例です。実際に選べる梁せいは、変更後の断面で両方を確かめて決めます。
-      more_title: 強度とたわみで使う断面の値
-      related: S-K6-HIGH-STRENGTH-STEEL-BEAM-DEFLECTION-CHECK
+      more: '曲げモーメントを断面係数Zで割ると、上下の縁の応力度が求まります。たわみには、断面の中央から離れた所にどれだけ材料があるかを表す断面二次モーメントIが効きます。図の力の計算は距離の効果を示す例です。実際に選べる梁せいは、変更後の断面で両方を確かめて決めます。
+
+        高強度化で曲げに必要な断面を小さくできても、断面二次モーメントが小さくなれば同じ荷重でたわみが増えます。断面を選び直した後に再確認します。'
+      more_title: 断面を小さくしたときのたわみ
   conditions:
   - 高強度鋼による部材断面の縮小を検討する場合
   - 曲げ剛性に余裕がある
@@ -532,21 +262,23 @@ principles:
   source:
     pages:
     - 164
+    - 175
     - 181
     question_codes:
     - '03173'
+    - '19163'
     - '28173'
   prerequisites: []
   editorial_status: source_checked
 - id: S-K6-FIRST-STAGE-BENDING-CHECK-NOT-PLASTIC-BRACING-CHECK
-  order: 15
+  order: 7
   type: principle
   principle: 一次設計の許容曲げ検討と保有耐力横補剛の区別
   question:
     prompt: 大地震時に梁端の塑性化を期待するH形鋼梁で、塑性変形能力を確認する設計として、正しい結論はどちらか。
     choices:
-      A: 一次設計の許容曲げ応力度検討だけで確認する
-      B: 二次設計の保有耐力横補剛検討まで確認する
+      A: 一次設計の曲げの検定で横補剛の確認を終える
+      B: 二次設計で塑性回転に必要な横補剛を確認する
     correct: B
   conclusion: 大地震時に梁端の粘りを期待するなら、二次設計で保有耐力横補剛まで確認します。
   reason: 一次設計では、想定した荷重で生じる曲げ応力度が許容範囲に収まるかを見ます。二次設計では、梁端が降伏した後も横倒れせずに、必要な回転を続けられることが重要です。
@@ -563,7 +295,8 @@ principles:
         - 応力度が許容範囲に収まるか
       - - 保有耐力横補剛
         - 梁端が十分に回転できるか
-      related: S-K6-LATERAL-BRACING-ENABLES-FULL-PLASTIC-MOMENT
+      more_title: 降伏した後の回転
+      more: 梁端が降伏した後も、曲げを保って角度が変わることが必要です。横倒れすると回転し切る前に耐力を失うため、弾性域で応力度が収まるかとは別に確かめます。
   conditions:
   - 大地震時に梁端塑性化を期待
   - H形鋼梁
@@ -571,12 +304,15 @@ principles:
     pages:
     - 165
     question_codes:
+    - '03172'
     - '04154'
+    - '21163'
+    - '26172'
   prerequisites:
   - S-K6-FULL-PLASTIC-LATERAL-BRACING-PLACEMENT-METHODS
   editorial_status: source_checked
 - id: S-K6-H-BEAM-ALLOWABLE-BENDING-INPUTS
-  order: 16
+  order: 8
   type: rule
   principle: H形断面梁の許容曲げ応力度を決める要素
   conclusion: H形断面梁の許容曲げ応力度は、鋼種・断面寸法だけでなく曲げモーメント分布と圧縮フランジの支点間距離を考慮して算定する。
@@ -607,7 +343,7 @@ principles:
       mistake: 鋼種と断面が同じでも、区間全体が強く曲げられる場合と、一端だけが強く曲げられる場合を同じ条件とは扱えません。
       takeaway: 横支点間を一つの区間として、最大値と、強く押される範囲の長さを見ます。
       diagram: moment-shape
-      related: S-K6-BEAM-LATERAL-BUCKLING-COUNTERMEASURES
+      related: S-K6-H-SECTION-STRONG-AXIS-LATERAL-RESTRAINT
   question:
     prompt: 鋼種と断面寸法が同じH形鋼梁で、曲げモーメント分布と圧縮フランジの支点間距離を変更した。許容曲げ応力度について、正しい結論はどちらか。
     choices:
@@ -615,7 +351,7 @@ principles:
       B: 鋼種と断面が同じなので同じ値を使う
     correct: A
 - id: S-K6-H-SECTION-COLUMN-WEAK-AXIS-GOVERNS-BUCKLING
-  order: 17
+  order: 9
   type: principle
   principle: H形断面圧縮材の座屈軸
   question:
@@ -625,7 +361,7 @@ principles:
       B: 強軸まわりの断面二次半径を用いる。
     correct: A
   conclusion: 両方向の座屈長さが等しいなら、断面二次半径iの小さい弱軸まわりで決まります。
-  reason: 細長比λ＝座屈長さLk÷iです。同じ長さを小さなiで割る弱軸まわりの方がλは大きくなり、許容圧縮応力度は小さくなります。
+  reason: 細長比λ＝座屈長さLk÷iです。同じ長さを小さなiで割る弱軸まわりの方がλは大きくなり、許容圧縮応力度は小さくなります。断面二次半径は、その軸から材料がどれだけ離れて広がっているかの目安です。座屈長さを半分にできる軸では細長比も半分になるので、両軸の支え方が違うと支配する軸が逆転することがあります。
   display_content:
     lesson:
       heading: 二方向で細長比を比べる
@@ -642,59 +378,51 @@ principles:
       - - 弱軸
         - 30mm
         - '100'
-      more_title: 横から途中を支えたら？
-      more: 弱軸まわりだけ座屈長さを短くできる場合は、強軸まわりの細長比が大きくなることもあります。
+      more_title: 支え方と部材による上限の違い
+      more: '弱軸まわりだけ座屈長さを短くできる場合は、強軸まわりの細長比が大きくなることもあります。
+
+        主要な柱の有効細長比の上限は200、柱以外の主要な圧縮材は250です。組立材の非充腹軸では、つなぎ材も変形するため細長比を割り増す場合があります。'
   conditions:
   - H形断面圧縮材
   - 両端ピン
   - 各軸の座屈長さが同じ
   source:
     pages:
+    - 164
     - 165
+    - 172
+    - 193
     question_codes:
+    - '01152'
+    - '04163'
+    - '05172'
+    - 07184
+    - '18162'
+    - '22152'
+    - '23153'
+    - '24153'
     - '28172'
+    - '29254'
+    - '29302'
+    authoritative_sources:
+    - kind: law
+      title: 建築基準法施行令（e-Gov現行本文、2026-10-06照合）
+      locator: 第65条（柱200・柱以外250）
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+      supports:
+      - explanation
   prerequisites:
-  - S-K6-18-SLENDERNESS
-  editorial_status: source_checked
-- id: S-K6-LATERAL-BRACING-ENABLES-FULL-PLASTIC-MOMENT
-  order: 18
-  type: principle
-  principle: 横補剛と梁の全塑性モーメント
-  question:
-    prompt: 塑性化を期待するH形鋼梁で、圧縮側フランジを拘束する横補剛の役割として、正しい結論はどちらか。
-    choices:
-      A: 梁端が十分回転変形するまで横座屈を防ぐ。
-      B: 梁端が塑性状態に達する前の横座屈を許容する。
-    correct: A
-  conclusion: 横補剛の役割は、梁端が降伏した後も十分に回転できるまで横座屈を防ぐことです。
-  reason: 地震時には梁端が曲がって塑性変形し、エネルギーを吸収することを期待します。そこで圧縮フランジを途中で横から支え、横にたわめる長さを短くします。
-  display_content:
-    lesson:
-      heading: 先に起きてほしい変形は何か
-      mistake: 降伏前に横へ倒れると、曲げに耐える力が落ち、予定していた梁端の回転まで到達できません。降伏した瞬間まで支えるだけでも不十分です。
-      takeaway: 梁端の曲げ耐力を引き出すには、圧縮側が先に横へ逃げないように支えます。
-      diagram: plastic-bracing
-      related: S-K6-FIRST-STAGE-BENDING-CHECK-NOT-PLASTIC-BRACING-CHECK
-  conditions:
-  - 塑性化を期待するH形鋼梁
-  source:
-    pages:
-    - 165
-    question_codes:
-    - '03172'
-    - '21163'
-    - '26172'
-  prerequisites: []
+  - S-K6-RADIUS-COMPRESSION
   editorial_status: source_checked
 - id: S-K6-FLOOR-HORIZONTAL-TRUSS-SECONDARY-BEAM-AXIAL-FORCE
-  order: 19
+  order: 10
   type: principle
   principle: 小梁・水平ブレース床トラスの小梁軸力
   question:
     prompt: 剛床を期待せず、小梁と水平ブレースで床トラスを形成して水平せん断力を伝える場合、正しい結論はどちらか。
     choices:
-      A: 小梁は曲げ材としてのみ検討し、軸力部材とは扱わない。
-      B: 小梁を曲げ材だけでなく軸力部材としても検討する。
+      A: 小梁は曲げを調べ軸力を省く
+      B: 小梁の曲げに加え軸力を見込む
     correct: B
   conclusion: 床トラスを構成する小梁は、鉛直荷重による曲げに加え、水平力による軸力も受けます。
   reason: 横から見ると、小梁は床の重さを受けてたわむ梁です。上から見ると、小梁と水平ブレースが三角形を作り、その辺が伸び縮みしながら水平力を伝えます。
@@ -714,7 +442,7 @@ principles:
       - - 上から
         - 三角形の一辺になる
         - 軸力
-      related: S-K6-VERTICAL-HORIZONTAL-BRACE-ROLES
+      related: S-K6-BRACE-HORIZONTAL-LOAD-AXIAL-FORCE
   conditions:
   - 床スラブを剛床として期待できず、小梁と水平ブレースでトラスを形成
   source:
@@ -726,7 +454,7 @@ principles:
   prerequisites: []
   editorial_status: source_checked
 - id: S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS
-  order: 20
+  order: 11
   type: rule
   principle: 均等配置横補剛の細長比条件
   conclusion: λ＝200を代入すると、SN400Bではn≧(200−170)÷20＝1.5、SN490Bではn≧(200−130)÷20＝3.5となる。条件を満たす最小の整数はそれぞれ2と4なので、必要な補剛箇所数は2箇所から4箇所に増える。
@@ -737,9 +465,22 @@ principles:
   source:
     pages:
     - 166
+    - 194
     question_codes:
     - '01153'
     - 07183
+    - '18161'
+    - '22154'
+    - '24183'
+    - '25191'
+    - '28171'
+    authoritative_sources:
+    - kind: local_government
+      title: 大阪府 建築構造設計指針 第1編 A 各種構造の設計
+      locator: 4.1.6 梁の横補剛、式（3a）（3b）
+      url: https://www.pref.osaka.lg.jp/documents/35034/05_a41kakusyukouzounosekkei_1.pdf#page=24
+      supports:
+      - explanation
   prerequisites: []
   editorial_status: source_checked
   verification:
@@ -757,7 +498,9 @@ principles:
       heading: 二つの式に同じλ＝200を入れる
       mistake: 4箇所から2箇所へ減らすと、SN490Bの上限は130＋20×2＝170です。必要な200に届きません。
       takeaway: 鋼種に合う式を選び、必要な箇所数は整数へ切り上げる。
-      more: この式は梁全長に均等に補剛を入れる場合のものです。梁の端に集めて補剛する方法には、同じ式をそのまま使いません。
+      more: 'この式は梁全長に均等に補剛を入れる場合のものです。梁の端に集めて補剛する方法には、同じ式をそのまま使いません。
+
+        最小数は2から4に増えますが、元から適切な位置に4箇所あり、他の条件も満たしていれば、さらに2箇所を足す必要はありません。'
       table:
       - - 鋼種
         - 1箇所不足のときの上限
@@ -769,7 +512,7 @@ principles:
         - 3箇所で190
         - 4箇所で210
       related: S-K6-H-BEAM-ALLOWABLE-BENDING-INPUTS
-      more_title: 梁の端に補剛を集める場合
+      more_title: 補剛の位置と既存の箇所数
   question:
     prompt: H形鋼梁に横補剛を均等に設ける。梁全長の弱軸細長比λと補剛箇所数nの条件を、SN400Bではλ≦170＋20n、SN490Bではλ≦130＋20nとする。λ＝200のままSN400BからSN490Bに変えるとき、必要な最小箇所数の変化として、正しい結論はどちらか。
     choices:
@@ -777,7 +520,7 @@ principles:
       B: 2箇所から4箇所へ増やす
     correct: B
 - id: S-K6-BRACE-TO-HOLLOW-COLUMN-DIAPHRAGM-REINFORCEMENT
-  order: 21
+  order: 12
   type: principle
   principle: 中空角形鋼管柱への筋かい接合補強
   question:
@@ -807,98 +550,74 @@ principles:
   related:
   - S-K6-SQUARE-TUBE-COLUMN-DIAPHRAGM-TYPES
   editorial_status: source_checked
-- id: S-K6-FRICTION-JOINT-GAP-FILLER-RULE
-  order: 22
+- id: S-K6-GAP-FILLER
+  order: 13
   type: rule
-  principle: 高力ボルト摩擦接合の肌すき処理
-  conclusion: 高力ボルト摩擦接合では、肌すきが1mm以下ならフィラー処理は不要、1mmを超えると両面を摩擦面処理したフィラープレートを挿入する。
-  reason: 教材に記載なし
+  principle: 肌すきとフィラープレートの要否
+  conclusion: 1.5mmは1mmを超えるため、フィラープレートを入れます。
+  reason: 肌すきは重ねた板が浮いている部分です。段差を残して締めると添え板が曲がり、広い範囲で押し付けにくくなります。薄い鋼板を挟んで段差を埋め、力が通る両面を摩擦面として処理します。
   conditions:
   - 高力ボルト摩擦接合
-  - 肌すき量が1mm以下又は1mm超
+  - 板厚差に伴う肌すき
   source:
     pages:
+    - 161
     - 168
+    - 179
+    - 184
+    - 197
     question_codes:
     - '01173'
+    - '02163'
     - '03161'
+    - '06163'
+    - '07163'
+    - '18172'
+    - '19252'
     - '23172'
+    - '27181'
+    - '30171'
+    authoritative_sources:
+    - kind: official_exam
+      title: 建築技術教育普及センター 2019年 一級建築士 学科IV
+      locator: 問17 肢3・正答との照合
+      url: https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2019-1st-gakka4_5.pdf
+      supports:
+      - statement
+      - conditions
+    - kind: official_exam
+      title: 建築技術教育普及センター 2021年 一級建築士 学科IV
+      locator: 問16 肢1・正答との照合
+      url: https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka4_5.pdf
+      supports:
+      - statement
+      - conditions
   prerequisites:
-  - S-K6-FRICTION-SURFACE-PREPARATION
+  - S-K6-FRICTION-JOINT-PRE-SLIP-FORCE-TRANSFER
   editorial_status: source_checked
   verification:
     statement_source: verified
     explanation_completeness: complete
     conditions_completeness: complete
   display_content:
-    rule: 1.5mmのすき間を埋めるフィラープレートは、両面に摩擦面処理をします。
-    applicability:
-    - 肌すきとは、重ねた鋼板どうしがぴったり接しないすき間です。薄い鋼板を挟んで埋めると、元の鋼板と接する面が、挟んだ板の表と裏にできます。
-    numbers_exceptions:
-    - 肌すきが1mm以下ならフィラープレートは不要です。今回は1.5mm＞1mmなので挿入します。
     lesson:
-      heading: すき間を埋めると接触面はどこにできる？
-      mistake: 片面だけを処理すると、反対側には処理していない接触面が残ります。力は両方の境目を通って伝わります。
-      takeaway: 母材からフィラーへ、次にフィラーから添え板へと、力が二つの境目を通ります。処理も両面に必要です。
+      heading: 締める前に段差を埋める
+      mistake: 継ぎ目をまたいで力を運ぶ添え板はスプライスプレートです。厚みを補う板とは役割が違います。
+      takeaway: 肌すきの量で挿入を決め、挟んだ板は両面を処理する。
       diagram: filler-two-faces
-      more: このフィラープレートには、母材の鋼種にかかわらずSN400Aを使用できます。材質の選択と摩擦面処理は別々に確認します。
-      related: S-K6-FRICTION-SURFACE-PREPARATION
-      more_title: 挟む鋼板の材質を選ぶとき
-  question:
-    prompt: 高力ボルト摩擦接合に1.5mmの肌すきがあり、フィラープレートを挿入する。表面処理として、正しい結論はどちらか。
-    choices:
-      A: 両面を摩擦面として処理する
-      B: 片面を摩擦面として処理する
-    correct: A
-- id: S-K6-NONSEISMIC-TRUSS-JOINT-MINIMUM-STRENGTH
-  order: 23
-  type: rule
-  principle: 地震力を受けないトラス接合部の最低耐力
-  conclusion: 地震力を受けないトラス部材の接合部は、存在応力を十分に伝え、部材の許容耐力に対する最低耐力の条件も満たすように設計する。
-  reason: 教材に記載なし
-  conditions:
-  - 地震力を受けないトラス部材の接合部
-  source:
-    pages:
-    - 169
-    question_codes:
-    - '18181'
-  prerequisites: []
-  editorial_status: source_checked
-  verification:
-    statement_source: verified
-    explanation_completeness: complete
-    conditions_completeness: complete
-  display_content:
-    rule: 40kNを伝え、部材の許容耐力の半分も上回るのは、接合部の耐力を120kNとする案です。
+    rule: 1.5mmは1mmを超えるため、フィラープレートを入れます。
     applicability:
-    - 存在応力は、ここでは接合部に実際に伝わる力のことです。まず、この40kNを伝えられるか確かめます。60kN案と120kN案はどちらも合格です。
-    - 地震力を受けないこのトラスでは、もう一つ、部材の許容耐力を基にした条件を確認します。
+    - 肌すきは重ねた板が浮いている部分です。段差を残して締めると添え板が曲がり、広い範囲で押し付けにくくなります。薄い鋼板を挟んで段差を埋め、力が通る両面を摩擦面として処理します。
     numbers_exceptions:
-    - 部材の許容耐力は200kNです。その半分は200kN÷2＝100kNです。接合部にはこれを上回る耐力が必要で、100kNちょうどでは足りません。
-    lesson:
-      heading: 作用する力と最低耐力を順に確認する
-      mistake: 60kNは40kNを超えていても、100kNに届きません。120kNは二つの条件を満たす選択肢です。例えば110kNでも、この二つの条件は満たします。
-      takeaway: トラスの接合では、実際に伝える力と部材の許容耐力の半分を別々に確認します。
-      table:
-      - - 接合部の案
-        - 40kNを伝える
-        - 100kNを上回る
-      - - 60kN
-        - できる
-        - 上回らない
-      - - 120kN
-        - できる
-        - 上回る
-      related: S-K6-BRACE-CAPACITY-DESIGN-JOINT-OVERSTRENGTH
+    - 1mmちょうどまでは処置不要、1mmを超えると挿入します。通常の無塗装の摩擦面では黒皮・油・塗料・ごみを除きます。
   question:
-    prompt: 地震力を受けないトラス部材の許容耐力が200kN、接合部の存在応力が40kNのとき、接合部耐力の計画として正しい結論はどちらか。
+    prompt: 高力ボルト摩擦接合で板厚差による肌すきが1.0mmの箇所と1.5mmの箇所がある。JASS 6に従ってフィラープレートの要否を判断するとき、正しい結論はどちらか。
     choices:
-      A: 部材許容耐力の半分を上回る120kNとする
-      B: 存在応力を上回る60kNとする
+      A: 1.0mmでは不要、1.5mmでは必要
+      B: 1.0mmでも1.5mmでも必要
     correct: A
 - id: S-K6-BRACE-SIDE-FILLET-WELD-FORCE-TRANSFER
-  order: 24
+  order: 14
   type: principle
   principle: 筋かいとガセットプレートの側面すみ肉溶接
   question:
@@ -915,18 +634,21 @@ principles:
       mistake: 筋かい自体に働くのは引張力でも、その脇の溶接部では面に沿うずれを止めます。見る断面が変わると力の呼び方も変わります。
       takeaway: 筋かいを引くと板の上で長手にずれようとします。左右の溶接線はそのずれを止めます。
       diagram: brace-fillet
-      related: S-K6-GUSSET-PLATE-MEMBER-CONNECTION
+      more_title: 筋かいの端の板
+      more: 筋かいと柱・梁をつなぐ板がガセットプレートです。筋かいの長手方向の力を、両側の溶接線に沿ってこの板へ渡します。
   conditions:
   - 筋かいとガセットプレートを側面すみ肉溶接
   source:
     pages:
     - 170
+    - 179
+    - 199
     question_codes:
     - '07154'
   prerequisites: []
   editorial_status: source_checked
 - id: S-K6-BUCKLING-RESTRAINED-BRACE-FORCE-ROLES
-  order: 25
+  order: 15
   type: principle
   principle: 座屈拘束ブレースの芯材と拘束材の役割
   question:
@@ -955,59 +677,28 @@ principles:
     - '21182'
   prerequisites: []
   editorial_status: source_checked
-- id: S-K6-ECCENTRIC-K-BRACE-ENERGY-DISSIPATION
-  order: 27
+- id: S-K6-BRACE-DUCTILITY
+  order: 16
   type: principle
-  principle: 偏心K形筋かいのエネルギー吸収
+  principle: 筋かいの細長比と塑性変形能力
   question:
-    prompt: リンク部などを適切に設計した偏心K形筋かい付き骨組のエネルギー吸収能力について、正しい結論はどちらか。
+    prompt: 座屈拘束のない鋼製筋かいに引張と圧縮が交互に働く。同じ鋼種・断面で端部破断や早期の局部座屈を防いだとき、有効細長比20程度と80程度の塑性変形能力について、正しい結論はどちらか。
     choices:
-      A: 剛節骨組に類似する高いエネルギー吸収能力を得られる
-      B: 剛節骨組に類似する高いエネルギー吸収能力を得られない
+      A: 20程度の方が一般に高い
+      B: 80程度の方が一般に高い
     correct: A
-  conclusion: 偏心K形筋かいでは、短い梁の部分を先に塑性化させれば、高いエネルギー吸収能力を得られます。
-  reason: |-
-    2本の斜材の上端を少し離して梁につなぐと、間にリンクと呼ぶ短い梁が残ります。骨組が横に揺れると、一方の斜材は押し、他方は引きます。上下に逆向きの力がリンクの両端にかかり、短い区間がずれるように変形します。
-    短いリンクを先にせん断降伏させる例では、力の向きが反転するたびに鋼が元には戻らない変形を繰り返します。このとき力がする仕事の分だけ揺れのエネルギーを吸収できます。
-    そのために斜材や接合部は先に座屈・破断しない強さを持たせ、リンクが繰り返し変形できるようにします。
+  conclusion: 有効細長比20程度の方が、80程度に比べて塑性変形能力が高い傾向です。
+  reason: 同じ断面なら有効細長比が小さいほど座屈長さが短く、圧縮で横に折れ曲がりにくくなります。曲がった所だけに変形が集中しにくく、往復しても軸方向に力を伝えながら変形できます。
   display_content:
     lesson:
-      heading: 短い梁の両端は、揺れるとどう動く？
-      mistake: 一般の細長い筋かいは圧縮で座屈しやすくても、この骨組では斜材の座屈より先にリンクを働かせます。単に取付位置をずらせばよいわけではありません。
-      takeaway: 斜材を守り、間の短い梁を変形させて吸収する。
-      diagram: eccentric-link
-      related: S-K6-BUCKLING-RESTRAINED-BRACE-FORCE-ROLES
-  conditions:
-  - 偏心K形筋かい付き骨組
-  - リンク部等を適切に設計
-  source:
-    pages:
-    - 170
-    question_codes:
-    - '22162'
-  prerequisites: []
-  editorial_status: source_checked
-- id: S-K6-BRACE-SLENDERNESS-AND-DEFORMATION-CAPACITY
-  order: 28
-  type: principle
-  principle: 筋かいの有効細長比と変形性能
-  question:
-    prompt: 圧縮力を受ける筋かいで、有効細長比が小さいものと中程度のものを比較したときの座屈しやすさについて、正しい結論はどちらか。
-    choices:
-      A: 有効細長比が小さいほど座屈しやすい
-      B: 有効細長比が小さいほど座屈しにくい
-    correct: B
-  conclusion: 有効細長比が小さい筋かいの方が、圧縮を受けても座屈しにくくなります。
-  reason: 同じ断面のまま横に曲がれる長さを短くすると、細長比が下がります。長い定規と短い定規を両端から押すと、短い方が横へ曲がりにくいのと同じです。
-  display_content:
-    lesson:
-      heading: 細長比が小さい状態を具体化する
-      mistake: 細長比が小さいとは、耐えられる力が小さいという意味ではありません。断面の広がりに対し、有効な長さが短いという意味です。
-      takeaway: 押したとき横に逃げられる長さを比べます。断面と支持条件が同じなら、短い方が座屈しにくくなります。
+      heading: 押し戻されたときの横への逃げを比べる
+      mistake: 細い棒が横に大きくたわむ様子は、耐力を維持して塑性変形できることを意味しません。
+      takeaway: 圧縮側で力を保って繰り返し変形できるかを見る。
       diagram: brace-length
   conditions:
-  - 圧縮力を受ける筋かい
-  - 例としてλ≈20とλ≈80の比較
+  - 普通の鋼製筋かい
+  - 有効細長比20程度と80程度
+  - 早期破断・局部座屈なし
   source:
     pages:
     - 171
@@ -1015,11 +706,26 @@ principles:
     - '02152'
     - '07152'
     - '22161'
+    authoritative_sources:
+    - kind: official_exam
+      title: 建築技術教育普及センター 2020年 一級建築士 学科IV
+      locator: 問15 肢2・正答との照合
+      url: https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2020-1st-gakka4_5.pdf
+      supports:
+      - statement
+      - conditions
+    - kind: official_exam
+      title: 建築技術教育普及センター 2025年 一級建築士 学科IV
+      locator: 問15 肢2・正答との照合
+      url: https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2025-1st-gakka4_5.pdf
+      supports:
+      - statement
+      - conditions
   prerequisites:
-  - S-K6-18-SLENDERNESS
+  - S-K6-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING
   editorial_status: source_checked
 - id: S-K6-WRAPPED-BASE-DUCTILE-FAILURE-MODE
-  order: 29
+  order: 17
   type: principle
   principle: 根巻き柱脚の望ましい破壊モード
   question:
@@ -1029,16 +735,16 @@ principles:
       B: 支圧・斜め・付着ひび割れ破壊を、主筋降伏による曲げ破壊より先行させる。
     correct: A
   conclusion: 根巻き部では、もろい破壊が先に起きないようにし、主筋が先に降伏して曲げで粘れるようにします。
-  reason: |-
-    柱を横に押すと、根巻きの片側は引き伸ばされます。コンクリートに細いひびが入っても、ひびをまたぐ縦の主筋は引張力を伝え続けます。
-    主筋が先に降伏すれば、力を保ちながら伸びるため、柱脚がさらに回転できます。比べるのは、主筋が降伏する時点と、割れや圧壊で力を伝えられなくなる時点です。
+  reason: '柱を横に押すと、根巻きの片側は引き伸ばされます。コンクリートに細いひびが入っても、ひびをまたぐ縦の主筋は引張力を伝え続けます。
+
+    主筋が先に降伏すれば、力を保ちながら伸びるため、柱脚がさらに回転できます。比べるのは、主筋が降伏する時点と、割れや圧壊で力を伝えられなくなる時点です。'
   display_content:
     lesson:
       heading: ひびが入った時点で力を失う？
       mistake: 斜めのひびが広がってせん断力を伝えられなくなる、鉄筋とコンクリートの付着が切れる、柱が押す部分がつぶれる。こうした破壊が先だと、主筋が伸びて粘る余地を使えません。
       takeaway: 最初のひび割れと耐力を失う破壊を分け、主筋降伏を先行させる。
       diagram: jacket-crack
-      related: S-K6-ENCASED-BASE-BOTTOM-PIN-MOMENT-TRANSFER
+      related: S-K6-WRAPPED-BASE-MOMENT-DISTRIBUTION
   conditions:
   - 根巻き形式柱脚
   source:
@@ -1048,39 +754,8 @@ principles:
     - '06154'
   prerequisites: []
   editorial_status: source_checked
-- id: S-K6-BUILT-UP-COLUMN-NON-SOLID-AXIS-SLENDERNESS-INCREASE
-  order: 30
-  type: principle
-  principle: 組立圧縮材の非充腹軸座屈
-  question:
-    prompt: 組立圧縮材の非充腹軸まわりの座屈を評価する際、細長比の算定として、正しい結論はどちらか。
-    choices:
-      A: 細長比を単一圧縮材と同じ値で算定する。
-      B: 細長比を割増して算定する。
-    correct: B
-  conclusion: 組立圧縮材の非充腹軸まわりでは、つなぎ材の変形を見込んで細長比を割り増します。
-  reason: |-
-    離した2本の鋼材を、はしごのように帯板などでつないだ柱を想像してください。2本の間に連続した板がなく、つなぎ材を介して力を渡す向きに曲がるときの軸が非充腹軸です。
-    上から圧縮されて柱がたわむと、つなぎ材も変形して2本の間にずれが生じます。一体の柱より余計にたわむ分を、同じ長さでも座屈しやすい細長い柱として計算に入れます。
-  display_content:
-    lesson:
-      heading: 一本の柱と違って、どこがずれる？
-      mistake: 全断面が一体で動く一本の柱と同じ細長比を使うと、このずれを無視して座屈しにくく見積もってしまいます。
-      takeaway: つなぎ材の変形で一体性が下がる分、細長く評価する。
-      diagram: built-up
-  conditions:
-  - 組立圧縮材
-  - 非充腹軸まわりの座屈
-  source:
-    pages:
-    - 172
-    question_codes:
-    - '24153'
-  prerequisites:
-  - S-K6-18-SLENDERNESS
-  editorial_status: source_checked
 - id: S-K6-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS
-  order: 31
+  order: 18
   type: rule
   principle: メタルタッチ継手の直接伝達分
   conclusion: 引張応力が生じず、端面を削り仕上げとして密着させる柱継手では、圧縮力・曲げモーメントそれぞれの1/4までを接触面から直接伝達するとみなせる。
@@ -1091,7 +766,9 @@ principles:
   source:
     pages:
     - 172
+    - 175
     question_codes:
+    - '19154'
     - '24162'
     authoritative_sources:
     - kind: law
@@ -1117,29 +794,32 @@ principles:
     - 800kN×1/4＝200kN。最大まで見込んでも、残りの600kNは接合部で伝える必要があります。
     lesson:
       heading: 端面の接触だけで伝えられるのはどこまで？
-      mistake: 400kNは800kNの2分の1です。柱の下端と基礎をつなぐ柱脚の割合を、柱どうしの継手に使っています。
+      mistake: 600kNはボルトや溶接で伝える残りの力です。端面で直接伝える上限を先に求めます。
       takeaway: 柱どうしが密着し、断面に引張が出ない条件を確認します。800kNの4分の1を使っても、残りの600kNは継手で伝えます。
       diagram: metal-touch
-      more: 同じ条件の柱継手で曲げモーメントについても直接伝達を見込む場合は、その曲げモーメントの4分の1までです。圧縮力とは別々に計算します。
+      more: '同じ条件の柱継手で曲げモーメントについても直接伝達を見込む場合は、その曲げモーメントの4分の1までです。圧縮力とは別々に計算します。
+
+        端面が離れる向きの引張力は接触で渡せず、全量を接合部で伝えます。600kNはこの設問の圧縮力から接触分を引いた残りです。'
       related: S-K6-COLUMN-SPLICE-MINIMUM-DESIGN-STRENGTH
-      more_title: 曲げモーメントにも使える？
+      more_title: 曲げと引張の扱い
   question:
     prompt: 柱と柱の継手で、両端面を削り仕上げとして密着させ、断面に引張応力は生じない。圧縮力800kNが作用するとき、接触面から直接伝達するとみなせる圧縮力の上限について、正しい結論はどちらか。
     choices:
       A: 200kN
-      B: 400kN
+      B: 600kN
     correct: A
 - id: S-K6-MINIMIZE-WELD-DISTORTION-AND-RESIDUAL-STRESS
-  order: 32
+  order: 19
   type: rule
   principle: 溶接ひずみ・残留応力の低減
-  conclusion: 溶接継手は、溶接ひずみと残留応力が小さくなるように設計する。
+  conclusion: 同じ耐力なら溶接を両側に振り分け、冷却による収縮の偏りを抑えます。
   reason: 教材に記載なし
   conditions:
   - 溶接継手
   source:
     pages:
     - 172
+    - 187
     question_codes:
     - '20181'
     authoritative_sources:
@@ -1149,6 +829,12 @@ principles:
       supports:
       - explanation
       url: https://www-it.jwes.or.jp/we2/pageindices/index168.html
+    - kind: professional_body
+      title: 日本溶接協会・溶接構造の力学と設計
+      locator: 第3章、収縮の偏りと溶接変形
+      supports:
+      - explanation
+      url: https://www-it.jwes.or.jp/lecture_note/pdf/public/3-4.pdf#page=6
   prerequisites: []
   editorial_status: source_checked
   verification:
@@ -1156,26 +842,27 @@ principles:
     explanation_completeness: complete
     conditions_completeness: complete
   display_content:
-    rule: 溶接継手は必要な耐力を確保したうえで、溶接ひずみと残留応力も小さくなるように設計します。
+    rule: 同じ耐力なら溶接を両側に振り分け、冷却による収縮の偏りを抑えます。
     applicability:
     - 板の中央を一直線に溶接します。熱い中央部は長さ方向に伸びようとしますが、両側の冷たい部分に押し返されます。このとき中央部が圧縮で降伏すると、元に戻らない縮みが残ります。
     - 冷えた後に中央の帯だけを切り離せるとしたら、両側より短くなるはずです。実際には一枚の板でつながっているため、中央の帯は引き伸ばされ、逆に両側は押し縮められます。
     - 外から引かなくても内部で釣り合って残るこの力を、単位面積当たりで表したものが残留応力です。板が反るなど、外から分かる形の変化は溶接ひずみです。
+    - 溶接部が冷えて短くなると、片側に寄せた継手はその側へ反ります。両側の収縮を釣り合わせる配置や施工順を選び、動きを拘束したときに残る応力も抑えます。
     numbers_exceptions: []
     lesson:
       heading: 平らに見える板の中でも、力が残るのはなぜ？
       mistake: 耐力の確認で分かるのは、継手が必要な力を伝えられるかどうかです。これだけでは、溶接後の反りや内部に残る応力の大きさは分かりません。
       takeaway: 周囲が自由に動けると形が変わり、動きを強く止めると内部に力が残りやすくなります。両方を確認します。
       diagram: residual-stress
-      related: S-K6-TACK-WELD-MINIMUM-BEAD
+      related: S-K6-SHORT-BEAD
   question:
-    prompt: 必要な接合耐力を満たす溶接継手を計画する。設計時の溶接ひずみ・残留応力の扱いとして、正しい結論はどちらか。
+    prompt: 同じ接合耐力を満たす溶接継手で、対称な部材の溶接ひずみを抑えたい。溶接量と施工順を決める際の方針について、正しい結論はどちらか。
     choices:
-      A: 耐力を満たしたうえでひずみ・残留応力を小さくする
-      B: 耐力を満たせばひずみ・残留応力は検討しない
+      A: 両側に振り分けて収縮の偏りを抑える
+      B: 片側にまとめて収縮する側をそろえる
     correct: A
 - id: S-K6-DIAPHRAGM-FLANGE-MISALIGNMENT-LIMIT
-  order: 33
+  order: 20
   type: rule
   principle: ダイアフラム・梁フランジ突合せ継手の食い違い
   conclusion: 通しダイアフラムと梁フランジの突合せ継手で食い違い・仕口ずれが許容値を超える場合は、所定の耐力を有するよう適切に補強する。
@@ -1191,7 +878,7 @@ principles:
     - '24174'
     - '28152'
   prerequisites:
-  - S-K6-FULL-PENETRATION-WELD-DEFINITION-REPEATED-STRESS
+  - S-K6-THROUGH-DIAPHRAGM-THICKNESS-MISMATCH-PREVENTION
   editorial_status: source_checked
   verification:
     statement_source: verified
@@ -1216,7 +903,7 @@ principles:
         - 外観検査で見つからない
       - - 板の食い違い
         - 許容値を超過し、補強が必要
-      related: S-K6-SN490-BEAM-COLUMN-JOINT-OVERSTRENGTH
+      related: S-K6-BRACE-SEQUENCE
   question:
     prompt: 通しダイアフラムと梁フランジの突合せ溶接部で、食い違いが許容値を超えていた。外観検査で溶接部に割れが見つからなかった場合、この食い違いへの対応として、正しい結論はどちらか。
     choices:
@@ -1224,7 +911,7 @@ principles:
       B: 割れがないため補強は省略できる
     correct: A
 - id: S-K6-DUCTILE-ANCHOR-BOLT-TYPES-AND-YIELD-SEQUENCE
-  order: 34
+  order: 21
   type: identification
   display_content:
     definition: 伸び能力のあるABR・ABMでは、ねじ部が切れる前に軸部の全断面が降伏し、塑性変形できるようにします。
@@ -1237,8 +924,10 @@ principles:
       mistake: ねじ部が先に破断すると引張力の通り道が切れ、長い軸部に残る伸び能力を使えません。
       takeaway: 軸部では降伏、ねじ部では破断に注目します。ねじ部が降伏し始めることと、ちぎれて力を渡せなくなることは別です。
       diagram: anchor-yield
-      more: 転造ねじのABRでは、軸部の断面積とねじ部の有効断面積が近く、両方がほぼ同時に降伏する場合があります。切削ねじのABMでは細目ねじを使って断面の減少を抑え、降伏点と引張強さに十分な差のある材料を組み合わせます。
-      more_title: ABRとABMで伸びをどう確保する？
+      more: '転造ねじのABRでは、軸部の断面積とねじ部の有効断面積が近く、両方がほぼ同時に降伏する場合があります。切削ねじのABMでは細目ねじを使って断面の減少を抑え、降伏点と引張強さに十分な差のある材料を組み合わせます。
+
+        伸び能力のあるアンカーでも、露出柱脚が保有耐力接合の条件を満たすとは限りません。1階のDsに0.05を加える扱いを受ける例では、0.30なら0.35とします。'
+      more_title: アンカーの伸びと柱脚の判定
       related: S-K6-EXPOSED-BASE-RC-ANALOGY-FOR-AXIAL-AND-BENDING
   principle: 伸び能力のあるアンカーボルト
   question:
@@ -1254,7 +943,9 @@ principles:
   source:
     pages:
     - 173
+    - 174
     question_codes:
+    - '24184'
     - '29161'
     authoritative_sources:
     - kind: professional_body
@@ -1272,7 +963,7 @@ principles:
   prerequisites: []
   editorial_status: source_checked
 - id: S-K6-EXPOSED-BASE-RC-ANALOGY-FOR-AXIAL-AND-BENDING
-  order: 35
+  order: 22
   type: principle
   principle: 軸力・曲げを受ける露出柱脚のRC柱類似設計
   question:
@@ -1289,7 +980,7 @@ principles:
       mistake: 鉄骨柱そのものの幅を使うと、基礎と接する底板の広がりを見落とします。圧縮側のボルトを引張鉄筋に見立てると、力の向きも逆です。
       takeaway: 底板の外形を描き、浮く側に引張鉄筋を置く。
       diagram: base-force
-      related: S-K6-EXPOSED-BASE-MODEL-BY-DESIGN-TARGET
+      related: S-K6-BASE-TOP-MOMENT
   conditions:
   - 軸方向力と曲げモーメントを受ける露出柱脚
   source:
@@ -1300,46 +991,8 @@ principles:
     - '21162'
   prerequisites: []
   editorial_status: source_checked
-- id: S-K6-ANCHOR-BOLT-RESISTANCE-TYPES
-  order: 36
-  type: identification
-  display_content:
-    definition: 設問の区分では、支圧抵抗型は先端の押付けと軸表面の付着、付着抵抗型は接着剤による固着で引抜きに抵抗します。
-    distinguishing_conditions:
-    - 先端に定着板などがあると、引かれた先端がその上のコンクリートを押します。一方、接着剤を用いる方式では、ボルトと孔の壁との間に充填した材料を介して引張力を渡します。
-    lesson:
-      heading: 引き抜くとどこが踏ん張る？
-      mistake: 「付着」という語が両方の説明に登場します。先端がコンクリートを押すのか、接着剤で孔の壁に固着するのかを区別します。
-      takeaway: 引き抜く向きにボルトを動かして考えます。先端の板が上を押すか、接着剤が孔の壁へ力を渡すかを見ます。
-      diagram: anchor-transfer
-      table:
-      - - 形式
-        - 見分ける箇所
-      - - 支圧抵抗型
-        - 先端の定着部
-      - - 付着抵抗型
-        - ボルトと孔の間の接着剤
-      related: S-K6-DUCTILE-ANCHOR-BOLT-TYPES-AND-YIELD-SEQUENCE
-  principle: アンカーボルトの引張支持抵抗形式
-  question:
-    prompt: 引張力を受けるアンカーボルトで、支圧抵抗型と付着抵抗型の抵抗機構の組合せとして、正しい結論はどちらか。
-    choices:
-      A: 支圧抵抗型は棒表面付着と先端支圧、付着抵抗型は接着剤の固着で抵抗する。
-      B: 支圧抵抗型は接着剤の固着、付着抵抗型は棒表面付着と先端支圧で抵抗する。
-    correct: A
-  conclusion: アンカーボルトは支圧抵抗型と付着抵抗型に分類される。前者は棒表面付着と先端支圧、後者は接着剤とボルト・穿孔面の固着で抵抗する。
-  reason: 引張力を基礎コンクリートへ伝える抵抗機構が異なるため。
-  conditions:
-  - 引張力を受けるアンカーボルト
-  source:
-    pages:
-    - 174
-    question_codes:
-    - '27234'
-  prerequisites: []
-  editorial_status: source_checked
 - id: S-K6-EMBEDDED-BASE-FORCE-TRANSFER
-  order: 37
+  order: 23
   type: principle
   principle: 埋込み柱脚の応力伝達
   question:
@@ -1349,10 +1002,11 @@ principles:
       B: 曲げとせん断はベースプレート、圧縮軸力は上下部のコンクリート支圧で伝える。
     correct: A
   conclusion: 埋込み型固定柱脚では、曲げとせん断を埋込み部の側面の支圧で、圧縮軸力を底のベースプレートから基礎へ伝えます。
-  reason: |-
-    鉄骨柱を基礎の中まで埋め込みます。柱を右へ倒そうとすると、埋め込んだ上の部分が右側のコンクリートを、下の部分が左側のコンクリートを押します。接触した面で局所的に押し合うことを支圧といいます。
+  reason: '鉄骨柱を基礎の中まで埋め込みます。柱を右へ倒そうとすると、埋め込んだ上の部分が右側のコンクリートを、下の部分が左側のコンクリートを押します。接触した面で局所的に押し合うことを支圧といいます。
+
     高さの違う二か所で横向きに押し合うので、柱を回す作用と横にずらす作用に抵抗できます。これが曲げモーメントとせん断力の伝わる経路です。
-    一方、柱を真下に押す圧縮軸力は、柱の底にある鋼板（ベースプレート）から、その下のコンクリートへ伝わります。
+
+    一方、柱を真下に押す圧縮軸力は、柱の底にある鋼板（ベースプレート）から、その下のコンクリートへ伝わります。'
   display_content:
     lesson:
       heading: 柱を傾ける力と、真下に押す力はどこへ？
@@ -1378,91 +1032,61 @@ principles:
     - '28164'
   prerequisites: []
   editorial_status: source_checked
-- id: S-K6-EXPOSED-BASE-CAPACITY-DESIGN-DS-PENALTY
-  order: 38
-  type: rule
-  principle: 露出柱脚の保有耐力接合とDs割増し
-  conclusion: 伸び能力のあるアンカーボルトを用いた露出柱脚でも、保有耐力接合条件を満たさなければ、1階のDsを0.05割増しして保有水平耐力を確認する。
-  reason: 教材に記載なし
-  conditions:
-  - 露出形式柱脚
-  - 保有耐力接合条件を満たすかどうか
-  source:
-    pages:
-    - 174
-    question_codes:
-    - '24184'
-  prerequisites: []
-  editorial_status: source_checked
-  verification:
-    statement_source: verified
-    explanation_completeness: complete
-    conditions_completeness: complete
-  display_content:
-    rule: 柱脚が保有耐力接合の条件を満たさないので、1階のDsを0.30から0.35へ引き上げます。
-    applicability:
-    - 保有耐力接合は、柱が十分に変形するまで接合部が先に壊れないようにする条件です。アンカーボルトが伸びても、柱脚全体が先に限界に達すれば柱の粘りを使い切れません。
-    - 構造特性係数Dsは、建物の粘りなどを必要保有水平耐力に反映する係数です。柱脚の条件を満たさないこの場合、1階に求める横方向の強さを大きくして、実際に発揮できる強さと比べます。
-    numbers_exceptions:
-    - 規定の割増しは0.05を加えるので、0.30＋0.05＝0.35です。5％を掛ける計算ではありません。
-    lesson:
-      heading: ボルトが伸びても、なぜ必要な耐力を増やす？
-      mistake: Dsを0.30に据え置くと、柱脚が保有耐力接合になっていないことを見落とします。条件を満たす場合には、この理由による割増しは不要です。
-      takeaway: 伸びるボルトでも接合条件を確認。満たさないこの場合は1階に0.05を足す。
-      diagram: base-demand
-      more: Ds以外の係数と地震力を掛けた値を仮に1,000kNとすると、必要値は0.30×1,000＝300kNから0.35×1,000＝350kNに増えます。柱脚の強さそのものが50kN増えるわけではありません。
-      related: S-K6-EXAM-PANEL-DS
-      more_title: 必要な力に直すとどれだけ増える？
-  question:
-    prompt: 伸び能力のあるアンカーボルトを使う露出柱脚が保有耐力接合条件を満たさない。割増し前の1階Dsが0.30なら、正しい結論はどちらか。
-    choices:
-      A: Dsを0.30のまま保有水平耐力を確認する
-      B: Dsを0.35として保有水平耐力を確認する
-    correct: B
 - id: S-K6-WRAPPED-BASE-MOMENT-DISTRIBUTION
-  order: 39
+  order: 24
   type: principle
   principle: 根巻き柱脚内の曲げモーメント分布
   question:
-    prompt: 一般的な根巻き形式柱脚で、鉄骨柱の曲げモーメント分布として正しい結論はどちらか。
+    prompt: 根巻き形式柱脚で底板をピンとみなし、根巻き上方に反曲点がある。反曲点から底板までの鉄骨柱の曲げモーメントの大きさについて、正しい結論はどちらか。
     choices:
       A: 根巻きRC頂部で最大となり、ベースプレートへ向かって小さくなる。
       B: ベースプレートで最大となり、根巻きRC頂部へ向かって小さくなる。
     correct: A
   conclusion: 根巻き形式で鉄骨柱だけを見ると、曲げモーメントは根巻きの頂部で最大になり、底板へ向かって小さくなります。
-  reason: 根巻きが始まる高さまでは、主に鉄骨柱が曲げを負担します。そこから下では、鉄骨が周りのコンクリートを押して力を渡し、根巻き部分も曲げを分担します。
+  reason: 根巻きが始まる高さまでは、主に鉄骨柱が曲げを負担します。そこから下では、鉄骨が周りのコンクリートを押して力を渡し、根巻き部分も曲げを分担します。反曲点は曲げの符号が変わる位置で、ここでは底板もピンなので両位置の曲げは0です。上の鉄骨のせん断力をQ1、鉄骨から根巻きRCに渡る水平力をQ2とします。底板へ近づくほどRCの曲げ負担が増します。
   display_content:
     lesson:
       heading: 根巻きの上から下へ力を追う
       mistake: 柱脚全体の曲げと、鉄骨だけに残る曲げを混同すると、一番下が最大に見えます。ここで追うのは鉄骨の負担分です。
       takeaway: 根巻きが始まる位置から下では、鉄骨の曲げが根巻きへ移る。
-      diagram: encased
+      diagram: jacket-moment
       related: S-K6-WRAPPED-BASE-SHEAR-Q2-GREATER-THAN-Q1
   conditions:
   - 一般的な根巻き形式柱脚
   source:
     pages:
     - 174
+    - 204
     question_codes:
+    - '20173'
     - '29162'
+    authoritative_sources:
+    - kind: local_government
+      title: 大阪府・構造計算適合性判定 指摘事例集
+      locator: 4.1.8 式(1)・図1、底板位置での曲げと根巻きRCへの伝達力Qr
+      supports:
+      - explanation
+      url: https://www.pref.osaka.lg.jp/documents/35034/zentai_1.pdf#page=120
   prerequisites: []
   editorial_status: source_checked
 - id: S-K6-WRAPPED-BASE-SHEAR-Q2-GREATER-THAN-Q1
-  order: 139
+  order: 25
   type: principle
   principle: 根巻き柱脚の上部・根巻き部せん断力の関係
   question:
-    prompt: 一般的な根巻き形式柱脚で、根巻き部のせん断力Q2と上部鉄骨柱のせん断力Q1を比較した場合、正しい結論はどちらか。
+    prompt: 根巻き柱脚で底板をピンとする。底板から鉄骨柱の反曲点まで4.5m、根巻きRCに力を渡す高さは1.5mとする。根巻きRCのせん断力Q2と上方の柱のせん断力Q1の大きさについて、正しい結論はどちらか。
     choices:
       A: Q2はQ1より小さい。
       B: Q2はQ1より大きい。
     correct: B
   conclusion: 一般的な根巻き柱脚では、根巻きRCが負担するせん断力Q2は、上の鉄骨柱のせん断力Q1より大きくなります。
-  reason: |-
-    鉄骨柱の足元を鉄筋コンクリート（RC）で包んだ柱脚です。上の鉄骨柱のせん断力をQ1、鉄骨が根巻きRCの上端付近を押す水平力の大きさをQ2とします。
+  reason: '鉄骨柱の足元を鉄筋コンクリート（RC）で包んだ柱脚です。上の鉄骨柱のせん断力をQ1、鉄骨が根巻きRCの上端付近を押す水平力の大きさをQ2とします。
+
     まず鉄骨だけを取り出します。上を右へ20kNで押すと、根巻きRCは鉄骨を左へ押し返します。次にRCだけを見ると、鉄骨から受ける力は右向きです。同じ接触面の両側なので、大きさは同じで向きが逆です。
+
     底板をピンとみなし、柱の曲げがゼロになる位置（反曲点）で鉄骨柱を切り、そこにQ1が作用する例を考えます。底板から反曲点まで4.5m、RCが押し返す位置まで1.5mです。支点から力の作用線までの距離を「腕」といいます。
-    底板のまわりで「力×腕」をそろえると、20×4.5＝90kN·m。短い腕で押し返すには90÷1.5＝60kNが必要です。したがってRCが受けるQ2は60kNで、上部のQ1＝20kNより大きくなります。
+
+    底板のまわりで「力×腕」をそろえると、20×4.5＝90kN·m。短い腕で押し返すには90÷1.5＝60kNが必要です。したがってRCが受けるQ2は60kNで、上部のQ1＝20kNより大きくなります。'
   display_content:
     lesson:
       heading: 60kNで押すのはどちら？　鉄骨とRCを分けて見る
@@ -1489,45 +1113,8 @@ principles:
   prerequisites:
   - S-K6-WRAPPED-BASE-MOMENT-DISTRIBUTION
   editorial_status: source_checked
-- id: S-K6-BOX-COLUMN-FIELD-BUTT-WELD-WITH-BACKING
-  order: 40
-  type: identification
-  principle: 引張を受ける箱形断面柱の現場継手
-  conclusion: 引張力を受ける箱形断面柱の現場継手には、工場で取り付けた裏当て金を用いて上下柱を突合せ溶接する方法がある。
-  reason: 教材に記載なし
-  conditions:
-  - 引張力を受ける箱形断面柱
-  - 工事現場で上下柱を接合
-  source:
-    pages:
-    - 175
-    question_codes:
-    - '19154'
-  prerequisites:
-  - S-K6-FULL-PENETRATION-WELD-DEFINITION-REPEATED-STRESS
-  editorial_status: source_checked
-  verification:
-    statement_source: verified
-    explanation_completeness: complete
-    conditions_completeness: complete
-  display_content:
-    definition: 上下の箱形柱を引き離す力は、裏当て金を用いて端部同士を突合せ溶接し、溶接部を通して伝えます。
-    distinguishing_conditions:
-    - 柱を押すと端面同士が接触し、圧縮力を伝えられます。逆に引くと端面が開くため、鋼材同士をつないでおく必要があります。裏当て金は片側から溶接するときの根元を支えます。
-    lesson:
-      heading: 柱を上下に引っ張ると端面はどうなる？
-      mistake: 端面を精密に仕上げても、接触だけでは離れようとする力に抵抗できません。引張を渡すのは溶接した部分です。
-      takeaway: 柱を引き離す向きに力をかけると、端面の接触は頼れません。引張を渡す溶接が板厚全体をつなぐかを見ます。
-      diagram: box-splice
-      related: S-K6-WELD-NO-SECTION-LOSS-HIGH-RIGIDITY
-  question:
-    prompt: 箱形断面の上下の鋼柱を現場で接合する。柱に作用する引張力を継手で伝える方法として、正しい結論はどちらか。
-    choices:
-      A: 端面接触だけで引張力を伝達する
-      B: 裏当て金を用いた突合せ溶接で接合する
-    correct: B
 - id: S-K6-COLUMN-SPLICE-MINIMUM-DESIGN-STRENGTH
-  order: 41
+  order: 26
   type: rule
   display_content:
     rule: 柱の継手では、作用する力が小さくても、柱断面の許容耐力の1/2を下回れません。
@@ -1540,6 +1127,8 @@ principles:
       mistake: 1/3はその位置に実際に生じる力の割合です。これだけを伝えられても、柱に対して定められた最低限の耐力が足りません。
       takeaway: 作用する力と柱の許容耐力の半分を比べ、大きい方を満たす。
       related: S-K6-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS
+      more_title: トラスで下限を読むとき
+      more: トラス接合部では、実際に伝える力を満たすことに加え、部材の許容耐力の半分を上回るという条件にも注意します。120kN必要な場合と120kNを超える場合では境界が違います。
   principle: 柱継手の最低設計耐力
   question:
     prompt: 鉄骨柱の継手を許容応力度設計する。継手位置の存在応力が柱断面の許容耐力の1/3であるとき、継手に確保すべき耐力の下限について、正しい結論はどちらか。
@@ -1553,160 +1142,15 @@ principles:
   - 柱継手の許容応力度設計
   source:
     pages:
+    - 169
     - 175
     question_codes:
+    - '18181'
     - '20174'
   prerequisites: []
   editorial_status: source_checked
-- id: S-K6-FIRE-LOAD-FIXED-PLUS-LIVE-COMBUSTIBLES
-  order: 42
-  type: identification
-  principle: 耐火設計の火災荷重
-  conclusion: 火災荷重は、火災区画内の固定可燃物と積載可燃物の寄与を合わせて評価する。
-  reason: 教材に記載なし
-  conditions:
-  - 耐火設計
-  - 火災区画
-  source:
-    pages:
-    - 175
-    question_codes:
-    - '18165'
-  prerequisites: []
-  editorial_status: source_checked
-  verification:
-    statement_source: verified
-    explanation_completeness: complete
-    conditions_completeness: complete
-  display_content:
-    definition: 火災区画の可燃物には、家具に加えて内装などの固定された可燃物も含めます。
-    distinguishing_conditions:
-    - 机や椅子などは部屋に持ち込まれる積載可燃物です。壁や天井に取り付けた木質仕上げなども、燃えれば火災の発熱に寄与するので、固定可燃物として拾います。
-    lesson:
-      heading: 物を動かせるかより、燃料になるかを見る
-      mistake: 構造鋼材の重さは建物に作用する固定荷重ですが、燃えない鋼材は火災の燃料になりません。固定荷重と固定可燃物は数える目的が違います。
-      takeaway: 室内の持込み品と建物に取り付けた物から、燃えるものを拾う。
-      related: S-K6-FIREPROOFING-REQUIRED-ABOVE-250C
-  question:
-    prompt: 耐火設計で同じ火災区画内の可燃物量を調べる。家具等の積載可燃物に加えて確認する対象として、正しい結論はどちらか。
-    choices:
-      A: 内装等の固定可燃物を確認する
-      B: 燃えない構造鋼材の自重を確認する
-    correct: A
-- id: S-K6-HIGH-STRENGTH-STEEL-BEAM-DEFLECTION-CHECK
-  order: 43
-  type: principle
-  principle: 高強度鋼で小断面化した梁のたわみ確認
-  question:
-    prompt: 高張力鋼を用い、長期設計応力から小断面の梁を選んで強度を満たした場合、鉛直たわみについて、正しい結論はどちらか。
-    choices:
-      A: 強度を満たせば鉛直たわみの確認を省略できる。
-      B: 強度を満たしても鉛直たわみが大きくならないか確認する。
-    correct: B
-  conclusion: 高張力鋼で強度を満たしても、梁を小さくした分だけ鉛直たわみが増えないか確認します。
-  reason: |-
-    両端で支えた梁の中央を押すと、上側が縮み、下側が伸びます。断面の中で長さの変わらない位置を中立軸といいます。そこから遠い板ほど、同じ曲がり方でも大きく伸び縮みし、しかも長い腕で曲げに抵抗します。
-    この配置の効果を表すのが断面二次モーメントIです。同じ面積なら、中立軸からの距離が2倍の部分はIに4倍効きます。H形鋼の上下の板を中立軸に近づけて梁せいを小さくすると、Iは小さくなります。
-    高張力鋼に替えても材料のヤング係数Eはほぼ同じです。Iが減ると曲げ剛性EIも下がります。例えば同じ長さの単純梁に同じ荷重を載せ、Iだけが半分になれば、曲げによる弾性たわみは2倍です。
-  display_content:
-    lesson:
-      heading: 同じ量の鋼でも、板を中央に寄せると？
-      mistake: 強度の確認で分かるのは、応力に耐えられるかです。床が大きく沈んで使いにくくならないかは別に確かめます。
-      takeaway: 鋼種を替えたら、材料の強度に加えて上下の板の間隔も見ます。間隔が狭まると、同じ荷重でも大きくたわみます。
-      diagram: beam-stiffness
-      related: S-K6-ELASTIC-DEFLECTION-NOT-REDUCED-BY-HIGHER-STEEL-GRADE
-  conditions:
-  - 高張力鋼梁
-  - 長期設計応力から小断面を選ぶ場合
-  - 強度を満たした後に使用性を確認する場合
-  source:
-    pages:
-    - 164
-    - 175
-    - 181
-    question_codes:
-    - '19163'
-  prerequisites: []
-  editorial_status: source_checked
-- id: S-K6-HORIZONTAL-HAUNCH-REDUCES-BEAM-END-STRESS
-  order: 44
-  type: principle
-  principle: 水平ハンチと梁端接合部応力度
-  question:
-    prompt: H形断面大梁の梁端フランジに水平ハンチを設けた場合、梁端接合部の応力度について、正しい結論はどちらか。
-    choices:
-      A: 梁端接合部の応力度が増加する。
-      B: 梁端接合部の応力度を低減できる。
-    correct: B
-  conclusion: 水平ハンチで梁端のフランジを横に広げると、接合部の応力度を小さくできます。
-  reason: 水平ハンチは上から見たときに、梁が柱に近づくほど幅広になる補強です。フランジに働く力が同じなら、受ける断面積が増えた分だけ単位面積あたりの力は減ります。
-  display_content:
-    lesson:
-      heading: 同じ力を受ける面積を広げる
-      mistake: 負担できる力が増えることと、実際に同じ力をかけたときの応力度が増えることは逆です。応力度は力を面積で割って求めます。
-      takeaway: 水平ハンチは平面で幅を広げて力を分散する。
-      diagram: haunch
-      related: S-K6-BEAM-FLANGE-WEB-FORCE-SHARING
-  conditions:
-  - H形断面大梁
-  - 梁端フランジに水平ハンチを設置
-  source:
-    pages:
-    - 175
-    question_codes:
-    - '27152'
-  prerequisites: []
-  editorial_status: source_checked
-- id: S-K6-OVERHEAD-CRANE-SEISMIC-WEIGHT
-  order: 45
-  type: rule
-  principle: 天井走行クレーンの地震力算定
-  conclusion: 天井走行クレーンに加わる地震力の算定では、特別な場合を除き、クレーン重量に吊り荷重量を含めなくてよい。
-  reason: 教材に記載なし
-  conditions:
-  - 天井走行クレーン
-  - 特別な場合を除く
-  source:
-    pages:
-    - 175
-    question_codes:
-    - '18173'
-    authoritative_sources:
-    - kind: local_government
-      title: 大阪府・構造計算適合性判定 指摘事例集
-      locator: 2.1 クレーン荷重の考え方、車輪荷重と地震時荷重の区別
-      supports:
-      - explanation
-      url: https://www.pref.osaka.lg.jp/documents/35034/zentai_1.pdf#page=34
-  prerequisites: []
-  editorial_status: source_checked
-  verification:
-    statement_source: verified
-    explanation_completeness: complete
-    conditions_completeness: complete
-  display_content:
-    rule: 天井走行クレーン自身に作用する地震力を求めるときは、特別な場合を除き、吊り荷の重量を加えなくてよい扱いです。
-    applicability:
-    - 天井近くのレール上に本体があり、その下にロープで荷が下がっています。荷を持ち上げて運ぶときは、荷の重さも車輪を通って走行桁に伝わります。最大車輪荷重を求めるときは、荷を含めて不利な位置を調べます。
-    - 今回はクレーンの地震力を求めます。通常の扱いでは、レールに載る本体の自重を使い、吊り荷を除けます。設問の「特別な場合を除く」がこの扱いを使う条件です。
-    numbers_exceptions:
-    - 特殊な支持方法や運転条件が指定されたら、その条件に適用する規定や設計条件を確認します。ロープの長さや荷の重さだけで、例外かどうかを決めることはできません。
-    lesson:
-      heading: 吊り荷は、車輪を押す重さにも地震力にも入る？
-      mistake: 吊り荷をいつでも加えると、通常運転時にクレーンが支える鉛直荷重の考え方を、そのまま地震力の算定に持ち込むことになります。
-      takeaway: 何を算定するかを確認。クレーンの地震力では原則、吊り荷を除く。
-      diagram: crane-load
-      more: 例えば本体が100kNで吊り荷が20kNなら、通常の扱いで地震力を求める際の重量は100kNです。地震力の作用位置は走行レール上端に取ります。
-      related: S-K6-ORDINARY-BOLTS-PROHIBITED-FOR-REPEATED-LOAD
-      more_title: 重量の計算例と地震力の作用位置
-  question:
-    prompt: 特別な場合を除く天井走行クレーンの地震力を算定する。吊り荷重量の扱いとして、正しい結論はどちらか。
-    choices:
-      A: クレーン本体重量へ吊り荷重量を加える
-      B: クレーン本体重量から吊り荷重量を除外する
-    correct: B
 - id: S-K6-PREHEAT-LOWER-BOUND-VS-INTERPASS-UPPER-BOUND
-  order: 46
+  order: 27
   type: principle
   principle: 予熱温度管理とパス間温度管理の違い
   question:
@@ -1716,9 +1160,9 @@ principles:
       B: 低温割れは予熱温度の下限、強度低下はパス間温度の上限で防ぐ。
     correct: B
   conclusion: 低温割れを防ぐには予熱温度の下限、過熱による強度低下を防ぐにはパス間温度の上限を守ります。
-  reason: |-
-    溶接線を一度たどるのが1パスです。冷たい厚板に最初のパスを置くと、周囲に熱を奪われて急に冷え、硬くなった部分で低温割れが起こりやすくなります。そこで母材をあらかじめ温め、必要な予熱温度の下限を守ります。
-    繰り返すうちに熱がたまると、今度は冷えにくくなって強度が下がるおそれがあります。次のパス直前に上限を超えていれば冷めるのを待ちます。予熱の指定が続く場合は、待っている間に下限を割らないことも確かめます。
+  reason: '溶接線を一度たどるのが1パスです。冷たい厚板に最初のパスを置くと、周囲に熱を奪われて急に冷え、硬くなった部分で低温割れが起こりやすくなります。そこで母材をあらかじめ温め、必要な予熱温度の下限を守ります。
+
+    繰り返すうちに熱がたまると、今度は冷えにくくなって強度が下がるおそれがあります。次のパス直前に上限を超えていれば冷めるのを待ちます。予熱の指定が続く場合は、待っている間に下限を割らないことも確かめます。'
   display_content:
     lesson:
       heading: 溶接を始める前と、次の一回の直前を比べる
@@ -1753,74 +1197,4 @@ principles:
       url: https://www.jisf.or.jp/info/book/documents/202412_TMCP.pdf#page=32
   prerequisites:
   - S-K6-MULTIPASS-HEAT-INPUT-INTERPASS-UPPER-CONTROL
-  - S-K6-PREHEAT-PREVENTS-LOW-TEMPERATURE-CRACKING
-  editorial_status: source_checked
-- id: S-K6-SN490-BEAM-COLUMN-JOINT-OVERSTRENGTH
-  order: 47
-  type: rule
-  display_content:
-    rule: SN490B級の柱梁仕口では、最大曲げ強度を梁の全塑性モーメントの1.2倍以上にします。
-    applicability:
-    - 仕口は梁と柱をつなぐ部分です。大地震時に梁が降伏し、曲がりながらエネルギーを吸収することを期待するなら、その変形を発揮する前に仕口が破断しては困ります。
-    - そこで、梁断面全体が降伏したときの曲げモーメントを基準に、仕口側に余裕を持たせます。
-    numbers_exceptions:
-    - 例えば梁の全塑性モーメントが200kN·mなら、仕口の下限は1.2×200＝240kN·mです。
-    lesson:
-      heading: 梁が曲がり続けられるようにするには？
-      mistake: 1.2倍未満では、梁の全塑性モーメントを少し上回っていても、指定された余裕を確保できません。
-      takeaway: 曲がって粘る梁の200kN·mから出発します。梁がその力を出し切れるよう、つなぎ目に余裕を持たせます。
-      diagram: beam-first
-      related: S-K6-BEAM-END-MOMENT-STRENGTH-FLANGE-PLUS-WEB
-  principle: SN490B柱梁仕口の最大曲げ強度
-  question:
-    prompt: 保有耐力時に部材の塑性化を期待するSN490B級の柱梁仕口で、必要な最大曲げ強度として、正しい結論はどちらか。
-    choices:
-      A: 梁の全塑性モーメントの1.2倍以上とする。
-      B: 梁の全塑性モーメントの1.2倍未満とする。
-    correct: A
-  conclusion: SN490B級の柱梁仕口は、最大曲げ強度を梁の全塑性モーメントの1.2倍以上とする。
-  reason: 梁が必要な塑性変形を生じる前に接合部が破断しないようにするため。
-  conditions:
-  - 保有耐力時に部材塑性化を期待
-  - SN490B級の柱・梁仕口
-  source:
-    pages:
-    - 175
-    question_codes:
-    - '18185'
-  prerequisites:
-  - S-K6-LATERAL-BRACING-ENABLES-FULL-PLASTIC-MOMENT
-  editorial_status: source_checked
-- id: S-K6-STEEL-END-TAB-TACK-WELD-TO-BACKING
-  order: 48
-  type: principle
-  principle: 鋼製エンドタブの組立溶接位置
-  question:
-    prompt: 柱梁接合部の鋼製エンドタブを組立溶接する取付け位置として、正しい結論はどちらか。
-    choices:
-      A: 柱梁フランジ母材を避け、裏当て金へ取り付ける
-      B: 柱梁フランジ母材へ直接取り付ける
-    correct: A
-  conclusion: 柱梁接合部の鋼製エンドタブは、フランジ母材への直接の組立溶接を避け、裏当て金に取り付けます。
-  reason: |-
-    溶接の始めと終わりは形が不安定になりやすいので、溶接線の両端に鋼製の延長板（エンドタブ）を置き、開始・終了位置をフランジの外に移します。裏側で溶けた金属を支える板が裏当て金です。
-    本溶接までタブの位置を保つ短い溶接を組立溶接といいます。短い溶接は急冷されやすく、近くの鋼材の粘りを損なうおそれがあります。そこで、力の大きいフランジの縁を避け、裏当て金にタブを留めます。
-  display_content:
-    lesson:
-      heading: 溶接線の端と、板の裏を見分けよう
-      mistake: タブをフランジの横に置くことと、そこへ直接溶接して留めることは別です。母材に短い溶接を残すと、割れの起点を作りかねません。
-      takeaway: 両端を延ばすタブを、裏から支える金物へ留める。
-      diagram: tab-position
-  conditions:
-  - 柱梁接合部の鋼製エンドタブ
-  source:
-    pages:
-    - 175
-    question_codes:
-    - 施工18134
-    - '25184'
-  prerequisites:
-  - S-K6-END-TABS-SECURE-SOUND-WELD-ENDS
-  related:
-  - S-K6-TACK-WELD-MINIMUM-BEAD
   editorial_status: source_checked

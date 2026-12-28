@@ -22,19 +22,22 @@ principles:
       mistake: 二本に増えても、左右のずれが同じ向きに加算されるわけではありません。対称に置くことが効きます。ボルト孔による欠損は残ります。
       takeaway: 板の中心に破線を引き、左右の引張力を一本にまとめます。力も配置も対称なら、合力は破線上です。
       diagram: angle-symmetry
-      related: S-K6-BRACE-ECCENTRIC-JOINT-EFFECTS
+      more_title: 同じ側に増やしたら
+      more: 引張力と板の中心が離れると、力にずれの距離を掛けた曲げも生じます。片側に2本置いてもこのずれは残り、両側に同じ部材を対称に置くと互いの曲げが打ち消し合います。
   conditions:
   - 山形鋼又は溝形鋼を背中合わせに2本使用
   - ガセットプレートの両側に対称接合した引張材
   - 対称配置による偏心の低減と、孔欠損の控除を区別する
   source:
     pages:
+    - 169
     - 170
+    - 200
     - 201
     question_codes:
+    - '26154'
     - '29252'
-  prerequisites:
-  - S-K6-GUSSET-PLATE-MEMBER-CONNECTION
+  prerequisites: []
   editorial_status: source_checked
   verification:
     statement_source: verified

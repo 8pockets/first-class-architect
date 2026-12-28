@@ -9,20 +9,22 @@ principles:
   type: principle
   principle: ブレースの引張降伏と圧縮座屈
   question:
-    prompt: 細長比が大きい鉄骨造ブレースについて、圧縮側の耐力を引張降伏耐力と比べた結論として正しい結論はどちらか。
+    prompt: 座屈拘束のない通常の鋼製筋かいで、有効細長比が大きい場合の圧縮耐力と引張降伏耐力の関係について、正しい結論はどちらか。
     choices:
       A: 圧縮側の耐力は引張降伏耐力より大きい
       B: 圧縮側の耐力は引張降伏耐力より小さい
     correct: B
   conclusion: 細長い筋かいは押すと先に座屈するため、圧縮耐力は引張降伏耐力より小さくなります。
-  reason: 引張側では材が伸び、断面の強さを生かせます。圧縮側では小さな横たわみが増幅し、断面が降伏するほどの力に達する前に横へ曲がってしまいます。
+  reason: 引張側では材が伸び、断面の強さを生かせます。圧縮側では小さな横たわみが増幅し、断面が降伏するほどの力に達する前に横へ曲がってしまいます。有効細長比は座屈長さを断面二次半径で割った値です。同じ長さでも材料が軸の近くに集まると値が増します。座屈拘束材で囲った筋かいではこの比較は変わります。
   display_content:
     lesson:
       heading: 力を逆向きにして同じ斜材を見る
       mistake: 鋼材の断面積が同じでも、押す側にだけ座屈という制約があります。引張の降伏耐力をそのまま圧縮側には使えません。
       takeaway: 同じ筋かいを押すと、横にはらんで引張降伏の力に届かないことがあります。
-      diagram: buckling-pull
-      related: S-K6-BRACE-SLENDERNESS-AND-DEFORMATION-CAPACITY
+      diagram: brace-resistance
+      related: S-K6-BRACE-DUCTILITY
+      more_title: 圧縮も受け持たせるには
+      more: 圧縮抵抗も見込む場合は、断面を広げたり横から支えたりして細長比を抑え、座屈を考慮した耐力を確かめます。
   conditions:
   - 鉄骨造ブレース
   - 引張側と圧縮側を比較
@@ -31,6 +33,7 @@ principles:
   source:
     pages:
     - 170
+    - 199
     - 203
     - 214
     question_codes:
@@ -38,7 +41,7 @@ principles:
     - '21184'
     - '26153'
   prerequisites:
-  - S-K6-18-SLENDERNESS
+  - S-K6-RADIUS-COMPRESSION
   editorial_status: source_checked
 - id: S-K6-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM
   order: 2
@@ -76,6 +79,7 @@ principles:
     applicability:
     - ラーメンは柱と梁をしっかりつないだ骨組で、筋かいはそこに入る斜めの部材です。上下の階の床が水平方向にどれだけずれたかを「層間変形」といいます。
     - 同じ層の床のずれは、柱と梁にも筋かいにも共通です。例えばX形筋かいを入れた骨組で、ずれが10mmのときと20mmのときを比べます。
+    - 筋かいがX形でなくても、同じ床につながる骨組と筋かいには同じ階のずれが生じます。変形をそろえる根拠は、この取付点の動きです。
     numbers_exceptions:
     - 例では10mmのとき、ラーメン40kN＋筋かい80kN＝120kNです。20mmのときは、ラーメン70kN＋筋かい60kN＝130kNです。
     lesson:
@@ -104,7 +108,7 @@ principles:
     explanation_completeness: complete
     conditions_completeness: complete
 - id: S-K6-X-BRACE-TENSION-COMPRESSION-CAPACITY
-  order: 102
+  order: 3
   type: rule
   display_content:
     rule: 引張側が降伏したときに圧縮側が既に座屈しているので、圧縮側には座屈後の安定耐力を使います。

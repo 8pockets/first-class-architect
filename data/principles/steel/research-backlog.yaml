@@ -16,9 +16,9 @@ policy:
   unresolved_publication: research_page_only
 public_coverage_backlog:
   priority: 1
-  status: resolved
-  count: 0
-  primary_question_codes: []
+  status: archive_only
+  count: 7
+  primary_question_codes: ['23291', '28151', '22171', '18182', '27234', '18173', '18165']
 topic_backlog:
   priority: 2
   status: resolved

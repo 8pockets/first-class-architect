@@ -65,22 +65,22 @@ audited_pages:
 - 214
 - 215
 inventory:
-  total: 311
+  total: 150
   editorial_status:
     draft: 0
-    source_checked: 311
+    source_checked: 150
     source_gap: 0
 question_audit:
   answer_positions:
-    A: 156
-    B: 155
-  content_sha256: b0a8ccce700747088d7db56ac01671e144e510aeb9a6247cd0735891255e2109
-  order_sha256: 60b04cb596976ea5b9cbc93b8169419a788c8f20e4dc53a1c4fed99cc8ab4994
-  taxonomy_sha256: 7f30eabe75ff5d5d2f911152f39cdf3c000d6c651efae37ddc5d734d41d0b152
-  prerequisites_sha256: 0a7c512fda21cd6edd2846906a40e7fd56980d551c06dc3e06a6f013bf6e1e2f
-  identities_sha256: c33067eb074301062ed72e1dab52e7a090847799fd5bd25527fb7d50ec7a9a9a
-  migration_sha256: b75bc25c31d4b203e03f547451ed636d4839fd6b9b968b87b592ac61ac576191
-  coverage_tiers_sha256: ef45e24179e3a5cf2f3e9e85716dfa627a1552cda0cba953ce19ac9fa943d6fc
+    A: 75
+    B: 75
+  content_sha256: fc86e13fb09a8b6c775339448b0434602ea9fdc247fcb4de2c2aff40f1196b34
+  order_sha256: d79017fa88fd4422e2f55d63b5329868632a658881993fec680916af94193769
+  taxonomy_sha256: b734f9ebb5138a1e8ac84e2ac664c027c543db5484cd625ba6d22e6e9d8896b1
+  prerequisites_sha256: c9eb9ff4ed9b38b7b24e6f9a16b65f63bd7112f398fe6f649ec4a0e064891e06
+  identities_sha256: 1295a156ebdf6a0a1a5d85b9c53a32821a0c255618eb0700f8fe96d841e8decb
+  migration_sha256: 384cff420482a6b29eca37ddca073971baf8e532704097922b6d589ffe6ada8a
+  coverage_tiers_sha256: c055fe1b12eab08869356584afab9caabd29d06127bcd60584603c9a6a0eef73
 projections:
   taxonomy: taxonomy.yaml
   identities: identities.yaml
@@ -253,7 +253,6 @@ sections:
 - 04-connections-overview.yaml
 - 05-column-base-overview.yaml
 - 06-steel-properties.yaml
-- 07-strength-allowable-stress.yaml
 - 08-ordinary-bolts.yaml
 - 09-high-strength-bolt-friction.yaml
 - 10-high-strength-bolt-products-fatigue.yaml
@@ -261,26 +260,18 @@ sections:
 - 12-welding-characteristics.yaml
 - 13-full-penetration-welds.yaml
 - 14-fillet-partial-welds.yaml
-- 15-weld-symbols-defects.yaml
 - 16-mixed-connections.yaml
 - 17-beams.yaml
 - 18-slenderness.yaml
 - 19-lateral-buckling.yaml
 - 20-local-buckling.yaml
-- 21-beam-types-splices.yaml
-- 22-beam-stiffeners.yaml
 - 24-braces.yaml
-- 25-brace-eccentricity-effective-area.yaml
 - 26-back-to-back-braces.yaml
 - 27-brace-bolt-effective-area.yaml
 - 28-x-brace-capacity.yaml
-- 29-column-bases.yaml
-- 30-fireproofing.yaml
 - 31-shop-field-joints.yaml
-- 32-splice-force-sharing.yaml
 - 33-buckling-lengths.yaml
 - 34-diaphragms.yaml
 - 36-multipass-welding.yaml
-- 37-weld-worked-example.yaml
 - 38-hysteresis-worked-example.yaml
 - 39-exam-supplement.yaml
