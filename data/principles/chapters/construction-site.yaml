@@ -1,0 +1,2971 @@
+version: 1
+id: construction-site
+title: 現場管理
+order: 70
+question_edition: C2-R1
+sections:
+- id: organization
+  title: 安全衛生の体制
+  principles:
+  - id: joint
+    number: 1
+    type: rule
+    tier: 2
+    principle: 委員会の一体化
+    question:
+      prompt: 建設業の一つの事業場に、安全委員会と衛生委員会を設ける義務が生じた。法定の会議体について、正しい結論はどちらか。
+      choices:
+        A: 安全と衛生で別々の委員会を設ける必要がある
+        B: 安全衛生委員会にまとめることができる
+      correct: B
+    conclusion: 安全衛生委員会を設置して、安全と衛生の審議を一つにまとめられる。
+    reason: 事故の防止と健康の確保を同じ場で調査・審議できる制度がある。
+    conditions:
+    - 各委員会に必要な議題や委員の要件は、まとめた後も満たす。
+    display_content:
+      rule: 安全衛生委員会を設置して、安全と衛生の審議を一つにまとめられる。
+      applicability:
+      - 事故の防止と健康の確保を同じ場で調査・審議できる制度がある。
+      - 各委員会に必要な議題や委員の要件は、まとめた後も満たす。
+      numbers_exceptions: []
+      lesson:
+        heading: 二つの役割を一つの会議で果たす
+        mistake: 審議する内容が異なるため、会議の数も二つ必要だと思いやすい。
+        takeaway: 組織は一つにできても、安全と衛生の議題は残る。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P2 19011
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 労働安全衛生法（令和8年1月1日適用）
+      locator: 第19条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/347AC0000000057
+  - id: head
+    number: 2
+    type: rule
+    tier: 1
+    principle: 混在現場の人数
+    question:
+      prompt: 通常のビル新築の同じ場所で、元請の労働者12人と関係請負人の労働者38人が常時混在して働く。統括安全衛生責任者の選任について、正しい結論はどちらか。
+      choices:
+        A: 選任する人数に達している
+        B: 選任する人数に達していない
+      correct: A
+    conclusion: 元請を含む合計が常時50人のため、特定元方事業者が選任する。
+    reason: 別会社の作業も同じ場所で重なる。上階からの落下など、会社の境を越える危険を調整するために人数を合算する。
+    conditions:
+    - 通常の建築工事は50人以上。ずい道建設など30人以上で対象となる工事もある。
+    display_content:
+      rule: 元請を含む合計が常時50人のため、特定元方事業者が選任する。
+      applicability:
+      - 別会社の作業も同じ場所で重なる。上階からの落下など、会社の境を越える危険を調整するために人数を合算する。
+      - 通常の建築工事は50人以上。ずい道建設など30人以上で対象となる工事もある。
+      numbers_exceptions: []
+      lesson:
+        heading: 12人の会社が50人の現場をまとめる
+        mistake: 元請の従業員数を見ると、下請の作業が生む危険が抜ける。
+        takeaway: 同じ場所で働く12人と38人を足す。ちょうど50人も含む。
+        table:
+        - - 所属
+          - 常時働く人数
+        - - 元請
+          - 12人
+        - - 関係請負人
+          - 38人
+        - - 合計
+          - 50人
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P2 24023、P13 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 労働安全衛生法施行令（令和8年1月1日適用）
+      locator: 第7条。労働安全衛生法第15条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/347CO0000000318
+  - id: technical
+    number: 3
+    type: identification
+    tier: 1
+    principle: 元方の技術的管理
+    prerequisites:
+    - head
+    question:
+      prompt: ビル工事で統括安全衛生責任者を選任した。元請側でその指揮を受け、混在作業の災害防止対策のうち技術的事項を管理する役職について、正しい結論はどちらか。
+      choices:
+        A: 安全衛生責任者が担当する
+        B: 元方安全衛生管理者が担当する
+      correct: B
+    conclusion: 元方安全衛生管理者は、元請側で災害防止対策の技術面を管理する人。
+    reason: 全体を統括する人の下で、作業場所の巡視や作業間の調整に必要な技術面を担う。
+    conditions:
+    - 建設業の特定元方事業者が統括安全衛生責任者を選任する場合を考える。
+    display_content:
+      definition: 元方安全衛生管理者は、元請側で災害防止対策の技術面を管理する人。
+      distinguishing_conditions:
+      - 全体を統括する人の下で、作業場所の巡視や作業間の調整に必要な技術面を担う。
+      - 建設業の特定元方事業者が統括安全衛生責任者を選任する場合を考える。
+      lesson:
+        heading: 統括する人を技術面から支える
+        mistake: 「責任者」という語から、下請の連絡担当に技術管理まで任せてしまう。
+        takeaway: 元請で技術面を受け持つ役職には「元方」が付く。
+        diagram: construction-roles
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P2 07023、P13 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 労働安全衛生法（令和8年1月1日適用）
+      locator: 第15条の2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/347AC0000000057
+  - id: contact
+    number: 4
+    type: identification
+    tier: 1
+    principle: 下請の連絡担当
+    prerequisites:
+    - head
+    question:
+      prompt: 統括安全衛生責任者を置く建築現場で、内装の下請会社が自社の労働者を使って施工する。元請との連絡調整のため、この会社が選ぶ役職について、正しい結論はどちらか。
+      choices:
+        A: 安全衛生責任者を選ぶ
+        B: 統括安全衛生責任者を選ぶ
+      correct: A
+    conclusion: 安全衛生責任者は、関係請負人の側で統括安全衛生責任者と連絡を取る人。
+    reason: 例えば揚重中の立入制限は、元請が決めた後に各社の作業員まで伝わって初めて機能する。
+    conditions:
+    - この現場で仕事を自ら行う関係請負人が、それぞれ選任する。
+    display_content:
+      definition: 安全衛生責任者は、関係請負人の側で統括安全衛生責任者と連絡を取る人。
+      distinguishing_conditions:
+      - 例えば揚重中の立入制限は、元請が決めた後に各社の作業員まで伝わって初めて機能する。
+      - この現場で仕事を自ら行う関係請負人が、それぞれ選任する。
+      lesson:
+        heading: 全体の調整を自社の作業員に伝える
+        mistake: 各社が「統括」を置くと、現場全体を調整する役職と各社の窓口が重なる。
+        takeaway: 全体の統括から各社の責任者へ、さらに作業員へ伝える。
+        diagram: construction-roles
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P2 18033、P2 27022、P13 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 労働安全衛生法（令和8年1月1日適用）
+      locator: 第16条、労働安全衛生規則第19条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/347AC0000000057
+  - id: office
+    number: 5
+    type: identification
+    tier: 2
+    principle: 事業場と混在現場
+    question:
+      prompt: 建設業の一事業場で自社の労働者を常時100人使用する。事業場の安全管理者や衛生管理者を指揮する法定の役職について、正しい結論はどちらか。
+      choices:
+        A: 総括安全衛生管理者を選任する
+        B: 統括安全衛生責任者を選任する
+      correct: A
+    conclusion: 総括安全衛生管理者は、事業場内で安全・衛生の管理をまとめる人。
+    reason: 同一事業場の管理体制を整えるため、事業者が使用する労働者の数で判断する。
+    conditions:
+    - 建設業は常時100人以上。複数社が同じ場所で働く場合の統括とは選任の根拠が違う。
+    display_content:
+      definition: 総括安全衛生管理者は、事業場内で安全・衛生の管理をまとめる人。
+      distinguishing_conditions:
+      - 同一事業場の管理体制を整えるため、事業者が使用する労働者の数で判断する。
+      - 建設業は常時100人以上。複数社が同じ場所で働く場合の統括とは選任の根拠が違う。
+      lesson:
+        heading: 総括と統括は人数の数え方が違う
+        mistake: 現場全体の人数と自社の事業場の人数を取り違えやすい。
+        takeaway: 事業場の管理者を指揮するのは「総括」。
+        table:
+        - - 役職
+          - どこで数えるか
+        - - 総括安全衛生管理者
+          - 自社の事業場
+        - - 統括安全衛生責任者
+          - 混在する作業場所
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P13
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 労働安全衛生法施行令（令和8年1月1日適用）
+      locator: 第2条第1号。労働安全衛生法第10条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/347CO0000000318
+- id: work
+  title: 作業主任者と作業制限
+  principles:
+  - id: dig
+    number: 6
+    type: rule
+    tier: 1
+    principle: 地山の掘削面
+    question:
+      prompt: 建物の基礎を造るため、屋外の自然地盤を手で掘り下げる。掘削面の高さがちょうど2mになる場合、地山の掘削作業主任者について、正しい結論はどちらか。
+      choices:
+        A: 選任の対象になる
+        B: 選任の対象にならない
+      correct: A
+    conclusion: 掘削面の高さが2m以上になる地山の掘削では作業主任者を選任する。
+    reason: 掘り残した土の面が崩れると、その下で作業する人が巻き込まれる。作業方法や順序を指揮する人が必要になる。
+    conditions:
+    - 屋外の根切りを想定する。2mは掘削面の高低差で、作業者の身長や穴の幅では測らない。
+    display_content:
+      rule: 掘削面の高さが2m以上になる地山の掘削では作業主任者を選任する。
+      applicability:
+      - 掘り残した土の面が崩れると、その下で作業する人が巻き込まれる。作業方法や順序を指揮する人が必要になる。
+      - 屋外の根切りを想定する。2mは掘削面の高低差で、作業者の身長や穴の幅では測らない。
+      numbers_exceptions: []
+      lesson:
+        heading: 掘る深さの境目は2mを含む
+        mistake: 足場や建物解体の5mを当てはめると、浅い根切りを見落とす。
+        takeaway: 地山は崩れる面の高さを測り、2mから選任する。
+        diagram: construction-dig
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P2 28022
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 労働安全衛生法施行令（令和8年1月1日適用）
+      locator: 第6条第9号
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/347CO0000000318
+  - id: strut
+    number: 7
+    type: identification
+    tier: 1
+    principle: 切りばりと腹起し
+    question:
+      prompt: 深さ1.8mの根切りで土止め支保工の切りばりを取り付ける。取付け作業を直接指揮させる作業主任者について、正しい結論はどちらか。
+      choices:
+        A: 地山の掘削作業主任者を選任する
+        B: 土止め支保工作業主任者を選任する
+      correct: B
+    conclusion: 土止め支保工作業主任者は切りばりや腹起こしの取付け・取外しを指揮する人。
+    reason: 腹起こしは壁に沿って土圧を受け、切りばりは向かいの壁との間で突っ張る。組む順序を誤ると壁を支えられない。
+    conditions:
+    - この部材の取付け・取外しには、地山の掘削のような2mの条件がない。
+    display_content:
+      definition: 土止め支保工作業主任者は切りばりや腹起こしの取付け・取外しを指揮する人。
+      distinguishing_conditions:
+      - 腹起こしは壁に沿って土圧を受け、切りばりは向かいの壁との間で突っ張る。組む順序を誤ると壁を支えられない。
+      - この部材の取付け・取外しには、地山の掘削のような2mの条件がない。
+      lesson:
+        heading: 掘る作業と壁を支える作業を分ける
+        mistake: 深さが2m未満でも、支えを組む作業の危険は残る。
+        takeaway: 深さを見る前に、今扱うものが土か支保工かを確かめる。
+        diagram: construction-strut
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P2 07022、P2 01023、P14 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 労働安全衛生法施行令（令和8年1月1日適用）
+      locator: 第6条第10号
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/347CO0000000318
+  - id: frame
+    number: 8
+    type: rule
+    tier: 1
+    principle: 枠組足場の高さ
+    question:
+      prompt: 地上から建てた高さ5mの枠組足場を解体する。つり足場や張出し足場には該当しない。足場の組立て等作業主任者について、正しい結論はどちらか。
+      choices:
+        A: 高さの条件を満たさず選任は不要である
+        B: 高さの条件を満たすため選任が必要である
+      correct: B
+    conclusion: 通常の枠組足場は、構造の高さが5m以上になると作業主任者の選任対象になる。
+    reason: 解体では支えや手すりを順に外すので、組立てと同様に作業の指揮が要る。
+    conditions:
+    - 対象作業は組立て・解体・変更。足場全体の高さで判断する。
+    display_content:
+      rule: 通常の枠組足場は、構造の高さが5m以上になると作業主任者の選任対象になる。
+      applicability:
+      - 解体では支えや手すりを順に外すので、組立てと同様に作業の指揮が要る。
+      - 対象作業は組立て・解体・変更。足場全体の高さで判断する。
+      numbers_exceptions: []
+      lesson:
+        heading: 一番上の作業床より足場の高さを見る
+        mistake: 作業床が5mより低くても、構造全体が5mなら対象になる。
+        takeaway: 通常の足場では5mちょうどの解体を含める。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P2 01024、P14 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 労働安全衛生法施行令（令和8年1月1日適用）
+      locator: 第6条第15号
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/347CO0000000318
+  - id: hung
+    number: 9
+    type: rule
+    tier: 2
+    principle: つり足場の例外
+    prerequisites:
+    - frame
+    question:
+      prompt: 構造の高さ3mのつり足場を変更する。ゴンドラのつり足場には当たらない。足場の組立て等作業主任者について、正しい結論はどちらか。
+      choices:
+        A: 高さにかかわらず選任する
+        B: 高さが5m未満のため選任を省ける
+      correct: A
+    conclusion: ゴンドラを除くつり足場は高さにかかわらず選任する。
+    reason: 上からの支持が外れると足場ごと落ちる。つり足場は構造の種類で対象に指定されている。
+    conditions:
+    - 張出し足場も種類で対象になる。通常の枠組足場と区別する。
+    display_content:
+      rule: ゴンドラを除くつり足場は高さにかかわらず選任する。
+      applicability:
+      - 上からの支持が外れると足場ごと落ちる。つり足場は構造の種類で対象に指定されている。
+      - 張出し足場も種類で対象になる。通常の枠組足場と区別する。
+      numbers_exceptions: []
+      lesson:
+        heading: 高さを測る前に足場の支え方を見る
+        mistake: 地上から組む足場の5mを、上からつる形式にも使いやすい。
+        takeaway: つる形式と張り出す形式を先に拾い、残りで高さを見る。
+        table:
+        - - 足場
+          - 選任の条件
+        - - つり・張出し
+          - 高さを問わない
+        - - 通常の枠組
+          - 高さ5m以上
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P14
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 労働安全衛生法施行令（令和8年1月1日適用）
+      locator: 第6条第15号
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/347CO0000000318
+  - id: concrete
+    number: 10
+    type: rule
+    tier: 2
+    principle: コンクリート造の解体
+    question:
+      prompt: 高さがちょうど5mの鉄筋コンクリート造の独立した壁を解体する。コンクリート造の工作物の解体等作業主任者について、正しい結論はどちらか。
+      choices:
+        A: 選任の対象から外れる
+        B: 選任の対象に含まれる
+      correct: B
+    conclusion: 高さ5m以上のコンクリート造の工作物の解体・破壊には作業主任者が必要になる。
+    reason: 壊す順序によって残りの部分の支え方が変わる。工作物の高さを使って選任の要否を判定する。
+    conditions:
+    - 一度に取り外す塊が小さくても、元の工作物が5mなら該当する。
+    display_content:
+      rule: 高さ5m以上のコンクリート造の工作物の解体・破壊には作業主任者が必要になる。
+      applicability:
+      - 壊す順序によって残りの部分の支え方が変わる。工作物の高さを使って選任の要否を判定する。
+      - 一度に取り外す塊が小さくても、元の工作物が5mなら該当する。
+      numbers_exceptions: []
+      lesson:
+        heading: 小割りにしても壁の高さで判定する
+        mistake: 一回の作業範囲の高さに分けてしまうと、解体対象を過小に見る。
+        takeaway: コンクリート造の解体は、壊す前の工作物で5m以上。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P2 01021
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 労働安全衛生法施行令（令和8年1月1日適用）
+      locator: 第6条第15号の5
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/347CO0000000318
+  - id: asbestos
+    number: 11
+    type: rule
+    tier: 2
+    principle: 石綿の含有率
+    question:
+      prompt: 改修で取り外す成形板は石綿を重量の0.15％含むことが確定している。通常の除去作業で、石綿作業主任者の選任について、正しい結論はどちらか。
+      choices:
+        A: 含有率が基準を超えるため必要である
+        B: 含有率が基準に届かないため不要である
+      correct: A
+    conclusion: 石綿を重量の0.1％を超えて含む建材の除去では石綿作業主任者を選任する。
+    reason: 板を外す際に繊維が飛散し得る。扱う材料の石綿の重さが全体に占める割合で判定する。
+    conditions:
+    - 0.15％は0.1％より大きい。この含有率の規定は「超える」で、同値を含まない。
+    display_content:
+      rule: 石綿を重量の0.1％を超えて含む建材の除去では石綿作業主任者を選任する。
+      applicability:
+      - 板を外す際に繊維が飛散し得る。扱う材料の石綿の重さが全体に占める割合で判定する。
+      - 0.15％は0.1％より大きい。この含有率の規定は「超える」で、同値を含まない。
+      numbers_exceptions: []
+      lesson:
+        heading: 0.1％の後ろの言葉を確認する
+        mistake: 百分率の小数点を一桁動かしたり、体積比と読み替えたりすると判断を誤る。
+        takeaway: 石綿は重量比で比べる。1kg中の1.5gなら0.15％。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P2 01022
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 労働安全衛生法施行令（令和8年1月1日適用）
+      locator: 第6条第23号
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/347CO0000000318
+  - id: minor
+    number: 12
+    type: rule
+    tier: 1
+    principle: 年少者と足場
+    question:
+      prompt: 通常雇用の17歳の作業員に、枠組足場の一段目で自ら部材を組み立てさせる。地上での補助作業には当たらない。就業の可否について、正しい結論はどちらか。
+      choices:
+        A: 一段目でも組立てに就かせられない
+        B: 一段目なら組立てに就かせられる
+      correct: A
+    conclusion: 満18歳未満の年少者を足場の組立て・解体・変更の本作業に就かせてはならない。
+    reason: 作業主任者の選任と、誰がその危険作業に就けるかは別の制度。低い段でも部材を固定する作業は組立てに当たる。
+    conditions:
+    - 地上または床上の補助作業は、この禁止の対象から除かれる。
+    display_content:
+      rule: 満18歳未満の年少者を足場の組立て・解体・変更の本作業に就かせてはならない。
+      applicability:
+      - 作業主任者の選任と、誰がその危険作業に就けるかは別の制度。低い段でも部材を固定する作業は組立てに当たる。
+      - 地上または床上の補助作業は、この禁止の対象から除かれる。
+      numbers_exceptions: []
+      lesson:
+        heading: 足場の高さと作業者の年齢は別に見る
+        mistake: 一段目なら地面に近いので補助作業と考えがちだが、役割で判断する。
+        takeaway: 部材を組む本人か、地上で補助する人かを分ける。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P7 06023、P8 25024、P8 02024
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 年少者労働基準規則（令和8年1月1日適用）
+      locator: 第8条。労働基準法第62条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/329M50002000013
+  - id: winch
+    number: 13
+    type: rule
+    tier: 2
+    principle: くい打機の巻上げ
+    question:
+      prompt: くい打機の巻上げ用ワイヤロープについて、切断荷重が100kN、かかる荷重の最大値が20kNである。法定の安全係数について、正しい結論はどちらか。
+      choices:
+        A: 必要な安全係数を満たす
+        B: 必要な安全係数を下回る
+      correct: B
+    conclusion: 安全係数は100÷20＝5で、必要な6以上に届かない。
+    reason: 切断荷重を最大荷重で割ると、最も大きい荷重の何倍で切れるかが分かる。
+    conditions:
+    - くい打機・くい抜機の巻上げ用に適用する。20kNに対し切断荷重は少なくとも120kN必要になる。
+    display_content:
+      rule: 安全係数は100÷20＝5で、必要な6以上に届かない。
+      applicability:
+      - 切断荷重を最大荷重で割ると、最も大きい荷重の何倍で切れるかが分かる。
+      - くい打機・くい抜機の巻上げ用に適用する。20kNに対し切断荷重は少なくとも120kN必要になる。
+      numbers_exceptions: []
+      lesson:
+        heading: 最大荷重の何倍で切れるか
+        mistake: 普段の荷重で割ると、最大荷重がかかった瞬間の余裕を大きく見積もる。
+        takeaway: 巻上げ用は最大荷重の6倍に届くかを確かめる。
+        table:
+        - - 項目
+          - 荷重
+        - - 最大
+          - 20kN
+        - - 必要な切断荷重
+          - 120kN以上
+        - - 今回の切断荷重
+          - 100kN
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P3 06022
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 労働安全衛生規則（令和8年1月1日適用）
+      locator: 第175条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/347M50002000032
+  - id: sling
+    number: 14
+    type: rule
+    tier: 2
+    principle: 玉掛けの安全係数
+    question:
+      prompt: クレーンの玉掛けに使うワイヤロープ1本にかかる最大荷重は15kN、切断荷重は90kNである。安全係数の規定に限れば、正しい結論はどちらか。
+      choices:
+        A: 必要な安全係数に届かない
+        B: 必要な安全係数を満たす
+      correct: B
+    conclusion: 玉掛け用ワイヤロープの安全係数は6以上。90÷15＝6は下限を満たす。
+    reason: 玉掛けは荷とフックをつなぐ作業。つり角度によってロープの張力が変わるので、対象の1本にかかる最大荷重を使う。
+    conditions:
+    - 最大荷重は計算済みとする。ロープの損傷や使用方法の適否は別途確認が必要。
+    display_content:
+      rule: 玉掛け用ワイヤロープの安全係数は6以上。90÷15＝6は下限を満たす。
+      applicability:
+      - 玉掛けは荷とフックをつなぐ作業。つり角度によってロープの張力が変わるので、対象の1本にかかる最大荷重を使う。
+      - 最大荷重は計算済みとする。ロープの損傷や使用方法の適否は別途確認が必要。
+      numbers_exceptions: []
+      lesson:
+        heading: 玉掛け用はロープ1本に注目する
+        mistake: 荷全体の重さを分母にすると、ロープが実際に受ける力と合わないことがある。
+        takeaway: 切断荷重÷そのロープの最大荷重。6ちょうどを含む。
+        diagram: construction-sling
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P3 21052、P14 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: クレーン等安全規則（令和8年1月1日適用）
+      locator: 第213条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/347M50002000034
+- id: contract
+  title: 施工体制と技術者
+  principles:
+  - id: private
+    number: 15
+    type: rule
+    tier: 1
+    principle: 民間の施工体制台帳
+    question:
+      prompt: 令和8年1月、民間の建築一式を直接請け負った特定建設業者が、一次下請2社と税込4,600万円、3,400万円の契約を結んだ。施工体制台帳の作成義務について、正しい結論はどちらか。
+      choices:
+        A: 元請に作成義務は生じない
+        B: 元請に作成義務が生じる
+      correct: B
+    conclusion: 元請が結んだ下請契約は合計8,000万円。民間の建築一式の基準額に達する。
+    reason: 工事の分担関係を一つの台帳で把握するため、下請会社の数で金額を分けて判定しない。
+    conditions:
+    - 令和7年2月以降は建築一式で8,000万円以上、その他の建設工事で5,000万円以上。金額は消費税込み。
+    display_content:
+      rule: 元請が結んだ下請契約は合計8,000万円。民間の建築一式の基準額に達する。
+      applicability:
+      - 工事の分担関係を一つの台帳で把握するため、下請会社の数で金額を分けて判定しない。
+      - 令和7年2月以降は建築一式で8,000万円以上、その他の建設工事で5,000万円以上。金額は消費税込み。
+      numbers_exceptions: []
+      lesson:
+        heading: 下請契約を元請のところで足し合わせる
+        mistake: 一番大きな契約を見ても、現場でどれだけ工事を外注するかは分からない。
+        takeaway: 民間は直接結んだ下請契約の合計を工種別の基準と比べる。
+        table:
+        - - 一次下請
+          - 税込契約額
+        - - 設備
+          - 4,600万円
+        - - 内装
+          - 3,400万円
+        - - 合計
+          - 8,000万円
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P3 05024、P3 22014、P15 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建設業法（令和8年1月1日適用）
+      locator: 第24条の8第1項、施行令第7条の4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/324AC0000000100
+  - id: period
+    number: 16
+    type: rule
+    tier: 2
+    principle: 台帳を備える期間
+    question:
+      prompt: 施工体制台帳の作成が必要な工事で、下請の作業が完了した。発注者への引渡しは翌月である。現場に台帳を備える期間について、正しい結論はどちらか。
+      choices:
+        A: 発注者への引渡しまで備える
+        B: 下請の作業完了まで備える
+      correct: A
+    conclusion: 工事目的物を発注者に引き渡すまで、工事現場ごとに備えておく。
+    reason: 下請が撤収しても、引渡し前の検査や手直しでどの会社が施工したかを確認することがある。
+    conditions:
+    - 通常の引渡しを想定する。契約上の債権債務が先に消滅した場合は、その消滅までとなる。
+    display_content:
+      rule: 工事目的物を発注者に引き渡すまで、工事現場ごとに備えておく。
+      applicability:
+      - 下請が撤収しても、引渡し前の検査や手直しでどの会社が施工したかを確認することがある。
+      - 通常の引渡しを想定する。契約上の債権債務が先に消滅した場合は、その消滅までとなる。
+      numbers_exceptions: []
+      lesson:
+        heading: 最後の作業日と引渡し日を分ける
+        mistake: 作業員がいなくなると、施工体制を確認する必要もなくなると思いやすい。
+        takeaway: 備置きの終点は発注者への引渡し。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P3 26013
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建設業法（令和8年1月1日適用）
+      locator: 第24条の8第1項、施行規則第14条の7
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/324AC0000000100
+  - id: public
+    number: 17
+    type: rule
+    tier: 1
+    principle: 公共工事と下請契約
+    prerequisites:
+    - private
+    question:
+      prompt: 市が発注した公共工事で、元請の一般建設業者が工事の一部を税込200万円で下請に出した。施工体制台帳について、正しい結論はどちらか。
+      choices:
+        A: 下請代金が少額なので作成を省ける
+        B: 下請契約があるので作成が必要になる
+      correct: B
+    conclusion: 公共工事では下請契約を結べば、その額にかかわらず元請が施工体制台帳を作成する。
+    reason: 少額の下請でも、公共工事の発注者が施工に参加する会社を確認できるようにする。
+    conditions:
+    - 一般建設業者も対象。自社で全てを施工し下請契約がない場合とは区別する。
+    display_content:
+      rule: 公共工事では下請契約を結べば、その額にかかわらず元請が施工体制台帳を作成する。
+      applicability:
+      - 少額の下請でも、公共工事の発注者が施工に参加する会社を確認できるようにする。
+      - 一般建設業者も対象。自社で全てを施工し下請契約がない場合とは区別する。
+      numbers_exceptions: []
+      lesson:
+        heading: まず発注者を確かめる
+        mistake: 市の工事に民間の金額基準を当てると、小口の下請が台帳から抜ける。
+        takeaway: 公共工事では下請契約の有無を先に見る。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P3 29033
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 公共工事の入札及び契約の適正化の促進に関する法律（令和8年1月1日適用）
+      locator: 第15条第1項、建設業法第24条の8
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/412AC0000000127
+  - id: chief
+    number: 18
+    type: identification
+    tier: 1
+    principle: 下請の主任技術者
+    question:
+      prompt: 建設業の許可を受けた会社が、下請として防水工事を施工する。主任技術者の配置を省略できる特例は使わない。自社の技術者について、正しい結論はどちらか。
+      choices:
+        A: 元請に監理技術者がいれば配置を省ける
+        B: 元請に監理技術者がいても主任技術者を置く
+      correct: B
+    conclusion: 主任技術者は、自社が請け負った工事の施工を技術面から管理する人。
+    reason: 防水層の施工順序や品質は、実際に施工する下請にも管理する責任がある。元請の全体管理で代えることはできない。
+    conditions:
+    - 許可を受けた建設業者の原則。一定の特定専門工事には、書面による合意などを要する例外がある。
+    display_content:
+      definition: 主任技術者は、自社が請け負った工事の施工を技術面から管理する人。
+      distinguishing_conditions:
+      - 防水層の施工順序や品質は、実際に施工する下請にも管理する責任がある。元請の全体管理で代えることはできない。
+      - 許可を受けた建設業者の原則。一定の特定専門工事には、書面による合意などを要する例外がある。
+      lesson:
+        heading: 会社ごとに自社の施工を管理する
+        mistake: 現場に技術者が一人いるという事実だけでは、下請の配置を省けない。
+        takeaway: 下請にも自社の工事があり、主任技術者を置くのが原則。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P3 25023
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建設業法（令和8年1月1日適用）
+      locator: 第26条第1項、第26条の3
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/324AC0000000100
+  - id: supervisor
+    number: 19
+    type: rule
+    tier: 1
+    principle: 監理技術者への切替え
+    prerequisites:
+    - chief
+    question:
+      prompt: 令和8年1月、特定建設業者が発注者から直接請け負った建築一式工事で、下請契約の税込総額が8,000万円に達した。元請に求められる技術者について、正しい結論はどちらか。
+      choices:
+        A: 監理技術者の配置が必要になる
+        B: 主任技術者の配置で足りる
+      correct: A
+    conclusion: 元請は主任技術者に代えて監理技術者を置く。
+    reason: 下請に分けた工事が大きくなると、工程や品質の調整が複数の工種に及ぶ。役職を決める基準は元請が直接結んだ下請契約の総額。
+    conditions:
+    - 令和7年2月以降は建築一式は8,000万円以上で切替え。建築一式以外では5,000万円以上。
+    display_content:
+      rule: 元請は主任技術者に代えて監理技術者を置く。
+      applicability:
+      - 下請に分けた工事が大きくなると、工程や品質の調整が複数の工種に及ぶ。役職を決める基準は元請が直接結んだ下請契約の総額。
+      - 令和7年2月以降は建築一式は8,000万円以上で切替え。建築一式以外では5,000万円以上。
+      numbers_exceptions: []
+      lesson:
+        heading: 役職を決めるのは下請に出した額
+        mistake: 発注者から受け取る金額を使うと、直営部分の大きい工事でも監理技術者が必要に見える。
+        takeaway: 誰を置くかは下請総額、専任かどうかは請負額で考える。
+        demo: construction-contract
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P3 30022、P17 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建設業法（令和8年1月1日適用）
+      locator: 第26条第2項、施行令第2条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/324AC0000000100
+  - id: exclusive
+    number: 20
+    type: rule
+    tier: 2
+    principle: 専任と役職の区別
+    prerequisites:
+    - supervisor
+    question:
+      prompt: 令和8年1月、元請が専任対象施設である診療所の建築一式を税込9,000万円で受注し、下請契約は税込計3,000万円とした。専任の特例を使わない場合、正しい結論はどちらか。
+      choices:
+        A: 主任技術者を専任で置けば足りる
+        B: 監理技術者を専任で置く必要がある
+      correct: A
+    conclusion: 主任技術者を専任で置けばよい。
+    reason: 建築一式の下請総額3,000万円は8,000万円未満。一方、元請の請負額9,000万円は専任の基準に届く。
+    conditions:
+    - 令和7年2月以降、対象となる重要な建設工事の専任基準は建築一式9,000万円以上、その他4,500万円以上。
+    display_content:
+      rule: 主任技術者を専任で置けばよい。
+      applicability:
+      - 建築一式の下請総額3,000万円は8,000万円未満。一方、元請の請負額9,000万円は専任の基準に届く。
+      - 令和7年2月以降、対象となる重要な建設工事の専任基準は建築一式9,000万円以上、その他4,500万円以上。
+      numbers_exceptions: []
+      lesson:
+        heading: 二つの契約額を別々に読む
+        mistake: 専任という働き方と監理技術者という役職を一つの条件にまとめやすい。
+        takeaway: 役職を決めてから、その人が他の現場と兼ねられるかを見る。
+        table:
+        - - 判断
+          - 比較する額
+        - - 役職
+          - 下請総額3,000万円
+        - - 専任
+          - 請負額9,000万円
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P4 29034
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建設業法（令和8年1月1日適用）
+      locator: 第26条第2・3項、施行令第2条・第27条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/324AC0000000100
+  - id: sub
+    number: 21
+    type: rule
+    tier: 2
+    principle: 専任の下請技術者
+    prerequisites:
+    - chief
+    - exclusive
+    question:
+      prompt: 令和8年1月、工場の改修で防水工事を税込4,500万円で請け負った下請建設業者がいる。専任対象の工事で特例を使わないとき、この下請の主任技術者について、正しい結論はどちらか。
+      choices:
+        A: 下請なので専任にする必要はない
+        B: 下請でも専任にする必要がある
+      correct: B
+    conclusion: 下請が請け負った防水工事は税込4,500万円。専任が必要になる。
+    reason: 専任の判定は各社が請け負った工事ごとに行う。建物の工事でも防水工事は専門工事に当たる。
+    conditions:
+    - 工場は対象施設。専門工事の基準は4,500万円以上。建築一式の9,000万円を当てはめない。
+    display_content:
+      rule: 下請が請け負った防水工事は税込4,500万円。専任が必要になる。
+      applicability:
+      - 専任の判定は各社が請け負った工事ごとに行う。建物の工事でも防水工事は専門工事に当たる。
+      - 工場は対象施設。専門工事の基準は4,500万円以上。建築一式の9,000万円を当てはめない。
+      numbers_exceptions: []
+      lesson:
+        heading: 下請自身の契約書を読む
+        mistake: 元請の工事が建築一式でも、下請の工種は防水のまま。
+        takeaway: 下請でも、対象施設・自社の工種・税込請負額で専任を判定する。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P4 19013、P4 22021
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建設業法施行令（令和8年1月1日適用）
+      locator: 第27条第1項。建設業法第26条第3項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/331CO0000000273
+  - id: assist
+    number: 22
+    type: rule
+    tier: 3
+    principle: 補佐を置く兼任
+    prerequisites:
+    - exclusive
+    question:
+      prompt: 元請が専任特例2号を使い、各現場に有資格の監理技術者補佐を専任で配置する。兼任できる現場数以外の要件は満たす。監理技術者1人の上限について、正しい結論はどちらか。
+      choices:
+        A: 合計3現場まで兼任できる
+        B: 合計2現場まで兼任できる
+      correct: B
+    conclusion: 監理技術者補佐を置く専任特例2号では、監理技術者1人が兼ねられるのは合計2現場まで。
+    reason: 補佐が各現場で専任しても、技術的な判断を担う監理技術者の責任は残る。
+    conditions:
+    - 元の現場を含めて2現場。情報通信技術の活用等を条件とする専任特例1号とは要件が異なる。
+    display_content:
+      rule: 監理技術者補佐を置く専任特例2号では、監理技術者1人が兼ねられるのは合計2現場まで。
+      applicability:
+      - 補佐が各現場で専任しても、技術的な判断を担う監理技術者の責任は残る。
+      - 元の現場を含めて2現場。情報通信技術の活用等を条件とする専任特例1号とは要件が異なる。
+      numbers_exceptions: []
+      lesson:
+        heading: 最初の現場も一つに数える
+        mistake: 「2現場まで」を、今いる現場に二つ追加できると読み違えやすい。
+        takeaway: 補佐は各現場、監理技術者が兼ねるのは合計2現場まで。
+        diagram: construction-assist
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P4 06021、P4 03023、P18 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建設業法（令和8年1月1日適用）
+      locator: 第26条第3項第2号・第4項、施行令第30条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/324AC0000000100
+  - id: absence
+    number: 23
+    type: rule
+    tier: 3
+    principle: 研修による短期不在
+    prerequisites:
+    - exclusive
+    question:
+      prompt: 専任の監理技術者が研修で一日現場を離れる。有資格の代理技術者を置き、適正に施工できる体制について発注者の了解も得た。専任の扱いについて、正しい結論はどちらか。
+      choices:
+        A: この短期間の不在は認められる
+        B: この短期間の不在は認められない
+      correct: A
+    conclusion: 施工に支障のない体制を確保し発注者の了解を得たこの研修なら、短期の不在が認められる。
+    reason: 専任は担当する現場の職務に継続して従事すること。現場に常駐することとは意味が違う。
+    conditions:
+    - 代理を置くのは体制確保の一例。他の現場の職務を兼ねる許可にはならない。
+    display_content:
+      rule: 施工に支障のない体制を確保し発注者の了解を得たこの研修なら、短期の不在が認められる。
+      applicability:
+      - 専任は担当する現場の職務に継続して従事すること。現場に常駐することとは意味が違う。
+      - 代理を置くのは体制確保の一例。他の現場の職務を兼ねる許可にはならない。
+      numbers_exceptions: []
+      lesson:
+        heading: 担当を続けることと現場に居ること
+        mistake: 研修で一日離れることを、別現場との兼任と同じに扱いやすい。
+        takeaway: 理由・施工体制・発注者の了解をそろえて判断する。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P3 02023
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 監理技術者制度運用マニュアル（令和7年2月1日施行の改正）
+      locator: 三 監理技術者等の工事現場における専任
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/totikensangyo/const/content/001859192.pdf
+  - id: sign
+    number: 24
+    type: rule
+    tier: 2
+    principle: 許可票の氏名
+    question:
+      prompt: 発注者から直接請け負った建設業者が、監理技術者を置いた工事現場に建設業の許可票を掲示する。技術者の氏名欄について、正しい結論はどちらか。
+      choices:
+        A: その現場の監理技術者を記載する
+        B: その営業所の営業所技術者等を記載する
+      correct: A
+    conclusion: 現場の建設業の許可票には、配置した監理技術者の氏名を記載する。
+    reason: 現場で施工の技術上の管理を担当する人を、公衆が確かめられるようにするため。
+    conditions:
+    - 発注者から直接請け負った工事現場の標識。主任技術者を配置した場合はその人を記載する。
+    display_content:
+      rule: 現場の建設業の許可票には、配置した監理技術者の氏名を記載する。
+      applicability:
+      - 現場で施工の技術上の管理を担当する人を、公衆が確かめられるようにするため。
+      - 発注者から直接請け負った工事現場の標識。主任技術者を配置した場合はその人を記載する。
+      numbers_exceptions: []
+      lesson:
+        heading: 掲示する場所から担当者を選ぶ
+        mistake: 許可に関する標識なので、営業所に置く技術者を書きたくなる。
+        takeaway: 現場の許可票には現場を受け持つ技術者。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P3 18032
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 監理技術者制度運用マニュアル（令和7年2月1日施行の改正）
+      locator: 工事現場に掲げる標識、建設業法第40条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/totikensangyo/const/content/001859192.pdf
+  - id: special
+    number: 25
+    type: rule
+    tier: 3
+    principle: 一式工事の専門技術者
+    prerequisites:
+    - chief
+    question:
+      prompt: 建築一式工事の元請が、その中の軽微でない屋根工事を自社施工する。現場の監理技術者は屋根工事の主任技術者の資格要件も満たす。専門技術者について、正しい結論はどちらか。
+      choices:
+        A: 別の有資格者を立てる必要がある
+        B: 現場の監理技術者が兼ねられる
+      correct: B
+    conclusion: 屋根工事の要件を満たす監理技術者を、屋根の専門技術者に兼ねさせられる。
+    reason: 一式工事には工種ごとの技術も要る。屋根の施工を管理できる資格があるなら、その人に二つの役割を任せられる。
+    conditions:
+    - 一式の一部の専門工事を直営する場合。専門技術者を置けなければ、その工種の許可業者に施工させる。
+    display_content:
+      rule: 屋根工事の要件を満たす監理技術者を、屋根の専門技術者に兼ねさせられる。
+      applicability:
+      - 一式工事には工種ごとの技術も要る。屋根の施工を管理できる資格があるなら、その人に二つの役割を任せられる。
+      - 一式の一部の専門工事を直営する場合。専門技術者を置けなければ、その工種の許可業者に施工させる。
+      numbers_exceptions: []
+      lesson:
+        heading: 資格の数と人の数を切り分ける
+        mistake: 一式の監理技術者なら工種別の資格確認も済んでいると思いやすい。
+        takeaway: 直営する専門工事ごとに資格を確認し、満たせば兼任できる。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P4 29031
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建設業法（令和8年1月1日適用）
+      locator: 第26条の2第1項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/324AC0000000100
+  - id: demolish
+    number: 26
+    type: rule
+    tier: 3
+    principle: 解体工事業の許可
+    question:
+      prompt: 令和8年1月、とび・土工工事業の許可のみを持つ会社が、軽微な工事に当たらない建物の解体を解体工事単独で請け負う。建設業の許可について、正しい結論はどちらか。
+      choices:
+        A: 解体工事業の許可が別に必要になる
+        B: とび・土工工事業の許可で足りる
+      correct: A
+    conclusion: この単独の解体には解体工事業の許可が必要になる。
+    reason: 解体工事業が独立した業種となり、従来の許可で続けられた経過措置は令和元年5月末で終了した。
+    conditions:
+    - 軽微な工事や、他の専門工事に含まれる対象物の解体は切り分けて考える。
+    display_content:
+      rule: この単独の解体には解体工事業の許可が必要になる。
+      applicability:
+      - 解体工事業が独立した業種となり、従来の許可で続けられた経過措置は令和元年5月末で終了した。
+      - 軽微な工事や、他の専門工事に含まれる対象物の解体は切り分けて考える。
+      numbers_exceptions: []
+      lesson:
+        heading: 昔の許可が使えた期間を区切る
+        mistake: 古い現場の扱いをそのまま当てると、経過措置の終了を見落とす。
+        takeaway: 建物の解体を単独で請けるときは、業種と軽微工事の該当性を確認する。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P7 29032
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建設業法（令和8年1月1日適用）
+      locator: 第3条、別表第一。平成26年改正法の経過措置
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/324AC0000000100
+- id: inspection
+  title: 工事監理の標準業務
+  principles:
+  - id: policy
+    number: 27
+    type: rule
+    tier: 1
+    principle: 監理方針の説明時期
+    question:
+      prompt: 告示第8号の標準業務で、工事監理者が監理体制や確認の進め方を決めた。建築主に最初の監理方針を説明する時期について、正しい結論はどちらか。
+      choices:
+        A: 監理業務に着手する前に説明する
+        B: 初回の現場確認を終えてから説明する
+      correct: A
+    conclusion: 監理業務の着手前に、監理方針を建築主に説明する。
+    reason: 建築主は、誰がどの段階でどう確認するかを知って初めて、監理の進め方を理解できる。
+    conditions:
+    - ここでの起点は監理業務の開始。現場で最初に立ち会う日とは限らない。
+    display_content:
+      rule: 監理業務の着手前に、監理方針を建築主に説明する。
+      applicability:
+      - 建築主は、誰がどの段階でどう確認するかを知って初めて、監理の進め方を理解できる。
+      - ここでの起点は監理業務の開始。現場で最初に立ち会う日とは限らない。
+      numbers_exceptions: []
+      lesson:
+        heading: 方針は仕事を始める前に共有する
+        mistake: 最初の検査結果を報告するときに説明すればよいと考えがち。
+        takeaway: 方針は開始前、確認の結果は確認後。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P4 29011
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 令和6年国土交通省告示第8号 別添一 2
+      locator: 一（1）ⅰ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001269165.pdf
+  - id: change
+    number: 28
+    type: rule
+    tier: 2
+    principle: 監理方法の変更
+    prerequisites:
+    - policy
+    question:
+      prompt: 告示第8号の標準業務で、工事監理者が当初予定した確認方法を変更する必要が生じた。監理方法の変更を協議する相手について、正しい結論はどちらか。
+      choices:
+        A: 工事施工者との協議で足りる
+        B: 建築主との協議が必要になる
+      correct: B
+    conclusion: 工事監理の方法を変える必要が生じたら建築主と協議する。
+    reason: 監理者は建築主から仕事を受け、どのように確認するかを説明している。その約束に関わる変更だから。
+    conditions:
+    - 立会いの段取りを施工者と調整するだけの場面とは区別する。
+    display_content:
+      rule: 工事監理の方法を変える必要が生じたら建築主と協議する。
+      applicability:
+      - 監理者は建築主から仕事を受け、どのように確認するかを説明している。その約束に関わる変更だから。
+      - 立会いの段取りを施工者と調整するだけの場面とは区別する。
+      numbers_exceptions: []
+      lesson:
+        heading: 最初の方針を誰に伝えたか
+        mistake: 現場の予定変更をきっかけにしても、施工者との日程調整で監理方法の協議は済まない。
+        takeaway: 監理方針の説明先である建築主に、方法の変更も相談する。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P5 30011
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 令和6年国土交通省告示第8号 別添一 2
+      locator: 一（1）ⅱ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001269165.pdf
+  - id: error
+    number: 29
+    type: rule
+    tier: 1
+    principle: 設計図書の矛盾
+    question:
+      prompt: 告示第8号の標準業務で、工事監理者が平面図と断面図に明らかな矛盾を発見し、設計者への確認も必要と判断した。報告と確認の経路について、正しい結論はどちらか。
+      choices:
+        A: 施工者に報告し、施工者を通じて設計者に確認する
+        B: 建築主に報告し、建築主を通じて設計者に確認する
+      correct: B
+    conclusion: 建築主に矛盾を報告し、建築主を通じて設計者に確認する。
+    reason: 図面のどの条件を採用するかは、工事の内容や費用にも関わる。設計を依頼した建築主が判断の経緯を把握できるようにする。
+    conditions:
+    - 明らかな誤りや記載漏れでも建築主への報告が先。設計者への確認は必要な場合に行う。
+    display_content:
+      rule: 建築主に矛盾を報告し、建築主を通じて設計者に確認する。
+      applicability:
+      - 図面のどの条件を採用するかは、工事の内容や費用にも関わる。設計を依頼した建築主が判断の経緯を把握できるようにする。
+      - 明らかな誤りや記載漏れでも建築主への報告が先。設計者への確認は必要な場合に行う。
+      numbers_exceptions: []
+      lesson:
+        heading: 矛盾を伝える人と設計意図を聞く人
+        mistake: 工事を止めたくないため、施工者との相談だけで設計内容を決めたくなる。
+        takeaway: 建築主に報告し、必要なら建築主を通して設計者へ。
+        diagram: construction-route
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P5 06011
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 令和6年国土交通省告示第8号 別添一 2
+      locator: 一（2）ⅰ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001269165.pdf
+  - id: query
+    number: 30
+    type: rule
+    tier: 1
+    principle: 質疑への返答
+    question:
+      prompt: 告示第8号の標準業務で、施工者から納まりの質疑書を受けた監理者が技術的に検討し、建築主を通じ設計者への確認も終えた。回答の通知先について、正しい結論はどちらか。
+      choices:
+        A: 質疑書を提出した施工者に通知する
+        B: 確認を依頼した設計者への通知で足りる
+      correct: A
+    conclusion: 質疑に対する回答は、質疑書を提出した工事施工者に通知する。
+    reason: 図面どおりの品質を実現するため、施工者は回答を施工図や現場作業に反映する必要がある。
+    conditions:
+    - 設計者への確認は検討の途中で必要な場合に行う手続。回答を返す段階と分ける。
+    display_content:
+      rule: 質疑に対する回答は、質疑書を提出した工事施工者に通知する。
+      applicability:
+      - 図面どおりの品質を実現するため、施工者は回答を施工図や現場作業に反映する必要がある。
+      - 設計者への確認は検討の途中で必要な場合に行う手続。回答を返す段階と分ける。
+      numbers_exceptions: []
+      lesson:
+        heading: 答えを待って作業するのは誰か
+        mistake: 設計者に確認したことで質疑への回答まで終わった気になりやすい。
+        takeaway: 質疑は出した施工者に返して完了する。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P5 06013
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 令和6年国土交通省告示第8号 別添一 2
+      locator: 一（2）ⅱ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001269165.pdf
+  - id: sample
+    number: 31
+    type: rule
+    tier: 1
+    principle: 材料見本の検討
+    question:
+      prompt: 告示第8号の標準業務で、施工者が設計図書の定めにより外壁タイルの見本を提出した。監理者が適合性を検討した後の報告について、正しい結論はどちらか。
+      choices:
+        A: 適合するときは建築主への報告を省ける
+        B: 適合するときも建築主へ結果を報告する
+      correct: B
+    conclusion: 設計図書の要求に合う見本でも、検討結果を建築主に報告する。
+    reason: 見本は実際に納める色や質感を具体化するもの。何を確認したかを建築主も把握する必要がある。
+    conditions:
+    - 工事材料や設備機器、その製造者等を設計図書に照らして検討する場面が対象。
+    display_content:
+      rule: 設計図書の要求に合う見本でも、検討結果を建築主に報告する。
+      applicability:
+      - 見本は実際に納める色や質感を具体化するもの。何を確認したかを建築主も把握する必要がある。
+      - 工事材料や設備機器、その製造者等を設計図書に照らして検討する場面が対象。
+      numbers_exceptions: []
+      lesson:
+        heading: 問題がない結果にも報告の意味がある
+        mistake: 懸念があるときに報告する工程表の扱いを、見本にも当てはめやすい。
+        takeaway: 材料や見本は適合性を検討し、結果を建築主へ。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P5 06012
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 令和6年国土交通省告示第8号 別添一 2
+      locator: 一（3）ⅱ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001269165.pdf
+  - id: compare
+    number: 32
+    type: rule
+    tier: 1
+    principle: 設計との照合方法
+    question:
+      prompt: 告示第8号の標準業務で、設計図書に全数の立会いの指定がない反復工事を確認する。品質管理記録は信頼でき、抽出確認も工事内容に適している。照合方法について、正しい結論はどちらか。
+      choices:
+        A: 記録と現場での抽出確認を組み合わせられる
+        B: 記録があっても現場での全数確認に限られる
+      correct: A
+    conclusion: 工事に応じた合理的な方法なら、記録の確認と現場の抽出確認を組み合わせられる。
+    reason: 同じ工法の繰返しでは、記録から管理状況を追い、実物を選んで一致を確かめられる。
+    conditions:
+    - 設計図書に方法の指定がある部分はそれに従う。抽出の範囲も対象に応じて決める。
+    display_content:
+      rule: 工事に応じた合理的な方法なら、記録の確認と現場の抽出確認を組み合わせられる。
+      applicability:
+      - 同じ工法の繰返しでは、記録から管理状況を追い、実物を選んで一致を確かめられる。
+      - 設計図書に方法の指定がある部分はそれに従う。抽出の範囲も対象に応じて決める。
+      numbers_exceptions: []
+      lesson:
+        heading: 見て確かめる範囲は何で決まるか
+        mistake: 監理者本人が全箇所を見ることでしか適合性を確認できないと考えやすい。
+        takeaway: 指定方法を先に確認し、工事の特性に合う照合方法を選ぶ。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P5 29014
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 令和6年国土交通省告示第8号 別添一 2
+      locator: 一（4）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001269165.pdf
+  - id: correct
+    number: 33
+    type: rule
+    tier: 2
+    principle: 是正に応じない場合
+    prerequisites:
+    - compare
+    question:
+      prompt: 告示第8号の標準業務で、設計図書と違う施工を監理者が指摘し、図書どおりに直すよう求めた。施工者が応じない場合の報告について、正しい結論はどちらか。
+      choices:
+        A: 是正に応じない旨を設計者へ報告すれば足りる
+        B: 是正に応じない旨を建築主へ報告する
+      correct: B
+    conclusion: 是正の求めに施工者が従わなければ、その旨を建築主に報告する。
+    reason: 最初は施工を直せる相手に伝える。それでも直らない段階では、工事を依頼した人が対応を判断できるようにする。
+    conditions:
+    - 不適合を認めた時点で、まず直ちに施工者に指摘して図書どおりの施工を求める。
+    display_content:
+      rule: 是正の求めに施工者が従わなければ、その旨を建築主に報告する。
+      applicability:
+      - 最初は施工を直せる相手に伝える。それでも直らない段階では、工事を依頼した人が対応を判断できるようにする。
+      - 不適合を認めた時点で、まず直ちに施工者に指摘して図書どおりの施工を求める。
+      numbers_exceptions: []
+      lesson:
+        heading: 直す人と判断を引き取る人
+        mistake: 設計者は設計意図の確認先なので、未是正の報告先と取り違えやすい。
+        takeaway: 施工者に是正を求め、従わなければ建築主へ。
+        table:
+        - - 段階
+          - 相手
+        - - 不適合を指摘
+          - 施工者
+        - - 従わない旨を報告
+          - 建築主
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P5 05012
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 令和6年国土交通省告示第8号 別添一 2
+      locator: 一（5）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001269165.pdf
+  - id: finish
+    number: 34
+    type: rule
+    tier: 2
+    principle: 工事監理報告書の提出
+    prerequisites:
+    - compare
+    question:
+      prompt: 告示第8号の標準業務で、工事監理者が工事と設計図書との照合・確認を全て終えた。工事監理報告書の提出先について、正しい結論はどちらか。
+      choices:
+        A: 工事施工者に提出する
+        B: 建築主に提出する
+      correct: B
+    conclusion: 工事監理報告書等を建築主に提出する。
+    reason: 工事監理を委ねた建築主が、設計図書どおりに施工されたかをまとめて確かめるための報告書だから。
+    conditions:
+    - 個別の不適合を施工者に指摘する時点と、一連の照合を終えて報告書を出す時点を区別する。
+    display_content:
+      rule: 工事監理報告書等を建築主に提出する。
+      applicability:
+      - 工事監理を委ねた建築主が、設計図書どおりに施工されたかをまとめて確かめるための報告書だから。
+      - 個別の不適合を施工者に指摘する時点と、一連の照合を終えて報告書を出す時点を区別する。
+      numbers_exceptions: []
+      lesson:
+        heading: 確認の終わりに誰に渡すか
+        mistake: 現場で確認に協力した施工者が、最後の報告書も受け取ると考えやすい。
+        takeaway: 全ての照合を終えたら、監理の結果を建築主に届ける。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P20
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 令和6年国土交通省告示第8号 別添一 2
+      locator: 一（6）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001269165.pdf
+- id: procedures
+  title: 契約と検査の手続
+  principles:
+  - id: price
+    number: 35
+    type: rule
+    tier: 2
+    principle: 代金内訳の適否
+    question:
+      prompt: 告示第8号の「その他の標準業務」で、施工者が提出した請負代金内訳書を監理者が受け取った。建築主への対応について、正しい結論はどちらか。
+      choices:
+        A: 内訳の適否を検討して結果を報告する
+        B: 内訳の適否を検討せず受領の事実を報告する
+      correct: A
+    conclusion: 監理者は内訳書の適否を合理的な方法で検討し、建築主に報告する。
+    reason: 合計額が合っていても、工種ごとの配分が不自然なことがある。後の変更や支払いの判断にも内訳が役立つ。
+    conditions:
+    - ここで扱うのは工事費の内訳。出来高に応じた支払い請求の審査とは時点が異なる。
+    display_content:
+      rule: 監理者は内訳書の適否を合理的な方法で検討し、建築主に報告する。
+      applicability:
+      - 合計額が合っていても、工種ごとの配分が不自然なことがある。後の変更や支払いの判断にも内訳が役立つ。
+      - ここで扱うのは工事費の内訳。出来高に応じた支払い請求の審査とは時点が異なる。
+      numbers_exceptions: []
+      lesson:
+        heading: 合計が同じでも内訳は違い得る
+        mistake: 請負金額は契約済みだから、書類の受渡しで済むと思いやすい。
+        takeaway: 内訳は受け取った後に適否を検討し、その結果まで伝える。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P5 06014
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 令和6年国土交通省告示第8号 別添一 2
+      locator: 二（1）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001269165.pdf
+  - id: risk
+    number: 36
+    type: rule
+    tier: 1
+    principle: 工期や品質への懸念
+    question:
+      prompt: 告示第8号の標準業務で、提出された工程表を検討すると、契約工期には収まるが養生期間が足りず設計品質を確保できないおそれがある。監理者の報告について、正しい結論はどちらか。
+      choices:
+        A: 品質上の懸念を建築主に報告する
+        B: 工期を守れるため建築主への報告を省く
+      correct: A
+    conclusion: 工期を守れても品質を確保できないおそれがあれば、建築主に報告する。
+    reason: 日程を詰めると、養生や検査に使える日数が減る。完成日を守ることと必要な品質を得ることは別に検討する。
+    conditions:
+    - 契約で定めた工程表と、設計図書で定めた施工計画に共通する。懸念が生じた段階で報告する。
+    display_content:
+      rule: 工期を守れても品質を確保できないおそれがあれば、建築主に報告する。
+      applicability:
+      - 日程を詰めると、養生や検査に使える日数が減る。完成日を守ることと必要な品質を得ることは別に検討する。
+      - 契約で定めた工程表と、設計図書で定めた施工計画に共通する。懸念が生じた段階で報告する。
+      numbers_exceptions: []
+      lesson:
+        heading: 完成日だけで工程を評価しない
+        mistake: 不具合が実際に出るまで待つと、養生期間を取り直せないことがある。
+        takeaway: 工期と品質を点検し、片方でも危うければ建築主へ。
+        table:
+        - - 確認項目
+          - 今回の判断
+        - - 契約工期
+          - 確保できる
+        - - 設計品質
+          - 確保に懸念
+        - - 建築主への報告
+          - 必要
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P6 29013、P6 02013
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 令和6年国土交通省告示第8号 別添一 2
+      locator: 二（2）・（3）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001269165.pdf
+  - id: respond
+    number: 37
+    type: rule
+    tier: 2
+    principle: 契約上の立会い
+    question:
+      prompt: 告示第8号の「その他の標準業務」で、契約に定めた立会いを施工者が適時に求めた。監理者は対応可能で、次の定例会は施工後になる。対応時期について、正しい結論はどちらか。
+      choices:
+        A: 施工後の定例会まで対応を延ばせる
+        B: 施工者の求めに速やかに応じる
+      correct: B
+    conclusion: 契約で定めた立会いを求められたら、その求めに速やかに応じる。
+    reason: 立会いが遅れると施工が止まったり、見えるうちに確認する機会が失われたりする。
+    conditions:
+    - 工事請負契約に定めた検査や確認などが対象。設計図書に定めるものを除く区分で考える。
+    display_content:
+      rule: 契約で定めた立会いを求められたら、その求めに速やかに応じる。
+      applicability:
+      - 立会いが遅れると施工が止まったり、見えるうちに確認する機会が失われたりする。
+      - 工事請負契約に定めた検査や確認などが対象。設計図書に定めるものを除く区分で考える。
+      numbers_exceptions: []
+      lesson:
+        heading: 立会いには確認できる時期がある
+        mistake: 定例会でまとめて確認する方が効率的でも、そのときには見えない箇所がある。
+        takeaway: 契約上の立会いは、求められた時点から速やかに動く。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P6 02014
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 令和6年国土交通省告示第8号 別添一 2
+      locator: 二（4）ⅱ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001269165.pdf
+  - id: break
+    number: 38
+    type: rule
+    tier: 3
+    principle: 破壊検査の条件
+    prerequisites:
+    - compare
+    question:
+      prompt: 設計図書との不一致が疑われ、破壊検査を必要とする相当の理由もある。契約に従い監理者が必要な範囲を検査する。告示第8号での理由の通知時期について、正しい結論はどちらか。
+      choices:
+        A: 破壊検査の前に施工者へ理由を通知する
+        B: 破壊検査の後に施工者へ理由を通知する
+      correct: A
+    conclusion: 破壊が必要な理由を工事施工者に通知した上で、必要な範囲を検査する。
+    reason: 仕上げを壊すと復旧が必要になる。なぜ壊して調べるのかを先に示し、範囲を絞ることが重要になる。
+    conditions:
+    - 不適合の疑いに加え、破壊検査を必要とする相当の理由があり、工事請負契約の定めに従う場合。
+    display_content:
+      rule: 破壊が必要な理由を工事施工者に通知した上で、必要な範囲を検査する。
+      applicability:
+      - 仕上げを壊すと復旧が必要になる。なぜ壊して調べるのかを先に示し、範囲を絞ることが重要になる。
+      - 不適合の疑いに加え、破壊検査を必要とする相当の理由があり、工事請負契約の定めに従う場合。
+      numbers_exceptions: []
+      lesson:
+        heading: 壊す前に理由を伝える
+        mistake: 結果が出てから理由も説明しようとすると、通知と検査の順序が逆になる。
+        takeaway: 疑いと必要性を確認し、理由を事前通知して必要な範囲を調べる。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P6 05013
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 令和6年国土交通省告示第8号 別添一 2
+      locator: 二（4）ⅲ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001269165.pdf
+  - id: statutory
+    number: 39
+    type: rule
+    tier: 2
+    principle: 法令による検査
+    question:
+      prompt: 告示第8号の「その他の標準業務」で、法令に基づく関係機関の検査に監理者が立ち会い、指摘を受けた。施工者から検査記録が提出された後について、正しい結論はどちらか。
+      choices:
+        A: 記録を保管して建築主への指摘事項の報告を省く
+        B: 記録に基づいて指摘事項を建築主に報告する
+      correct: B
+    conclusion: 監理者は提出された検査記録などに基づき、指摘事項を建築主に報告する。
+    reason: 検査の場に建築主がいなくても、対応すべき内容が正確に伝わるようにする。
+    conditions:
+    - 監理者は検査前に施工者の協力を得て必要書類を取りまとめ、検査にも立ち会う。
+    display_content:
+      rule: 監理者は提出された検査記録などに基づき、指摘事項を建築主に報告する。
+      applicability:
+      - 検査の場に建築主がいなくても、対応すべき内容が正確に伝わるようにする。
+      - 監理者は検査前に施工者の協力を得て必要書類を取りまとめ、検査にも立ち会う。
+      numbers_exceptions: []
+      lesson:
+        heading: 立会いの後に残る仕事
+        mistake: 施工者が記録を作った時点で、監理者の業務も終わったと思いやすい。
+        takeaway: 検査の準備、立会い、記録に基づく報告の順に追う。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P6 05011
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 令和6年国土交通省告示第8号 別添一 2
+      locator: 二（6）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001269165.pdf
+  - id: payment
+    number: 40
+    type: rule
+    tier: 2
+    principle: 支払い請求の審査
+    question:
+      prompt: 告示第8号の「その他の標準業務」で、工事期間中に施工者から出来高に応じた支払い請求が届いた。監理者が技術的な契約適合性を審査する時期について、正しい結論はどちらか。
+      choices:
+        A: 今回の中間請求も審査して建築主に報告する
+        B: 最終請求を待って初めて審査し建築主に報告する
+      correct: A
+    conclusion: 工事中の請求も契約に照らして技術的に審査し、建築主に報告する。
+    reason: 請求に見合う仕事が実際に済んでいるかは、支払いを決める前に現場の進み具合と照合する必要がある。
+    conditions:
+    - 最終支払いの請求も審査対象。監理者が審査することと、建築主が支払うことを分ける。
+    display_content:
+      rule: 工事中の請求も契約に照らして技術的に審査し、建築主に報告する。
+      applicability:
+      - 請求に見合う仕事が実際に済んでいるかは、支払いを決める前に現場の進み具合と照合する必要がある。
+      - 最終支払いの請求も審査対象。監理者が審査することと、建築主が支払うことを分ける。
+      numbers_exceptions: []
+      lesson:
+        heading: 途中で払う分にも判断が要る
+        mistake: 完成後の一括精算を想像すると、中間請求の審査が抜ける。
+        takeaway: 中間も最終も、請求を契約と照らし、結果は建築主へ。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P6 05014、P6 30014
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 令和6年国土交通省告示第8号 別添一 2
+      locator: 二（7）ⅰ・ⅱ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001269165.pdf
+- id: environment
+  title: 環境と施工記録
+  principles:
+  - id: ballast
+    number: 41
+    type: rule
+    tier: 2
+    principle: 古い安定器とPCB
+    question:
+      prompt: 事業用ビルの解体前調査で、所有者の照明器具にPCBを含む安定器が見つかった。所有者が不要としたこの安定器の保管・処分の責任について、正しい結論はどちらか。
+      choices:
+        A: 器具を所有していた事業者が負う
+        B: 取り外しを請け負った解体業者が負う
+      correct: A
+    conclusion: 元の所有者である事業者が、PCB廃棄物の適切な保管・処分に責任を負う。
+    reason: 安定器は解体に伴って新しく生じるがれきと違い、以前から所有者が使用していた機器。取り外す人に責任が自動で移ることはない。
+    conditions:
+    - PCBはポリ塩化ビフェニル。発見したら通常の解体廃棄物と分け、速やかに所管自治体へ相談する。
+    display_content:
+      rule: 元の所有者である事業者が、PCB廃棄物の適切な保管・処分に責任を負う。
+      applicability:
+      - 安定器は解体に伴って新しく生じるがれきと違い、以前から所有者が使用していた機器。取り外す人に責任が自動で移ることはない。
+      - PCBはポリ塩化ビフェニル。発見したら通常の解体廃棄物と分け、速やかに所管自治体へ相談する。
+      numbers_exceptions: []
+      lesson:
+        heading: 誰の機器だったかをさかのぼる
+        mistake: 工事で出た物はまとめて解体業者が処理すると考えると、機器の所有関係が抜ける。
+        takeaway: 古い安定器は解体前に調査し、PCBを含めば所有者による対応につなぐ。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P4 30023、P19 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: soil
+    number: 42
+    type: rule
+    tier: 1
+    principle: 発生土の搬出量
+    question:
+      prompt: 令和8年1月、元請が一つの工事から建設発生土をちょうど500m³、場外の別工事へ搬出する。再生資源利用促進計画について、正しい結論はどちらか。
+      choices:
+        A: 搬出量が基準に届かず作成は不要である
+        B: 搬出量が基準に達し事前の作成が必要である
+      correct: B
+    conclusion: 搬出する建設発生土が500m³以上なら、元請が事前に再生資源利用促進計画を作成する。
+    reason: 場外へ出す土がどこに運ばれ、どう利用されるかを搬出前に確認するため。
+    conditions:
+    - 建設発生土は体積で判定する。場外から土を受け入れるときの「再生資源利用計画」と名称を区別する。
+    display_content:
+      rule: 搬出する建設発生土が500m³以上なら、元請が事前に再生資源利用促進計画を作成する。
+      applicability:
+      - 場外へ出す土がどこに運ばれ、どう利用されるかを搬出前に確認するため。
+      - 建設発生土は体積で判定する。場外から土を受け入れるときの「再生資源利用計画」と名称を区別する。
+      numbers_exceptions: []
+      lesson:
+        heading: 搬出の計画には「促進」が付く
+        mistake: 古い基準の1,000m³を使うと、500m³から対象になる工事を見逃す。
+        takeaway: 外へ出す土は500m³から促進計画。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P7 19014
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 資源有効利用促進法の政令及び省令の改正について
+      locator: 指定副産物省令第7条、再生資源利用促進計画の作成対象・建設発生土の搬出量
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/totikensangyo/const/content/001515923.pdf
+  - id: keep
+    number: 43
+    type: rule
+    tier: 2
+    principle: 促進計画の保存年限
+    prerequisites:
+    - soil
+    question:
+      prompt: 令和8年1月に工事が完成した。建設発生土の搬出に伴い元請が作成した再生資源利用促進計画と実施状況の記録について、法定の保存期間として、正しい結論はどちらか。
+      choices:
+        A: 工事の完成日から1年間とする
+        B: 工事の完成日から5年間とする
+      correct: B
+    conclusion: 計画と実施状況の記録を工事の完成日から5年間保存する。
+    reason: 計画で示した搬出先と、実際に土を運んだ先を完成後も照合できるようにする。
+    conditions:
+    - 元請の保存期間の起点は工事の完成日。計画作成日や最初の搬出日から数え始めない。
+    display_content:
+      rule: 計画と実施状況の記録を工事の完成日から5年間保存する。
+      applicability:
+      - 計画で示した搬出先と、実際に土を運んだ先を完成後も照合できるようにする。
+      - 元請の保存期間の起点は工事の完成日。計画作成日や最初の搬出日から数え始めない。
+      numbers_exceptions: []
+      lesson:
+        heading: 何をいつから何年間残すか
+        mistake: 搬出が早く終わると、その日から保存期間を数えたくなる。
+        takeaway: 計画と実績をそろえ、工事完成から5年を数える。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P7 07021、P7 19014
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 資源有効利用促進法の政令及び省令の改正について
+      locator: 指定副産物省令第7条、計画及び実施状況の記録の保存期間
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/totikensangyo/const/content/001515923.pdf
+  - id: cool
+    number: 44
+    type: rule
+    tier: 2
+    principle: 冷媒機器の事前確認
+    question:
+      prompt: フロン排出抑制法の対象となるビル解体の元請業者が、業務用冷凍空調機器に当たる第一種特定製品の設置がないことを確認した。発注者への説明について、正しい結論はどちらか。
+      choices:
+        A: 設置がない結果も事前確認書で説明する
+        B: 設置がなければ事前確認書による説明を省く
+      correct: A
+    conclusion: 対象機器が確認されなかった場合も、元請がその結果を書面で発注者に説明する。
+    reason: 確認するのは設置の有無。「調べて見つからなかった」と「調べていない」を区別できるよう記録に残す。
+    conditions:
+    - 特定解体工事の着手前に行う。機器があった場合の冷媒の回収手続とは別の段階。
+    display_content:
+      rule: 対象機器が確認されなかった場合も、元請がその結果を書面で発注者に説明する。
+      applicability:
+      - 確認するのは設置の有無。「調べて見つからなかった」と「調べていない」を区別できるよう記録に残す。
+      - 特定解体工事の着手前に行う。機器があった場合の冷媒の回収手続とは別の段階。
+      numbers_exceptions: []
+      lesson:
+        heading: 機器がなくても確認した結果が残る
+        mistake: 回収する冷媒がなければ、事前確認の説明も省けると思いやすい。
+        takeaway: 回収の要否を決める前に、設置の有無を確認し説明する。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P7 20051
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 環境省 フロン排出抑制法 FAQ
+      locator: 特定解体工事元請業者の事前確認・事前確認書
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.env.go.jp/earth/furon/faq/
+  - id: hidden
+    number: 45
+    type: rule
+    tier: 1
+    principle: 隠れる部分の記録
+    question:
+      prompt: 公共建築工事で、スラブに埋め込む配管が打込み後は目視できなくなる。後日の照合のために整える施工記録について、正しい結論はどちらか。
+      choices:
+        A: 打込み後にスラブ表面を撮影して配管位置を記録する
+        B: 打込み前に配管と位置が分かる状態で撮影して記録する
+      correct: B
+    conclusion: 配管の実際の位置や取付け状態が見える間に、写真などの施工記録を整える。
+    reason: コンクリートで覆うと、表面からは配管と周囲の鉄筋との位置関係を追えない。
+    conditions:
+    - 後から目視検査が難しくなる部分が対象。指定された立会いや検査を独断で省くことはできない。
+    display_content:
+      rule: 配管の実際の位置や取付け状態が見える間に、写真などの施工記録を整える。
+      applicability:
+      - コンクリートで覆うと、表面からは配管と周囲の鉄筋との位置関係を追えない。
+      - 後から目視検査が難しくなる部分が対象。指定された立会いや検査を独断で省くことはできない。
+      numbers_exceptions: []
+      lesson:
+        heading: 最後に見える時点を押さえる
+        mistake: 完成写真には仕上がりが写っても、内部でどこを通っているかは写らない。
+        takeaway: 隠す工程の直前に、場所と施工状態を記録する。
+        diagram: construction-burial
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P7 21011
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.2.4（4）イ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: buried
+    number: 46
+    type: rule
+    tier: 3
+    principle: 埋蔵物の発見と権利
+    question:
+      prompt: 公共建築工事標準仕様書を適用する工事で、掘削中に埋蔵文化財を発見した。監督職員に直ちに報告した後、仕様書上の発見に係る権利について、正しい結論はどちらか。
+      choices:
+        A: 掘削を担当した受注者に帰属する
+        B: 工事を依頼した発注者に帰属する
+      correct: B
+    conclusion: 工事に関連して発見した埋蔵文化財などの発見に係る権利は発注者に帰属する。
+    reason: 掘削した人と、契約上その発見に係る権利を持つ人は分けて定められている。
+    conditions:
+    - 発見したら直ちに監督職員に報告し、以降は指示に従う。文化財そのものの所有権を判定する設問ではない。
+    display_content:
+      rule: 工事に関連して発見した埋蔵文化財などの発見に係る権利は発注者に帰属する。
+      applicability:
+      - 掘削した人と、契約上その発見に係る権利を持つ人は分けて定められている。
+      - 発見したら直ちに監督職員に報告し、以降は指示に従う。文化財そのものの所有権を判定する設問ではない。
+      numbers_exceptions: []
+      lesson:
+        heading: 発見者と契約上の権利者を区別する
+        mistake: 最初に見つけた人の取り分が決まる話と読み違えやすい。
+        takeaway: 報告先は監督職員、発見に係る権利は発注者。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P8 23012
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.1.12
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: water
+    number: 47
+    type: rule
+    tier: 1
+    principle: 放流先と排水基準
+    question:
+      prompt: 水質汚濁防止法の特定事業場で日平均排水量は50m³。河川へ放流する排水のpHは8.8である。上乗せや特例のない国の一律排水基準のpHに限れば、正しい結論はどちらか。
+      choices:
+        A: 許容範囲の上限を超える
+        B: 許容範囲の上限に収まる
+      correct: A
+    conclusion: 河川は海域以外なので上限は8.6。8.8は基準を超える。
+    reason: 流し先によって許容範囲が異なる。海域の上限9.0を使うと同じ測定値で結論が逆になる。
+    conditions:
+    - 生活環境項目のこの基準は日平均排水量50m³以上が対象。下限・上限の値自体は含む。
+    display_content:
+      rule: 河川は海域以外なので上限は8.6。8.8は基準を超える。
+      applicability:
+      - 流し先によって許容範囲が異なる。海域の上限9.0を使うと同じ測定値で結論が逆になる。
+      - 生活環境項目のこの基準は日平均排水量50m³以上が対象。下限・上限の値自体は含む。
+      numbers_exceptions: []
+      lesson:
+        heading: 測定値の前に放流先を読む
+        mistake: 排水の量から適用対象が分かっても、放流先を見ないと上限は決まらない。
+        takeaway: 川なら5.8〜8.6、海なら5.0〜9.0と端の数を対で覚える。
+        table:
+        - - 放流先
+          - pHの範囲
+        - - 河川など海域以外
+          - 5.8〜8.6
+        - - 海域
+          - 5.0〜9.0
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P8 07024、P8 28021
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 環境省 一般排水基準
+      locator: 生活環境項目・水素イオン濃度、備考
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.env.go.jp/water/impure/haisui.html
+  - id: accept
+    number: 48
+    type: rule
+    tier: 2
+    principle: 同種材料の受入れ
+    question:
+      prompt: 公共建築工事で、受入検査に合格した材料と同種の材料が再び搬入された。製造管理条件も同じと確認でき、特記はない。今回の監督職員の検査について、正しい結論はどちらか。
+      choices:
+        A: 抽出して検査することができる
+        B: 全数を検査する必要がある
+      correct: A
+    conclusion: 先に合格した材料と同じ種別なら、その後は抽出検査を選べる。
+    reason: 同じ条件で製造されたと確かめられるため、一部を選んで継続的に品質を点検できる。
+    conditions:
+    - 最初は種別ごとに検査を受ける。以後の抽出検査は、検査そのものを省く扱いとは異なる。
+    display_content:
+      rule: 先に合格した材料と同じ種別なら、その後は抽出検査を選べる。
+      applicability:
+      - 同じ条件で製造されたと確かめられるため、一部を選んで継続的に品質を点検できる。
+      - 最初は種別ごとに検査を受ける。以後の抽出検査は、検査そのものを省く扱いとは異なる。
+      numbers_exceptions: []
+      lesson:
+        heading: 先の合格は検査方法を変える根拠
+        mistake: 同じ物だから全て受け入れてよいと考えると、後続の不良を拾えない。
+        takeaway: 同種の合格実績を確かめ、次からは抽出も選べる。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P8 01031
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 1.4.4 材料の検査等
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+  - id: bar
+    number: 49
+    type: rule
+    tier: 1
+    principle: 鉄筋の受入れと加工
+    question:
+      prompt: 公共建築工事で、鉄筋の有害な曲がりや損傷がないことを確認した。設計図書の曲げ形状に通常の加工をする際、正しい結論はどちらか。
+      choices:
+        A: 曲げる部分を加熱して加工する
+        B: 曲げる部分を常温で加工する
+      correct: B
+    conclusion: 健全な鉄筋を、設計図書の寸法・形状に合わせて常温で加工する。
+    reason: 加熱を加えると温度や冷え方で鋼材の性質が変わり得る。標準の加工方法では熱を加えずに曲げる。
+    conditions:
+    - 運搬中にできた有害な曲がりや損傷のある鉄筋は使用しない。設計上の曲げとは区別する。
+    display_content:
+      rule: 健全な鉄筋を、設計図書の寸法・形状に合わせて常温で加工する。
+      applicability:
+      - 加熱を加えると温度や冷え方で鋼材の性質が変わり得る。標準の加工方法では熱を加えずに曲げる。
+      - 運搬中にできた有害な曲がりや損傷のある鉄筋は使用しない。設計上の曲げとは区別する。
+      numbers_exceptions: []
+      lesson:
+        heading: 傷んだ曲がりと設計でつくる曲げ
+        mistake: 曲げやすさを優先してあぶると、鋼材に余計な熱履歴が加わる。
+        takeaway: 傷みを除外した後、図面の形を常温でつくる。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P8 01033
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 国土交通省 公共建築工事標準仕様書（建築工事編）令和7年版
+      locator: 第5章 鉄筋工事・加工及び組立
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/gobuild/content/001888816.pdf
+- id: structure
+  title: 躯体材料と防水材
+  principles:
+  - id: pile
+    number: 50
+    type: rule
+    tier: 2
+    principle: 既製杭の仮置き
+    question:
+      prompt: 既製コンクリート杭の仮置き場所が狭く、やむを得ず同径の杭を重ねる。水平な地盤で枕木の位置をそろえ、有害な応力と転がりを防いだ。積重ねの上限について、正しい結論はどちらか。
+      choices:
+        A: 2段までとする
+        B: 3段までとする
+      correct: A
+    conclusion: 杭は1段が原則。例外として条件を整えて重ねる場合も2段までとする。
+    reason: 丸い杭がずれると転がり、枕木が上下でずれると下の杭に曲げが加わる。
+    conditions:
+    - 同径の杭で支点をそろえ、くさびなどで移動を止める。段数だけで安全は決まらない。
+    display_content:
+      rule: 杭は1段が原則。例外として条件を整えて重ねる場合も2段までとする。
+      applicability:
+      - 丸い杭がずれると転がり、枕木が上下でずれると下の杭に曲げが加わる。
+      - 同径の杭で支点をそろえ、くさびなどで移動を止める。段数だけで安全は決まらない。
+      numbers_exceptions: []
+      lesson:
+        heading: 丸い杭には転がり止めも必要
+        mistake: 置場を節約するために段を増やすと、最下段の杭への荷重が増す。
+        takeaway: 通常は横一列。やむを得ないときも同径・支点・くさびを確かめて2段まで。
+        diagram: construction-pile
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P8 03031
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: sl
+    number: 51
+    type: principle
+    tier: 3
+    principle: 負の摩擦力を抑える杭
+    question:
+      prompt: 負の摩擦力を抑える特殊アスファルトを表面に塗ったSL杭を夏に長く仮置きする。塗膜の機能を保つ観点で、正しい結論はどちらか。
+      choices:
+        A: 搬入時のまま日なたで長期間保管する
+        B: 日射や高温の影響を抑えて塗膜を保護する
+      correct: B
+    conclusion: 長期保管では熱による塗膜の軟化や損傷を防ぐ。
+    reason: 周囲の地盤が沈むと杭を下向きに引く。表面のアスファルト層がずれを吸収するので、層が流れて薄くなると狙った働きを損なう。
+    conditions:
+    - 特殊な塗膜がある杭を対象に、運搬や支持点での傷にも注意する。
+    display_content:
+      lesson:
+        heading: 杭の表面が下向きの力を減らす
+        mistake: コンクリート本体が丈夫でも、表面の塗膜は温度の影響を受ける。
+        takeaway: SL杭では杭本体と一緒にすべり層を守る。
+        diagram: construction-sl
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P8 27033
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: shade
+    number: 52
+    type: principle
+    tier: 1
+    principle: せき板の日射対策
+    question:
+      prompt: 打放しコンクリートに使う未塗装の木製せき板を保管する。コンクリートの表面硬化不良を抑えるため、正しい結論はどちらか。
+      choices:
+        A: 日光に当てて板の表面を乾かす
+        B: 覆いで板への直射日光を避ける
+      correct: B
+    conclusion: 木製のせき板は直射日光を避けて保管する。
+    reason: 日射で木材表面が変化し、セメントの硬化を遅らせる成分が溶け出すことがある。影響を受けやすいのは板に触れる面。
+    conditions:
+    - せき板は型枠のうちコンクリートに直接触れる板。木の種類や表面処理によって影響は変わる。
+    display_content:
+      lesson:
+        heading: 型枠を外したときに表面だけが弱い理由
+        mistake: よく乾燥させようと天日干しすると、接触面の硬化を妨げることがある。
+        takeaway: 水分を避けることと、直射日光にさらすことを分ける。
+        diagram: construction-form
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P8 26091、P22 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: paste
+    number: 53
+    type: rule
+    tier: 2
+    principle: せき板の硬化試験
+    prerequisites:
+    - shade
+    question:
+      prompt: 保管していた木製せき板がコンクリート表面の硬化を妨げないか、現場で小試験をする。セメントペーストを塗って2〜3日後にはがしたとき、主に調べる面について、正しい結論はどちらか。
+      choices:
+        A: せき板と接していた面を調べる
+        B: 空気に触れていた面を調べる
+      correct: A
+    conclusion: 板に塗ったペーストをはがし、せき板と接していた側の硬化状態を調べる。
+    reason: 木から溶け出す成分の影響は板との境目に現れる。露出面だけが固まっても境目の確認にはならない。
+    conditions:
+    - 2〜3日後の状態を見る現場での見分け方。構造体の強度を判定する試験とは目的が違う。
+    display_content:
+      rule: 板に塗ったペーストをはがし、せき板と接していた側の硬化状態を調べる。
+      applicability:
+      - 木から溶け出す成分の影響は板との境目に現れる。露出面だけが固まっても境目の確認にはならない。
+      - 2〜3日後の状態を見る現場での見分け方。構造体の強度を判定する試験とは目的が違う。
+      numbers_exceptions: []
+      lesson:
+        heading: 小さく試して接触面を確かめる
+        mistake: 塗った直後から見える面は、型枠を外して現れる面と反対側にある。
+        takeaway: 塗って待ち、はがして、木に触れていた側を見る。
+        diagram: construction-form
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P8 05092
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: reuse
+    number: 54
+    type: rule
+    tier: 2
+    principle: 表面処理合板の転用
+    prerequisites:
+    - shade
+    question:
+      prompt: 打放し仕上げに使う表面処理合板を点検した。塗膜の損傷がほとんどなく、清掃後も所要の形状・仕上がりを保てる。転用について、正しい結論はどちらか。
+      choices:
+        A: 状態を確認したこの合板は転用できる
+        B: 一度使用したこの合板は転用できない
+      correct: A
+    conclusion: 表面の損傷がほとんどなく、要求品質を満たせる処理合板なら転用できる。
+    reason: 合板の塗膜は木とセメントの接触を抑え、型枠を外しやすくする。傷や剝がれがあると仕上げにも写りやすい。
+    conditions:
+    - 打放しは型枠を外した面がそのまま見える。汚れ、反り、傷などを転用のたびに確認する。
+    display_content:
+      rule: 表面の損傷がほとんどなく、要求品質を満たせる処理合板なら転用できる。
+      applicability:
+      - 合板の塗膜は木とセメントの接触を抑え、型枠を外しやすくする。傷や剝がれがあると仕上げにも写りやすい。
+      - 打放しは型枠を外した面がそのまま見える。汚れ、反り、傷などを転用のたびに確認する。
+      numbers_exceptions: []
+      lesson:
+        heading: 使用回数より次に写る面を見る
+        mistake: 新品か使用済みかで決めると、塗膜の実際の状態を見落とす。
+        takeaway: 次の打放し面をつくれるかを接触面の状態で判断する。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P9 21091
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: wire
+    number: 55
+    type: rule
+    tier: 2
+    principle: ソリッドワイヤの乾燥
+    question:
+      prompt: ガスシールドアーク溶接のソリッドワイヤを開封後、乾いた屋内で適切に保管した。さびや汚れがなく、製品に特別な指示もない。使用前の乾燥処理について、正しい結論はどちらか。
+      choices:
+        A: 乾燥機に入れず使用できる
+        B: 乾燥機に入れてから使用する必要がある
+      correct: A
+    conclusion: 正常に保管した健全なソリッドワイヤは、通常、再乾燥せずに使える。
+    reason: 中まで金属でできたワイヤで、被覆アーク溶接棒のように吸湿しやすい被覆剤がない。
+    conditions:
+    - 表面のほこりに水分が付くとさびの原因になる。さびたワイヤは使用しない。
+    display_content:
+      rule: 正常に保管した健全なソリッドワイヤは、通常、再乾燥せずに使える。
+      applicability:
+      - 中まで金属でできたワイヤで、被覆アーク溶接棒のように吸湿しやすい被覆剤がない。
+      - 表面のほこりに水分が付くとさびの原因になる。さびたワイヤは使用しない。
+      numbers_exceptions: []
+      lesson:
+        heading: 乾燥させる対象がどこにあるか
+        mistake: 被覆棒の乾燥方法を全ての溶接材料に広げやすい。
+        takeaway: ソリッドワイヤは乾燥機に入れる前提を置かず、表面の状態を確かめる。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P9 25034、P23 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: roof
+    number: 56
+    type: rule
+    tier: 1
+    principle: ルーフィングの向き
+    question:
+      prompt: 巻いたアスファルトルーフィングを乾燥した屋内で保管する。巻きのつぶれを避ける保管姿勢について、正しい結論はどちらか。
+      choices:
+        A: 巻き芯を水平にして寝かせる
+        B: 巻き芯を鉛直にして立てる
+      correct: B
+    conclusion: アスファルトルーフィングは巻き芯を鉛直にして立てる。
+    reason: 横に寝かせると自重が細い接触部に集まり、巻きがつぶれやすい。変形したまま広げると端部が浮きやすくなる。
+    conditions:
+    - 雨露や湿気を避け、乾燥した屋内で転倒も防ぐ。
+    display_content:
+      rule: アスファルトルーフィングは巻き芯を鉛直にして立てる。
+      applicability:
+      - 横に寝かせると自重が細い接触部に集まり、巻きがつぶれやすい。変形したまま広げると端部が浮きやすくなる。
+      - 雨露や湿気を避け、乾燥した屋内で転倒も防ぐ。
+      numbers_exceptions: []
+      lesson:
+        heading: 巻き芯の向きで接触部が変わる
+        mistake: 巻いた材料なら転がらないよう横に積むと思いやすいが、防水材は重ね部の平らさが大切。
+        takeaway: 防水材は立てて、張るときに重なる縁を守る。
+        diagram: construction-rolls
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P9 30033、P9 20014、P23 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: lap
+    number: 57
+    type: rule
+    tier: 3
+    principle: 砂付きの重ね代
+    prerequisites:
+    - roof
+    question:
+      prompt: 砂付きストレッチルーフィングを乾燥した屋内に一段で立てる。砂が付かない重ね代を保護するため、その向きについて、正しい結論はどちらか。
+      choices:
+        A: 重ね代のある側を上にする
+        B: 重ね代のある側を下にする
+      correct: A
+    conclusion: 砂付きのルーフィングはラップ部を上に向け、二段に積まない。
+    reason: ラップ部は隣のシートを重ねて密着させる縁。床や上段の重みで傷むと接合が不十分になる。
+    conditions:
+    - ここでは防水材を巻いた状態での保管を考える。施工後の水の流れを決める重ね方向とは違う。
+    display_content:
+      rule: 砂付きのルーフィングはラップ部を上に向け、二段に積まない。
+      applicability:
+      - ラップ部は隣のシートを重ねて密着させる縁。床や上段の重みで傷むと接合が不十分になる。
+      - ここでは防水材を巻いた状態での保管を考える。施工後の水の流れを決める重ね方向とは違う。
+      numbers_exceptions: []
+      lesson:
+        heading: 重ね代を荷重から離す
+        mistake: 上下どちらでも縦置きはできるが、下に置いた縁には自重がかかる。
+        takeaway: 縦置きにしたら重ね代を上に向け、その上にも載せない。
+        diagram: construction-lap
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P9 27034、P23 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: block
+    number: 58
+    type: rule
+    tier: 2
+    principle: ブロックの一日の積上げ
+    question:
+      prompt: 補強コンクリートブロック工事で午前に0.9m、午後に0.9mを積む計画である。標準的な一日の積上げ限度について、正しい結論はどちらか。
+      choices:
+        A: 同じ日の午前と午後に分ければ限度内になる
+        B: 同じ日の午前と午後に分けても限度を超える
+      correct: B
+    conclusion: 一日の積上げは標準で1.6mまで。午前と午後を合算した1.8mは超過する。
+    reason: 目地モルタルがまだ固まりきらないうちに上の重さが増すと、下の目地がつぶれたり壁がずれたりしやすい。
+    conditions:
+    - 施工中の一日分を扱う。資材置場に積む高さや完成した壁の高さとは区別する。
+    display_content:
+      rule: 一日の積上げは標準で1.6mまで。午前と午後を合算した1.8mは超過する。
+      applicability:
+      - 目地モルタルがまだ固まりきらないうちに上の重さが増すと、下の目地がつぶれたり壁がずれたりしやすい。
+      - 施工中の一日分を扱う。資材置場に積む高さや完成した壁の高さとは区別する。
+      numbers_exceptions: []
+      lesson:
+        heading: 下の目地が新しいうちは高さを抑える
+        mistake: 休憩を挟めば一日の上限もリセットされると考えやすい。
+        takeaway: その日に積んだ高さを足し、1.6mに収める。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P9 24211
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: finishes
+  title: 仕上げ材の保管
+  principles:
+  - id: glass
+    number: 59
+    type: rule
+    tier: 1
+    principle: 板ガラスの荷姿
+    question:
+      prompt: 板ガラスが破損のない専用パレットで搬入された。すぐには使わず乾燥した屋内に置く。保管するときの荷姿について、正しい結論はどちらか。
+      choices:
+        A: 荷ほどきして板を一枚ずつ床に平置きする
+        B: 荷ほどきせず専用パレットのまま保管する
+      correct: B
+    conclusion: 木箱やパレットで運んだ板ガラスは、荷姿を保ったまま屋内で保管する。
+    reason: 運搬用の支持材はガラスの縁や面を守っている。早く荷ほどきすると、移し替えるたびに角をぶつける機会が増える。
+    conditions:
+    - 破損のない適切な荷姿を前提に、転倒や移動も防ぐ。裸のガラスは立てて緊結する。
+    display_content:
+      rule: 木箱やパレットで運んだ板ガラスは、荷姿を保ったまま屋内で保管する。
+      applicability:
+      - 運搬用の支持材はガラスの縁や面を守っている。早く荷ほどきすると、移し替えるたびに角をぶつける機会が増える。
+      - 破損のない適切な荷姿を前提に、転倒や移動も防ぐ。裸のガラスは立てて緊結する。
+      numbers_exceptions: []
+      lesson:
+        heading: ガラスを支えてきた枠を生かす
+        mistake: 広い面を床に置けば安心と思いやすいが、小さな異物にも力が集中する。
+        takeaway: 乾いた屋内に置き、使う段階まで保護した荷姿を保つ。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P9 18024、P24 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: outside
+    number: 60
+    type: rule
+    tier: 2
+    principle: 屋外のガラス養生
+    prerequisites:
+    - glass
+    question:
+      prompt: 車輪付きの専用架台で搬入した板ガラスを、やむを得ず短期間屋外に仮置きする。架台の固定・転倒防止に加えて必要な雨露対策について、正しい結論はどちらか。
+      choices:
+        A: 架台に載せた状態で防水シートを掛ける
+        B: 架台に載っているので雨よけは省く
+      correct: A
+    conclusion: 屋外に置くときは架台ごと防水シートで覆い、雨露を避ける。
+    reason: 架台が守るのは主に姿勢。板のすき間に入った水は乾きにくく、ガラス表面の汚れや変質につながる。
+    conditions:
+    - 保管は乾いた屋内が原則。やむを得ず屋外に置く間の養生を扱う。
+    display_content:
+      rule: 屋外に置くときは架台ごと防水シートで覆い、雨露を避ける。
+      applicability:
+      - 架台が守るのは主に姿勢。板のすき間に入った水は乾きにくく、ガラス表面の汚れや変質につながる。
+      - 保管は乾いた屋内が原則。やむを得ず屋外に置く間の養生を扱う。
+      numbers_exceptions: []
+      lesson:
+        heading: 架台と覆いは守るものが違う
+        mistake: 床から離しても、上や横からの雨は防げない。
+        takeaway: 架台で転倒を防ぎ、覆いで雨露を防ぐ。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P10 27031、P24 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: door
+    number: 61
+    type: rule
+    tier: 2
+    principle: 障子とフラッシュ戸
+    question:
+      prompt: 障子と木製フラッシュ戸を同じ屋内に保管する。障子は種類別に立てかけるとして、平らな面材を張ったフラッシュ戸の標準的な置き方について、正しい結論はどちらか。
+      choices:
+        A: 障子と同じく立てかけて保管する
+        B: 平らに支持して平積みで保管する
+      correct: B
+    conclusion: 木製フラッシュ戸は平積みとする。
+    reason: 広い平らな面を持つ戸は、平らに支えると局部に荷重が集中しにくい。障子は細い桟があるので重ねた荷重に注意が要る。
+    conditions:
+    - 障子やふすまは種類ごとに立てかける。建具の構成に応じて置き方を分ける。
+    display_content:
+      rule: 木製フラッシュ戸は平積みとする。
+      applicability:
+      - 広い平らな面を持つ戸は、平らに支えると局部に荷重が集中しにくい。障子は細い桟があるので重ねた荷重に注意が要る。
+      - 障子やふすまは種類ごとに立てかける。建具の構成に応じて置き方を分ける。
+      numbers_exceptions: []
+      lesson:
+        heading: 細い桟と広い面で支え方を変える
+        mistake: 木製建具という分類だけでは、どこが傷つきやすいかを見落とす。
+        takeaway: 障子・ふすまは立て、木製フラッシュ戸は平らに積む。
+        table:
+        - - 木製建具
+          - 保管姿勢
+        - - 障子・ふすま
+          - 立てかけ
+        - - フラッシュ戸
+          - 平積み
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P10 22034、P25 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: paper
+    number: 62
+    type: principle
+    tier: 1
+    principle: 壁紙の巻きぐせ
+    question:
+      prompt: 巻いた壁紙を乾燥した室内で保管する。日射やほこりを避けた上で、巻きに偏ったくせを付けにくい向きについて、正しい結論はどちらか。
+      choices:
+        A: 巻いた側面を床に当てて寝かせる
+        B: 巻き芯を床に対して垂直に立てる
+      correct: B
+    conclusion: 壁紙は巻いたまま立てて保管する。
+    reason: 寝かせて置くと、床に当たる側の一部に自重がかかり続ける。巻きが偏って変形すると広げても折れぐせが残りやすい。
+    conditions:
+    - 乾いた室内で直射日光や雨水を避け、汚れと転倒も防ぐ。
+    display_content:
+      lesson:
+        heading: 床に当たり続ける部分を想像する
+        mistake: 丸い材料を横にしたとき、床に接するのは見かけより狭い範囲。
+        takeaway: 壁紙は立てて、側面の一点に重さを集めない。
+        diagram: construction-rolls
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P10 21032、P25 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: roll
+    number: 63
+    type: rule
+    tier: 1
+    principle: ロールカーペットの向き
+    question:
+      prompt: 乾いた屋内でロールカーペットを複数本まとめて保管する。標準的な置き方について、正しい結論はどちらか。
+      choices:
+        A: 横に寝かせて2〜3段の俵積みとする
+        B: 巻き芯を上に向けて一列に立てる
+      correct: A
+    conclusion: ロールカーペットは横に寝かせ、俵積みで2〜3段までとする。
+    reason: 長く重い巻物を立てると端に重さが集中し、転倒もしやすい。横に寝かせ、下段を安定させて上の巻物を支える。
+    conditions:
+    - 屋内の平坦な場所で直射日光・湿気を避ける。壁紙やルーフィングとは保管姿勢が違う。
+    display_content:
+      rule: ロールカーペットは横に寝かせ、俵積みで2〜3段までとする。
+      applicability:
+      - 長く重い巻物を立てると端に重さが集中し、転倒もしやすい。横に寝かせ、下段を安定させて上の巻物を支える。
+      - 屋内の平坦な場所で直射日光・湿気を避ける。壁紙やルーフィングとは保管姿勢が違う。
+      numbers_exceptions: []
+      lesson:
+        heading: 巻物の中で横に寝かせるもの
+        mistake: 壁紙と同じ巻き形状を見て、立てる決まりをそのまま移しやすい。
+        takeaway: ロールカーペットは横向き。俵のように下段の谷へ載せる。
+        diagram: construction-rolls
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P10 07032、P25 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: tile
+    number: 64
+    type: rule
+    tier: 2
+    principle: タイルカーペットの段数
+    question:
+      prompt: 屋内の平坦な場所でタイルカーペットを荷崩れしないよう5段に重ねる。製品固有の制限はない。一般的な保管の目安について、正しい結論はどちらか。
+      choices:
+        A: 5段は目安の範囲内にある
+        B: 5段は目安の上限を超える
+      correct: A
+    conclusion: タイルカーペットの保管は5〜6段までが目安なので、5段は範囲内。
+    reason: 平たい梱包を面で支えるため、丸いロールを重ねる場合とは荷重の伝わり方や安定性が変わる。
+    conditions:
+    - ロールカーペットなら横向きで2〜3段まで。製品の指示と荷崩れ防止も確かめる。
+    display_content:
+      rule: タイルカーペットの保管は5〜6段までが目安なので、5段は範囲内。
+      applicability:
+      - 平たい梱包を面で支えるため、丸いロールを重ねる場合とは荷重の伝わり方や安定性が変わる。
+      - ロールカーペットなら横向きで2〜3段まで。製品の指示と荷崩れ防止も確かめる。
+      numbers_exceptions: []
+      lesson:
+        heading: カーペットは荷姿から段数を選ぶ
+        mistake: ロールの段数をタイルにも使うと、5段が積み過ぎに見える。
+        takeaway: 横に寝かせるロールは2〜3段、平たいタイルは5〜6段。
+        table:
+        - - 形状
+          - 積重ねの目安
+        - - ロール
+          - 2〜3段まで
+        - - タイル
+          - 5〜6段まで
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P10 28032、P25 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: foam
+    number: 65
+    type: principle
+    tier: 1
+    principle: 板状断熱材の反り
+    question:
+      prompt: 板状の発泡プラスチック保温材を数日保管する。表面の劣化と反りを抑えるため、乾いた屋内で日射を避けた上で、正しい結論はどちらか。
+      choices:
+        A: 端の一辺を支えて壁に斜めに立てる
+        B: 平らな敷台で支えて水平に積み重ねる
+      correct: B
+    conclusion: 板状の保温材は平らな敷台に載せ、水平に積み重ねる。
+    reason: 軽い板でも、一部しか支えないと自重でたわんだ形が残ることがある。平らに支えると反りぐせが付きにくい。
+    conditions:
+    - 原則は水や湿気、直射日光を避けられる屋内。長く日射を受けると表面も劣化しやすい。
+    display_content:
+      lesson:
+        heading: 軽い板でも反った姿勢が残る
+        mistake: 軽いから立てかけても形は変わらないと思いやすい。
+        takeaway: 乾いた屋内で平らな支持面を用意する。
+        diagram: construction-foam
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P10 19035、P26 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: cover
+    number: 66
+    type: principle
+    tier: 2
+    principle: 屋外での断熱材の養生
+    prerequisites:
+    - foam
+    question:
+      prompt: 板状の発泡プラスチック断熱材を、やむを得ず日射のある屋外で覆って仮置きする。雨が掛からないようにした上で、温度上昇を抑える覆い方について、正しい結論はどちらか。
+      choices:
+        A: 淡色の覆いの下に通気できるすき間を設ける
+        B: 淡色の覆いを材料に密着させすき間をなくす
+      correct: A
+    conclusion: 淡い色の覆いを使い、断熱材とのすき間に風を通す。
+    reason: 黒い覆いは日射を吸収しやすい。密着させるとこもった熱を逃がしにくく、覆いの下が高温になりやすい。
+    conditions:
+    - 屋内保管が原則。屋外に置かざるを得ない場合は日射と雨を避け、通気も確保する。
+    display_content:
+      lesson:
+        heading: 覆いの下に熱をこもらせない
+        mistake: 遮光性だけを考えると、黒いシートで密閉したくなる。
+        takeaway: 淡色で日射の吸収を減らし、通気で熱を逃がす。
+        diagram: construction-cover
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P10 05211
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: rag
+    number: 67
+    type: principle
+    tier: 1
+    principle: 塗料が付いた布
+    question:
+      prompt: 自然発火のおそれのある乾性油を含む塗料が布に染み込んだ。作業終了時の扱いについて、正しい結論はどちらか。
+      choices:
+        A: 火気のない塗料置場で布をまとめて保管する
+        B: 塗料置場に残さず分別して速やかに処理する
+      correct: B
+    conclusion: 使用済みの布は塗料置場にためず、分別して速やかに適切に処理する。
+    reason: 布に広がった油が空気中の酸素と反応して熱が生じる。丸めて積むと内側から熱が逃げにくく、火種がなくても発火し得る。
+    conditions:
+    - 自然発火性のある塗料を扱う。具体的な処理方法は製品の安全データシートと現場の手順に従う。
+    display_content:
+      lesson:
+        heading: 火を使っていないのに熱が出る
+        mistake: 火気厳禁の場所なら安心と思いやすいが、布の内側で発熱する。
+        takeaway: 油の酸化で生じた熱をためない。使用済みの布を積み残さない。
+        diagram: construction-heat
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P10 18025、P26 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: panels
+  title: パネルと管の仮置き
+  principles:
+  - id: alc
+    number: 68
+    type: rule
+    tier: 2
+    principle: ALCパネルの総高さ
+    question:
+      prompt: 外壁用のALC薄形パネルを、水平な台木で支えて雨を避けて保管する。1段の高さは1m以内とした。標準的な積重ねの総高さの上限について、正しい結論はどちらか。
+      choices:
+        A: 総高さは2mまでとする
+        B: 総高さは3mまでとする
+      correct: A
+    conclusion: ALCパネルは1段1m以内、2段までで、総高さは原則2m以内とする。
+    reason: 気泡を含む軽量なコンクリートでも、積めば下の板に重さが集まる。高い山ほど荷崩れもしやすい。
+    conditions:
+    - 同じ長さのパネルをそろえ、平らで乾いた場所に台木を水平に置く。
+    display_content:
+      rule: ALCパネルは1段1m以内、2段までで、総高さは原則2m以内とする。
+      applicability:
+      - 気泡を含む軽量なコンクリートでも、積めば下の板に重さが集まる。高い山ほど荷崩れもしやすい。
+      - 同じ長さのパネルをそろえ、平らで乾いた場所に台木を水平に置く。
+      numbers_exceptions: []
+      lesson:
+        heading: 一つの束と山全体の高さを分ける
+        mistake: 1段の上限を、積んだ全体の上限と混同しやすい。
+        takeaway: ALCは1段1m、全体2mを別々に確認する。
+        diagram: construction-heights
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P11 27032、P26 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: sleepers
+    number: 69
+    type: principle
+    tier: 1
+    principle: プレキャスト板の台木
+    question:
+      prompt: プレキャストコンクリートの床板を平置きで仮置きする。特別な支持の指定はない。地盤や台木にわずかな高さの差が出ることを考えた標準の台木本数について、正しい結論はどちらか。
+      choices:
+        A: 1枚の下に2本置く
+        B: 1枚の下に3本置く
+      correct: A
+    conclusion: プレキャスト床板の台木は原則2本とし、荷重が偏らない位置に置く。
+    reason: 硬い板を3本で受けると、中央の1本が少し高いだけでそこに荷重が集中し、曲げひび割れを招くことがある。
+    conditions:
+    - 積み重ねる場合は各段の台木を上下同じ鉛直線上にそろえる。
+    display_content:
+      lesson:
+        heading: 支点を増やすと逆に偏ることがある
+        mistake: 3本なら1本あたりの負担が小さくなるという考えは、全て均等に当たるときに限られる。
+        takeaway: 硬い床板は2本で受け、上の荷重を真下の台木へ流す。
+        diagram: construction-sleepers
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P11 20201、P27 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: column
+    number: 70
+    type: rule
+    tier: 2
+    principle: プレキャスト柱の段数
+    question:
+      prompt: プレキャストコンクリートの柱部材を水平に寝かせ、安定した地盤で積み重ねる。個別の指定がない場合の一般的な段数の目安について、正しい結論はどちらか。
+      choices:
+        A: 6段までを目安にする
+        B: 2段までを目安にする
+      correct: B
+    conclusion: 柱部材を平置きにするときの積重ねは2段までが一般的な目安。
+    reason: 柱は平たい床板より幅に対して厚みがあり、同じ段数でも山が高くなって横方向に不安定になりやすい。
+    conditions:
+    - 安定性、地盤の支持力、個別の部材形状で、さらに低くする必要もある。
+    display_content:
+      rule: 柱部材を平置きにするときの積重ねは2段までが一般的な目安。
+      applicability:
+      - 柱は平たい床板より幅に対して厚みがあり、同じ段数でも山が高くなって横方向に不安定になりやすい。
+      - 安定性、地盤の支持力、個別の部材形状で、さらに低くする必要もある。
+      numbers_exceptions: []
+      lesson:
+        heading: 同じプレキャストでも柱は山が高くなる
+        mistake: 床板の6枚程度という目安をそのまま柱に使うと、積上げ高さを見誤る。
+        takeaway: 柱は低く2段を目安にし、横倒れを防ぐ。
+        diagram: construction-pieces
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P11 28124、P27 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: flat
+    number: 71
+    type: rule
+    tier: 2
+    principle: 平板の積重ね枚数
+    prerequisites:
+    - sleepers
+    question:
+      prompt: 同じ形のプレキャストコンクリート平板を台木の位置をそろえて積む。特別な指定がなく、地盤も安定している。一般的な積重ねの上限の目安について、正しい結論はどちらか。
+      choices:
+        A: 10枚程度を目安にする
+        B: 6枚程度を目安にする
+      correct: B
+    conclusion: 平板は通常6枚程度までが積重ねの目安。
+    reason: 台木をそろえても、板の枚数が増えれば最下段や地盤が受ける荷重は増える。
+    conditions:
+    - 板の厚さや地盤の支持力で可能な枚数は変わる。柱部材は通常2段までで考える。
+    display_content:
+      rule: 平板は通常6枚程度までが積重ねの目安。
+      applicability:
+      - 台木をそろえても、板の枚数が増えれば最下段や地盤が受ける荷重は増える。
+      - 板の厚さや地盤の支持力で可能な枚数は変わる。柱部材は通常2段までで考える。
+      numbers_exceptions: []
+      lesson:
+        heading: 支点をそろえても重さは足し合わされる
+        mistake: 平たいので安定して見えても、板の自重がなくなるわけではない。
+        takeaway: プレキャスト平板は6枚程度を出発点に、板厚と地盤を確認する。
+        diagram: construction-pieces
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P11 07124、P27 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: balcony
+    number: 72
+    type: principle
+    tier: 3
+    principle: 張出し床板の支持位置
+    prerequisites:
+    - sleepers
+    question:
+      prompt: バルコニーが一体になったプレキャスト床板を平置きで仮置きする。設置後に壁で支える位置が分かっている。曲げによるひび割れを抑える台木の位置について、正しい結論はどちらか。
+      choices:
+        A: 設置後の壁の支持位置に近づける
+        B: 設置後の壁の支持位置から大きく離す
+      correct: A
+    conclusion: 台木は組立て後に壁で支えられる位置の近くに置く。
+    reason: 支点を室内側へずらすと、外側に張り出す長さが増える。自重が長い腕で支点を曲げ、想定外のひび割れが生じやすくなる。
+    conditions:
+    - バルコニーなどの張出しがある部材を想定する。積み重ねる台木は上下にもそろえる。
+    display_content:
+      lesson:
+        heading: 張出しの長さを変えない
+        mistake: 板全体を均等に見て台木を置くと、張出し部分の長さを変えてしまう。
+        takeaway: 壁の支持線を仮置き時の支点にも写す。
+        diagram: construction-balcony
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P11 01122、P27 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: ecp
+    number: 73
+    type: rule
+    tier: 1
+    principle: 押出成形セメント板の高さ
+    question:
+      prompt: 外壁用の押出成形セメント板を平坦で乾燥した屋内に置き、2本の台木で水平に支える。標準的な積置き高さの上限について、正しい結論はどちらか。
+      choices:
+        A: 高さ1.5mまでとする
+        B: 高さ1.0mまでとする
+      correct: B
+    conclusion: 押出成形セメント板の積置き高さは1m以下とする。
+    reason: 下の板にかかる荷重を抑え、反りやねじれを防ぐ。1mはこの板に適用する管理値。
+    conditions:
+    - 水濡れを避けて平らな場所に置く。ALCパネルの総高さとは区別する。
+    display_content:
+      rule: 押出成形セメント板の積置き高さは1m以下とする。
+      applicability:
+      - 下の板にかかる荷重を抑え、反りやねじれを防ぐ。1mはこの板に適用する管理値。
+      - 水濡れを避けて平らな場所に置く。ALCパネルの総高さとは区別する。
+      numbers_exceptions: []
+      lesson:
+        heading: 板の名前と積める高さを組にする
+        mistake: 似た外壁パネルの総高さや配管の積上げ高さを移しやすい。
+        takeaway: 押出成形セメント板は台木2本、高さ1mまで。
+        diagram: construction-heights
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P12 29023、P12 22031、P12 02033、P27 解説
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: pipe
+    number: 74
+    type: rule
+    tier: 2
+    principle: 硬質塩ビ管の屋外保管
+    question:
+      prompt: 呼び径150mmの硬質ポリ塩化ビニル管を屋外で通気性のあるシートで遮光し、平坦な場所の角材上に井げた積みする。積み上げる高さの上限について、正しい結論はどちらか。
+      choices:
+        A: 1.5mまでとする
+        B: 2.0mまでとする
+      correct: A
+    conclusion: 呼び径150mm以下の硬質塩ビ管は、この屋外保管では高さ1.5m以下とする。
+    reason: 日射で温まった管に重さがかかり続けると変形しやすい。通気のある覆いで熱を逃がし、段を交互に直交させて積む。
+    conditions:
+    - 呼び径150mmを含む。平らな支持面と遮光も整えた場合の高さを扱う。
+    display_content:
+      rule: 呼び径150mm以下の硬質塩ビ管は、この屋外保管では高さ1.5m以下とする。
+      applicability:
+      - 日射で温まった管に重さがかかり続けると変形しやすい。通気のある覆いで熱を逃がし、段を交互に直交させて積む。
+      - 呼び径150mmを含む。平らな支持面と遮光も整えた場合の高さを扱う。
+      numbers_exceptions: []
+      lesson:
+        heading: 管の太さと積む高さは単位が違う
+        mistake: 直径の150mmと積上げの1.5mを同じ長さだと取り違えやすい。
+        takeaway: 呼び径はmm、保管高さはm。150mm以下で高さ1.5mまで。
+        diagram: construction-pipes
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 施工／現場管理（章別版）
+      locator: PDF P12 29021、P28 解説
+      supports:
+      - statement
+      - explanation
+      - conditions

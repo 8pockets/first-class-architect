@@ -22,7 +22,7 @@ npm run dev:mock
 
 `test:pwa` は一時的なHTTPSモックを自動起動し、WebKitとChromiumで起動、再試行、通信断・復帰、回答の同期と画面復元を確認する。PRと本番配信前の検証でも実行する。
 
-`test:subjects` は構造計画と施工計画が入った現行ビルドを使う。科目別の模擬ブックで、途中セットを残した復習、科目切り替え後の再開、工程表の操作例、一方のブックだけが書き込めない場合の再送を検証する。
+`test:subjects` は構造計画・施工計画・現場管理が入った現行ビルドを使う。科目別の模擬ブックで、途中セットを残した復習、科目や章を切り替えた後の再開、工程表と技術者配置の操作例、一方のブックだけが書き込めない場合の再送を検証する。
 
 `dev:mock` は `http://127.0.0.1:8765/` にサイトを配信し、Google認証とSheetsを合成データで再現する。Playwrightのモックログイン用の応答は8767で配信する。各試験の前にモックを再起動すると、合成記録が初期化される。
 
@@ -103,7 +103,7 @@ Workersには `catalog` の生成物だけを渡す。GitHub Pagesも最新の�
 
 構造は従来の **Architect Study Learning (production)**。施工は **Architect Study Learning - 施工** を制限付きで作り、同じ本番サービスアカウントに編集権限を付ける。各ブックの `学習記録` は [固定の15列](../worker/src/sheet-schema.ts) で開始する。自動集計5タブは最初の同期時に専用IDで作成する。施工のブックIDは `wrangler secret put CONSTRUCTION_SPREADSHEET_ID --env production` に渡す。構造の設定は維持する。IDがないときやブックを取り違えたときに他科目へ代替保存しない。
 
-APIの科目名は構造が既存の `steel`、他科目は科目ID。施工では `/api/v1/construction/state` と `/api/v1/construction/sync` を使用する。同期キュー・同時書き込み制御・集計と解説画像の参照は科目別。各科目の設定名は [科目設定](../principle_catalog/subjects.json) を参照。新科目を含むローカルビルドは `node --experimental-strip-types --test tests/browser-subjects.acceptance.js` で施工計画の2問以上を使い、復習と途中再開を検証できる。
+APIの科目名は構造が既存の `steel`、他科目は科目ID。施工では `/api/v1/construction/state` と `/api/v1/construction/sync` を使用する。同期キュー・同時書き込み制御・集計と解説画像の参照は科目別。各科目の設定名は [科目設定](../principle_catalog/subjects.json) を参照。新科目を含むローカルビルドは `node --experimental-strip-types --test tests/browser-subjects.acceptance.js` で施工計画と現場管理を使い、復習と途中再開を検証できる。
 
 個人の学習記録、章ごとの問題一覧、自動集計の3種類を扱う。
 
