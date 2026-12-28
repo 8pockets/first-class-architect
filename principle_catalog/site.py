@@ -1574,13 +1574,19 @@ def _page(
         for topic in sorted(group.subtopics, key=lambda topic: topic.order)
         if topic.id in subtopics
     )
-    edition_link = ""
+    archive_notice = ""
+    previous_edition_link = ""
     if archive:
-        edition_link = ('<p class="edition-link">旧版の記録と途中セットです。'
-                        '<a href="../" id="current-edition">新版の問題へ戻る</a></p>'
-                        '<details id="archive-records"><summary>旧版のお気に入り・メモ・回答</summary><ul></ul></details>')
+        archive_notice = (
+            '<p class="edition-link">旧版の記録と途中セットです。'
+            '<a href="../" id="current-edition">新版の問題へ戻る</a></p>'
+            '<details id="archive-records"><summary>旧版のお気に入り・メモ・回答</summary><ul></ul></details>'
+        )
     elif chapter_id == "steel" and _uses_steel_archive(catalog):
-        edition_link = '<p class="edition-link"><a id="previous-edition" href="k6-r3/">旧版の問題・お気に入り・メモ</a></p>'
+        previous_edition_link = (
+            '<a id="previous-edition" href="k6-r3/">旧版の問題・お気に入り・メモ'
+            f'{_action_icon("right")}</a>'
+        )
     canonical_url = urljoin(base_url, f"chapters/{chapter_id}/")
     og_url = urljoin(base_url, "assets/og.png")
     link_base = "/" if worker else base_url
@@ -1695,7 +1701,7 @@ def _page(
   {_loading_placeholder("chapter")}
   <main>
     <section id="study-dashboard" class="study-dashboard" aria-labelledby="study-dashboard-title" hidden>
-      {edition_link}
+      {archive_notice}
       <div class="daily-card card card--default">
       <div class="study-dashboard-heading">
         <h2 id="study-dashboard-title">{_action_icon("date")}今日の学習</h2>
@@ -1720,6 +1726,7 @@ def _page(
         <button type="button" class="study-primary button button--primary" id="study-resume" aria-describedby="study-plan" hidden>続きから</button>
         {_favorite_link(top_url, chapter_id)}
       </div>
+      {previous_edition_link}
       </div>
       <div class="progress-card card card--default">
       <h2>この章の進捗</h2>
