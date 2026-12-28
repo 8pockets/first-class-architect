@@ -23,7 +23,22 @@ test("K7-R1 unfinished sets, archived notes and answers remain available", async
       const body = readFileSync(path, "utf8").replaceAll("https://8pockets.github.io/first-class-architect/", origin + "/");
       return route.fulfill({ contentType: "text/html", body });
     });
-    await page.goto(home + "k7-r1/");
+    await page.goto(home);
+    const previous = page.locator(".daily-card #previous-edition");
+    await previous.waitFor();
+    assert.equal(await previous.getAttribute("href"), "k7-r1/");
+    assert.ok((await previous.boundingBox()).height >= 44);
+    const daily = page.locator(".daily-card");
+    const progress = page.locator(".progress-card");
+    const top = await daily.boundingBox();
+    assert.ok(top.y + top.height <= (await progress.boundingBox()).y);
+    await page.setViewportSize({ width: 1100, height: 844 });
+    const left = await daily.boundingBox(), right = await progress.boundingBox();
+    assert.equal(left.y, right.y);
+    assert.ok(left.x + left.width <= right.x);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await previous.click();
+    await page.waitForURL(home + "k7-r1/");
     assert.equal(await page.locator("[data-study-id]").count(), 180);
     assert.equal(await page.locator("#study-start").isHidden(), true);
     const state = await page.evaluate(() => {
