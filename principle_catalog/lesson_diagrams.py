@@ -2,7 +2,7 @@
 
 from html import escape
 
-from principle_catalog.construction_diagrams import CONSTRUCTION_DIAGRAMS, SITE_DIAGRAMS
+from principle_catalog.construction_diagrams import CONSTRUCTION_DIAGRAMS, FILING_DIAGRAMS, SITE_DIAGRAMS
 from principle_catalog.load_diagrams import LOAD_DIAGRAMS
 from principle_catalog.planning_diagrams import PLANNING_DIAGRAMS
 from principle_catalog.rc_diagrams import RC_DIAGRAMS
@@ -15,6 +15,7 @@ from principle_catalog.timber_diagrams import TIMBER_DIAGRAMS
 DIAGRAMS = {
     **CONSTRUCTION_DIAGRAMS,
     **SITE_DIAGRAMS,
+    **FILING_DIAGRAMS,
     **STEEL_DIAGRAMS,
     **STEEL_FIGURES,
     **RC_DIAGRAMS,

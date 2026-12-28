@@ -6,6 +6,8 @@
     "construction-join": { days: 4 },
     "construction-delay": { late: 5 },
     "construction-contract": { amount: 8000 },
+    "construction-scaffold": { days: 59 },
+    "construction-removal": { area: 80 },
     "planning-limit": { drift: 20 },
     "planning-center": { east: 2 },
     "planning-pdelta": { delta: 30 },
@@ -98,6 +100,10 @@
         s,
       );
     switch (kind) {
+      case "construction-scaffold":
+        return track("days", "組立てから解体まで", 40, 80, 1, [40, 59, 60, 80], s, v => v + "日");
+      case "construction-removal":
+        return track("area", "解体面積", 1, 100, 1, [10, 11, 79, 80], s, v => v + "㎡");
       case "construction-contract":
         return track("amount", "下請契約の総額", 6000, 10000, 100, [6000, 7900, 8000, 10000], s, v => v + "万");
       case "construction-join":
@@ -554,7 +560,47 @@
   }
 
   const siteEngineer = amount => amount >= 8000 ? "監理技術者" : "主任技術者";
+  const scaffoldFiling = days => days < 60 ? "期間で除外" : "届出が必要";
+  const removalFiling = area => area > 10 ? "必要" : "不要";
+  const recyclingFiling = area => area >= 80 ? "必要" : "不要";
   const lessons = {
+    "construction-scaffold": {
+      lab: "59日の計画を1日延ばすと？",
+      format: v => v + "日",
+      prompt: "通常の枠組足場で高さは12mのままです。免除の認定はありません。組立てから解体までの期間を変えてみましょう。",
+      art: ({ days }) => drawing("scaffold", days + "日、" + scaffoldFiling(days), 133,
+        words(177, 20, "60日から届出の対象") +
+        box(27, 45, 150, 28, "#cae3ff") + box(177, 45, 150, 28, "#ffe4b8") +
+        stroke(177, 32, 177, 83, accent, 2) + dot(27 + (days - 40) * 7.5, 59, 5, ink) +
+        words(27, 98, "40日") + words(177, 98, "60日") + words(327, 98, "80日") +
+        words(177, 124, "高さ12m　10m以上の条件を満たす", secondary)),
+      result: ({ days }) => ["高さ12mの枠組足場", scaffoldFiling(days),
+        days < 60 ? "60日未満なので設置計画の届出から外れます。" : "60日以上です。設置工事開始日の30日前までに届け出ます。"],
+      table: ({ days }) => comparison([
+        ["期間", "59日", days + "日"],
+        ["判定", scaffoldFiling(59), scaffoldFiling(days)],
+      ]),
+    },
+    "construction-removal": {
+      lab: "解体面積で二つの届出を比べる",
+      format: v => v + "㎡",
+      prompt: "民間の建物を取り壊すだけの例です。特定建設資材があり、条例の引下げや特例はありません。10㎡と11㎡、79㎡と80㎡を比べましょう。",
+      art: ({ area }) => drawing("removal", "解体面積" + area + "㎡。除却届は" + removalFiling(area) +
+        "、建設リサイクル法の届出は" + recyclingFiling(area), 149,
+        words(177, 19, "取り壊す部分の床面積") +
+        box(27, 43, 300, 25, "#e3eaf0") + box(27, 43, area * 3, 25, "#abd4ff") +
+        stroke(57, 35, 57, 76, accent, 2) + stroke(267, 35, 267, 76, accent, 2) +
+        dot(27 + area * 3, 55, 5, ink) +
+        words(72, 95, "10㎡を超える") + words(266, 95, "80㎡以上") +
+        words(72, 120, "建築物除却届", secondary) + words(266, 120, "建設リサイクル法", secondary)),
+      result: ({ area }) => ["この二つのうち", area >= 80 ? "2件の届出" : area > 10 ? "除却届のみ" : "届出なし",
+        "除却届は施工者、建設リサイクル法の届出は発注者が行います。石綿の手続は別に確認します。"],
+      table: ({ area }) => comparison([
+        ["解体面積", "80㎡", area + "㎡"],
+        ["除却届", removalFiling(80), removalFiling(area)],
+        ["再資源化の届出", recyclingFiling(80), recyclingFiling(area)],
+      ]),
+    },
     "construction-contract": {
       lab: "下請総額が変わると役職は？",
       format: v => v + "万円",
