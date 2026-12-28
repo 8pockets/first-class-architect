@@ -5,6 +5,7 @@
   const baseline = {
     "construction-join": { days: 4 },
     "construction-delay": { late: 5 },
+    "construction-contract": { amount: 8000 },
     "planning-limit": { drift: 20 },
     "planning-center": { east: 2 },
     "planning-pdelta": { delta: 30 },
@@ -97,6 +98,8 @@
         s,
       );
     switch (kind) {
+      case "construction-contract":
+        return track("amount", "下請契約の総額", 6000, 10000, 100, [6000, 7900, 8000, 10000], s, v => v + "万");
       case "construction-join":
         return track("days", "アの所要日数", 2, 10, 1, [2, 4, 6, 8, 10], s, v => v + "日");
       case "construction-delay":
@@ -550,7 +553,27 @@
         words(177, 128, "工期を決めるのは" + (first === second ? "両経路" : first > second ? "変更した経路" : "固定した経路"))));
   }
 
+  const siteEngineer = amount => amount >= 8000 ? "監理技術者" : "主任技術者";
   const lessons = {
+    "construction-contract": {
+      lab: "下請総額が変わると役職は？",
+      format: v => v + "万円",
+      prompt: "令和8年1月の建築一式工事。専任の対象となる診療所を元請が1億2,000万円で受注した例です。特例は使わず、税込の下請総額だけを変えます。",
+      art: ({ amount }) => drawing("contract", "下請総額" + amount + "万円、専任の" + siteEngineer(amount), 142,
+        words(177, 19, "下請総額 8,000万円が境目") +
+        box(27, 45, 150, 28, "#cae3ff") + box(177, 45, 150, 28, "#ffe4b8") +
+        stroke(177, 28, 177, 84, accent, 2) + dot(27 + (amount - 6000) * 0.075, 59, 6, ink) +
+        words(99, 98, "主任技術者") + words(253, 98, "監理技術者") +
+        words(177, 130, "請負額は固定　専任のまま", accent)),
+      result: ({ amount }) => ["配置する人", siteEngineer(amount),
+        "下請総額が8,000万円" + (amount >= 8000 ? "以上です。" : "未満です。") +
+        "元請の請負額は9,000万円以上なので、専任の要件は変わりません。"],
+      table: ({ amount }) => comparison([
+        ["下請総額", "8,000万円", amount.toLocaleString("ja-JP") + "万円"],
+        ["専任", "必要", "必要"],
+        ["役職", siteEngineer(8000), siteEngineer(amount)],
+      ], "例の初期値"),
+    },
     "construction-join": {
       lab: "合流する時刻を動かす",
       format: v => v + "日",

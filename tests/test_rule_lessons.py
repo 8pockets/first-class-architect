@@ -8,7 +8,7 @@ import pytest
 
 from principle_catalog import catalog
 from principle_catalog.catalog import CatalogError, display_facets
-from principle_catalog.construction_diagrams import CONSTRUCTION_DIAGRAMS
+from principle_catalog.construction_diagrams import CONSTRUCTION_DIAGRAMS, SITE_DIAGRAMS
 from principle_catalog.lesson_diagrams import DIAGRAMS, render_diagram
 from principle_catalog.load_diagrams import LOAD_DIAGRAMS
 from principle_catalog.models import RuleDisplayContent
@@ -64,7 +64,7 @@ def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revis
         "yield-ratio", "slenderness", "plate", "uplift", "damper",
     }
     assert diagrams == set(DIAGRAMS).difference(
-        RC_DIAGRAMS, TIMBER_DIAGRAMS, LOAD_DIAGRAMS, PLANNING_DIAGRAMS, CONSTRUCTION_DIAGRAMS,
+        RC_DIAGRAMS, TIMBER_DIAGRAMS, LOAD_DIAGRAMS, PLANNING_DIAGRAMS, CONSTRUCTION_DIAGRAMS, SITE_DIAGRAMS,
     )
 
 
@@ -156,6 +156,9 @@ def test_uniform_bracing_example_crosses_a_threshold_but_the_counterexample_does
     }),
     ("construction-planning", {"principle": 16, "rule": 16, "identification": 8}, CONSTRUCTION_DIAGRAMS, {
         "construction-join", "construction-delay",
+    }),
+    ("construction-site", {"principle": 8, "rule": 61, "identification": 5}, SITE_DIAGRAMS, {
+        "construction-contract",
     }),
 ])
 @pytest.mark.usefixtures("loaded_sheet_chapters")

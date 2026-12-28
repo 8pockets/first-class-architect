@@ -103,6 +103,17 @@ for (const engine of [chromium, webkit]) test(engine.name() + " studies construc
   await cards.first().locator('[data-answer-choice="A"]').click();
   await ready();
   assert.equal(sheets.construction.filter(row => row[2] === "answer" && row[3] === first).length, 1);
+  await page.goto("/subjects/construction/");
+  await ready();
+  await page.locator('[data-chapter-link="construction-site"]').click();
+  await ready();
+  await page.locator("#study-start").click();
+  await cards.nth(9).waitFor();
+  const site = await cards.first().getAttribute("data-study-id");
+  assert.match(site, /^construction\.site\./);
+  await cards.first().locator('[data-answer-choice="B"]').click();
+  await ready();
+  assert.equal(sheets.construction.filter(row => row[2] === "answer" && row[3] === site).length, 1);
   assert.ok(sheets.steel.slice(1).every(row => !row[3]?.startsWith("construction.")));
   await page.goto("/chapters/planning/");
   await ready();
@@ -114,6 +125,25 @@ for (const engine of [chromium, webkit]) test(engine.name() + " studies construc
   await page.locator("#study-resume").click();
   await cards.first().waitFor();
   assert.equal(await cards.first().getAttribute("data-study-id"), first);
+  await page.goto("/chapters/construction-site/");
+  await ready();
+  await page.locator("#study-resume").click();
+  await cards.first().waitFor();
+  assert.equal(await cards.first().getAttribute("data-study-id"), site);
+  await page.goto("/chapters/construction-site/?view=list");
+  await ready();
+  const contract = page.locator('[data-demo="construction-contract"]');
+  assert.equal(await contract.locator("svg").count(), 0);
+  await contract.evaluate(el => { el.closest("[data-answer-disclosure]").open = true; });
+  const role = contract.locator(".demo-result strong");
+  assert.equal(await role.innerText(), "監理技術者");
+  for (const value of [7900, 8000, 10000, 6000]) {
+    await contract.locator(`button[data-value="${value}"]`).click();
+    assert.equal(await role.innerText(), value >= 8000 ? "監理技術者" : "主任技術者");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  }
+  await contract.locator("[data-demo-reset]").click();
+  assert.equal(await role.innerText(), "監理技術者");
   await page.goto("/chapters/construction-planning/?view=list");
   await ready();
   const trials = page.locator(".principle-card:visible .rule-demo");
