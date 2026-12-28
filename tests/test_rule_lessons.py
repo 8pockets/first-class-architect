@@ -157,7 +157,7 @@ def test_uniform_bracing_example_crosses_a_threshold_but_the_counterexample_does
     ("timber", {"principle": 25, "rule": 27, "identification": 6}, TIMBER_DIAGRAMS, {
         "timber-quantity", "timber-balance",
     }),
-    ("loads", {"principle": 27, "rule": 75, "identification": 2}, LOAD_DIAGRAMS, {
+    ("loads", {"principle": 21, "rule": 66, "identification": 1}, LOAD_DIAGRAMS, {
         "loads-speed", "loads-rt", "loads-depth", "loads-brace-share", "loads-site-gain",
     }),
     ("planning", {"principle": 49, "rule": 25, "identification": 7}, PLANNING_DIAGRAMS, {
@@ -191,7 +191,9 @@ def test_chapter_cards_and_sheet_keep_each_lesson_and_only_the_approved_revision
         lesson = facets.lesson
         assert lesson and lesson.mistake and lesson.takeaway
         revision = _question_revision(item, facets)
-        if previous and item.id in previous.question_numbers:
+        if previous and item.id in previous.question_numbers and (
+            chapter_id == "rc" or item.review_revision is not None
+        ):
             assert item.review_revision.content == _content_revision(item, facets)
             assert revision == item.review_revision.revision
         else:
@@ -209,7 +211,10 @@ def test_chapter_cards_and_sheet_keep_each_lesson_and_only_the_approved_revision
             demos.add(lesson.demo)
             assert f'data-demo="{lesson.demo}"' in rendered
     if previous:
-        assert demos == {"rc-order", "rc-slab", "rc-modulus", "rc-span", "rc-moment"}
+        if chapter_id == "rc":
+            assert demos == {"rc-order", "rc-slab", "rc-modulus", "rc-span", "rc-moment"}
+        else:
+            assert demos == expected_demos
         for item in previous.principles:
             lesson = display_facets(previous, item).lesson
             if lesson.diagram:

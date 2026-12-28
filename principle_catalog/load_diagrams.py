@@ -1,6 +1,6 @@
 """Schematics for loads, wind and seismic response. Dimensions are in the shared SVG view box."""
 
-from math import pi, sin
+from math import cos, exp, pi, sin
 
 from .diagram_shapes import AMBER, BLUE, GRAY, INK, ORANGE, PLATE, RED, arrow, dot, label, pair, path, rect
 
@@ -72,7 +72,43 @@ BASEMENT = (
 )
 
 
+def decay_trace(x, damping, color):
+    """Same initial displacement, plotted against cycles, not elapsed time."""
+    points = []
+    for step in range(161):
+        phase = 2 * pi * step / 20
+        value = 46 * exp(-damping * phase) * cos(phase)
+        points.append(f"{x + step * 0.8:.1f},{96 - value:.1f}")
+    return path(f"M{x} 96h128", GRAY, 1, dashed=True) + path("M" + "L".join(points), color, 2)
+
+
 LOAD_DIAGRAMS = {
+    "loads-rc-unit-weight": comparison(
+        "無筋・1m³", "鉄筋入り・1m³", "同じ体積で比べる例（鉄筋は模式図）",
+        rect(40, 50, 102, 88), rect(218, 50, 102, 88),
+        *(dot(x, y, 5, ORANGE) for x in (232, 257, 281, 306) for y in (64, 124)),
+        label(91, 162, "23kN"), label(269, 162, "24kN", BLUE),
+        label(269, 99, "＋1kN", INK),
+    ),
+    "loads-roof-wind-direction": comparison(
+        "風向①", "風向②", "同じ隅の吸上げを比べる（模式例）",
+        *(rect(x, 60, 96, 69) + rect(x, 60, 22, 19, AMBER) for x in (55, 233)),
+        arrow(15, 70, 50, 70, BLUE), arrow(208, 34, 232, 58, BLUE),
+        label(91, 156, "吸上げ 1.2", INK), label(269, 156, "吸上げ 2.0", RED),
+        label(180, 181, "係数の絶対値", GRAY, 12),
+    ),
+    "loads-period-by-frame": comparison(
+        "全階RC造", "全階鉄骨造・木造", "同じ高さ20mでの略算値",
+        frame(53, 40, 4, 25, 76), frame(231, 40, 4, 25, 76),
+        label(91, 169, "0.02 × 20 ＝ 0.4秒"),
+        label(269, 169, "0.03 × 20 ＝ 0.6秒", BLUE),
+    ),
+    "loads-internal-damping": comparison(
+        "RC造・3％の例", "鉄骨造・2％の例", "同じ振幅からの自由振動（模式図）",
+        decay_trace(27, 0.03, BLUE), decay_trace(205, 0.02, ORANGE),
+        label(91, 164, "8往復後の振幅 約22％", BLUE, 13),
+        label(269, 164, "8往復後の振幅 約37％", ORANGE, 13),
+    ),
     "loads-permanent": scene(
         "商品を運び出した後の床断面", "仕上げの重さは床版にかかり続ける",
         rect(33, 124, 294, 38), label(180, 149, "床版"),
