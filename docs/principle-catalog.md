@@ -9,7 +9,7 @@
 | チャプター | 参照範囲 |
 | --- | --- |
 | 鉄骨構造 | P158〜215。P158の章扉、P159〜175の本試験知識表、P176〜211の解説、P212〜215の演習解説を含む。補完問題では公式試験や教材の関連章も参照する。 [鉄骨の公式出題照合](./research/steel-official-exam-coverage.md) |
-| RC造 | K7-R1の180問。Q001は主教材P224、Q002〜Q180は章別PDF「07_鉄筋コンクリート構造.pdf」を参照した。Q009〜Q151は本試験知識表、Q152〜Q171は巻末の図・計算問題、Q172〜Q180は解説集から作成した。問題コードがある場合はPDFページと併記し、法令の最低値と設問で加えた設計条件を区別する。 [RC造の問題データ](../data/principles/chapters/rc.yaml) |
+| RC造 | [K7-R2の120問](../data/principles/chapters/rc.yaml)。骨格22問、標準63問、発展35問。主教材P224、章別PDF「07_鉄筋コンクリート構造.pdf」、各問の規準や法令を参照。[旧版180問](../data/principles/chapters/archive/k7-r1/rc.yaml)のうち、115問は学習IDと学習版を維持。判断を変えた5問は新しいIDを使う。49問の内容は関連する解説へ、11問は旧版に残す。旧版の記録と途中のセットは `chapters/rc/k7-r1/` で確認できる。 |
 
 ## 作問と出典確認
 
@@ -43,7 +43,7 @@
 
 [科目設定](../principle_catalog/subjects.json)で表示名、教材ディレクトリ、問題版の先頭文字、Workerの保存先を管理する。構造の章IDとURLはそのまま維持する。追加科目の章IDは `科目ID-章の短い英名` とし、例えば施工計画は `construction-planning`、学習IDは `construction.planning.<設問ID>` とする。構造計画の `planning` とは別の章。問題番号は構造 K、施工 C、計画 P、環境・設備 E、法規 L に教材の章番号を続ける。科目内で章名を一意に保つ。TOPは構造が `/`、他科目が `/subjects/<科目ID>/`。問題を登録した科目だけにタブが付く。
 
-[RC造の定義](../data/principles/chapters/rc.yaml) を参考に `data/principles/chapters/<チャプターID>.yaml` を追加する。たとえばRC造の「梁の設計」は、チャプター `rc` の小項目 `beams` に入っている。
+[RC造の定義](../data/principles/chapters/rc.yaml) を参考に `data/principles/chapters/<チャプターID>.yaml` を追加する。たとえばRC造の「梁の降伏とせん断余裕」は、チャプター `rc` の小項目 `beams` に入っている。
 
 | 設定 | 記載内容 |
 | --- | --- |
@@ -98,7 +98,7 @@
 
 | 列 | 鉄骨構造の例 | RC造の例 | 採番規則 |
 | --- | --- | --- | --- |
-| A 問題番号 | `K6-R4 Q001` | `K7-R1 Q001` | 問題版とゼロ埋めした番号。新規問題には未使用の次の番号を振る。同じ版では表示順を変えても既存番号を維持する。 |
+| A 問題番号 | `K6-R4 Q001` | `K7-R2 Q001` | 問題版とゼロ埋めした番号。新規問題には未使用の次の番号を振る。同じ版では表示順を変えても既存番号を維持する。 |
 | M 問題ID | `S-K6-FRAME-H-SECTION-AXIS-ROLE` | `RC-K7-BEAM-FLEXURE-SHEAR` | 構造の略号、教材の章コード、問題の識別子を大文字とハイフンでつなぐ。版を進めても問題IDを維持する。 |
 | X 学習ID | `S-K6-FRAME-H-SECTION-AXIS-ROLE` | `structure.rc.beam-flexure-shear` | 教材の `item.id`。学習記録のD列、公開データの `itemId` と一致する。 |
 

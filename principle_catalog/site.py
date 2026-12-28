@@ -14,7 +14,7 @@ from urllib.parse import urljoin, urlsplit
 
 import principle_catalog.catalog as catalog_module
 from principle_catalog.subjects import SUBJECTS, home_path, subject_for
-from principle_catalog.chapters import ChapterCatalog, load_chapters
+from principle_catalog.chapters import ChapterCatalog, archived_edition, load_chapters
 from principle_catalog.figures import question_figure
 from principle_catalog.lesson_diagrams import render_diagram
 from principle_catalog.learning_priority import LearningPriority, RANK_LABELS, load_priorities
@@ -1518,16 +1518,37 @@ def _page(
     exam_audit: ExamCoverageAudit | None = None,
     *,
     archive: Path | None = None,
+    previous: ChapterCatalog | None = None,
     worker: bool = False,
 ) -> str:
+    history_script = ""
+    previous_url = ""
     if isinstance(catalog, ChapterCatalog):
         chapter_id, title = catalog.id, catalog.title
+        if archive:
+            title = f"{title}（旧版 {catalog.question_edition}）"
         published = catalog.principles
         projection = PublicProgressProjection({})
         practice_variants = {}
         current_edition = None
         legacy_anchor_aliases, legacy_search_aliases = {}, {}
         identity_route_notices = legacy_section_routes = ""
+        if previous and previous.question_edition:
+            previous_url = previous.question_edition.lower() + "/"
+            # Never regrade old answers. Resume on the old page when a saved
+            # item has left the chapter or moved outside the learner's scope.
+            legacy = {key: tier for key, tier in previous.tiers.items()
+                      if key not in catalog.tiers or catalog.tiers[key] > tier}
+            history_script = (
+                '<script type="application/json" id="chapter-history">'
+                + json.dumps({"legacy": legacy}, separators=(",", ":")) + "</script>"
+            )
+            identity_route_notices = "".join(
+                f'<section class="migration-notice legacy-route" id="{key}" data-unpublished-route>'
+                f'<h2>旧版の問題です</h2><a href="{previous_url}#{key}">'
+                '旧版の問題と記録を開く</a></section>'
+                for key in legacy if key not in catalog.tiers
+            )
         scheme = f"{chapter_id}-coverage"
         max_tier = max(catalog.tiers.values())
         scope_note = ""
@@ -1537,6 +1558,8 @@ def _page(
         published = display_principles(catalog, published_only=True)
         if archive:
             title = "鉄骨構造（旧版 K6-R3）"
+        elif _uses_steel_archive(catalog):
+            previous_url = "k6-r3/"
         projection = load_public_progress(archive / "public_progress.yaml") if archive else load_public_progress()
         validate_public_progress(catalog, projection)
         practice_variants = load_practice(catalog, archive / "practice.yaml") if archive else load_practice(catalog)
@@ -1582,9 +1605,9 @@ def _page(
             '<a href="../" id="current-edition">新版の問題へ戻る</a></p>'
             '<details id="archive-records"><summary>旧版のお気に入り・メモ・回答</summary><ul></ul></details>'
         )
-    elif chapter_id == "steel" and _uses_steel_archive(catalog):
+    elif previous_url:
         previous_edition_link = (
-            '<a id="previous-edition" href="k6-r3/">旧版の問題・お気に入り・メモ'
+            f'<a id="previous-edition" href="{previous_url}">旧版の問題・お気に入り・メモ'
             f'{_action_icon("right")}</a>'
         )
     canonical_url = urljoin(base_url, f"chapters/{chapter_id}/")
@@ -1650,7 +1673,7 @@ def _page(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{escape(title)} 原理台帳</title>{_APP_HEAD if worker else ""}
+  <title>{escape(title)} 原理台帳</title>{_APP_HEAD if worker else ""}{history_script}
   <meta name="description" content="{escape(summary)}">
   <link rel="canonical" href="{escape(canonical_url)}">
   <meta property="og:type" content="website">
@@ -2271,7 +2294,16 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
             base_url, catalog, research_queries, exam_audit, worker=worker,
         )}
         for chapter in chapters:
-            chapter_pages[f"chapters/{chapter.id}/index.html"] = _page(base_url, chapter, worker=worker)
+            past = archived_edition(chapter)
+            folder = f"chapters/{chapter.id}/"
+            chapter_pages[folder + "index.html"] = _page(
+                base_url, chapter, previous=past[1] if past else None, worker=worker,
+            )
+            if past:
+                directory, previous = past
+                chapter_pages[f"{folder}{directory.name}/index.html"] = _page(
+                    base_url, previous, archive=directory, worker=worker,
+                )
         # Sort only the UI. Keep the review manifest stable and unnumbered chapters in order/id order.
         navigation = sorted(index_chapters, key=lambda row: _chapter_number(row[2]) or float("inf"))
         available = [key for key in SUBJECTS if any(subject_for(row[0]) == key for row in navigation)]

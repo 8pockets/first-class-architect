@@ -182,6 +182,17 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
     return chapter
 
 
+def archived_edition(chapter: ChapterCatalog) -> tuple[Path, ChapterCatalog] | None:
+    """Load the previous exercise set separately from the active catalog."""
+    if chapter.id != "rc" or chapter.question_edition != "K7-R2":
+        return None
+    directory = CHAPTERS_PATH / "archive" / "k7-r1"
+    previous = _load_chapter(directory / "rc.yaml", chapter.taxonomy.display_schema)
+    if previous.question_edition != "K7-R1":
+        validation._fail(directory, "expected archived RC edition K7-R1")
+    return directory, previous
+
+
 def load_chapters(schema: DisplaySchema, directory: Path = CHAPTERS_PATH) -> tuple[ChapterCatalog, ...]:
     chapters = []
     series_in_use = {"K6"}

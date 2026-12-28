@@ -8,6 +8,7 @@ import pytest
 
 from principle_catalog import catalog
 from principle_catalog.catalog import CatalogError, display_facets
+from principle_catalog.chapters import archived_edition
 from principle_catalog.construction_diagrams import CONSTRUCTION_DIAGRAMS, FILING_DIAGRAMS, SITE_DIAGRAMS
 from principle_catalog.lesson_diagrams import DIAGRAMS, render_diagram
 from principle_catalog.load_diagrams import LOAD_DIAGRAMS
@@ -149,7 +150,7 @@ def test_uniform_bracing_example_crosses_a_threshold_but_the_counterexample_does
 
 
 @pytest.mark.parametrize("chapter_id,types,drawings,expected_demos", [
-    ("rc", {"principle": 144, "rule": 36}, RC_DIAGRAMS, {
+    ("rc", {"principle": 101, "rule": 19}, RC_DIAGRAMS, {
         "rc-order", "rc-slab", "rc-vibration", "rc-modulus",
         "rc-span", "rc-spacing", "rc-moment", "rc-pitch",
     }),
@@ -183,12 +184,14 @@ def test_chapter_cards_and_sheet_keep_each_lesson_and_only_the_approved_revision
     sheet = question_sheet_rows(steel, chapter_id, "https://test.example/")
     text = {row[11].split("#")[1]: row[8] for row in sheet}
     demos, diagrams = set(), set()
+    archived = archived_edition(chapter)
+    previous = archived[1] if archived else None
     for item in chapter.principles:
         facets = display_facets(chapter, item)
         lesson = facets.lesson
         assert lesson and lesson.mistake and lesson.takeaway
         revision = _question_revision(item, facets)
-        if chapter_id == "rc":
+        if previous and item.id in previous.question_numbers:
             assert item.review_revision.content == _content_revision(item, facets)
             assert revision == item.review_revision.revision
         else:
@@ -205,6 +208,14 @@ def test_chapter_cards_and_sheet_keep_each_lesson_and_only_the_approved_revision
         if lesson.demo:
             demos.add(lesson.demo)
             assert f'data-demo="{lesson.demo}"' in rendered
+    if previous:
+        assert demos == {"rc-order", "rc-slab", "rc-modulus", "rc-span", "rc-moment"}
+        for item in previous.principles:
+            lesson = display_facets(previous, item).lesson
+            if lesson.diagram:
+                diagrams.add(lesson.diagram)
+            if lesson.demo:
+                demos.add(lesson.demo)
     assert diagrams == set(drawings)
     assert demos == expected_demos
 

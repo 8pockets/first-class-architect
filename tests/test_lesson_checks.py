@@ -50,8 +50,9 @@ def test_all_edited_lessons_are_checked_without_a_type_filter(check, books):
             row[8] = "改訂前"
 
     rc = check("rc", replace_all)
-    assert rc["changed"] == rc["lessons"] == 180
-    assert rc["types"] == {"principle": 144, "rule": 36}
+    legacy_rc = next(c for c in books[1] if c.id == "rc").question_edition == "K7-R1"
+    assert rc["changed"] == rc["lessons"] == (180 if legacy_rc else 120)
+    assert rc["types"] == ({"principle": 144, "rule": 36} if legacy_rc else {"principle": 101, "rule": 19})
     assert rc == check("rc", replace_all, "--types", "principle", "rule")
     steel = check("steel", replace_all)
     legacy = books[0].question_editions.current == "K6-R3"
@@ -65,7 +66,8 @@ def test_all_edited_lessons_are_checked_without_a_type_filter(check, books):
 def test_partial_edits_include_source_changes_and_reject_missing_principle(check):
     def partial(old, new):
         old[0][8] = "旧解説"
-        old[2][9] = "旧出典"
+        rule = next(row for row in old if row[12] == "RC-K7-BEAM-BAR-STRENGTH-ANCHORAGE-LENGTH")
+        rule[9] = "旧出典"
 
     result = check("rc", partial)
     assert result["changed"] == result["sources"] == 1
@@ -91,7 +93,7 @@ def test_no_edits_and_strict_rules_scope(check, books):
             if row[11].split("#")[1] in rules:
                 row[8] = "旧解説"
 
-    assert check("rc", rules_only, "--all-rules")["lessons"] == 36
+    assert check("rc", rules_only, "--all-rules")["lessons"] == len(rules)
 
     def extra_source(old, new):
         rules_only(old, new)
@@ -106,8 +108,9 @@ def test_no_edits_and_strict_rules_scope(check, books):
 @pytest.mark.parametrize("swap_bodies", [True, False])
 def test_explanation_text_must_belong_to_its_heading_and_appear_in_order(check, swap_bodies):
     def edit(old, new):
-        # Q003 is a rule. Keep every word in the cell.
-        lines = new[2][8].splitlines()
+        # Keep every word in the rule's explanation.
+        rule = next(row for row in new if row[12] == "RC-K7-BEAM-BAR-STRENGTH-ANCHORAGE-LENGTH")
+        lines = rule[8].splitlines()
         a, b = (next(i for i, line in enumerate(lines) if line.startswith(label))
                 for label in ("答えの決め手：", "間違えやすい点："))
         if swap_bodies:
@@ -115,7 +118,7 @@ def test_explanation_text_must_belong_to_its_heading_and_appear_in_order(check, 
             lines[a], lines[b] = first[0] + "：" + second[1], second[0] + "：" + first[1]
         else:
             lines[a], lines[b] = lines[b], lines[a]
-        new[2][8] = "\n".join(lines)
+        rule[8] = "\n".join(lines)
 
     with pytest.raises(ValueError, match="RC-K7-BEAM-BAR-STRENGTH-ANCHORAGE-LENGTH"):
         check("rc", edit)

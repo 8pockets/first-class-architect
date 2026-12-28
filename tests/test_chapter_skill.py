@@ -79,7 +79,9 @@ def test_inspect_pdf_command(tmp_path, monkeypatch, info, status, pages):
 def example_chapter():
     rc = yaml.safe_load(Path("data/principles/chapters/rc.yaml").read_text())
     section = rc["sections"][0]
-    first, second = section["principles"][:2]
+    by_id = {item["id"]: item for item in section["principles"]}
+    first, second = by_id["beam-flexure-shear"], by_id["beam-shear-reserve"]
+    second.update(number=2, tier=1)
     second["prerequisites"] = [first["id"]]
     for item in (first, second):
         item["display_content"]["lesson"].pop("related", None)
@@ -107,7 +109,8 @@ def test_full_chapter_draft_is_isolated_and_reviewable(tmp_path, draft):
     assert result["prerequisites"]["TEST-TOPIC-K98-BEAM-SHEAR-RESERVE"] == ["K98-R1 Q001"]
     report = json.loads((out / "report.json").read_text())
     assert report["trial"]["total"] == 2
-    assert any("K98-R1 Q001" in group and "K7-R1 Q001" in group for group in report["overlap"])
+    edition = _load_yaml(Path("data/principles/chapters/rc.yaml"))["question_edition"]
+    assert any("K98-R1 Q001" in group and f"{edition} Q001" in group for group in report["overlap"])
     blind = (out / "questions.md").read_text()
     preview = (out / "author-preview.html").read_text()
     priorities = yaml.safe_load((out / "priority.yaml").read_text())
