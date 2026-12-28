@@ -206,7 +206,7 @@ def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, e
     ("steel", {"S": 42, "A": 79, "B": 29}, 11),
     ("rc", {"S": 13, "A": 61, "B": 43, "C": 3}, 10),
     ("timber", {"S": 7, "A": 20, "B": 26, "C": 5}, 10),
-    ("loads", {"S": 17, "A": 33, "B": 51, "C": 3}, 15),
+    ("loads", {"S": 17, "A": 35, "B": 36}, 5),
     ("planning", {"S": 1, "A": 28, "B": 49, "C": 3}, 19),
     ("construction-planning", {"S": 3, "A": 16, "B": 19, "C": 2}, 15),
     ("construction-site", {"S": 5, "A": 28, "B": 34, "C": 7}, 11),
@@ -222,7 +222,7 @@ def test_priorities_are_keyed_by_sheet_id(catalog, chapter, counts, provisional)
 
 
 @pytest.mark.parametrize("chapter,links", [
-    ("rc", 71), ("steel", 47), ("timber", 30), ("loads", 74), ("planning", 29),
+    ("rc", 71), ("steel", 47), ("timber", 30), ("loads", 62), ("planning", 29),
     ("construction-planning", 23), ("construction-site", 23), ("construction-filings", 28),
 ])
 @pytest.mark.usefixtures("loaded_sheet_chapters")

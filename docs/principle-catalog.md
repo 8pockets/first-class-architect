@@ -9,6 +9,7 @@
 | チャプター | 参照範囲 |
 | --- | --- |
 | 鉄骨構造 | P158〜215。P158の章扉、P159〜175の本試験知識表、P176〜211の解説、P212〜215の演習解説を含む。補完問題では公式試験や教材の関連章も参照する。 [鉄骨の公式出題照合](./research/steel-official-exam-coverage.md) |
+| 荷重・外力 | [K4-R2の88問](../data/principles/chapters/loads.yaml)。骨格24問、標準48問、発展16問。章別PDF「04_荷重・外力.pdf」、各問の法令・告示と規準を参照。[旧版104問](../data/principles/chapters/archive/k4-r1/loads.yaml)のうち84問は学習IDと学習版を維持。判断を変えた4問は新規IDを使う。13問は関連する解説にまとめ、3問は旧版で参照する。旧版の記録と途中のセットは `chapters/loads/k4-r1/` で確認できる。 |
 | RC造 | [K7-R2の120問](../data/principles/chapters/rc.yaml)。骨格22問、標準63問、発展35問。主教材P224、章別PDF「07_鉄筋コンクリート構造.pdf」、各問の規準や法令を参照。[旧版180問](../data/principles/chapters/archive/k7-r1/rc.yaml)のうち、115問は学習IDと学習版を維持。判断を変えた5問は新しいIDを使う。49問の内容は関連する解説へ、11問は旧版に残す。旧版の記録と途中のセットは `chapters/rc/k7-r1/` で確認できる。 |
 
 ## 作問と出典確認

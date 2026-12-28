@@ -66,6 +66,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, cat
     assert {file.relative_to(worker).as_posix() for file in worker.rglob("*") if file.is_file()} == {
         *subject_pages, "index.html", "404.html", "research/index.html", ".assetsignore",
         *chapter_pages, "chapters/steel/k6-r3/index.html", "chapters/rc/k7-r1/index.html",
+        "chapters/loads/k4-r1/index.html",
         "favorites/index.html", "mastery/index.html", "assets/favorites.js", "assets/favorite-page.js",
         "assets/chapter-legacy.js", "assets/chapter-home.js", "assets/review-items.json",
         ".principle-catalog-output", "assets/answer-history.js", "assets/catalog.js",
