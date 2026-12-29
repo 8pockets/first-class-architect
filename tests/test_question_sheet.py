@@ -207,7 +207,7 @@ def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, e
     ("rc", {"S": 13, "A": 61, "B": 43, "C": 3}, 10),
     ("timber", {"S": 7, "A": 20, "B": 26, "C": 5}, 10),
     ("loads", {"S": 17, "A": 35, "B": 36}, 5),
-    ("planning", {"S": 1, "A": 28, "B": 49, "C": 3}, 19),
+    ("planning", {"S": 3, "A": 33, "B": 28}, 8),
     ("construction-planning", {"S": 3, "A": 16, "B": 19, "C": 2}, 15),
     ("construction-site", {"S": 5, "A": 28, "B": 34, "C": 7}, 11),
     ("construction-filings", {"S": 9, "A": 18, "B": 24, "C": 10}, 28),

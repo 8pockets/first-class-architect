@@ -54,6 +54,18 @@ def wall_joint(x):
 
 
 PLANNING_DIAGRAMS = {
+    "planning-sway-restraint": comparison(
+        "甲　横に動ける", "乙　横に動けない", "柱脚を固定し、柱頭の回転を止めた2例",
+        rect(39, 150, 56, 6), rect(225, 150, 56, 6),
+        path("M67 150V80 M253 150V45", GRAY, 1, dashed=True),
+        path("M67 150C67 110 111 120 111 80", ORANGE, 4),
+        path("M253 150C253 123 317 123 317 98C317 71 253 71 253 45", ORANGE, 4),
+        path("M86 80h50 M228 45h50", INK, 5),
+        arrow(66, 59, 108, 59, BLUE),
+        path("M226 45l-12 -7v14Z M280 45l12 -7v14Z", INK, 2, PLATE),
+        label(36, 119, "4m"), label(221, 101, "6m"),
+        label(90, 177, "座屈長さ 4m"), label(268, 177, "座屈長さ 3m"),
+    ),
     "planning-frame": comparison(
         "ラーメン構造", "壁式構造", "床の水平力を枠で受けるか、壁で受けるか",
         frame(47, 72, 1, 77), arrow(16, 52, 73, 52, BLUE),
@@ -156,12 +168,12 @@ PLANNING_DIAGRAMS = {
         arrow(330, 122, 330, 160, RED),
     ),
     "planning-soft": comparison(
-        "全て同じ硬さ", "2階の硬さが半分", "各層の力が同じなら2階の横ずれは2倍（誇張）",
+        "全て同じ硬さ", "2階の硬さが半分", "同じ力で2階のずれは2倍（誇張）",
         sway(47, [0, 10, 20, 30]), sway(213, [0, 10, 30, 40]),
         path("M223 125l20 -38M295 125l20 -38", ORANGE, 5), label(201, 111, "2階"),
     ),
     "planning-pilotis": comparison(
-        "上の階に壁が多い", "1階に変形が集中", "1階の柱の上下端に曲がりが集まる例（誇張）",
+        "上の階に壁が多い", "1階に変形が集中", "1階の柱端に曲がりが集中（誇張）",
         sway(55, [0, 0, 0, 0]), rect(55, 49, 72, 76), sway(210, [0, 38, 38, 38], [0]),
         rect(248, 49, 72, 76), dot(210, 163, 5, AMBER), dot(282, 163, 5, AMBER),
         label(91, 150, "駐車場"),
@@ -319,7 +331,7 @@ PLANNING_DIAGRAMS = {
         path("M202 39v132", ORANGE, 2, dashed=True),
     ),
     "planning-site": comparison(
-        "敷地A", "敷地B", "同じ基盤の揺れでも、表層を通ると差が出る例",
+        "敷地A", "敷地B", "同じ入力でも表層で揺れが変わる",
         rect(21, 96, 138, 30), rect(201, 96, 138, 30, AMBER), label(90, 116, "表層"), label(270, 116, "表層"),
         wave(27, 153, 3, 11, 126, INK), wave(207, 153, 3, 11, 126, INK),
         wave(27, 63, 3, 13, 126, BLUE), wave(207, 63, 3, 25, 126, BLUE),
@@ -366,7 +378,7 @@ PLANNING_DIAGRAMS = {
     "planning-wrap": comparison(
         "斜めのひび割れ", "周囲に巻く繊維", "横向きの繊維がひび割れをまたぐ",
         rect(58, 45, 64, 112), rect(238, 45, 64, 112),
-        path("M58 60l64 83M238 60l64 83", RED, 3),
+        path("M58 143l64 -83M238 143l64 -83", RED, 3),
         "".join(path(f"M234 {y}h72", BLUE, 5) for y in range(52, 154, 14)),
         arrow(48, 56, 15, 56), arrow(132, 145, 165, 145),
     ),
@@ -378,7 +390,7 @@ PLANNING_DIAGRAMS = {
         arrow(18, 60, 65, 60, BLUE), label(180, 45, "接合部", ORANGE),
     ),
     "planning-slit": comparison(
-        "柱と壁が一体", "すき間を設ける", "平面図。右の柱は壁と一緒に曲げを受けられない",
+        "柱と壁が一体", "すき間を設ける", "平面図。右は柱と壁が別々に働く",
         rect(31, 72, 60, 60, AMBER), rect(91, 93, 62, 18), label(61, 107, "柱"), label(122, 82, "壁"),
         rect(204, 72, 60, 60, AMBER), rect(282, 93, 51, 18), label(234, 107, "柱"), label(307, 82, "壁"),
         arrow(273, 136, 273, 107, RED), label(273, 155, "スリット", RED),
@@ -388,7 +400,7 @@ PLANNING_DIAGRAMS = {
         bow(67, "pin"), bow(247, "pin"), label(132, 108, "1倍"), label(311, 108, "1.5倍"),
     ),
     "planning-square": comparison(
-        "一辺 b", "一辺 √3 b", "面積の比は1対3、断面二次モーメントの比は1対9",
+        "一辺 b", "一辺 √3 b", "面積が3倍なら、I は9倍",
         rect(60, 72, 60, 60, AMBER), rect(218, 50, 104, 104, AMBER),
         path("M37 102h106M196 102h148", GRAY, 1, dashed=True),
         label(90, 95, "面積 A"), label(270, 95, "面積 3A"),
@@ -398,7 +410,7 @@ PLANNING_DIAGRAMS = {
         bow(76, "pin"), bow(256, "fixed"),
     ),
     "planning-free": comparison(
-        "両端ピン", "下端固定・上端自由", "右は柱頭も横へ移動できるので、座屈長さは2L",
+        "両端ピン", "下端固定・上端自由", "片持ちの座屈長さは実長の2倍",
         bow(76, "pin"), bow(245, "free"),
     ),
     "planning-fire-end": scene(

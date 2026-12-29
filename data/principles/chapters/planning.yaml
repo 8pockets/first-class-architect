@@ -2,10 +2,10 @@ version: 1
 id: planning
 title: 構造計画
 order: 50
-question_edition: K5-R1
+question_edition: K5-R2
 sections:
 - id: basics
-  title: 荷重と設計の目標
+  title: 骨組と設計の目標
   principles:
   - id: frame
     number: 1
@@ -32,6 +32,9 @@ sections:
         mistake: 壁式構造では壁板そのものが床から水平力を受けます。外壁の面積だけでは判別できません。
         takeaway: 床を押して、力を受け取るのが枠か壁かを追う。
         diagram: planning-frame
+        more_title: 外壁が増えてもラーメン？
+        more: 骨組に追従する外壁を増やしても、水平力を支える主役は柱と梁です。壁を骨組に一体化し、地震力をその壁にも負担させる設計に変えたら、壁と骨組の分担を調べます。
+        related: structure.planning.turn
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -61,6 +64,9 @@ sections:
         mistake: 損傷を抑えることは中規模の地震に対する基本目標です。大地震後も無傷で使えるという保証にはなりません。
         takeaway: 地震の大きさと、守りたい性能を組にする。
         diagram: planning-performance
+        more_title: 揺れの強さを変えてみる
+        more: 中程度の地震には主要な部分の損傷を抑え、まれにしか起きない大地震には、損傷が生じても人命を守ることを目指します。病院を地震後も使うなら、設備の機能などを含めて別に目標を決めます。
+        related: structure.planning.seismic-grade
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -69,8 +75,70 @@ sections:
       - statement
       - explanation
       - conditions
-  - id: strength
+  - type: rule
+    sources:
+    - kind: official_exam
+      title: 2017年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問30 肢1
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: official_exam
+      title: 2024年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問30 肢4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: notification
+      title: 評価方法基準（平成13年国土交通省告示第1347号）
+      locator: 第5 1-1 耐震等級（構造躯体の倒壊等防止）ロ②・新築住宅の表
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/house/content/001753323.pdf
+    display_content:
+      lesson:
+        heading: 等級の数字は何の大きさを表す？
+        mistake: 1位が最上位という順位の感覚で読むと逆になります。等級1に変更すると、等級2より要求する力が小さくなります。
+        takeaway: 何を防ぐ等級かを読み、同じ項目で要求する力を比べる。
+        table:
+        - - 耐震等級
+          - 基準の力に掛ける倍率
+        - - '1'
+          - 1.00倍
+        - - '2'
+          - 1.25倍
+        - - '3'
+          - 1.50倍
+        related: structure.planning.performance
+      rule: 倒壊等防止の要求を等級2より高くするなら、等級3を選びます。
+      applicability:
+      - 同じ住宅に横から地震の力を加える場面を考えます。極めてまれな地震による基準の力を100とすると、等級1では100、等級2では125、等級3では150の力に対して骨組が倒壊・崩壊等をしないことを求めます。
+      numbers_exceptions:
+      - 新築住宅の構造躯体の倒壊等防止についての倍率です。実際の震度や損傷量を何倍とする数字ではありません。
+    id: seismic-grade
     number: 3
+    principle: 住宅の倒壊等防止で要求水準の高い耐震等級
+    tier: 1
+    question:
+      prompt: 新築住宅で、日本住宅性能表示基準の「耐震等級（構造躯体の倒壊等防止）」の目標を等級2から引き上げたい。変更先について、正しい結論はどちらか。
+      choices:
+        A: 等級3を選ぶ
+        B: 等級1を選ぶ
+      correct: A
+    prerequisites:
+    - performance
+    conclusion: 倒壊等防止の要求を等級2より高くするなら、等級3を選びます。
+    reason: 同じ住宅に横から地震の力を加える場面を考えます。極めてまれな地震による基準の力を100とすると、等級1では100、等級2では125、等級3では150の力に対して骨組が倒壊・崩壊等をしないことを求めます。
+    conditions:
+    - 新築住宅の構造躯体の倒壊等防止についての倍率です。実際の震度や損傷量を何倍とする数字ではありません。
+  - id: strength
+    number: 4
     type: principle
     tier: 1
     principle: 強度と粘りの役割
@@ -90,6 +158,9 @@ sections:
         mistake: 小さな変形で最大値に達しても、直後に力を失えば粘りは乏しくなります。初めの傾きが表すのは硬さです。
         takeaway: 耐力は縦の高さ、粘りは降伏後の横の余裕。
         diagram: planning-strength
+        more_title: 最大の力が同じでも、粘りは違う？
+        more: 針金を少し曲げて手を離すと元に戻ります。強く曲げて変形が残るようになった後にも、すぐ折れず、なお力を受け続けられるのが粘りです。図では高さだけでなく、降伏点から右へどれだけ進めるかを見ます。
+        related: structure.planning.pilotis
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -98,16 +169,72 @@ sections:
       - statement
       - explanation
       - conditions
+  - id: load-model
+    number: 5
+    type: principle
+    tier: 1
+    principle: 法令や規準の荷重値と実際のばらつき
+    question:
+      prompt: 店舗の積載荷重は、売場の使い方や商品の配置で変わる。法令や規準で示された用途別の荷重の数値を、設計時にどう読むか。正しい結論はどちらか。
+      choices:
+        A: 実際の荷重が超えることのない上限値と読む
+        B: 条件を定めて設計に使う代表値と読む
+      correct: B
+    conclusion: 表の値は、ばらつきのある荷重を計算に使える形にした代表値です。
+    reason: 同じ売場でも、軽い衣類の棚を並べる場合と、重い商品を一か所に集める場合とでは床にかかる力が違います。設計では用途や計算する部材ごとに条件を定め、共通の扱いができるようにします。
+    conditions:
+    - 法令が定める下限や表を使える条件も確認します。
+    display_content:
+      lesson:
+        heading: 荷重表の数字より重い荷物は置けない？
+        mistake: 表を見ても、実際に運び込む商品の重量に上限がかかるわけではありません。設計で想定した重さを超える使い方には別の検討が必要です。
+        takeaway: 表を選ぶ前に、何をどこに置くか確かめる。
+        diagram: planning-actual
+        more_title: 事務机を重い書棚に替えるなら？
+        more: 机を並べていた位置に重い書棚を集中させると、同じ床面積にかかる重さが増します。事務室の表の値を超えると分かっている部分は、書棚の重さや配置を反映して確かめます。
+        related: structure.planning.reserve
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P13（01302）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第85条第1項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+    - kind: official_exam
+      title: 2026年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問30 肢1
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: official_exam
+      title: 2019年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問30 肢2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
   - id: service
-    number: 4
+    number: 6
     type: principle
     tier: 1
     principle: 応力度と使用上の支障
     question:
-      prompt: 事務所の床梁が許容応力度を満たした。たわみや振動について使用上の支障を確認すべき部材で、応力度の照査しか行っていない。正しい結論はどちらか。
+      prompt: 長いスパンの事務所の床梁で、各部の応力度は許容値に収まった。この結果から、通常の使用時のたわみや振動について、正しい結論はどちらか。
       choices:
-        A: 使用上の支障の確認まで済んだ
-        B: 使用上の支障の確認がまだ残る
+        A: 支障が生じないと判断できる
+        B: 支障が生じないとは判断できない
       correct: B
     conclusion: 床梁の強さを確かめても、使う人が困るほど曲がったり揺れたりしないかは別の確認です。
     reason: 定規を両端で支え、中央を軽く押すと、折れなくてもたわみます。床梁でも同じです。応力度は断面の単位面積にどれだけ力がかかるかを表し、中央が何mm下がるかとは別の量です。対象部材では変形や振動による影響も調べます。
@@ -119,6 +246,9 @@ sections:
         mistake: 応力度の余裕が大きくても、細長くて曲がりやすい梁では変形が問題になります。
         takeaway: 強さを見た後に、使う場所の動きを見る。
         diagram: planning-service
+        more_title: 補強すると床の揺れ方は？
+        more: 質量が同じ床を一つのばねで考えます。同じ荷重でたわみが半分になれば、元に戻す力の強さを表す剛性は2倍です。1秒間に往復する回数は剛性の平方根に比例し、約1.41倍になります。歩きやすさは歩行のリズムとの関係でも変わります。
+        related: structure.planning.deep
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -135,8 +265,15 @@ sections:
       - explanation
       - conditions
       url: https://laws.e-gov.go.jp/law/325CO0000000338
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P11（25301）、P12（28264）
+      supports:
+      - statement
+      - explanation
+      - conditions
   - id: deep
-    number: 5
+    number: 7
     type: rule
     tier: 2
     principle: RC梁のたわみ検討の省略条件
@@ -161,6 +298,9 @@ sections:
         mistake: 「以上」と読むと600mmも含めてしまいます。省略できなくても、たわみを計算して確認する道があります。
         takeaway: 構造種別を選び、不等号に等号があるかを見る。
         diagram: planning-deep
+        more_title: 寸法で省略できなかったら？
+        more: RC梁で有効長さ5,000mm、固定荷重と積載荷重による最大たわみ3mmなら、クリープなどで後から増える分を見込みます。告示の係数8を掛けて24mm。限度は5,000÷250＝20mmなので超過します。初めのたわみが2.5mmなら20mmちょうどでこの照査には適合します。
+        related: structure.planning.service
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -177,35 +317,6 @@ sections:
       - explanation
       - conditions
       url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006503.pdf
-    prerequisites:
-    - service
-  - id: deflect
-    number: 6
-    type: rule
-    tier: 2
-    principle: 長期たわみの照合値
-    question:
-      prompt: 平成12年建設省告示第1459号第二によりRC梁を検討する。有効長さ5,000mm、固定荷重と積載荷重による最大たわみ3mm、変形増大係数8とする。最大たわみ×係数が有効長さの1/250以下という条件について、正しい結論はどちらか。
-      choices:
-        A: たわみの条件を満たす
-        B: たわみの条件を満たさない
-      correct: B
-    conclusion: 長期分を見込むと24mmとなり、上限20mmを超えます。
-    reason: 荷物を置いたままにすると、圧縮を受けるコンクリートの縮みが時間とともに増すなど、梁の曲がりが進みます。変形増大係数は長期の影響を計算に入れるための倍率です。
-    conditions:
-    - 3mm×8＝24mm。上限は5,000mm÷250＝20mmです。最大たわみが2.5mmなら補正後は20mmで境界を満たします。
-    display_content:
-      rule: 長期分を見込むと24mmとなり、上限20mmを超えます。
-      applicability:
-      - 荷物を置いたままにすると、圧縮を受けるコンクリートの縮みが時間とともに増すなど、梁の曲がりが進みます。変形増大係数は長期の影響を計算に入れるための倍率です。
-      numbers_exceptions:
-      - 3mm×8＝24mm。上限は5,000mm÷250＝20mmです。最大たわみが2.5mmなら補正後は20mmで境界を満たします。
-      lesson:
-        heading: 小さな3mmをなぜそのまま使えない？
-        mistake: 3mmを直接20mmと比べると、荷重が長く続く影響を落とします。係数は部材ごとに選びます。
-        takeaway: たわみを補正してから、同じ単位で上限と比べる。
-        diagram: planning-deflect
-    sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
       locator: PDF P3（04151）、P26
@@ -223,66 +334,70 @@ sections:
       url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006503.pdf
     prerequisites:
     - service
-  - id: vibration
-    number: 7
-    type: principle
-    tier: 2
-    principle: 床振動と鉛直剛性
-    question:
-      prompt: 床の質量と支え方は同じで、補強によって同じ静荷重に対する鉛直たわみを半分にした。床を一つのばねと質量で表すとき、鉛直方向の固有振動数は剛性の平方根に比例する。補強後の固有振動数について、正しい結論はどちらか。
-      choices:
-        A: 補強前の2倍になる
-        B: 補強前の√2倍になる
-      correct: B
-    conclusion: 剛性が2倍になり、1秒間の往復回数は√2倍になります。
-    reason: 同じ力で沈みが半分なら、単位変位に必要な力である剛性は2倍です。両方の床を同じだけ沈めて放すと、補強後の床はより強く元へ引き戻され、早く一往復します。質量が同じなら固有振動数は剛性の平方根に比例し、この例で約1.41倍です。
-    conditions:
-    - 質量が同じなら固有振動数は剛性の平方根に比例し、この例で約1.41倍です。
-    display_content:
-      lesson:
-        heading: 動きが小さいと、ゆっくり揺れる？
-        mistake: たわみから求めた2倍という比は剛性の比です。床が硬くなっても、歩行のリズムや減衰を調べずに快適さまでは断定できません。
-        takeaway: 同じ質量なら、沈みにくいばねほど一往復が短い。
-        diagram: planning-vibration
+  - type: rule
     sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P11（25301）、P12（28264）
+    - kind: official_exam
+      title: 2024年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問23 肢3
       supports:
       - statement
       - explanation
       - conditions
-  - id: combined
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P2（06233）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成12年建設省告示第1459号
+      locator: 第一の表・第二第二号の表とただし書
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006503.pdf
+    display_content:
+      lesson:
+        heading: 同じ鉄骨造の床でも、係数が違うのはなぜ？
+        mistake: 建物全体の「鉄骨造」という見出しだけを読むと、床版にも1を掛けてしまいます。実際にたわみを調べる部材を選びます。
+        takeaway: 初めのたわみを求めた部材と、係数を読む部材をそろえる。
+        table:
+        - - 初めのたわみが2mmなら
+          - 係数
+          - 長期の値
+        - - 鉄骨梁
+          - '1'
+          - 2mm
+        - - デッキプレート版
+          - '1.5'
+          - 3mm
+        related: structure.planning.pc-sag
+      rule: 表では鉄骨梁は1、デッキプレート版は1.5です。大きいのは床版の方です。
+      applicability:
+      - 波形の鋼板とコンクリートが一緒に働く床を想像します。机や本棚を置き続けると、コンクリートの変形は時間とともに進みます。これをクリープと呼びます。告示は初めのたわみから長期の影響を見込む倍率を、床版とそれを受ける鉄骨梁とで分けています。
+      numbers_exceptions:
+      - 表に該当する版を扱います。載荷実験で係数を求めたときには、その値を用いる方法もあります。
+    id: deck-factor
     number: 8
-    type: principle
-    tier: 3
-    principle: 圧縮と曲げの組合せ検定
+    principle: 鉄骨梁とデッキ合成スラブの変形増大係数の区別
+    tier: 2
     question:
-      prompt: 鋼柱の圧縮側で、平均圧縮応力度と圧縮側曲げ応力度をそれぞれの許容値で割った比が0.65と0.45である。両比の和を1以下とする組合せ検定について、正しい結論はどちらか。
+      prompt: 鉄骨造の床で、平成12年建設省告示第1459号の表に該当するデッキプレート版と、これを支える鉄骨梁の長期たわみを調べる。載荷実験によらず表の変形増大係数を使うとき、正しい結論はどちらか。
       choices:
-        A: 検定を満たさない
-        B: 検定を満たす
-      correct: A
-    conclusion: 圧縮が重なる側で検定比の和は1.10となり、上限1を超えます。
-    reason: 柱を真上から押すと断面全体が縮みます。そこに曲げを加えると片縁がさらに縮み、反対縁には伸ばす働きが加わります。縮みが重なる縁では、軸力と曲げが同じ部位の余裕を使います。指定した検定では0.65＋0.45＝1.10。曲げの比が0.35なら和は1で適合します。
+        A: デッキプレート版と梁で同じである
+        B: デッキプレート版の方が大きい
+      correct: B
+    prerequisites:
+    - service
+    conclusion: 表では鉄骨梁は1、デッキプレート版は1.5です。大きいのは床版の方です。
+    reason: 波形の鋼板とコンクリートが一緒に働く床を想像します。机や本棚を置き続けると、コンクリートの変形は時間とともに進みます。これをクリープと呼びます。告示は初めのたわみから長期の影響を見込む倍率を、床版とそれを受ける鉄骨梁とで分けています。
     conditions:
-    - 指定した検定では0.65＋0.45＝1.10。曲げの比が0.35なら和は1で適合します。
-    display_content:
-      lesson:
-        heading: 二つとも1未満なのにどうして？
-        mistake: 大きいほうの0.65だけを取ると、同時に働く曲げの分が抜けます。
-        takeaway: 圧縮が重なる縁で、それぞれの許容値に対する比を足す。
-        diagram: planning-combined
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P2（25194）、P26
-      supports:
-      - statement
-      - explanation
-      - conditions
+    - 表に該当する版を扱います。載荷実験で係数を求めたときには、その値を用いる方法もあります。
   - id: pc-sag
-    number: 71
+    number: 9
     type: rule
     tier: 3
     principle: PC梁の変形増大係数
@@ -316,6 +431,7 @@ sections:
         - - '1.0'
           - '4'
           - '4'
+        related: structure.planning.deck-factor
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -341,9 +457,38 @@ sections:
       - conditions
       url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
     prerequisites:
-    - deflect
+    - service
+  - id: interaction
+    number: 10
+    type: principle
+    tier: 3
+    principle: 鋼柱で圧縮と曲げが同時に働く側の照査
+    question:
+      prompt: 鋼柱に圧縮力と曲げモーメントが同時に作用する。同じ縁で圧縮が重なり、平均圧縮応力度は許容圧縮応力度の65％、曲げ応力度は許容曲げ応力度の45％である。通常の線形の組合せ検定について、正しい結論はどちらか。
+      choices:
+        A: 検定比は1を超え、条件を満たさない
+        B: 検定比は1以下で、条件を満たす
+      correct: A
+    conclusion: 圧縮が重なる側で検定比の和は1.10となり、上限1を超えます。
+    reason: 柱を真上から押すと断面全体が縮みます。そこに曲げを加えると片縁がさらに縮み、反対縁には伸ばす働きが加わります。縮みが重なる縁では、軸力と曲げが同じ部位の余裕を使います。指定した検定では0.65＋0.45＝1.10。曲げの比が0.35なら和は1で適合します。
+    conditions:
+    - 線形の検定では0.65＋0.45＝1.10です。曲げの比を0.35まで下げれば、和がちょうど1で、この検定を満たします。
+    display_content:
+      lesson:
+        heading: 二つとも1未満なのにどうして？
+        mistake: 大きいほうの0.65だけを取ると、同時に働く曲げの分が抜けます。
+        takeaway: 圧縮が重なる縁で、それぞれの許容値に対する比を足す。
+        diagram: planning-combined
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P2（25194）、P26
+      supports:
+      - statement
+      - explanation
+      - conditions
   - id: fire-end
-    number: 72
+    number: 11
     type: rule
     tier: 1
     principle: 耐火性能と倒壊防止の目標
@@ -388,7 +533,7 @@ sections:
   title: 耐震計算の選び方
   principles:
   - id: scope
-    number: 9
+    number: 12
     type: rule
     tier: 1
     principle: 木造二階建てと面積の境界
@@ -439,12 +584,12 @@ sections:
       - conditions
       url: https://laws.e-gov.go.jp/law/325AC0000000201
   - id: choice
-    number: 10
+    number: 13
     type: identification
     tier: 1
     principle: ルート2と3の照査対象
     question:
-      prompt: 耐震計算ルート2と3を比べる。各階が大地震時に発揮できる水平耐力を計算し、必要な水平耐力と直接比べる方法について、正しい結論はどちらか。
+      prompt: 耐震計算で、建物が崩壊形に達するときに各階が負担できる水平力を求め、地震に対して各階に必要な値と直接比べる。この検討を行う方法について、正しい結論はどちらか。
       choices:
         A: 許容応力度等計算のルート2に当たる
         B: 保有水平耐力計算のルート3に当たる
@@ -469,6 +614,9 @@ sections:
           - 形状や部材の条件
         - - '3'
           - 水平耐力と必要量
+        more_title: ルート1で壁や柱の量を確かめた場合は？
+        more: 壁の多い低層RC造で、ルート1の適用条件と必要な計算をすべて満たした場合、各階の保有水平耐力を直接求める必要はありません。より詳しく確かめたい場合には、上位のルートを選んでその計算を行えます。
+        related: structure.planning.switch
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -485,8 +633,38 @@ sections:
       - explanation
       - conditions
       url: https://laws.e-gov.go.jp/law/325CO0000000338
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P3（18214）、P4（23262）、P33
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第81条第3項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+    - kind: notification
+      title: 平成19年国土交通省告示第593号
+      locator: 第二号
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 2025年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問17 肢1
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
   - id: height
-    number: 11
+    number: 14
     type: rule
     tier: 2
     principle: ルート2を選べる高さ
@@ -517,6 +695,9 @@ sections:
           - 満たす
         - - 32m
           - 満たさない
+        more_title: 31m以下なら細長い建物も通る？
+        more: RC造のルート2-1では、地上高さを検討方向の架構の幅で割った塔状比も見ます。高さ28m、幅6mなら28÷6≒4.67で、上限4を超えます。直交方向が14mあっても、検討方向の幅には使えません。
+        related: structure.planning.uplift
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -533,35 +714,6 @@ sections:
       - explanation
       - conditions
       url: https://laws.e-gov.go.jp/law/325CO0000000338
-    prerequisites:
-    - choice
-  - id: tower
-    number: 12
-    type: rule
-    tier: 2
-    principle: 塔状比とルート2の適否
-    question:
-      prompt: RC造のルート2-1で、地上部分の高さは28m、検討方向の架構幅は6m、直交方向は14mである。告示第1791号の塔状比は地上部分の高さを検討方向の架構幅で割る。塔状比の条件について、正しい結論はどちらか。
-      choices:
-        A: ルート2-1の条件を満たす
-        B: ルート2-1の条件を満たさない
-      correct: B
-    conclusion: 検討方向の塔状比は28÷6で約4.67となり、上限4を超えます。
-    reason: 水平力の矢印に沿って建物を切った立面を想像します。その方向に足元が狭いほど、同じ高さで建物を倒そうとする力に対し、両端の柱の間隔を使いにくくなります。
-    conditions:
-    - 28mの高さなら幅7mでちょうど4です。塔状比は単位のない比で、各方向を個別に調べます。
-    display_content:
-      rule: 検討方向の塔状比は28÷6で約4.67となり、上限4を超えます。
-      applicability:
-      - 水平力の矢印に沿って建物を切った立面を想像します。その方向に足元が狭いほど、同じ高さで建物を倒そうとする力に対し、両端の柱の間隔を使いにくくなります。
-      numbers_exceptions:
-      - 28mの高さなら幅7mでちょうど4です。塔状比は単位のない比で、各方向を個別に調べます。
-      lesson:
-        heading: 長い辺と短い辺のどちらで割る？
-        mistake: 14mで割った2は直交方向の値です。高さが31m以下でも細長さの確認は残ります。
-        takeaway: 矢印と平行な幅を分母に置く。
-        diagram: planning-tower
-    sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
       locator: PDF P4（20132・21242）、P32
@@ -580,15 +732,15 @@ sections:
     prerequisites:
     - choice
   - id: switch
-    number: 13
+    number: 15
     type: rule
     tier: 2
     principle: 偏心率が上限を超えたとき
     question:
-      prompt: 高さ28mのRC造で、許容応力度等計算の検討中に地上階の偏心率が0.18と分かった。壁配置は変えず、通常のルート2または3で設計を進める。正しい結論はどちらか。
+      prompt: 高さ28mのRC造で、ある地上階の偏心率が0.18となった。この値のまま、通常のルート2とルート3のどちらで検討を進めるか。ほかの適用条件は満たすとき、正しい結論はどちらか。
       choices:
         A: ルート2の偏心率の条件を満たす
-        B: ルート3に移って耐力の確認を行う
+        B: ルート2の条件を外れ、ルート3で検討する
       correct: B
     conclusion: 0.18はルート2の上限0.15を超えるので、この二つの方法ならルート3で検討します。
     reason: 偏心率が大きいと床が回り、端の柱や壁で変形が大きくなり得ます。ルート3ではこの偏りを必要保有水平耐力の割増しなどに反映し、各階の抵抗力が足りるかを調べます。
@@ -602,7 +754,7 @@ sections:
       - 他の必要な安全確認も満たすことが前提です。
       lesson:
         heading: 壁の位置を変えずに何を確かめる？
-        mistake: 0.15ちょうどまではルート2のこの条件を満たします。上回ったときも、方法を変えただけで安全が確定するわけではありません。
+        mistake: 高さ28mは31m以下でも、平面の偏りの条件は別に満たす必要があります。壁や重い設備の位置を変え、偏心率を0.15以下にできれば、この条件を満たせます。
         takeaway: 偏りの上限を超えたら、配置か計算方法を見直す。
         table:
         - - 偏心率
@@ -611,6 +763,7 @@ sections:
           - 上限と一致
         - - '0.18'
           - 上限を超える
+        related: structure.planning.choice
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -629,80 +782,138 @@ sections:
       url: https://laws.e-gov.go.jp/law/325CO0000000338
     prerequisites:
     - choice
-  - id: simple
-    number: 14
+  - id: rc-unit
+    number: 16
     type: rule
     tier: 2
-    principle: 壁の多い低層RC造のルート1
+    principle: ルート1での単位強度の割増し
     question:
-      prompt: 高さ12m、地上3階のRC造で、耐力壁と柱の断面積の確認、せん断設計など、ルート1の適用条件と必要な検討を全て満たした。ルート1を選ぶ場合、正しい結論はどちらか。
+      prompt: 高さ15mのRCラーメン造で、耐震計算ルート1の壁量・柱量を平成19年国土交通省告示第593号第二号イで調べる。無開口の耐力壁の水平断面積は同じで、コンクリートの設計基準強度Fcを18から24N/mm²に上げた。壁の断面積に掛ける単位強度について、正しい結論はどちらか。
       choices:
-        A: 保有水平耐力の算定は省略できる
-        B: 保有水平耐力の算定も必要になる
-      correct: A
-    conclusion: RC造のルート1を成立させれば、保有水平耐力を直接求める必要はありません。
-    reason: 壁や柱が十分にあると、水平力を広い断面で受け止められます。ルート1ではこれらの量や急なせん断破壊を防ぐ条件を確かめ、強度を確保します。
+        A: 単位強度は変更前と同じになる
+        B: 単位強度は変更前より大きくなる
+      correct: B
+    conclusion: Fcを18から24N/mm²に上げると、断面積に掛ける係数αが1から約1.15に増えます。
+    reason: 壁量の式で耐力壁が受け持つ項は2.5αAwです。Awはその方向の壁を水平に切った面積です。同じ広さの切り口でも、コンクリートの強度に応じて単位面積当たりの評価を変えます。
     conditions:
-    - 部材に生じる応力度を許容値と比べる一次設計は行います。
+    - FcをN/mm²で表すと、18未満でα＝1、18以上でα＝√(Fc÷18)、上限は√2です。24なら√(24÷18)≒1.15となります。
     display_content:
-      rule: RC造のルート1を成立させれば、保有水平耐力を直接求める必要はありません。
+      rule: Fcを18から24N/mm²に上げると、断面積に掛ける係数αが1から約1.15に増えます。
       applicability:
-      - 壁や柱が十分にあると、水平力を広い断面で受け止められます。ルート1ではこれらの量や急なせん断破壊を防ぐ条件を確かめ、強度を確保します。
+      - 壁量の式で耐力壁が受け持つ項は2.5αAwです。Awはその方向の壁を水平に切った面積です。同じ広さの切り口でも、コンクリートの強度に応じて単位面積当たりの評価を変えます。
       numbers_exceptions:
-      - 部材に生じる応力度を許容値と比べる一次設計は行います。
+      - FcをN/mm²で表すと、18未満でα＝1、18以上でα＝√(Fc÷18)、上限は√2です。24なら√(24÷18)≒1.15となります。
       lesson:
-        heading: 低い建物なら何も計算しなくてよい？
-        mistake: ルート3で求める終局時の耐力を、全てのルートで計算するわけではありません。高さだけでルート1が決まるわけでもありません。
-        takeaway: 低層RCのルート1では、壁・柱の量と壊れ方を先に見る。
+        heading: 壁の面積が同じでも評価が変わる？
+        mistake: 壁が増えたわけではありません。変わるのは単位強度2.5αです。Fcを36N/mm²からさらに上げても、αは上限に達しているので変わりません。
+        takeaway: 壁の面積と、面積に掛ける強度の係数を分けて見る。
         table:
-        - - RC造のルート1
-          - 扱い
-        - - 許容応力度の検討
-          - 行う
-        - - 保有水平耐力の算定
-          - 省略可
+        - - Fc（N/mm²）
+          - 割増し係数α
+        - - '18'
+          - '1'
+        - - '24'
+          - 約1.15
+        - - 36以上
+          - √2
+        more_title: Fcを36から54に上げたら？
+        more: 強度の補正には上限があります。54÷18＝3の平方根をそのまま使うと過大です。36N/mm²で既に上限の√2に達するので、以後はこの計算で数えられる効果は増えません。ルート2-1で断面積を調べる際も、告示の式の係数と上限を確かめます。
+        related: structure.planning.rc-shear
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P3（18214）、P4（23262）、P33
+      locator: PDF P8（28141）
       supports:
       - statement
       - explanation
       - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第81条第3項
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338
     - kind: notification
       title: 平成19年国土交通省告示第593号
-      locator: 第二号
+      locator: 第二号イ（1）・2.5αAwの項とαの定義
       supports:
       - statement
       - explanation
       - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006544.pdf
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P42
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1791号
+      locator: 第三第一号イ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006622.pdf
+    prerequisites:
+    - choice
+  - id: rc-shear
+    number: 17
+    type: rule
+    tier: 3
+    principle: ルート1の耐力壁のせん断設計
+    question:
+      prompt: 高さ15mのRCラーメン造で、ルート1の無開口の耐力壁を設計する。平成19年国土交通省告示第593号第二号イの式「常時のせん断力＋n×地震によるせん断力」で、常時は0kN、地震による分は120kN。耐力壁の係数nに下限値を用いる場合、正しい結論はどちらか。
+      choices:
+        A: 設計用せん断力は240kNになる
+        B: 設計用せん断力は180kNになる
+      correct: A
+    conclusion: RC造の耐力壁ではnの下限は2.0なので、0＋2.0×120＝240kNです。
+    reason: 床が横に動こうとすると、上の床から壁の上端に力が入り、下の床が壁を押し返します。このずれで壁が急にせん断破壊すると、水平力を受ける部分が失われます。ルート1では、地震によるせん断力を割り増して壁の安全を確かめます。
+    conditions:
+    - この式でRC造の柱・梁ならnの下限は1.5、耐力壁なら2.0です。式のうち倍率が掛かるのは地震による分です。
+    display_content:
+      rule: RC造の耐力壁ではnの下限は2.0なので、0＋2.0×120＝240kNです。
+      applicability:
+      - 床が横に動こうとすると、上の床から壁の上端に力が入り、下の床が壁を押し返します。このずれで壁が急にせん断破壊すると、水平力を受ける部分が失われます。ルート1では、地震によるせん断力を割り増して壁の安全を確かめます。
+      numbers_exceptions:
+      - この式でRC造の柱・梁ならnの下限は1.5、耐力壁なら2.0です。式のうち倍率が掛かるのは地震による分です。
+      lesson:
+        heading: 同じ階でも柱と壁で倍率が違う？
+        mistake: 180kNは120×1.5の結果です。RC造でも、柱や梁で使う下限値を耐力壁に当てると不足します。
+        takeaway: 部材を確かめ、地震分に倍率を掛けてから常時分を加える。
+        diagram: planning-rc-shear
+        related: structure.planning.rc-unit
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P9（20131）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成19年国土交通省告示第593号
+      locator: 第二号イ（2）・設計用せん断力の式のQL＋nQE、nとQEの定義
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006544.pdf
     prerequisites:
     - choice
   - id: rcforce
-    number: 15
+    number: 18
     type: rule
     tier: 3
     principle: RC造のルート2-1のせん断設計
     question:
-      prompt: RC造のルート2-1で、柱と梁の粘りを確保するため、告示第1791号の通常の方法でせん断破壊を防ぐ。設計用せん断力の二つの候補のうち、地震によるせん断力を所定の倍率で割り増す式の値が小さい場合、この値に対して、正しい結論はどちらか。
+      prompt: RC造のルート2-1で、柱と梁の曲げに対する安全を確認した。告示第1791号の通常の方法で、設計用せん断力に対して急激な耐力低下が起こらないことの確認について、正しい結論はどちらか。
       choices:
-        A: 急な耐力低下が起きないことを確認する
-        B: 曲げの検討が済めばこの確認を省略する
+        A: 柱と梁のせん断の確認が必要である
+        B: 柱と梁のせん断の確認を省略できる
       correct: A
-    conclusion: 割増し後の力に対し、せん断破壊などで抵抗力が急に落ちないことを確かめます。
+    conclusion: 曲げを確認した柱と梁でも、せん断力で急に耐力を失わないことを別に確かめます。
     reason: 梁端を曲げ続けると、主筋が降伏した後もしばらく回転を受け入れられます。ところが途中で斜めのひび割れが大きく開き、せん断力を伝えられなくなると、その余裕を使い切れません。
     conditions:
     - この計算では、地震時のせん断力を割り増す方法と、両端が曲げ耐力に達する場合から求める方法を比べ、小さい方の力に対して確認します。
     display_content:
-      rule: 割増し後の力に対し、せん断破壊などで抵抗力が急に落ちないことを確かめます。
+      rule: 曲げを確認した柱と梁でも、せん断力で急に耐力を失わないことを別に確かめます。
       applicability:
       - 梁端を曲げ続けると、主筋が降伏した後もしばらく回転を受け入れられます。ところが途中で斜めのひび割れが大きく開き、せん断力を伝えられなくなると、その余裕を使い切れません。
       numbers_exceptions:
@@ -730,90 +941,116 @@ sections:
       url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006622.pdf
     prerequisites:
     - strength
-  - id: alpha
-    number: 16
+    - choice
+  - id: span-routes
+    number: 19
     type: rule
-    tier: 3
-    principle: 断面積の検討に使う強度補正
+    tier: 2
+    principle: 鉄骨造ルート1-1と1-2の柱間隔の区別
     question:
-      prompt: RC造ルート2-1の壁・柱の水平断面積の検討で、設計基準強度Fcは54N/mm²。告示第1791号の割増し係数αは、Fcが18N/mm²以上なら√(Fc/18)を上限付きで使う。強度をN/mm²単位で代入したαについて、正しい結論はどちらか。
+      prompt: 地上2階、高さ9m、延べ面積400m²の鉄骨造で、最大柱間隔を10mとした。ルート1-1、1-2の順に、上限と柱間隔に限った適否を示すとき、正しい結論はどちらか。
       choices:
-        A: √3を用いる
-        B: √2を用いる
+        A: 上限は12m、6mで、1-1にのみ適合する
+        B: 上限は6m、12mで、1-2にのみ適合する
       correct: B
-    conclusion: 計算値は√3ですが、告示の上限によりαは√2です。
-    reason: この式では壁や柱の水平断面積に係数を掛け、コンクリートの強度の違いを評価します。強度を上げて数えられる効果には限度が設けられています。
+    conclusion: 10mはルート1-1の上限6mを超え、ルート1-2の上限12mには収まります。
+    reason: 平面図で隣り合う柱の中心間をたどり、最も長い区間を選びます。建物全体の端から端の長さとは区別します。
     conditions:
-    - 54÷18＝3です。36N/mm²で既に√(36÷18)＝√2に達するため、それより強くしてもこの係数は変わりません。
+    - 1-2では地上階数や延べ面積などの条件も確認します。柱間隔に入るだけでルートは確定しません。
     display_content:
-      rule: 計算値は√3ですが、告示の上限によりαは√2です。
+      rule: 10mはルート1-1の上限6mを超え、ルート1-2の上限12mには収まります。
       applicability:
-      - この式では壁や柱の水平断面積に係数を掛け、コンクリートの強度の違いを評価します。強度を上げて数えられる効果には限度が設けられています。
+      - 平面図で隣り合う柱の中心間をたどり、最も長い区間を選びます。建物全体の端から端の長さとは区別します。
       numbers_exceptions:
-      - 54÷18＝3です。36N/mm²で既に√(36÷18)＝√2に達するため、それより強くしてもこの係数は変わりません。
+      - 1-2では地上階数や延べ面積などの条件も確認します。柱間隔に入るだけでルートは確定しません。
       lesson:
-        heading: 強度を上げた分はどこまで数える？
-        mistake: √3は上限を当てる前の値です。コンクリート自体の強度に上限が付いたという意味ではありません。
-        takeaway: 平方根を求めて、最後に√2と小さいほうを採る。
-        table:
-        - - Fc（N/mm²）
-          - 計算値
-          - 採用値
-        - - '18'
-          - '1'
-          - '1'
-        - - '36'
-          - √2
-          - √2
-        - - '54'
-          - √3
-          - √2
+        heading: 建物のどの長さを測る？
+        mistake: 1-1と1-2の順に上限を取り違えないようにします。柱間隔が6mちょうどなら、両方で間隔の条件を満たします。
+        takeaway: 柱割りの最大値を、そのルートの上限に照らす。
+        diagram: planning-span
+        related: structure.planning.checks
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P42
+      locator: PDF P40
       supports:
       - statement
       - explanation
       - conditions
     - kind: notification
-      title: 昭和55年建設省告示第1791号
-      locator: 第三第一号イ
+      title: 平成19年国土交通省告示第593号
+      locator: 第一号イ（1）及びロ（2）
       supports:
       - statement
       - explanation
       - conditions
-      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006622.pdf
-  - id: span
-    number: 17
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006544.pdf
+    - kind: official_exam
+      title: 2026年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問17 肢1
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: official_exam
+      title: 2024年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問17 肢1
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P6（06171）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    prerequisites:
+    - choice
+  - id: checks
+    number: 20
     type: rule
     tier: 2
-    principle: 鉄骨のルート1-2の柱間隔
+    principle: 鉄骨造ルート1-2の変形の照査
     question:
-      prompt: 一般的な地上2階の鉄骨造で、高さ9m、軒高7m、延べ面積400m²、最大柱間隔10mとする。耐震計算ルート1-2の柱間隔の条件について、正しい結論はどちらか。
+      prompt: 鉄骨造ルート1-2を適用し、標準せん断力係数を0.3として各階の偏心率が0.15以下であることを確認した。このルート固有の数値照査として、層間変形角と剛性率について、正しい結論はどちらか。
       choices:
-        A: 上限を超えている
-        B: 上限以内にある
-      correct: B
-    conclusion: ルート1-2の柱間隔は12m以下です。10mはこの範囲に入ります。
-    reason: 平面図で隣り合う柱の中心間をたどり、最も長い区間を選びます。建物全体の端から端の長さとは区別します。
+        A: 二つとも確認を省略できる
+        B: 二つとも確認を行う必要がある
+      correct: A
+    conclusion: ルート1-2では偏心率の確認が必要ですが、層間変形角と剛性率の数値照査は要求されません。
+    reason: 偏心率は平面の中で重さと抵抗の中心がずれる程度、層間変形角は上下の床のずれの割合、剛性率は他の階と比べた硬さの目安です。規模や構造に応じて照査の組合せが異なります。
     conditions:
-    - 同じ地上2階でもルート1-1の柱間隔は6m以下です。ルート1-2の他の条件は別に確かめます。
+    - 同じ鉄骨造でもルート2では三つとも確認します。
     display_content:
-      rule: ルート1-2の柱間隔は12m以下です。10mはこの範囲に入ります。
+      rule: ルート1-2では偏心率の確認が必要ですが、層間変形角と剛性率の数値照査は要求されません。
       applicability:
-      - 平面図で隣り合う柱の中心間をたどり、最も長い区間を選びます。建物全体の端から端の長さとは区別します。
+      - 偏心率は平面の中で重さと抵抗の中心がずれる程度、層間変形角は上下の床のずれの割合、剛性率は他の階と比べた硬さの目安です。規模や構造に応じて照査の組合せが異なります。
       numbers_exceptions:
-      - 同じ地上2階でもルート1-1の柱間隔は6m以下です。ルート1-2の他の条件は別に確かめます。
+      - 同じ鉄骨造でもルート2では三つとも確認します。
       lesson:
-        heading: 建物のどの長さを測る？
-        mistake: 6mを全てのルート1に当てると、長いスパンを認める区分を見落とします。
-        takeaway: 柱割りの最大値を、そのルートの上限に照らす。
-        diagram: planning-span
+        heading: 確認する三つの量はいつもセット？
+        mistake: 地震力を大きくすればどの確認も省けるという意味ではありません。ルート1-2で偏心率は残ります。
+        takeaway: 1-2では三つのうち平面の偏りを見る。
+        table:
+        - - ルート1-2
+          - 数値の照査
+        - - 偏心率
+          - 必要
+        - - 層間変形角
+          - 省略可
+        - - 剛性率
+          - 省略可
+        more_title: 鉄骨造で別のルートを選んだら？
+        more: ルート1-1では、層間変形角・剛性率・偏心率の三つの数値照査は求められません。ルート2で地上階の筋かいが水平力の40％を負担する場合、地震時応力の割増しの下限は1＋0.7×0.4＝1.28倍。分担率が5/7を超えると下限は1.5倍です。
+        related: structure.planning.span-routes
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P40
+      locator: PDF P8（01182）、P40
       supports:
       - statement
       - explanation
@@ -827,14 +1064,45 @@ sections:
       - conditions
     - kind: official_exam
       title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問17 肢1
+      locator: 学科Ⅳ（構造）問17 肢2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P9（18163・03183）、P43
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和55年建設省告示第1791号
+      locator: 第二第一号
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006622.pdf
+    - kind: official_exam
+      title: 2026年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問17 肢3
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: official_exam
+      title: 2021年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問18 肢1
       supports:
       - statement
       - explanation
       - conditions
       url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
   - id: tube
-    number: 18
+    number: 21
     type: rule
     tier: 3
     principle: ルート1-2の成形法と柱応力
@@ -868,6 +1136,9 @@ sections:
         - - BCP
           - プレス
           - '1.2'
+        more_title: 1階の柱脚で同じ数字を使える？
+        more: ルート2で、板厚9mmのSTKR柱を通しダイアフラム形式で接合する場合、通常は1階柱脚で地震時の力を1.4倍以上とします。ルート、鋼管の種類、接合形式がそろっているかを確かめてから係数を選びます。
+        related: structure.planning.elastic-beam
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -883,140 +1154,6 @@ sections:
       - statement
       - explanation
       - conditions
-  - id: checks
-    number: 19
-    type: rule
-    tier: 2
-    principle: 鉄骨造ルート1-2の変形の照査
-    question:
-      prompt: 鉄骨造ルート1-2を適用し、標準せん断力係数を0.3として各階の偏心率が0.15以下であることを確認した。このルート固有の数値照査として、層間変形角と剛性率について、正しい結論はどちらか。
-      choices:
-        A: 二つとも確認を省略できる
-        B: 二つとも確認を行う必要がある
-      correct: A
-    conclusion: ルート1-2では偏心率の確認が必要ですが、層間変形角と剛性率の数値照査は要求されません。
-    reason: 偏心率は平面の中で重さと抵抗の中心がずれる程度、層間変形角は上下の床のずれの割合、剛性率は他の階と比べた硬さの目安です。規模や構造に応じて照査の組合せが異なります。
-    conditions:
-    - 同じ鉄骨造でもルート2では三つとも確認します。
-    display_content:
-      rule: ルート1-2では偏心率の確認が必要ですが、層間変形角と剛性率の数値照査は要求されません。
-      applicability:
-      - 偏心率は平面の中で重さと抵抗の中心がずれる程度、層間変形角は上下の床のずれの割合、剛性率は他の階と比べた硬さの目安です。規模や構造に応じて照査の組合せが異なります。
-      numbers_exceptions:
-      - 同じ鉄骨造でもルート2では三つとも確認します。
-      lesson:
-        heading: 確認する三つの量はいつもセット？
-        mistake: 地震力を大きくすればどの確認も省けるという意味ではありません。ルート1-2で偏心率は残ります。
-        takeaway: 1-2では三つのうち平面の偏りを見る。
-        table:
-        - - ルート1-2
-          - 数値の照査
-        - - 偏心率
-          - 必要
-        - - 層間変形角
-          - 省略可
-        - - 剛性率
-          - 省略可
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P8（01182）、P40
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 平成19年国土交通省告示第593号
-      locator: 第一号ロ
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問17 肢2
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: brace
-    number: 20
-    type: rule
-    tier: 3
-    principle: 筋かい分担率が小さい階の割増し
-    question:
-      prompt: 鉄骨造のルート2で、ある地上階の水平力の40％を筋かいが負担する。告示第1791号で分担率βが5/7以下のとき、地震時応力の割増し倍率の下限は1＋0.7βである。割増し前の地震時せん断力100kNに下限を用いるとき、正しい結論はどちらか。
-      choices:
-        A: 142kNとなる
-        B: 128kNとなる
-      correct: B
-    conclusion: 筋かいが受け持つ割合は0.40なので、倍率の下限は1.28です。
-    reason: 床を横に押す力を、柱梁の枠と斜めの筋かいが分け合います。βはそのうち筋かいが引き受ける水平力の割合です。筋かいへの依存が大きいほど、この区間では必要な割増しも大きくなります。
-    conditions:
-    - 0.40＜5/7なので、100×(1＋0.7×0.40)＝128kNです。
-    display_content:
-      rule: 筋かいが受け持つ割合は0.40なので、倍率の下限は1.28です。
-      applicability:
-      - 床を横に押す力を、柱梁の枠と斜めの筋かいが分け合います。βはそのうち筋かいが引き受ける水平力の割合です。筋かいへの依存が大きいほど、この区間では必要な割増しも大きくなります。
-      numbers_exceptions:
-      - 0.40＜5/7なので、100×(1＋0.7×0.40)＝128kNです。
-      lesson:
-        heading: 40％と残りの60％、どちらを使う？
-        mistake: 142kNは枠の分担率0.60を使った結果です。階全体の水平力を分母に取り、分子を確認します。
-        takeaway: 斜材の分担率βから倍率を出し、地震時応力に掛ける。
-        diagram: planning-brace
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P9（18163・03183）、P43
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和55年建設省告示第1791号
-      locator: 第二第一号
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006622.pdf
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問17 肢3
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: foot
-    number: 21
-    type: rule
-    tier: 3
-    principle: STKR柱脚に必要な割増し
-    question:
-      prompt: 鉄骨造ルート2で、板厚9mmのJIS G 3466適合の冷間成形角形鋼管（STKR）を1階の柱に使い、柱梁接合は通しダイアフラム形式とする。特別な調査等による例外を使わない。告示第1791号で1階柱脚の地震時の力に掛ける倍率の下限について、正しい結論はどちらか。
-      choices:
-        A: 1.3倍とする
-        B: 1.4倍とする
-      correct: B
-    conclusion: 通しダイアフラム形式のこのSTKR柱では、1階柱脚の地震時の力を1.4倍以上にします。
-    reason: 建物を横に押すと、柱の下端は基礎に力を渡しながら曲げを受けます。柱梁接合部での柱と梁の曲げ耐力の比とは別に、1階柱脚を割り増した力で検討します。
-    conditions:
-    - 対象は板厚6mm以上の所定の一般構造用角形鋼管です。
-    display_content:
-      rule: 通しダイアフラム形式のこのSTKR柱では、1階柱脚の地震時の力を1.4倍以上にします。
-      applicability:
-      - 建物を横に押すと、柱の下端は基礎に力を渡しながら曲げを受けます。柱梁接合部での柱と梁の曲げ耐力の比とは別に、1階柱脚を割り増した力で検討します。
-      numbers_exceptions:
-      - 対象は板厚6mm以上の所定の一般構造用角形鋼管です。
-      lesson:
-        heading: 柱の上と下で同じ照査をする？
-        mistake: 1.3倍は落とし込みを除く内ダイアフラム形式での下限です。通し形式ではこの値を使えません。
-        takeaway: STKRの1階柱脚は、鋼管の厚さと接合形式まで見る。
-        diagram: planning-foot
-    sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
       locator: PDF P8（23183）、P41
@@ -1032,138 +1169,13 @@ sections:
       - explanation
       - conditions
       url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006622.pdf
-  - id: uplift
-    number: 22
-    type: principle
-    tier: 3
-    principle: 塔状建物の転倒と杭の引抜き
-    question:
-      prompt: RC造のルート3で地上部分の塔状比が5の建物を検討する。地震で片側の杭に引抜きが生じる。杭の極限支持力から転倒への抵抗を確認する場合、正しい結論はどちらか。
-      choices:
-        A: 圧縮側と引抜き側を分けて調べる
-        B: 圧縮側の値を両側に共通に使う
-      correct: A
-    conclusion: 押し込まれる杭と引き上げられる杭で、抵抗できる力をそれぞれ調べます。
-    reason: 高い位置を横に押すと建物は足元を中心に回ろうとし、片側が沈み反対側が浮こうとします。押込みには杭先端の下の地盤も抵抗しますが、引き上げるときに先端を下から支える力は使えません。ここでは塔状比が4を超え、杭の抵抗で転倒を検討する場合を考えます。
-    conditions:
-    - ここでは塔状比が4を超え、杭の抵抗で転倒を検討する場合を考えます。
-    display_content:
-      lesson:
-        heading: 同じ杭でも力の向きで何が違う？
-        mistake: 圧縮の極限支持力が大きくても、引抜き時の周面の抵抗などが同じだけあるとは限りません。
-        takeaway: 転倒を考えたら、沈む側と浮く側に別々の矢印を描く。
-        diagram: planning-uplift
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P4（20135）、P32
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: rc-unit
-    number: 73
-    type: rule
-    tier: 2
-    principle: ルート1での単位強度の割増し
-    question:
-      prompt: 高さ15mのRCラーメン造で、耐震計算ルート1の壁量・柱量を平成19年国土交通省告示第593号第二号イで調べる。無開口の耐力壁の水平断面積は同じで、コンクリートの設計基準強度Fcを18から24N/mm²に上げた。壁の断面積に掛ける単位強度について、正しい結論はどちらか。
-      choices:
-        A: 単位強度は変更前と同じになる
-        B: 単位強度は変更前より大きくなる
-      correct: B
-    conclusion: Fcを18から24N/mm²に上げると、断面積に掛ける係数αが1から約1.15に増えます。
-    reason: 壁量の式で耐力壁が受け持つ項は2.5αAwです。Awはその方向の壁を水平に切った面積です。同じ広さの切り口でも、コンクリートの強度に応じて単位面積当たりの評価を変えます。
-    conditions:
-    - FcをN/mm²で表すと、18未満でα＝1、18以上でα＝√(Fc÷18)、上限は√2です。24なら√(24÷18)≒1.15となります。
-    display_content:
-      rule: Fcを18から24N/mm²に上げると、断面積に掛ける係数αが1から約1.15に増えます。
-      applicability:
-      - 壁量の式で耐力壁が受け持つ項は2.5αAwです。Awはその方向の壁を水平に切った面積です。同じ広さの切り口でも、コンクリートの強度に応じて単位面積当たりの評価を変えます。
-      numbers_exceptions:
-      - FcをN/mm²で表すと、18未満でα＝1、18以上でα＝√(Fc÷18)、上限は√2です。24なら√(24÷18)≒1.15となります。
-      lesson:
-        heading: 壁の面積が同じでも評価が変わる？
-        mistake: 壁が増えたわけではありません。変わるのは単位強度2.5αです。Fcを36N/mm²からさらに上げても、αは上限に達しているので変わりません。
-        takeaway: 壁の面積と、面積に掛ける強度の係数を分けて見る。
-        table:
-        - - Fc（N/mm²）
-          - 割増し係数α
-        - - '18'
-          - '1'
-        - - '24'
-          - 約1.15
-        - - 36以上
-          - √2
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P8（28141）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 平成19年国土交通省告示第593号
-      locator: 第二号イ（1）・2.5αAwの項とαの定義
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006544.pdf
-    prerequisites:
-    - simple
-  - id: rc-shear
-    number: 74
-    type: rule
-    tier: 3
-    principle: ルート1の耐力壁のせん断設計
-    question:
-      prompt: 高さ15mのRCラーメン造で、ルート1の無開口の耐力壁を設計する。平成19年国土交通省告示第593号第二号イの式「常時のせん断力＋n×地震によるせん断力」で、常時は0kN、地震による分は120kN。耐力壁の係数nに下限値を用いる場合、正しい結論はどちらか。
-      choices:
-        A: 設計用せん断力は240kNになる
-        B: 設計用せん断力は180kNになる
-      correct: A
-    conclusion: RC造の耐力壁ではnの下限は2.0なので、0＋2.0×120＝240kNです。
-    reason: 床が横に動こうとすると、上の床から壁の上端に力が入り、下の床が壁を押し返します。このずれで壁が急にせん断破壊すると、水平力を受ける部分が失われます。ルート1では、地震によるせん断力を割り増して壁の安全を確かめます。
-    conditions:
-    - この式でRC造の柱・梁ならnの下限は1.5、耐力壁なら2.0です。式のうち倍率が掛かるのは地震による分です。
-    display_content:
-      rule: RC造の耐力壁ではnの下限は2.0なので、0＋2.0×120＝240kNです。
-      applicability:
-      - 床が横に動こうとすると、上の床から壁の上端に力が入り、下の床が壁を押し返します。このずれで壁が急にせん断破壊すると、水平力を受ける部分が失われます。ルート1では、地震によるせん断力を割り増して壁の安全を確かめます。
-      numbers_exceptions:
-      - この式でRC造の柱・梁ならnの下限は1.5、耐力壁なら2.0です。式のうち倍率が掛かるのは地震による分です。
-      lesson:
-        heading: 同じ階でも柱と壁で倍率が違う？
-        mistake: 180kNは120×1.5の結果です。RC造でも、柱や梁で使う下限値を耐力壁に当てると不足します。
-        takeaway: 部材を確かめ、地震分に倍率を掛けてから常時分を加える。
-        diagram: planning-rc-shear
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P9（20131）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 平成19年国土交通省告示第593号
-      locator: 第二号イ（2）・設計用せん断力の式のQL＋nQE、nとQEの定義
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006544.pdf
-    prerequisites:
-    - simple
   - id: elastic-beam
-    number: 75
+    number: 22
     type: rule
     tier: 3
     principle: ブレース架構の梁と幅厚比の例外
     question:
-      prompt: 鉄骨造ルート2で、水平力を筋かいが全て負担する方向の両端ピンのH形鋼梁を検討する。炭素鋼の基準強度は235N/mm²。崩壊メカニズム時の応力を評価し、梁が弾性範囲に留まり、有害な局部座屈も生じないことを直接確かめた。昭和55年建設省告示第1791号の幅厚比制限について、正しい結論はどちらか。
+      prompt: 鉄骨造ルート2で、水平力を筋かいが全て負担する方向の両端ピンのH形鋼梁を検討する。炭素鋼の基準強度は235N/mm²。特別な調査研究に基づき、崩壊メカニズム時の応力を評価し、梁が弾性範囲に留まり、有害な局部座屈も生じないことを直接確かめた。昭和55年建設省告示第1791号の幅厚比制限について、正しい結論はどちらか。
       choices:
         A: この梁には表の上限を超える断面も採用できる
         B: この梁にも表の上限以内の断面が必要になる
@@ -1171,18 +1183,19 @@ sections:
     conclusion: この梁には告示のただし書が使えるので、幅厚比が表の上限を超える断面も採用できます。
     reason: 幅厚比は、梁をつくる板の幅を厚さで割った値です。幅に比べて薄い板は、圧縮されると部分的に波打つことがあります。これが局部座屈です。両端をピンとした計算では、実際の端部にどれだけ曲げが生じるかまでは保証できません。
     conditions:
-    - この例では、骨組が崩壊機構をつくるときの応力でも、梁に永久変形が残らず、局部座屈の支障も生じないことを検証しています。これが部材種別FBの梁などを検討できる根拠です。
+    - この例では、崩壊機構ができるときの応力に対しても、梁が弾性範囲に留まり、有害な局部座屈を生じないことを確認しています。この確認を根拠に、表の上限を超える断面を検討できます。
     display_content:
       rule: この梁には告示のただし書が使えるので、幅厚比が表の上限を超える断面も採用できます。
       applicability:
       - 幅厚比は、梁をつくる板の幅を厚さで割った値です。幅に比べて薄い板は、圧縮されると部分的に波打つことがあります。これが局部座屈です。両端をピンとした計算では、実際の端部にどれだけ曲げが生じるかまでは保証できません。
       numbers_exceptions:
-      - この例では、骨組が崩壊機構をつくるときの応力でも、梁に永久変形が残らず、局部座屈の支障も生じないことを検証しています。これが部材種別FBの梁などを検討できる根拠です。
+      - この例では、崩壊機構ができるときの応力に対しても、梁が弾性範囲に留まり、有害な局部座屈を生じないことを確認しています。この確認を根拠に、表の上限を超える断面を検討できます。
       lesson:
         heading: 梁端が回転できれば、板も座屈しない？
         mistake: 表は原則です。筋かいの負担率が100％という情報だけで、梁の板が波打つ危険まで消えるわけではありません。
         takeaway: 例外を使うときは、架構の仮定から一歩進んで、対象の梁に生じる応力と局部座屈を確かめる。
         diagram: planning-elastic-beam
+        related: structure.planning.tube
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -1207,24 +1220,52 @@ sections:
       - explanation
       - conditions
       url: https://www.icba-info.jp/kijyunseibi/qa/kouzou.php?qid1=32&qid2=32
-    prerequisites:
-    - choice
+  - id: uplift
+    number: 23
+    type: principle
+    tier: 3
+    principle: 塔状建物の転倒と杭の引抜き
+    question:
+      prompt: RC造のルート3で地上部分の塔状比が5の建物を検討する。地震で片側の杭に引抜きが生じる。杭の極限支持力から転倒への抵抗を確認する場合、正しい結論はどちらか。
+      choices:
+        A: 圧縮側と引抜き側を分けて調べる
+        B: 圧縮側の値を両側に共通に使う
+      correct: A
+    conclusion: 押し込まれる杭と引き上げられる杭で、抵抗できる力をそれぞれ調べます。
+    reason: 高い位置を横に押すと建物は足元を中心に回ろうとし、片側が沈み反対側が浮こうとします。押込みには杭先端の下の地盤も抵抗しますが、引き上げるときに先端を下から支える力は使えません。ここでは塔状比が4を超え、杭の抵抗で転倒を検討する場合を考えます。図は力の向きを示す模式図です。
+    conditions:
+    - ここでは塔状比が4を超え、杭の抵抗で転倒を検討する場合を考えます。
+    display_content:
+      lesson:
+        heading: 同じ杭でも力の向きで何が違う？
+        mistake: 圧縮の極限支持力が大きくても、引抜き時の周面の抵抗などが同じだけあるとは限りません。
+        takeaway: 転倒を考えたら、沈む側と浮く側に別々の矢印を描く。
+        diagram: planning-uplift
+        related: structure.planning.height
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P4（20135）、P32
+      supports:
+      - statement
+      - explanation
+      - conditions
 - id: drift
   title: 層間変形と剛性率
   principles:
   - id: angle
-    number: 23
+    number: 24
     type: principle
     tier: 1
     principle: 層間変形角の測り方
     question:
-      prompt: 地震時に、ある階の下の床と上の床が地面から同じ向きにそれぞれ12mm、30mm動いた。階高は3,600mm。層間変形角を上下床の相対変位÷階高で求めるとき、正しい結論はどちらか。
+      prompt: 地震時に、ある階の下の床と上の床が地面から同じ向きにそれぞれ12mm、30mm動いた。階高は3,600mm。この階の層間変形角について、正しい結論はどちらか。
       choices:
         A: 1/120となる
         B: 1/200となる
       correct: B
     conclusion: この階で増えた横ずれは18mmなので、層間変形角は1/200です。
-    reason: 下の床に立って上の床を見ると、両方に共通する12mmの動きは見えません。上下の床に挟まれた壁を変形させるのは、残りの30−12＝18mmです。18mm÷3,600mm＝1/200です。上下の床が同じだけ動けば、この比は0です。
+    reason: 壁の下端が12mm進んだ分は、上端も一緒に運ばれています。壁を傾けるのは残りの30−12＝18mmです。この階で生じた横ずれを階高で割った値が層間変形角です。18÷3,600＝1/200です。上下が同じ量だけ動けば、床は移動してもこの角はゼロです。
     conditions:
     - 18mm÷3,600mm＝1/200です。上下の床が同じだけ動けば、この比は0です。
     display_content:
@@ -1233,6 +1274,7 @@ sections:
         mistake: 1/120は30mmをそのまま割った値です。下の床が動かない場合にはその計算が使えます。
         takeaway: 上下の床の差を、その間の高さで割る。
         diagram: planning-angle
+        related: structure.planning.limit
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -1250,7 +1292,7 @@ sections:
       - conditions
       url: https://laws.e-gov.go.jp/law/325CO0000000338
   - id: limit
-    number: 24
+    number: 25
     type: rule
     tier: 2
     principle: 層間変形角の緩和条件
@@ -1275,6 +1317,7 @@ sections:
         mistake: 原則だけなら20mmは超過です。骨組の強さを調べただけで緩和を使うことはできません。
         takeaway: 分数で迷ったら同じ階高に掛け、許す横ずれに戻す。
         demo: planning-limit
+        related: structure.planning.angle
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -1294,7 +1337,7 @@ sections:
     prerequisites:
     - angle
   - id: rock
-    number: 25
+    number: 26
     type: principle
     tier: 2
     principle: 壁脚の沈みと水平変位
@@ -1322,62 +1365,6 @@ sections:
       - statement
       - explanation
       - conditions
-  - id: ratio
-    number: 26
-    type: rule
-    tier: 2
-    principle: 剛性率の求め方
-    question:
-      prompt: ルート2で地上3階の層間変形角は下から1/200、1/400、1/600である。各階の剛性率は、その階の層間変形角の逆数を地上全階の逆数の相加平均で割る。1階の剛性率について、正しい結論はどちらか。
-      choices:
-        A: 2.0となる
-        B: 0.5となる
-      correct: B
-    conclusion: 1階の逆数は200、全階の逆数の平均は400なので、剛性率は0.5です。
-    reason: 同じ階高なら大きくずれるほど層間変形角が大きくなります。逆数にすると大小が入れ替わり、変形しやすい階ほど小さい数になります。
-    conditions:
-    - 平均は(200＋400＋600)÷3＝400。1階は200÷400＝0.5で、ルート2の下限0.6を下回ります。
-    display_content:
-      rule: 1階の逆数は200、全階の逆数の平均は400なので、剛性率は0.5です。
-      applicability:
-      - 同じ階高なら大きくずれるほど層間変形角が大きくなります。逆数にすると大小が入れ替わり、変形しやすい階ほど小さい数になります。
-      numbers_exceptions:
-      - 平均は(200＋400＋600)÷3＝400。1階は200÷400＝0.5で、ルート2の下限0.6を下回ります。
-      lesson:
-        heading: なぜ横ずれの大きな階ほど小さい値になる？
-        mistake: 2.0は平均を1階の値で割った結果です。平均と同じ階が1、それより変形しやすい階は1未満です。
-        takeaway: 各階で逆数にしてから平均し、見る階を分子に置く。
-        table:
-        - - 階
-          - 逆数
-          - 逆数÷400
-        - - 3階
-          - '600'
-          - '1.5'
-        - - 2階
-          - '400'
-          - '1.0'
-        - - 1階
-          - '200'
-          - '0.5'
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P38、P34
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第82条の6第二号イ
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338
-    prerequisites:
-    - angle
   - id: soft
     number: 27
     type: principle
@@ -1399,6 +1386,9 @@ sections:
         mistake: 屋上の移動量は下からのずれの積み重ねです。損傷しやすい階を探すときは一つずつ床の差に戻します。
         takeaway: 同じ水平力では、硬さが小さい層ほど大きくずれる。
         diagram: planning-soft
+        more_title: 各階に加わる力が同じなら？
+        more: 2階建ての上の床と中間の床を、右へそれぞれ10kNで押します。上の層は10kN、下の層は合計20kNを受けます。横ずれは層を通る力をその層の剛性で割った値です。下の層が上の2倍の硬さなら、上下のずれは同じになります。
+        related: structure.planning.ratio
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -1407,18 +1397,77 @@ sections:
       - statement
       - explanation
       - conditions
-  - id: pilotis
+  - id: ratio
     number: 28
+    type: rule
+    tier: 2
+    principle: 剛性率の求め方
+    question:
+      prompt: 地上3階、地下なしの建物で、同じ方向の層間変形角は下から1/200、1/400、1/600である。ルート2で求める1階の剛性率について、正しい結論はどちらか。
+      choices:
+        A: 2.0となる
+        B: 0.5となる
+      correct: B
+    conclusion: 1階の逆数は200、全階の逆数の平均は400なので、剛性率は0.5です。
+    reason: 剛性率は、ある階の変形しにくさを建物全体の平均と比べる指標です。まず各階の層間変形角を逆数にすると、大きくずれやすい階ほど小さな数になります。地上各階の逆数の平均は(200＋400＋600)÷3＝400。1階の逆数をこの平均で割ると200÷400＝0.5です。
+    conditions:
+    - この0.5はルート2の下限0.6を下回ります。
+    display_content:
+      rule: 1階の逆数は200、全階の逆数の平均は400なので、剛性率は0.5です。
+      applicability:
+      - 剛性率は、ある階の変形しにくさを建物全体の平均と比べる指標です。まず各階の層間変形角を逆数にすると、大きくずれやすい階ほど小さな数になります。地上各階の逆数の平均は(200＋400＋600)÷3＝400。1階の逆数をこの平均で割ると200÷400＝0.5です。
+      numbers_exceptions:
+      - この0.5はルート2の下限0.6を下回ります。
+      lesson:
+        heading: なぜ横ずれの大きな階ほど小さい値になる？
+        mistake: 2.0は平均を1階の値で割った結果です。平均と同じ階が1、それより変形しやすい階は1未満です。
+        takeaway: 各階で逆数にしてから平均し、見る階を分子に置く。
+        table:
+        - - 階
+          - 逆数
+          - 逆数÷400
+        - - 3階
+          - '600'
+          - '1.5'
+        - - 2階
+          - '400'
+          - '1.0'
+        - - 1階
+          - '200'
+          - '0.5'
+        more_title: ルート2でこのまま使える？
+        more: 通常のルート2では各階の剛性率が0.6以上必要です。1階の0.5は不足し、ちょうど0.6ならこの条件は満たします。角度を先に平均してから逆数にすると別の値になります。
+        related: structure.planning.soft
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P38、P34
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第82条の6第二号イ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+    prerequisites:
+    - angle
+  - id: pilotis
+    number: 29
     type: principle
     tier: 2
     principle: ピロティの層崩壊と対策
     question:
-      prompt: 上階にRC壁が多く、駐車場とした1階は独立柱が並ぶピロティである。大地震時に1階の柱が曲げ降伏して層崩壊に至る形を想定する。必要な水平耐力の検討について、正しい結論はどちらか。
+      prompt: 1階は駐車場のため柱が並び、上階にはRCの壁が多いピロティ建物である。1階の水平剛性と耐力が上階に比べて小さい。大地震時の崩壊の危険を調べるとき、正しい結論はどちらか。
       choices:
         A: 1階への損傷集中を見込む
         B: 全階に均等な損傷を見込む
       correct: A
-    conclusion: 1階に変形が集中する崩壊形なので、その階に集中する地震のエネルギーを見込んで耐力を確保します。
+    conclusion: 1階に大きな変形が集中するおそれがあります。上階と均等に損傷すると考えず、1階が抵抗を保てるか確かめます。
     reason: 壁で固めた上の部分はひとかたまりで動きやすく、その下で柱だけの階が大きく折れ曲がります。柱の上下端で曲がりが繰り返されると、建物全体が受けたエネルギーの多くをその階が引き受けます。ここでいう層崩壊は、特定の階に変形が集まり、その階で横方向の抵抗を保てなくなる壊れ方です。
     conditions:
     - ここでいう層崩壊は、特定の階に変形が集まり、その階で横方向の抵抗を保てなくなる壊れ方です。
@@ -1428,6 +1477,9 @@ sections:
         mistake: 階数で均等に分けると、上階があまり変形しない分まで1階の負担から差し引いてしまいます。
         takeaway: 上階の壁がどこで途切れ、その下で何が曲がるかを見る。
         diagram: planning-pilotis
+        more_title: 柱を急に壊さないためには？
+        more: 柱端で引っ張られた主筋が先に降伏すると、鉄筋が伸び、柱は回転しながら抵抗を保てます。斜めのひび割れが広がって先にせん断破壊すると、その余裕を失います。曲げ降伏を先行させても、変形が一つの階に集中する危険は別に調べます。
+        related: structure.planning.strength
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -1436,30 +1488,6 @@ sections:
       - statement
       - explanation
       - conditions
-    prerequisites:
-    - soft
-  - id: column
-    number: 29
-    type: principle
-    tier: 3
-    principle: 独立柱で先行させる降伏
-    question:
-      prompt: ある階で上階からの壁が減り、独立したRC柱に大きな層間変形が見込まれる。柱が変形を受け入れながら抵抗を保つように、曲げ降伏とせん断破壊の順序を計画する。正しい結論はどちらか。
-      choices:
-        A: せん断破壊を曲げ降伏より先にする
-        B: 曲げ降伏をせん断破壊より先にする
-      correct: B
-    conclusion: せん断に余裕を持たせ、先に曲げで主筋が降伏するようにします。
-    reason: 上下の床がずれると柱端で片側の主筋が引かれます。この鉄筋が降伏して伸び続ければ、柱端が回転して変形を受け入れられます。斜めのひび割れを横切る帯筋は、柱が途中でずれるのを抑えます。曲げ降伏後の変形に必要な帯筋や軸力の確認も行います。
-    conditions:
-    - 曲げ降伏後の変形に必要な帯筋や軸力の確認も行います。
-    display_content:
-      lesson:
-        heading: 柱のどこが傷むかで違いが出る？
-        mistake: せん断で先に壊すと、大きな変形を経験する前に横からの力を伝えにくくなります。
-        takeaway: 粘りを使う柱には、曲げ降伏後もせん断を伝える余裕を持たせる。
-        diagram: planning-column
-    sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
       locator: PDF P5（21124）、P6（21244）
@@ -1468,47 +1496,12 @@ sections:
       - explanation
       - conditions
     prerequisites:
-    - strength
     - soft
-  - id: zero
-    number: 30
-    type: principle
-    tier: 1
-    principle: 重心と剛心の一致と層の硬さ
-    question:
-      prompt: 剛床の1層を真上から見る。重さの中心と水平抵抗の中心は離れている。質量分布を保ち、全ての耐震要素の水平剛性を全方向で一律2倍にする。偶然の偏心は無視する。二つの中心の距離について、正しい結論はどちらか。
-      choices:
-        A: 元の半分になる
-        B: 元と同じになる
-      correct: B
-    conclusion: 全ての硬さを同じ倍率にしても、水平抵抗の中心である剛心は移動しません。
-    reason: 重心は重さの分布で決まります。剛心は、床が平行に動いたときに各壁が返す力の合力が通る位置です。同じ横ずれに対して全ての壁の力が2倍になっても、左右の分担の比率は同じです。各要素の位置は変えず、弾性範囲で比べます。
-    conditions:
-    - 各要素の位置は変えず、弾性範囲で比べます。
-    display_content:
-      lesson:
-        heading: 壁を全部硬くすると偏りも消える？
-        mistake: 同じ力を加えたときの平行移動は小さくなりますが、二つの中心の距離が縮むわけではありません。
-        takeaway: 剛心を動かすには、硬さの配分を変える。
-        diagram: planning-zero
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P5（07173）、P39
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第82条の6第二号ロ
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338
+- id: torsion
+  title: 偏心とねじれ
+  principles:
   - id: offset
-    number: 31
+    number: 30
     type: rule
     tier: 2
     principle: 偏心距離の方向
@@ -1533,6 +1526,7 @@ sections:
         mistake: 80cmは今回の力と平行なずれです。力を作用線に沿って動かしても回す作用は変わりません。
         takeaway: 力の線を引き、剛心から直角に測る。
         diagram: planning-offset
+        related: structure.planning.center
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -1558,12 +1552,12 @@ sections:
       - conditions
       url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
   - id: center
-    number: 32
+    number: 31
     type: principle
     tier: 2
     principle: 剛心を移動させる壁の選択
     question:
-      prompt: 剛床の西端と東端に南北方向の水平力を負担する壁が1枚ずつある。西壁が東壁より硬い。重心を中央に保ち、東壁の水平剛性だけを西壁と等しくなるまで増やす。剛心の動きについて、正しい結論はどちらか。
+      prompt: 剛床の西端と東端に、南北の水平力を負担する壁が1枚ずつある。この2枚で水平力を受け、西壁が東壁より硬い。重心を中央に保ち、東壁を西壁と同じ硬さまで補強した。剛心の動きについて、正しい結論はどちらか。
       choices:
         A: 東へ動き、重心に近づく
         B: 西へ動き、重心から離れる
@@ -1578,6 +1572,9 @@ sections:
         mistake: 西壁の方が硬かったのは補強前です。補強で増えた力は東側にあります。
         takeaway: 同じだけずらして、強く押し返す側を探す。
         demo: planning-center
+        more_title: 両方の壁を2倍にしたら？
+        more: 剛心は抵抗の割合で決まります。西と東の硬さが2対1から4対2になっても割合は同じで、剛心は動きません。西側の壁を減らして調整する場合には、建物の耐力に加え、外壁が担っていた防水や遮音をどう保つかも確かめます。
+        related: structure.planning.offset
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -1610,29 +1607,84 @@ sections:
       - explanation
       - conditions
       url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P5（07173）、P39
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P13（22252）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: perimeter
+    number: 32
+    type: principle
+    tier: 2
+    principle: ねじり剛性と壁の距離
+    question:
+      prompt: 正方形の剛床で、同じ硬さの南北方向の壁2枚を剛心の東西に対称に置く。重心と剛心を動かさず、各壁を中央寄りから外周寄りへ移す。床のねじり剛性について、正しい結論はどちらか。
+      choices:
+        A: 外周寄りのほうが大きい
+        B: 中央寄りのほうが大きい
+      correct: A
+    conclusion: 壁を外周に移すと、同じ回転角に対して壁が返す抵抗モーメントが大きくなります。
+    reason: 床を少し回すと、中心から遠いほど壁の位置で床が大きく動きます。壁が返す力が大きくなるうえ、その力を回転の中心から遠い位置で効かせられます。剛心からの距離が2倍なら、同じ小さな回転に対しこの壁の力も2倍、力の腕も2倍で、壁の寄与は4倍です。
+    conditions:
+    - 剛心からの距離が2倍なら、同じ小さな回転に対しこの壁の力も2倍、力の腕も2倍で、壁の寄与は4倍です。
+    display_content:
+      lesson:
+        heading: 同じ壁が、位置だけでなぜ効く？
+        mistake: 中央に集めても、平行移動への抵抗は同じです。回す力に対しては腕が短くなります。
+        takeaway: ねじれには、壁の硬さと中心からの距離の二乗が効く。
+        diagram: planning-perimeter
+        related: structure.planning.cross-walls
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P11（21253）、P44
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第82条の6第二号ロ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
     prerequisites:
-    - zero
-  - id: radius
+    - center
+  - id: cross-walls
     number: 33
     type: principle
     tier: 3
-    principle: 弾力半径と直交方向の壁
+    principle: 加力と直交する壁を外周に対称追加したときのねじれ
     question:
-      prompt: 東西方向の偏心率Re＝e/reを調べる。eは偏心距離、reは弾力半径。重心・剛心を保って外周に南北方向の壁を対称に加えた。東西の水平剛性は不変で、剛心周りのねじり剛性は増す。eは正とする。正しい結論はどちらか。
+      prompt: 重心が剛心より北にある剛床に、重心を通る東向きの水平力を加える。南北方向の壁を東西の端に対称に加え、重心・剛心の位置と東西の水平剛性を保つ。同じ力を加えたとき、弾性範囲の床のねじれについて、正しい結論はどちらか。
       choices:
-        A: 東西方向のReは大きくなる
-        B: 東西方向のReは小さくなる
+        A: 壁は力と直交するのでねじれ角は変わらない
+        B: 壁が回転に抵抗してねじれ角は小さくなる
       correct: B
-    conclusion: 床が回りにくくなると弾力半径が大きくなり、同じずれでも偏心率は小さくなります。
-    reason: 床が上から見て回ると、東端と西端は南北に逆向きに動きます。そこにある南北の壁が動きを押し戻すため、回転への抵抗が増します。弾力半径は、ねじり剛性を東西の水平剛性で割った値の平方根です。分母の半径が増えても、分子の距離は同じです。
+    conclusion: 床のねじれ角が小さくなり、東西方向の偏心率も下がります。
+    reason: 剛床は平面の形を保ったまま回ることができます。回転すると東端と西端は南北に逆向きに動きます。そこにある南北の壁は両端の動きを押し戻します。床を回す力のモーメントが同じでも、回転しにくくなるため、ねじれ角が小さくなります。
     conditions:
     - 弾力半径は、ねじり剛性を東西の水平剛性で割った値の平方根です。分母の半径が増えても、分子の距離は同じです。
     display_content:
       lesson:
         heading: 直角を向く壁がなぜ効く？
-        mistake: 東西に直接押し返さない壁でも、床の回転には参加します。偏心距離が0なら補強前後ともReは0です。
+        mistake: 中心間のずれが変わらなくても、偏心率は変わります。偏心率は偏心距離を弾力半径で割った値です。ねじり剛性が増して東西の水平剛性が同じなら、分母の弾力半径が大きくなります。
         takeaway: 偏心率は中心のずれと回りにくさの両方で決まる。
         diagram: planning-radius
+        more_title: ねじり剛性が4倍になったら？
+        more: 弾力半径は、ねじり剛性を調べる方向の水平剛性で割った値の平方根です。水平剛性が変わらなければ弾力半径は2倍。偏心距離が同じなら、偏心率は半分になります。
+        related: structure.planning.perimeter
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -1659,79 +1711,12 @@ sections:
       url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
     prerequisites:
     - offset
-  - id: perimeter
-    number: 34
-    type: principle
-    tier: 2
-    principle: ねじり剛性と壁の距離
-    question:
-      prompt: 正方形の剛床で、同じ硬さの南北方向の壁2枚を剛心の東西に対称に置く。重心と剛心を動かさず、各壁を中央寄りから外周寄りへ移す。床のねじり剛性について、正しい結論はどちらか。
-      choices:
-        A: 外周寄りのほうが大きい
-        B: 中央寄りのほうが大きい
-      correct: A
-    conclusion: 壁を外周に移すと、同じ回転角に対して壁が返す抵抗モーメントが大きくなります。
-    reason: 床を少し回すと、中心から遠いほど壁の位置で床が大きく動きます。壁が返す力が大きくなるうえ、その力を回転の中心から遠い位置で効かせられます。剛心からの距離が2倍なら、同じ小さな回転に対しこの壁の力も2倍、力の腕も2倍で、壁の寄与は4倍です。
-    conditions:
-    - 剛心からの距離が2倍なら、同じ小さな回転に対しこの壁の力も2倍、力の腕も2倍で、壁の寄与は4倍です。
-    display_content:
-      lesson:
-        heading: 同じ壁が、位置だけでなぜ効く？
-        mistake: 中央に集めても、平行移動への抵抗は同じです。回す力に対しては腕が短くなります。
-        takeaway: ねじれには、壁の硬さと中心からの距離の二乗が効く。
-        diagram: planning-perimeter
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P11（21253）、P44
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第82条の6第二号ロ
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338
-  - id: wall-envelope
-    number: 76
-    type: principle
-    tier: 2
-    principle: 偏心の改善と外壁の役割
-    question:
-      prompt: RC造の音楽室で、道路側の耐力壁を撤去すると重心と剛心のずれが小さくなり、他の壁で必要な耐力も確保できる。この壁は、外装と一体で雨の浸入を防ぎ、交通騒音を遮っている。防水・遮音の要求は変えず、撤去箇所を補う計画がない場合、正しい結論はどちらか。
-      choices:
-        A: 現案のまま撤去を進めてよい
-        B: 撤去を決める前に現案を見直す
-      correct: B
-    conclusion: 偏心が小さくなっても、雨と騒音を防ぐ性能を確保できないので、撤去案を見直します。
-    reason: 硬い壁が片側に偏ると、地震のときに建物がねじれやすくなります。その壁を減らして偏りを直せても、外壁を取り去った位置には雨や音の通り道ができます。離れた場所にある耐力壁はそこを塞いでくれません。
-    conditions:
-    - 代わりの外壁と継ぎ目の仕様を決めて防水・遮音を確かめたら、新しい外壁の重さや剛性も含めて配置を再検討できます。
-    display_content:
-      lesson:
-        heading: 別の壁で地震に耐えられても、何が残る？
-        mistake: 耐震上の不利が減ったことは、室内の使い勝手まで良くなった証拠にはなりません。
-        takeaway: 壁を動かすときは、力を受ける役割と、内外を仕切る役割を両方点検する。
-        diagram: planning-wall-envelope
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P13（22252）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    prerequisites:
-    - offset
+    - perimeter
 - id: wall
   title: 連層耐力壁と柱の軸力
   principles:
   - id: turn
-    number: 35
+    number: 34
     type: principle
     tier: 1
     principle: 連層耐力壁と境界梁
@@ -1751,6 +1736,9 @@ sections:
         mistake: 梁に引っ張られて壁がさらに上がると考えたら、梁を曲げたのは壁の側だと考え直します。
         takeaway: 上がる縁に取り付く梁は、曲がって押し戻す。
         diagram: planning-turn
+        more_title: 壁の一番上で、遠くの柱につなぐと？
+        more: 硬い梁で壁の頂部を外周柱につなぐと、壁の傾きに伴って片方の柱を押し、反対側を引きます。柱が軸方向の力に十分抵抗できれば、離れた柱の反力も壁を起こす向きに働きます。弾性範囲でほかの架構の剛性が同じなら、この壁と梁の組が水平力をより多く引き受けます。
+        related: structure.planning.frame
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -1759,13 +1747,20 @@ sections:
       - statement
       - explanation
       - conditions
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P12（21251）
+      supports:
+      - statement
+      - explanation
+      - conditions
   - id: middle
-    number: 36
+    number: 35
     type: principle
     tier: 2
     principle: 壁の浮上りを抑える配置
     question:
-      prompt: 左右対称で各スパンが等しい多スパンのRCラーメンに、1スパン幅の連層耐力壁を1枚設ける。基礎条件と隣接する柱・梁の仕様は同じで、左右どちらからも水平力が来る。境界梁によって壁脚の浮上りを抑えやすい配置について、正しい結論はどちらか。
+      prompt: 左右対称で各スパンが等しい3スパンのRCラーメンに、1スパン幅の連層耐力壁を1枚設ける。基礎条件と隣接する柱・梁の仕様は同じで、左右どちらからも水平力が来る。境界梁によって壁脚の浮上りを抑えやすい配置について、正しい結論はどちらか。
       choices:
         A: 中央のスパンに置く
         B: 端のスパンに置く
@@ -1780,6 +1775,7 @@ sections:
         mistake: 床のねじれには外周配置が効きます。ここで回ろうとするのは、立面の壁です。
         takeaway: 平面で床が回るのか、立面で壁が起き上がるのかを分ける。
         diagram: planning-middle
+        related: structure.planning.share
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -1791,7 +1787,7 @@ sections:
     prerequisites:
     - turn
   - id: share
-    number: 37
+    number: 36
     type: principle
     tier: 3
     principle: 境界梁の耐力と壁の負担
@@ -1811,6 +1807,9 @@ sections:
         mistake: 梁が壁の分まで水平力を肩代わりすると考えがちですが、ここでの梁の役割は壁の回転を拘束することです。
         takeaway: 横ずれのうち、壁自体を変形させる分を見る。
         diagram: planning-share
+        more_title: 梁が降伏する前なら？
+        more: 同じ変形でも、両方の境界梁がまだ弾性範囲にあり、初めの硬さが等しければ、耐力の上限だけを引き上げても反力は変わりません。違いが出るのは元の梁では耐力に達していた段階です。
+        related: structure.planning.middle
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -1821,37 +1820,8 @@ sections:
       - conditions
     prerequisites:
     - turn
-  - id: cap
-    number: 38
-    type: principle
-    tier: 3
-    principle: 壁頂部と外周柱の連結
-    question:
-      prompt: 細長い連層耐力壁の頂部を硬い梁で離れた外周柱につなぐ。柱は十分な軸剛性を持ち、接合部は力を伝えられる。他の架構の硬さを保つとき、同じ水平力に対する壁の負担割合について、正しい結論はどちらか。
-      choices:
-        A: つなぐと大きくなる傾向がある
-        B: つなぐと小さくなる傾向がある
-      correct: A
-    conclusion: 頂部の回転を外周柱で抑えると、壁を含む系が横に硬くなり、水平力の分担が増えます。
-    reason: 壁が傾くと、頂部の梁は一方の外周柱を押し、他方を引きます。離れた柱が返す上下の力は、壁の傾きを戻す向きに働きます。床が一体で横に動くとき、同じずれに強く抵抗する側ほど大きな力を引き受けます。
-    conditions:
-    - 床が一体で横に動くとき、同じずれに強く抵抗する側ほど大きな力を引き受けます。
-    display_content:
-      lesson:
-        heading: 遠くの柱が壁を助ける仕組みは？
-        mistake: 外周柱が直接引き受けるのは主に上下の力です。壁を横に押す力がそのまま柱へ逃げるわけではありません。
-        takeaway: 頂部の回転を、離れた柱の伸び縮みで止める。
-        diagram: planning-cap
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P12（21251）
-      supports:
-      - statement
-      - explanation
-      - conditions
   - id: axial
-    number: 39
+    number: 37
     type: principle
     tier: 1
     principle: 地震時の外柱と中柱の軸力
@@ -1871,6 +1841,9 @@ sections:
         mistake: 中柱が普段から支える床の面積は大きくても、重力分と地震による変動分は別です。
         takeaway: 梁端から来る上下の力を柱ごとに足す。
         diagram: planning-axial
+        more_title: 圧縮が増えた側の柱はどうなる？
+        more: 同じ断面・配筋のRC柱でも、強く押されるとコンクリートが押しつぶされるまでの変形の余裕が小さくなります。どの柱に圧縮が集まるかを見つけたら、その柱の軸力比と変形能力を確かめます。
+        related: structure.planning.gravity-drift
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -1879,30 +1852,6 @@ sections:
       - statement
       - explanation
       - conditions
-    prerequisites:
-    - frame
-  - id: ductility
-    number: 40
-    type: principle
-    tier: 2
-    principle: 変動軸力と柱の変形性能
-    question:
-      prompt: 断面・配筋と常時の軸力が等しいRC柱を比べる。地震時に外柱は大きな圧縮軸力を受け、圧縮側コンクリートの圧壊が支配的になる。軸力変動が小さい中柱に比べ、外柱の曲げ変形の余裕について、正しい結論はどちらか。
-      choices:
-        A: 小さくなりやすい
-        B: 同じ大きさに保たれる
-      correct: A
-    conclusion: 大きな圧縮を受ける外柱は、曲げでさらに縮む縁が早く圧壊しやすくなります。
-    reason: 圧縮軸力で既に縮んだ柱を曲げると、曲げの内側の縁はさらに縮みます。コンクリートが押し潰されるまでに残された縮みが少ないと、柱端が大きく回転する前に耐力が低下します。強い圧縮が支配する側での変形性能を比べています。
-    conditions:
-    - 強い圧縮が支配する側での変形性能を比べています。
-    display_content:
-      lesson:
-        heading: 同じ柱なのに、回転できる量が違う？
-        mistake: 同じ断面でも、地震の向きが反転すると外柱の軸力は変わります。曲げ耐力の大小と粘りの大小も別です。
-        takeaway: 柱の配筋と一緒に、その瞬間の押され方を見る。
-        diagram: planning-ductility
-    sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
       locator: PDF P11（21121）、P45
@@ -1911,28 +1860,31 @@ sections:
       - explanation
       - conditions
     prerequisites:
-    - axial
-  - id: pdelta
-    number: 41
+    - frame
+  - id: gravity-drift
+    number: 38
     type: principle
     tier: 2
-    principle: 横ずれ後の鉛直荷重
+    principle: 横ずれ後の鉛直荷重が傾きに及ぼす作用
     question:
-      prompt: 柱頭に鉛直下向きの荷重P＝1,000kNが作用し、柱脚に対し柱頭が水平に30mmずれた。P−Δ効果による柱脚まわりの付加モーメントの大きさをP×水平変位で求める。正しい結論はどちらか。
+      prompt: 柱頭が柱脚の真上から右へずれた。柱頭には同じ大きさの鉛直下向きの荷重が作用し続けている。変形によってこの荷重が柱脚まわりに生む付加モーメントの向きについて、正しい結論はどちらか。
       choices:
-        A: 3kN・mとなる
-        B: 30kN・mとなる
+        A: 柱頭を左へ戻す向きに働く
+        B: 柱頭をさらに右へ倒す向きに働く
       correct: B
-    conclusion: 荷重の作用線が柱脚から0.030m離れるので、付加モーメントは30kN・mです。
-    reason: まっすぐ立つ柱の中心を押すと、力の線は柱脚を通ります。頭が右へずれると、同じ重さでも柱脚の右を下向きに押すことになり、さらに右へ傾ける作用が加わります。30mm＝0.030m。1,000kN×0.030m＝30kN・mです。
+    conclusion: 柱脚より右を下向きに押す力は、柱をさらに右へ傾ける向きに働きます。
+    reason: 定規を立て、下端を支えて上端を真下に押す場面を考えます。真っすぐなら力の作用線は足元を通ります。上端が右へ移ると、同じ下向きの力でも足元の右側を押し、時計回りに回そうとします。この付加作用をP−Δ効果と呼びます。
     conditions:
     - 30mm＝0.030m。1,000kN×0.030m＝30kN・mです。
     display_content:
       lesson:
         heading: 真下に押す重さがなぜ傾きを増す？
-        mistake: 3kN・mとなるのはずれが3mmの場合です。ここで使う腕は柱の高さではありません。
-        takeaway: 変形後の重さの線から、足元まで水平に測る。
+        mistake: 左へ戻そうとするのは曲がった柱自身の抵抗です。重さによる付加作用は逆向きです。左へずれた場合には、重さはさらに左へ傾ける向きに働きます。
+        takeaway: 傾いた後の荷重の作用線を、柱脚まで真下に延ばす。
         demo: planning-pdelta
+        more_title: 操作例でずれを2倍にすると？
+        more: 付加モーメントの大きさは鉛直荷重Pと水平のずれΔの積です。1,000kNで30mmなら1,000×0.030＝30kN・m。荷重が同じで60mmまでずれれば60kN・mです。
+        related: structure.planning.axial
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -1949,11 +1901,19 @@ sections:
       - explanation
       - conditions
       url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: official_exam
+      title: 2021年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問26 肢2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
 - id: joints
   title: 棟の分離と力の伝達
   principles:
   - id: joint
-    number: 42
+    number: 39
     type: principle
     tier: 1
     principle: 伸縮の拘束と分離
@@ -1973,6 +1933,9 @@ sections:
         mistake: 継ぎ目を増やしても、鋼材が自由に伸びようとする割合は増えません。変わるのは拘束の程度です。
         takeaway: 温度変化では伸びる長さと、動ける隙間を比べる。
         diagram: planning-joint
+        more_title: 長さが縮む季節は？
+        more: 両端を固定したまま温度が下がると、今度は縮みを止めるため引張力が生じます。つなぎ目が開く側にも移動の余裕があれば、この引張力を小さくできます。
+        related: structure.planning.separation-gap
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -1990,7 +1953,7 @@ sections:
       - conditions
       url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
   - id: mixed
-    number: 43
+    number: 40
     type: principle
     tier: 1
     principle: 異種構造を一体にする条件
@@ -2018,48 +1981,19 @@ sections:
       - statement
       - explanation
       - conditions
-  - id: collision
-    number: 44
+  - id: separation-gap
+    number: 41
     type: principle
     tier: 2
-    principle: 分離した棟の接近量
+    principle: RC別棟の大地震時に簡便法で見込む間隔の選択
     question:
-      prompt: 地下まで分離した2棟について、中地震時に同じ高さの外壁が互いに近づく向きに、同時に18mmと12mm動く場合を調べる。初めの隙間は25mmで、ほかの変形を無視するとき、正しい結論はどちらか。
+      prompt: 地下まで構造的に分けたRC造の2棟で、保有水平耐力計算に用いる大地震時程度の荷重を考える。各棟の地面からともに高さ12mの位置で、エキスパンションジョイントの間隔を高さから定める簡便法を使う。2棟間で確保する間隔の目安について、正しい結論はどちらか。
       choices:
-        A: 両壁の間に隙間が残る
-        B: 両壁が接触する
+        A: 120mmとなる
+        B: 240mmとなる
       correct: B
-    conclusion: 両側から合計30mm近づこうとするため、25mmの隙間を使い切ります。
-    reason: 左の壁が右へ18mm動けば、右の壁まで残り7mmです。右の壁も左へ12mm動こうとするので、途中で当たります。接触前の自由な動きで接近量を調べる計算で、衝突後の力は別に検討します。
-    conditions:
-    - 接触前の自由な動きで接近量を調べる計算で、衝突後の力は別に検討します。
-    display_content:
-      lesson:
-        heading: 変位を足すのか、引くのか？
-        mistake: 18−12＝6mmは両方が同じ向きに動く場合の相対変位の大きさです。
-        takeaway: 隙間へ向く矢印を両側から足す。
-        diagram: planning-collision
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P10（05261）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: clearance
-    number: 45
-    type: principle
-    tier: 3
-    principle: 大地震の簡便法による間隔
-    question:
-      prompt: 地下まで分離したRC造2棟で、大地震時の間隔を検討する。向かい合う各棟について、地面からの高さHの1/100ずつを見込み、両側の和を確保する簡便法を使う。高さ12mで見込む合計について、正しい結論はどちらか。
-      choices:
-        A: 240mmとなる
-        B: 120mmとなる
-      correct: A
-    conclusion: 片側120mmずつを見込むため、両棟の合計は240mmです。
-    reason: それぞれの棟が自分の足元から傾きます。各棟で動きの余地が必要なので、同じ高さで一方の壁と相手の壁の分を足します。12mは12,000mm。12,000÷100×2＝240mmです。
+    conclusion: この簡便法では2棟の間に高さの1/50を見込み、12mなら240mmです。
+    reason: 両棟の壁が向かい合い、それぞれが相手側へ動く場面を考えます。各棟で高さの1/100を見込むと片側が120mm。同じ高さで両側を足して240mmを確保します。
     conditions:
     - 12mは12,000mm。12,000÷100×2＝240mmです。
     display_content:
@@ -2068,6 +2002,9 @@ sections:
         mistake: 120mmは一方の分です。ここでのH/50は指定した簡便法の結果で、全ての建物に一律の法定寸法ではありません。
         takeaway: 高さを合わせ、片側の見込みを両側分にする。
         diagram: planning-clearance
+        more_title: 中地震で両棟の動きが分かっていたら？
+        more: 初めの隙間が25mmで、同時に左の壁が右へ18mm、右の壁が左へ12mm動こうとすると、接近量は30mmで接触します。同じ向きに動く場合の相対移動は差の6mmです。向きと時刻をそろえてから比べます。
+        related: structure.planning.joint
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -2076,10 +2013,25 @@ sections:
       - statement
       - explanation
       - conditions
+    - kind: official_exam
+      title: 2023年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問26 肢2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P10（05261）
+      supports:
+      - statement
+      - explanation
+      - conditions
     prerequisites:
-    - collision
+    - joint
   - id: base
-    number: 46
+    number: 42
     type: principle
     tier: 2
     principle: 共通地下階の床に生じる力
@@ -2099,6 +2051,9 @@ sections:
         mistake: 全体の合力が0でも局部の応力は0とは限りません。地上より地下が広い場合も、力が広がる経路を調べます。
         takeaway: 全体の合力を求めた後、棟間の床を切ってみる。
         diagram: planning-base
+        more_title: 細長い床なら壁をどこに置く？
+        more: 床を水平に置いた梁、耐力壁を支点と考えます。両端に壁が集中すると、中央の力は遠くの端まで床を通ります。同じ量の壁でも、途中に分けて配置すると力を運ぶ距離が短くなります。床が面内で変形する場合の分担も確かめます。
+        related: structure.planning.shared-basement
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -2107,28 +2062,6 @@ sections:
       - statement
       - explanation
       - conditions
-  - id: long
-    number: 47
-    type: principle
-    tier: 2
-    principle: 細長い床の力の伝達距離
-    question:
-      prompt: 細長い長方形の平面で、床全体に一様な短辺方向の地震力が働く。短辺方向の壁を両妻面に集める案と、同じ壁量を長辺に沿ってほぼ等間隔に分ける案を比べる。床面内の力の伝達距離を短くしやすい案について、正しい結論はどちらか。
-      choices:
-        A: 両妻面に集める案である
-        B: 等間隔に分ける案である
-      correct: B
-    conclusion: 途中にも壁があると床の各部分から近くの壁へ力を渡せます。
-    reason: 真上から見ると、細長い床は水平に曲げられる梁、短辺方向の壁はその支点です。両端だけで支えれば中央付近の力も遠くの端まで運びます。途中に支点を設けると一つの区間が短くなります。各壁が有効に働き、床とつながっている場合を考えます。
-    conditions:
-    - 各壁が有効に働き、床とつながっている場合を考えます。
-    display_content:
-      lesson:
-        heading: 床を横に寝かせた梁と考えると？
-        mistake: 両妻面への配置は左右対称でも、中央から壁までの距離は大きいままです。
-        takeaway: 平面図を横向きの梁として見て、壁のない長い区間を探す。
-        diagram: planning-long
-    sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
       locator: PDF P13（25152）
@@ -2136,16 +2069,69 @@ sections:
       - statement
       - explanation
       - conditions
+    prerequisites:
+    - joint
+  - id: shared-basement
+    number: 43
+    type: rule
+    tier: 3
+    principle: 地上の割増しと一体の地下階
+    question:
+      prompt: 地上は構造的に分離した2棟で、地下は一体である。地上の鉄骨造のルート2で筋かいの水平力分担率に応じて地震時応力を割り増した。共通の地下階の一次設計で、この地上用の割増しについて、正しい結論はどちらか。
+      choices:
+        A: 地下階にも同じ割増しが必要である
+        B: 地下階ではこの割増しを省略できる
+      correct: B
+    conclusion: 地上の筋かいの分担率による割増しを、共通の地下階にそのまま適用する必要はありません。
+    reason: 地上では棟ごとに筋かいが水平力を受け持ちます。告示でこの割増しを求める階からは地階が除かれています。ただし、地上から届く力は地下で消えません。地下では両棟からの力を共通の床や壁が基礎まで運びます。
+    conditions:
+    - 例えば地上の2棟が逆向きに揺れると、全体の力が相殺されても、棟と棟の間の床には力が残ります。地下に作用する地震力と力の伝達は引き続き調べます。
+    display_content:
+      rule: 地上の筋かいの分担率による割増しを、共通の地下階にそのまま適用する必要はありません。
+      applicability:
+      - 地上では棟ごとに筋かいが水平力を受け持ちます。告示でこの割増しを求める階からは地階が除かれています。ただし、地上から届く力は地下で消えません。地下では両棟からの力を共通の床や壁が基礎まで運びます。
+      numbers_exceptions:
+      - 例えば地上の2棟が逆向きに揺れると、全体の力が相殺されても、棟と棟の間の床には力が残ります。地下に作用する地震力と力の伝達は引き続き調べます。
+      lesson:
+        heading: 地上の割増しを省くと、地下に入る力も消える？
+        mistake: 地上用の規定を地下へそのまま移す必要はありません。一方、地下の計算そのものを省くこともできません。
+        takeaway: 地上用の割増しと、地下が実際に受ける力を別々に確認する。
+        diagram: planning-shared-basement
+        related: structure.planning.base
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P10（05263）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 2023年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問26 肢3・正答肢表
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: notification
+      title: 昭和55年建設省告示第1791号
+      locator: 第二第一号・地階を除く規定
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006622.pdf
   - id: escalator
-    number: 48
+    number: 44
     type: principle
     tier: 2
     principle: 層間変形とエスカレーター
     question:
-      prompt: 二つの階にまたがるエスカレーターで、地震による上下階の横ずれを端部の滑りで逃がす方式を採用する。かかり代を十分に確保した上で、意図しない筋かい作用を防ぐには、正しい結論はどちらか。
+      prompt: 上下の階にまたがるエスカレーターの一端を固定し、他端は十分なかかり代がある水平な受け台に載せる。階どうしが長手方向にずれたとき、本体が筋かいのように突っ張るのを防ぐには、正しい結論はどちらか。
       choices:
-        A: 両端の滑りを拘束する
-        B: 所定の端部で滑りを許す
+        A: 受け台側の本体端部も水平に固定する
+        B: 受け台側の本体端部を水平に滑らせる
       correct: B
     conclusion: 床の相対移動を端部で吸収すると、斜めの本体に大きな軸力が入りにくくなります。
     reason: 上下の床が横にずれると、斜めに結んだ二点の距離が変わります。両端を止めると本体が押し縮められたり引き伸ばされたりして、筋かいのように力を受けます。滑った後も支持部に載る長さが、脱落を防ぐためのかかり代です。
@@ -2157,6 +2143,7 @@ sections:
         mistake: 両端の拘束だけでは距離の変化を逃がせません。滑りを許しても、かかり代が不足すれば脱落のおそれが残ります。
         takeaway: 動ける距離と、動いた後に載る長さを両方見る。
         diagram: planning-escalator
+        related: structure.planning.stairs
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -2168,12 +2155,12 @@ sections:
     prerequisites:
     - angle
   - id: stairs
-    number: 49
+    number: 45
     type: principle
     tier: 2
     principle: 自立できない屋外階段
     question:
-      prompt: 単独では地震時の水平力に抵抗できない屋外階段を、建物本体に構造的に接合して支える。本体の耐震設計で階段に作用する地震力について、正しい結論はどちらか。
+      prompt: 屋外階段の鉄骨柱は階段の自重を支え、柱の上下端はピン接合で筋かいはない。各階の踊り場は建物本体に水平力を伝えるよう接合した。本体の耐震設計で、階段に作用する地震力について、正しい結論はどちらか。
       choices:
         A: 接合部を介して本体に伝わる力に含める
         B: 階段自身で完結する力として扱う
@@ -2184,10 +2171,11 @@ sections:
     - 階段と本体を一体に働かせる設計で、接合部にもこの力を伝える強さが必要です。
     display_content:
       lesson:
-        heading: 外にある階段の力はどこへ行く？
-        mistake: 階段側で水平力を処理するには、独立して抵抗できる架構と基礎が必要です。
+        heading: 重さを支える柱があっても、本体に力が入る？
+        mistake: 柱は縦に押される力を支えられても、上下端が回転できて筋かいもない枠は、長方形から平行四辺形へ変形できます。独立して横からの力に抵抗させるには、筋かいなど別の仕組みが必要です。
         takeaway: 取り付け部で力を止めず、地盤までたどる。
         diagram: planning-stairs
+        related: structure.planning.escalator
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -2197,7 +2185,7 @@ sections:
       - explanation
       - conditions
   - id: hybrid
-    number: 50
+    number: 46
     type: principle
     tier: 2
     principle: RC柱と鉄骨梁の接合部
@@ -2225,27 +2213,28 @@ sections:
       - statement
       - explanation
       - conditions
-  - id: chord
-    number: 51
+  - id: chord-force
+    number: 47
     type: principle
-    tier: 3
-    principle: 柱抜け架構の上下の梁
+    tier: 2
+    principle: 柱抜け架構の上下弦材の軸力をモデルに含めるか
     question:
-      prompt: 下階で柱を抜き、上下の梁と縦材を剛接合した1層分の深いフィーレンディール架構で上階の重さを渡す。鉛直荷重で下にたわみ、全体として下に凸に曲がる中央部で、上下の梁の軸方向力について、正しい結論はどちらか。
+      prompt: 下階の柱を一部抜き、上下の梁と縦材を剛接合したフィーレンディール架構で、上階の重さを左右の柱へ渡す。架構全体が下にたわむとき、上下の梁の軸力を求める解析モデルについて、正しい結論はどちらか。
       choices:
-        A: 上の梁が圧縮、下の梁が引張りを受ける
-        B: 上の梁が引張り、下の梁が圧縮を受ける
+        A: 上下の梁の軸方向の伸び縮みを許す
+        B: 剛床とし、上下の梁の伸び縮みを拘束する
       correct: A
-    conclusion: 全体が下にたわむ中央部では、上の梁が縮み、下の梁が伸びる向きの軸力を受けます。
-    reason: 斜材を使わず、四角い枠を剛接合で連ねた架構です。上下の梁を大きな梁の上下の縁として見ると、中央で上側は内回り、下側は外回りです。離れた二つの軸力が一組で全体の曲げに抵抗します。個々の梁や縦材にも曲げとせん断が生じます。
+    conclusion: 上下の梁が軸方向に伸び縮みできるモデルで、それぞれの軸力を求めます。
+    reason: フィーレンディール架構は、斜材を使わず四角い枠を剛接合で連ねた骨組です。上下の梁を一本の深い梁の上下の縁と見ます。全体が下に凸にたわむ中央では、内側の上の梁は縮んで圧縮、外側の下の梁は伸びて引張りを受けます。
     conditions:
     - 個々の梁や縦材にも曲げとせん断が生じます。
     display_content:
       lesson:
-        heading: 梁が縦に2本並ぶと何を分け合う？
-        mistake: 上下が逆になるのは曲がる向きが逆の部分です。床を伸び縮みしないと仮定して梁の軸力を見落とさないようにします。
-        takeaway: 架構全体を一本の深い梁として、内回りと外回りを見る。
+        heading: 床が伸び縮みしないと仮定すると、何を見落とす？
+        mistake: 床が面内に変形しないと仮定して梁の伸び縮みを止めると、その伸び縮みから求める梁の軸力を正しく評価できません。
+        takeaway: 柱を抜いた位置で、上階の重さを横へ渡す梁の伸び縮みを追う。
         diagram: planning-chord
+        related: structure.planning.model
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -2254,55 +2243,21 @@ sections:
       - statement
       - explanation
       - conditions
-  - id: shared-basement
-    number: 77
-    type: rule
-    tier: 3
-    principle: 地上の割増しと一体の地下階
-    question:
-      prompt: 地上の2棟はエキスパンションジョイントで力を伝えないように分離し、地下は一体とした。地上で耐震計算ルート1やルート2を使う際に求められる割増しについて、共通の地下部分の一次設計ではどう扱うか。正しい結論はどちらか。
-      choices:
-        A: 地下でも地上用の割増しが必要になる
-        B: 地下では地上用の割増しを省略できる
-      correct: B
-    conclusion: 共通の地下部分を一次設計するとき、地上のルート1・2に特有の割増しは原則として省略できます。
-    reason: 地上では棟ごとに骨組が揺れ、力がそれぞれの足元に伝わります。地下では二つの足元が同じ床や壁でつながっています。地上の各棟に対する割増しと、一体の地下で受け渡す力の検討は、対象が違います。
-    conditions:
-    - 例えば地上の2棟が逆向きに揺れると、全体の力が相殺されても、棟と棟の間の床には力が残ります。地下に作用する地震力と力の伝達は引き続き調べます。
-    display_content:
-      rule: 共通の地下部分を一次設計するとき、地上のルート1・2に特有の割増しは原則として省略できます。
-      applicability:
-      - 地上では棟ごとに骨組が揺れ、力がそれぞれの足元に伝わります。地下では二つの足元が同じ床や壁でつながっています。地上の各棟に対する割増しと、一体の地下で受け渡す力の検討は、対象が違います。
-      numbers_exceptions:
-      - 例えば地上の2棟が逆向きに揺れると、全体の力が相殺されても、棟と棟の間の床には力が残ります。地下に作用する地震力と力の伝達は引き続き調べます。
-      lesson:
-        heading: 地上の割増しを省くと、地下に入る力も消える？
-        mistake: 地上用の規定を地下へそのまま移す必要はありません。一方、地下の計算そのものを省くこともできません。
-        takeaway: 地上用の割増しと、地下が実際に受ける力を別々に確認する。
-        diagram: planning-shared-basement
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P10（05263）
-      supports:
-      - statement
-      - explanation
-      - conditions
     - kind: official_exam
-      title: 2023年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問26 肢3・正答肢表
+      title: 2022年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問12 肢4
       supports:
       - statement
       - explanation
       - conditions
       url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
     prerequisites:
-    - base
+    - frame
 - id: high
   title: 超高層と解析モデル
   principles:
   - id: history
-    number: 52
+    number: 48
     type: identification
     tier: 1
     principle: 時刻歴応答解析の見分け
@@ -2326,6 +2281,7 @@ sections:
         mistake: 静的な荷重増分解析は荷重を段階的に増やして抵抗の変化を調べます。段階の番号は地震波の時刻ではありません。
         takeaway: 前の瞬間の動きを引き継いで地震波を追う。
         diagram: planning-history
+        related: structure.planning.durable
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -2351,7 +2307,7 @@ sections:
       - conditions
       url: https://laws.e-gov.go.jp/law/325CO0000000338
   - id: durable
-    number: 53
+    number: 49
     type: rule
     tier: 2
     principle: 超高層と耐久性等関係規定
@@ -2382,6 +2338,7 @@ sections:
           - 力と変形の推移
         - - 構造方法
           - 耐久性等の規定
+        related: structure.planning.history
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -2407,7 +2364,7 @@ sections:
       - conditions
       url: https://laws.e-gov.go.jp/law/325CO0000000338
   - id: site
-    number: 54
+    number: 50
     type: principle
     tier: 2
     principle: 同じ地域係数と地盤の違い
@@ -2427,6 +2384,9 @@ sections:
         mistake: Zは地域による違いを表す係数です。敷地ごとの土の重なりまで同じにする数ではありません。
         takeaway: 地域を決めた後、基盤から地表までの道筋を調べる。
         diagram: planning-site
+        more_title: 地表の揺れが長くゆっくり続くと？
+        more: 地表で強くなった揺れの周期が建物の固有周期に近いと、ブランコを同じリズムで何度も押すように振れが大きくなります。これが共振です。長い周期の揺れでは、固有周期の長い超高層建物に注意します。
+        related: structure.planning.wind
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -2435,30 +2395,6 @@ sections:
       - statement
       - explanation
       - conditions
-    prerequisites:
-    - history
-  - id: period
-    number: 55
-    type: principle
-    tier: 2
-    principle: 超高層と長周期地震動
-    question:
-      prompt: 長い周期の揺れが何度も続く地震動がある。その周期に一次固有周期が近い超高層棟と、一次固有周期がずっと短い低層棟で減衰の程度は同じとする。一次の共振の影響について、正しい結論はどちらか。
-      choices:
-        A: 超高層棟のほうが受けやすい
-        B: 低層棟のほうが受けやすい
-      correct: A
-    conclusion: 揺れの一往復にかかる時間が地震動の周期に近い超高層棟で、共振が起きやすくなります。
-    reason: ブランコが戻るたびに同じタイミングで押すと振れが増します。建物も固有のリズムに近い揺れを繰り返し受けると、前の揺れが残るうちに次の入力が重なります。ここでは一次の揺れ方に着目し、地震動の強い周期帯を指定しています。
-    conditions:
-    - ここでは一次の揺れ方に着目し、地震動の強い周期帯を指定しています。
-    display_content:
-      lesson:
-        heading: ゆっくりした揺れでもなぜ大きく動く？
-        mistake: 低層棟でも短周期の成分が強ければ影響を受けます。高さだけで被害の大小は決まりません。
-        takeaway: 地震動の強い周期帯と建物の周期を重ねる。
-        diagram: planning-period
-    sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
       locator: PDF P9（24261）
@@ -2466,18 +2402,20 @@ sections:
       - statement
       - explanation
       - conditions
+    prerequisites:
+    - history
   - id: wind
-    number: 56
+    number: 51
     type: principle
     tier: 2
     principle: 超高層の風による横揺れとねじれ
     question:
-      prompt: 風による振動の影響が大きい超高層建物で、側面の圧力が左右交互に変わり、その合力の作用線も平面の中心からずれる。平均風向に沿う応答のほかに着目する応答について、正しい結論はどちらか。
+      prompt: 風による振動の影響が大きい超高層建物で、平均風向に沿う振動を調べた。建物の両側面で渦が交互に生じ、風圧の分布が時々刻々変わる。さらに検討する水平面内の振動について、正しい結論はどちらか。
       choices:
-        A: 風向直交方向とねじれ方向を調べる
-        B: 風向直交方向を調べ、ねじれ方向は省く
+        A: 風向直交方向とねじれ方向を検討する
+        B: 風向直交方向を検討し、ねじれ方向は省く
       correct: A
-    conclusion: 横向きの力に加え、中心から外れた力が床を回すため、二つの応答を調べます。
+    conclusion: 風向に直角な揺れと、床が平面内で回るねじれ振動の両方を検討します。
     reason: 建物の側方で渦が交互に離れると、両側面の吸い出す力に差が生じ、風に直角な方向にも揺れます。さらにその力の線が回転の中心を外れると、ねじる作用も生じます。平均的な向きが一定でも、瞬間ごとの圧力分布は変わります。
     conditions:
     - 平均的な向きが一定でも、瞬間ごとの圧力分布は変わります。
@@ -2487,6 +2425,9 @@ sections:
         mistake: 左右の揺れを調べても、回転で隅の動きが増す分までは分かりません。
         takeaway: 平面に風の合力を描き、向きと通り道を見る。
         diagram: planning-wind
+        more_title: 風向が変わらなくても回る？
+        more: 一方の側面で風圧が強くなる位置が手前から奥に移ると、横向きの力が同じ大きさでも、中心を回そうとする向きが変わります。平均の風圧だけでは、こうした変動が見えません。
+        related: structure.planning.site
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -2496,7 +2437,7 @@ sections:
       - explanation
       - conditions
   - id: model
-    number: 57
+    number: 52
     type: principle
     tier: 1
     principle: 解析の細かさと確かめ方
@@ -2507,7 +2448,7 @@ sections:
         B: 分割を細かくしても確認が要る
       correct: B
     conclusion: 部材を細かく分けても、柱脚の回転を止める仮定自体は変わりません。
-    reason: 足元が回る柱と回らない柱を上で押すと、頂部の動きも柱脚に伝わる曲げも違います。柱を何区間に分割しても、入力で止めた回転は起きません。回転しやすさを変えたモデル同士を比べ、どの結果が変わるかを調べます。
+    reason: 同じ高さの柱の上端を同じ力で横に押します。足元が少し回れば、柱の曲げによるたわみに、足元の回転による横ずれが加わります。柱を細かく分割しても、固定と入力した足元は回りません。実際の支え方に合わせ、計算した変形を点検します。
     conditions:
     - 回転しやすさを変えたモデル同士を比べ、どの結果が変わるかを調べます。
     display_content:
@@ -2516,6 +2457,9 @@ sections:
         mistake: 細分化で減らせる計算上の誤差と、支え方を取り違えた影響を分けます。
         takeaway: 細かさの前に、動いてよい場所を点検する。
         diagram: planning-model
+        more_title: 柱脚の曲げも変わる？
+        more: 図のような1本の柱で、変形前の形でつり合いを考えると、柱脚の曲げモーメントは水平力と高さの積です。足元の回転で頂部のずれが増えても、この値は同じです。複数の柱で支える骨組では、支え方によって各柱の力の分担も変わり得ます。
+        related: structure.planning.chord-force
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -2524,147 +2468,8 @@ sections:
       - statement
       - explanation
       - conditions
-  - id: actual
-    number: 58
-    type: principle
-    tier: 1
-    principle: 荷重の代表値と実況
-    question:
-      prompt: 通常の事務室の一部を重量物の保管専用に変える。保管物の量・配置が分かり、その部分の負担は一般の事務室用の表の値を超える。床を設計するときの荷重設定について、正しい結論はどちらか。
-      choices:
-        A: 保管の実態を反映して設定する
-        B: 変更前の事務室の表の値を維持する
-      correct: A
-    conclusion: 重い物を置く位置と量が分かるので、新しい使い方に応じて床の負担を調べます。
-    reason: 同じ事務所でも、人が座る机と、書類を密に詰めた棚では床を押す強さが違います。荷重表は所定の使い方を想定した代表値で、置き方が違えば力の集まる場所も変わります。ここでは元の用途の想定を上回る保管荷重が明らかな部分を扱います。
-    conditions:
-    - ここでは元の用途の想定を上回る保管荷重が明らかな部分を扱います。
-    display_content:
-      lesson:
-        heading: 用途名を選んだら荷重は決まる？
-        mistake: 建物全体の用途名が同じでも、その場所の重さが減ることはありません。
-        takeaway: 部屋の名前から一歩進めて、何をどこに置くかを見る。
-        diagram: planning-actual
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P13（01302）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第85条第1項
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問30 肢1
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: reserve
-    number: 59
-    type: principle
-    tier: 2
-    principle: 将来の用途変更と費用
-    question:
-      prompt: 将来の機器増設が見込まれる研究棟で、床の耐荷重に適度な余裕を持たせる。初期費用が増える一方、増設時の補強費がそれ以上に減る見込みである。同じ時点の価値で比較し、他の費用が同じなら、ライフサイクルコストについて、正しい結論はどちらか。
-      choices:
-        A: 余裕を持たせる方が高くなる
-        B: 余裕を持たせる方が低くなる
-      correct: B
-    conclusion: 後の工事で節約できる額が初期の増額を上回れば、総費用は減ります。
-    reason: 建設から維持、改修などにかかる費用の合計をライフサイクルコストと呼びます。例えば同じ時点の価値で、床の増強に先に100万円かけ、後の補強費300万円を省ければ、差引き200万円減ります。ほかの費用を同じとした比較です。
-    conditions:
-    - ほかの費用を同じとした比較です。
-    display_content:
-      lesson:
-        heading: いま払う分は、いつ取り戻せる？
-        mistake: 最初の支出だけでは決まりません。増設がなければ、想定した節約が生まれない場合もあります。
-        takeaway: 余裕を持たせる費用と、将来避けられる工事を比べる。
-        table:
-        - - 費用の比較例
-          - 余裕を持たせた場合
-        - - 建設時
-          - 100万円増
-        - - 更新時
-          - 300万円減
-        - - 合計
-          - 200万円減
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P12（28302）、P13（01301）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問30 肢4
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: concrete-grade
-    number: 78
-    type: identification
-    tier: 2
-    principle: 超高層RC柱の設計基準強度
-    question:
-      prompt: 超高層の鉄筋コンクリート造集合住宅の柱について、国内でのコンクリートの使用実績を調べる。試験体が破壊したときの測定値と区別し、設計に用いた基準強度Fcで比べると、正しい結論はどちらか。
-      choices:
-        A: Fcの最高値は100N/mm²を超えている
-        B: Fcの最高値は100N/mm²以下である
-      correct: A
-    conclusion: 国内ではFcが100N/mm²を超える柱が実用化されています。東京・東池袋の超高層集合住宅ではFc160の柱を採用しました。
-    reason: 同じ平面の階が続くと、下の階の柱ほど上から多くの床の重さを受けます。柱を太くすると部屋に張り出します。コンクリートの強度を高めれば、必要な圧縮力を支えながら柱の太さを抑えやすくなります。
-    conditions:
-    - Fcは設計で基準にした圧縮強度です。上の階で柱の負担が軽くなれば、下の階と異なる強度を選ぶこともできます。
-    display_content:
-      definition: 国内ではFcが100N/mm²を超える柱が実用化されています。東京・東池袋の超高層集合住宅ではFc160の柱を採用しました。
-      distinguishing_conditions:
-      - 同じ平面の階が続くと、下の階の柱ほど上から多くの床の重さを受けます。柱を太くすると部屋に張り出します。コンクリートの強度を高めれば、必要な圧縮力を支えながら柱の太さを抑えやすくなります。
-      - Fcは設計で基準にした圧縮強度です。上の階で柱の負担が軽くなれば、下の階と異なる強度を選ぶこともできます。
-      lesson:
-        heading: なぜ下の階で高い強度が必要になる？
-        mistake: 試験結果が100N/mm²を超えたという情報から、採用したFcまでは決められません。ここでは施工報告に明示されたFcを比べます。
-        takeaway: 実用化の実績を読むときは、採用した材料と強度の記号を確認する。
-        diagram: planning-concrete-grade
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P9（23284）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: study_material
-      title: 大成建設技術センター報 第41号（2008）PCa部材を用いた高層RC建物の施工
-      locator: 16-1頁 1・2節、下層階の柱とFc150の施工例
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.taisei.co.jp/giken/report/2008_41/paper/A041_016.pdf
-    - kind: professional_body
-      title: 日本コンクリート工学会 最新技術を適用した超高層集合住宅の設計と施工
-      locator: コンクリート工学 49巻2号（2011）26〜27頁、東池袋の工事概要とFc160の柱
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jstage.jst.go.jp/article/coj/49/2/49_2_2_26/_article/-char/ja/
   - id: rc-height
-    number: 79
+    number: 53
     type: identification
     tier: 2
     principle: 高さ100mを超えるRC造の実例
@@ -2696,6 +2501,8 @@ sections:
           - 54階
         - - 構法
           - スーパーRCフレーム
+        more_title: 下の階で高強度の柱を使う理由
+        more: 下層の柱ほど上の階の重さが集まります。断面を大きくせず強い圧縮に抵抗するため、設計基準強度が100N/mm²を超えるコンクリートを柱に用いた施工例もあります。材料の強度と建物の高さは別の数値です。
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -2720,207 +2527,80 @@ sections:
       - explanation
       - conditions
       url: https://www.kajima.co.jp/news/digest/apr_2006/tokushu/tokushu.htm
-- id: repair
-  title: 耐震診断と改修
-  principles:
-  - id: age
-    number: 60
-    type: identification
-    tier: 1
-    principle: 経年指標に反映するもの
-    question:
-      prompt: 既存RC造の第一次耐震診断で、築年数が同じ2棟に、柱のひび割れや建物の傾きの程度に違いがあった。経年指標Tを決めるとき、正しい結論はどちらか。
-      choices:
-        A: 築年数が同じなら同じ値に決める
-        B: 築年数のほか現地の変状も考慮する
-      correct: B
-    conclusion: 経年指標Tには、年数に加え、ひび割れや変形など実際に生じた変状を反映します。
-    reason: 雨がかりや維持管理、過去に受けた揺れは建物ごとに違います。年数を数えるだけでは、柱に残る割れや建物の傾きは読み取れません。
-    conditions:
-    - 第一次診断で既存の状態を評価する場面です。
-    display_content:
-      definition: 経年指標Tには、年数に加え、ひび割れや変形など実際に生じた変状を反映します。
-      distinguishing_conditions:
-      - 雨がかりや維持管理、過去に受けた揺れは建物ごとに違います。年数を数えるだけでは、柱に残る割れや建物の傾きは読み取れません。
-      - 第一次診断で既存の状態を評価する場面です。
-      lesson:
-        heading: 同じ年に建っても何が違う？
-        mistake: 同じ築年なら同じ程度に傷むと仮定すると、現地で見つけた劣化の違いが評価から抜けます。
-        takeaway: 経過した年数と、今見える傷みを合わせる。
-        diagram: planning-age
-    sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P13（24252）
+      locator: PDF P9（23284）
       supports:
       - statement
       - explanation
       - conditions
-  - id: shape
-    number: 61
-    type: identification
-    tier: 1
-    principle: 診断でのピロティの扱い
-    question:
-      prompt: 既存RC造の第一次耐震診断で、上階には壁が多く、1階は壁の少ないピロティである。これによる立面形状の不利を反映して低減する指標について、正しい結論はどちらか。
-      choices:
-        A: 形状指標SDを低減する
-        B: 経年指標Tを低減する
-      correct: A
-    conclusion: 壁の配置が上下で変わる不整形さは形状指標SDに反映します。
-    reason: 1階を開放して上の階を壁で固めると、横揺れで1階が大きく変形しやすくなります。こうした階の構成による不利は、建った直後でも存在します。
-    conditions:
-    - 平面や立面の形が抵抗に与える影響を見る指標がSDです。
-    display_content:
-      definition: 壁の配置が上下で変わる不整形さは形状指標SDに反映します。
-      distinguishing_conditions:
-      - 1階を開放して上の階を壁で固めると、横揺れで1階が大きく変形しやすくなります。こうした階の構成による不利は、建った直後でも存在します。
-      - 平面や立面の形が抵抗に与える影響を見る指標がSDです。
-      lesson:
-        heading: 新築のときからあった弱点か？
-        mistake: 時間の経過で生じたひび割れや傾きは経年指標Tで扱います。開放された階の配置自体は劣化ではありません。
-        takeaway: 元の形による不利か、後から生じた傷みかを分ける。
-        diagram: planning-shape
-    sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P14（24253）
+      title: 大成建設技術センター報 第41号（2008）PCa部材を用いた高層RC建物の施工
+      locator: 16-1頁 1・2節、下層階の柱とFc150の施工例
       supports:
       - statement
       - explanation
       - conditions
-  - id: index
-    number: 62
+      url: https://www.taisei.co.jp/giken/report/2008_41/paper/A041_016.pdf
+    - kind: professional_body
+      title: 日本コンクリート工学会 最新技術を適用した超高層集合住宅の設計と施工
+      locator: コンクリート工学 49巻2号（2011）26〜27頁、東池袋の工事概要とFc160の柱
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jstage.jst.go.jp/article/coj/49/2/49_2_2_26/_article/-char/ja/
+  - id: reserve
+    number: 54
     type: principle
     tier: 2
-    principle: 第一次診断の判定値との比較
+    principle: 将来の用途変更と費用
     question:
-      prompt: 既存RC造の第一次耐震診断で、ある階・方向の構造耐震指標Is＝0.65。判定指標Iso＝Es×Z×G×Uとし、Es＝0.8、Z＝0.9、G＝U＝1.0である。Is≧Isoという条件について、正しい結論はどちらか。
+      prompt: 将来の機器増設に備えて研究棟の床に余裕を持たせる。建設時の費用は増すが、増設時の大規模な補強を避けられる可能性がある。建設から解体までのライフサイクルコストについて、正しい結論はどちらか。
       choices:
-        A: この条件を満たさない
-        B: この条件を満たす
-      correct: A
-    conclusion: 必要な目安は0.72で、実際のIsは0.65なので届きません。
-    reason: Isは建物が持つ耐震性能を表します。比べる相手のIsoは、診断次数に応じた基本値Esに地域Z、地盤G、用途Uの影響を掛けて決めます。0.8×0.9×1.0×1.0＝0.72です。Isが0.72なら等号を含むので、この比較は通ります。
+        A: 初期費用の増加分だけ総費用も増える
+        B: 将来の補強費の節約で総費用が下がり得る
+      correct: B
+    conclusion: 将来の補強費を大きく減らせれば、建設時に余分に払っても総費用は下がります。
+    reason: 建設から維持、改修などにかかる費用の合計をライフサイクルコストと呼びます。例えば同じ時点の価値で、床の増強に先に100万円かけ、後の補強費300万円を省ければ、差引き200万円減ります。ほかの費用を同じとした比較です。
     conditions:
-    - 0.8×0.9×1.0×1.0＝0.72です。Isが0.72なら等号を含むので、この比較は通ります。
+    - ほかの費用を同じとした比較です。
     display_content:
       lesson:
-        heading: 0.6を上回っても足りないのはなぜ？
-        mistake: 別の診断次数で見かける0.6を、そのまま今回の判定値にはできません。
-        takeaway: まず必要側のIsoを計算し、同じ階・方向のIsを比べる。
+        heading: いま払う分は、いつ取り戻せる？
+        mistake: 最初の支出だけでは決まりません。増設がなければ、想定した節約が生まれない場合もあります。
+        takeaway: 余裕を持たせる費用と、将来避けられる工事を比べる。
         table:
-        - - 比較する値
-          - 数値
-        - - 必要な目安Iso
-          - 0.8×0.9＝0.72
-        - - 診断した値Is
-          - '0.65'
+        - - 費用の比較例
+          - 余裕を持たせた場合
+        - - 建設時
+          - 100万円増
+        - - 更新時
+          - 300万円減
+        - - 合計
+          - 200万円減
+        related: structure.planning.load-model
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P14（24251）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: wrap
-    number: 63
-    type: principle
-    tier: 1
-    principle: 柱の繊維巻き補強
-    question:
-      prompt: 既存RC柱の周囲に、柱の長さと直角な向きに炭素繊維シートを巻く。柱の主筋は増やさず、上下の梁に繊維を定着しない。この補強で主に期待する効果について、正しい結論はどちらか。
-      choices:
-        A: 曲げに抵抗する縦方向の引張力の増加
-        B: せん断への抵抗と変形性能の向上
-      correct: B
-    conclusion: 横に巻いた繊維は柱が横に広がるのを抑え、せん断力への抵抗と粘りを高めます。
-    reason: 斜めのひび割れが開こうとすると、割れを横切る繊維が引かれます。圧縮されたコンクリートが外へ膨らもうとするときも、周囲の繊維に引張力が生じて膨らみを抑えます。繊維を柱の周方向に巻き、横補強として使う場合です。
-    conditions:
-    - 繊維を柱の周方向に巻き、横補強として使う場合です。
-    display_content:
-      lesson:
-        heading: 包帯のように巻くと、どこを押さえる？
-        mistake: 曲げで柱の片側が縦に伸びるとき、それを直接受け持つのは縦の主筋です。横巻きはその代わりにはなりません。
-        takeaway: 繊維がどの向きに引かれるかをたどる。
-        diagram: planning-wrap
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P14（02264・03254）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: retrofit
-    number: 64
-    type: principle
-    tier: 2
-    principle: 枠付きブレースによる補強
-    question:
-      prompt: 既存RCラーメンの開口に枠付き鉄骨ブレースを増設し、枠と既存躯体の接合部や基礎にも十分な耐力を確保した。建物の水平耐力に対する主な効果について、正しい結論はどちらか。
-      choices:
-        A: 水平耐力を高める
-        B: 水平耐力を低くする
-      correct: A
-    conclusion: 斜めの鋼材が水平力の一部を引き受ける経路が増え、水平耐力が上がります。
-    reason: 地震で四角い開口が斜めにゆがむと、対角線の一方が伸び、もう一方が縮みます。既存の柱や梁から枠に伝わった力を、斜材が軸方向の引張りや圧縮として受けます。補強した部分の力を基礎まで伝えられることが条件です。
-    conditions:
-    - 補強した部分の力を基礎まで伝えられることが条件です。
-    display_content:
-      lesson:
-        heading: 開口に入れた鉄骨にどう力が届く？
-        mistake: 既存柱が受け持つ割合が減っても、骨組全体が抵抗できる力まで小さくなるわけではありません。
-        takeaway: 補強前にない力の通り道を枠から基礎まで追う。
-        diagram: planning-retrofit
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P14（03253）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: slit
-    number: 65
-    type: principle
-    tier: 2
-    principle: そで壁を切り離す効果
-    question:
-      prompt: 既存RC柱と、柱の曲げ耐力に有効なそで壁が一体になっている。柱と壁の間に完全な耐震スリットを入れて縁を切り、他の補強はしない。この方向の一体断面の曲げ耐力を高める対策として、正しい結論はどちらか。
-      choices:
-        A: 耐力向上を見込める
-        B: 耐力向上を見込めない
-      correct: B
-    conclusion: そで壁が柱と一緒に曲げを受けていた分を失うため、切り離すだけで曲げ耐力は増えません。
-    reason: 柱の脇に付くそで壁が一体で働くと、柱だけの場合より広い断面で曲げを受けます。力を伝えない隙間である完全スリットを設けると、その壁を柱の一部として数えられません。壁による拘束を解いて壊れ方や変形の余裕を改善する目的とは区別します。
-    conditions:
-    - 壁による拘束を解いて壊れ方や変形の余裕を改善する目的とは区別します。
-    display_content:
-      lesson:
-        heading: 動きやすくなると強くもなる？
-        mistake: 粘りを改善する方法が、そのまま抵抗できる力を増やす方法になるとは限りません。
-        takeaway: スリットで失う断面と、得られる変形の自由を分ける。
-        diagram: planning-slit
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P14（03252）
+      locator: PDF P12（28302）、P13（01301）
       supports:
       - statement
       - explanation
       - conditions
     - kind: official_exam
       title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問25 肢4
+      locator: 学科Ⅳ（構造）問30 肢4
       supports:
       - statement
       - explanation
       - conditions
       url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+- id: repair
+  title: 耐震診断と改修
+  principles:
   - id: older-standard
-    number: 80
+    number: 55
     type: principle
     tier: 1
     principle: 耐震診断を先に行う棟
@@ -2949,6 +2629,9 @@ sections:
         - - 乙
           - 確認済み
           - 甲の後
+        more_title: 幹線道路沿いの建物なら、診断と報告は義務？
+        more: 道路をふさぐおそれに備えて自主的に調べることと、耐震改修促進法による報告義務は別です。沿道の義務を判断するときは、都道府県や市町村の計画での道路の指定、報告期限、建物の高さなどの対象条件を確かめます。
+        related: structure.planning.shape
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -2965,33 +2648,6 @@ sections:
       - explanation
       - conditions
       url: https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_fr_000043.html
-  - id: road-access
-    number: 81
-    type: rule
-    tier: 2
-    principle: 幹線道路沿いの自主診断と報告義務
-    question:
-      prompt: 幹線道路沿いにある旧耐震の建物で、所有者が地震時の道路閉塞を防ぐために耐震診断を計画した。この道路は都道府県・市町村のどちらの耐震改修促進計画にも記載がなく、他の診断義務の対象にも該当しない。耐震改修促進法上の扱いについて、正しい結論はどちらか。
-      choices:
-        A: 沿道の建物として診断・報告の義務を負う
-        B: 道路閉塞に備えて自主的に診断を行う
-      correct: B
-    conclusion: この道路は計画に記載されていないため、沿道の建物としての診断・報告義務はありません。所有者は自主的に診断を行います。
-    reason: 道路に面した建物が倒れると、がれきで避難や救援の車が通れなくなることがあります。自主的な診断で倒壊の危険を調べれば、補強を検討できます。診断を行う意義は、法的な義務の有無にかかわらずあります。
-    conditions:
-    - 同法第7条の沿道の規定では、計画に診断結果の報告期限とともに記載された道路かを確認します。さらに、倒壊時の通行障害や耐震性が不明な建物に関する法定要件も確認します。
-    display_content:
-      rule: この道路は計画に記載されていないため、沿道の建物としての診断・報告義務はありません。所有者は自主的に診断を行います。
-      applicability:
-      - 道路に面した建物が倒れると、がれきで避難や救援の車が通れなくなることがあります。自主的な診断で倒壊の危険を調べれば、補強を検討できます。診断を行う意義は、法的な義務の有無にかかわらずあります。
-      numbers_exceptions:
-      - 同法第7条の沿道の規定では、計画に診断結果の報告期限とともに記載された道路かを確認します。さらに、倒壊時の通行障害や耐震性が不明な建物に関する法定要件も確認します。
-      lesson:
-        heading: 大切な道路でも診断は自主的なの？
-        mistake: 交通量の多さから報告義務を推測しがちです。幹線道路という呼び名だけでは、計画への記載も建物の要件も分かりません。
-        takeaway: 通行を守る目的と、計画や建物の条件で決まる義務を分ける。
-        diagram: planning-road-access
-    sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
       locator: PDF P14（24301）
@@ -3007,30 +2663,218 @@ sections:
       - explanation
       - conditions
       url: https://laws.e-gov.go.jp/law/407AC0000000123
+  - id: shape
+    number: 56
+    type: identification
+    tier: 1
+    principle: 診断でのピロティの扱い
+    question:
+      prompt: 既存RC造の第一次耐震診断で、上階に壁が多く、1階には壁の少ない駐車場がある。ひび割れや傾きは見られない。この壁配置の不利を反映させるとき、正しい結論はどちらか。
+      choices:
+        A: 形状指標SDを低減する
+        B: 経年指標Tを低減する
+      correct: A
+    conclusion: 壁の配置が上下で変わる不整形さは形状指標SDに反映します。
+    reason: 1階を開放して上の階を壁で固めると、横揺れで1階が大きく変形しやすくなります。こうした階の構成による不利は、建った直後でも存在します。
+    conditions:
+    - 平面や立面の形が抵抗に与える影響を見る指標がSDです。
+    display_content:
+      definition: 壁の配置が上下で変わる不整形さは形状指標SDに反映します。
+      distinguishing_conditions:
+      - 1階を開放して上の階を壁で固めると、横揺れで1階が大きく変形しやすくなります。こうした階の構成による不利は、建った直後でも存在します。
+      - 平面や立面の形が抵抗に与える影響を見る指標がSDです。
+      lesson:
+        heading: 新築のときからあった弱点か？
+        mistake: 時間の経過で生じたひび割れや傾きは経年指標Tで扱います。開放された階の配置自体は劣化ではありません。
+        takeaway: 元の形による不利か、後から生じた傷みかを分ける。
+        diagram: planning-shape
+        more_title: 同じ年に完成した2棟なら経年指標も同じ？
+        more: 築年数が同じでも、ひび割れや建物の傾きなど、現地で確認した傷み方が違えば経年指標Tの評価も変わり得ます。設計当初からの壁配置による不利と分けて考えます。
+        related: structure.planning.older-standard
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P14（24253）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P13（24252）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: diagnosis-base
+    number: 57
+    type: principle
+    tier: 2
+    principle: 第一次診断でIsと比べる基本値の選択
+    question:
+      prompt: 既存RC造の第一次耐震診断で、ある階・方向の構造耐震指標Isが0.65となった。地域指標Z＝0.9、地盤指標G＝1.0、用途指標U＝1.0とする。構造耐震判定指標Isoとの比較に限るとき、正しい結論はどちらか。
+      choices:
+        A: IsはIsoに達していない
+        B: IsはIso以上である
+      correct: A
+    conclusion: 必要な目安は0.72で、実際のIsは0.65なので届きません。
+    reason: Isは診断した建物が持つ耐震性能です。必要な水準Isoは、診断の方法に応じた基本値Esに地域Z、地盤G、用途Uの影響を掛けて決めます。第一次診断ではEs＝0.8。したがってIso＝0.8×0.9×1.0×1.0＝0.72です。0.65は届かず、0.72ちょうどならこの比較は通ります。
+    conditions:
+    - 0.8×0.9×1.0×1.0＝0.72です。Isが0.72なら等号を含むので、この比較は通ります。
+    display_content:
+      lesson:
+        heading: 0.6を上回っても足りないのはなぜ？
+        mistake: 第二次・第三次診断の基本値0.6を使うと0.54になり、今回は誤って適合と判断します。診断の次数を先に読みます。
+        takeaway: まず必要側のIsoを計算し、同じ階・方向のIsを比べる。
+        table:
+        - - 比較する値
+          - 数値
+        - - 必要な目安Iso
+          - 0.8×0.9＝0.72
+        - - 診断した値Is
+          - '0.65'
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P14（24251）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: study_material
+      title: 国土交通省 マンションの耐震化に関する資料
+      locator: PDF P36・構造耐震判定指標の式と診断次数別の基本値
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/house/content/001374067.pdf
+  - id: wrap
+    number: 58
+    type: principle
+    tier: 1
+    principle: 柱の繊維巻き補強
+    question:
+      prompt: 既存RC柱の周囲に、柱の長さと直角な向きに炭素繊維シートを巻く。柱の主筋は増やさず、上下の梁に繊維を定着しない。この補強で主に期待する効果について、正しい結論はどちらか。
+      choices:
+        A: 曲げに抵抗する縦方向の引張力の増加
+        B: せん断への抵抗と変形性能の向上
+      correct: B
+    conclusion: 横に巻いた繊維は柱が横に広がるのを抑え、せん断力への抵抗と粘りを高めます。
+    reason: 斜めのひび割れが開こうとすると、割れを横切る繊維が引かれます。圧縮されたコンクリートが外へ膨らもうとするときも、周囲の繊維に引張力が生じて膨らみを抑えます。繊維を柱の周方向に巻き、横補強として使う場合です。
+    conditions:
+    - 繊維を柱の周方向に巻き、横補強として使う場合です。
+    display_content:
+      lesson:
+        heading: 包帯のように巻くと、どこを押さえる？
+        mistake: 曲げで柱の片側が縦に伸びるとき、それを直接受け持つのは縦の主筋です。横巻きはその代わりにはなりません。
+        takeaway: 繊維がどの向きに引かれるかをたどる。
+        diagram: planning-wrap
+        related: structure.planning.slit
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P14（02264・03254）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: retrofit
+    number: 59
+    type: principle
+    tier: 2
+    principle: 枠付きブレースによる補強
+    question:
+      prompt: 既存RCラーメンの開口に枠付き鉄骨ブレースを増設し、枠と既存躯体の接合部や基礎にも十分な耐力を確保した。建物の水平耐力に対する主な効果について、正しい結論はどちらか。
+      choices:
+        A: 水平耐力を高める
+        B: 水平耐力を低くする
+      correct: A
+    conclusion: 斜めの鋼材が水平力の一部を引き受ける経路が増え、水平耐力が上がります。
+    reason: 地震で四角い開口が斜めにゆがむと、対角線の一方が伸び、もう一方が縮みます。既存の柱や梁から枠に伝わった力を、斜材が軸方向の引張りや圧縮として受けます。補強した部分の力を基礎まで伝えられることが条件です。
+    conditions:
+    - 補強した部分の力を基礎まで伝えられることが条件です。
+    display_content:
+      lesson:
+        heading: 開口に入れた鉄骨にどう力が届く？
+        mistake: 既存柱が受け持つ割合が減っても、骨組全体が抵抗できる力まで小さくなるわけではありません。
+        takeaway: 補強前にない力の通り道を枠から基礎まで追う。
+        diagram: planning-retrofit
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P14（03253）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: slit
+    number: 60
+    type: principle
+    tier: 2
+    principle: そで壁を切り離す効果
+    question:
+      prompt: 既存RC柱の曲げ耐力に寄与しているそで壁と柱の間に、完全な耐震スリットを入れる。ほかの補強は行わない。この改修の効果について、正しい結論はどちらか。
+      choices:
+        A: 壁の拘束を解くと柱と壁の曲げ耐力も高まる
+        B: 壁の拘束を解いても曲げ耐力の向上は見込めない
+      correct: B
+    conclusion: そで壁が柱と一緒に曲げを受けていた分を失うため、切り離すだけで曲げ耐力は増えません。
+    reason: 柱の脇に付くそで壁が一体で働くと、柱だけの場合より広い断面で曲げを受けます。力を伝えない隙間である完全スリットを設けると、その壁を柱の一部として数えられません。壁による拘束を解いて壊れ方や変形の余裕を改善する目的とは区別します。
+    conditions:
+    - 壁による拘束を解いて壊れ方や変形の余裕を改善する目的とは区別します。
+    display_content:
+      lesson:
+        heading: 動きやすくなると強くもなる？
+        mistake: 粘りを改善する方法が、そのまま抵抗できる力を増やす方法になるとは限りません。
+        takeaway: スリットで失う断面と、得られる変形の自由を分ける。
+        diagram: planning-slit
+        related: structure.planning.wrap
+    sources:
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P14（03252）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 2026年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問25 肢4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    prerequisites:
+    - strength
 - id: buckling
   title: 長柱の弾性座屈
   principles:
-  - id: length
-    number: 66
+  - id: buckling-factors
+    number: 61
     type: principle
     tier: 1
-    principle: 座屈長さと限界荷重
+    principle: 座屈長さの半減とヤング係数の倍増を比べる
     question:
-      prompt: 中心圧縮を受ける一様な長柱で、弾性座屈荷重はPe＝π²EI/Lk²とする。ヤング係数Eと断面二次モーメントIを変えず、座屈長さLkを4mから2mにする。両方とも弾性座屈する場合、正しい結論はどちらか。
+      prompt: 材質・断面・座屈長さが同じ長柱を2本用意した。甲ではヤング係数を2倍にし、乙では座屈長さを半分にする。ほかの条件は変えず、一様な断面の両柱を中心圧縮する。どちらも弾性座屈する場合の座屈荷重について、正しい結論はどちらか。
       choices:
-        A: Peは元の2倍になる
-        B: Peは元の4倍になる
+        A: 甲と乙で同じになる
+        B: 乙は甲の2倍になる
       correct: B
-    conclusion: 座屈長さは分母で二乗されるため、半分にすると弾性座屈荷重は4倍になります。
-    reason: 細長い定規を両端から押すと途中が横へ逃げます。これが座屈です。同じだけ横へ逃げるにも、短い区間で弓なりになるには急に曲げる必要があり、より大きな圧縮力に耐えられます。荷重の倍率は変更前の長さを変更後の長さで割り、二乗して求めます。ここでは(4÷2)²＝4です。
+    conclusion: 基準の柱に対して甲は2倍、乙は4倍です。乙の弾性座屈荷重は甲の2倍です。
+    reason: 長い定規を両端から押すと、途中が弓なりに横へ逃げます。これが座屈です。材料の変形しにくさを示すヤング係数Eを2倍にすると、同じたわみを戻す力も2倍です。一方、曲がれる長さを半分にすると、同じ横ずれでも短い区間で急に曲げる必要があります。
     conditions:
-    - 荷重の倍率は変更前の長さを変更後の長さで割り、二乗して求めます。ここでは(4÷2)²＝4です。
+    - 弾性座屈荷重はπ²EI/Lk²です。Iは断面二次モーメント、Lkは座屈長さです。
     display_content:
       lesson:
-        heading: 短くするとどんな曲がり方になる？
-        mistake: 2倍という値は二乗を落としています。短くして材料が先に降伏する場合には、この弾性式の比較を続けられません。
-        takeaway: 長さは逆比を取って二乗する。
+        heading: 長さと材料の硬さは、同じ割合で効く？
+        mistake: 甲も乙も2倍と考えると、長さに付く二乗が抜けます。弾性座屈荷重は、ヤング係数には比例し、座屈長さの二乗には反比例します。乙の倍率は(4÷2)²＝4。これは長さを4mから2mにした例です。
+        takeaway: 材料の硬さはそのままの比で、座屈長さは逆比を二乗して比べる。
         demo: planning-length
+        more_title: 式で倍率を確かめる
+        more: 弾性座屈荷重はπ²EI/Lk²です。Iは断面の曲げにくさに関わる断面二次モーメント、Lkは座屈長さです。Eだけを150から225GPaに替えると225÷150＝1.5倍。先に材料が降伏する短い柱には、この比較は使えません。
+        related: structure.planning.square
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -3039,28 +2883,14 @@ sections:
       - statement
       - explanation
       - conditions
-  - id: elastic
-    number: 67
-    type: principle
-    tier: 1
-    principle: ヤング係数と弾性座屈
-    question:
-      prompt: 同じ断面・同じ座屈長さの長柱を中心圧縮する。弾性座屈荷重Pe＝π²EI/Lk²のうち、ヤング係数Eを150GPaから225GPaへ変え、断面二次モーメントIと座屈長さLkは固定する。両方とも弾性座屈するとき、正しい結論はどちらか。
-      choices:
-        A: Peは元の1.5倍になる
-        B: Peは元の2.25倍になる
-      correct: A
-    conclusion: Eは分子に一度だけ掛かるので、荷重の比も225÷150＝1.5です。
-    reason: 同じ形に曲げた柱では片側が伸び、反対側が縮みます。ヤング係数が大きい材料は同じ伸び縮みに対して強く戻ろうとするため、柱が横へ逃げ始める圧縮力も大きくなります。材料が弾性的に戻る範囲での比較です。
-    conditions:
-    - 材料が弾性的に戻る範囲での比較です。
-    display_content:
-      lesson:
-        heading: 材料の硬さが横への逃げにどう効く？
-        mistake: 1.5を二乗した2.25にはなりません。式で二乗される変数は座屈長さです。
-        takeaway: 硬さEの倍率はそのまま荷重の倍率。
-        diagram: planning-elastic
-    sources:
+    - kind: official_exam
+      title: 2026年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問7 肢1
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
       locator: PDF P14（28083）
@@ -3069,18 +2899,18 @@ sections:
       - explanation
       - conditions
   - id: square
-    number: 68
+    number: 62
     type: principle
     tier: 2
     principle: 正方形断面の面積と座屈荷重
     question:
-      prompt: 同材・同じ座屈長さの中実正方形の長柱で、正方形を保ち断面積を3倍にする。一辺b、断面二次モーメントI＝b⁴/12で、中心圧縮による弾性座屈荷重はIに比例する。正しい結論はどちらか。
+      prompt: 同材・同じ座屈長さの中実正方形の長柱で、正方形を保ち断面積を3倍にする。どちらも中心圧縮で弾性座屈する場合、正しい結論はどちらか。
       choices:
         A: 弾性座屈荷重は3倍になる
         B: 弾性座屈荷重は9倍になる
       correct: B
     conclusion: 面積はb²なので、b⁴に比例する弾性座屈荷重は面積の倍率を二乗して9倍です。
-    reason: 柱が横に曲がると断面の中心から遠いほど大きく伸び縮みします。一辺を広げると材料の量が増えるうえ、中心から離れた場所にも材料が加わり、曲げに抵抗しやすくなります。A＝b²と置けばI＝A²/12です。変更後は(3A)²/12＝9Iです。
+    reason: 柱が横に曲がると、断面の中心から遠いほど大きく伸び縮みします。一辺を広げると材料が増えるうえに、中心から離れた位置に材料が加わります。正方形の一辺をbとすると、断面の曲げにくさに関わる断面二次モーメントIはb⁴/12です。面積b²が3倍なら、Iは3²＝9倍。材質と座屈長さが同じとき、弾性座屈荷重もIに比例して9倍になります。
     conditions:
     - A＝b²と置けばI＝A²/12です。変更後は(3A)²/12＝9Iです。
     display_content:
@@ -3089,6 +2919,7 @@ sections:
         mistake: 3倍は一様な圧縮で同じ応力度に達する荷重の倍率です。ここでは横へ曲がる現象を調べます。
         takeaway: 断面の形を固定して、面積からIへ変換する。
         diagram: planning-square
+        related: structure.planning.buckling-factors
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -3097,48 +2928,27 @@ sections:
       - statement
       - explanation
       - conditions
-  - id: rotation
-    number: 69
-    type: principle
-    tier: 2
-    principle: 材端の回転拘束と座屈
-    question:
-      prompt: 同じ材質・断面・長さの一様な長柱を中心圧縮する。柱頭の横移動を止めたまま、両端ピンから下端固定・上端ピンへ変える。理想的な支持での弾性座屈荷重について、正しい結論はどちらか。
-      choices:
-        A: 下端を固定すると大きくなる
-        B: 下端を固定すると小さくなる
-      correct: A
-    conclusion: 下端が回れなくなると、柱は同じ長さでも横にたわみにくくなり、座屈荷重は増えます。
-    reason: ピンは端の位置を止めても、端の断面が傾くことを許します。固定すると下端で柱の向きも縦のままです。その分だけ、両端ピンの柱に置き換えたときの長さである座屈長さが短くなります。弾性座屈荷重は座屈長さの二乗に反比例します。
-    conditions:
-    - 弾性座屈荷重は座屈長さの二乗に反比例します。
-    display_content:
-      lesson:
-        heading: 横移動を止めたのに、まだ違いがある？
-        mistake: 端に曲げが生じることだけで弱くなるとは言えません。ここでは材料の降伏より先に生じる弾性座屈を考えます。
-        takeaway: 端が横に動けるかと、回れるかを別々に見る。
-        diagram: planning-rotation
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 構造計画（章別版）
-      locator: PDF P15（28081・22064）
+    - kind: official_exam
+      title: 2026年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問7 肢2
       supports:
       - statement
       - explanation
       - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
     prerequisites:
-    - length
-  - id: free
-    number: 70
+    - buckling-factors
+  - id: cantilever-pin
+    number: 63
     type: principle
-    tier: 3
-    principle: 片持ち柱の座屈長さ
+    tier: 2
+    principle: 実長が同じ片持ちと両端ピンでの弾性座屈荷重の比較
     question:
-      prompt: 長さLの同じ長柱を中心圧縮する。理想支持の両端ピンで座屈長さL、下端固定・上端自由の片持ちで座屈長さ2Lとする。弾性座屈荷重が座屈長さの二乗に反比例するとき、正しい結論はどちらか。
+      prompt: 同材・同断面で実長の等しい2本の一様な長柱を中心圧縮する。一方は両端ピンで両端の横移動を止め、他方は下端固定、上端自由の片持ちとする。理想支持で両方とも弾性座屈するとき、正しい結論はどちらか。
       choices:
-        A: 片持ちは両端ピンの4倍になる
-        B: 片持ちは両端ピンの1/4になる
-      correct: B
+        A: 片持ちの座屈荷重は両端ピンの1/4になる
+        B: 片持ちの座屈荷重は両端ピンの4倍になる
+      correct: A
     conclusion: 片持ちは座屈長さが2倍になるので、弾性座屈荷重は1/4です。
     reason: 両端ピンでは上下の端を結ぶ線から途中がふくらみます。片持ちでは上端が横へ動き、根元から先までゆるく曲がれます。端の横移動を許す影響が大きい比較です。片持ちの荷重を両端ピンの荷重で割ると、(L÷2L)²＝1/4です。
     conditions:
@@ -3146,9 +2956,12 @@ sections:
     display_content:
       lesson:
         heading: 根元が固定なのに弱くなるのはなぜ？
-        mistake: 4倍は長さの比を逆にした値です。上端を横に支えれば片持ちの条件ではなくなります。
+        mistake: 4倍は比を逆にした値です。下端を固定しても、上端が自由な片持ちでは柱頭まで横に動けるので、両端ピンより小さな力で座屈します。
         takeaway: 固定端の数を数える前に、自由端がないかを見る。
         diagram: planning-free
+        more_title: 上端が横に動けず、回転はできる場合
+        more: 下端固定、上端ピンに変えると、上端は横へ逃げられず、下端では回転も止められます。理想的な一様な長柱の座屈長さは実長の約0.7倍です。両端ピンより短くなるので、今度は座屈荷重が大きくなります。
+        related: structure.planning.sway-restraint
     sources:
     - kind: study_material
       title: 2026 構造・文章問題 / 構造計画（章別版）
@@ -3157,5 +2970,63 @@ sections:
       - statement
       - explanation
       - conditions
+    - kind: official_exam
+      title: 2021年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問6 肢3
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: official_exam
+      title: 2026年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問7 肢4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: study_material
+      title: 2026 構造・文章問題 / 構造計画（章別版）
+      locator: PDF P15（28081・22064）
+      supports:
+      - statement
+      - explanation
+      - conditions
     prerequisites:
-    - length
+    - buckling-factors
+  - type: principle
+    sources:
+    - kind: official_exam
+      title: 2017年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問6 共通図（架構B・C）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    display_content:
+      lesson:
+        heading: 実長が長い乙の方が座屈しにくいのはなぜ？
+        mistake: 4mと6mをそのまま比べると逆になります。端の回転と横移動を別々に確認します。乙の座屈荷重は甲の(4÷3)²＝16/9倍です。
+        takeaway: 両端の向きが固定でも、柱頭の横移動が自由かを確かめる。
+        diagram: planning-sway-restraint
+        more_title: 乙も横に動けたら？
+        more: 乙も座屈長さが実長の6mになります。この場合、同じ支持条件なら短い甲のほうが大きな圧縮力に耐えられます。
+        related: structure.planning.cantilever-pin
+    id: sway-restraint
+    number: 64
+    principle: 剛梁の柱頭の水平移動を拘束したときの座屈長さ
+    tier: 3
+    question:
+      prompt: 別々の架構の長柱を比べる。材質、断面とその向きは同じで、柱脚は固定し、柱頭の回転は止めてある。甲は長さ4mで柱頭が水平移動でき、乙は長さ6mで柱頭の水平移動を止めた。理想的な支持で中心圧縮し、構面内で弾性座屈するとき、正しい結論はどちらか。
+      choices:
+        A: 甲のほうが座屈荷重は大きい
+        B: 乙のほうが座屈荷重は大きい
+      correct: B
+    prerequisites:
+    - buckling-factors
+    conclusion: 座屈長さは甲が4m、乙が3m。実長が長い乙のほうが、座屈荷重は大きくなります。
+    reason: 上下の端で柱の向きは変わりません。甲では上端が横へ逃げるため、柱全体が横にずれながら曲がります。乙では上端の位置も止めるため、両端を残して中央だけが膨らみます。理想的な座屈の形を両端ピンの柱と比べると、甲の座屈長さは実長、乙は実長の半分です。
+    conditions:
+    - 同じ材質・断面で構面内の弾性座屈を比べる理想化した例です。
