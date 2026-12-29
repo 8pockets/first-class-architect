@@ -3030,3 +3030,391 @@ sections:
     reason: 上下の端で柱の向きは変わりません。甲では上端が横へ逃げるため、柱全体が横にずれながら曲がります。乙では上端の位置も止めるため、両端を残して中央だけが膨らみます。理想的な座屈の形を両端ピンの柱と比べると、甲の座屈長さは実長、乙は実長の半分です。
     conditions:
     - 同じ材質・断面で構面内の弾性座屈を比べる理想化した例です。
+- id: compare-earthquake
+  title: 応答と変形の制限
+  principles:
+  - id: isolation-period
+    number: 65
+    type: principle
+    tier: 1
+    principle: 免震層の水平剛性と建物の固有周期
+    question:
+      prompt: 上部構造を剛体とみなす免震建物を、水平一方向に動く一質点系で近似する。上部の質量を変えず、免震層の等価水平剛性を小さくしたとき、建物全体の固有周期について、正しい結論はどちらか。
+      choices:
+        A: 短くなる
+        B: 長くなる
+      correct: B
+    conclusion: 免震層を水平方向に柔らかくすると、建物全体の固有周期は長くなります。
+    reason: 同じ距離だけ横に動かして手を離すと、柔らかいばねほど元に引き戻す力が小さく、一往復に時間がかかります。加速度応答スペクトルが右下がりの範囲では、周期を長くすると応答加速度が下がります。
+    conditions:
+    - 加速度応答スペクトルが右下がりの範囲では、周期を長くすると応答加速度が下がります。
+    display_content:
+      lesson:
+        heading: 基礎と建物の間で何が動く？
+        mistake: 加速度が減っても免震層の水平移動は大きくなり得ます。長周期の地震動では応答が十分に下がるか、別に検討します。
+        takeaway: 加速度と免震層の変位を分けて確認する。
+        diagram: compare-period
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P425・P443・P447 免震層の水平剛性と建物の固有周期
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 建築技術教育普及センター 2021年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問7 肢2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: official_exam
+      title: 建築技術教育普及センター 2024年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問7 肢3
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: long-wave
+    number: 66
+    type: principle
+    tier: 2
+    principle: 超高層建築物と長周期地震動の共振
+    question:
+      prompt: 一次固有周期4秒の超高層建築物を考える。地盤の加速度振幅が同じで、ほぼ一定周期の揺れが長く続くとする。一次振動が共振しやすい地震動として、正しい結論はどちらか。
+      choices:
+        A: 周期4秒付近の揺れを選ぶ
+        B: 周期0.4秒付近の揺れを選ぶ
+      correct: A
+    conclusion: 一次固有周期に近い4秒周期の揺れで共振しやすくなります。
+    reason: 一往復のリズムに合わせて押すと、繰り返しエネルギーが加わります。建物でも地盤の揺れの周期と固有周期が近く、その揺れが続くほど応答が大きくなるおそれがあります。
+    conditions:
+    - 建物でも地盤の揺れの周期と固有周期が近く、その揺れが続くほど応答が大きくなるおそれがあります。
+    display_content:
+      lesson:
+        heading: ブランコをいつ押すと振れ幅が増す？
+        mistake: 0.4秒の揺れは建物が一往復する間に10往復します。速く揺れるほど一次振動に効くという関係はありません。
+        takeaway: 揺れの強さだけでなく周期の近さと継続時間を見る。
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P104・P105・P118 超高層建築物と長周期地震動の共振
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: drift-fire
+    number: 67
+    type: rule
+    tier: 3
+    principle: 構造上の緩和と防火上の層間変形角制限
+    question:
+      prompt: 主要構造部を準耐火構造とした建物で、施行令第109条の2の2の防火上の制限が適用される。ただし書の確認は行わない。この防火上の規定による地上部分の層間変形角の上限について、正しい結論はどちらか。
+      choices:
+        A: 1/120とする
+        B: 1/150とする
+      correct: B
+    conclusion: 防火上のこの規定では、原則として層間変形角を1/150以内にします。
+    reason: 上下の階が横にずれると、火を遮る壁に亀裂や隙間が生じるおそれがあります。階高3mなら、3,000mm÷150＝20mmがこの規定でのずれの上限です。構造上の確認も別に必要です。
+    conditions:
+    - 構造上の確認も別に必要です。
+    display_content:
+      rule: 防火上のこの規定では、原則として層間変形角を1/150以内にします。
+      applicability:
+      - 上下の階が横にずれると、火を遮る壁に亀裂や隙間が生じるおそれがあります。階高3mなら、3,000mm÷150＝20mmがこの規定でのずれの上限です。
+      numbers_exceptions:
+      - 構造上の確認も別に必要です。
+      lesson:
+        heading: 地震後の火の通り道を防ぐには？
+        mistake: 1/120は構造上の条件を満たす場合の緩和値です。防火上有害な損傷が生じないことの確認を省いたまま、防火上の制限を外すことはできません。
+        takeaway: どの限度を尋ねているか、条文の目的から選ぶ。
+        table:
+        - - 上限を調べる規定
+          - 層間変形角
+        - - 構造計算の原則
+          - 1/200
+        - - 構造計算の緩和条件を満たすとき
+          - 1/120
+        - - 設問の準耐火構造で防火上の原則
+          - 1/150
+    sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第109条の2の2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_109_2_2
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第82条の2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_82_2
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P146 構造上の緩和と防火上の層間変形角制限
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: brace-yield
+    number: 68
+    type: principle
+    tier: 2
+    principle: 木造と鉄骨造で異なる筋かいの塑性変形の位置
+    question:
+      prompt: 木製の引張筋かいに、金物と木材のめり込みを利用する接合部を用いる。接合部の脆い破壊を防いだうえで、地震時に変形能力を確保するための降伏と破断の順序として、正しい結論はどちらか。
+      choices:
+        A: 筋かいが引張破断する前に接合部を降伏させる
+        B: 接合部が降伏する前に筋かいを引張破断させる
+      correct: A
+    conclusion: 粘りのある接合部を先に降伏させ、筋かい軸部の急な引張破断を避けます。
+    reason: 木材は繊維に沿って引っ張ると、破断前に大きく伸びる余裕が小さい材料です。金物が曲がり接触部の木が徐々にめり込む接合なら、力を伝えながら変形し、エネルギーを吸収できます。
+    conditions:
+    - 金物が曲がり接触部の木が徐々にめり込む接合なら、力を伝えながら変形し、エネルギーを吸収できます。
+    display_content:
+      lesson:
+        heading: 木が裂ける前にどこを変形させる？
+        mistake: 接合部を先に引き抜いたり割ったりしてよいわけではありません。鋼製筋かいの軸部降伏を利用する設計では、接合部の破断を防ぎます。
+        takeaway: 切れずに変形を続けられる部分を先に働かせる。
+        table:
+        - - 引張りを受ける筋かい
+          - 変形を受け持つ箇所の例
+        - - 木造の靱性のある接合
+          - 接合部
+        - - 鉄骨造の保有耐力接合
+          - 筋かいの軸部
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P5・P169・P352 木造と鉄骨造で異なる筋かいの塑性変形の位置
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: compare-metals
+  title: 金属材料の剛性と熱膨張
+  principles:
+  - id: thermal-metals
+    number: 69
+    type: principle
+    tier: 1
+    principle: 同じ温度差での鋼とステンレスとアルミの伸び
+    question:
+      prompt: 同じ長さの普通鋼、ステンレス鋼SUS304、アルミニウム合金の棒を拘束せず、常温付近で同じ温度だけ上げる。伸びの大きい順について、正しい結論はどちらか。
+      choices:
+        A: アルミニウム合金、SUS304、普通鋼の順になる
+        B: アルミニウム合金、普通鋼、SUS304の順になる
+      correct: A
+    conclusion: 常温付近で熱伸びが大きい順に、アルミニウム合金、SUS304、普通鋼です。
+    reason: 伸びは元の長さ、温度差、線膨張係数の積です。前の二つが同じなので係数の大きさで決まります。SUS304は普通鋼より熱で伸びやすく、アルミニウム合金はさらに伸びやすい材料です。
+    conditions:
+    - SUS304は普通鋼より熱で伸びやすく、アルミニウム合金はさらに伸びやすい材料です。
+    display_content:
+      lesson:
+        heading: 同じ温度だけ温めたら？
+        mistake: 力を受けたときの変形しにくさはヤング係数で比べます。自由に熱膨張する場合とは使う係数が異なります。
+        takeaway: 熱で伸びる量は線膨張係数を比べる。
+        table:
+        - - 同じ長さ・温度差の棒
+          - 熱伸びの大きさ
+        - - 普通鋼
+          - 小
+        - - SUS304
+          - 中
+        - - アルミニウム合金
+          - 大
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P40・P465 同じ温度差での鋼とステンレスとアルミの伸び
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: modulus-metals
+    number: 70
+    type: principle
+    tier: 2
+    principle: 鋼とステンレスとアルミのヤング係数
+    question:
+      prompt: 常温での代表値を用いる。普通鋼、ステンレス鋼SUS304、アルミニウム合金をヤング係数の大きい順に並べるとき、正しい結論はどちらか。
+      choices:
+        A: 普通鋼、アルミニウム合金、SUS304の順になる
+        B: 普通鋼、SUS304、アルミニウム合金の順になる
+      correct: B
+    conclusion: ヤング係数は普通鋼が最も大きく、続いてSUS304、アルミニウム合金の順です。
+    reason: 弾性範囲でのひずみは応力度をヤング係数で割った値です。普通鋼とSUS304は近い値で、アルミニウム合金は普通鋼のおよそ3分の1。したがってアルミニウム合金のひずみは約3倍です。
+    conditions:
+    - したがってアルミニウム合金のひずみは約3倍です。
+    display_content:
+      lesson:
+        heading: 同じ応力度で引っ張ると？
+        mistake: 熱で伸びやすい順を使うと逆になります。強度とヤング係数も別の性質です。
+        takeaway: 同じ応力度で伸びにくいものほどヤング係数が大きい。
+        table:
+        - - 常温付近の比較
+          - 熱伸びの大きさ
+          - ヤング係数
+        - - 普通鋼
+          - 小
+          - 大
+        - - SUS304
+          - 中
+          - 中
+        - - アルミニウム合金
+          - 大
+          - 小
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P40・P465 鋼とステンレスとアルミのヤング係数
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: compare-walls
+  title: 緊張材と壁式構造
+  principles:
+  - id: grout-bond
+    number: 71
+    type: identification
+    tier: 2
+    principle: シース内のグラウトが担う防錆と付着
+    question:
+      prompt: 通常のボンド型ポストテンション方式で、PC鋼材を緊張・定着した後、シース内にグラウトを充填する。腐食対策に加えて期待する働きとして、正しい結論はどちらか。
+      choices:
+        A: 鋼材とシースの間で力を伝える
+        B: 鋼材とシースの間の滑りを保つ
+      correct: A
+    conclusion: グラウトは鋼材を腐食から守り、鋼材とシースの間で力を伝える役目をします。
+    reason: シースは鋼材を通す管です。先に鋼材を引っ張って端部で固定し、すき間にセメント系の材料を注入します。硬化した材料が鋼材と管の間をつなぎ、水分や空気の侵入も抑えます。
+    conditions:
+    - 硬化した材料が鋼材と管の間をつなぎ、水分や空気の侵入も抑えます。
+    display_content:
+      definition: グラウトは鋼材を腐食から守り、鋼材とシースの間で力を伝える役目をします。
+      distinguishing_conditions:
+      - シースは鋼材を通す管です。先に鋼材を引っ張って端部で固定し、すき間にセメント系の材料を注入します。
+      - 硬化した材料が鋼材と管の間をつなぎ、水分や空気の侵入も抑えます。
+      lesson:
+        heading: 緊張した鋼材のまわりを埋める理由は？
+        mistake: 鋼材を動かせる状態が必要なのは緊張するときです。注入して固まった後は付着を利用します。
+        takeaway: 緊張、定着、充填の順で働きを考える。
+        table: &id001
+        - - 方式
+          - 防錆
+          - 付着
+        - - 付着を取る方式
+          - グラウト
+          - 確保する
+        - - 設問のアンボンド
+          - 緊張材の被覆
+          - 期待しない
+        diagram: compare-bond
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P454・P507 シース内のグラウトが担う防錆と付着
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: unbonded-tendon
+    number: 72
+    type: identification
+    tier: 3
+    principle: 防錆被覆した緊張材を使う床版のグラウト
+    question:
+      prompt: ポストテンション方式の床版に、防錆材と被覆で保護したアンボンドPC鋼材を使う。この仕様でのグラウトについて、正しい結論はどちらか。
+      choices:
+        A: シース内への注入を省略できる
+        B: 付着を確保するため注入が必要になる
+      correct: A
+    conclusion: 防錆被覆した緊張材を使うこのアンボンド方式では、シース内へのグラウト注入を省けます。
+    reason: 引き伸ばした鋼材が縮もうとする力は、両端の定着具を介して床版を圧縮します。この方式では途中の付着に頼らず、鋼材は防錆材と被覆で保護します。
+    conditions:
+    - この方式では途中の付着に頼らず、鋼材は防錆材と被覆で保護します。
+    prerequisites:
+    - grout-bond
+    display_content:
+      definition: 防錆被覆した緊張材を使うこのアンボンド方式では、シース内へのグラウト注入を省けます。
+      distinguishing_conditions:
+      - 引き伸ばした鋼材が縮もうとする力は、両端の定着具を介して床版を圧縮します。
+      - この方式では途中の付着に頼らず、鋼材は防錆材と被覆で保護します。
+      lesson:
+        heading: 途中で付着しなくても力が入るのはなぜ？
+        mistake: 端部で定着したというだけで、通常の付着を利用する方式も注入を省けるわけではありません。
+        takeaway: 力の伝え方と鋼材の防錆方法を組にする。
+        table: *id001
+        diagram: compare-bond
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P432・P454・P506 防錆被覆した緊張材を使う床版のグラウト
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 建築技術教育普及センター 2019年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問22 肢3
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: official_exam
+      title: 建築技術教育普及センター 2022年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問22 肢4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: box-wall
+    number: 73
+    type: rule
+    tier: 3
+    principle: 壁式RC造の最上階での耐力壁厚さの選択
+    question:
+      prompt: 地上5階建ての壁式RC造で、告示第1026号の標準的な仕様を用いる。最上階の耐力壁で、構造耐力上主要な鉛直支点間の距離が3,080mmのとき、壁厚の下限について、正しい結論はどちらか。
+      choices:
+        A: 140mmとする
+        B: 150mmとする
+      correct: B
+    conclusion: 地上5階建ての壁式RC造で、最上階の通常の壁厚の下限は150mmです。
+    reason: 壁式構造は壁が上の階の重さと地震力を負担します。5階建ての通常の仕様では、最上階は150mm以上、その直下の階は180mm以上の区分です。
+    conditions:
+    - 5階建ての通常の仕様では、最上階は150mm以上、その直下の階は180mm以上の区分です。
+    display_content:
+      rule: 地上5階建ての壁式RC造で、最上階の通常の壁厚の下限は150mmです。
+      applicability:
+      - 壁式構造は壁が上の階の重さと地震力を負担します。
+      numbers_exceptions:
+      - 5階建ての通常の仕様では、最上階は150mm以上、その直下の階は180mm以上の区分です。
+      lesson:
+        heading: 最上階とその下の階でどう違う？
+        mistake: 3,080÷22＝140mmは学会規準の高さに対する比を計算した値です。それだけで告示の最小厚さを下回ることはできません。
+        takeaway: 建物の階数と壁のある階を分けて表を引く。
+        table:
+        - - 5階建ての通常の仕様
+          - 告示の最小厚さ
+        - - 5階（最上階）
+          - 150 mm
+        - - 4階（直下階）
+          - 180 mm
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P328・P334 壁式RC造の最上階での耐力壁厚さの選択
+      supports:
+      - statement
+      - explanation
+      - conditions

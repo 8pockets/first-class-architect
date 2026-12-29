@@ -450,6 +450,87 @@ active:
   S-K6-SUPPORT-EFFICIENCY:
     code: structure.steel.support-efficiency
     aliases: []
+  S-K6-COMPARE-SUS-GRADE:
+    code: structure.steel.compare-sus-grade
+    aliases: []
+  S-K6-COMPARE-CHARPY-CLASS:
+    code: structure.steel.compare-charpy-class
+    aliases: []
+  S-K6-COMPARE-PRESS-PLATE:
+    code: structure.steel.compare-press-plate
+    aliases: []
+  S-K6-COMPARE-THICK-PLATE:
+    code: structure.steel.compare-thick-plate
+    aliases: []
+  S-K6-COMPARE-BLUE-BRITTLE:
+    code: structure.steel.compare-blue-brittle
+    aliases: []
+  S-K6-COMPARE-FIRE-STEEL:
+    code: structure.steel.compare-fire-steel
+    aliases: []
+  S-K6-COMPARE-TMCP-WELD:
+    code: structure.steel.compare-tmcp-weld
+    aliases: []
+  S-K6-COMPARE-BASE-AREA:
+    code: structure.steel.compare-base-area
+    aliases: []
+  S-K6-COMPARE-EMBED-DEPTH:
+    code: structure.steel.compare-embed-depth
+    aliases: []
+  S-K6-COMPARE-HOLE-HIGH:
+    code: structure.steel.compare-hole-high
+    aliases: []
+  S-K6-COMPARE-HOLE-NORMAL:
+    code: structure.steel.compare-hole-normal
+    aliases: []
+  S-K6-COMPARE-HOLE-BASE:
+    code: structure.steel.compare-hole-base
+    aliases: []
+  S-K6-COMPARE-HOLE-GRADE:
+    code: structure.steel.compare-hole-grade
+    aliases: []
+  S-K6-COMPARE-TENSILE-GRADE:
+    code: structure.steel.compare-tensile-grade
+    aliases: []
+  S-K6-COMPARE-SLIP-TERM:
+    code: structure.steel.compare-slip-term
+    aliases: []
+  S-K6-COMPARE-SLIP-FINISH:
+    code: structure.steel.compare-slip-finish
+    aliases: []
+  S-K6-COMPARE-SRC-HOLE:
+    code: structure.steel.compare-src-hole
+    aliases: []
+  S-K6-COMPARE-SRC-AXIAL:
+    code: structure.steel.compare-src-axial
+    aliases: []
+  S-K6-COMPARE-SRC-JOINT:
+    code: structure.steel.compare-src-joint
+    aliases: []
+  S-K6-COMPARE-SRC-LONG:
+    code: structure.steel.compare-src-long
+    aliases: []
+  S-K6-COMPARE-SRC-HOOP:
+    code: structure.steel.compare-src-hoop
+    aliases: []
+  S-K6-COMPARE-TUBE-HOOP:
+    code: structure.steel.compare-tube-hoop
+    aliases: []
+  S-K6-COMPARE-TUBE-FORMS:
+    code: structure.steel.compare-tube-forms
+    aliases: []
+  S-K6-COMPARE-SRC-COLUMN-STEEL:
+    code: structure.steel.compare-src-column-steel
+    aliases: []
+  S-K6-COMPARE-SRC-TRANSFER:
+    code: structure.steel.compare-src-transfer
+    aliases: []
+  S-K6-COMPARE-SRC-COVER:
+    code: structure.steel.compare-src-cover
+    aliases: []
+  S-K6-COMPARE-SRC-COMPRESSION:
+    code: structure.steel.compare-src-compression
+    aliases: []
 retired:
   S-K6-BOX-COLUMN-H-BEAM-RIGID-JOINT-WELD-TYPES:
     code: structure.steel.box-column-h-beam-rigid-joint-weld-types

@@ -45,3 +45,16 @@ structure.timber.floor-retrofit: {rank: A, basis: 出題と理解, direct: true}
 structure.timber.floor-path: {rank: A, basis: 出題と理解, direct: true}
 structure.timber.roof: {rank: B, basis: 出題と理解, direct: true}
 structure.timber.retrofit: {rank: A, basis: 出題と理解, direct: true}
+structure.timber.diagonal-rating: {rank: B, basis: 理解と応用, direct: false}
+structure.timber.brace-hardware: {rank: B, basis: 理解と応用, direct: false}
+structure.timber.fiber-point: {rank: A, basis: 出題と理解, direct: true}
+structure.timber.wet-modulus: {rank: A, basis: 出題と理解, direct: true}
+structure.timber.decay: {rank: B, basis: 出題と理解, direct: true}
+structure.timber.shrink-axis: {rank: A, basis: 出題と理解, direct: true}
+structure.timber.wood-strength: {rank: A, basis: 出題と理解, direct: true}
+structure.timber.long-normal: {rank: A, basis: 出題と理解, direct: true}
+structure.timber.short-normal: {rank: A, basis: 出題と理解, direct: true}
+structure.timber.long-snow: {rank: B, basis: 出題と理解, direct: true}
+structure.timber.short-snow: {rank: B, basis: 出題と理解, direct: true}
+structure.timber.lamina: {rank: B, basis: 理解と応用, direct: false}
+structure.timber.glulam-grade: {rank: C, basis: 出題と理解, direct: true}

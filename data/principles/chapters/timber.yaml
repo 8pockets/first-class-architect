@@ -2294,3 +2294,649 @@ sections:
       - statement
       - explanation
       - conditions
+- id: compare-brace
+  title: 木筋かいの断面と倍率
+  principles:
+  - id: diagonal-rating
+    number: 47
+    type: rule
+    tier: 1
+    principle: 木筋かいの厚さと片筋かいの倍率
+    question:
+      prompt: 高さ2.8mの木造軸組に幅90mmの木筋かいを1本入れ、厚さを45mmとする。各仕様の端部緊結を満たし、面材の併用や認定はない。告示第1100号の壁倍率として、正しい結論はどちらか。
+      choices:
+        A: 3倍とする
+        B: 2倍とする
+      correct: B
+    conclusion: 幅90mmで厚さ45mmの片筋かいは、所定の緊結を行った標準仕様で壁倍率2です。
+    reason: 柱と柱の間の斜材が水平力を受け、軸方向に引かれたり押されたりします。厚みが増すと押されたときに面外へ曲がりにくくなります。高さ補正がないこの条件では、厚さ30mmが1.5倍、45mmが2倍です。
+    conditions:
+    - 高さ補正がないこの条件では、厚さ30mmが1.5倍、45mmが2倍です。
+    display_content:
+      rule: 幅90mmで厚さ45mmの片筋かいは、所定の緊結を行った標準仕様で壁倍率2です。
+      applicability:
+      - 柱と柱の間の斜材が水平力を受け、軸方向に引かれたり押されたりします。厚みが増すと押されたときに面外へ曲がりにくくなります。
+      numbers_exceptions:
+      - 高さ補正がないこの条件では、厚さ30mmが1.5倍、45mmが2倍です。
+      lesson:
+        heading: 同じ幅で断面のどこが変わる？
+        mistake: 3倍は90mm角の片筋かいの値です。幅90mmという情報だけで、正方形の断面を選ばないようにします。
+        takeaway: 幅と厚さ、斜材が一本か二本かを確かめる。
+        table: &id001
+        - - 片筋かいの断面
+          - 所定の端部緊結時の倍率
+        - - 30 × 90 mm
+          - '1.5'
+        - - 45 × 90 mm
+          - '2'
+        - - 90 × 90 mm
+          - '3'
+    sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第46条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_46
+    - kind: notification
+      title: 昭和56年建設省告示第1100号（改正後）
+      locator: 別表第一 木材の筋かい
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf#page=13
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P352 木筋かいの厚さと片筋かいの倍率
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: brace-hardware
+    number: 48
+    type: rule
+    tier: 3
+    principle: 金物の強さと木筋かいの規定倍率
+    question:
+      prompt: 高さ2.8mの軸組に幅90mm、厚さ30mmの木筋かいを1本入れる。面材はない。断面と取付けに適合する十分な耐力の金物を使い、端部の緊結条件を満たした場合、告示の壁倍率について、正しい結論はどちらか。
+      choices:
+        A: 軸部の断面に対応して1.5倍とする
+        B: 金物の強さを見込んで2倍とする
+      correct: A
+    conclusion: 30mm厚の断面は、端部金物を強くしても片筋かいの規定倍率は1.5です。
+    reason: 梁や土台からの力は金物を通って筋かいに流れます。端を十分強くつないでも、途中の木材の厚さは変わりません。倍率2の片筋かいには幅90mm以上、厚さ45mm以上の断面と、それに対応する緊結の両方が必要です。
+    conditions:
+    - 倍率2の片筋かいには幅90mm以上、厚さ45mm以上の断面と、それに対応する緊結の両方が必要です。
+    display_content:
+      rule: 30mm厚の断面は、端部金物を強くしても片筋かいの規定倍率は1.5です。
+      applicability:
+      - 梁や土台からの力は金物を通って筋かいに流れます。端を十分強くつないでも、途中の木材の厚さは変わりません。
+      numbers_exceptions:
+      - 倍率2の片筋かいには幅90mm以上、厚さ45mm以上の断面と、それに対応する緊結の両方が必要です。
+      lesson:
+        heading: 金物と木材はどちらも力を通せる？
+        mistake: 金物の呼び方だけでは倍率を決められません。例えば30×90mmでBP、45×90mmでBP-2を用いる仕様があります。金物ごとに指定の釘やボルトも確認します。
+        takeaway: 筋かい本体と端部接合の二つの条件を確認する。
+        table: *id001
+    sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第46条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_46
+    - kind: notification
+      title: 昭和56年建設省告示第1100号（改正後）
+      locator: 別表第一 木材の筋かい
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf#page=13
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P352 金物の強さと木筋かいの規定倍率
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: compare-drying
+  title: 木材の水分・収縮・強度
+  principles:
+  - id: fiber-point
+    number: 49
+    type: principle
+    tier: 1
+    principle: 繊維飽和点を境にした木材の収縮
+    question:
+      prompt: 生材を乾燥させ、含水率が繊維飽和点を上から下へ通過する。木材の寸法が水分の減少に伴って大きく縮み始める範囲として、正しい結論はどちらか。
+      choices:
+        A: 繊維飽和点を下回った範囲を選ぶ
+        B: 繊維飽和点を上回る範囲を選ぶ
+      correct: A
+    conclusion: 木材は乾燥して含水率が繊維飽和点を下回ると、収縮が目立つようになります。
+    reason: 含水率が約30％を超える範囲では、主に細胞の空洞にある自由水が減り、寸法はあまり変わりません。繊維飽和点を下回ると細胞壁に含まれる結合水が減り、壁そのものが縮みます。
+    conditions:
+    - 繊維飽和点を下回ると細胞壁に含まれる結合水が減り、壁そのものが縮みます。
+    display_content:
+      lesson:
+        heading: 水は細胞のどこから抜ける？
+        mistake: 水の質量が減る量と、部材の寸法が縮む量は同じ割合ではありません。約30％は樹種などで変わる目安です。
+        takeaway: 空洞の水か細胞壁の水かを分ける。
+        table:
+        - - 乾燥時に減る水
+          - 寸法の変化
+        - - 繊維飽和点より上の自由水
+          - 小さい
+        - - 繊維飽和点より下の結合水
+          - 収縮が目立つ
+        diagram: compare-water
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P13・P14 繊維飽和点を境にした木材の収縮
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: wet-modulus
+    number: 50
+    type: principle
+    tier: 2
+    principle: 気乾から繊維飽和点までの含水率とヤング係数
+    question:
+      prompt: 同じ木材の含水率を、常温で気乾状態から繊維飽和点まで上げる。腐朽は生じていない。繊維方向のヤング係数の一般的な変化について、正しい結論はどちらか。
+      choices:
+        A: 大きくなる
+        B: 小さくなる
+      correct: B
+    conclusion: 気乾状態から繊維飽和点に近づくほど、一般に木材のヤング係数は小さくなります。
+    reason: 乾燥の図を右から中央へ逆にたどると、細胞壁が水を吸います。結合水が増えると細胞壁は変形しやすくなります。同じ応力度でもひずみが増すため、応力度をひずみで割ったヤング係数は下がります。この範囲では強度も一般に低下します。
+    conditions:
+    - この範囲では強度も一般に低下します。
+    display_content:
+      lesson:
+        heading: 細胞壁に水分が増えると？
+        mistake: 水を含んで重くなることと、変形しにくくなることは別です。飽和点を超えると水分が増えても強度や剛性の変化は小さくなります。
+        takeaway: 飽和点より下では、湿るほど変形しやすい。
+        table:
+        - - 含水率を上げる範囲
+          - 主に増える水
+          - ヤング係数
+        - - 気乾から繊維飽和点まで
+          - 結合水
+          - 低下
+        - - 繊維飽和点を超えた範囲
+          - 自由水
+          - 変化は小さい
+        diagram: compare-water
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P13 気乾から繊維飽和点までの含水率とヤング係数
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 建築技術教育普及センター 2019年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問27 肢4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: official_exam
+      title: 建築技術教育普及センター 2022年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問27 肢1
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: decay
+    number: 51
+    type: principle
+    tier: 2
+    principle: 乾燥と木材の腐朽のしやすさ
+    question:
+      prompt: 同じ未処理の木材を用い、腐朽菌が活動できる温度と酸素を確保する。含水率が15％の状態と35％の状態がそれぞれ長く続く場合、一般に腐朽しやすい方として、正しい結論はどちらか。
+      choices:
+        A: 含水率35％の材を選ぶ
+        B: 含水率15％の材を選ぶ
+      correct: A
+    conclusion: 温度と酸素がそろう場合、乾燥した材より含水率35％が続く材のほうが腐朽しやすくなります。
+    reason: 腐朽は菌が木の成分を分解する現象です。菌の活動には水分が必要です。雨水を受け続ける柱脚などで乾燥しにくい状態が続くと、腐朽が進みやすくなります。
+    conditions:
+    - 雨水を受け続ける柱脚などで乾燥しにくい状態が続くと、腐朽が進みやすくなります。
+    display_content:
+      lesson:
+        heading: 水分が残ると何が進む？
+        mistake: 繊維飽和点は細胞壁の水分に関する境目です。腐朽開始を一つの含水率で決める境界ではなく、温度、酸素、継続時間も関係します。
+        takeaway: 水が入る経路と乾く経路を一緒に考える。
+        table:
+        - - 温度と酸素が適当な場合
+          - 腐朽のしやすさ
+        - - 含水率15％のまま
+          - 低い
+        - - 含水率35％のまま
+          - 高い
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P14 乾燥と木材の腐朽のしやすさ
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 建築技術教育普及センター 2018年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問27 肢2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: shrink-axis
+    number: 52
+    type: principle
+    tier: 2
+    principle: 年輪と繊維で決まる収縮の大きさの順
+    question:
+      prompt: 一般的な木材を繊維飽和点以下で乾燥させる。年輪に沿う接線方向、半径方向、繊維方向を、収縮率の大きい順に並べるとき、正しい結論はどちらか。
+      choices:
+        A: 接線方向、半径方向、繊維方向の順になる
+        B: 半径方向、接線方向、繊維方向の順になる
+      correct: A
+    conclusion: 乾燥収縮率は一般に年輪の接線方向が最大で、半径方向、繊維方向の順に小さくなります。
+    reason: 木口の年輪に沿う向きが接線方向、中心から外へ向かうのが半径方向です。細胞の並びと放射組織などの影響で二方向の縮み方が違い、板が反る原因になります。幹に沿う繊維方向の収縮はわずかです。
+    conditions:
+    - 幹に沿う繊維方向の収縮はわずかです。
+    display_content:
+      lesson:
+        heading: 丸太から板を取ると、どちらに縮む？
+        mistake: 半径方向も木口の中の向きです。木口に垂直な繊維方向と取り違えないようにします。
+        takeaway: 年輪に沿う、年輪を横切る、幹に沿うの順に縮みが小さくなる。
+        diagram: compare-rings
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P14 年輪と繊維で決まる収縮の大きさの順
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 建築技術教育普及センター 2019年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問27 肢3
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: official_exam
+      title: 建築技術教育普及センター 2024年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問27 肢4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: wood-strength
+    number: 53
+    type: rule
+    tier: 2
+    principle: 製材の荷重方向と基準強度の大小
+    question:
+      prompt: 無等級のスギ製材の繊維方向について、曲げ、圧縮、引張り、せん断の基準強度を比較する。大きい順として、正しい結論はどちらか。
+      choices:
+        A: 引張り、圧縮、曲げ、せん断の順になる
+        B: 曲げ、圧縮、引張り、せん断の順になる
+      correct: B
+    conclusion: 無等級のスギの基準強度は、曲げ、圧縮、引張り、せん断の順に大きい値から並びます。
+    reason: 柱を縦に押す力、材の両端を引く力、繊維の束をずらす力では抵抗の仕方が違います。告示の基準強度で比べると、曲げが最も大きく、繊維に沿ってずれるせん断が最も小さくなります。
+    conditions:
+    - 告示の基準強度で比べると、曲げが最も大きく、繊維に沿ってずれるせん断が最も小さくなります。
+    display_content:
+      rule: 無等級のスギの基準強度は、曲げ、圧縮、引張り、せん断の順に大きい値から並びます。
+      applicability:
+      - 柱を縦に押す力、材の両端を引く力、繊維の束をずらす力では抵抗の仕方が違います。
+      numbers_exceptions:
+      - 告示の基準強度で比べると、曲げが最も大きく、繊維に沿ってずれるせん断が最も小さくなります。
+      lesson:
+        heading: 同じ木材でも力の向きで何が変わる？
+        mistake: 製材の引張りでは節などによる断面の弱点が効きます。小さな無欠点材の実験値と告示の基準強度は分けます。
+        takeaway: 樹種と等級を固定し、曲げ・圧縮・引張り・せん断の列を読む。
+        table:
+        - - 無等級スギの基準強度
+          - 大きい順
+        - - 曲げ
+          - '1'
+        - - 圧縮
+          - '2'
+        - - 引張り
+          - '3'
+        - - せん断
+          - '4'
+    sources:
+    - kind: notification
+      title: 平成12年建設省告示第1452号
+      locator: 無等級材の基準強度・すぎ
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P6・P7・P14 製材の荷重方向と基準強度の大小
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 建築技術教育普及センター 2020年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問27 肢4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - kind: official_exam
+      title: 建築技術教育普及センター 2024年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問27 肢2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+- id: compare-duration
+  title: 荷重の期間と許容応力度
+  principles:
+  - id: long-normal
+    number: 54
+    type: rule
+    tier: 1
+    principle: 木材の基準強度から常時の長期許容応力度を選ぶ
+    question:
+      prompt: 通常の乾燥した屋内の木材に、繊維方向の圧縮力が作用する。圧縮の基準強度をFcとし、積雪時以外で座屈の補正をしない。施行令第89条の長期許容圧縮応力度として、正しい結論はどちらか。
+      choices:
+        A: 1.1Fc/3を用いる
+        B: Fc/3を用いる
+      correct: A
+    conclusion: 通常の長期許容圧縮応力度は、木材の圧縮の基準強度Fcに1.1/3を掛けた値です。
+    reason: 木材は荷重を受け続けると時間とともに変形が進みます。長期に使える応力度は短期より低く設定されます。例えばFcが18N/mm²なら18×1.1÷3＝6.6N/mm²です。
+    conditions:
+    - 例えばFcが18N/mm²なら18×1.1÷3＝6.6N/mm²です。
+    display_content:
+      rule: 通常の長期許容圧縮応力度は、木材の圧縮の基準強度Fcに1.1/3を掛けた値です。
+      applicability:
+      - 木材は荷重を受け続けると時間とともに変形が進みます。長期に使える応力度は短期より低く設定されます。
+      numbers_exceptions:
+      - 例えばFcが18N/mm²なら18×1.1÷3＝6.6N/mm²です。
+      lesson:
+        heading: 同じ大きさの力を何年も受けると？
+        mistake: Fc/3は普通コンクリートの長期許容圧縮応力度で使う形です。材料を見ずに分母の3だけを覚えると混同します。
+        takeaway: 木材の通常時は長期の分子に1.1を置く。
+        table: &id002
+        - - 木材の基準強度をFとする
+          - 長期
+          - 短期
+        - - 通常
+          - 1.1 F / 3
+          - 2 F / 3
+        - - 積雪時
+          - 通常の長期 × 1.3
+          - 通常の短期 × 0.8
+    sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第89条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_89
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P8・P15 木材の基準強度から常時の長期許容応力度を選ぶ
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: short-normal
+    number: 55
+    type: rule
+    tier: 2
+    principle: 木材の短期許容応力度と長期の比
+    question:
+      prompt: 常時湿潤でない木材の繊維方向の曲げで、積雪時以外の許容応力度を比べる。施行令第89条の短期の値は長期の値の何倍かについて、正しい結論はどちらか。
+      choices:
+        A: 約1.50倍となる
+        B: 約1.82倍となる
+      correct: B
+    conclusion: 木材の短期は長期の2÷1.1で、約1.82倍です。
+    reason: 同じ曲げの基準強度Fbに対し、通常の長期は1.1Fb/3、短期は2Fb/3です。短期を長期で割るとFbと分母の3が消え、2/1.1だけが残ります。
+    conditions:
+    - 短期を長期で割るとFbと分母の3が消え、2/1.1だけが残ります。
+    display_content:
+      rule: 木材の短期は長期の2÷1.1で、約1.82倍です。
+      applicability:
+      - 同じ曲げの基準強度Fbに対し、通常の長期は1.1Fb/3、短期は2Fb/3です。
+      numbers_exceptions:
+      - 短期を長期で割るとFbと分母の3が消え、2/1.1だけが残ります。
+      lesson:
+        heading: 同じ材料の二つの許容値を比べるには？
+        mistake: 鋼材の一般的な引張りの短期と長期の比1.5を流用すると、木材の長期の1.1を見落とします。
+        takeaway: 同じ基準強度を使っているか確かめ、式同士を割る。
+        table: *id002
+    sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第89条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_89
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P8・P15 木材の短期許容応力度と長期の比
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 建築技術教育普及センター 2025年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問27 肢3
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: long-snow
+    number: 56
+    type: rule
+    tier: 3
+    principle: 木材の積雪時の長期許容応力度の補正
+    question:
+      prompt: 多雪区域で施行令第82条第一号から第三号により、積雪時の木材の長期許容曲げ応力度を求める。同じ材の積雪時以外の長期許容曲げ応力度に乗じる係数として、正しい結論はどちらか。
+      choices:
+        A: 0.8を乗じる
+        B: 1.3を乗じる
+      correct: B
+    conclusion: 積雪時の長期許容応力度は通常の長期の1.3倍です。
+    reason: 木材は荷重の継続時間が長いほど変形が進みます。積雪の長期は常時の長期より作用する期間が短いため、許容値を大きく取ります。曲げなら1.1Fb/3に1.3を掛けて1.43Fb/3です。
+    conditions:
+    - 曲げなら1.1Fb/3に1.3を掛けて1.43Fb/3です。
+    display_content:
+      rule: 積雪時の長期許容応力度は通常の長期の1.3倍です。
+      applicability:
+      - 木材は荷重の継続時間が長いほど変形が進みます。積雪の長期は常時の長期より作用する期間が短いため、許容値を大きく取ります。
+      numbers_exceptions:
+      - 曲げなら1.1Fb/3に1.3を掛けて1.43Fb/3です。
+      lesson:
+        heading: 一年中続く荷重と積雪期間だけの荷重は？
+        mistake: 0.8を掛けるのは短期側です。積雪荷重自体の組合せ係数0.7とも区別します。
+        takeaway: 長期の雪は通常の長期より短いので許容値は上がる。
+        table: *id002
+    sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第89条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_89
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P8・P15 木材の積雪時の長期許容応力度の補正
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: short-snow
+    number: 57
+    type: rule
+    tier: 3
+    principle: 木材の積雪時の短期許容応力度の補正
+    question:
+      prompt: 木材の繊維方向の短期許容圧縮応力度が積雪時以外で12N/mm²である。施行令第82条第一号から第三号による積雪時の短期の値について、正しい結論はどちらか。
+      choices:
+        A: 9.6N/mm²とする
+        B: 15.6N/mm²とする
+      correct: A
+    conclusion: 積雪時の短期許容応力度は通常の短期の0.8倍です。12×0.8＝9.6N/mm²です。
+    reason: 積雪は短期として調べても、突風や地震のように一瞬で去る力より長く作用します。木材の継続荷重に対する性質を踏まえ、通常の短期より許容値を低く取ります。
+    conditions:
+    - 木材の継続荷重に対する性質を踏まえ、通常の短期より許容値を低く取ります。
+    display_content:
+      rule: 積雪時の短期許容応力度は通常の短期の0.8倍です。12×0.8＝9.6N/mm²です。
+      applicability:
+      - 積雪は短期として調べても、突風や地震のように一瞬で去る力より長く作用します。
+      numbers_exceptions:
+      - 木材の継続荷重に対する性質を踏まえ、通常の短期より許容値を低く取ります。
+      lesson:
+        heading: 短期なのに許容値を下げる理由は？
+        mistake: 1.3を掛けて15.6N/mm²とするのは長期側の補正との混同です。雪の重さに0.8を掛ける計算でもありません。
+        takeaway: 短期の雪は通常の短期より長いので許容値は下がる。
+        table: *id002
+    sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第89条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_89
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P8・P15 木材の積雪時の短期許容応力度の補正
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 建築技術教育普及センター 2022年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問27 肢2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+- id: compare-glulam
+  title: 集成材の配置と強度等級
+  principles:
+  - id: lamina
+    number: 58
+    type: principle
+    tier: 2
+    principle: 曲げを受ける異等級構成集成材のひき板の配置
+    question:
+      prompt: 鉛直荷重で曲げを受ける対称異等級構成の構造用集成材の梁を、ひき板の積層面を水平にして用いる。強度と剛性の高いひき板を優先して配置する場所として、正しい結論はどちらか。
+      choices:
+        A: 梁の上面と下面に近い外層を選ぶ
+        B: 梁のせいの中央に近い内層を選ぶ
+      correct: A
+    conclusion: 曲げの影響が大きい上面・下面近くの外層に、強度・剛性の高いひき板を配置します。
+    reason: 単純梁が下へたわむと、中央部の上面は縮み、下面は伸びます。中立軸から離れるほどひずみが大きくなるので、曲げに強い板を外側に配すると材料を有効に使えます。
+    conditions:
+    - 中立軸から離れるほどひずみが大きくなるので、曲げに強い板を外側に配すると材料を有効に使えます。
+    display_content:
+      lesson:
+        heading: 曲がる梁で伸び縮みが大きい場所は？
+        mistake: せいの中央近くでは曲げによる伸び縮みが小さくなります。同一等級構成では同じ等級の板を使うので、この使い分けはありません。
+        takeaway: 積層面と荷重の向きを見て、中立軸から遠い層を探す。
+        diagram: compare-lamina
+    sources:
+    - kind: government_spec
+      title: 農林水産省 集成材の日本農林規格
+      locator: 構造用集成材の等級と曲げ性能
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.maff.go.jp/j/jas/jas_kikaku/attach/pdf/kokujikaisei-472.pdf
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P9・P16 曲げを受ける異等級構成集成材のひき板の配置
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: glulam-grade
+    number: 59
+    type: identification
+    tier: 3
+    principle: 構造用集成材の強度等級の読み方と単位
+    question:
+      prompt: JASの対称異等級構成集成材に表示された強度等級E120-F330を読み取る。寸法補正前の曲げヤング係数の平均値の基準と曲げ強さの基準の組合せとして、正しい結論はどちらか。
+      choices:
+        A: 120kN/mm²と330N/mm²を表す
+        B: 12kN/mm²と33N/mm²を表す
+      correct: B
+    conclusion: E120は曲げヤング係数の平均値の基準12kN/mm²、F330は曲げ強さの基準33N/mm²を表します。
+    reason: Eは曲げたときの変形しにくさ、Fは曲げに対する強さの区分です。E120は120×100＝12,000N/mm²で、1,000で割ると12kN/mm²です。F330は330÷10＝33N/mm²です。
+    conditions:
+    - F330は330÷10＝33N/mm²です。
+    display_content:
+      definition: E120は曲げヤング係数の平均値の基準12kN/mm²、F330は曲げ強さの基準33N/mm²を表します。
+      distinguishing_conditions:
+      - Eは曲げたときの変形しにくさ、Fは曲げに対する強さの区分です。E120は120×100＝12,000N/mm²で、1,000で割ると12kN/mm²です。
+      - F330は330÷10＝33N/mm²です。
+      lesson:
+        heading: 二つの数値は何を測る？
+        mistake: 記号の数字をそのまま単位付きの値にはできません。またEの平均値の基準と個々の製品に使う下限値は別です。
+        takeaway: Eは硬さ、Fは強さ。単位をそろえて表示を読む。
+        table:
+        - - 強度等級
+          - 示す量
+          - 基準値
+        - - E120
+          - 曲げヤング係数の平均
+          - 12 kN/mm²
+        - - F330
+          - 曲げ強さ
+          - 33 N/mm²
+    sources:
+    - kind: government_spec
+      title: 農林水産省 集成材の日本農林規格
+      locator: 構造用集成材の等級と曲げ性能
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.maff.go.jp/j/jas/jas_kikaku/attach/pdf/kokujikaisei-472.pdf
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P7・P16 構造用集成材の強度等級の読み方と単位
+      supports:
+      - statement
+      - explanation
+      - conditions

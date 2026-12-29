@@ -4657,3 +4657,586 @@ sections:
       - explanation
       - conditions
       url: https://ritchu.or.jp/common/pdf/info20180703-01.pdf#page=4
+- id: compare-use
+  title: 積雪と用途別の積載荷重
+  principles:
+  - id: snow-duration
+    number: 89
+    type: rule
+    tier: 1
+    principle: 多雪区域で長期と暴風時に組み合わせる積雪荷重
+    question:
+      prompt: 多雪区域で、施行令第82条の長期積雪時と、暴風時に雪を組み合わせる場合を比べる。積雪荷重によって生じる力Sに掛ける係数として、正しい結論はどちらか。
+      choices:
+        A: 長期積雪時は0.35、暴風時は0.7とする
+        B: 長期積雪時は0.7、暴風時は0.35とする
+      correct: B
+    conclusion: 多雪区域の長期積雪時は0.7S、雪と暴風を重ねる短期の組合せは0.35Sです。
+    reason: 屋根に積もった雪がしばらく残る状態と、強い風が同時に作用する状態を分けます。Sが10kNなら、前者は7kN、後者は3.5kNを足します。多雪区域の暴風時は雪を含まない場合も検討します。
+    conditions:
+    - 多雪区域の暴風時は雪を含まない場合も検討します。
+    display_content:
+      rule: 多雪区域の長期積雪時は0.7S、雪と暴風を重ねる短期の組合せは0.35Sです。
+      applicability:
+      - 屋根に積もった雪がしばらく残る状態と、強い風が同時に作用する状態を分けます。Sが10kNなら、前者は7kN、後者は3.5kNを足します。
+      numbers_exceptions:
+      - 多雪区域の暴風時は雪を含まない場合も検討します。
+      lesson:
+        heading: いつの雪を数える？
+        mistake: 短期でも積雪自体を主に調べるときはSをそのまま使います。短期ならいつでも0.35とはいえません。
+        takeaway: 先に主な外力を選び、次に雪の係数を決める。
+        table:
+        - - 多雪区域
+          - 積雪荷重による力
+        - - 長期の積雪時
+          - 0.7 S
+        - - 短期の積雪時
+          - S
+        - - 暴風時に雪を併用
+          - 0.35 S
+        - - 地震時に雪を併用
+          - 0.35 S
+    sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第82条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_82
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P51・P75 多雪区域で長期と暴風時に組み合わせる積雪荷重
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: assembly-reduction
+    number: 90
+    type: rule
+    tier: 2
+    principle: 観覧場の客席を支える柱の積載荷重の低減制限
+    question:
+      prompt: 観覧場の固定客席の床を4層支える柱がある。施行令第85条の表を使い、鉛直荷重による柱の圧縮力を求める。客席部分の積載荷重に対する床数による低減について、正しい結論はどちらか。
+      choices:
+        A: 4層分の合計に0.85を掛ける
+        B: 4層分を低減せずに合計する
+      correct: B
+    conclusion: 観覧場の客席は、支える階が多くても床数による低減の対象外です。
+    reason: 柱には上の各階から重さが集まります。多くの室で同時に最大の荷重がかかる可能性は通常小さくなりますが、観覧場では同じ開演時刻に複数階の席が埋まります。固定席も例外の対象です。
+    conditions:
+    - 固定席も例外の対象です。
+    display_content:
+      rule: 観覧場の客席は、支える階が多くても床数による低減の対象外です。
+      applicability:
+      - 柱には上の各階から重さが集まります。多くの室で同時に最大の荷重がかかる可能性は通常小さくなりますが、観覧場では同じ開演時刻に複数階の席が埋まります。
+      numbers_exceptions:
+      - 固定席も例外の対象です。
+      lesson:
+        heading: 全ての階が同時に満席になると？
+        mistake: 0.85は低減できる用途で4層を支えるときの係数です。劇場などの客席・集会室では使いません。
+        takeaway: 柱・基礎の圧縮力は、床数を数える前に用途を見る。
+        table:
+        - - 4床を支える柱
+          - 合計に掛ける係数
+        - - 事務室
+          - 0.85まで低減可
+        - - 観覧場の客席
+          - 1.00（低減なし）
+    sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第85条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_85
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P77・P78 観覧場の客席を支える柱の積載荷重の低減制限
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: school-stair
+    number: 91
+    type: rule
+    tier: 2
+    principle: 教室に続く階段の地震力計算用積載荷重
+    question:
+      prompt: 学校の教室と、その教室に直接つながる階段について、施行令第85条の表から地震力計算用の積載荷重を選ぶ。教室と階段の組合せとして、正しい結論はどちらか。
+      choices:
+        A: 教室1,100、階段2,100N/m²とする
+        B: 教室1,100、階段1,100N/m²とする
+      correct: A
+    conclusion: 地震力計算用は教室が1,100N/m²、教室に連絡する階段は2,100N/m²です。
+    reason: 授業が終わると、各教室から出た人が階段に集中します。教室、売場、客席等につながる廊下・玄関・階段では、客席・集会室のうち固定席以外の行を参照します。
+    conditions:
+    - 教室、売場、客席等につながる廊下・玄関・階段では、客席・集会室のうち固定席以外の行を参照します。
+    display_content:
+      rule: 地震力計算用は教室が1,100N/m²、教室に連絡する階段は2,100N/m²です。
+      applicability:
+      - 授業が終わると、各教室から出た人が階段に集中します。
+      numbers_exceptions:
+      - 教室、売場、客席等につながる廊下・玄関・階段では、客席・集会室のうち固定席以外の行を参照します。
+      lesson:
+        heading: 人が教室から一斉に出ると？
+        mistake: 階段に教室の値を流用すると人の集中を見落とします。床自体を設計する場合は別の列で、教室が2,300、階段が3,500N/m²です。
+        takeaway: 動線は接続先を確かめ、計算の目的に応じて列を引く。
+        table:
+        - - 用途
+          - 床用
+          - 地震力用
+        - - 教室
+          - 2300 N/m²
+          - 1100 N/m²
+        - - 教室に続く階段
+          - 3500 N/m²
+          - 2100 N/m²
+    sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第85条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_85
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P77 教室に続く階段の地震力計算用積載荷重
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: store-roof
+    number: 92
+    type: identification
+    tier: 2
+    principle: 百貨店の屋上広場で参照する用途
+    question:
+      prompt: 百貨店と事務所ビルに、それぞれ屋上広場がある。施行令第85条の表で、二つの屋上広場の床用積載荷重の参照先として、正しい結論はどちらか。
+      choices:
+        A: 百貨店は売場、事務所ビルは住宅の居室とする
+        B: 百貨店も事務所ビルも住宅の居室とする
+      correct: A
+    conclusion: 百貨店の屋上広場は、売場と同じく床用2,900N/m²です。
+    reason: 屋上が人の集まる広場として使われる場面です。施行令の表では事務所ビルなどの一般の屋上広場に住宅の居室の行を使い、学校と百貨店を例外として売場の行に振り分けます。
+    conditions:
+    - 施行令の表では事務所ビルなどの一般の屋上広場に住宅の居室の行を使い、学校と百貨店を例外として売場の行に振り分けます。
+    display_content:
+      definition: 百貨店の屋上広場は、売場と同じく床用2,900N/m²です。
+      distinguishing_conditions:
+      - 屋上が人の集まる広場として使われる場面です。
+      - 施行令の表では事務所ビルなどの一般の屋上広場に住宅の居室の行を使い、学校と百貨店を例外として売場の行に振り分けます。
+      lesson:
+        heading: 屋上広場の建物用途は？
+        mistake: 店舗の売場と百貨店は表の同じ行に出ますが、屋上広場の例外に全ての店舗が含まれるわけではありません。
+        takeaway: 屋上広場では学校と百貨店を先に探す。
+        table:
+        - - 屋上広場
+          - 参照先
+          - 床用
+        - - 事務所ビル
+          - 住宅の居室
+          - 1800 N/m²
+        - - 百貨店
+          - 売場
+          - 2900 N/m²
+    sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第85条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_85
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P77 百貨店の屋上広場で参照する用途
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: compare-local
+  title: 周期と局部の地震力
+  principles:
+  - id: period-rc
+    number: 93
+    type: rule
+    tier: 1
+    principle: 鉄筋コンクリート造の高さと設計用一次固有周期
+    question:
+      prompt: 地階がなく、振動上有効な高さが30mの建物で、全階の柱と梁を鉄筋コンクリート造とする。告示の略算式による設計用一次固有周期について、正しい結論はどちらか。
+      choices:
+        A: 0.90秒となる
+        B: 0.60秒となる
+      correct: B
+    conclusion: 全階RC造の略算は高さに0.02を掛け、30mなら0.60秒です。
+    reason: 一次固有周期は建物が大きく片側へ揺れ、反対側を経て元の位置へ戻るまでの一往復の時間です。告示の略算では一般に変形しにくいRC造の係数が小さく、30×0.02＝0.60となります。
+    conditions:
+    - 告示の略算では一般に変形しにくいRC造の係数が小さく、30×0.02＝0.60となります。
+    display_content:
+      rule: 全階RC造の略算は高さに0.02を掛け、30mなら0.60秒です。
+      applicability:
+      - 一次固有周期は建物が大きく片側へ揺れ、反対側を経て元の位置へ戻るまでの一往復の時間です。
+      numbers_exceptions:
+      - 告示の略算では一般に変形しにくいRC造の係数が小さく、30×0.02＝0.60となります。
+      lesson:
+        heading: 同じ高さでも周期は同じ？
+        mistake: 30×0.03＝0.90秒は全階で柱と梁の大部分が鉄骨造や木造の例です。混構造ではその部分の高さの割合を見ます。
+        takeaway: 高さを掛ける前に、地上部分の構造を確認する。
+        table:
+        - - 高さ30mの略算例
+          - 式
+          - 周期
+        - - 全階RC造
+          - 0.02×30
+          - 0.60秒
+        - - 全階鉄骨造
+          - 0.03×30
+          - 0.90秒
+    sources:
+    - kind: notification
+      title: 昭和55年建設省告示第1793号
+      locator: 第2 設計用一次固有周期と振動特性係数
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006623.pdf
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P87 鉄筋コンクリート造の高さと設計用一次固有周期
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: projecting-seismic
+    number: 94
+    type: rule
+    tier: 2
+    principle: 塔屋と地上の広告塔の水平震度
+    question:
+      prompt: 高さ30mの建物の屋上に高さ4mの塔屋がある。別に地表から高さ6mの広告塔がある。それぞれに局部震度による検討を行い、特例を使わず、地震地域係数をZとする。水平震度の下限の組合せとして、正しい結論はどちらか。
+      choices:
+        A: 塔屋は0.5Z、広告塔は1.0Zとする
+        B: 塔屋は1.0Z、広告塔は0.5Zとする
+      correct: B
+    conclusion: 屋上から突出する塔屋は1.0Z以上、地表に立つ広告塔は0.5Z以上で検討します。
+    reason: 屋上の塔屋は建物に伝わって増幅した揺れを受けます。地上の広告塔は地盤から直接揺すられます。Zは同じでも、重さに掛ける局部的な水平震度の下限が違います。
+    conditions:
+    - Zは同じでも、重さに掛ける局部的な水平震度の下限が違います。
+    display_content:
+      rule: 屋上から突出する塔屋は1.0Z以上、地表に立つ広告塔は0.5Z以上で検討します。
+      applicability:
+      - 屋上の塔屋は建物に伝わって増幅した揺れを受けます。地上の広告塔は地盤から直接揺すられます。
+      numbers_exceptions:
+      - Zは同じでも、重さに掛ける局部的な水平震度の下限が違います。
+      lesson:
+        heading: 揺れが届く足元はどこ？
+        mistake: 地表の工作物の値を屋上に流用すると、屋上の塔屋の水平力を小さく見積もります。
+        takeaway: 高さの条件と設置場所を確かめて震度を選ぶ。
+        table: &id001
+        - - 設問の条件での例
+          - 方向
+          - 下限
+        - - 屋上の塔屋
+          - 水平
+          - 1.0 Z
+        - - 地表の広告塔
+          - 水平
+          - 0.5 Z
+        - - 片持ちの突出部（2m超）
+          - 鉛直
+          - 1.0 Z
+    sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P89 塔屋と地上の広告塔の水平震度
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: cantilever-vertical
+    number: 95
+    type: rule
+    tier: 3
+    principle: 突出した片持ち部分で見込む地震力の向きと大きさ
+    question:
+      prompt: RC造の建物で外壁から2.4m張り出し、鉛直振動の影響を無視できない片持ちバルコニーを告示第594号により検討する。地震地域係数をZとするとき、張出しの上下動を考慮する鉛直震度の下限について、正しい結論はどちらか。
+      choices:
+        A: 1.0Zとする
+        B: 0.5Zとする
+      correct: A
+    conclusion: 2mを超えて張り出すこの部分では、鉛直震度1.0Z以上で検討します。
+    reason: 壁側を固定した定規を想像します。先端が上下すると付け根に大きな曲げが生じます。張出しの重さに鉛直震度を掛けた力に対し、本体との接続部まで安全を確かめます。
+    conditions:
+    - 張出しの重さに鉛直震度を掛けた力に対し、本体との接続部まで安全を確かめます。
+    display_content:
+      rule: 2mを超えて張り出すこの部分では、鉛直震度1.0Z以上で検討します。
+      applicability:
+      - 壁側を固定した定規を想像します。先端が上下すると付け根に大きな曲げが生じます。
+      numbers_exceptions:
+      - 張出しの重さに鉛直震度を掛けた力に対し、本体との接続部まで安全を確かめます。
+      lesson:
+        heading: 水平に突き出す床はどう揺れる？
+        mistake: 0.5Zは地表に立つ広告塔などの水平震度の下限です。片持ち床では荷重の向きも異なります。
+        takeaway: 片持ちの長さ、力の向き、付け根の順に見る。
+        table: *id001
+    sources:
+    - kind: notification
+      title: 平成19年国土交通省告示第594号
+      locator: 第2第三号ニ 突出部分と接続部分
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P89 突出した片持ち部分で見込む地震力の向きと大きさ
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: basement-shear
+    number: 96
+    type: principle
+    tier: 2
+    principle: 地下階の層せん断力に加える上部からの力
+    question:
+      prompt: 地下1階の建物で、地上から地下に伝わる地震層せん断力は800kN、地下階自体に作用する水平地震力は同じ向きに120kN。側面の地盤抵抗を差し引かないとき、地下1階の層せん断力について、正しい結論はどちらか。
+      choices:
+        A: 120kNとなる
+        B: 920kNとなる
+      correct: B
+    conclusion: 地下階が受け持つせん断力は、地上からの800kNと地下自体の120kNを足して920kNです。
+    reason: 地下1階の柱と壁を水平に切り、その上の部分を考えます。地上部の揺れを支える力は地下にも流れます。地下自体の慣性力も同じ方向に働くので、800＋120＝920kNです。
+    conditions:
+    - 地下自体の慣性力も同じ方向に働くので、800＋120＝920kNです。
+    prerequisites:
+    - shear
+    display_content:
+      lesson:
+        heading: 地下の柱を横切る力はどこから来る？
+        mistake: 120kNは地下の重さに地下の震度を掛けた分だけです。地下で発生する力と地下を通る力を区別します。
+        takeaway: 切った位置より上から伝わる力を忘れずに足す。
+        diagram: compare-basement
+    sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第88条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_88
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P90 地下階の層せん断力に加える上部からの力
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: compare-capacity
+  title: 保有水平耐力と部材種別
+  principles:
+  - id: period-required
+    number: 97
+    type: principle
+    tier: 3
+    principle: 一次固有周期の延長と最下層の必要保有水平耐力
+    question:
+      prompt: 地上最下層で、同じ地盤の振動特性係数Rtが周期とともに低下する範囲内で一次固有周期を延ばす。重量、Z、C₀、Ds、Fesは一定とする。この層の必要保有水平耐力について、正しい結論はどちらか。
+      choices:
+        A: 小さくなる
+        B: 大きくなる
+      correct: A
+    conclusion: 最下層ではAiが1なので、Rtが下がると必要保有水平耐力も小さくなります。
+    reason: 地上最下層は建物の地上部全体を支えるため、重量比は1で、層ごとの分布係数Aiも1です。水平力QudはRtに比例し、必要保有水平耐力Qun＝Ds×Fes×Qudも同じ割合で下がります。
+    conditions:
+    - 水平力QudはRtに比例し、必要保有水平耐力Qun＝Ds×Fes×Qudも同じ割合で下がります。
+    prerequisites:
+    - product
+    - required
+    display_content:
+      lesson:
+        heading: 周期を変えても動かない係数は？
+        mistake: 上層では周期を延ばすとAiが大きくなることがあります。またRtが一定の範囲では、今回のように低下しません。
+        takeaway: 最下層か上層か、Rt曲線のどこかを確認する。
+        table:
+        - - 一次固有周期を延ばすと
+          - 設問の最下層
+        - - 振動特性係数が一定の区間
+          - 必要耐力は同じ
+        - - 振動特性係数が低下する区間
+          - 必要耐力は減少
+        demo: loads-rt
+    sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第88条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_88
+    - kind: notification
+      title: 昭和55年建設省告示第1793号
+      locator: 第2 設計用一次固有周期と振動特性係数
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006623.pdf
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P87・P91・P99 一次固有周期の延長と最下層の必要保有水平耐力
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: elastic-member
+    number: 98
+    type: rule
+    tier: 3
+    principle: 幅厚比の緩和を使う両端ピンの梁の状態
+    question:
+      prompt: 耐震計算ルート2の鉄骨ブレース架構で、水平力を筋かいが全て負担する方向の両端ピンのH形鋼梁に、FB相当の幅厚比を採用したい。梁の塑性変形に期待しない方法で通常の制限を超える場合に、崩壊機構形成時に確認すべき梁の状態として、正しい結論はどちらか。
+      choices:
+        A: 塑性化して有害な局部座屈は生じない
+        B: 弾性にとどまり有害な局部座屈も生じない
+      correct: B
+    conclusion: 通常の幅厚比制限を超えるこの梁では、崩壊機構形成時にも弾性を保ち、有害な局部座屈も生じないことを確認します。
+    reason: 幅厚比は鋼板の幅と厚さの比です。ここでは特別な調査・研究で通常の制限を超えても安全なことを確かめます。筋かいが先に降伏して変形を引き受けると、同じ階の梁でも降伏しない場合があります。弾性範囲で力を伝え続ける梁には、降伏後に大きく回転する能力まで期待していません。
+    conditions:
+    - 弾性範囲で力を伝え続ける梁には、降伏後に大きく回転する能力まで期待していません。
+    display_content:
+      rule: 通常の幅厚比制限を超えるこの梁では、崩壊機構形成時にも弾性を保ち、有害な局部座屈も生じないことを確認します。
+      applicability:
+      - 幅厚比は鋼板の幅と厚さの比です。ここでは特別な調査・研究で通常の制限を超えても安全なことを確かめます。筋かいが先に降伏して変形を引き受けると、同じ階の梁でも降伏しない場合があります。
+      numbers_exceptions:
+      - 弾性範囲で力を伝え続ける梁には、降伏後に大きく回転する能力まで期待していません。
+      lesson:
+        heading: 大きな変形を引き受けるのはどこ？
+        mistake: 梁の両端がピンでも、軸力で降伏する可能性があります。FBという種別を選ぶだけでは緩和を使えません。梁端を降伏させる計画では、そこで必要となる塑性変形能力を改めて確認します。
+        takeaway: 架構全体の崩壊時に、どの部材が降伏しているかを見る。
+    sources:
+    - kind: notification
+      title: 昭和55年建設省告示第1791号
+      locator: 第二第四号ただし書
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006622.pdf
+    - kind: professional_body
+      title: 建築行政情報センター 構造関係基準に関するQ&A
+      locator: 質疑32 両端ピンに近い梁
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.icba-info.jp/kijyunseibi/qa/kouzou.php?qid1=32&qid2=32
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P118 幅厚比の緩和を使う両端ピンの梁の状態
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: wall-demand
+    number: 99
+    type: principle
+    tier: 2
+    principle: RC耐力壁の追加が保有耐力と必要耐力の双方に与える影響
+    question:
+      prompt: RC造に耐力壁を増設すると、保有水平耐力が増し、壁の分担率の変化でDsが0.35から0.40に上がった。形状係数Fesと大地震時の水平力Qudは同じとする。必要保有水平耐力について、正しい結論はどちらか。
+      choices:
+        A: 増設前より大きくなる
+        B: 増設前より小さくなる
+      correct: A
+    conclusion: 必要保有水平耐力も増えます。増設後は0.40÷0.35で増設前の約1.14倍です。
+    reason: 保有水平耐力Quは建物が出せる力です。必要保有水平耐力Qunは確保すべき目標で、Ds×Fes×Qudで決めます。壁への依存が増して粘りを小さく評価すれば、より大きな力に耐えることが求められます。
+    conditions:
+    - 壁への依存が増して粘りを小さく評価すれば、より大きな力に耐えることが求められます。
+    prerequisites:
+    - required
+    display_content:
+      lesson:
+        heading: 壁を増やすと目標も変わる？
+        mistake: 実力が上がれば目標が下がるという関係はありません。壁を増やしてもDsの区分が変わらない場合もあります。
+        takeaway: 保有は部材の実力、必要は設計の目標と分ける。
+        table:
+        - - 比べる量
+          - 壁を増設した例
+        - - 実際に抵抗できる力
+          - 壁の負担分が増える
+        - - 計算で必要となる力
+          - Dsの増加で約1.14倍
+    sources:
+    - kind: notification
+      title: 昭和55年建設省告示第1792号
+      locator: 構造特性係数と第4の耐力壁の種別
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=66
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P91・P97 RC耐力壁の追加が保有耐力と必要耐力の双方に与える影響
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: rc-wall-wd
+    number: 100
+    type: identification
+    tier: 3
+    principle: せん断破壊で急激に耐力を失うRC造耐力壁の種別
+    question:
+      prompt: RC造の保有水平耐力計算で、崩壊機構が形成された時点で耐力壁がせん断破壊し、急激な耐力低下を生じた。構造特性係数を決める際のこの壁の種別について、正しい結論はどちらか。
+      choices:
+        A: WDに分類する
+        B: WCに分類する
+      correct: A
+    conclusion: 急激に耐力を失うせん断破壊を生じたRC耐力壁はWDです。
+    reason: 壁を斜めに横切る大きなひび割れによって、急に水平力を支えられなくなる場合です。粘りを期待できる壁と同じ扱いにはできず、RC耐力壁の種別でWDに当たります。
+    conditions:
+    - 粘りを期待できる壁と同じ扱いにはできず、RC耐力壁の種別でWDに当たります。
+    display_content:
+      definition: 急激に耐力を失うせん断破壊を生じたRC耐力壁はWDです。
+      distinguishing_conditions:
+      - 壁を斜めに横切る大きなひび割れによって、急に水平力を支えられなくなる場合です。
+      - 粘りを期待できる壁と同じ扱いにはできず、RC耐力壁の種別でWDに当たります。
+      lesson:
+        heading: 破壊後にも水平力を支えられる？
+        mistake: せん断破壊をWCとするのはSRC耐力壁の種別表での扱いです。RCとSRCは同じ記号の範囲を使いません。
+        takeaway: まず構造種別を見て、次に破壊形式を確認する。
+        table:
+        - - 急激に耐力を失うせん断破壊
+          - 耐力壁の種別
+        - - RC造
+          - WD
+        - - SRC造
+          - WC
+    sources:
+    - kind: notification
+      title: 昭和55年建設省告示第1792号
+      locator: 構造特性係数と第4の耐力壁の種別
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/kensetu.files/18kaisei/kouzoukokuji.pdf#page=66
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P66・P98・P493 せん断破壊で急激に耐力を失うRC造耐力壁の種別
+      supports:
+      - statement
+      - explanation
+      - conditions

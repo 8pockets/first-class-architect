@@ -65,7 +65,7 @@ test("K7-R1 unfinished sets, archived notes and answers remain available", async
     });
     const read = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), savedKey);
     await page.goto(home);
-    assert.equal(await page.locator("[data-study-id]").count(), 120);
+    assert.equal(await page.locator("[data-study-id]").count(), 133);
     assert.deepEqual(await read(), state.session);
     const events = await page.evaluate(() => window.ArchitectCatalog.readEvents());
     assert.ok(events.some(e => e.itemId === state.kept.itemId && e.revision === state.kept.revision));

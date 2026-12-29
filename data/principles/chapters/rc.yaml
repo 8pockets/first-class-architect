@@ -4780,3 +4780,622 @@ sections:
               - statement
               - explanation
               - conditions
+  - id: compare-models
+    title: 開口と材料の性質
+    principles:
+    - id: opening-limit
+      number: 121
+      type: rule
+      tier: 2
+      principle: 開口周比で有開口耐力壁としての検討範囲を判定
+      question:
+        prompt: 開口周比0.45のRC壁を考える。構造関係技術基準解説書に示す、開口周比により一枚の有開口耐力壁として扱える範囲を判定する方法について、正しい結論はどちらか。
+        choices:
+          A: 上限を超えるので適用できない
+          B: 上限以内なので適用できる
+        correct: A
+      conclusion: 開口周比0.45はこの略算の上限0.4を超えるため、そのまま一枚の壁として扱えません。
+      reason: 開口周比は開口面積を壁全体の基準面積で割り、平方根を取った値です。開口が大きくなると左右の壁が別々に変形しやすく、一枚の壁の耐力に係数を掛ける近似には限界があります。
+      conditions:
+      - 開口が大きくなると左右の壁が別々に変形しやすく、一枚の壁の耐力に係数を掛ける近似には限界があります。
+      display_content:
+        rule: 開口周比0.45はこの略算の上限0.4を超えるため、そのまま一枚の壁として扱えません。
+        applicability:
+        - 開口周比は開口面積を壁全体の基準面積で割り、平方根を取った値です。
+        numbers_exceptions:
+        - 開口が大きくなると左右の壁が別々に変形しやすく、一枚の壁の耐力に係数を掛ける近似には限界があります。
+        lesson:
+          heading: 開口を大きくすると力の道はどうなる？
+          mistake: 0.4ちょうどなら周比の条件は満たします。ただし、開口の幅・高さや配置、補強などの条件も別に確かめます。
+          takeaway: 低減係数を求める前に、一枚の壁とみなせるかを見る。
+          table:
+          - - 開口周比による判定
+            - この略算の扱い
+          - - '0.40'
+            - 上限に等しい
+          - - '0.45'
+            - 上限を超える
+      sources:
+      - kind: study_material
+        title: 合格ロケット2026 構造・文章問題（通し版）
+        locator: PDF P234・P275・P307 開口周比で有開口耐力壁としての検討範囲を判定
+        supports:
+        - statement
+        - explanation
+        - conditions
+    - id: concrete-weight
+      number: 122
+      type: rule
+      tier: 2
+      principle: 強度区分で決める普通コンクリートの単位体積重量
+      question:
+        prompt: 日本建築学会のRC規準の標準値で、設計基準強度42N/mm²の普通コンクリートの自重を見積もる。鉄筋の重さを加える前の単位体積重量について、正しい結論はどちらか。
+        choices:
+          A: 23.0kN/m³を使う
+          B: 23.5kN/m³を使う
+        correct: B
+      conclusion: 42N/mm²は36を超え48以下の区分なので、鉄筋分を加える前は23.5kN/m³です。
+      reason: 1m³の普通コンクリートを取り出して考えます。自重の標準値は設計基準強度Fcの区分で選びます。通常の配筋を含むRCでは、ここに鉄筋分の目安1kN/m³を加え、24.5kN/m³とします。
+      conditions:
+      - 通常の配筋を含むRCでは、ここに鉄筋分の目安1kN/m³を加え、24.5kN/m³とします。
+      display_content:
+        rule: 42N/mm²は36を超え48以下の区分なので、鉄筋分を加える前は23.5kN/m³です。
+        applicability:
+        - 1m³の普通コンクリートを取り出して考えます。自重の標準値は設計基準強度Fcの区分で選びます。
+        numbers_exceptions:
+        - 通常の配筋を含むRCでは、ここに鉄筋分の目安1kN/m³を加え、24.5kN/m³とします。
+        lesson:
+          heading: どこまでの重さを数えた？
+          mistake: 23.0kN/m³はFcが36N/mm²以下の区分です。36ちょうどとそれを超えるものを分けます。
+          takeaway: 強度の区分を先に決め、鉄筋を含むか確認する。
+          table:
+          - - 普通コンクリートの設計基準強度
+            - 単位体積重量
+          - - 36 N/mm²以下
+            - 23.0 kN/m³
+          - - 36超～48 N/mm²
+            - 23.5 kN/m³
+      sources:
+      - kind: study_material
+        title: 合格ロケット2026 構造・文章問題（通し版）
+        locator: PDF P20・P464 強度区分で決める普通コンクリートの単位体積重量
+        supports:
+        - statement
+        - explanation
+        - conditions
+    - id: poisson
+      number: 123
+      type: principle
+      tier: 1
+      principle: コンクリートと鋼材のポアソン比の使い分け
+      question:
+        prompt: 常温の弾性範囲で、普通コンクリートと鋼材を一軸方向に圧縮する。一般的な構造計算で用いるポアソン比の組合せについて、正しい結論はどちらか。
+        choices:
+          A: コンクリートは0.2、鋼材は0.3とする
+          B: コンクリートは0.3、鋼材は0.2とする
+        correct: A
+      conclusion: 普通コンクリートは約0.2、鋼材は約0.3です。
+      reason: ポアソン比は一軸荷重で生じる横ひずみと縦ひずみの絶対値の比です。縦に0.01％縮めたとき、コンクリートは横に約0.002％、鋼材は約0.003％広がる計算です。
+      conditions:
+      - 縦に0.01％縮めたとき、コンクリートは横に約0.002％、鋼材は約0.003％広がる計算です。
+      display_content:
+        lesson:
+          heading: 縦に縮めると横はどれだけ広がる？
+          mistake: 鋼材のヤング係数が大きくても、同じ縦ひずみに対する横ひずみまで小さいとは限りません。
+          takeaway: 縦のひずみに対する横のひずみの割合で覚える。
+          table:
+          - - 材料
+            - ポアソン比
+            - 縦に0.01％縮む場合の横ひずみ
+          - - コンクリート
+            - 約0.2
+            - 約0.002％
+          - - 鋼材
+            - 約0.3
+            - 約0.003％
+      sources:
+      - kind: study_material
+        title: 合格ロケット2026 構造・文章問題（通し版）
+        locator: PDF P217・P245・P249 コンクリートと鋼材のポアソン比の使い分け
+        supports:
+        - statement
+        - explanation
+        - conditions
+    - id: gross-section
+      number: 124
+      type: principle
+      tier: 2
+      principle: ひび割れ前のRC部材で剛性を近似する断面
+      question:
+        prompt: 曲げひび割れが生じる前の普通のRC梁について、鉄筋の影響を省略し、コンクリートのヤング係数で初期曲げ剛性を近似する。断面二次モーメントの計算について、正しい結論はどちらか。
+        choices:
+          A: 圧縮側のコンクリートだけを使う
+          B: 引張側も含めた全断面を使う
+        correct: B
+      conclusion: ひび割れ前の初期曲げ剛性は、コンクリートの全断面を使って近似します。
+      reason: わずかに曲がった梁では、一方の縁が縮み、反対の縁が伸びます。まだ割れていないコンクリートは小さな引張力も伝えます。鉄筋の寄与を省く近似では、この全断面の断面二次モーメントにコンクリートのヤング係数を掛けます。
+      conditions:
+      - 鉄筋の寄与を省く近似では、この全断面の断面二次モーメントにコンクリートのヤング係数を掛けます。
+      display_content:
+        lesson:
+          heading: 引張側はいつまで働く？
+          mistake: ひび割れ後には引張側のコンクリートに同じ働きは期待できず、鉄筋の働きを含めて見直します。
+          takeaway: 初期剛性か、ひび割れ後の剛性かを先に読む。
+      sources:
+      - kind: study_material
+        title: 合格ロケット2026 構造・文章問題（通し版）
+        locator: PDF P250・P251 ひび割れ前のRC部材で剛性を近似する断面
+        supports:
+        - statement
+        - explanation
+        - conditions
+  - id: compare-details
+    title: 部材寸法と鉄筋比
+    principles:
+    - id: min-column
+      number: 125
+      type: rule
+      tier: 1
+      principle: RC柱の小径の原則と支点間距離
+      question:
+        prompt: 普通コンクリートを用いるRC柱で、構造耐力上主要な支点間の距離は4.5m。施行令第77条第五号のただし書を適用しない場合の柱の小径の下限について、正しい結論はどちらか。
+        choices:
+          A: 300mmとする
+          B: 450mmとする
+        correct: A
+      conclusion: 柱の小径は原則として支点間距離の1/15以上なので、4,500÷15＝300mmが下限です。
+      reason: 長方形の柱は短い辺の方向に曲がりやすくなります。支点から支点までが長いほど横にはらみやすいので、短い辺にも必要な寸法を確保します。
+      conditions:
+      - 支点から支点までが長いほど横にはらみやすいので、短い辺にも必要な寸法を確保します。
+      display_content:
+        rule: 柱の小径は原則として支点間距離の1/15以上なので、4,500÷15＝300mmが下限です。
+        applicability:
+        - 長方形の柱は短い辺の方向に曲がりやすくなります。
+        numbers_exceptions:
+        - 支点から支点までが長いほど横にはらみやすいので、短い辺にも必要な寸法を確保します。
+        lesson:
+          heading: 柱のどちらの辺を測る？
+          mistake: 450mmは1/10で計算した寸法で、この柱の下限より大きい値です。所定の安全確認を行う場合にはただし書があります。
+          takeaway: 柱の短い辺と、その柱を横に支える点の間隔を比べる。
+          table:
+          - - 一般のRC造
+            - 基準になる長さ
+            - 原則・規準の下限
+          - - 柱の小径
+            - 支点間距離
+            - 1/15以上
+          - - 耐力壁の厚さ
+            - 内法高さ
+            - 1/30以上かつ120 mm以上
+          diagram: compare-spans
+      sources:
+      - kind: law
+        title: 建築基準法施行令
+        locator: 第77条
+        supports:
+        - statement
+        - explanation
+        - conditions
+        url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_77
+      - kind: study_material
+        title: 合格ロケット2026 構造・文章問題（通し版）
+        locator: PDF P229・P267 RC柱の小径の原則と支点間距離
+        supports:
+        - statement
+        - explanation
+        - conditions
+    - id: wall-thickness
+      number: 126
+      type: rule
+      tier: 2
+      principle: 一般のRC耐力壁の厚さと内法高さ
+      question:
+        prompt: 壁式構造ではないRC造で、内法高さ4,500mmの耐力壁を設ける。施行令第78条の2第一号と日本建築学会のRC規準による内法高さに応じた厚さの条件の両方を満たす壁厚の下限として、正しい結論はどちらか。
+        choices:
+          A: 120mmとする
+          B: 150mmとする
+        correct: B
+      conclusion: 内法高さ4,500mmの1/30は150mmで、施行令の最低値120mmより大きいので150mm以上が必要です。
+      reason: 壁の上下を支える梁などの間が高いほど、壁は面の外へ曲がりやすくなります。一般のRC耐力壁で内法高さの1/30以上も求めると、内法4,500mmなら150mmとなります。
+      conditions:
+      - 一般のRC耐力壁で内法高さの1/30以上も求めると、内法4,500mmなら150mmとなります。
+      display_content:
+        rule: 内法高さ4,500mmの1/30は150mmで、施行令の最低値120mmより大きいので150mm以上が必要です。
+        applicability:
+        - 壁の上下を支える梁などの間が高いほど、壁は面の外へ曲がりやすくなります。
+        numbers_exceptions:
+        - 一般のRC耐力壁で内法高さの1/30以上も求めると、内法4,500mmなら150mmとなります。
+        lesson:
+          heading: 一律の厚さでどんな壁にも足りる？
+          mistake: 120mmは施行令の最低値です。内法高さが3,600mm以下なら、内法高さの1/30が120mmを超えません。
+          takeaway: 条文の下限と、規準で追加する寸法条件を分ける。
+          table:
+          - - 内法高さ
+            - 高さの1/30
+            - 両条件を満たす厚さ
+          - - 3000 mm
+            - 100 mm
+            - 120 mm以上
+          - - 4500 mm
+            - 150 mm
+            - 150 mm以上
+          diagram: compare-spans
+      sources:
+      - kind: law
+        title: 建築基準法施行令
+        locator: 第78条の2
+        supports:
+        - statement
+        - explanation
+        - conditions
+        url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_78_2
+      - kind: aij
+        title: 日本建築学会 鉄筋コンクリート構造計算規準・同解説
+        locator: 耐震壁の構造規定・壁厚と内法高さ
+        supports:
+        - statement
+        - explanation
+        - conditions
+      - kind: study_material
+        title: 合格ロケット2026 構造・文章問題（通し版）
+        locator: PDF P233・P274 一般のRC耐力壁の厚さと内法高さ
+        supports:
+        - statement
+        - explanation
+        - conditions
+    - id: slab-omission
+      number: 127
+      type: rule
+      tier: 3
+      principle: 床スラブの厚さとたわみ検証の省略条件
+      question:
+        prompt: 片持ちでないRC床版の短辺有効スパンが4,500mm、厚さが150mmである。告示第1459号の寸法条件によって、使用上の支障がないことの検証を省けるかについて、正しい結論はどちらか。
+        choices:
+          A: 検証を省略できる
+          B: 検証が必要になる
+        correct: B
+      conclusion: 150÷4,500＝1/30ちょうどなので、使用上の支障がないことの検証が必要です。
+      reason: 長期の荷重を受ける床は時間とともにたわみが増えます。片持ち以外のRC床版では、厚さが短辺有効スパンの1/30を超える場合が告示の寸法による検証省略の対象です。
+      conditions:
+      - 片持ち以外のRC床版では、厚さが短辺有効スパンの1/30を超える場合が告示の寸法による検証省略の対象です。
+      display_content:
+        rule: 150÷4,500＝1/30ちょうどなので、使用上の支障がないことの検証が必要です。
+        applicability:
+        - 長期の荷重を受ける床は時間とともにたわみが増えます。
+        numbers_exceptions:
+        - 片持ち以外のRC床版では、厚さが短辺有効スパンの1/30を超える場合が告示の寸法による検証省略の対象です。
+        lesson:
+          heading: 境界ちょうどは省略できる？
+          mistake: 床版の最低厚を満たしても検証の省略条件は別です。150mmで検証が必要でも、厚さ自体が不適合と決まったわけではありません。
+          takeaway: 最低寸法の「以上」と検証省略の「超える」を分ける。
+          table:
+          - - 短辺4500mmの通常の床版
+            - 告示の検証
+          - - 厚さ150 mm（1/30）
+            - 必要
+          - - 厚さ160 mm（1/30超）
+            - 厚さの条件で省略可
+      sources:
+      - kind: notification
+        title: 平成12年建設省告示第1459号
+        locator: 第一の表 鉄筋コンクリート造の床版
+        supports:
+        - statement
+        - explanation
+        - conditions
+        url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006503.pdf
+      - kind: study_material
+        title: 合格ロケット2026 構造・文章問題（通し版）
+        locator: PDF P232・P273 床スラブの厚さとたわみ検証の省略条件
+        supports:
+        - statement
+        - explanation
+        - conditions
+    - id: longitudinal-min
+      number: 128
+      type: rule
+      tier: 2
+      principle: 柱の主筋全断面積の下限と分母
+      question:
+        prompt: 断面が500mm角のRC柱で、施行令第77条第六号の主筋の最小量を確認する。コンクリートの全断面積を250,000mm²とするとき、主筋全断面積の下限について、正しい結論はどちらか。
+        choices:
+          A: 2,000mm²とする
+          B: 500mm²とする
+        correct: A
+      conclusion: 柱の主筋断面積の合計は、全断面積の0.8％に当たる2,000mm²以上です。
+      reason: 柱を水平に切ったとき、切り口に点々と現れる縦の主筋を全て足します。柱のコンクリート断面積に0.8÷100＝0.008を掛けると、250,000×0.008＝2,000mm²です。
+      conditions:
+      - 柱のコンクリート断面積に0.8÷100＝0.008を掛けると、250,000×0.008＝2,000mm²です。
+      display_content:
+        rule: 柱の主筋断面積の合計は、全断面積の0.8％に当たる2,000mm²以上です。
+        applicability:
+        - 柱を水平に切ったとき、切り口に点々と現れる縦の主筋を全て足します。
+        numbers_exceptions:
+        - 柱のコンクリート断面積に0.8÷100＝0.008を掛けると、250,000×0.008＝2,000mm²です。
+        lesson:
+          heading: どの鉄筋を足す？
+          mistake: 500mm²は0.2％を掛けた結果です。柱を横から巻く帯筋比は、対象とする鉄筋も分母も違います。
+          takeaway: 柱に沿う主筋か、横から巻く帯筋かを確認する。
+          table:
+          - - 柱断面に対する0.8％
+            - 合計に含めるもの
+          - - RC柱
+            - 軸方向主筋
+          - - SRC柱
+            - 軸方向主筋と鉄骨
+      sources:
+      - kind: law
+        title: 建築基準法施行令
+        locator: 第77条
+        supports:
+        - statement
+        - explanation
+        - conditions
+        url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_77
+      - kind: study_material
+        title: 合格ロケット2026 構造・文章問題（通し版）
+        locator: PDF P227・P261 柱の主筋全断面積の下限と分母
+        supports:
+        - statement
+        - explanation
+        - conditions
+    - id: slab-cracking
+      number: 129
+      type: rule
+      tier: 2
+      principle: 床スラブのひび割れ対策として推奨される鉄筋比
+      question:
+        prompt: 正方形の二方向RC床スラブで、乾燥収縮によるひび割れ幅を0.3mm以下に抑えるための配筋を検討する。RC規準で推奨される各方向の全断面に対する上端と下端の合計鉄筋比の目安について、正しい結論はどちらか。
+        choices:
+          A: 0.2％以上とする
+          B: 0.4％以上とする
+        correct: B
+      conclusion: 一般の床スラブで乾燥収縮によるひび割れ幅を抑えるには、各方向に上下合計で0.4％以上を確保することが望まれます。
+      reason: 乾燥して縮もうとする床を周囲の梁などが拘束すると引張力が生じます。鉄筋を適切に分散すると、ひび割れが一か所に集中しにくくなります。幅1,000mm、厚さ150mmの断面なら、0.4％は600mm²です。
+      conditions:
+      - 幅1,000mm、厚さ150mmの断面なら、0.4％は600mm²です。
+      display_content:
+        rule: 一般の床スラブで乾燥収縮によるひび割れ幅を抑えるには、各方向に上下合計で0.4％以上を確保することが望まれます。
+        applicability:
+        - 乾燥して縮もうとする床を周囲の梁などが拘束すると引張力が生じます。鉄筋を適切に分散すると、ひび割れが一か所に集中しにくくなります。
+        numbers_exceptions:
+        - 幅1,000mm、厚さ150mmの断面なら、0.4％は600mm²です。
+        lesson:
+          heading: 鉄筋を分散すると何が変わる？
+          mistake: 床スラブの最小鉄筋比0.2％と、ひび割れ制御の目標は区別します。この推奨量だけでひび割れ幅が必ず決まるわけでもありません。
+          takeaway: 向きごとに上端筋と下端筋を足し、床の全断面で割る。
+          table:
+          - - 一般の床スラブ
+            - 各方向の上下合計
+          - - 規準上の最小鉄筋比
+            - 0.2％
+          - - ひび割れ幅を抑える推奨値
+            - 0.4％以上
+      sources:
+      - kind: aij
+        title: 日本建築学会 RC規準改定資料
+        locator: 18条 床スラブの鉄筋比とひび割れ対策
+        supports:
+        - statement
+        - explanation
+        - conditions
+        url: https://news-sv.aij.or.jp/kouzou/s22/public/080331-0411/18.pdf
+      - kind: study_material
+        title: 合格ロケット2026 構造・文章問題（通し版）
+        locator: PDF P233・P273 床スラブのひび割れ対策として推奨される鉄筋比
+        supports:
+        - statement
+        - explanation
+        - conditions
+  - id: compare-testing
+    title: 鉄筋の耐力・かぶりと材料試験
+    principles:
+    - id: rebar-proof
+      number: 130
+      type: rule
+      tier: 3
+      principle: 明瞭な降伏点のない異形鉄筋の耐力
+      question:
+        prompt: JIS G 3112の異形棒鋼SD345で明瞭な降伏点が現れない。耐力を求めるオフセットの扱いとして、正しい結論はどちらか。
+        choices:
+          A: 永久伸びが0.2％となる応力度を使う
+          B: 載荷中の全ひずみが0.2％となる応力度を使う
+        correct: A
+      conclusion: 明瞭な降伏点が現れない異形棒鋼では、0.2％耐力を用います。
+      reason: 応力度とひずみのグラフで、横軸の0.2％の位置から最初の弾性部分に平行な線を引きます。曲線との交点の応力度が耐力です。弾性的に戻る分を除いた永久伸びに対応します。
+      conditions:
+      - 弾性的に戻る分を除いた永久伸びに対応します。
+      display_content:
+        rule: 明瞭な降伏点が現れない異形棒鋼では、0.2％耐力を用います。
+        applicability:
+        - 応力度とひずみのグラフで、横軸の0.2％の位置から最初の弾性部分に平行な線を引きます。曲線との交点の応力度が耐力です。
+        numbers_exceptions:
+        - 弾性的に戻る分を除いた永久伸びに対応します。
+        lesson:
+          heading: 荷重を取り除いても残る伸びは？
+          mistake: 0.1％は建築構造用ステンレス鋼材SUS304Aの基準強度を考えるときの指標です。オフセットは載荷中の全ひずみとは異なります。
+          takeaway: 材料名と、除荷後に残るひずみの割合を組にする。
+          table:
+          - - オフセットの例
+            - 永久ひずみ
+          - - 明瞭な降伏点のない異形棒鋼
+            - 0.2％
+          - - 建築構造用SUS304Aの基準強度
+            - 0.1％
+          diagram: compare-offset
+      sources:
+      - kind: jis
+        title: JIS G 3112 鉄筋コンクリート用棒鋼
+        locator: 降伏点又は耐力
+        supports:
+        - statement
+        - explanation
+        - conditions
+      - kind: study_material
+        title: 合格ロケット2026 構造・文章問題（通し版）
+        locator: PDF P44・P218 明瞭な降伏点のない異形鉄筋の耐力
+        supports:
+        - statement
+        - explanation
+        - conditions
+    - id: precast-cover
+      number: 131
+      type: rule
+      tier: 3
+      principle: プレキャスト部材のかぶり厚さの特例
+      question:
+        prompt: 土に直接接しないプレキャストRC柱で、施行令第79条第2項に基づく国土交通大臣の定めた構造方法を採用し、所定の耐久性と強度を確保する。鉄筋のかぶり厚さについて、正しい結論はどちらか。
+        choices:
+          A: 指定された条件で30mm未満にできる
+          B: 指定された条件でも30mm以上を要する
+        correct: A
+      conclusion: 大臣が定めた構造方法の条件を満たす場合は、30mm未満にできる場合があります。
+      reason: かぶりは鉄筋を腐食から保護し、力をコンクリートへ伝える付着を確保します。原則と同等以上の耐久性と強度を得られるとする所定の構造方法を満たすことで、特例の対象になります。
+      conditions:
+      - 原則と同等以上の耐久性と強度を得られるとする所定の構造方法を満たすことで、特例の対象になります。
+      display_content:
+        rule: 大臣が定めた構造方法の条件を満たす場合は、30mm未満にできる場合があります。
+        applicability:
+        - かぶりは鉄筋を腐食から保護し、力をコンクリートへ伝える付着を確保します。
+        numbers_exceptions:
+        - 原則と同等以上の耐久性と強度を得られるとする所定の構造方法を満たすことで、特例の対象になります。
+        lesson:
+          heading: なぜ工場製というだけでは決まらない？
+          mistake: 土に直接接しない柱の原則は30mm以上です。工場で製作したことだけでは、この寸法を減らす根拠になりません。
+          takeaway: 製造場所と、特例に該当する構造方法を区別する。
+      sources:
+      - kind: law
+        title: 建築基準法施行令
+        locator: 第79条
+        supports:
+        - statement
+        - explanation
+        - conditions
+        url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_79
+      - kind: study_material
+        title: 合格ロケット2026 構造・文章問題（通し版）
+        locator: PDF P435・P507 プレキャスト部材のかぶり厚さの特例
+        supports:
+        - statement
+        - explanation
+        - conditions
+      - kind: official_exam
+        title: 建築技術教育普及センター 2017年度 一級建築士試験
+        locator: 学科Ⅳ（構造）問30 肢3
+        supports:
+        - statement
+        - explanation
+        - conditions
+        url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+      - kind: official_exam
+        title: 建築技術教育普及センター 2025年度 一級建築士試験
+        locator: 学科Ⅳ（構造）問30 肢3
+        supports:
+        - statement
+        - explanation
+        - conditions
+        url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - id: specimen-size
+      number: 132
+      type: principle
+      tier: 2
+      principle: 相似なコンクリート供試体と圧縮強度の寸法効果
+      question:
+        prompt: 同じ普通コンクリートで、直径と高さの比が同じ大小の円柱供試体を作る。材齢、養生、応力度の増加速度が同じ場合、一般に圧縮強度の試験値が大きくなりやすいものとして、正しい結論はどちらか。
+        choices:
+          A: 大きい供試体を選ぶ
+          B: 小さい供試体を選ぶ
+        correct: B
+      conclusion: 形状が相似なら、小さい供試体のほうが一般に大きな圧縮強度を示します。
+      reason: 圧縮強度は最大荷重を断面積で割った値です。大きな試験体では内部に弱い箇所を含む可能性が高まり、ひび割れが広がる過程にも寸法が影響します。同じ材料でも単位面積当たりの強さに差が出ます。
+      conditions:
+      - 同じ材料でも単位面積当たりの強さに差が出ます。
+      display_content:
+        lesson:
+          heading: 力が小さくても強度は大きくなる？
+          mistake: 大きな試験体が大きな荷重に耐えても、断面積も大きくなっています。高さだけを変えた試験では形状の影響も加わります。
+          takeaway: 最大荷重を比べる前に、断面積と形状比を確認する。
+          diagram: compare-tests
+      sources:
+      - kind: study_material
+        title: 合格ロケット2026 構造・文章問題（通し版）
+        locator: PDF P21・P31 相似なコンクリート供試体と圧縮強度の寸法効果
+        supports:
+        - statement
+        - explanation
+        - conditions
+      - kind: official_exam
+        title: 建築技術教育普及センター 2018年度 一級建築士試験
+        locator: 学科Ⅳ（構造）問28 肢3
+        supports:
+        - statement
+        - explanation
+        - conditions
+        url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+      - kind: official_exam
+        title: 建築技術教育普及センター 2021年度 一級建築士試験
+        locator: 学科Ⅳ（構造）問28 肢2
+        supports:
+        - statement
+        - explanation
+        - conditions
+        url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+      - kind: official_exam
+        title: 建築技術教育普及センター 2026年度 一級建築士試験
+        locator: 学科Ⅳ（構造）問28 肢3
+        supports:
+        - statement
+        - explanation
+        - conditions
+        url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+    - id: loading-rate
+      number: 133
+      type: principle
+      tier: 2
+      principle: コンクリートの圧縮試験で載荷速度が測定値に与える影響
+      question:
+        prompt: 同じ配合・寸法・材齢の普通コンクリート円柱供試体を圧縮する。衝撃を伴わない範囲で載荷速度だけを変えるとき、一般的な測定強度について、正しい結論はどちらか。
+        choices:
+          A: 速く載荷するほど大きくなる
+          B: 速く載荷するほど小さくなる
+        correct: A
+      conclusion: 一般に、速く載荷した供試体のほうが大きな圧縮強度を示します。
+      reason: コンクリート内部の小さなひび割れは荷重を受けて成長します。ゆっくり載荷すると、高い応力を受けて損傷が進む時間が長くなり、より小さな応力度で破壊に達することがあります。
+      conditions:
+      - ゆっくり載荷すると、高い応力を受けて損傷が進む時間が長くなり、より小さな応力度で破壊に達することがあります。
+      display_content:
+        lesson:
+          heading: ゆっくり押すと何が進む？
+          mistake: 同じ材料でも測定条件で結果は変わります。実際の品質試験では載荷速度を規格に合わせ、結果を比較できるようにします。
+          takeaway: 試験値を見るときは、寸法・材齢・載荷速度をそろえる。
+          table:
+          - - 他の条件をそろえた圧縮試験
+            - 測定値の傾向
+          - - 載荷を速くする
+            - 大きくなる
+          - - 載荷を遅くする
+            - 小さくなる
+      sources:
+      - kind: study_material
+        title: 合格ロケット2026 構造・文章問題（通し版）
+        locator: PDF P21・P31 コンクリートの圧縮試験で載荷速度が測定値に与える影響
+        supports:
+        - statement
+        - explanation
+        - conditions
+      - kind: official_exam
+        title: 建築技術教育普及センター 2021年度 一級建築士試験
+        locator: 学科Ⅳ（構造）問28 肢3
+        supports:
+        - statement
+        - explanation
+        - conditions
+        url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+      - kind: official_exam
+        title: 建築技術教育普及センター 2025年度 一級建築士試験
+        locator: 学科Ⅳ（構造）問28 肢1
+        supports:
+        - statement
+        - explanation
+        - conditions
+        url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html

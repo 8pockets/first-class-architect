@@ -1,0 +1,1357 @@
+version: 1
+section:
+  id: K6-40
+  title: 材料・接合・合成構造の比較
+  order: 41
+principles:
+- id: S-K6-COMPARE-SUS-GRADE
+  order: 1
+  type: identification
+  principle: ステンレス鋼の鋼種記号と設計用の強度
+  question:
+    prompt: 告示の基準強度Fで、板厚20mmの建築構造用ステンレス鋼材SUS304Aと、同じ厚さのSN400Bを比較する。SUS304Aの数値の読み方として、正しい結論はどちらか。
+    choices:
+      A: FはSN400Bと同じ235N/mm²である
+      B: FはSN400Bより大きい304N/mm²である
+    correct: A
+  conclusion: この板厚ではSUS304AとSN400BはどちらもF＝235N/mm²です。
+  reason: 教材に記載なし
+  conditions:
+  - 許容応力度の計算に使うFは、鋼種と板厚を確認して別に選びます。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P33・P34・P40・P44 ステンレス鋼の鋼種記号と設計用の強度
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 建築技術教育普及センター 2024年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問29 肢2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    definition: この板厚ではSUS304AとSN400BはどちらもF＝235N/mm²です。
+    distinguishing_conditions:
+    - SUS304Aの304はステンレス鋼の種類を区別する番号です。SN400Bの400は引張強さの下限に対応します。
+    - 許容応力度の計算に使うFは、鋼種と板厚を確認して別に選びます。
+    lesson:
+      heading: 記号の数字は全て強度を表す？
+      mistake: 304をそのまま強度にすると、Fを過大に見積もります。鉄筋SD345の345は降伏点又は耐力の下限を示す数字です。
+      takeaway: 種類の番号、引張強さ、降伏点を見分ける。
+      table:
+      - - 設問の厚さでの比較
+        - 記号の数字
+        - 基準強度F
+      - - SUS304A
+        - 鋼種を区別
+        - 235 N/mm²
+      - - SN400B
+        - 引張強さの区分
+        - 235 N/mm²
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-CHARPY-CLASS
+  order: 2
+  type: rule
+  principle: SN材の衝撃試験の対象区分
+  question:
+    prompt: 厚さ25mmのSN400A、SN400B、SN400Cについて、JIS G 3136がシャルピー吸収エネルギーの下限を定める種類として、正しい結論はどちらか。
+    choices:
+      A: A種とB種とC種が対象となる
+      B: B種とC種が対象となる
+    correct: B
+  conclusion: 板厚25mmではSN400BとSN400Cにシャルピー吸収エネルギーの下限が規定されています。
+  reason: 教材に記載なし
+  conditions:
+  - B・C種では、衝撃を受けたときにも急に割れにくい性質を規格で確認します。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: jis
+      title: JIS G 3136 建築構造用圧延鋼材
+      locator: 機械的性質・板厚区分
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P47 SN材の衝撃試験の対象区分
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 建築技術教育普及センター 2024年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問29 肢1
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: 板厚25mmではSN400BとSN400Cにシャルピー吸収エネルギーの下限が規定されています。
+    applicability:
+    - 切欠きを付けた試験片を振り子で打ち、破断するまでに吸収するエネルギーを測ります。
+    numbers_exceptions:
+    - B・C種では、衝撃を受けたときにも急に割れにくい性質を規格で確認します。
+    lesson:
+      heading: 衝撃に対する粘りをどう測る？
+      mistake: SN400Aも同じ強度区分ですが、この吸収エネルギーの下限は定められていません。薄板に当てはめる際は試験の対象厚さも確認します。
+      takeaway: 400が同じでも、末尾の文字と板厚で保証項目を調べる。
+      table:
+      - - 板厚25mm
+        - シャルピー吸収エネルギーの下限
+      - - SN400A
+        - 規定なし
+      - - SN400B・C
+        - 規定あり
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-PRESS-PLATE
+  order: 3
+  type: identification
+  principle: プレス成形角形鋼管の原板と規格の関係
+  question:
+    prompt: 日本鉄鋼連盟の製品規定に基づく建築構造用冷間プレス成形角形鋼管BCP325で、成形前の原板が準拠するSN材の種別について、正しい結論はどちらか。
+    choices:
+      A: A種の品質を基本とする
+      B: B種又はC種の品質を基本とする
+    correct: B
+  conclusion: 一般のBCP325の原板は、SN材のB種又はC種の品質を基本とします。
+  reason: 教材に記載なし
+  conditions:
+  - 曲げ加工前の鋼板にも、溶接性や材料の粘りを考えた品質が求められます。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P37・P47 プレス成形角形鋼管の原板と規格の関係
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    definition: 一般のBCP325の原板は、SN材のB種又はC種の品質を基本とします。
+    distinguishing_conditions:
+    - BCPは板を常温でプレスし、曲げた板の縁を溶接して箱形にします。
+    - 曲げ加工前の鋼板にも、溶接性や材料の粘りを考えた品質が求められます。
+    lesson:
+      heading: 鋼管になる前の鋼板は？
+      mistake: 単に同じ引張強さのA種を選んでも、B・C種と保証内容は同じになりません。成形後は角部などに冷間加工の影響も生じます。
+      takeaway: BCPの原板と、加工後の角部の性質を区別する。
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-THICK-PLATE
+  order: 4
+  type: rule
+  principle: 同じ鋼種の板厚による降伏点と引張強さの規格値の違い
+  question:
+    prompt: JIS G 3136のSN490B鋼板について、板厚を32mmから50mmに変える。規格で定める強度の下限値の変化として、正しい結論はどちらか。
+    choices:
+      A: 降伏点は下がり、引張強さは変わらない
+      B: 降伏点も引張強さも下がる
+    correct: A
+  conclusion: SN490Bの降伏点の下限は325から295N/mm²に下がり、引張強さの下限は490N/mm²のままです。
+  reason: 教材に記載なし
+  conditions:
+  - 引張強さの欄はこの境界では変わりません。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: jis
+      title: JIS G 3136 建築構造用圧延鋼材
+      locator: 機械的性質・板厚区分
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P37・P47・P48 同じ鋼種の板厚による降伏点と引張強さの規格値の違い
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: SN490Bの降伏点の下限は325から295N/mm²に下がり、引張強さの下限は490N/mm²のままです。
+    applicability:
+    - 32mmは40mm以下、50mmは40mmを超える区分です。同じように表面から冷やすと、板の中心から表面まで熱が逃げる距離は16mmから25mmに伸びます。中心が冷めにくいと結晶粒が粗くなりやすく、降伏点に影響します。保証値は規格の板厚区分で決まります。
+    numbers_exceptions:
+    - 引張強さの欄はこの境界では変わりません。
+    lesson:
+      heading: 板厚を変えたら規格表のどこを動く？
+      mistake: 板厚で変わるのはこの場合の降伏点の下限です。490という記号を降伏点に使わないようにします。
+      takeaway: 鋼種を固定し、降伏点と引張強さの列を別々に追う。
+      table:
+      - - SN490B
+        - 降伏点の下限
+        - 引張強さの下限
+      - - 32 mm
+        - 325 N/mm²
+        - 490 N/mm²
+      - - 50 mm
+        - 295 N/mm²
+        - 490 N/mm²
+      diagram: compare-plate
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-BLUE-BRITTLE
+  order: 5
+  type: principle
+  principle: 加熱中の鋼材の引張強さと降伏点の推移
+  question:
+    prompt: 一般的な軟鋼の引張試験で、常温から約300℃まで試験温度を上げる。青熱脆性を示す温度域での引張強さについて、正しい結論はどちらか。
+    choices:
+      A: 常温時を上回ることがある
+      B: 常温時を上回ることはない
+    correct: A
+  conclusion: 一般の軟鋼では、250〜300℃付近で引張強さが常温より高くなることがあります。
+  reason: この温度域では、鋼の中で炭素や窒素が塑性変形を担う転位の動きを妨げます。変形を続けるのにより大きな力が要る一方、破断までの伸びは小さくなります。これが青熱脆性です。
+  conditions:
+  - これが青熱脆性です。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P41 加熱中の鋼材の引張強さと降伏点の推移
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    lesson:
+      heading: 強く引けても粘りは増える？
+      mistake: 降伏点やヤング係数が温度上昇とともに低下する傾向を、引張強さにもそのまま当てはめると山を見落とします。
+      takeaway: 高温では引張強さ、降伏点、伸びをそれぞれ追う。
+      table:
+      - - 軟鋼を加熱したとき
+        - 250〜300℃付近
+      - - 引張強さ
+        - 常温より大きくなることがある
+      - - 伸び
+        - 小さくなる
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-FIRE-STEEL
+  order: 6
+  type: rule
+  principle: 耐火鋼で保証する高温時の降伏点
+  question:
+    prompt: 建築構造用耐火鋼のうち、600℃耐力を常温の規格降伏点の一定割合以上と保証する一般的なFR鋼を用いる。その割合として、正しい結論はどちらか。
+    choices:
+      A: 3分の1を使う
+      B: 3分の2を使う
+    correct: B
+  conclusion: 一般的なFR鋼では600℃での耐力を、常温の規格降伏点の下限の2/3以上とします。
+  reason: 教材に記載なし
+  conditions:
+  - 火災時の高温で一般鋼より耐力を保つようにした鋼材です。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P37・P48 耐火鋼で保証する高温時の降伏点
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: 一般的なFR鋼では600℃での耐力を、常温の規格降伏点の下限の2/3以上とします。
+    applicability:
+    - 常温の規格降伏点の下限が仮に300N/mm²なら、600℃で確保する耐力の目安は300×2/3＝200N/mm²です。
+    numbers_exceptions:
+    - 火災時の高温で一般鋼より耐力を保つようにした鋼材です。
+    lesson:
+      heading: 分母になる強さは何？
+      mistake: 1/3はこの例で低下を許す割合です。残る側の2/3と区別します。常温の引張強さや実測した降伏点を分母には使いません。
+      takeaway: 600℃で残す耐力を常温の規格値から求める。
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-TMCP-WELD
+  order: 7
+  type: principle
+  principle: 厚板で溶接性を確保する圧延と炭素当量
+  question:
+    prompt: 同程度の強度の厚鋼板を製造する。TMCP鋼が従来の圧延鋼に比べて、溶接時の低温割れを抑えやすい理由として、正しい結論はどちらか。
+    choices:
+      A: 圧延と冷却を制御し、炭素当量を低く抑えられる
+      B: 圧延と冷却を制御し、炭素当量を高くできる
+    correct: A
+  conclusion: TMCP鋼は圧延と冷却の制御で強度を確保し、炭素当量を低く抑えられます。
+  reason: 炭素当量は、炭素や他の成分が鋼の硬化に及ぼす影響を炭素量に換算した指標です。圧延温度と冷却速度を調節して鋼の組織を細かくすると、変形が進みにくくなります。炭素などの添加に頼り過ぎずに強度を得られ、溶接後に急冷された部分も硬くなり過ぎにくくなります。
+  conditions:
+  - 炭素などの添加に頼り過ぎずに強度を得られ、溶接後に急冷された部分も硬くなり過ぎにくくなります。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P37・P48 厚板で溶接性を確保する圧延と炭素当量
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    lesson:
+      heading: 合金成分を増やさずに強くするには？
+      mistake: 炭素当量が高いほど溶接部付近が硬化しやすく、低温割れへの注意が必要です。TMCP鋼でも板厚や施工条件の確認は必要です。
+      takeaway: 強度の確保方法と、溶接時の硬化のしやすさを結び付ける。
+      diagram: controlled-rolling
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-BASE-AREA
+  order: 8
+  type: rule
+  principle: 露出柱脚のアンカーボルト総断面積の下限
+  question:
+    prompt: 告示第1456号の露出柱脚の仕様を用い、構造計算による適用除外は使わない。柱の最下端の鋼材断面積が12,000mm²のとき、アンカーボルトの総断面積の下限について、正しい結論はどちらか。
+    choices:
+      A: 1,200mm²とする
+      B: 2,400mm²とする
+    correct: B
+  conclusion: アンカーボルト全部で、柱最下端の断面積の20％以上、ここでは2,400mm²が必要です。
+  reason: 教材に記載なし
+  conditions:
+  - 12,000×0.20＝2,400mm²です。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: notification
+      title: 平成12年建設省告示第1456号
+      locator: 第一号ニ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P171・P204 露出柱脚のアンカーボルト総断面積の下限
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: アンカーボルト全部で、柱最下端の断面積の20％以上、ここでは2,400mm²が必要です。
+    applicability:
+    - 柱脚に曲げが加わると、ベースプレートの片側が基礎から浮き上がろうとします。これをつなぎ止めるボルトについて、仕様では全断面積の合計を柱の断面積と比較します。
+    numbers_exceptions:
+    - 12,000×0.20＝2,400mm²です。
+    lesson:
+      heading: 20をどこに掛ける？
+      mistake: ボルト1本に必要な面積ではありません。基礎への定着長さを調べる際の原則20径は長さの規定です。
+      takeaway: 面積は柱に対して20％、定着長さは径に対して20倍。
+      table:
+      - - アンカーボルトの確認
+        - 露出柱脚の告示仕様
+      - - 総断面積
+        - 柱最下端の断面積の20％以上
+      - - ベースプレートの孔径
+        - 軸径＋5mm以下
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-EMBED-DEPTH
+  order: 9
+  type: rule
+  principle: 埋込み柱脚に必要な埋込み深さ
+  question:
+    prompt: 告示第1456号の埋込み形式柱脚で、柱の見付け幅は一方向が300mm、直交方向が400mm。構造計算による適用除外を使わないとき、埋込み深さの下限について、正しい結論はどちらか。
+    choices:
+      A: 800mmとする
+      B: 1,000mmとする
+    correct: A
+  conclusion: 大きい見付け幅400mmの2倍、800mm以上を埋め込みます。
+  reason: 教材に記載なし
+  conditions:
+  - 比較に使う柱幅は二方向の大きい方です。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: notification
+      title: 平成12年建設省告示第1456号
+      locator: 第三号イ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P171・P204 埋込み柱脚に必要な埋込み深さ
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: 大きい見付け幅400mmの2倍、800mm以上を埋め込みます。
+    applicability:
+    - 基礎の上面から、埋まった鉄骨柱の下端までの深さを測ります。地震時には柱が傾こうとし、基礎のコンクリートが柱の上下の異なる位置で押し返します。
+    numbers_exceptions:
+    - 比較に使う柱幅は二方向の大きい方です。
+    lesson:
+      heading: 基礎のどこからどこまでを測る？
+      mistake: 400×2.5＝1,000mmは柱のまわりにコンクリートを立ち上げる根巻き形式の高さです。図の600mmは解析で固定点を仮定した例で、埋込み深さの下限ではありません。
+      takeaway: 根巻きは上へ2.5倍、埋込みは下へ2倍。
+      diagram: embedment
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-HOLE-HIGH
+  order: 10
+  type: rule
+  principle: 呼び径が大きい高力ボルトの孔径緩和の条件
+  question:
+    prompt: 軸径27mmの高力ボルトを通す孔を設ける。孔を広げても構造耐力上支障がないことを確認した。施行令第68条第2項による最大孔径について、正しい結論はどちらか。
+    choices:
+      A: 30mmとする
+      B: 29mmとする
+    correct: A
+  conclusion: 高力ボルトの軸径が27mm以上で、構造耐力上支障がなければ、径に3mmを加えられます。
+  reason: 教材に記載なし
+  conditions:
+  - ここでは軸径が境界の27mmで、安全の条件も満たすため、27＋3＝30mmです。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第68条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_68
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P161・P186 呼び径が大きい高力ボルトの孔径緩和の条件
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: 高力ボルトの軸径が27mm以上で、構造耐力上支障がなければ、径に3mmを加えられます。
+    applicability:
+    - 孔を広げると組み立てやすくなる一方、鋼板に残る断面が小さくなります。高力ボルトの原則は軸径＋2mm。
+    numbers_exceptions:
+    - ここでは軸径が境界の27mmで、安全の条件も満たすため、27＋3＝30mmです。
+    lesson:
+      heading: 境界の27mmは孔と軸のどちら？
+      mistake: 安全の条件を確認できなければ、軸径が27mmでも原則の29mmが上限です。
+      takeaway: 先に軸径、次に構造耐力上の条件を確認する。
+      table: &id001
+      - - 孔径の上限
+        - 原則
+        - 支障がない場合の緩和
+      - - 普通ボルト
+        - d＋1 mm
+        - d≧20 mmで＋1.5 mm
+      - - 高力ボルト
+        - d＋2 mm
+        - d≧27 mmで＋3 mm
+      - - 露出柱脚のアンカー（告示仕様）
+        - d＋5 mm
+        - この緩和は使わない
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-HOLE-NORMAL
+  order: 11
+  type: rule
+  principle: 普通ボルトの径による孔径緩和の境界
+  question:
+    prompt: 軸径20mmの普通ボルトの孔について、構造耐力上支障がないことを確認した。施行令第68条で認められる孔径の上限について、正しい結論はどちらか。
+    choices:
+      A: 21.0mmとする
+      B: 21.5mmとする
+    correct: B
+  conclusion: 普通ボルトは軸径20mm以上で構造耐力上支障がないとき、軸径＋1.5mmまでです。
+  reason: 教材に記載なし
+  conditions:
+  - 今回は径と安全の両条件を満たし、20＋1.5＝21.5mmです。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第68条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_68
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P159 普通ボルトの径による孔径緩和の境界
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: 普通ボルトは軸径20mm以上で構造耐力上支障がないとき、軸径＋1.5mmまでです。
+    applicability:
+    - 普通ボルトの原則は軸径＋1mmです。接合部がずれてボルトの軸が孔の縁を押すまで、すき間が大きいほどずれも大きくなります。
+    numbers_exceptions:
+    - 今回は径と安全の両条件を満たし、20＋1.5＝21.5mmです。
+    lesson:
+      heading: 20mmちょうどならどうなる？
+      mistake: 21mmは原則の上限です。高力ボルト用の27mmという境界も普通ボルトには使いません。
+      takeaway: 普通ボルトの緩和は20mm以上かつ安全確認があるとき。
+      table: *id001
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-HOLE-BASE
+  order: 12
+  type: rule
+  principle: 露出柱脚のベースプレートの孔径上限
+  question:
+    prompt: 告示第1456号の仕様を用いる露出柱脚で、径22mmのアンカーボルトを通す。所定の構造計算による適用除外を使わないとき、ベースプレートの孔径の上限について、正しい結論はどちらか。
+    choices:
+      A: 24mmとする
+      B: 27mmとする
+    correct: B
+  conclusion: 露出柱脚のベースプレートの孔は、アンカーボルト径＋5mm以下です。22＋5＝27mmとなります。
+  reason: 教材に記載なし
+  conditions:
+  - 孔径のほかにプレート端からボルト中心までの距離も確認します。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: notification
+      title: 平成12年建設省告示第1456号
+      locator: 第一号ヘ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P171・P204 露出柱脚のベースプレートの孔径上限
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: 露出柱脚のベースプレートの孔は、アンカーボルト径＋5mm以下です。22＋5＝27mmとなります。
+    applicability:
+    - 基礎から立ち上がったアンカーボルトを、鉄骨柱の底にあるベースプレートに通します。この柱脚の仕様には専用の孔径上限があります。
+    numbers_exceptions:
+    - 孔径のほかにプレート端からボルト中心までの距離も確認します。
+    lesson:
+      heading: 孔をあける鋼板はどこ？
+      mistake: 24mmは径22mmの高力ボルトで鋼板同士を接合するときの上限です。柱脚のアンカーとは適用する仕様が異なります。
+      takeaway: 底板を通るアンカーか鋼板継手のボルトかを分ける。
+      table: *id001
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-HOLE-GRADE
+  order: 13
+  type: rule
+  principle: 同じ呼び径で強度等級を変えた高力ボルトの最大孔径
+  question:
+    prompt: いずれも軸径20mmの高力ボルトで、F10Tと溶融亜鉛めっきのF8T相当品を比較する。認定の特例は使わない。施行令第68条第2項による孔径の上限について、正しい結論はどちらか。
+    choices:
+      A: めっき品もF10Tも22mmとする
+      B: めっき品は23mm、F10Tは22mmとする
+    correct: A
+  conclusion: 軸径がともに20mmのため、一般規定による孔径の上限はともに22mmです。
+  reason: 教材に記載なし
+  conditions:
+  - F8T相当とF10Tの強さの違いは、この計算には入りません。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第68条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_68
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P160・P161・P186 同じ呼び径で強度等級を変えた高力ボルトの最大孔径
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: 軸径がともに20mmのため、一般規定による孔径の上限はともに22mmです。
+    applicability:
+    - 呼びのM20は軸の太さを示します。高力ボルトの一般規定はこの軸径に余裕を加えます。軸径は27mm未満なので20＋2＝22mm。
+    numbers_exceptions:
+    - F8T相当とF10Tの強さの違いは、この計算には入りません。
+    lesson:
+      heading: めっきで孔径を変える？
+      mistake: めっきによる摩擦面の違いはすべり係数の選択に影響しますが、孔の余裕をさらに1mm増す理由にはなりません。
+      takeaway: 孔は径、すべりは表面、引張強さは等級を読む。
+      table: *id001
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-TENSILE-GRADE
+  order: 14
+  type: identification
+  principle: F10Tの数字が示す強さの種類
+  question:
+    prompt: JIS B 1186の高力ボルトF10Tで、等級の数字に対応する1,000N/mm²が示す性能について、正しい結論はどちらか。
+    choices:
+      A: せん断強さの下限を表す
+      B: 引張強さの下限を表す
+    correct: B
+  conclusion: F10Tの10は引張強さの区分を表し、下限は1,000N/mm²です。
+  reason: 教材に記載なし
+  conditions:
+  - F10Tの数字はこの強さに対応し、太さはM20などの記号で別に示します。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: jis
+      title: JIS B 1186 摩擦接合用高力六角ボルト・六角ナット・平座金のセット
+      locator: ボルトの機械的性質・F10T
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P161・P186 F10Tの数字が示す強さの種類
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    definition: F10Tの10は引張強さの区分を表し、下限は1,000N/mm²です。
+    distinguishing_conditions:
+    - ボルトの軸に沿って両端を引く試験で、耐えられる最大の力を対象断面積で割った値が引張強さです。
+    - F10Tの数字はこの強さに対応し、太さはM20などの記号で別に示します。
+    lesson:
+      heading: 何を引っ張った試験値？
+      mistake: 継手を横にずらす力に対する強さとは向きも抵抗の仕組みも異なります。1,000をそのまません断強さには使えません。
+      takeaway: F10Tの10は強さ、M20の20は径。
+      table:
+      - - 高力ボルトの記号
+        - 数字の意味
+      - - F10T
+        - 引張強さの等級
+      - - M20
+        - ねじの呼び径
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-SLIP-TERM
+  order: 15
+  type: rule
+  principle: 長期と短期での一面摩擦の許容耐力
+  question:
+    prompt: 高力ボルト1本の基準張力T₀に軸断面積を掛けた値は200kNで、所定の赤さび処理をした一面摩擦接合とする。すべり係数0.45を用い、軸方向の外力がない場合のすべりに対する許容耐力として、正しい結論はどちらか。
+    choices:
+      A: 長期60kN、短期90kNとする
+      B: 長期40kN、短期60kNとする
+    correct: A
+  conclusion: 一面の短期は0.45×200＝90kN、長期は90÷1.5＝60kNです。
+  reason: 教材に記載なし
+  conditions:
+  - したがって長期にこの軸力へ掛ける係数は0.30です。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第92条の2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_92_2
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P161・P186 長期と短期での一面摩擦の許容耐力
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites:
+  - S-K6-FRICTION-JOINT-PRE-SLIP-FORCE-TRANSFER
+  editorial_status: source_checked
+  display_content:
+    rule: 一面の短期は0.45×200＝90kN、長期は90÷1.5＝60kNです。
+    applicability:
+    - 鋼板を押し付ける力が200kNなら、すべり係数を掛けて求める一面分は90kNです。長く作用する力には余裕を取り、短期の値を1.5で割ります。
+    numbers_exceptions:
+    - したがって長期にこの軸力へ掛ける係数は0.30です。
+    lesson:
+      heading: 同じ面なのに耐力が違う理由は？
+      mistake: 60kNを短期の値とすると、長期への低減を二度行ってしまいます。面数や本数による増減も、期間の扱いとは別です。
+      takeaway: 一面分を求め、長期なら1.5で割る。
+      table:
+      - - 一面・ボルト1本
+        - 計算
+        - 許容耐力
+      - - 短期
+        - 0.45×200
+        - 90 kN
+      - - 長期
+        - 90÷1.5
+        - 60 kN
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-SLIP-FINISH
+  order: 16
+  type: rule
+  principle: 摩擦面処理に応じた設計すべり係数
+  question:
+    prompt: 所定の処理をした赤さび面の高力ボルト摩擦接合から、鋼板の溶融亜鉛めっき面を所定の方法でブラスト処理しためっき高力ボルト摩擦接合に替える。標準的な設計すべり係数の変化について、正しい結論はどちらか。
+    choices:
+      A: 0.45から0.40に下げる
+      B: 0.45のまま変えない
+    correct: A
+  conclusion: 所定の通常面は0.45、溶融亜鉛めっき面は所定の処理をしたうえで0.40です。
+  reason: 教材に記載なし
+  conditions:
+  - 同じ強さで押し付けても、表面の材料や処理によってすべり始める力が異なるため、設計に使う係数を選び直します。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P160・P186 摩擦面処理に応じた設計すべり係数
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites:
+  - S-K6-FRICTION-JOINT-PRE-SLIP-FORCE-TRANSFER
+  editorial_status: source_checked
+  display_content:
+    rule: 所定の通常面は0.45、溶融亜鉛めっき面は所定の処理をしたうえで0.40です。
+    applicability:
+    - ボルトの張力で鋼板を締め付けると、接触面の摩擦がずれを防ぎます。
+    numbers_exceptions:
+    - 同じ強さで押し付けても、表面の材料や処理によってすべり始める力が異なるため、設計に使う係数を選び直します。
+    lesson:
+      heading: 変えたのは面の数、それとも表面？
+      mistake: 面数を増やした場合は耐力が増えても一面の係数は同じです。未処理のめっき面で0.40を無条件に見込めるわけでもありません。
+      takeaway: 表面を替えたら係数、面数を替えたら合計の力を見直す。
+      table:
+      - - 所定の処理をした摩擦面
+        - すべり係数
+      - - 一般の赤さび面
+        - '0.45'
+      - - 溶融亜鉛めっき面
+        - '0.40'
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-SRC-HOLE
+  order: 17
+  type: identification
+  principle: 梁鉄骨に柱の帯筋を通す孔の位置
+  question:
+    prompt: SRC造の柱梁接合部で、柱の帯筋を、梁の内部にあるH形鋼に通す。断面欠損の影響を照査したうえで、鉄筋貫通孔を設ける標準的な位置について、正しい結論はどちらか。
+    choices:
+      A: 梁鉄骨のフランジに設ける
+      B: 梁鉄骨のウェブに設ける
+    correct: B
+  conclusion: 柱の帯筋は梁鉄骨のウェブに設けた孔に通すのが基本です。
+  reason: 教材に記載なし
+  conditions:
+  - 柱のまわりを囲む帯筋が梁に出会う所では、この上下の板を避け、間の縦板であるウェブを通します。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P311・P317 梁鉄骨に柱の帯筋を通す孔の位置
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 建築技術教育普及センター 2022年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問23 肢2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    definition: 柱の帯筋は梁鉄骨のウェブに設けた孔に通すのが基本です。
+    distinguishing_conditions:
+    - 梁の曲げに対して上端と下端のフランジは、引張りと圧縮を受け持ちます。
+    - 柱のまわりを囲む帯筋が梁に出会う所では、この上下の板を避け、間の縦板であるウェブを通します。
+    lesson:
+      heading: H形鋼のどこに孔をあける？
+      mistake: ウェブもせん断力を伝えます。設備用の大きな開口も自由に設けられるわけではなく、孔の大きさと位置、断面欠損の確認が必要です。
+      takeaway: フランジを残し、帯筋がウェブを横切る位置を探す。
+      diagram: hoop-through
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-SRC-AXIAL
+  order: 18
+  type: principle
+  principle: SRC柱の軸力をRC部分で負担できる条件
+  question:
+    prompt: SRC柱の許容耐力を累加強度式で検討する。軸力の全てをRC部分に割り当てても、負担する曲げと合わせてRC部分の許容範囲に収まり、鉄骨部分も分担する曲げに耐える。この軸力の分担について、正しい結論はどちらか。
+    choices:
+      A: 軸剛性比による両部分への分担が必要になる
+      B: 全軸力をRC部分に割り当てられる
+    correct: B
+  conclusion: 曲げとの組合せも許容範囲に入れば、軸力の全てをRC部分に割り当てることができます。
+  reason: 累加強度式では、鉄骨部分とRC部分のそれぞれで負担できる軸力と曲げの組合せを探します。鉄骨の軸力をゼロとしても、RCが全軸力とその分担曲げに耐え、残りの曲げに鉄骨が耐えれば成立します。
+  conditions:
+  - 鉄骨の軸力をゼロとしても、RCが全軸力とその分担曲げに耐え、残りの曲げに鉄骨が耐えれば成立します。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P312・P321 SRC柱の軸力をRC部分で負担できる条件
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    lesson:
+      heading: 一方に軸力を集めてよいのはいつ？
+      mistake: 軸剛性比は弾性時の変形から力を分ける考え方です。許容耐力の組合せを調べるこの方法で分担を一つに固定する必要はありません。
+      takeaway: 両部分で軸力と曲げを組にして確かめる。
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-SRC-JOINT
+  order: 19
+  type: rule
+  principle: SRC柱梁接合部の短期許容せん断力の扱い
+  question:
+    prompt: 日本建築学会のSRC規準で柱梁接合部パネルの短期許容せん断力を求める。所定の条件で評価した鉄骨部分とRC部分の許容せん断力の扱いについて、正しい結論はどちらか。
+    choices:
+      A: 両部分の許容せん断力を累加できる
+      B: RC部分の許容せん断力だけを使う
+    correct: A
+  conclusion: SRC柱梁接合部パネルの短期許容せん断力は、鉄骨とRCの寄与を足して求められます。
+  reason: 教材に記載なし
+  conditions:
+  - そこにある梁・柱の間の鉄骨ウェブパネルと周囲のコンクリートパネルが一緒に抵抗します。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P321 SRC柱梁接合部の短期許容せん断力の扱い
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: SRC柱梁接合部パネルの短期許容せん断力は、鉄骨とRCの寄与を足して求められます。
+    applicability:
+    - 地震時には梁の端からの力で、接合部の四角い部分がひし形に変形しようとします。
+    numbers_exceptions:
+    - そこにある梁・柱の間の鉄骨ウェブパネルと周囲のコンクリートパネルが一緒に抵抗します。
+    lesson:
+      heading: 柱と梁が交わる四角の中で何が働く？
+      mistake: 柱や梁そのものの短期許容せん断力では、各部分が分担する力を個別に確認します。接合部パネルと部材を区別します。
+      takeaway: 短期のせん断で足せるかは接合部パネルかどうかを見る。
+      table: &id002
+      - - 許容せん断力の算定例
+        - 考慮する部分
+      - - 柱の長期（ひび割れ防止）
+        - RC部分
+      - - 接合部パネルの短期
+        - 鉄骨部分とRC部分
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-SRC-LONG
+  order: 20
+  type: rule
+  principle: SRC柱の長期許容せん断力とひび割れ
+  question:
+    prompt: SRC柱の長期許容せん断力を、コンクリートのせん断ひび割れを防ぐ条件で求める。日本建築学会のSRC規準による一般的な扱いとして、正しい結論はどちらか。
+    choices:
+      A: 鉄骨部分の長期許容せん断力も加算する
+      B: RC部分の長期許容せん断力で評価する
+    correct: B
+  conclusion: SRC柱の長期では、せん断ひび割れを抑えるためにRC部分の長期許容せん断力で評価できます。
+  reason: 教材に記載なし
+  conditions:
+  - 鉄骨の耐力に余裕があっても、それを足せばコンクリートのひび割れを防げるとは限りません。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P315・P321 SRC柱の長期許容せん断力とひび割れ
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: SRC柱の長期では、せん断ひび割れを抑えるためにRC部分の長期許容せん断力で評価できます。
+    applicability:
+    - 長く荷重を受ける柱では、コンクリートに斜めのひび割れを生じさせないことが重要です。
+    numbers_exceptions:
+    - 鉄骨の耐力に余裕があっても、それを足せばコンクリートのひび割れを防げるとは限りません。
+    lesson:
+      heading: 鉄骨が強くても先に起きることは？
+      mistake: 終局時のせん断耐力は各部分で先に達する限界を選んで足します。使用時のひび割れを抑える長期の確認とは目的が異なります。
+      takeaway: 長期はひび割れ、終局は破壊時の限界を考える。
+      table: *id002
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-SRC-HOOP
+  order: 21
+  type: rule
+  principle: 開断面充腹形のSRC梁の最小あばら筋比
+  question:
+    prompt: H形鋼を内蔵する開断面充腹形のSRC梁で、あばら筋比を0.15％とした。日本建築学会のSRC規準の構造細則による最低量だけを判定するとき、正しい結論はどちらか。
+    choices:
+      A: 下限を満たす
+      B: 下限に達しない
+    correct: A
+  conclusion: 開断面充腹形のSRC梁はあばら筋比の下限が0.1％なので、0.15％なら最低量を満たします。
+  reason: 教材に記載なし
+  conditions:
+  - 0.15％は0.1％を上回ります。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P318 開断面充腹形のSRC梁の最小あばら筋比
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: 開断面充腹形のSRC梁はあばら筋比の下限が0.1％なので、0.15％なら最低量を満たします。
+    applicability:
+    - H形鋼では上下のフランジの間に一枚のウェブが続き、せん断力に抵抗します。この開断面充腹形の構造細則を適用します。
+    numbers_exceptions:
+    - 0.15％は0.1％を上回ります。
+    lesson:
+      heading: あばら筋の内側には何がある？
+      mistake: 一般のRC梁の0.2％を使うと不足と判断してしまいます。最低量を満たしても、実際のせん断力に必要な補強量は別に確認します。
+      takeaway: あばら筋比の下限は内蔵鉄骨の断面を見て選ぶ。
+      table: &id003
+      - - 部材と鉄筋
+        - 最小比
+      - - 開断面充腹形のSRC梁のあばら筋
+        - 0.1％
+      - - 被覆形鋼管柱の被覆部分の帯筋
+        - 0.2％
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-TUBE-HOOP
+  order: 22
+  type: rule
+  principle: 被覆形鋼管柱の外側に必要な帯筋比
+  question:
+    prompt: 鋼管の外側を鉄筋コンクリートで覆う被覆形鋼管コンクリート柱で、被覆部分の帯筋比を0.15％とした。日本建築学会のSRC規準による最低量について、正しい結論はどちらか。
+    choices:
+      A: 下限に達しない
+      B: 下限を満たす
+    correct: A
+  conclusion: 被覆形の鋼管柱では外側のRC部分に0.2％以上の帯筋比を確保するので、0.15％では不足します。
+  reason: 教材に記載なし
+  conditions:
+  - その被覆部分には一般のRC柱と同じ最小帯筋比を確保します。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P318 被覆形鋼管柱の外側に必要な帯筋比
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: 被覆形の鋼管柱では外側のRC部分に0.2％以上の帯筋比を確保するので、0.15％では不足します。
+    applicability:
+    - 鋼管が閉じているのは管の内側です。管の外のコンクリートを囲っているのは外周の帯筋です。
+    numbers_exceptions:
+    - その被覆部分には一般のRC柱と同じ最小帯筋比を確保します。
+    lesson:
+      heading: 鋼管の外のコンクリートも管が囲む？
+      mistake: 内蔵鉄骨があるという理由だけで、開断面充腹形に使う0.1％を当てはめることはできません。
+      takeaway: 鋼管の外側にあるコンクリートを囲む鉄筋を探す。
+      table: *id003
+      diagram: compare-tubes
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-TUBE-FORMS
+  order: 23
+  type: identification
+  principle: 外側の被覆と鋼管内の充填で分ける断面形式
+  question:
+    prompt: 角形鋼管の内側にコンクリートを詰め、さらに外側も鉄筋コンクリートで覆った柱がある。断面形式の名称として、正しい結論はどちらか。
+    choices:
+      A: 充填形に分類する
+      B: 充填被覆形に分類する
+    correct: B
+  conclusion: 鋼管の中に充填し、外側も覆うので充填被覆形です。
+  reason: 教材に記載なし
+  conditions:
+  - 両方あるときは両方の名を使います。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P324 外側の被覆と鋼管内の充填で分ける断面形式
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    definition: 鋼管の中に充填し、外側も覆うので充填被覆形です。
+    distinguishing_conditions:
+    - 図は円形の鋼管の例です。角形の場合も柱を輪切りにし、鋼管を境に二つの場所を見ます。内側にコンクリートが入ることを充填、外側を鉄筋コンクリートで包むことを被覆といいます。
+    - 両方あるときは両方の名を使います。
+    lesson:
+      heading: 鋼管の輪郭の内外を塗り分けると？
+      mistake: 充填形は一般的なCFTのように、鋼管の外側をRCで包まない形式です。内側だけを見て決めると被覆を見落とします。
+      takeaway: 内側は充填、外側は被覆。
+      diagram: compare-tubes
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-SRC-COLUMN-STEEL
+  order: 24
+  type: rule
+  principle: SRC柱の最小鋼材量で数える断面積
+  question:
+    prompt: SRC柱の最小鋼材量について、施行令第79条の4で準用する第77条第六号を適用する。コンクリート断面積に対して、軸方向の鉄骨は0.6％、主筋は0.4％である。この規定の判定として、正しい結論はどちらか。
+    choices:
+      A: 主筋0.4％で下限に達しない
+      B: 合計1.0％で下限を満たす
+    correct: B
+  conclusion: SRC柱では鉄骨と主筋を合計します。0.6＋0.4＝1.0％で、下限の0.8％を満たします。
+  reason: 教材に記載なし
+  conditions:
+  - 施行令のSRC造への準用では、この二つの面積を合計し、コンクリートの断面積に対する割合を求めます。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第79条の4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_79_4
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P311・P319 SRC柱の最小鋼材量で数える断面積
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: SRC柱では鉄骨と主筋を合計します。0.6＋0.4＝1.0％で、下限の0.8％を満たします。
+    applicability:
+    - 柱を横切ってみると、縦に通る主筋のほかに鉄骨の断面も見えます。
+    numbers_exceptions:
+    - 施行令のSRC造への準用では、この二つの面積を合計し、コンクリートの断面積に対する割合を求めます。
+    lesson:
+      heading: 柱を縦に通る鋼材は何種類？
+      mistake: RC柱ならこの確認で数えるのは主筋です。外周を横に巻く帯筋は、どちらの柱でも軸方向の面積に加えません。
+      takeaway: 分母はコンクリート、SRC柱の分子は鉄骨と主筋。
+      table:
+      - - 柱断面に対する0.8％
+        - 合計に含めるもの
+      - - RC柱
+        - 軸方向主筋
+      - - SRC柱
+        - 軸方向主筋と鉄骨
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-SRC-TRANSFER
+  order: 25
+  type: rule
+  principle: 鉄骨部分の許容曲げモーメントの比と応力伝達
+  question:
+    prompt: SRC柱梁接合部で、接合部に集まる鉄骨部分の許容曲げモーメントの和が柱では900kN・m、梁では1,500kN・mである。日本建築学会のSRC規準の耐力比で、鉄骨部分間の応力伝達について特別な検討を要するか判定するとき、正しい結論はどちらか。
+    choices:
+      A: 比は所定範囲内で特別な検討を省ける
+      B: 比は所定範囲外で特別な検討を要する
+    correct: A
+  conclusion: 柱側を梁側で割ると900÷1,500＝0.60です。0.4以上2.5以下に入るため、この特別な検討を省けます。
+  reason: 教材に記載なし
+  conditions:
+  - 鉄骨部分の許容曲げモーメントの和を柱側と梁側で比べます。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: professional_body
+      title: 堺ほか 日本建築学会「鉄骨鉄筋コンクリート構造計算規準・同解説」の改定
+      locator: コンクリート工学 52巻11号 p.980–981 柱梁接合部の応力伝達
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jstage.jst.go.jp/article/coj/52/11/52_978/_pdf/-char/ja
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P312・P321 鉄骨部分の許容曲げモーメントの比と応力伝達
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: 柱側を梁側で割ると900÷1,500＝0.60です。0.4以上2.5以下に入るため、この特別な検討を省けます。
+    applicability:
+    - 梁から来る曲げを柱へ渡すとき、鉄骨の負担できる大きさに著しい差があると、鉄骨と周囲のRCの間で力を移す必要が生じます。
+    numbers_exceptions:
+    - 鉄骨部分の許容曲げモーメントの和を柱側と梁側で比べます。
+    lesson:
+      heading: 柱と梁の鉄骨部分の釣合いを見るのはなぜ？
+      mistake: 柱側が梁側より小さいだけでは範囲外になりません。この確認を省けても、接合部パネルのせん断など他の検討は残ります。
+      takeaway: 接合部に集まる柱側の和と梁側の和を取り、上下限を確かめる。
+      table:
+      - - 柱側の和÷梁側の和
+        - 伝達の特別な検討
+      - - 0.4未満
+        - 必要
+      - - 0.4以上2.5以下
+        - 省略できる
+      - - 2.5超
+        - 必要
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-SRC-COVER
+  order: 26
+  type: rule
+  principle: SRC造での鉄骨と鉄筋のかぶり厚さ
+  question:
+    prompt: 土に直接接しないSRC柱に施行令第79条、第79条の3、第79条の4の原則を適用する。特例を使わないとき、鉄骨と最外側の帯筋のコンクリートかぶり厚さの下限として、正しい結論はどちらか。
+    choices:
+      A: 鉄骨50mm、帯筋30mmとする
+      B: 鉄骨30mm、帯筋50mmとする
+    correct: A
+  conclusion: 原則は内蔵鉄骨に50mm以上、土に接しない柱の帯筋に30mm以上です。
+  reason: 教材に記載なし
+  conditions:
+  - 鉄筋にはRCの規定を準用し、鉄骨にはSRCの専用の規定を使います。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第79条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_79
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第79条の3
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_79_3
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第79条の4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_79_4
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P311・P319 SRC造での鉄骨と鉄筋のかぶり厚さ
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    rule: 原則は内蔵鉄骨に50mm以上、土に接しない柱の帯筋に30mm以上です。
+    applicability:
+    - コンクリート表面から最も近い帯筋までの距離と、さらに奥にある鉄骨までの距離を別々に測ります。
+    numbers_exceptions:
+    - 鉄筋にはRCの規定を準用し、鉄骨にはSRCの専用の規定を使います。
+    lesson:
+      heading: どの鋼材の表面まで測る？
+      mistake: 50mmと30mmを足した値を一律に指定する規定ではありません。実際の納まりでは鉄筋の太さや隙間、施工誤差も必要です。
+      takeaway: 同じ表面を起点に、鉄筋と鉄骨の二か所を測る。
+      table:
+      - - 土に接しないSRC柱の原則
+        - かぶり厚さ
+      - - 内蔵鉄骨
+        - 50 mm以上
+      - - 最外側の帯筋
+        - 30 mm以上
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-SRC-COMPRESSION
+  order: 27
+  type: principle
+  principle: SRC柱の圧縮側鉄骨比とコンクリートの許容圧縮応力度
+  question:
+    prompt: 日本建築学会のSRC規準で、柱のコンクリートの許容圧縮応力度を検討する。コンクリート強度は同じで、圧縮側鉄骨比を大きくしたときの一般的な補正について、正しい結論はどちらか。
+    choices:
+      A: コンクリートの許容圧縮応力度を高くする
+      B: コンクリートの許容圧縮応力度を低くする
+    correct: B
+  conclusion: 圧縮側鉄骨比が大きくなるほど、コンクリートに使う許容圧縮応力度を低減します。
+  reason: 圧縮側に鉄骨が多いと、鉄骨と鉄筋の間をコンクリートが回り込みにくくなります。SRC柱ではこのような充填への影響を考慮して、コンクリートの許容値を控えめに取ります。
+  conditions:
+  - SRC柱ではこのような充填への影響を考慮して、コンクリートの許容値を控えめに取ります。
+  source:
+    pages: []
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 合格ロケット2026 構造・文章問題（通し版）
+      locator: PDF P312・P321 SRC柱の圧縮側鉄骨比とコンクリートの許容圧縮応力度
+      supports:
+      - statement
+      - explanation
+      - conditions
+  prerequisites: []
+  editorial_status: source_checked
+  display_content:
+    lesson:
+      heading: 鉄骨を増やすと何を見直す？
+      mistake: 鉄骨自体が負担できる力の増加と、コンクリートに認める単位面積当たりの力は別です。柱全体の耐力の増減はこれだけで決まりません。
+      takeaway: どの材料の許容値が問われているかを先に決める。
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete

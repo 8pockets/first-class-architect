@@ -65,22 +65,22 @@ audited_pages:
 - 214
 - 215
 inventory:
-  total: 150
+  total: 177
   editorial_status:
     draft: 0
-    source_checked: 150
+    source_checked: 177
     source_gap: 0
 question_audit:
   answer_positions:
-    A: 75
-    B: 75
-  content_sha256: fc86e13fb09a8b6c775339448b0434602ea9fdc247fcb4de2c2aff40f1196b34
-  order_sha256: d79017fa88fd4422e2f55d63b5329868632a658881993fec680916af94193769
-  taxonomy_sha256: b734f9ebb5138a1e8ac84e2ac664c027c543db5484cd625ba6d22e6e9d8896b1
-  prerequisites_sha256: c9eb9ff4ed9b38b7b24e6f9a16b65f63bd7112f398fe6f649ec4a0e064891e06
-  identities_sha256: 1295a156ebdf6a0a1a5d85b9c53a32821a0c255618eb0700f8fe96d841e8decb
+    A: 89
+    B: 88
+  content_sha256: 26cc8e6bfe9ec640c278cb69cab0d9f3500a8ef5f922a07c0377ea5ad3a4dadc
+  order_sha256: 3c2506b2e8e07f700baafc2bab5750e83f09b8cbdcfe59773ea8f4c99ceb9d89
+  taxonomy_sha256: 45aff83c2950e15de92bfa43418697ee00482fcfabf33b1ef2b8086a01ba987d
+  prerequisites_sha256: 7b72d460320c41267a3853e174f15f7691bda8760815efe3ab61a91a3ef1eefb
+  identities_sha256: 46c26827969d90d9b6d57ab8af5902d8c83b1abf7dba4d9ff0c9420c2e811b67
   migration_sha256: 384cff420482a6b29eca37ddca073971baf8e532704097922b6d589ffe6ada8a
-  coverage_tiers_sha256: c055fe1b12eab08869356584afab9caabd29d06127bcd60584603c9a6a0eef73
+  coverage_tiers_sha256: 5ecb4c3b8a868f9d1a2f59c3bc37157d99a380552dc1119c45f98b69da6a67db
 projections:
   taxonomy: taxonomy.yaml
   identities: identities.yaml
@@ -275,3 +275,4 @@ sections:
 - 36-multipass-welding.yaml
 - 38-hysteresis-worked-example.yaml
 - 39-exam-supplement.yaml
+- 40-comparisons.yaml

@@ -670,7 +670,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
 
   for (const legacy of hasArchive ? [false, true] : [true]) {
     const steelPath = legacy && hasArchive ? "/chapters/steel/k6-r3/" : "/chapters/steel/";
-    const edition = legacy ? "K6-R3" : "K6-R4";
+    const edition = legacy ? "K6-R3" : "K6-R5";
     it(edition + " keeps rule experiments separate from answers", async t => {
       const { page, login, requests } = await open(t);
       await page.goto(steelPath + "?view=list&type=rule");

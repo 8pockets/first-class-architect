@@ -41,7 +41,7 @@ def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revis
     from collections import Counter
 
     assert Counter(item.type for item in steel.principles) == {
-        "principle": 65, "identification": 15, "rule": 70,
+        "principle": 69, "identification": 20, "rule": 88,
     }
     rows = {row[-1]: row[8] for row in question_sheet_rows(steel, "steel", "https://test.example/")}
     demos, diagrams = set(), set()
@@ -150,17 +150,17 @@ def test_uniform_bracing_example_crosses_a_threshold_but_the_counterexample_does
 
 
 @pytest.mark.parametrize("chapter_id,types,drawings,expected_demos", [
-    ("rc", {"principle": 101, "rule": 19}, RC_DIAGRAMS, {
+    ("rc", {"principle": 105, "rule": 28}, RC_DIAGRAMS, {
         "rc-order", "rc-slab", "rc-vibration", "rc-modulus",
         "rc-span", "rc-spacing", "rc-moment", "rc-pitch",
     }),
-    ("timber", {"principle": 17, "rule": 27, "identification": 2}, TIMBER_DIAGRAMS, {
+    ("timber", {"principle": 22, "rule": 34, "identification": 3}, TIMBER_DIAGRAMS, {
         "timber-quantity", "timber-balance",
     }),
-    ("loads", {"principle": 21, "rule": 66, "identification": 1}, LOAD_DIAGRAMS, {
+    ("loads", {"principle": 24, "rule": 73, "identification": 3}, LOAD_DIAGRAMS, {
         "loads-speed", "loads-rt", "loads-depth", "loads-brace-share", "loads-site-gain",
     }),
-    ("planning", {"principle": 39, "rule": 20, "identification": 5}, PLANNING_DIAGRAMS, {
+    ("planning", {"principle": 44, "rule": 22, "identification": 7}, PLANNING_DIAGRAMS, {
         "planning-limit", "planning-center", "planning-pdelta", "planning-length",
     }),
     ("construction-planning", {"principle": 16, "rule": 16, "identification": 8}, CONSTRUCTION_DIAGRAMS, {

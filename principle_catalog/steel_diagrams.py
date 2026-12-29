@@ -501,4 +501,27 @@ STEEL_DIAGRAMS = {
         + label(242, 84, "重心", BLUE) + label(298, 84, "剛心", ORANGE)
         + label(90, 184, "1階に変形が集中") + label(270, 184, "二つの中心にずれ"),
     ),
+    "compare-tubes": (
+        "鋼管は濃い円。コンクリートを外側だけ、内側だけ、両方に配置した鋼管コンクリートの断面。",
+        """<g fill="#d4e1ed" stroke="#475f75" stroke-width="1.5">
+        <path d="M13 47H107V141H13ZM253 47H347V141H253Z"/></g>
+        <g stroke="#275478" stroke-width="6">
+        <circle cx="60" cy="94" r="31" fill="white"/><circle cx="180" cy="94" r="31" fill="#d4e1ed"/>
+        <circle cx="300" cy="94" r="31" fill="#d4e1ed"/></g>
+        <path d="M21 55H99V133H21ZM261 55H339V133H261Z" stroke="#aa420f" stroke-width="2.5" fill="none"/>
+        <g text-anchor="middle"><text x="180" y="25">青い円は鋼管、橙の枠は被覆部分の帯筋</text>
+        <text x="60" y="166">被覆形</text><text x="180" y="166">充填形</text><text x="300" y="166">充填被覆形</text>
+        <text x="60" y="190">外だけ</text><text x="180" y="190">中だけ</text><text x="300" y="190">外と中</text></g>""",
+    ),
+    "compare-plate": (
+        "板厚32mmと50mmの断面を同じ縮尺で比較。中心から表面は16mmと25mm。冷えにくい厚板の中心は結晶粒が粗くなりやすい。",
+        """<g text-anchor="middle"><text x="86" y="21">板厚 32 mm</text><text x="267" y="21">板厚 50 mm</text>
+        <path d="M17 51H155V115H17ZM198 33H336V133H198Z" fill="#d2e3f0" stroke="#455e70" stroke-width="2"/>
+        <path d="M17 83H155M198 83H336" stroke="#355575" stroke-dasharray="4 3"/>
+        <path d="M40 83V51M34 60L40 51L46 60M221 83V33M215 42L221 33L227 42" fill="none" stroke="#ad4b0e" stroke-width="2.5"/>
+        <text x="94" y="74">16 mm</text><text x="275" y="68">25 mm</text>
+        <g fill="#b5d7ee" stroke="#3e6380"><circle cx="86" cy="157" r="20"/><circle cx="267" cy="157" r="20"/>
+        <path d="M70 146L102 167M67 155L95 174M75 141L105 158M77 173L99 143M69 164L87 138M87 176L104 152M249 148L285 166M254 172L280 142" fill="none"/></g>
+        <text x="86" y="199">中心の粒が細かい例</text><text x="267" y="199">粒が粗くなりやすい</text></g>""",
+    ),
 }

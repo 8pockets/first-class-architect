@@ -1,5 +1,5 @@
 version: 1
-current: steel-coverage-v3
+current: steel-coverage-v4
 tiers:
   1:
     slug: foundation
@@ -2339,7 +2339,7 @@ schemes:
         reasons:
         - integrated_judgment
   steel-coverage-v3:
-    status: current
+    status: archived
     content_sha256: 48cfab9de121ed9916bf467a195f380eed3764937c777307d508febebdfbaf85
     constraints:
       tier_counts:
@@ -3120,5 +3120,924 @@ schemes:
       S-K6-EXPOSED-BASE-RC-ANALOGY-FOR-AXIAL-AND-BENDING:
         tier: 3
         introduction_order: 150
+        reasons:
+        - integrated_judgment
+  steel-coverage-v4:
+    status: current
+    content_sha256: 0a6c0bbb1acc6168d060a58ae5e9e106f9d17b6e49000182047d9d59feb8fdef
+    constraints:
+      tier_counts:
+        1: 32
+        2: 91
+        3: 54
+      answer_counts:
+        1:
+          A: 16
+          B: 16
+        2:
+          A: 45
+          B: 46
+        3:
+          A: 28
+          B: 26
+      type_counts:
+        1:
+          identification: 6
+          principle: 15
+          rule: 11
+        2:
+          identification: 13
+          principle: 36
+          rule: 42
+        3:
+          identification: 1
+          principle: 18
+          rule: 35
+      max_same_answer_run: 3
+      foundation_covers_all_published_subtopics: true
+    assignments:
+      S-K6-EXAM-SN-C-THICKNESS:
+        tier: 1
+        introduction_order: 1
+        reasons:
+        - coverage_representative
+      S-K6-FRAME-H-SECTION-AXIS-ROLE:
+        tier: 1
+        introduction_order: 2
+        reasons:
+        - coverage_representative
+      S-K6-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE:
+        tier: 1
+        introduction_order: 3
+        reasons:
+        - coverage_representative
+      S-K6-EXAM-SRC-BENDING:
+        tier: 1
+        introduction_order: 4
+        reasons:
+        - coverage_representative
+      S-K6-NO-LATERAL-BUCKLING-SECTION-ALLOWABLE-BENDING:
+        tier: 1
+        introduction_order: 5
+        reasons:
+        - coverage_representative
+      S-K6-WELD-THROAT-ALLOWABLE-SHEAR-INDEPENDENT-OF-JOINT-FORM:
+        tier: 1
+        introduction_order: 6
+        reasons:
+        - coverage_representative
+      S-K6-BOX-COLUMN-H-BEAM-WELD-TYPES:
+        tier: 1
+        introduction_order: 7
+        reasons:
+        - coverage_representative
+      S-K6-EXAM-STEEL-HEAT-YIELD:
+        tier: 1
+        introduction_order: 8
+        reasons:
+        - coverage_representative
+      S-K6-EXAM-COMPOSITE-STUD:
+        tier: 1
+        introduction_order: 9
+        reasons:
+        - coverage_representative
+      S-K6-ELASTIC-DEFLECTION-NOT-REDUCED-BY-HIGHER-STEEL-GRADE:
+        tier: 1
+        introduction_order: 10
+        reasons:
+        - coverage_representative
+      S-K6-COLUMN-BASE-TYPES-FIXITY-ORDER:
+        tier: 1
+        introduction_order: 11
+        reasons:
+        - coverage_representative
+      S-K6-EXAM-ROUTE1-CO:
+        tier: 1
+        introduction_order: 12
+        reasons:
+        - coverage_representative
+      S-K6-EXAM-DAMPER-PLASTICITY:
+        tier: 1
+        introduction_order: 13
+        reasons:
+        - coverage_representative
+      S-K6-EXAM-STEEL-PERIOD:
+        tier: 1
+        introduction_order: 14
+        reasons:
+        - coverage_representative
+      S-K6-BRACE-HORIZONTAL-LOAD-AXIAL-FORCE:
+        tier: 1
+        introduction_order: 15
+        reasons:
+        - coverage_representative
+      S-K6-EMBEDDED-BASE-FORCE-TRANSFER:
+        tier: 1
+        introduction_order: 16
+        reasons:
+        - coverage_representative
+      S-K6-EXAM-COLD-ROUTE1:
+        tier: 1
+        introduction_order: 17
+        reasons:
+        - coverage_representative
+      S-K6-FRICTION-JOINT-PRE-SLIP-FORCE-TRANSFER:
+        tier: 1
+        introduction_order: 18
+        reasons:
+        - coverage_representative
+      S-K6-EXAM-CFT-BUCKLING:
+        tier: 1
+        introduction_order: 19
+        reasons:
+        - coverage_representative
+      S-K6-RADIUS-COMPRESSION:
+        tier: 1
+        introduction_order: 20
+        reasons:
+        - coverage_representative
+      S-K6-STEEL-ALLOWABLE-STRESS-DURATION:
+        tier: 1
+        introduction_order: 21
+        reasons:
+        - coverage_representative
+      S-K6-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER:
+        tier: 1
+        introduction_order: 22
+        reasons:
+        - coverage_representative
+      S-K6-WRAPPED-BASE-MOMENT-DISTRIBUTION:
+        tier: 1
+        introduction_order: 23
+        reasons:
+        - coverage_representative
+      S-K6-SLIP-PLANES:
+        tier: 1
+        introduction_order: 24
+        reasons:
+        - coverage_representative
+      S-K6-BRACE-SEQUENCE:
+        tier: 1
+        introduction_order: 25
+        reasons:
+        - coverage_representative
+      S-K6-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING:
+        tier: 1
+        introduction_order: 26
+        reasons:
+        - coverage_representative
+      S-K6-BUCKLING-RESTRAINED-BRACE-FORCE-ROLES:
+        tier: 1
+        introduction_order: 27
+        reasons:
+        - coverage_representative
+      S-K6-COMPARE-SUS-GRADE:
+        tier: 1
+        introduction_order: 28
+        reasons:
+        - coverage_representative
+      S-K6-COMPARE-BASE-AREA:
+        tier: 1
+        introduction_order: 29
+        reasons:
+        - coverage_representative
+      S-K6-COMPARE-HOLE-HIGH:
+        tier: 1
+        introduction_order: 30
+        reasons:
+        - coverage_representative
+      S-K6-COMPARE-SRC-HOLE:
+        tier: 1
+        introduction_order: 31
+        reasons:
+        - coverage_representative
+      S-K6-COMPARE-TUBE-FORMS:
+        tier: 1
+        introduction_order: 32
+        reasons:
+        - coverage_representative
+      S-K6-EXAM-FLOOR-FREQUENCY:
+        tier: 2
+        introduction_order: 33
+        reasons:
+        - standard_application
+      S-K6-EXAM-SULFUR-TOUGHNESS:
+        tier: 2
+        introduction_order: 34
+        reasons:
+        - standard_application
+      S-K6-EXAM-SN490-SYMBOL:
+        tier: 2
+        introduction_order: 35
+        reasons:
+        - standard_application
+      S-K6-EXAM-CHARPY-ENERGY:
+        tier: 2
+        introduction_order: 36
+        reasons:
+        - standard_application
+      S-K6-H-SECTION-FLANGE-BENDING:
+        tier: 2
+        introduction_order: 37
+        reasons:
+        - standard_application
+      S-K6-STEEL-YIELD-RATIO-SMALLER-PREFERRED:
+        tier: 2
+        introduction_order: 38
+        reasons:
+        - standard_application
+      S-K6-EXAM-SN-A-USE:
+        tier: 2
+        introduction_order: 39
+        reasons:
+        - standard_application
+      S-K6-EXAM-CHARPY-TEMPERATURE:
+        tier: 2
+        introduction_order: 40
+        reasons:
+        - standard_application
+      S-K6-STEEL-F-VALUE-DEFINITION:
+        tier: 2
+        introduction_order: 41
+        reasons:
+        - standard_application
+      S-K6-EXAM-ALUMINUM-EXPANSION:
+        tier: 2
+        introduction_order: 42
+        reasons:
+        - standard_application
+      S-K6-EXAM-TMCP-THICK-PLATE:
+        tier: 2
+        introduction_order: 43
+        reasons:
+        - standard_application
+      S-K6-EXAM-STEEL-ANISOTROPY:
+        tier: 2
+        introduction_order: 44
+        reasons:
+        - standard_application
+      S-K6-TRUSS-MEMBER-IN-OUT-PLANE-BUCKLING-LENGTH:
+        tier: 2
+        introduction_order: 45
+        reasons:
+        - standard_application
+      S-K6-EXAM-BCR295-SYMBOL:
+        tier: 2
+        introduction_order: 46
+        reasons:
+        - standard_application
+      S-K6-WIDTH-THICKNESS-LIMIT-DECREASES-WITH-STRENGTH:
+        tier: 2
+        introduction_order: 47
+        reasons:
+        - standard_application
+      S-K6-EXAM-COLD-FORMING:
+        tier: 2
+        introduction_order: 48
+        reasons:
+        - standard_application
+      S-K6-H-SECTION-STRONG-WEAK-AXIS-RIGIDITY:
+        tier: 2
+        introduction_order: 49
+        reasons:
+        - standard_application
+      S-K6-EXAM-SN-THICKNESS-F:
+        tier: 2
+        introduction_order: 50
+        reasons:
+        - standard_application
+      S-K6-FRAME-COLUMN-BUCKLING-LENGTH-RESTRAINT:
+        tier: 2
+        introduction_order: 51
+        reasons:
+        - standard_application
+      S-K6-EXAM-FATIGUE-STEEL-GRADE:
+        tier: 2
+        introduction_order: 52
+        reasons:
+        - standard_application
+      S-K6-FRICTION-JOINT-REPEATED-LOAD-BELOW-SLIP:
+        tier: 2
+        introduction_order: 53
+        reasons:
+        - standard_application
+      S-K6-FRICTION-JOINT-SHEAR-TENSION-INTERACTION:
+        tier: 2
+        introduction_order: 54
+        reasons:
+        - standard_application
+      S-K6-SHORT-BEAD:
+        tier: 2
+        introduction_order: 55
+        reasons:
+        - standard_application
+      S-K6-DISSIMILAR-STEEL-WELD-WEAKER-BASE-GOVERNS:
+        tier: 2
+        introduction_order: 56
+        reasons:
+        - standard_application
+      S-K6-EXAM-CARBON-WELDABILITY:
+        tier: 2
+        introduction_order: 57
+        reasons:
+        - standard_application
+      S-K6-MULTIPASS-HEAT-INPUT-INTERPASS-UPPER-CONTROL:
+        tier: 2
+        introduction_order: 58
+        reasons:
+        - standard_application
+      S-K6-HIGHER-STRENGTH-STEEL-REDUCES-DEPTH-ONLY-STRENGTH-GOVERNS:
+        tier: 2
+        introduction_order: 59
+        reasons:
+        - standard_application
+      S-K6-BASE-TOP-MOMENT:
+        tier: 2
+        introduction_order: 60
+        reasons:
+        - standard_application
+      S-K6-PREHEAT-LOWER-BOUND-VS-INTERPASS-UPPER-BOUND:
+        tier: 2
+        introduction_order: 61
+        reasons:
+        - standard_application
+      S-K6-LIMIT-SLENDERNESS-STRENGTH-RELATION:
+        tier: 2
+        introduction_order: 62
+        reasons:
+        - standard_application
+      S-K6-PARTIAL-PENETRATION-WELD-APPLICABILITY:
+        tier: 2
+        introduction_order: 63
+        reasons:
+        - standard_application
+      S-K6-EXAM-COMPOSITE-TOP-FLANGE:
+        tier: 2
+        introduction_order: 64
+        reasons:
+        - standard_application
+      S-K6-X-BRACE-TENSION-COMPRESSION-CAPACITY:
+        tier: 2
+        introduction_order: 65
+        reasons:
+        - standard_application
+      S-K6-HYSTERESIS-LOOP-AREA-ENERGY-ABSORPTION:
+        tier: 2
+        introduction_order: 66
+        reasons:
+        - standard_application
+      S-K6-FLOOR-HORIZONTAL-TRUSS-SECONDARY-BEAM-AXIAL-FORCE:
+        tier: 2
+        introduction_order: 67
+        reasons:
+        - standard_application
+      S-K6-EXAM-LIGHT-BUILDING-WIND:
+        tier: 2
+        introduction_order: 68
+        reasons:
+        - standard_application
+      S-K6-NO-SCALLOP-IMPROVES-BEAM-END-DUCTILITY:
+        tier: 2
+        introduction_order: 69
+        reasons:
+        - standard_application
+      S-K6-19-LATERAL-BUCKLING:
+        tier: 2
+        introduction_order: 70
+        reasons:
+        - standard_application
+      S-K6-BRACE-DUCTILITY:
+        tier: 2
+        introduction_order: 71
+        reasons:
+        - standard_application
+      S-K6-BRACE-TO-HOLLOW-COLUMN-DIAPHRAGM-REINFORCEMENT:
+        tier: 2
+        introduction_order: 72
+        reasons:
+        - standard_application
+      S-K6-BEAM-SECTION-SHAPE-LATERAL-BUCKLING:
+        tier: 2
+        introduction_order: 73
+        reasons:
+        - standard_application
+      S-K6-BRACE-BOLT-COUNT-INCREASES-EFFECTIVE-AREA:
+        tier: 2
+        introduction_order: 74
+        reasons:
+        - standard_application
+      S-K6-18-ELASTIC-STRENGTH:
+        tier: 2
+        introduction_order: 75
+        reasons:
+        - standard_application
+      S-K6-EXAM-SRC-SHEAR:
+        tier: 2
+        introduction_order: 76
+        reasons:
+        - standard_application
+      S-K6-EXPOSED-BASE-ANCHOR-EMBEDMENT-LENGTH:
+        tier: 2
+        introduction_order: 77
+        reasons:
+        - standard_application
+      S-K6-COLUMN-SPLICE-NEAR-MIDSTORY:
+        tier: 2
+        introduction_order: 78
+        reasons:
+        - standard_application
+      S-K6-EXAM-COMPOSITE-BOTTOM-FLANGE:
+        tier: 2
+        introduction_order: 79
+        reasons:
+        - standard_application
+      S-K6-EXAM-CFT-CIRCLE:
+        tier: 2
+        introduction_order: 80
+        reasons:
+        - standard_application
+      S-K6-ORDINARY-BOLT-SHEAR-TRANSFER:
+        tier: 2
+        introduction_order: 81
+        reasons:
+        - standard_application
+      S-K6-EXAM-SN-YIELD-RANGE:
+        tier: 2
+        introduction_order: 82
+        reasons:
+        - standard_application
+      S-K6-EXAM-CFT-WIDTH-THICKNESS:
+        tier: 2
+        introduction_order: 83
+        reasons:
+        - standard_application
+      S-K6-WRAPPED-BASE-HEIGHT-AND-TOP-CONFINEMENT:
+        tier: 2
+        introduction_order: 84
+        reasons:
+        - standard_application
+      S-K6-H-SECTION-STRONG-AXIS-LATERAL-RESTRAINT:
+        tier: 2
+        introduction_order: 85
+        reasons:
+        - standard_application
+      S-K6-EXAM-CFT-TRANSFER:
+        tier: 2
+        introduction_order: 86
+        reasons:
+        - standard_application
+      S-K6-EXAM-COMPOSITE-WIDTH:
+        tier: 2
+        introduction_order: 87
+        reasons:
+        - standard_application
+      S-K6-LATERAL-BRACE-STRENGTH-AND-STIFFNESS:
+        tier: 2
+        introduction_order: 88
+        reasons:
+        - standard_application
+      S-K6-LATERAL-LOCAL-BUCKLING-INTERACTION:
+        tier: 2
+        introduction_order: 89
+        reasons:
+        - standard_application
+      S-K6-DUCTILE-ANCHOR-BOLT-TYPES-AND-YIELD-SEQUENCE:
+        tier: 2
+        introduction_order: 90
+        reasons:
+        - standard_application
+      S-K6-EXAM-ROUTE2-CO:
+        tier: 2
+        introduction_order: 91
+        reasons:
+        - standard_application
+      S-K6-EXAM-MIXED-CORE:
+        tier: 2
+        introduction_order: 92
+        reasons:
+        - standard_application
+      S-K6-EXAM-ROUTE2-ASPECT:
+        tier: 2
+        introduction_order: 93
+        reasons:
+        - standard_application
+      S-K6-SQUARE-TUBE-COLUMN-DIAPHRAGM-TYPES:
+        tier: 2
+        introduction_order: 94
+        reasons:
+        - standard_application
+      S-K6-FULL-PLASTIC-LATERAL-BRACING-PLACEMENT-METHODS:
+        tier: 2
+        introduction_order: 95
+        reasons:
+        - standard_application
+      S-K6-EXAM-ROUTE2-STIFFNESS:
+        tier: 2
+        introduction_order: 96
+        reasons:
+        - standard_application
+      S-K6-EXAM-ROUTE12-ECCENTRICITY:
+        tier: 2
+        introduction_order: 97
+        reasons:
+        - standard_application
+      S-K6-THROUGH-DIAPHRAGM-THICKNESS-MISMATCH-PREVENTION:
+        tier: 2
+        introduction_order: 98
+        reasons:
+        - standard_application
+      S-K6-EXAM-SRC-ALLOWABLE-SHEAR:
+        tier: 2
+        introduction_order: 99
+        reasons:
+        - standard_application
+      S-K6-EXAM-ROUTE12-BRACING:
+        tier: 2
+        introduction_order: 100
+        reasons:
+        - standard_application
+      S-K6-EXAM-SRC-TENSION-BASE:
+        tier: 2
+        introduction_order: 101
+        reasons:
+        - standard_application
+      S-K6-EXAM-DAMPER-FATIGUE:
+        tier: 2
+        introduction_order: 102
+        reasons:
+        - standard_application
+      S-K6-EXAM-DS-MEMBER:
+        tier: 2
+        introduction_order: 103
+        reasons:
+        - standard_application
+      S-K6-EXAM-ROUTE12-SCALE:
+        tier: 2
+        introduction_order: 104
+        reasons:
+        - standard_application
+      S-K6-MINIMIZE-WELD-DISTORTION-AND-RESIDUAL-STRESS:
+        tier: 2
+        introduction_order: 105
+        reasons:
+        - standard_application
+      S-K6-EXAM-ROUTE-DIRECTION:
+        tier: 2
+        introduction_order: 106
+        reasons:
+        - standard_application
+      S-K6-EXAM-COLD-ROUTE2-RATIO:
+        tier: 2
+        introduction_order: 107
+        reasons:
+        - standard_application
+      S-K6-SUPPORT-EFFICIENCY:
+        tier: 2
+        introduction_order: 108
+        reasons:
+        - standard_application
+      S-K6-EXAM-DAMPER-LY225:
+        tier: 2
+        introduction_order: 109
+        reasons:
+        - standard_application
+      S-K6-EXAM-ROUTE-BRACE-END:
+        tier: 2
+        introduction_order: 110
+        reasons:
+        - standard_application
+      S-K6-EXAM-DAMPER-BRACE-STUD:
+        tier: 2
+        introduction_order: 111
+        reasons:
+        - standard_application
+      S-K6-COMPARE-CHARPY-CLASS:
+        tier: 2
+        introduction_order: 112
+        reasons:
+        - standard_application
+      S-K6-COMPARE-THICK-PLATE:
+        tier: 2
+        introduction_order: 113
+        reasons:
+        - standard_application
+      S-K6-COMPARE-BLUE-BRITTLE:
+        tier: 2
+        introduction_order: 114
+        reasons:
+        - standard_application
+      S-K6-COMPARE-HOLE-NORMAL:
+        tier: 2
+        introduction_order: 115
+        reasons:
+        - standard_application
+      S-K6-COMPARE-EMBED-DEPTH:
+        tier: 2
+        introduction_order: 116
+        reasons:
+        - standard_application
+      S-K6-COMPARE-HOLE-BASE:
+        tier: 2
+        introduction_order: 117
+        reasons:
+        - standard_application
+      S-K6-COMPARE-TENSILE-GRADE:
+        tier: 2
+        introduction_order: 118
+        reasons:
+        - standard_application
+      S-K6-COMPARE-SLIP-FINISH:
+        tier: 2
+        introduction_order: 119
+        reasons:
+        - standard_application
+      S-K6-COMPARE-SRC-JOINT:
+        tier: 2
+        introduction_order: 120
+        reasons:
+        - standard_application
+      S-K6-COMPARE-SRC-COLUMN-STEEL:
+        tier: 2
+        introduction_order: 121
+        reasons:
+        - standard_application
+      S-K6-COMPARE-SRC-HOOP:
+        tier: 2
+        introduction_order: 122
+        reasons:
+        - standard_application
+      S-K6-COMPARE-SRC-COVER:
+        tier: 2
+        introduction_order: 123
+        reasons:
+        - standard_application
+      S-K6-EXAM-SUS-OFFSET:
+        tier: 3
+        introduction_order: 124
+        reasons:
+        - integrated_judgment
+      S-K6-WIDER-FLANGE-REDUCES-BRACING-DEMAND:
+        tier: 3
+        introduction_order: 125
+        reasons:
+        - integrated_judgment
+      S-K6-FIRST-STAGE-BENDING-CHECK-NOT-PLASTIC-BRACING-CHECK:
+        tier: 3
+        introduction_order: 126
+        reasons:
+        - integrated_judgment
+      S-K6-H-SECTION-COLUMN-WEAK-AXIS-GOVERNS-BUCKLING:
+        tier: 3
+        introduction_order: 127
+        reasons:
+        - integrated_judgment
+      S-K6-GAP-FILLER:
+        tier: 3
+        introduction_order: 128
+        reasons:
+        - integrated_judgment
+      S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS:
+        tier: 3
+        introduction_order: 129
+        reasons:
+        - integrated_judgment
+      S-K6-EDGE-PROCESS:
+        tier: 3
+        introduction_order: 130
+        reasons:
+        - integrated_judgment
+      S-K6-FULL-PENETRATION-WELD-EFFECTIVE-THROAT:
+        tier: 3
+        introduction_order: 131
+        reasons:
+        - integrated_judgment
+      S-K6-EXAM-PILE-CORROSION:
+        tier: 3
+        introduction_order: 132
+        reasons:
+        - integrated_judgment
+      S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT:
+        tier: 3
+        introduction_order: 133
+        reasons:
+        - integrated_judgment
+      S-K6-M22-HOLE:
+        tier: 3
+        introduction_order: 134
+        reasons:
+        - integrated_judgment
+      S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION:
+        tier: 3
+        introduction_order: 135
+        reasons:
+        - integrated_judgment
+      S-K6-STEEL-THIN-SECTION-BUCKLING:
+        tier: 3
+        introduction_order: 136
+        reasons:
+        - integrated_judgment
+      S-K6-FRICTION-JOINT-POST-SLIP-RUPTURE-MODEL:
+        tier: 3
+        introduction_order: 137
+        reasons:
+        - integrated_judgment
+      S-K6-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM:
+        tier: 3
+        introduction_order: 138
+        reasons:
+        - integrated_judgment
+      S-K6-COLUMN-WEB-WIDTH-THICKNESS-STRICTER-THAN-BEAM:
+        tier: 3
+        introduction_order: 139
+        reasons:
+        - integrated_judgment
+      S-K6-BEAM-FLANGE-WEB-FORCE-SHARING:
+        tier: 3
+        introduction_order: 140
+        reasons:
+        - integrated_judgment
+      S-K6-BEAM-END-STRENGTH-SECTION-LOSS-AND-TUBE-DEFORMATION:
+        tier: 3
+        introduction_order: 141
+        reasons:
+        - integrated_judgment
+      S-K6-EXAM-PANEL-DS:
+        tier: 3
+        introduction_order: 142
+        reasons:
+        - integrated_judgment
+      S-K6-BRACE-SIDE-FILLET-WELD-FORCE-TRANSFER:
+        tier: 3
+        introduction_order: 143
+        reasons:
+        - integrated_judgment
+      S-K6-FILLET-WELD-EFFECTIVE-AREA:
+        tier: 3
+        introduction_order: 144
+        reasons:
+        - integrated_judgment
+      S-K6-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS:
+        tier: 3
+        introduction_order: 145
+        reasons:
+        - integrated_judgment
+      S-K6-PLATE-SUPPORT:
+        tier: 3
+        introduction_order: 146
+        reasons:
+        - integrated_judgment
+      S-K6-EXAM-PANEL-EARLY-YIELD:
+        tier: 3
+        introduction_order: 147
+        reasons:
+        - integrated_judgment
+      S-K6-H-BEAM-ALLOWABLE-BENDING-INPUTS:
+        tier: 3
+        introduction_order: 148
+        reasons:
+        - integrated_judgment
+      S-K6-BUTT-ALLOWABLE:
+        tier: 3
+        introduction_order: 149
+        reasons:
+        - integrated_judgment
+      S-K6-WRAPPED-BASE-DUCTILE-FAILURE-MODE:
+        tier: 3
+        introduction_order: 150
+        reasons:
+        - integrated_judgment
+      S-K6-EXAM-COLD-ROUTE3-LOCAL:
+        tier: 3
+        introduction_order: 151
+        reasons:
+        - integrated_judgment
+      S-K6-DIAPHRAGM-FLANGE-MISALIGNMENT-LIMIT:
+        tier: 3
+        introduction_order: 152
+        reasons:
+        - integrated_judgment
+      S-K6-DOUBLE-ANGLE-BRACE-REDUCES-ECCENTRICITY:
+        tier: 3
+        introduction_order: 153
+        reasons:
+        - integrated_judgment
+      S-K6-COLUMN-SPLICE-MINIMUM-DESIGN-STRENGTH:
+        tier: 3
+        introduction_order: 154
+        reasons:
+        - integrated_judgment
+      S-K6-EXAM-SRC-EMBEDDED-MIN:
+        tier: 3
+        introduction_order: 155
+        reasons:
+        - integrated_judgment
+      S-K6-EXAM-SRC-NONEMBEDDED-DS:
+        tier: 3
+        introduction_order: 156
+        reasons:
+        - integrated_judgment
+      S-K6-EXAM-COMPOSITE-STUD-FORCE:
+        tier: 3
+        introduction_order: 157
+        reasons:
+        - integrated_judgment
+      S-K6-EMBEDDED-MODEL:
+        tier: 3
+        introduction_order: 158
+        reasons:
+        - integrated_judgment
+      S-K6-SHARE-AMPLIFY:
+        tier: 3
+        introduction_order: 159
+        reasons:
+        - integrated_judgment
+      S-K6-BRACE-HYSTERESIS-BY-SLENDERNESS:
+        tier: 3
+        introduction_order: 160
+        reasons:
+        - integrated_judgment
+      S-K6-EXPOSED-BASE-SHEAR-CAPACITY-NOT-ADDITIVE:
+        tier: 3
+        introduction_order: 161
+        reasons:
+        - integrated_judgment
+      S-K6-FRICTION-JOINT-SLIP-COEFFICIENT:
+        tier: 3
+        introduction_order: 162
+        reasons:
+        - integrated_judgment
+      S-K6-EXAM-SRC-ELASTIC-STIFFNESS:
+        tier: 3
+        introduction_order: 163
+        reasons:
+        - integrated_judgment
+      S-K6-EXAM-SRC-NONEMBEDDED-SUM:
+        tier: 3
+        introduction_order: 164
+        reasons:
+        - integrated_judgment
+      S-K6-EXAM-MIXED-VERTICAL-DS:
+        tier: 3
+        introduction_order: 165
+        reasons:
+        - integrated_judgment
+      S-K6-WRAPPED-BASE-SHEAR-Q2-GREATER-THAN-Q1:
+        tier: 3
+        introduction_order: 166
+        reasons:
+        - integrated_judgment
+      S-K6-EXPOSED-BASE-RC-ANALOGY-FOR-AXIAL-AND-BENDING:
+        tier: 3
+        introduction_order: 167
+        reasons:
+        - integrated_judgment
+      S-K6-COMPARE-TMCP-WELD:
+        tier: 3
+        introduction_order: 168
+        reasons:
+        - integrated_judgment
+      S-K6-COMPARE-PRESS-PLATE:
+        tier: 3
+        introduction_order: 169
+        reasons:
+        - integrated_judgment
+      S-K6-COMPARE-FIRE-STEEL:
+        tier: 3
+        introduction_order: 170
+        reasons:
+        - integrated_judgment
+      S-K6-COMPARE-HOLE-GRADE:
+        tier: 3
+        introduction_order: 171
+        reasons:
+        - integrated_judgment
+      S-K6-COMPARE-SLIP-TERM:
+        tier: 3
+        introduction_order: 172
+        reasons:
+        - integrated_judgment
+      S-K6-COMPARE-SRC-AXIAL:
+        tier: 3
+        introduction_order: 173
+        reasons:
+        - integrated_judgment
+      S-K6-COMPARE-SRC-LONG:
+        tier: 3
+        introduction_order: 174
+        reasons:
+        - integrated_judgment
+      S-K6-COMPARE-TUBE-HOOP:
+        tier: 3
+        introduction_order: 175
+        reasons:
+        - integrated_judgment
+      S-K6-COMPARE-SRC-TRANSFER:
+        tier: 3
+        introduction_order: 176
+        reasons:
+        - integrated_judgment
+      S-K6-COMPARE-SRC-COMPRESSION:
+        tier: 3
+        introduction_order: 177
         reasons:
         - integrated_judgment
