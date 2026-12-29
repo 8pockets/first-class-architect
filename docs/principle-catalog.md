@@ -12,6 +12,7 @@
 | 荷重・外力 | [K4-R2の88問](../data/principles/chapters/loads.yaml)。骨格24問、標準48問、発展16問。章別PDF「04_荷重・外力.pdf」、各問の法令・告示と規準を参照。[旧版104問](../data/principles/chapters/archive/k4-r1/loads.yaml)のうち84問は学習IDと学習版を維持。判断を変えた4問は新規IDを使う。13問は関連する解説にまとめ、3問は旧版で参照する。旧版の記録と途中のセットは `chapters/loads/k4-r1/` で確認できる。 |
 | 構造計画 | [K5-R2の64問](../data/principles/chapters/planning.yaml)。骨格21問、標準32問、発展11問。章別PDF「05_構造計画.pdf」、本試験の図表と各問の告示を参照。[旧版81問](../data/principles/chapters/archive/k5-r1/planning.yaml)から51問の学習IDと学習版を維持。10問を別の判断に改め、3問を新設。残る20問は他問や解説にまとめた。旧版は `chapters/planning/k5-r1/` で参照できる。 |
 | RC造 | [K7-R2の120問](../data/principles/chapters/rc.yaml)。骨格22問、標準63問、発展35問。主教材P224、章別PDF「07_鉄筋コンクリート構造.pdf」、各問の規準や法令を参照。[旧版180問](../data/principles/chapters/archive/k7-r1/rc.yaml)のうち、115問は学習IDと学習版を維持。判断を変えた5問は新しいIDを使う。49問の内容は関連する解説へ、11問は旧版に残す。旧版の記録と途中のセットは `chapters/rc/k7-r1/` で確認できる。 |
+| 木質構造 | [K10-R2の46問](../data/principles/chapters/timber.yaml)。骨格18問、標準19問、発展9問。章別PDF「10_木質構造.pdf」、公式問題の図表、改正後の施行令・告示・確認申請マニュアルを参照。[旧版58問](../data/principles/chapters/archive/k10-r1/timber.yaml)のうち35問は学習IDと学習版を維持。9問を差し替え、2問を新設。14問はほかの設問や解説に統合した。旧版は `chapters/timber/k10-r1/` で参照できる。 |
 
 ## 作問と出典確認
 
