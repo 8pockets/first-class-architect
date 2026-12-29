@@ -964,6 +964,7 @@ def test_research_page_shows_exact_provisional_content_and_keeps_root_confirmed_
         "chapters/rc/k7-r1/index.html",
         "chapters/loads/k4-r1/index.html",
         "chapters/planning/k5-r1/index.html",
+        "chapters/timber/k10-r1/index.html",
         *(f"chapters/{chapter.id}/index.html" for chapter in extra_chapters),
         *(home_path(subject_for(c.id)) + route + "index.html"
           for c in extra_chapters for route in ("", "favorites/", "mastery/")),

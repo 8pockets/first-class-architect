@@ -68,6 +68,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, cat
         *chapter_pages, "chapters/steel/k6-r3/index.html", "chapters/rc/k7-r1/index.html",
         "chapters/loads/k4-r1/index.html",
         "chapters/planning/k5-r1/index.html",
+        "chapters/timber/k10-r1/index.html",
         "favorites/index.html", "mastery/index.html", "assets/favorites.js", "assets/favorite-page.js",
         "assets/chapter-legacy.js", "assets/chapter-home.js", "assets/review-items.json",
         ".principle-catalog-output", "assets/answer-history.js", "assets/catalog.js",
