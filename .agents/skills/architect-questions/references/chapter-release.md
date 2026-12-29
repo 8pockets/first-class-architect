@@ -4,6 +4,8 @@
 
 ## 教材と登録先を特定する
 
+古いチェックアウトで `principle_catalog/subjects.json` が見つからないときは、今の作業を保ったまま最新の対象版を別の作業場所に用意し、科目と資料を照合する。以下の `SKILL` は、一連の作業で読み始めた正本の絶対パスを使う。作業場所を移ったときに別の版へ戻さない。
+
 1. 作業中の `first-class-architect` を使う。プロジェクト外からの呼び出しなら `~/Documents/first-class-architect` を探し、対象が `8pockets/first-class-architect` か確認する。ルートで `AGENTS.md`、`GLOSSARY.md`、`docs/principle-catalog.md`、`docs/setup.md` の本番運用と `.github/workflows/ci.yml` を確認する。以下の `PDF` は指定されたファイル名に置き換える。
 
    ```sh
@@ -21,20 +23,40 @@
 
 ## 全ページから作問し、公開する問題を確定する
 
+[章の出題範囲と一問ずつの採否](selection.md)を先に読む。候補表作成時と試作後の2回、独立して解く判断と解説で学ぶ内容を分ける。直近10年度は同科目の対象出題から逆にも照合し、その前の10年度で補足する。保留・暫定評価の再調査、指摘の修正、再検査までを初回作業に含める。
+
 1. [作問手順](../SKILL.md)の原典確認と出題表作成を行う。本試験知識表、解説、脚注、図表、計算・演習を含む全ページを調べ、公式過去問、法令・規準と必要な補足資料を照合する。ページごとに調査済み・未確認を残す。同じ科目の既存の全章と判断単位で突き合わせ、既出の問題ID、解説のみ、未出題、初見確認用、保留理由を記録する。別章にある同じ判断を二重に作らない。条件を変えると別の判断になる場合は違いを明記する。
-2. 問題数に上限を置かず、重要な未出題の判断とその前提から、採用する全問を自作する。設問単独で解ける2択、結論・理由・成立条件、誤解しやすい点と覚え方、出典の版・ページ・該当コードをそろえる。原文・原図は転載しない。初学者が力や変化を追える自作図、必要な操作例を用意し、外部の参考画像は出典と着目点を別に整理する。小項目、骨格・標準・発展、同じ章の直接の前提を決める。
-3. [試作の一覧出力](local-checks.md#試作の一覧出力)に従い、台帳外の `$WORK/draft.yaml` に新章全体を置く。5桁コードの索引と出題計画が全問に対応するときは `--index` と `--plan` も渡す。解説由来などコードのない問が混在する場合は索引と計画の照合を別に行い、全問の出典・初見用の分離を個別に点検する。
+2. [全候補の固定IDと判断名](selection.md#作問前の候補表を固定する)を作問前に `$WORK/candidates.yaml` に保存する。問数は独立した判断とその前提から決める。既出の判断、同じ式への代入、解説で足りる例を整理し、試作する全問を自作する。設問単独で解ける2択、結論・理由・成立条件、誤解しやすい点と覚え方、出典の版・ページ・該当コードをそろえる。原文・原図は転載しない。初学者が力や変化を追える自作図、必要な操作例を用意し、外部の参考画像は出典と着目点を別に整理する。小項目、骨格・標準・発展、同じ章の直接の前提を決める。
+3. [試作の一覧出力](local-checks.md#試作の一覧出力)に従い、台帳外の `$WORK/draft.yaml` に新章全体を置く。5桁コードの索引と出題計画が全問に対応するときは `--index` と `--plan` も渡す。解説由来などコードのない問が混在する場合は索引と計画の照合を別に行い、採否表にその計画のパスを記す。どちらの方法でも全候補の表を渡す。
 
    ```sh
    set -eu
    uv run --locked python "$SKILL/scripts/review.py" --repo "$PWD" \
+     --candidates "$WORK/candidates.yaml" --draft "$WORK/draft.yaml" --out "$TRIAL"
+   ```
+
+4. [監査の分担](selection.md#作問担当と監査担当を分ける)に従い、正答・出題範囲・教材を独立して点検する。[正答を伏せた再判定](local-checks.md#正答を伏せた再判定)で全問のA・Bの仮判定、理由、境界・反例と検算を記録後、原典・登録正答と照合する。作問者本人は自己点検と明示する。その後に作問者用プレビューを開き、別工程で[解説の品質監査](lesson-audit.md)の7項目と実画面を全問個別に点検し、`lesson_audit.py` で集計する。指摘を直して再検証する。出典不足、正答が一つに定まらない問、未合格の問は公開対象から外し、前提・番号・関連リンクを再確認する。採用問がなければ空の章は作らない。
+5. `$TRIAL` 内の `draft.yaml`、`export.json`、`questions.md`、設問図、プレビュー、`comparison.json` と `report.json` は試作時の控えとして変更しない。採用する各問の `answer-checks.md` の最終欄には「採用 A 原典の位置と照合結果」のように採否・確定した正答記号・根拠を空白で区切って書く。
+6. 修正・除外したら作業用の `$WORK/draft.yaml` を直し、以下の手順で再試作する。初回に使った `--index`・`--plan` は必要な更新を行い、再指定する。候補表は追加だけを認める。外した候補は「その他」の行き先を確定する。正式登録後の再試作には、新章を追加する前の作業コピーを `--repo` に渡す。変更のない問だけ元の個別記録を学習IDで引き継ぎ、番号・前提・関連先も点検する。新規・変更問は両肢の再判定と解説監査をやり直し、採用問だけの最終版で全問合格を確認する。
+
+   ```sh
+   set -eu
+   PREVIOUS="$TRIAL"
+   TRIAL="$(mktemp -d "$WORK/review.XXXXXXXX")/trial"
+   uv run --locked python "$SKILL/scripts/review.py" --repo "$PWD" \
+     --previous-trial "$PREVIOUS" --candidates "$WORK/candidates.yaml" \
      --draft "$WORK/draft.yaml" --out "$TRIAL"
    ```
 
-4. [正答を伏せた再判定](local-checks.md#正答を伏せた再判定)で全問のA・Bの仮判定、理由、境界・反例と検算を記録後、原典・登録正答と照合する。作問者本人は自己点検と明示する。その後に作問者用プレビューを開き、別工程で[解説の品質監査](lesson-audit.md)の7項目と実画面を全問個別に点検し、`lesson_audit.py` で集計する。指摘を直して再検証する。出典不足、正答が一つに定まらない問、未合格の問は公開対象から外し、前提・番号・関連リンクを再確認する。採用問がなければ空の章は作らない。
-5. `$TRIAL` 内の `draft.yaml`、`export.json`、`questions.md`、設問図、プレビューと `report.json` は試作時の控えとして変更しない。採用する各問の `answer-checks.md` の最終欄には「採用 A 原典の位置と照合結果」のように採否・確定した正答記号・根拠を空白で区切って書く。
-6. 修正・除外したら作業用の `$WORK/draft.yaml` を直し、`TRIAL="$(mktemp -d "$WORK/review.XXXXXXXX")/trial"` に切り替えて試作をやり直す。正式登録後の再試作には、新章を追加する前の作業コピーを `--repo` に渡す。変更のない問だけ元の個別記録を学習IDで引き継ぎ、番号・前提・関連先も点検する。新規・変更問は両肢の再判定と解説監査をやり直し、採用問だけの最終版で全問合格を確認する。
-7. [学習優先度](exam-priority.md)に従い、最終試作の `$TRIAL/priority.yaml` を評価して `--require-all` と年度別検証付きの集計結果を同じフォルダの `priority.json` に保存する。初見用があれば同一科目の計画を `--reserve-plan` で照合する。採用IDと判定・監査・優先度のIDを突き合わせる。最終試作と同じ章全体を `data/principles/chapters/<章ID>.yaml`、全学習IDの評価を `data/principles/learning-priorities/<章ID>.yaml` に登録する。既存問のID・学習版・履歴を保つ。
+7. [学習優先度](exam-priority.md)に従い、最終試作の `$TRIAL/priority.yaml` を評価して `--require-all` と年度別検証付きの集計結果を同じフォルダの `priority.json` に保存する。初見用があれば同一科目の計画を `--reserve-plan` で照合する。採用IDと判定・監査・優先度のIDを突き合わせる。
+8. 完成した設問・両肢と同じ科目の全章を照合し、[採否表](selection.md#採否表への記入)を仕上げる。外した候補の行き先と、採用した全問の必要性を点検する。未合格の監査担当や重要な判断の不足があれば章全体の登録を止め、調べ直して手順6へ戻る。下の検査を通し、未解決の重要な不足がないことを確認する。
+
+   ```sh
+   set -eu
+   uv run --locked python "$SKILL/scripts/selection.py" "$TRIAL"
+   ```
+
+9. 最終試作と同じ章全体を `data/principles/chapters/<章ID>.yaml`、全学習IDの評価を `data/principles/learning-priorities/<章ID>.yaml` に登録する。既存問のID・学習版・履歴を保つ。
 
 ## 検証して掲載する
 
@@ -71,15 +93,25 @@
        curl -fsS "${BASE}${SUBDIR}/" -o "$LIVE/$SUBDIR/index.html" ;;
    esac
    curl -fsS "${BASE}chapters/$CHAPTER/" -o "$LIVE/chapters/$CHAPTER/index.html"
+   uv run --locked python -c 'import json, sys; print(*json.load(open(sys.argv[1]))["prior"], sep="\n")' \
+     "$TRIAL/comparison.json" > "$LIVE/peers.txt"
+   while IFS= read -r PEER; do
+     case "$PEER" in
+       "") continue ;;
+       *[!a-z0-9-]*) exit 1 ;;
+     esac
+     mkdir -p "$LIVE/chapters/$PEER"
+     curl -fsS "${BASE}chapters/$PEER/" -o "$LIVE/chapters/$PEER/index.html"
+   done < "$LIVE/peers.txt"
    uv run --locked python "$SKILL/scripts/check_chapter.py" --chapter "$CHAPTER" --base-url "$BASE" \
      --trial "$TRIAL" --export "$WORK/export.json" --reviews _site-worker/assets/review-items.json \
      --sheet "$WORK/sheet.json" --published "$LIVE/assets/review-items.json"
    ```
 
-   各ブロックは同じシェルで上から実行する。別のシェルで再開するときは作業先と変数を復元する。途中で失敗したら後続の照合・登録・マージに進まない。再取得時は毎回新しい `LIVE` を作り、3ファイルすべてを取り直す。照合では試作と正式YAML、全問の採否・監査・優先度、画面の正答・重要度・前提・導入層、TOPから再計算したQ列、配信された各カードの本文・図とビルドの一致を確認する。
+   各ブロックは同じシェルで上から実行する。別のシェルで再開するときは作業先と変数を復元する。途中で失敗したら後続の照合・登録・マージに進まない。再取得時は毎回新しい `LIVE` を作り、同科目の比較対象の章HTMLも含めてすべて取り直す。比較後に既存の設問・両肢・設問図が変わったら、新しい版で章間の重複を照合し直す。照合では試作と正式YAML、全問の採否・監査・優先度、画面の正答・重要度・前提・導入層、TOPから再計算したQ列、配信された各カードの本文・図とビルドの一致を確認する。
 
 ## 再開と完了報告
 
 - 失敗したら原因を特定し、対象範囲内で修正・再検証する。通信断・再実行時は保存済みのM・X列、PR・マージ先・配信先を読み直し、未反映の差分だけを進める。既存タブやPRを重複作成しない。修正で出力が変わればSheetsも再照合する。
 - アクセス不足、解消できない競合、既存章の移行など本人の判断が必要な箇所だけ確認する。独立して進められる作業を終え、未完了の工程・現状・再開点を残す。失敗した検証の省略、強制マージ、他の変更の巻き戻しはしない。
-- 日本語で章のURL、教材名と調査範囲、採用総数、小項目別・導入層別・優先度別の件数、既出・保留と理由、正答・解説の監査結果、テスト、Sheetsの保存・照合件数と差分、PRと配信結果を報告する。本番画面とSheetsの両方で確認できた範囲を明記する。
+- 日本語で章のURL、教材名と調査範囲、採用総数、小項目別・導入層別・優先度別の件数、既出・保留と理由、採用・統合・解説移動・保留の件数と代表例、直接出題の追加と外れた判断、各監査の方法と結果、テスト、Sheetsの保存・照合件数と差分、PRと配信結果を報告する。本番画面とSheetsの両方で確認できた範囲を明記する。

@@ -28,6 +28,22 @@ def normalized(text):
     return "".join(unicodedata.normalize("NFKC", text).split())
 
 
+def catalog_subjects():
+    # 構造だけの旧チェックアウトでも、既存問題の点検と試作を続けられるようにする。
+    try:
+        import principle_catalog.subjects as subjects
+    except ModuleNotFoundError as exc:
+        if exc.name != "principle_catalog.subjects":
+            raise
+        from types import SimpleNamespace
+        subjects = SimpleNamespace(
+            SUBJECTS={"structure": {"title": "構造", "series": "K"}},
+            subject_for=lambda _: "structure", item_prefix=lambda cid: f"structure.{cid}.",
+            home_path=lambda _: "",
+        )
+    return subjects
+
+
 def audit(rows, cues):
     numbers, ids = [r[0] for r in rows], [r[12] for r in rows]
     require(len(ids) == len(set(ids)), "問題IDの重複")
@@ -101,6 +117,7 @@ def check_plan(index, plan, existing):
         study.update(source)
         reserved.update(hold)
         if "item" in d:
+            require(status != "直接", f"{label} は既出です。既存問を使うか、独立した判断を別行に分けてください")
             require(status != "未確認" and source and d["item"] not in proposed,
                     f"{label} の出典、確認状態、候補IDを確認してください")
             proposed[d["item"]] = set(source)
@@ -114,11 +131,11 @@ def check_plan(index, plan, existing):
     return {"codes": len(codes), "judgments": summary, "reserved": len(reserved)}, proposed, reserved
 
 
-def priority_template(plan, index, existing, items, subject="構造"):
+def priority_template(plan, index, existing, items, subject="構造", *, candidates=None):
     """作問資料の所在だけを移し、本試験での対応は別途判定する。"""
     if plan is None:
         plan = {"subject": subject, "decisions": [
-            {"judgment": item["principle"], "item": slug, "sources": []}
+            {"judgment": candidates[slug] if candidates else item["principle"], "item": slug, "sources": []}
             for slug, item in items.items()]}
     locations = defaultdict(set)
     for entry in (index or {}).get("rows", []):
@@ -156,8 +173,8 @@ def stage(draft, proposed, reserved, load_yaml):
     keys = {"id", "question_edition", "sections"}
     new_chapter = not path.exists()
     if new_chapter:
-        from principle_catalog.subjects import SUBJECTS, subject_for
-        prefix = SUBJECTS[subject_for(cid)]["series"]
+        subjects = catalog_subjects()
+        prefix = subjects.SUBJECTS[subjects.subject_for(cid)]["series"]
         require(set(draft) == keys | {"version", "title", "order"}
                 and re.fullmatch(prefix + r"[1-9][0-9]*-R1", draft["question_edition"]),
                 f"新章には version・title・order を含む章全体と初版 {prefix}<章番号>-R1 が必要です")
@@ -182,8 +199,8 @@ def stage(draft, proposed, reserved, load_yaml):
             slug = item["id"]
             require(slug not in items and item["number"] > last, "候補ID・既存番号との重複を確認してください")
             if proposed is not None:
-                locators = " ".join(s["locator"] for s in item["sources"] if s["kind"] == "study_material")
-                cited = set(re.findall(r"(?<!\d)\d{5}(?!\d)", unicodedata.normalize("NFKC", locators)))
+                from priority import cited_codes
+                cited = cited_codes(item)
                 require(slug in proposed and proposed[slug] <= cited, f"{slug} の作問用コードを出典に記録してください")
                 text = unicodedata.normalize("NFKC", str(item))
                 require(not set(re.findall(r"(?<!\d)\d{5}(?!\d)", text)) & reserved,
@@ -225,8 +242,16 @@ def blind_question(row, figure, figures):
 
 def trial_files(folder):
     """再判定・解説監査中に編集しない試作物。記入用の表は含めない。"""
-    paths = [folder / name for name in ("draft.yaml", "export.json", "questions.md", "author-preview.html")]
+    paths = [folder / name for name in ("draft.yaml", "export.json", "questions.md", "author-preview.html",
+                                        "comparison.json")]
     return {path.name: sha256(path.read_bytes()).hexdigest() for path in [*paths, *sorted(folder.glob("*.svg"))]}
+
+
+def verify_trial_files(folder):
+    saved = json.loads((folder / "report.json").read_text(encoding="utf-8"))["trial"]["files"]
+    current = trial_files(folder)
+    changed = sorted(k for k in current.keys() | saved.keys() if current.get(k) != saved.get(k))
+    require(not changed, f"再判定・解説監査の試作物が変わっています {changed}")
 
 
 def author_preview(chapter, export):
@@ -295,15 +320,21 @@ def review(args):
     sys.path.insert(0, str(repo))
     from principle_catalog.catalog import _load_yaml, load_catalog
     from principle_catalog.chapters import load_chapters
-    from principle_catalog.subjects import SUBJECTS, item_prefix, subject_for
     from principle_catalog.question_sheet import QUESTION_SHEET_HEADERS, export_question_sheet
+    from selection import candidate_table, make_comparison, write_selection
+
+    subjects = catalog_subjects()
+    subject_for, item_prefix = subjects.subject_for, subjects.item_prefix
+    SUBJECTS = subjects.SUBJECTS
 
     require(bool(args.index) == bool(args.plan), "--index と --plan は一緒に指定してください")
     require(not args.out.exists(), f"既存の出力を保護しました。別の --out を指定してください {args.out}")
     require(all(normalized(w) for w in args.cue), "空の点検語は使えません")
     cues = list(dict.fromkeys(["だけ", *args.cue]))
     draft = _load_yaml(args.draft) if args.draft else None
-    subject = subject_for(draft["id"]) if draft else "structure"
+    target = draft["id"] if draft else args.compare_chapter
+    candidates = candidate_table(target, args.candidates, args.previous_trial)
+    subject = subject_for(target or "steel")
     plan, index, items = None, None, {}
     proposed, reserved = None, set()
     export, blind, figures = None, {}, {}
@@ -325,9 +356,9 @@ def review(args):
                       "study_order": {k: audit_order(sheet) for k, sheet in sheets.items()},
                       "excluded_unnumbered": [c.id for c in chapters if not c.question_edition],
                       "existing": audit(all_rows, cues)}
+            by_id = {item.id: item.question.figure for chapter in (catalog, *chapters)
+                     for item in chapter.principles if item.question}
             if args.blind is not None:
-                by_id = {item.id: item.question.figure for chapter in (catalog, *chapters)
-                         for item in chapter.principles if item.question}
                 by_number = {r[0]: (r, sheet["learning_ids"][r[12]])
                              for sheet in sheets.values() for r in sheet["rows"]}
                 for number in args.blind or by_number:
@@ -338,7 +369,23 @@ def review(args):
             if args.index:
                 index = json.loads(args.index.read_text(encoding="utf-8"))
                 plan = _load_yaml(args.plan)
-                report["plan"], proposed, reserved = check_plan(index, plan, {r[12] for r in all_rows})
+                if draft is None:
+                    subject = next((k for k, v in SUBJECTS.items() if v["title"] == plan["subject"]), None)
+                require(subject and plan["subject"] == SUBJECTS[subject]["title"], "出題計画と科目が一致しません")
+                existing = {r[12] for k, rows in before.items() if subject_for(k) == subject for r in rows}
+                report["plan"], proposed, reserved = check_plan(index, plan, existing)
+            same_subject = {k: v for k, v in before.items() if subject_for(k) == subject}
+            if args.compare_chapter or draft is not None:
+                from principle_catalog.figures import question_figure
+                prior_figures = {key: question_figure(by_id[learning]) for chapter in same_subject
+                                 for key, learning in sheets[chapter]["learning_ids"].items() if by_id[learning]}
+            if args.compare_chapter:
+                require(args.compare_chapter in same_subject, "照合対象の章IDを確認してください")
+                cid = args.compare_chapter
+                current = same_subject.pop(cid)
+                comparison = make_comparison(cid, SUBJECTS[subject]["title"], current, same_subject,
+                                             candidates=candidates, learning_ids=sheets[cid]["learning_ids"],
+                                             prior_figures=prior_figures)
             if draft is not None:
                 if "title" in draft:
                     # RC造 is the workbook tab prefix even though its displayed title is longer.
@@ -375,6 +422,9 @@ def review(args):
                             f"{slug} の出力に不一致があります")
                     blind[r[0]] = blind_question(r, question.get("figure"), figures)
                 report["trial"] = audit(new, cues)
+                comparison = make_comparison(cid, SUBJECTS[subject]["title"], new, same_subject, plan,
+                                             candidates=candidates, learning_ids=staged["learning_ids"],
+                                             prior_figures=prior_figures)
                 combined = audit(all_rows + new, cues)
                 report["overlap"] = [g for g in combined["duplicate_prompts"]
                                      if any(r[0] in g for r in new)]
@@ -384,12 +434,13 @@ def review(args):
                 chapter = next(c for c in load_chapters(catalog.taxonomy.display_schema) if c.id == cid)
                 preview = author_preview(chapter, export)
     args.out.mkdir(parents=True, exist_ok=False)
+    if export or args.compare_chapter:
+        write_selection(args.out, comparison)
     if export:
         (args.out / "author-preview.html").write_text(preview, encoding="utf-8")
-        if "title" in draft:
-            # Keep the exact input used for the preview, independent of later edits to the working draft.
-            (args.out / "draft.yaml").write_text(
-                yaml.safe_dump(draft, allow_unicode=True, sort_keys=False), encoding="utf-8")
+        # Keep the exact input used for the preview, independent of later edits to the working draft.
+        (args.out / "draft.yaml").write_text(
+            yaml.safe_dump(draft, allow_unicode=True, sort_keys=False), encoding="utf-8")
         (args.out / "export.json").write_text(json.dumps(export, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if blind:
         for name, svg in figures.items():
@@ -401,7 +452,7 @@ def review(args):
             "# 作問者用の再判定表", "",
             "設問・設問図・選択肢だけで全問のA・Bの仮判定と理由を記録する。その後に原典と登録正答を照合し、初回の記録を残す。", "",
         ]
-        if draft and "title" in draft:
+        if draft:
             report["trial"]["files"] = trial_files(args.out)
             checks.extend(["新章の採用問は原典照合後に最終欄へ「採用 正答記号 原典の位置と照合結果」を空白区切りで記入する。", ""])
         checks.append(table(ANSWER_COLUMNS, ([number] + [""] * len(ANSWER_COLUMNS) for number in blind)))
@@ -409,8 +460,13 @@ def review(args):
         (args.out / "lesson-checks.md").write_text(lesson_checks(blind), encoding="utf-8")
     (args.out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if args.plan or draft is not None:
+        # 公開しない判断の行き先は selection.yaml で追跡する。
+        priority_plan = plan
+        if plan and draft:
+            priority_plan = {**plan, "decisions": [d for d in plan["decisions"] if "item" in d]}
         (args.out / "priority.yaml").write_text(
-            yaml.safe_dump(priority_template(plan, index, all_rows, items, SUBJECTS[subject]["title"]),
+            yaml.safe_dump(priority_template(priority_plan, index, all_rows, items, SUBJECTS[subject]["title"],
+                                             candidates=candidates),
                            allow_unicode=True, sort_keys=False), encoding="utf-8")
         print("priority.yaml に照合表を保存しました。本試験での直接出題は未判定です。")
     print("形式検証済み", report["chapters"], "番号なし・集計外", report["excluded_unnumbered"])
@@ -431,12 +487,21 @@ def main():
     p.add_argument("--cue", action="append", default=[], help="片側への出現を調べる追加の表現")
     questions = p.add_mutually_exclusive_group()
     questions.add_argument("--draft", type=Path, help="新章全体または既存の番号付き追加章への差分YAML")
+    questions.add_argument("--compare-chapter", help="再判定後の章を同じ科目の現行全問と比較する。作問者専用")
     questions.add_argument("--blind", nargs="*", metavar="番号",
                            help="正答を伏せた既存問題。例 --blind 'K6-R3 Q073' 'K7-R1 Q001'。番号なしで全問")
     for field in ("index", "plan"):
         p.add_argument("--" + field, type=Path)
+    p.add_argument("--candidates", type=Path, help="作問前に固定した章ID・候補ID・判断名の全件表")
+    p.add_argument("--previous-trial", type=Path, help="再試作時に候補IDを引き継ぐ直前の試作フォルダ")
     args = p.parse_args()
-    for attr in ("out", "index", "plan", "draft"):
+    if args.candidates and not (args.draft or args.compare_chapter):
+        p.error("--candidates は --draft または --compare-chapter で指定してください")
+    if args.previous_trial and not args.draft:
+        p.error("--previous-trial は --draft の再試作で指定してください")
+    if args.compare_chapter and args.plan:
+        p.error("--compare-chapter は既存の章全体を使います。--plan とは別に実行してください")
+    for attr in ("out", "index", "plan", "draft", "candidates", "previous_trial"):
         if getattr(args, attr) is not None:
             setattr(args, attr, getattr(args, attr).resolve())
     try:

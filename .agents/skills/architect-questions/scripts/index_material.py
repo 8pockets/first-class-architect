@@ -17,8 +17,11 @@ def subject_folders():
         registry = Path(__file__).resolve().parents[4] / registry
     if not registry.is_file():
         registry = Path.home() / "Documents/first-class-architect/principle_catalog/subjects.json"
-    subjects = json.loads(registry.read_text(encoding="utf-8"))
     root = Path.home() / "Documents/一級建築士勉強教材/合格ロケット_2026.py/download.py"
+    if not registry.is_file():
+        # 科目別管理に移る前の構造教材の場所。
+        return {root / "構造/項目別ファイル_文章問題": "structure"}
+    subjects = json.loads(registry.read_text(encoding="utf-8"))
     return {root / folder: key for key, subject in subjects.items() for folder in subject["folders"]}
 
 
