@@ -13,7 +13,7 @@ def _revisions(catalog):
     }
 
 
-def test_r4_preserves_the_original_edition_and_exact_continuations(catalog_source, steel_r3):
+def test_r5_appends_to_r4_and_preserves_the_original_edition_and_exact_continuations(catalog_source, steel_r3):
     archived = steel_r3.question_editions.editions["K6-R3"].assignments
     live = catalog_source.question_editions.editions["K6-R4"].assignments
     assert catalog_source.question_editions.editions["K6-R3"].assignments == archived
@@ -22,7 +22,13 @@ def test_r4_preserves_the_original_edition_and_exact_continuations(catalog_sourc
     before = _revisions(steel_r3)
     after = _revisions(catalog_source)
     assert set(before) == set(archived)
-    assert set(after) == set(live)
+    editions = catalog_source.question_editions
+    assert editions.current == "K6-R5"
+    current = editions.editions[editions.current].assignments
+    assert len(current) == 177
+    assert {key: current[key] for key in live} == live
+    assert {current[key] for key in current.keys() - live.keys()} == set(range(151, 178))
+    assert set(after) == set(current)
     shared = set(archived) & set(live)
     assert len(shared) == 136
     assert all(before[key] == after[key] for key in shared)

@@ -15,12 +15,12 @@ def test_loads_history_follows_the_decision_not_the_display_number(extra_chapter
     directory, previous = archived_edition(current)
     assert current.question_edition == "K4-R2" and previous.question_edition == "K4-R1"
     assert sorted(previous.question_numbers.values()) == list(range(1, 105))
-    assert sorted(current.question_numbers.values()) == list(range(1, 89))
-    assert Counter(current.tiers.values()) == {1: 24, 2: 48, 3: 16}
+    assert sorted(current.question_numbers.values()) == list(range(1, 101))
+    assert Counter(current.tiers.values()) == {1: 26, 2: 54, 3: 20}
     old = {p.id: p for p in previous.principles}
     new = {p.id: p for p in current.principles}
     assert len(old.keys() & new.keys()) == 84
-    assert {current.question_numbers[k] for k in new.keys() - old.keys()} == {2, 31, 36, 46}
+    assert {current.question_numbers[k] for k in new.keys() - old.keys()} == {2, 31, 36, 46} | set(range(89, 101))
     for key in old.keys() & new.keys():
         assert old[key].question == new[key].question
         assert previous.tiers[key] == current.tiers[key]
@@ -39,7 +39,7 @@ def test_loads_old_links_and_archive_stay_out_of_current_progress(public_site, e
     _, older = archived_edition(chapter)
     home = (public_site / "index.html").read_text()
     rows = json.loads(re.search(r'id="chapter-items">([^<]+)', home)[1])["loads"]
-    assert len(rows) == 88
+    assert len(rows) == 100
     assert {r["itemId"] for r in rows} == set(chapter.question_numbers)
     root = public_site / "chapters/loads"
     active = (root / "index.html").read_text()

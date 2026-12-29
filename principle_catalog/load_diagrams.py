@@ -617,4 +617,16 @@ LOAD_DIAGRAMS = {
         label(55, 110, "車"), label(119, 59, "装置"), label(254, 61, "反力", RED),
         "".join(dot(x, y, 5, AMBER) for x in (144, 313) for y in (47, 163)),
     ),
+    "compare-basement": (
+        "地上からの800kNと地下の120kNが同じ向きに働くと、切断位置を通るせん断力は920kN。",
+        """<path d="M0 92H360V210H0Z" fill="#e5ecf1"/>
+        <path d="M65 168V25H155V168M65 58H155M65 91H155M43 168H177" stroke="#455d74" stroke-width="7" fill="none"/>
+        <text x="10" y="86">地面</text>
+        <path d="M162 57H270M162 117H210" stroke="#1166aa" stroke-width="5"/>
+        <path d="M268 49l14 8-14 8M209 109l14 8-14 8" fill="#1166aa"/>
+        <text x="178" y="42">地上から 800 kN</text><text x="230" y="122">地下 120 kN</text>
+        <path d="M20 145H188" stroke="#a0420f" stroke-width="2.5" stroke-dasharray="6 3"/>
+        <text x="198" y="151" fill="#a0420f">ここで切る</text>
+        <text x="180" y="194" text-anchor="middle">この階が支える力　800 ＋ 120 ＝ 920 kN</text>""",
+    ),
 }

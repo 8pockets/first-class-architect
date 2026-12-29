@@ -15,13 +15,13 @@ def test_planning_history_follows_the_decision_not_the_display_number(extra_chap
     directory, previous = archived_edition(current)
     assert current.question_edition == "K5-R2" and previous.question_edition == "K5-R1"
     assert sorted(previous.question_numbers.values()) == list(range(1, 82))
-    assert sorted(current.question_numbers.values()) == list(range(1, 65))
-    assert Counter(current.tiers.values()) == {1: 21, 2: 32, 3: 11}
+    assert sorted(current.question_numbers.values()) == list(range(1, 74))
+    assert Counter(current.tiers.values()) == {1: 23, 2: 36, 3: 14}
     old = {p.id: p for p in previous.principles}
     new = {p.id: p for p in current.principles}
     assert len(old.keys() & new.keys()) == 51
     assert {current.question_numbers[k] for k in new.keys() - old.keys()} == {
-        3, 5, 8, 10, 19, 33, 38, 41, 47, 57, 61, 63, 64,
+        3, 5, 8, 10, 19, 33, 38, 41, 47, 57, 61, 63, 64, *range(65, 74),
     }
     for key in old.keys() & new.keys():
         assert old[key].question.correct == new[key].question.correct
@@ -42,7 +42,7 @@ def test_planning_old_links_and_archive_stay_out_of_current_progress(public_site
     _, older = archived_edition(chapter)
     home = (public_site / "index.html").read_text()
     rows = json.loads(re.search(r'id="chapter-items">([^<]+)', home)[1])["planning"]
-    assert len(rows) == 64
+    assert len(rows) == 73
     assert {r["itemId"] for r in rows} == set(chapter.question_numbers)
     root = public_site / "chapters/planning"
     active = (root / "index.html").read_text()

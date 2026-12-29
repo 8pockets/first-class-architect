@@ -393,4 +393,38 @@ TIMBER_DIAGRAMS = {
         "各側で存在壁量を必要壁量で割る", "分子には小さい南側の0.8を使う",
         "北", "南", "3÷2＝1.5", "4÷5＝0.8", 150, 80,
     ),
+    "compare-water": (
+        "木材の細胞の模式図。乾燥すると空洞の自由水が先に減る。その後に壁の結合水が減り、寸法が縮む。",
+        """<g text-anchor="middle"><text x="180" y="25">木材の乾燥が進む向き　→</text>
+        <g fill="#c5e2f5" stroke="#835a36" stroke-width="2">
+        <rect x="14" y="46" width="92" height="92" rx="17"/><rect x="134" y="46" width="92" height="92" rx="17"/>
+        <rect x="261" y="53" width="78" height="78" rx="15" fill="#ffe0aa"/></g>
+        <g fill="#fff" stroke="#80512f" stroke-width="1.5">
+        <circle cx="60" cy="92" r="28" fill="#519cd4"/><circle cx="180" cy="92" r="28"/><circle cx="300" cy="92" r="25"/></g>
+        <text x="60" y="165">空洞にも水</text><text x="180" y="165">壁は飽和</text><text x="300" y="165">壁からも脱水</text>
+        <text x="60" y="189">自由水あり</text><text x="180" y="189">繊維飽和点</text><text x="300" y="189">寸法が縮む</text></g>""",
+    ),
+    "compare-rings": (
+        "左は木口。年輪の接線方向に最も縮み、次いで半径方向。右の幹に沿う繊維方向ではごくわずか。",
+        """<g stroke="#9c6739" fill="#ffe5b8" stroke-width="1.5">
+        <circle cx="91" cy="99" r="70"/><circle cx="91" cy="99" r="52"/><circle cx="91" cy="99" r="33"/><circle cx="91" cy="99" r="15"/>
+        <path d="M221 40V155Q264 179 307 155V40Z"/><ellipse cx="264" cy="40" rx="43" ry="12"/>
+        <path d="M231 55V154M241 58V157M291 56V156" fill="none"/></g>
+        <path d="M91 99H157L147 92M157 99L147 106" stroke="#1264a0" stroke-width="3" fill="none"/>
+        <path d="M35 47H147L137 40M147 47L137 54" stroke="#a23f0b" stroke-width="3" fill="none"/>
+        <path d="M265 148V62L258 72M265 62L272 72" stroke="#3e566c" stroke-width="3" fill="none"/>
+        <text x="49" y="20" fill="#a23f0b">接線方向</text><text x="103" y="124" fill="#145384">半径方向</text>
+        <text x="53" y="193">木口から</text><text x="220" y="193">繊維方向</text>""",
+    ),
+    "compare-lamina": (
+        "集成材の梁が下にたわむと上縁に圧縮、下縁に引張り。中央から離れるほど曲げ応力度の絶対値が大きい。",
+        """<path d="M20 51H226V155H20Z" fill="#ffe5ba"/>
+        <path d="M20 51H226V72H20ZM20 134H226V155H20Z" fill="#f4b870"/>
+        <path d="M20 51H226V155H20ZM20 72H226M20 93H226M20 113H226M20 134H226" fill="none" stroke="#8c5f35" stroke-width="1.5"/>
+        <path d="M245 51H307V103Z" fill="#99c6ed"/><path d="M307 103V155H245Z" fill="#f1b67c"/>
+        <path d="M245 51L307 103L245 155" fill="none" stroke="#424f6b" stroke-width="2"/>
+        <path d="M15 103H333" stroke="#44546a" stroke-dasharray="5 3"/>
+        <text x="20" y="30">上面の外層</text><text x="246" y="30">圧縮</text><text x="20" y="184">下面の外層</text><text x="246" y="184">引張り</text>
+        <text x="98" y="90">内層</text><text x="98" y="130">内層</text>""",
+    ),
 }

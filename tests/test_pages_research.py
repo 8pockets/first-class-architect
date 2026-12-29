@@ -799,6 +799,7 @@ def test_research_page_renders_candidate_questions_with_closed_type_specific_ans
         "K6-R2",
         "K6-R3",
         "K6-R4",
+        "K6-R5",
     )
     assert not any(marker in research for marker in forbidden_formal_contracts)
 
@@ -1406,6 +1407,7 @@ def test_research_page_excludes_learning_and_private_state_features(public_site)
         "K6-R2",
         "K6-R3",
         "K6-R4",
+        "K6-R5",
         'id="catalog-stats"',
         "<form",
     )

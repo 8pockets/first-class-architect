@@ -15,6 +15,9 @@ verified_card_revisions:
   structure.steel.column-splice-near-midstory: 7b61b90504497ad9ae0151047ded8897c67c7e68afab781c1f8043f95850a5d3
   structure.steel.column-web-width-thickness-stricter-than-beam: 1a183dad9b1339cd579268dea2a0729ba317f2c12e95c3d2cb64990a8124df59
   structure.steel.combined-bolt-weld-construction-order: 1181f90ad5d652563d2808ab58a95a438f581cea07ab244b9d11cf4e0ff3fa86
+  structure.steel.compare-src-hole: 0ea8444721556e00cb0193f2d715ff2c49767921e188307c7e8fef5dbc8a6288
+  structure.steel.compare-charpy-class: 04c610d3768d467f4ce57aa9c32e68d3378a8401086dd8cce5ffcc26408d5581
+  structure.steel.compare-sus-grade: 8080a98d1baeb1b59163e9f88ffdaa11cccf8bfc944cf1407f0994a85a35dd66
   structure.steel.compression-elastic-buckling-strength-independence: 8092d54adb92d49019e3f2f7a1871df62cfb4dc05a3bf86fd1255ace3829f52f
   structure.steel.diaphragm-flange-misalignment-limit: e143c1e4f7d75beec35b3db04028d3cfc554d3fce7b316a72a20be820f9fa4f3
   structure.steel.dissimilar-steel-weld-weaker-base-governs: f0ee668ac092dfd217d0330921b486f5a3cfca1376e8cc1412208e1016dc968a
@@ -120,7 +123,7 @@ verified_card_revisions:
   structure.steel.wrapped-base-shear-q2-greater-than-q1: a2b27f22e0c20df35cb8092c634b2b60806bde4e1d4c002ea137c2d5900828e2
   structure.steel.x-brace-tension-compression-capacity: 18fc6321d663d21bc3de6d43e69404e6dcc3b88d33537d73414f035ff3e2d2ae
   structure.steel.yield-ratio-smaller-preferred: d091d94844c6467334d94094f10c40fc99769f929a850263d834117219ad661f
-audit_date: '2026-12-28'
+audit_date: '2026-12-30'
 audit_status: semantic_review_complete
 scope:
   years:
@@ -376,17 +379,18 @@ summary:
     steel_cross_topic: 36
   learning_objective_records: 265
   coverage_counts:
-    verified: 194
-    mapped_unverified: 68
+    verified: 197
+    mapped_unverified: 65
     gap: 3
-  fully_verified_learning_objectives: 194
-  open_objective_groups: 71
+  fully_verified_learning_objectives: 197
+  open_objective_groups: 68
   caveat: 300問の全選択肢を対象に範囲選別した。これは学習サイトの網羅完了や全図の検証完了を意味しない。
 review_method:
 - 公式PDFの学科IV全30問×10年の全4肢をテキストで確認し、関連/除外理由を記録。
 - 関連論点ごとにカードの対象・条件・結論を手作業で意味照合。単語一致は対応としない。
 - 履歴図は公式原図を目視し、自作図設問を確認。一般構造力学の図計算は前提分野として別枠に記録。
 - K6-R4では正解に同じ判断を必要とする設問のみを直接対応とする。解説内だけで触れる論点は含めない。
+- K6-R5で2022年問23肢2と2024年問29肢1・2を再照合。既存の直接対応は維持した。
 questions:
 - year: 2017
   question: 1
@@ -4522,13 +4526,17 @@ questions:
     modality: text
     candidate_cards:
     - structure.steel.beam-flange-web-force-sharing
+    - structure.steel.compare-src-hole
     required_objectives:
     - src-detail
-    coverage: mapped_unverified
-    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
+    coverage: verified
+    verified_cards:
+    - structure.steel.compare-src-hole
+    verification_note: 柱の帯筋を梁鉄骨のウェブに通せることを、フランジとの選択で直接問う。
     coverage_level: learning_claim_in_card_question_or_explanation
     candidate_editorial_status_at_audit:
       structure.steel.beam-flange-web-force-sharing: source_checked
+      structure.steel.compare-src-hole: source_checked
   excluded_choices:
   - choice: 3
     reason: 当該選択肢は木造・RC・PC・一般免震等の固有事項であり、鉄骨学習範囲の対象外。
@@ -6086,25 +6094,33 @@ questions:
     modality: text
     candidate_cards:
     - structure.steel.exam-sn-a-use
+    - structure.steel.compare-charpy-class
     required_objectives:
     - material-sn-grades
-    coverage: mapped_unverified
-    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
+    coverage: verified
+    verified_cards:
+    - structure.steel.compare-charpy-class
+    verification_note: 規定対象となる厚さを指定し、SN400AとB・Cで吸収エネルギーの下限規定が異なることを問う。
     coverage_level: learning_claim_in_card_question_or_explanation
     candidate_editorial_status_at_audit:
       structure.steel.exam-sn-a-use: source_checked
+      structure.steel.compare-charpy-class: source_checked
   - choice: 2
     objective: ステンレス基準強度
     modality: text
     candidate_cards:
     - structure.steel.exam-sus-offset
+    - structure.steel.compare-sus-grade
     required_objectives:
     - material-special
-    coverage: mapped_unverified
-    verification_note: 関連する解説や周辺の知識にとどまり、同じ判断の直接出題には数えない。
+    coverage: verified
+    verified_cards:
+    - structure.steel.compare-sus-grade
+    verification_note: 同じ20mm厚でSUS304AとSN400Bの基準強度が等しいことを問う。
     coverage_level: learning_claim_in_card_question_or_explanation
     candidate_editorial_status_at_audit:
       structure.steel.exam-sus-offset: source_checked
+      structure.steel.compare-sus-grade: source_checked
   - choice: 3
     objective: LY225と履歴型ダンパー
     modality: text

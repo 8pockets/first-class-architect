@@ -63,3 +63,12 @@ structure.planning.buckling-factors: {rank: S, basis: 不可欠な前提, direct
 structure.planning.square: {rank: S, basis: 出題と理解, direct: true}
 structure.planning.cantilever-pin: {rank: A, basis: 出題と理解, direct: true}
 structure.planning.sway-restraint: {rank: A, basis: 出題と理解, direct: true}
+structure.planning.isolation-period: {rank: S, basis: 出題と理解, direct: true}
+structure.planning.long-wave: {rank: B, basis: 出題と理解, direct: true}
+structure.planning.drift-fire: {rank: B, basis: 理解と応用, direct: false}
+structure.planning.brace-yield: {rank: B, basis: 理解と応用, direct: false}
+structure.planning.thermal-metals: {rank: B, basis: 出題と理解, direct: true}
+structure.planning.modulus-metals: {rank: B, basis: 出題と理解, direct: true}
+structure.planning.grout-bond: {rank: B, basis: 出題と理解, direct: true}
+structure.planning.unbonded-tendon: {rank: A, basis: 出題と理解, direct: true}
+structure.planning.box-wall: {rank: B, basis: 理解と応用, direct: false}

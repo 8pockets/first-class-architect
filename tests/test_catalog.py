@@ -602,7 +602,7 @@ def test_build_is_public_read_only_and_privacy_bounded(public_site, steel_html) 
     css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
 
     for label in ("答えの決め手", "間違えやすい点", "覚え方"):
-        assert html.count(f"<dt>{label}</dt>") == 150
+        assert html.count(f"<dt>{label}</dt>") == 177
     assert "Cookie・外部解析なし" in html
     assert "/Users/" not in html
     assert ".study" not in html

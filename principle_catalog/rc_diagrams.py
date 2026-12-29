@@ -1078,4 +1078,35 @@ RC_DIAGRAMS = {
         + label(101, 133, "開口") + label(274, 53, "割れ目", RED)
         + label(227, 159, "斜め補強筋", BLUE),
     ),
+    "compare-spans": (
+        "RC柱は横支点間の距離、RC耐力壁は上下の梁の間の内法高さを基に寸法を調べる。例はともに4500mm。",
+        """<g text-anchor="middle"><text x="87" y="22">柱の支点間距離</text><text x="265" y="22">壁の内法高さ</text>
+        <path d="M47 40H63V160H47ZM204 44H260V156H204Z" fill="#b0cde6" stroke="#35516f" stroke-width="2"/>
+        <path d="M23 40H90M23 160H90M190 38H275M190 162H275" stroke="#495f74" stroke-width="12"/>
+        <path d="M55 40H106V160H55M260 44H290V156H260" stroke="#a54b0d" fill="none" stroke-width="2"/>
+        <g fill="#a54b0d"><circle cx="55" cy="40" r="5"/><circle cx="55" cy="160" r="5"/></g>
+        <text x="139" y="105">4500</text><text x="323" y="105">4500</text>
+        <text x="88" y="194">小径 300 mm以上</text><text x="265" y="194">厚さ 150 mm以上</text></g>""",
+    ),
+    "compare-offset": (
+        "応力度とひずみ。初期直線に平行な直線を0.2％から引く。曲線との交点が0.2％耐力を示す。",
+        """<path d="M46 21V164H337" fill="none" stroke="#425970" stroke-width="2"/>
+        <text x="14" y="16">応力度</text><text x="282" y="190">ひずみ</text>
+        <path d="M46 164L91 89C111 56 150 51 194 49C239 47 296 45 331 34" stroke="#1065aa" stroke-width="4" fill="none"/>
+        <path d="M125 164L209 24" stroke="#a34310" stroke-width="2.8"/>
+        <path d="M46 49H194V164" fill="none" stroke="#455d74" stroke-dasharray="4 3"/>
+        <circle cx="194" cy="49" r="5" fill="#a34310"/>
+        <text x="58" y="40">0.2％耐力</text><text x="35" y="184">0</text><text x="103" y="184" fill="#a34310">0.2％</text>
+        <text x="208" y="100">載荷中の</text><text x="208" y="120">全ひずみ</text>
+        <path d="M247 128L196 159" stroke="#455d74" stroke-width="1.5"/>""",
+    ),
+    "compare-tests": (
+        "直径と高さを両方2倍にした相似な供試体では断面積は4倍。最大荷重を断面積で割って比べる。",
+        """<g fill="#dbe4eb" stroke="#445f77" stroke-width="2">
+        <path d="M59 113V166Q78 177 97 166V113Z"/><path d="M208 57V163Q246 185 284 163V57Z"/>
+        <ellipse cx="78" cy="113" rx="19" ry="6" fill="#a8cde9"/><ellipse cx="246" cy="57" rx="38" ry="12" fill="#a8cde9"/></g>
+        <path d="M78 57V95M69 84L78 95L87 84M246 7V34M237 23L246 34L255 23" stroke="#a34310" stroke-width="4" fill="none"/>
+        <g text-anchor="middle"><text x="78" y="141">直径</text><text x="78" y="158">d</text>
+        <text x="246" y="118">直径 2d</text><text x="78" y="196">断面積 1</text><text x="246" y="196">断面積 4</text></g>""",
+    ),
 }

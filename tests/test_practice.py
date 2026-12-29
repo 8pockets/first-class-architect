@@ -24,7 +24,7 @@ def test_practice_has_separate_stable_identity_and_source_bounded_content(catalo
     rows = [variant for variants in grouped.values() for variant in variants]
     parents = {item.id: item for item in catalog.principles}
 
-    assert len(catalog.principles) == 150
+    assert len(catalog.principles) == 177
     assert len(rows) == 5
     assert len({row.item_id for row in rows}) == 5
     assert sum(row.figure is not None for row in rows) == 2

@@ -119,3 +119,16 @@ structure.rc.beam-tension-ratio: {rank: A, basis: 出題と理解, direct: true}
 structure.rc.two-leg-stirrup: {rank: B, basis: 出題と理解, direct: true}
 structure.rc.minimum-beam-steel: {rank: B, basis: 出題と理解, direct: true}
 structure.rc.beam-moment-units: {rank: B, basis: 出題と理解, direct: true}
+structure.rc.opening-limit: {rank: B, basis: 理解と応用, direct: false}
+structure.rc.concrete-weight: {rank: B, basis: 出題と理解, direct: true}
+structure.rc.poisson: {rank: B, basis: 出題と理解, direct: true}
+structure.rc.gross-section: {rank: A, basis: 理解と応用, direct: false}
+structure.rc.min-column: {rank: B, basis: 出題と理解, direct: true}
+structure.rc.wall-thickness: {rank: B, basis: 理解と応用, direct: false}
+structure.rc.slab-omission: {rank: B, basis: 出題と理解, direct: true}
+structure.rc.longitudinal-min: {rank: B, basis: 出題と理解, direct: true}
+structure.rc.slab-cracking: {rank: B, basis: 理解と応用, direct: false}
+structure.rc.rebar-proof: {rank: B, basis: 理解と応用, direct: false}
+structure.rc.precast-cover: {rank: A, basis: 出題と理解, direct: true}
+structure.rc.specimen-size: {rank: S, basis: 出題と理解, direct: true}
+structure.rc.loading-rate: {rank: A, basis: 出題と理解, direct: true}

@@ -145,7 +145,7 @@ def test_search_and_progress_fold_without_hiding_save_status(page):
 def test_count_targets_and_scripts_have_explicit_contracts(page):
     _, html, markup = page
     counts = [node for node in markup.elements if "data-count-for" in node["attrs"]]
-    assert len(counts) == 9 + 9 + 27
+    assert len(counts) == 10 + 10 + 32
     for node in counts:
         assert int(node["attrs"]["data-total-count"]) > 0
         assert markup.by_id(node["attrs"]["data-count-for"])
@@ -174,7 +174,7 @@ def test_zoom_is_allowed_and_new_ui_is_hidden_when_printed(page):
 def test_card_tools_fold_without_hiding_question_or_answer(page):
     _, _, markup = page
     tools = [node for node in markup.elements if node["attrs"].get("class") == "card-tools"]
-    assert len(tools) == 150
+    assert len(tools) == 177
     assert all("open" not in node["attrs"] for node in tools)
     for node in markup.elements:
         attrs = node["attrs"]
@@ -204,12 +204,12 @@ def test_study_set_is_one_column_with_readable_gaps():
 def test_favorites_are_question_controls_separate_from_answers(page):
     _, _, markup = page
     buttons = [node for node in markup.elements if "data-favorite-toggle" in node["attrs"]]
-    assert len(buttons) == 150
+    assert len(buttons) == 177
     for button in buttons:
         assert button["attrs"]["type"] == "button"
         assert button["attrs"]["aria-pressed"] == "false"
         assert "hidden" in button["attrs"]
-        assert "お気に入り：K6-R4 Q" in button["attrs"]["aria-label"]
+        assert "お気に入り：K6-R5 Q" in button["attrs"]["aria-label"]
         assert any(parent["attrs"].get("class") == "card-header" for parent in button["parents"])
         assert not any("data-answer-disclosure" in parent["attrs"] for parent in button["parents"])
     assert not any(node["attrs"].get("id") == "favorite-filter" for node in markup.elements)
@@ -245,26 +245,26 @@ def test_catalog_script_cache_version_tracks_its_contents(page, monkeypatch):
 def test_prompt_copy_controls_are_compact_and_manual_fallback_starts_hidden(page):
     _, _, markup = page
     buttons = [node for node in markup.elements if "data-prompt-copy" in node["attrs"]]
-    assert len(buttons) == 150
+    assert len(buttons) == 177
     for button in buttons:
         assert button["attrs"]["type"] == "button"
         assert "hidden" in button["attrs"]
         assert "正解・解説を含む" in button["attrs"]["aria-label"]
         assert not any(parent["tag"] == "details" for parent in button["parents"])
     fallbacks = [node for node in markup.elements if "data-prompt-copy-fallback" in node["attrs"]]
-    assert len(fallbacks) == 150
+    assert len(fallbacks) == 177
     assert all("hidden" in node["attrs"] for node in fallbacks)
     fields = [node for node in markup.elements if "data-prompt-copy-text" in node["attrs"]]
-    assert len(fields) == 150
+    assert len(fields) == 177
     assert all(node["tag"] == "textarea" and "readonly" in node["attrs"] for node in fields)
 
 
 def test_card_action_icons_keep_accessible_names_and_native_disclosures(page):
     _, _, markup = page
     rows = [node for node in markup.elements if node["attrs"].get("class") == "card-disclosures"]
-    assert len(rows) == 150
+    assert len(rows) == 177
     actions = [node for node in markup.elements if "card-action" in node["attrs"].get("class", "").split()]
-    assert len(actions) == 150 * 4
+    assert len(actions) == 177 * 4
     with_icon, with_name = set(), set()
     for node in markup.elements:
         action = next((parent for parent in reversed(node["parents"]) if "card-action" in parent["attrs"].get("class", "").split()), None)

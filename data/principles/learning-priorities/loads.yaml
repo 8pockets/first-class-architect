@@ -87,3 +87,15 @@ structure.loads.plastic: {rank: S, basis: 出題と理解, direct: true}
 structure.loads.limit-spec: {rank: A, basis: 出題と理解, direct: true}
 structure.loads.site-gain: {rank: B, basis: 出題と理解, direct: true}
 structure.loads.car-stop: {rank: B, basis: 出題と理解, direct: true}
+structure.loads.snow-duration: {rank: B, basis: 出題と理解, direct: true}
+structure.loads.assembly-reduction: {rank: B, basis: 理解と応用, direct: false}
+structure.loads.school-stair: {rank: B, basis: 理解と応用, direct: false}
+structure.loads.store-roof: {rank: B, basis: 理解と応用, direct: false}
+structure.loads.period-rc: {rank: A, basis: 理解と応用, direct: false}
+structure.loads.projecting-seismic: {rank: B, basis: 出題と理解, direct: true}
+structure.loads.cantilever-vertical: {rank: B, basis: 出題と理解, direct: true}
+structure.loads.basement-shear: {rank: A, basis: 出題と理解, direct: true}
+structure.loads.period-required: {rank: B, basis: 理解と応用, direct: false}
+structure.loads.elastic-member: {rank: B, basis: 出題と理解, direct: true}
+structure.loads.wall-demand: {rank: B, basis: 出題と理解, direct: true}
+structure.loads.rc-wall-wd: {rank: B, basis: 出題と理解, direct: true}

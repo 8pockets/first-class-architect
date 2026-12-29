@@ -135,6 +135,25 @@ groups:
   - id: steel.seismic.dynamic-basics
     title: 振動特性
     order: 4
+- id: steel.compare
+  title: 材料・接合・合成構造の比較
+  order: 10
+  subtopics:
+  - id: steel.compare.grades
+    title: 鋼種・板厚・温度
+    order: 1
+  - id: steel.compare.bases
+    title: 柱脚の寸法と断面積
+    order: 2
+  - id: steel.compare.bolts
+    title: 孔径とすべり耐力
+    order: 3
+  - id: steel.compare.composite
+    title: SRCの配筋と力の分担
+    order: 4
+  - id: steel.compare.details
+    title: SRCと鋼管コンクリートの構造細則
+    order: 5
 assignments:
   S-K6-FRAME-H-SECTION-AXIS-ROLE: steel.framework.h-section
   S-K6-H-SECTION-FLANGE-BENDING: steel.framework.h-section
@@ -286,3 +305,30 @@ assignments:
   S-K6-EXAM-DAMPER-FATIGUE: steel.seismic.dampers
   S-K6-EXAM-DAMPER-BRACE-STUD: steel.seismic.dampers
   S-K6-EXAM-STEEL-PERIOD: steel.seismic.dynamic-basics
+  S-K6-COMPARE-SUS-GRADE: steel.compare.grades
+  S-K6-COMPARE-CHARPY-CLASS: steel.compare.grades
+  S-K6-COMPARE-PRESS-PLATE: steel.compare.grades
+  S-K6-COMPARE-THICK-PLATE: steel.compare.grades
+  S-K6-COMPARE-BLUE-BRITTLE: steel.compare.grades
+  S-K6-COMPARE-FIRE-STEEL: steel.compare.grades
+  S-K6-COMPARE-TMCP-WELD: steel.compare.grades
+  S-K6-COMPARE-BASE-AREA: steel.compare.bases
+  S-K6-COMPARE-EMBED-DEPTH: steel.compare.bases
+  S-K6-COMPARE-HOLE-HIGH: steel.compare.bolts
+  S-K6-COMPARE-HOLE-NORMAL: steel.compare.bolts
+  S-K6-COMPARE-HOLE-BASE: steel.compare.bolts
+  S-K6-COMPARE-HOLE-GRADE: steel.compare.bolts
+  S-K6-COMPARE-TENSILE-GRADE: steel.compare.bolts
+  S-K6-COMPARE-SLIP-TERM: steel.compare.bolts
+  S-K6-COMPARE-SLIP-FINISH: steel.compare.bolts
+  S-K6-COMPARE-SRC-HOLE: steel.compare.composite
+  S-K6-COMPARE-SRC-AXIAL: steel.compare.composite
+  S-K6-COMPARE-SRC-JOINT: steel.compare.composite
+  S-K6-COMPARE-SRC-LONG: steel.compare.composite
+  S-K6-COMPARE-SRC-HOOP: steel.compare.details
+  S-K6-COMPARE-TUBE-HOOP: steel.compare.details
+  S-K6-COMPARE-TUBE-FORMS: steel.compare.details
+  S-K6-COMPARE-SRC-COLUMN-STEEL: steel.compare.details
+  S-K6-COMPARE-SRC-TRANSFER: steel.compare.details
+  S-K6-COMPARE-SRC-COVER: steel.compare.details
+  S-K6-COMPARE-SRC-COMPRESSION: steel.compare.details

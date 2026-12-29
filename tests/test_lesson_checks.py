@@ -51,15 +51,15 @@ def test_all_edited_lessons_are_checked_without_a_type_filter(check, books):
 
     rc = check("rc", replace_all)
     legacy_rc = next(c for c in books[1] if c.id == "rc").question_edition == "K7-R1"
-    assert rc["changed"] == rc["lessons"] == (180 if legacy_rc else 120)
-    assert rc["types"] == ({"principle": 144, "rule": 36} if legacy_rc else {"principle": 101, "rule": 19})
+    assert rc["changed"] == rc["lessons"] == (180 if legacy_rc else 133)
+    assert rc["types"] == ({"principle": 144, "rule": 36} if legacy_rc else {"principle": 105, "rule": 28})
     assert rc == check("rc", replace_all, "--types", "principle", "rule")
     steel = check("steel", replace_all)
     legacy = books[0].question_editions.current == "K6-R3"
-    assert steel["changed"] == steel["lessons"] == (311 if legacy else 150)
+    assert steel["changed"] == steel["lessons"] == (311 if legacy else 177)
     assert steel["types"] == (
         {"principle": 104, "identification": 65, "rule": 142} if legacy
-        else {"principle": 65, "identification": 15, "rule": 70}
+        else {"principle": 69, "identification": 20, "rule": 88}
     )
 
 

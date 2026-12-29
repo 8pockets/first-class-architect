@@ -82,11 +82,11 @@ def test_published_questions_stand_alone_and_keep_sources_and_embedded_figures(c
     assert any("教材" in row[9] for row in rows)
     assert any("図1" in row[5] and row[10] for row in rows)
     by_number = {row[0]: row for row in rows}
-    assert "たわみ" in by_number["K6-R4 Q023"][4]
-    bracing = by_number["K6-R4 Q038"]
+    assert "たわみ" in by_number["K6-R5 Q023"][4]
+    bracing = by_number["K6-R5 Q038"]
     assert all(value in bracing[4] for value in ("170＋20n", "130＋20n", "λ＝200"))
     assert "2箇所から4箇所" in bracing[8]
-    assert "許容値を超え" in by_number["K6-R4 Q097"][4]
+    assert "許容値を超え" in by_number["K6-R5 Q097"][4]
 
 
 def test_steel_sheet_preserves_number_key_and_public_link(catalog):
@@ -159,7 +159,7 @@ def test_rc_floor_slabs_keep_their_numbers_and_learning_links(catalog):
 @pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_rc_published_numbers_sources_and_learning_keys(catalog):
     rows = question_sheet_rows(catalog, "rc", BASE_URL)
-    assert sorted(row[0] for row in rows) == [f"K7-R2 Q{n:03d}" for n in range(1, 121)]
+    assert sorted(row[0] for row in rows) == [f"K7-R2 Q{n:03d}" for n in range(1, 134)]
     assert len({row[12] for row in rows}) == len(rows)
     assert len({row[4] for row in rows}) == len(rows)
     for row in rows:
@@ -203,11 +203,11 @@ def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, e
 
 
 @pytest.mark.parametrize("chapter,counts,provisional", [
-    ("steel", {"S": 42, "A": 79, "B": 29}, 11),
-    ("rc", {"S": 13, "A": 61, "B": 43, "C": 3}, 10),
-    ("timber", {"S": 5, "A": 16, "B": 25}, 7),
-    ("loads", {"S": 17, "A": 35, "B": 36}, 5),
-    ("planning", {"S": 3, "A": 33, "B": 28}, 8),
+    ("steel", {"S": 42, "A": 79, "B": 53, "C": 3}, 20),
+    ("rc", {"S": 14, "A": 64, "B": 52, "C": 3}, 15),
+    ("timber", {"S": 5, "A": 22, "B": 31, "C": 1}, 10),
+    ("loads", {"S": 17, "A": 37, "B": 46}, 10),
+    ("planning", {"S": 4, "A": 34, "B": 35}, 11),
     ("construction-planning", {"S": 3, "A": 16, "B": 19, "C": 2}, 15),
     ("construction-site", {"S": 5, "A": 28, "B": 34, "C": 7}, 11),
     ("construction-filings", {"S": 9, "A": 18, "B": 24, "C": 10}, 28),
@@ -222,7 +222,7 @@ def test_priorities_are_keyed_by_sheet_id(catalog, chapter, counts, provisional)
 
 
 @pytest.mark.parametrize("chapter,links", [
-    ("rc", 71), ("steel", 47), ("timber", 12), ("loads", 62), ("planning", 29),
+    ("rc", 71), ("steel", 49), ("timber", 12), ("loads", 66), ("planning", 30),
     ("construction-planning", 23), ("construction-site", 23), ("construction-filings", 28),
 ])
 @pytest.mark.usefixtures("loaded_sheet_chapters")

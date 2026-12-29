@@ -60,8 +60,8 @@ def test_display_taxonomy_assigns_every_active_card_once_to_9_by_47_tree(catalog
         for subtopic in group.subtopics
     ]
 
-    assert len(taxonomy.groups) == 9
-    assert len(subtopics) == 27
+    assert len(taxonomy.groups) == 10
+    assert len(subtopics) == 32
     assert set(taxonomy.assignments) == {item.id for item in catalog.principles}
     assert len(taxonomy.assignments) == len(catalog.principles)
     assert set(taxonomy.assignments.values()) == {

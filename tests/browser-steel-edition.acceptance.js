@@ -66,7 +66,7 @@ test("the chapter keeps its layout and links to K6-R3 records and unfinished set
     });
     await page.goto(home);
     const read = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), savedKey);
-    assert.equal(await page.locator("[data-study-id]").count(), 150);
+    assert.equal(await page.locator("[data-study-id]").count(), 177);
     assert.deepEqual(await read(), state.session);
     const mapped = await page.evaluate(() => globalThis.ArchitectCatalog.readEvents());
     assert.equal(mapped.filter(e => e.itemId === "S-K6-STEEL-THIN-SECTION-BUCKLING").length, 1);

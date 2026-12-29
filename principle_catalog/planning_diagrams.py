@@ -473,4 +473,26 @@ PLANNING_DIAGRAMS = {
         arrow(97, 156, 97, 65, BLUE), arrow(275, 156, 275, 129, BLUE),
         label(97, 55, "道路"), label(275, 55, "道路"),
     ),
+    "compare-period": (
+        "質量は同じ。免震層を柔らかくすると、同じ変位での復元力が小さく、往復に時間がかかる。",
+        """<path d="M28 133H155M205 133H332" stroke="#435970" stroke-width="7"/>
+        <path d="M45 24H124V92H45ZM222 24H301V92H222Z" fill="none" stroke="#8294a5" stroke-dasharray="4 3"/>
+        <path d="M62 24H141V92H62ZM239 24H318V92H239Z" fill="#d2e6fa" stroke="#244d75" stroke-width="2"/>
+        <path d="M52 130L69 93M122 130L139 93" stroke="#385978" stroke-width="12"/>
+        <path d="M229 130L246 93M299 130L316 93" stroke="#385978" stroke-width="5"/>
+        <path d="M130 59H75M307 59H285" stroke="#a34310" stroke-width="5"/>
+        <path d="M76 51l-13 8 13 8M286 51l-13 8 13 8" fill="#a34310"/>
+        <g text-anchor="middle"><text x="92" y="160">硬い免震層</text><text x="268" y="160">柔らかい免震層</text>
+        <text x="92" y="185">戻す力が大きい</text><text x="268" y="185">戻す力が小さい</text></g>""",
+    ),
+    "compare-bond": (
+        "緊張材の長さ方向の断面。グラウトで付着を取る場合と防錆被覆で相対移動を許す場合。",
+        """<text x="18" y="24">付着を取る方式　すき間をグラウトで充填</text>
+        <path d="M22 40H338V83H22Z" fill="#c8d9e7" stroke="#394d61" stroke-width="3"/>
+        <path d="M8 61H352M8 154H352" stroke="#425b70" stroke-width="10"/>
+        <path d="M67 40L87 56M125 40L145 56M183 40L203 56M241 40L261 56M76 83L96 66M134 83L154 66M192 83L212 66M250 83L270 66" stroke="#3373a5" stroke-width="3"/>
+        <text x="18" y="119">アンボンド方式　被覆で鋼材を守る</text>
+        <path d="M22 139H338M22 169H338" stroke="#a04b16" stroke-width="8"/>
+        <path d="M78 190H282M92 183L78 190L92 197M268 183L282 190L268 197" fill="none" stroke="#11609e" stroke-width="2.5"/>""",
+    ),
 }

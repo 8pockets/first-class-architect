@@ -8,11 +8,11 @@
 
 | チャプター | 参照範囲 |
 | --- | --- |
-| 鉄骨構造 | P158〜215。P158の章扉、P159〜175の本試験知識表、P176〜211の解説、P212〜215の演習解説を含む。補完問題では公式試験や教材の関連章も参照する。 [鉄骨の公式出題照合](./research/steel-official-exam-coverage.md) |
-| 荷重・外力 | [K4-R2の88問](../data/principles/chapters/loads.yaml)。骨格24問、標準48問、発展16問。章別PDF「04_荷重・外力.pdf」、各問の法令・告示と規準を参照。[旧版104問](../data/principles/chapters/archive/k4-r1/loads.yaml)のうち84問は学習IDと学習版を維持。判断を変えた4問は新規IDを使う。13問は関連する解説にまとめ、3問は旧版で参照する。旧版の記録と途中のセットは `chapters/loads/k4-r1/` で確認できる。 |
-| 構造計画 | [K5-R2の64問](../data/principles/chapters/planning.yaml)。骨格21問、標準32問、発展11問。章別PDF「05_構造計画.pdf」、本試験の図表と各問の告示を参照。[旧版81問](../data/principles/chapters/archive/k5-r1/planning.yaml)から51問の学習IDと学習版を維持。10問を別の判断に改め、3問を新設。残る20問は他問や解説にまとめた。旧版は `chapters/planning/k5-r1/` で参照できる。 |
-| RC造 | [K7-R2の120問](../data/principles/chapters/rc.yaml)。骨格22問、標準63問、発展35問。主教材P224、章別PDF「07_鉄筋コンクリート構造.pdf」、各問の規準や法令を参照。[旧版180問](../data/principles/chapters/archive/k7-r1/rc.yaml)のうち、115問は学習IDと学習版を維持。判断を変えた5問は新しいIDを使う。49問の内容は関連する解説へ、11問は旧版に残す。旧版の記録と途中のセットは `chapters/rc/k7-r1/` で確認できる。 |
-| 木質構造 | [K10-R2の46問](../data/principles/chapters/timber.yaml)。骨格18問、標準19問、発展9問。章別PDF「10_木質構造.pdf」、公式問題の図表、改正後の施行令・告示・確認申請マニュアルを参照。[旧版58問](../data/principles/chapters/archive/k10-r1/timber.yaml)のうち35問は学習IDと学習版を維持。9問を差し替え、2問を新設。14問はほかの設問や解説に統合した。旧版は `chapters/timber/k10-r1/` で参照できる。 |
+| 鉄骨構造 | K6-R5の177問。骨格32問、標準91問、発展54問。K6-R4の150問は番号と学習IDを維持し、比較問題27問を追加。P158〜215。P158の章扉、P159〜175の本試験知識表、P176〜211の解説、P212〜215の演習解説を含む。補完問題では公式試験や教材の関連章も参照する。 [鉄骨の公式出題照合](./research/steel-official-exam-coverage.md) |
+| 荷重・外力 | [K4-R2の100問](../data/principles/chapters/loads.yaml)。骨格26問、標準54問、発展20問。比較問題12問を末尾に追加。章別PDF「04_荷重・外力.pdf」、各問の法令・告示と規準を参照。[旧版104問](../data/principles/chapters/archive/k4-r1/loads.yaml)のうち84問は学習IDと学習版を維持。判断を変えた4問は新規IDを使う。13問は関連する解説にまとめ、3問は旧版で参照する。旧版の記録と途中のセットは `chapters/loads/k4-r1/` で確認できる。 |
+| 構造計画 | [K5-R2の73問](../data/principles/chapters/planning.yaml)。骨格23問、標準36問、発展14問。比較問題9問を末尾に追加。章別PDF「05_構造計画.pdf」、本試験の図表と各問の告示を参照。[旧版81問](../data/principles/chapters/archive/k5-r1/planning.yaml)から51問の学習IDと学習版を維持。10問を別の判断に改め、3問を新設。残る20問は他問や解説にまとめた。旧版は `chapters/planning/k5-r1/` で参照できる。 |
+| RC造 | [K7-R2の133問](../data/principles/chapters/rc.yaml)。骨格24問、標準71問、発展38問。比較問題13問を末尾に追加。主教材P224、章別PDF「07_鉄筋コンクリート構造.pdf」、各問の規準や法令を参照。[旧版180問](../data/principles/chapters/archive/k7-r1/rc.yaml)のうち、115問は学習IDと学習版を維持。判断を変えた5問は新しいIDを使う。49問の内容は関連する解説へ、11問は旧版に残す。旧版の記録と途中のセットは `chapters/rc/k7-r1/` で確認できる。 |
+| 木質構造 | [K10-R2の59問](../data/principles/chapters/timber.yaml)。骨格21問、標準25問、発展13問。比較問題13問を末尾に追加。章別PDF「10_木質構造.pdf」、公式問題の図表、改正後の施行令・告示・確認申請マニュアルを参照。[旧版58問](../data/principles/chapters/archive/k10-r1/timber.yaml)のうち35問は学習IDと学習版を維持。9問を差し替え、2問を新設。14問はほかの設問や解説に統合した。旧版は `chapters/timber/k10-r1/` で参照できる。 |
 
 ## 作問と出典確認
 
@@ -101,7 +101,7 @@
 
 | 列 | 鉄骨構造の例 | RC造の例 | 採番規則 |
 | --- | --- | --- | --- |
-| A 問題番号 | `K6-R4 Q001` | `K7-R2 Q001` | 問題版とゼロ埋めした番号。新規問題には未使用の次の番号を振る。同じ版では表示順を変えても既存番号を維持する。 |
+| A 問題番号 | `K6-R5 Q001` | `K7-R2 Q001` | 問題版とゼロ埋めした番号。新規問題には未使用の次の番号を振る。同じ版では表示順を変えても既存番号を維持する。 |
 | M 問題ID | `S-K6-FRAME-H-SECTION-AXIS-ROLE` | `RC-K7-BEAM-FLEXURE-SHEAR` | 構造の略号、教材の章コード、問題の識別子を大文字とハイフンでつなぐ。版を進めても問題IDを維持する。 |
 | X 学習ID | `S-K6-FRAME-H-SECTION-AXIS-ROLE` | `structure.rc.beam-flexure-shear` | 教材の `item.id`。学習記録のD列、公開データの `itemId` と一致する。 |
 
