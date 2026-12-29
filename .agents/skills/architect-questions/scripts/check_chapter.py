@@ -1,10 +1,13 @@
 """リポジトリのルートで新章の試作・監査、正式出力、配信画面、Sheets再読値を照合する。外部アクセスなし。"""
 import argparse
+from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
 import sys
+
+import yaml
 
 
 def require(ok, message):
@@ -42,14 +45,11 @@ def check_export(export, items, base_url):
 
 
 def check_trial(folder, chapter, export):
-    from lesson_audit import ANSWER_COLUMNS, read_table, summarize
     from principle_catalog.catalog import _load_yaml
-    from review import trial_files
+    from review import verify_trial_files
+    from selection import check_assessments
 
-    saved = load(folder / "report.json")["trial"]["files"]
-    current = trial_files(folder)
-    changed_files = sorted(k for k in current.keys() | saved.keys() if current.get(k) != saved.get(k))
-    require(not changed_files, f"再判定・解説監査の試作物が変わっています {changed_files}")
+    verify_trial_files(folder)
     draft = _load_yaml(folder / "draft.yaml")
     official = _load_yaml(Path("data/principles/chapters") / f"{chapter}.yaml")
     require(draft["id"] == chapter, "別の章の試作です")
@@ -64,40 +64,71 @@ def check_trial(folder, chapter, export):
     trial = load(folder / "export.json")
     require(trial["learning_ids"] == export["learning_ids"] and trial["prerequisites"] == export["prerequisites"],
             "試作と正式出力の学習ID・前提が一致しません")
-    numbers = [row[0] for row in trial["rows"]]
-    questions = (folder / "questions.md").read_text(encoding="utf-8")
-    require(re.findall(r"^## (.+)$", questions, re.M) == numbers, "再判定の対象が試作と一致しません")
-    answers = (folder / "answer-checks.md").read_text(encoding="utf-8")
-    checks = read_table([line for line in answers.splitlines() if line.startswith("|")], ANSWER_COLUMNS, numbers)
-    for old, row, cells in zip(trial["rows"], export["rows"], checks, strict=True):
+    check_assessments(folder, trial["rows"])
+    for old, row in zip(trial["rows"], export["rows"], strict=True):
         # Only L changes from the preview URL to the production URL.
         require(old[:11] == row[:11] and old[12:] == row[12:], f"{row[0]} の試作と正式出力が不一致です")
-        decision = cells[-1].split(maxsplit=2)
-        require(all(cells) and len(decision) == 3 and decision[:2] == ["採用", row[7]],
-                f"{row[0]} の再判定・採否・正答・原典照合を確認してください")
-    _, counts = summarize(questions, (folder / "lesson-checks.md").read_text(encoding="utf-8"))
-    require(counts["合格"] == len(numbers), "全問の解説監査が合格していません")
 
 
 def check_priorities(folder, chapter, export):
     from principle_catalog.catalog import _load_yaml
-    from priority import summarize
-    from principle_catalog.subjects import SUBJECTS, item_prefix, subject_for
+    from review import catalog_subjects
+    from selection import check_selection
 
+    subjects = catalog_subjects()
     report = load(folder / "priority.json")
     survey = _load_yaml(folder / "priority.yaml")
-    require(survey["subject"] == SUBJECTS[subject_for(chapter)]["title"], "優先度の対象科目が不一致です")
-    scores = summarize(survey, report["through"])["decisions"]
-    require(report["decisions"] == scores and report.get("yearly"), "最終試作の優先度を年度別検証付きで再集計してください")
+    require(survey["subject"] == subjects.SUBJECTS[subjects.subject_for(chapter)]["title"], "優先度の対象科目が不一致です")
+    check_selection(folder, export, survey, report)
     expected = {
-        item_prefix(chapter) + row["item"]: dict(rank=row["learning_priority"], basis=row["priority_basis"],
-                                                  direct=row["direct"])
-        for row in scores if "item" in row
+        subjects.item_prefix(chapter) + row["item"]: dict(rank=row["learning_priority"], basis=row["priority_basis"],
+                                                          direct=row["direct"])
+        for row in report["decisions"]
     }
     registered = _load_yaml(Path("data/principles/learning-priorities") / f"{chapter}.yaml")
     require(registered == expected, "最終試作の採点と正式な優先度YAMLが不一致です")
     require(all(expected[item]["rank"] == export["priorities"][key]["rank"]
                 for key, item in export["learning_ids"].items()), "最終試作の採点とO列が不一致です")
+
+
+def check_peer_questions(comparison, catalog, reviews):
+    """公開用一覧にない両肢と設問図は、同じビルドの章HTMLから照合する。"""
+    from review import catalog_subjects
+    from selection import digest
+
+    subjects = catalog_subjects()
+    prior = comparison["prior"]
+    peers = {}
+    error = "同じ科目の比較対象が変わりました。再照合してください"
+    for item in catalog:
+        chapter = item["chapter"]
+        if (subjects.SUBJECTS[subjects.subject_for(chapter)]["title"] == comparison["subject"]
+                and item["questionId"] not in comparison["questions"]):
+            peers.setdefault(chapter, []).append(item)
+    require(peers.keys() == prior.keys(), error)
+    questions = {}
+    for chapter, items in peers.items():
+        require(sorted(i["questionId"] for i in items) == sorted(prior[chapter]), error)
+        by_id = {i["itemId"]: i for i in items}
+        path = reviews.parent.parent / "chapters" / chapter / "index.html"
+        cards = rendered_cards(path.read_text(encoding="utf-8"))
+        require(len(cards) == len(by_id) == len(items), error)
+        for card in cards:
+            identity = re.search(r'\bdata-study-id="([^"]+)"', card)
+            require(identity and identity[1] in by_id, error)
+            item = by_id.pop(identity[1])
+            match = re.search(r'<p class="practice-question-text">(.*?)</p>(.*?)<ul class="binary-choices">(.*?)</ul>',
+                              card, re.S)
+            require(match and unescape(match[1]) == item["prompt"]
+                    and f'data-question-revision="{item["revision"]}"' in card, error)
+            choices = re.findall(r'<span class="choice-text">(.*?)</span>', match[3], re.S)
+            require(len(choices) == 2, error)
+            questions[item["questionId"]] = [item["prompt"], *map(unescape, choices), match[2].strip()]
+    require(digest(questions) == comparison["prior_questions"], error)
+
+
+def rendered_cards(html):
+    return re.findall(r'<article class="principle-card"\s.*?</article>', html, re.S)
 
 
 class StudyPage(HTMLParser):
@@ -128,14 +159,16 @@ class StudyPage(HTMLParser):
 
 def check_pages(reviews, chapter, export, rows, items):
     from principle_catalog.question_sheet import _introduction_order
-    from principle_catalog.subjects import home_path, subject_for
+    from review import catalog_subjects
 
     root = reviews.parent.parent
     html = (root / "chapters" / chapter / "index.html").read_text(encoding="utf-8")
     cards = StudyPage(html).cards
     # Compare the rendered question, choices, explanation, sources and figures, excluding the page shell.
-    rendered = re.findall(r'<article class="principle-card"\s.*?</article>', html, re.S)
-    home = StudyPage((root / home_path(subject_for(chapter)) / "index.html").read_text(encoding="utf-8")).chapters[chapter]
+    rendered = rendered_cards(html)
+    subjects = catalog_subjects()
+    top = root / subjects.home_path(subjects.subject_for(chapter)) / "index.html"
+    home = StudyPage(top.read_text(encoding="utf-8")).chapters[chapter]
     require(len(cards) == len(rendered) == len(home) == len(rows), f"{root} の章画面・TOPの問題数が不一致です")
     ids = {row[0]: export["learning_ids"][key] for key, row in rows.items()}
     for n, (key, card, entry) in enumerate(zip(rows, cards, home, strict=True), 1):
@@ -197,10 +230,13 @@ def main():
         require(re.fullmatch(r"[a-z][a-z0-9-]*", args.chapter), "章IDを確認してください")
         require(not args.published or args.sheet, "本番照合にはSheetsの再読値も必要です")
         export = load(args.export)
-        items = chapter_items(load(args.reviews), args.chapter)
+        catalog = load(args.reviews)
+        items = chapter_items(catalog, args.chapter)
         rows = check_export(export, items, args.base_url)
         check_trial(args.trial, args.chapter, export)
         check_priorities(args.trial, args.chapter, export)
+        comparison = load(args.trial / "comparison.json")
+        check_peer_questions(comparison, catalog, args.reviews)
         cards = check_pages(args.reviews, args.chapter, export, rows, items)
         if args.sheet:
             data = load(args.sheet)
@@ -208,12 +244,14 @@ def main():
         if args.published:
             require(args.published.resolve().parent.parent != args.reviews.resolve().parent.parent,
                     "本番の取得先とビルドを分けてください")
-            published = chapter_items(load(args.published), args.chapter)
+            public_catalog = load(args.published)
+            published = chapter_items(public_catalog, args.chapter)
             require(items == published, "配信された章の問題・学習版がビルドと一致しません")
+            check_peer_questions(comparison, public_catalog, args.published)
             live = check_pages(args.published, args.chapter, export, rows, published)
             for key, card in cards.items():
                 require(live[key] == card, f"{key} の配信カード本文がビルドと一致しません")
-    except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError, yaml.YAMLError) as exc:
         p.error(str(exc))
     print(json.dumps({"chapter": args.chapter, "build": len(rows),
                       "sheet_values": len(rows) if args.sheet else None,

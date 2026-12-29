@@ -180,9 +180,16 @@ def built_chapter(tmp_path_factory):
     draft = example_chapter()
     # Card order and the computed learning order deliberately differ.
     draft["sections"][0]["principles"].reverse()
+    # Duplicate original RC cards are valid for a preview but cannot be released as a new chapter.
+    for item in draft["sections"][0]["principles"]:
+        item["question"]["prompt"] = "試験用の架構を考える。" + item["question"]["prompt"]
     source = root / "input.yaml"
     source.write_text(yaml.safe_dump(draft, allow_unicode=True))
+    candidates = {p["id"]: f'判断例 {p["principle"]}' for p in draft["sections"][0]["principles"]}
+    candidates["variant"] = "試算値だけを変える"
+    (root / "candidates.yaml").write_text(yaml.safe_dump({"章ID": draft["id"], "候補": candidates}))
     subprocess.run([sys.executable, str(SCRIPTS / "review.py"), "--repo", str(Path.cwd()),
+                    "--candidates", str(root / "candidates.yaml"),
                     "--draft", str(source), "--out", str(trial)], check=True)
     for name in ("data/principles", "principle_catalog"):
         shutil.copytree(name, root / name, ignore=shutil.ignore_patterns("__pycache__"))
@@ -190,9 +197,11 @@ def built_chapter(tmp_path_factory):
     shutil.copy(source, root / "data/principles/chapters/test-topic.yaml")
     ids = json.loads((trial / "export.json").read_text())["learning_ids"]
     survey = _load_yaml(trial / "priority.yaml")
+    assert all(d["judgment"] == candidates[d["item"]] for d in survey["decisions"])
     survey["checked_years"] = list(range(2007, 2027))
     for decision in survey["decisions"]:
         decision.update(necessity="前提", application="応用", rationale="根拠",
+                        additional_review={"search_pattern": "別章の類題", "summary": "支持条件が異なる"},
                         assessment={"necessity": 25, "application": 15})
     (trial / "priority.yaml").write_text(yaml.safe_dump(survey))
     subprocess.run([sys.executable, str(SCRIPTS / "priority.py"), "--input", str(trial / "priority.yaml"),
@@ -220,6 +229,20 @@ def built_chapter(tmp_path_factory):
         lessons = lessons.replace(f"| {number} |" + "  |" * 5, f"| {number} | 疑問 | 理由 | 条件 | 出典 | |")
     (trial / "answer-checks.md").write_text(answers)
     (trial / "lesson-checks.md").write_text(lessons)
+    selection = _load_yaml(trial / "selection.yaml")
+    selection.update(教材範囲="試験データ全3件", 前10年度="模擬資料を確認",
+                     直近10年度={year: f"模擬資料{year}年" for year in range(2017, 2027)})
+    selection["出題計画"] = dict.fromkeys(selection["出題計画"], "初見候補なし")
+    selection["その他"]["試算値だけを変える"].update(
+        重要=False, 扱い="解説", 参照先=next(iter(selection["採用"])), 理由="同じ判断を繰り返す")
+    for role, audit in selection["監査"].items():
+        audit.update(方法="自己点検", 理由="テスト用の仮章", 判定="合格", 所見=f"{role}のテスト")
+    for key, notes in selection["採用"].items():
+        notes.update(採用根拠="独立した判断", 失う判断=key, 代替できない理由="判断が逆転",
+                     初見での応用="他の架構", 学習時間を使う理由="取り違えを防ぐ",
+                     比較={other: f"{key}と{other}の仮の条件差" for other in notes["比較"]})
+    (trial / "selection.yaml").write_text(yaml.safe_dump(selection, allow_unicode=True))
+    subprocess.run([sys.executable, str(SCRIPTS / "selection.py"), str(trial)], check=True)
     (root / "sheet.json").write_text(json.dumps({"values": sheet}))
     return root
 
@@ -231,6 +254,10 @@ def release(built_chapter, tmp_path):
         target = tmp_path / "published" / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(build / name, target)
+    for chapter in json.loads((built_chapter / "trial/comparison.json").read_text())["prior"]:
+        peer = Path("chapters") / chapter / "index.html"
+        (tmp_path / "published" / peer).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(build / peer, tmp_path / "published" / peer)
     shutil.copytree(built_chapter / "trial", tmp_path / "trial")
     for directory in ("chapters", "learning-priorities"):
         path = Path("data/principles") / directory / "test-topic.yaml"
@@ -252,6 +279,81 @@ def test_reconcile_reordered_sheet_and_detect_stale_release(tmp_path, release):
     path.write_text(json.dumps(reviews))
     result = subprocess.run(release, cwd=tmp_path, capture_output=True, text=True)
     assert result.returncode != 0 and "配信された章" in result.stderr
+
+
+def test_retrial_keeps_dropped_candidates_and_allows_new_ones(tmp_path, built_chapter):
+    previous = built_chapter / "trial"
+    original = _load_yaml(built_chapter / "candidates.yaml")
+    path = tmp_path / "candidates.yaml"
+    draft = _load_yaml(previous / "draft.yaml")
+    removed = draft["sections"][0]["principles"].pop(0)
+    assert removed["number"] == 2
+    source = tmp_path / "draft.yaml"
+    source.write_text(yaml.safe_dump(draft, allow_unicode=True))
+    out = tmp_path / "new"
+    cmd = [sys.executable, str(SCRIPTS / "review.py"), "--repo", str(Path.cwd()), "--previous-trial", str(previous),
+           "--candidates", str(path), "--draft", str(source), "--out", str(out)]
+    original["候補"]["extra"] = "適用除外の例外"
+    removed_label = original["候補"].pop(removed["id"])
+    path.write_text(yaml.safe_dump(original))
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    assert result.returncode != 0 and "元の候補ID" in result.stderr and not out.exists()
+    original["候補"][removed["id"]] = removed_label
+    path.write_text(yaml.safe_dump(original))
+    subprocess.run(cmd, check=True)
+    audit = _load_yaml(out / "selection.yaml")
+    assert audit["候補総数"] == 4 and len(audit["採用"]) == 1
+    assert audit["その他"][removed_label]["候補ID"] == removed["id"]
+    assert audit["その他"]["適用除外の例外"]["候補ID"] == "extra"
+
+
+@pytest.mark.parametrize("change", ["choice", "figure", "revision"])
+def test_prior_chapter_drift_invalidates_comparison(tmp_path, release, change):
+    site = tmp_path / "published"
+    if change == "revision":
+        path = site / "assets/review-items.json"
+        manifest = json.loads(path.read_text())
+        next(r for r in manifest if r["chapter"] == "rc")["revision"] = "stale"
+        path.write_text(json.dumps(manifest))
+    else:
+        path = site / "chapters/rc/index.html"
+        marker = '<span class="choice-text">' if change == "choice" else '<ul class="binary-choices">'
+        new = marker + "別条件" if change == "choice" else '<figure>変更</figure>' + marker
+        html = path.read_text()
+        assert marker in html
+        path.write_text(html.replace(marker, new, 1))
+    result = subprocess.run(release, cwd=tmp_path, capture_output=True, text=True)
+    assert result.returncode != 0 and "再照合" in result.stderr
+    # The exact same checks must run on the build before saving to Sheets.
+    command = release[:release.index("--sheet")]
+    command[command.index("--reviews") + 1] = "published/assets/review-items.json"
+    result = subprocess.run(command, cwd=tmp_path, capture_output=True, text=True)
+    assert result.returncode != 0 and "再照合" in result.stderr
+
+
+def test_rejects_duplicate_yaml_key_in_both_gates(tmp_path, release):
+    path = tmp_path / "trial/selection.yaml"
+    path.write_text("その他:\n  必須の例外: {重要: true, 扱い: 保留}\n" + path.read_text())
+    for command in ([sys.executable, str(SCRIPTS / "selection.py"), "trial"], release):
+        result = subprocess.run(command, cwd=tmp_path, capture_output=True, text=True)
+        assert result.returncode != 0 and "selection.yaml" in result.stderr and "Traceback" not in result.stderr
+
+
+def test_other_chapter_reserve_in_actual_citation_stops_both_gates(tmp_path, release):
+    trial = tmp_path / "trial"
+    path = trial / "selection.yaml"
+    selection = _load_yaml(path)
+    assert "05141" in (trial / "draft.yaml").read_text()
+    for chapter in selection["出題計画"]:
+        plan = dict(subject="構造", years={}, decisions=[])
+        if chapter == "rc":
+            plan.update(years={"05141": 2023}, decisions=[dict(reserve=["05141"])])
+        selection["出題計画"][chapter] = chapter + ".yaml"
+        (trial / (chapter + ".yaml")).write_text(yaml.safe_dump(plan))
+    path.write_text(yaml.safe_dump(selection))
+    for command in ([sys.executable, str(SCRIPTS / "selection.py"), "trial"], release):
+        result = subprocess.run(command, cwd=tmp_path, capture_output=True, text=True)
+        assert result.returncode != 0 and "初見用" in result.stderr and "05141" in result.stderr
 
 
 @pytest.mark.parametrize(("field", "value"), [
@@ -299,6 +401,7 @@ def test_rejects_stale_card_body_with_unchanged_attributes(tmp_path, release, el
     ("trial/export.json", "試作物"),
     ("trial/questions.md", "試作物"),
     ("trial/author-preview.html", "試作物"),
+    ("trial/comparison.json", "試作物"),
 ])
 def test_rejects_changes_after_review(tmp_path, release, file, error):
     path = tmp_path / file
@@ -341,6 +444,55 @@ def test_release_commands_stop_on_failure_even_with_old_files(tmp_path, failure)
                             env={**os.environ, "WORK": str(tmp_path), "BASE": BASE, "SKILL": str(SCRIPTS.parent),
                                  "CHAPTER": "test-topic", "TRIAL": "trial", "FAIL": failure})
     assert result.returncode == 42 and "check_chapter.py" not in result.stdout, result.stderr
+
+
+def test_published_command_checks_all_peer_pages_offline(built_chapter):
+    guide = (SCRIPTS.parent / "references/chapter-release.md").read_text()
+    block, = [b for b in re.findall(r"```sh\n(.*?)```", guide, re.S) if "curl " in b]
+    # The URL layout and file inputs are the real ones. Never connect to the site.
+    stubs = r"""
+    uv() { shift 3; "$PYTHON" "$@"; }
+    curl() {
+        path=${2#"$BASE"}
+        case "$path" in ""|*/) path="${path}index.html" ;; esac
+        cp "_site-worker/$path" "$4"
+    }
+    """
+    result = subprocess.check_output(["sh", "-c", stubs + block], cwd=built_chapter, text=True,
+                                     env={**os.environ, "WORK": str(built_chapter), "BASE": BASE,
+                                          "CHAPTER": "test-topic", "TRIAL": "trial",
+                                          "PYTHON": sys.executable, "SKILL": str(SCRIPTS.parent)})
+    assert json.loads(result)["published_items"] == 2
+
+
+def test_release_requires_review_of_the_whole_chapter(tmp_path, release):
+    path = tmp_path / "trial/selection.yaml"
+    data = _load_yaml(path)
+    data["その他"]["試算値だけを変える"].update(重要=True, 扱い="保留", 参照先="", 理由="例外の適用範囲", 再調査="規準も確認")
+    path.write_text(yaml.safe_dump(data, allow_unicode=True))
+    result = subprocess.run(release, cwd=tmp_path, capture_output=True, text=True)
+    assert result.returncode != 0 and "重要な判断" in result.stderr
+    path.unlink()
+    result = subprocess.run(release, cwd=tmp_path, capture_output=True, text=True)
+    assert result.returncode != 0 and "selection.yaml" in result.stderr
+
+
+@pytest.mark.parametrize("field", ["learning_id", "number", "answer"])
+def test_selection_rejects_edited_trial_before_registration(tmp_path, built_chapter, field):
+    trial = tmp_path / "trial"
+    shutil.copytree(built_chapter / "trial", trial)
+    path = trial / "export.json"
+    data = json.loads(path.read_text())
+    first = data["rows"][0]
+    if field == "learning_id":
+        data["learning_ids"][first[12]] = "construction.topic." + data["learning_ids"][first[12]].split(".")[-1]
+    elif field == "number":
+        first[0] = first[0].replace("K98", "C98")
+    else:
+        first[7] = "B" if first[7] == "A" else "A"
+    path.write_text(json.dumps(data))
+    result = subprocess.run([sys.executable, str(SCRIPTS / "selection.py"), str(trial)], text=True, capture_output=True)
+    assert result.returncode != 0 and "試作物" in result.stderr
 
 
 def test_priority_command_uses_final_trial(tmp_path):

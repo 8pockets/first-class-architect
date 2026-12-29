@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+import sys
 import unicodedata
 from copy import deepcopy
 from fractions import Fraction
@@ -18,6 +19,20 @@ def require(ok, message):
 
 def is_text(value):
     return isinstance(value, str) and bool(value.strip())
+
+
+def read_yaml(path):
+    """台帳と同じ重複キー検査を、リポジトリ版・個人版の入力にも適用する。"""
+    if "principle_catalog" not in sys.modules:
+        for root in (Path.cwd(), Path(__file__).resolve().parents[4],
+                     Path.home() / "Documents/first-class-architect"):
+            if (root / "principle_catalog/catalog.py").is_file():
+                sys.path.insert(0, str(root))
+                break
+        else:
+            raise ValueError("first-class-architect のルートから実行してください")
+    from principle_catalog.catalog import _load_yaml
+    return _load_yaml(path)
 
 
 def evidence_location(e):
@@ -51,9 +66,25 @@ def evidence_location(e):
     return question, choice
 
 
-def check_reserves(data, plans):
+def cited_codes(item):
+    locators = " ".join(s["locator"] for s in item["sources"] if s["kind"] == "study_material")
+    return set(re.findall(r"(?<!\d)\d{5}(?!\d)", unicodedata.normalize("NFKC", locators)))
+
+
+def official_location(source):
+    text = unicodedata.normalize("NFKC", source["title"] + " " + source["locator"])
+    # 和暦の年数と掲載コード先頭の2桁を混同しない。年度不明なら全年度と照合。
+    years = {int(y) for y in re.findall(r"(?<!\d)(\d{4})\s*年", text)}
+    for era, y in re.findall(r"(令和|平成)\s*(元|\d{1,2})\s*年", text):
+        years.add((2018 if era == "令和" else 1988) + (1 if y == "元" else int(y)))
+    question, choice = evidence_location({"ref": text})
+    require(question and len(years) <= 1, f"初見用との照合には公式出典を問・年度ごとに分けてください。{text}")
+    return next(iter(years), None), question, choice
+
+
+def check_reserves(data, plans, *, draft_path=None):
     """同一科目の全章で、作問用・初見用・採点用の所在を照合する。"""
-    reserved, used = set(), set()
+    reserved, used, codes = set(), set(), set()
     for plan in plans:
         require(isinstance(plan, dict) and plan.get("subject") == data["subject"],
                 "初見用の計画は同じ科目のものを指定してください")
@@ -68,6 +99,7 @@ def check_reserves(data, plans):
                     if field == "reserve":
                         require(key not in reserved, f"初見用の肢が重複しています。{key}")
                         reserved.add(key)
+                        codes.add(code)
                     else:
                         used.add(key)
 
@@ -86,6 +118,15 @@ def check_reserves(data, plans):
                     f"{row['judgment']} の問番号を明記してください")
             require(not overlaps(e["year"], q, k),
                     f"{row['judgment']} に初見用と重なる出典があります。除外して再集計してください")
+    if reserved and draft_path:
+        for section in read_yaml(draft_path)["sections"]:
+            for item in section["principles"]:
+                matches = cited_codes(item) & codes
+                require(not matches, f"{item['id']} の実際の出典と初見用が重なっています {sorted(matches)}")
+                for source in item["sources"]:
+                    if source["kind"] == "official_exam":
+                        location = official_location(source)
+                        require(not overlaps(*location), f"{item['id']} の公式出典と初見用が重なっています {location}")
 
 
 def grade(points):
@@ -297,9 +338,9 @@ def main():
                    help="同じ科目の作問計画を章ごとに追加し、初見用の肢との重複を検査")
     args = p.parse_args()
     try:
-        data = yaml.safe_load(args.input.read_text(encoding="utf-8"))
+        data = read_yaml(args.input)
         report = summarize(data, args.through)
-        check_reserves(data, [yaml.safe_load(path.read_text(encoding="utf-8")) for path in args.reserve_plan])
+        check_reserves(data, [read_yaml(path) for path in args.reserve_plan])
         if args.require_all:
             require(all(r["learning_priority"] for r in report["decisions"]),
                     "未評価の判断があります。必要度・応用と根拠を補ってください")
