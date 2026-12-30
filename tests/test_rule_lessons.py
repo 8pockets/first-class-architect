@@ -50,7 +50,7 @@ def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revis
         facets = display_facets(steel, item)
         lesson = facets.lesson
         assert lesson and lesson.mistake and lesson.takeaway
-        if item.id in steel_r5.identities.active:
+        if item.id in steel.question_editions.editions["K6-R6"].assignments:
             assert item.review_revision.content == _content_revision(item, facets)
             assert _question_revision(item, facets) == item.review_revision.revision
         else:

@@ -1,5 +1,5 @@
 version: 1
-current: steel-coverage-v5
+current: steel-coverage-v6
 tiers:
   1:
     slug: foundation
@@ -4042,9 +4042,9 @@ schemes:
         reasons:
         - integrated_judgment
   steel-coverage-v5:
-    status: current
+    status: archived
     content_sha256: 2d6b26e3af62acd2c618d494277583a0d36091cb5536f417c2bdc6fd46242586
-    constraints:
+    constraints: &id001
       tier_counts:
         1: 47
         2: 82
@@ -4075,858 +4075,1034 @@ schemes:
       max_same_answer_run: 3
       foundation_covers_all_published_subtopics: true
     assignments:
-      S-K6-H-SECTION-FLANGE-BENDING:
+      S-K6-H-SECTION-FLANGE-BENDING: &id002
         tier: 1
         introduction_order: 1
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-031:
+      S-K6-CHAPTER-STEEL-031: &id003
         tier: 1
         introduction_order: 2
         reasons:
         - coverage_representative
-      S-K6-19-LATERAL-BUCKLING:
+      S-K6-19-LATERAL-BUCKLING: &id004
         tier: 1
         introduction_order: 3
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-155:
+      S-K6-CHAPTER-STEEL-155: &id005
         tier: 1
         introduction_order: 4
         reasons:
         - coverage_representative
-      S-K6-NO-LATERAL-BUCKLING-SECTION-ALLOWABLE-BENDING:
+      S-K6-NO-LATERAL-BUCKLING-SECTION-ALLOWABLE-BENDING: &id006
         tier: 1
         introduction_order: 5
         reasons:
         - coverage_representative
-      S-K6-COMPARE-HOLE-HIGH:
+      S-K6-COMPARE-HOLE-HIGH: &id007
         tier: 1
         introduction_order: 6
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-013:
+      S-K6-CHAPTER-STEEL-013: &id008
         tier: 1
         introduction_order: 7
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-072:
+      S-K6-CHAPTER-STEEL-072: &id009
         tier: 1
         introduction_order: 8
         reasons:
         - coverage_representative
-      S-K6-ELASTIC-DEFLECTION-NOT-REDUCED-BY-HIGHER-STEEL-GRADE:
+      S-K6-ELASTIC-DEFLECTION-NOT-REDUCED-BY-HIGHER-STEEL-GRADE: &id010
         tier: 1
         introduction_order: 9
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-074:
+      S-K6-CHAPTER-STEEL-074: &id011
         tier: 1
         introduction_order: 10
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-014:
+      S-K6-CHAPTER-STEEL-014: &id012
         tier: 1
         introduction_order: 11
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-137:
+      S-K6-CHAPTER-STEEL-137: &id013
         tier: 1
         introduction_order: 12
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-010:
+      S-K6-CHAPTER-STEEL-010: &id014
         tier: 1
         introduction_order: 13
         reasons:
         - coverage_representative
-      S-K6-FRICTION-JOINT-PRE-SLIP-FORCE-TRANSFER:
+      S-K6-FRICTION-JOINT-PRE-SLIP-FORCE-TRANSFER: &id015
         tier: 1
         introduction_order: 14
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-190:
+      S-K6-CHAPTER-STEEL-190: &id016
         tier: 1
         introduction_order: 15
         reasons:
         - coverage_representative
-      S-K6-WELD-THROAT-ALLOWABLE-SHEAR-INDEPENDENT-OF-JOINT-FORM:
+      S-K6-WELD-THROAT-ALLOWABLE-SHEAR-INDEPENDENT-OF-JOINT-FORM: &id017
         tier: 1
         introduction_order: 16
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-005:
+      S-K6-CHAPTER-STEEL-005: &id018
         tier: 1
         introduction_order: 17
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-ALLOWABLE-STRESS-DURATION:
+      S-K6-CHAPTER-ALLOWABLE-STRESS-DURATION: &id019
         tier: 1
         introduction_order: 18
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-290:
+      S-K6-CHAPTER-STEEL-290: &id020
         tier: 1
         introduction_order: 19
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-019:
+      S-K6-CHAPTER-STEEL-019: &id021
         tier: 1
         introduction_order: 20
         reasons:
         - coverage_representative
-      S-K6-H-SECTION-STRONG-WEAK-AXIS-RIGIDITY:
+      S-K6-H-SECTION-STRONG-WEAK-AXIS-RIGIDITY: &id022
         tier: 1
         introduction_order: 21
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-169:
+      S-K6-CHAPTER-STEEL-169: &id023
         tier: 1
         introduction_order: 22
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-049:
+      S-K6-CHAPTER-STEEL-049: &id024
         tier: 1
         introduction_order: 23
         reasons:
         - coverage_representative
-      S-K6-FRAME-H-SECTION-AXIS-ROLE:
+      S-K6-FRAME-H-SECTION-AXIS-ROLE: &id025
         tier: 1
         introduction_order: 24
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-131:
+      S-K6-CHAPTER-STEEL-131: &id026
         tier: 1
         introduction_order: 25
         reasons:
         - coverage_representative
-      S-K6-BRACE-HORIZONTAL-LOAD-AXIAL-FORCE:
+      S-K6-BRACE-HORIZONTAL-LOAD-AXIAL-FORCE: &id027
         tier: 1
         introduction_order: 26
         reasons:
         - coverage_representative
-      S-K6-BRACE-SEQUENCE:
+      S-K6-BRACE-SEQUENCE: &id028
         tier: 1
         introduction_order: 27
         reasons:
         - coverage_representative
-      S-K6-RADIUS-COMPRESSION:
+      S-K6-RADIUS-COMPRESSION: &id029
         tier: 1
         introduction_order: 28
         reasons:
         - coverage_representative
-      S-K6-BEAM-FLANGE-WEB-FORCE-SHARING:
+      S-K6-BEAM-FLANGE-WEB-FORCE-SHARING: &id030
         tier: 1
         introduction_order: 29
         reasons:
         - coverage_representative
-      S-K6-SLIP-PLANES:
+      S-K6-SLIP-PLANES: &id031
         tier: 1
         introduction_order: 30
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING:
+      S-K6-CHAPTER-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING: &id032
         tier: 1
         introduction_order: 31
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-270:
+      S-K6-CHAPTER-STEEL-270: &id033
         tier: 1
         introduction_order: 32
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-073:
+      S-K6-CHAPTER-STEEL-073: &id034
         tier: 1
         introduction_order: 33
         reasons:
         - coverage_representative
-      S-K6-BOX-COLUMN-H-BEAM-WELD-TYPES:
+      S-K6-BOX-COLUMN-H-BEAM-WELD-TYPES: &id035
         tier: 1
         introduction_order: 34
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-232:
+      S-K6-CHAPTER-STEEL-232: &id036
         tier: 1
         introduction_order: 35
         reasons:
         - coverage_representative
-      S-K6-BUCKLING-RESTRAINED-BRACE-FORCE-ROLES:
+      S-K6-BUCKLING-RESTRAINED-BRACE-FORCE-ROLES: &id037
         tier: 1
         introduction_order: 36
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM:
+      S-K6-CHAPTER-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM: &id038
         tier: 1
         introduction_order: 37
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-224:
+      S-K6-CHAPTER-STEEL-224: &id039
         tier: 1
         introduction_order: 38
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER:
+      S-K6-CHAPTER-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER: &id040
         tier: 1
         introduction_order: 39
         reasons:
         - coverage_representative
-      S-K6-X-BRACE-TENSION-COMPRESSION-CAPACITY:
+      S-K6-X-BRACE-TENSION-COMPRESSION-CAPACITY: &id041
         tier: 1
         introduction_order: 40
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-230:
+      S-K6-CHAPTER-STEEL-230: &id042
         tier: 1
         introduction_order: 41
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-242:
+      S-K6-CHAPTER-STEEL-242: &id043
         tier: 1
         introduction_order: 42
         reasons:
         - coverage_representative
-      S-K6-WRAPPED-BASE-MOMENT-DISTRIBUTION:
+      S-K6-WRAPPED-BASE-MOMENT-DISTRIBUTION: &id044
         tier: 1
         introduction_order: 43
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE:
+      S-K6-CHAPTER-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE: &id045
         tier: 1
         introduction_order: 44
         reasons:
         - coverage_representative
-      S-K6-COLUMN-BASE-TYPES-FIXITY-ORDER:
+      S-K6-COLUMN-BASE-TYPES-FIXITY-ORDER: &id046
         tier: 1
         introduction_order: 45
         reasons:
         - coverage_representative
-      S-K6-COMPARE-BASE-AREA:
+      S-K6-COMPARE-BASE-AREA: &id047
         tier: 1
         introduction_order: 46
         reasons:
         - coverage_representative
-      S-K6-EMBEDDED-BASE-FORCE-TRANSFER:
+      S-K6-EMBEDDED-BASE-FORCE-TRANSFER: &id048
         tier: 1
         introduction_order: 47
         reasons:
         - coverage_representative
-      S-K6-CHAPTER-STEEL-132:
+      S-K6-CHAPTER-STEEL-132: &id049
         tier: 2
         introduction_order: 48
         reasons:
         - standard_application
-      S-K6-H-SECTION-STRONG-AXIS-LATERAL-RESTRAINT:
+      S-K6-H-SECTION-STRONG-AXIS-LATERAL-RESTRAINT: &id050
         tier: 2
         introduction_order: 49
         reasons:
         - standard_application
-      S-K6-HIGHER-STRENGTH-STEEL-REDUCES-DEPTH-ONLY-STRENGTH-GOVERNS:
+      S-K6-HIGHER-STRENGTH-STEEL-REDUCES-DEPTH-ONLY-STRENGTH-GOVERNS: &id051
         tier: 2
         introduction_order: 50
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-141:
+      S-K6-CHAPTER-STEEL-141: &id052
         tier: 2
         introduction_order: 51
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-021:
+      S-K6-CHAPTER-STEEL-021: &id053
         tier: 2
         introduction_order: 52
         reasons:
         - standard_application
-      S-K6-LATERAL-LOCAL-BUCKLING-INTERACTION:
+      S-K6-LATERAL-LOCAL-BUCKLING-INTERACTION: &id054
         tier: 2
         introduction_order: 53
         reasons:
         - standard_application
-      S-K6-LIMIT-SLENDERNESS-STRENGTH-RELATION:
+      S-K6-LIMIT-SLENDERNESS-STRENGTH-RELATION: &id055
         tier: 2
         introduction_order: 54
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-145:
+      S-K6-CHAPTER-STEEL-145: &id056
         tier: 2
         introduction_order: 55
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-147:
+      S-K6-CHAPTER-STEEL-147: &id057
         tier: 2
         introduction_order: 56
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-139:
+      S-K6-CHAPTER-STEEL-139: &id058
         tier: 2
         introduction_order: 57
         reasons:
         - standard_application
-      S-K6-DISSIMILAR-STEEL-WELD-WEAKER-BASE-GOVERNS:
+      S-K6-DISSIMILAR-STEEL-WELD-WEAKER-BASE-GOVERNS: &id059
         tier: 2
         introduction_order: 58
         reasons:
         - standard_application
-      S-K6-TRUSS-MEMBER-IN-OUT-PLANE-BUCKLING-LENGTH:
+      S-K6-TRUSS-MEMBER-IN-OUT-PLANE-BUCKLING-LENGTH: &id060
         tier: 2
         introduction_order: 59
         reasons:
         - standard_application
-      S-K6-WIDTH-THICKNESS-LIMIT-DECREASES-WITH-STRENGTH:
+      S-K6-WIDTH-THICKNESS-LIMIT-DECREASES-WITH-STRENGTH: &id061
         tier: 2
         introduction_order: 60
         reasons:
         - standard_application
-      S-K6-CHAPTER-COMPARE-HOLE-NORMAL:
+      S-K6-CHAPTER-COMPARE-HOLE-NORMAL: &id062
         tier: 2
         introduction_order: 61
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-144:
+      S-K6-CHAPTER-STEEL-144: &id063
         tier: 2
         introduction_order: 62
         reasons:
         - standard_application
-      S-K6-LATERAL-BRACE-STRENGTH-AND-STIFFNESS:
+      S-K6-LATERAL-BRACE-STRENGTH-AND-STIFFNESS: &id064
         tier: 2
         introduction_order: 63
         reasons:
         - standard_application
-      S-K6-18-ELASTIC-STRENGTH:
+      S-K6-18-ELASTIC-STRENGTH: &id065
         tier: 2
         introduction_order: 64
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-157:
+      S-K6-CHAPTER-STEEL-157: &id066
         tier: 2
         introduction_order: 65
         reasons:
         - standard_application
-      S-K6-FRAME-COLUMN-BUCKLING-LENGTH-RESTRAINT:
+      S-K6-FRAME-COLUMN-BUCKLING-LENGTH-RESTRAINT: &id067
         tier: 2
         introduction_order: 66
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-153:
+      S-K6-CHAPTER-STEEL-153: &id068
         tier: 2
         introduction_order: 67
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-159:
+      S-K6-CHAPTER-STEEL-159: &id069
         tier: 2
         introduction_order: 68
         reasons:
         - standard_application
-      S-K6-FULL-PLASTIC-LATERAL-BRACING-PLACEMENT-METHODS:
+      S-K6-FULL-PLASTIC-LATERAL-BRACING-PLACEMENT-METHODS: &id070
         tier: 2
         introduction_order: 69
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-058:
+      S-K6-CHAPTER-STEEL-058: &id071
         tier: 2
         introduction_order: 70
         reasons:
         - standard_application
-      S-K6-BEAM-SECTION-SHAPE-LATERAL-BUCKLING:
+      S-K6-BEAM-SECTION-SHAPE-LATERAL-BUCKLING: &id072
         tier: 2
         introduction_order: 71
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-071:
+      S-K6-CHAPTER-STEEL-071: &id073
         tier: 2
         introduction_order: 72
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-055:
+      S-K6-CHAPTER-STEEL-055: &id074
         tier: 2
         introduction_order: 73
         reasons:
         - standard_application
-      S-K6-CHAPTER-COMPARE-TENSILE-GRADE:
+      S-K6-CHAPTER-COMPARE-TENSILE-GRADE: &id075
         tier: 2
         introduction_order: 74
         reasons:
         - standard_application
-      S-K6-ORDINARY-BOLT-SHEAR-TRANSFER:
+      S-K6-ORDINARY-BOLT-SHEAR-TRANSFER: &id076
         tier: 2
         introduction_order: 75
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-015:
+      S-K6-CHAPTER-STEEL-015: &id077
         tier: 2
         introduction_order: 76
         reasons:
         - standard_application
-      S-K6-FRICTION-JOINT-REPEATED-LOAD-BELOW-SLIP:
+      S-K6-FRICTION-JOINT-REPEATED-LOAD-BELOW-SLIP: &id078
         tier: 2
         introduction_order: 77
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-192:
+      S-K6-CHAPTER-STEEL-192: &id079
         tier: 2
         introduction_order: 78
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-121:
+      S-K6-CHAPTER-STEEL-121: &id080
         tier: 2
         introduction_order: 79
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-045:
+      S-K6-CHAPTER-STEEL-045: &id081
         tier: 2
         introduction_order: 80
         reasons:
         - standard_application
-      S-K6-PARTIAL-PENETRATION-WELD-APPLICABILITY:
+      S-K6-PARTIAL-PENETRATION-WELD-APPLICABILITY: &id082
         tier: 2
         introduction_order: 81
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-082:
+      S-K6-CHAPTER-STEEL-082: &id083
         tier: 2
         introduction_order: 82
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-107:
+      S-K6-CHAPTER-STEEL-107: &id084
         tier: 2
         introduction_order: 83
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-092:
+      S-K6-CHAPTER-STEEL-092: &id085
         tier: 2
         introduction_order: 84
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-100:
+      S-K6-CHAPTER-STEEL-100: &id086
         tier: 2
         introduction_order: 85
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-078:
+      S-K6-CHAPTER-STEEL-078: &id087
         tier: 2
         introduction_order: 86
         reasons:
         - standard_application
-      S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT:
+      S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT: &id088
         tier: 2
         introduction_order: 87
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-083:
+      S-K6-CHAPTER-STEEL-083: &id089
         tier: 2
         introduction_order: 88
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-108:
+      S-K6-CHAPTER-STEEL-108: &id090
         tier: 2
         introduction_order: 89
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-162:
+      S-K6-CHAPTER-STEEL-162: &id091
         tier: 2
         introduction_order: 90
         reasons:
         - standard_application
-      S-K6-MULTIPASS-HEAT-INPUT-INTERPASS-UPPER-CONTROL:
+      S-K6-MULTIPASS-HEAT-INPUT-INTERPASS-UPPER-CONTROL: &id092
         tier: 2
         introduction_order: 91
         reasons:
         - standard_application
-      S-K6-SHORT-BEAD:
+      S-K6-SHORT-BEAD: &id093
         tier: 2
         introduction_order: 92
         reasons:
         - standard_application
-      S-K6-SQUARE-TUBE-COLUMN-DIAPHRAGM-TYPES:
+      S-K6-SQUARE-TUBE-COLUMN-DIAPHRAGM-TYPES: &id094
         tier: 2
         introduction_order: 93
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-186:
+      S-K6-CHAPTER-STEEL-186: &id095
         tier: 2
         introduction_order: 94
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-026:
+      S-K6-CHAPTER-STEEL-026: &id096
         tier: 2
         introduction_order: 95
         reasons:
         - standard_application
-      S-K6-FRICTION-JOINT-SHEAR-TENSION-INTERACTION:
+      S-K6-FRICTION-JOINT-SHEAR-TENSION-INTERACTION: &id097
         tier: 2
         introduction_order: 96
         reasons:
         - standard_application
-      S-K6-NO-SCALLOP-IMPROVES-BEAM-END-DUCTILITY:
+      S-K6-NO-SCALLOP-IMPROVES-BEAM-END-DUCTILITY: &id098
         tier: 2
         introduction_order: 97
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-177:
+      S-K6-CHAPTER-STEEL-177: &id099
         tier: 2
         introduction_order: 98
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-211:
+      S-K6-CHAPTER-STEEL-211: &id100
         tier: 2
         introduction_order: 99
         reasons:
         - standard_application
-      S-K6-BRACE-TO-HOLLOW-COLUMN-DIAPHRAGM-REINFORCEMENT:
+      S-K6-BRACE-TO-HOLLOW-COLUMN-DIAPHRAGM-REINFORCEMENT: &id101
         tier: 2
         introduction_order: 100
         reasons:
         - standard_application
-      S-K6-PREHEAT-LOWER-BOUND-VS-INTERPASS-UPPER-BOUND:
+      S-K6-PREHEAT-LOWER-BOUND-VS-INTERPASS-UPPER-BOUND: &id102
         tier: 2
         introduction_order: 101
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-087:
+      S-K6-CHAPTER-STEEL-087: &id103
         tier: 2
         introduction_order: 102
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-284:
+      S-K6-CHAPTER-STEEL-284: &id104
         tier: 2
         introduction_order: 103
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-208:
+      S-K6-CHAPTER-STEEL-208: &id105
         tier: 2
         introduction_order: 104
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-212:
+      S-K6-CHAPTER-STEEL-212: &id106
         tier: 2
         introduction_order: 105
         reasons:
         - standard_application
-      S-K6-BRACE-DUCTILITY:
+      S-K6-BRACE-DUCTILITY: &id107
         tier: 2
         introduction_order: 106
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-231:
+      S-K6-CHAPTER-STEEL-231: &id108
         tier: 2
         introduction_order: 107
         reasons:
         - standard_application
-      S-K6-EXPOSED-BASE-ANCHOR-EMBEDMENT-LENGTH:
+      S-K6-EXPOSED-BASE-ANCHOR-EMBEDMENT-LENGTH: &id109
         tier: 2
         introduction_order: 108
         reasons:
         - standard_application
-      S-K6-COMPARE-HOLE-BASE:
+      S-K6-COMPARE-HOLE-BASE: &id110
         tier: 2
         introduction_order: 109
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-250:
+      S-K6-CHAPTER-STEEL-250: &id111
         tier: 2
         introduction_order: 110
         reasons:
         - standard_application
-      S-K6-THROUGH-DIAPHRAGM-THICKNESS-MISMATCH-PREVENTION:
+      S-K6-THROUGH-DIAPHRAGM-THICKNESS-MISMATCH-PREVENTION: &id112
         tier: 2
         introduction_order: 111
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-240:
+      S-K6-CHAPTER-STEEL-240: &id113
         tier: 2
         introduction_order: 112
         reasons:
         - standard_application
-      S-K6-FLOOR-HORIZONTAL-TRUSS-SECONDARY-BEAM-AXIAL-FORCE:
+      S-K6-FLOOR-HORIZONTAL-TRUSS-SECONDARY-BEAM-AXIAL-FORCE: &id114
         tier: 2
         introduction_order: 113
         reasons:
         - standard_application
-      S-K6-COMPARE-EMBED-DEPTH:
+      S-K6-COMPARE-EMBED-DEPTH: &id115
         tier: 2
         introduction_order: 114
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-241:
+      S-K6-CHAPTER-STEEL-241: &id116
         tier: 2
         introduction_order: 115
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-176:
+      S-K6-CHAPTER-STEEL-176: &id117
         tier: 2
         introduction_order: 116
         reasons:
         - standard_application
-      S-K6-HYSTERESIS-LOOP-AREA-ENERGY-ABSORPTION:
+      S-K6-HYSTERESIS-LOOP-AREA-ENERGY-ABSORPTION: &id118
         tier: 2
         introduction_order: 117
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-227:
+      S-K6-CHAPTER-STEEL-227: &id119
         tier: 2
         introduction_order: 118
         reasons:
         - standard_application
-      S-K6-WRAPPED-BASE-HEIGHT-AND-TOP-CONFINEMENT:
+      S-K6-WRAPPED-BASE-HEIGHT-AND-TOP-CONFINEMENT: &id120
         tier: 2
         introduction_order: 119
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-262:
+      S-K6-CHAPTER-STEEL-262: &id121
         tier: 2
         introduction_order: 120
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-254:
+      S-K6-CHAPTER-STEEL-254: &id122
         tier: 2
         introduction_order: 121
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-214:
+      S-K6-CHAPTER-STEEL-214: &id123
         tier: 2
         introduction_order: 122
         reasons:
         - standard_application
-      S-K6-DUCTILE-ANCHOR-BOLT-TYPES-AND-YIELD-SEQUENCE:
+      S-K6-DUCTILE-ANCHOR-BOLT-TYPES-AND-YIELD-SEQUENCE: &id124
         tier: 2
         introduction_order: 123
         reasons:
         - standard_application
-      S-K6-DOUBLE-ANGLE-BRACE-REDUCES-ECCENTRICITY:
+      S-K6-DOUBLE-ANGLE-BRACE-REDUCES-ECCENTRICITY: &id125
         tier: 2
         introduction_order: 124
         reasons:
         - standard_application
-      S-K6-EXAM-SN-C-THICKNESS:
+      S-K6-EXAM-SN-C-THICKNESS: &id126
         tier: 2
         introduction_order: 125
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-215:
+      S-K6-CHAPTER-STEEL-215: &id127
         tier: 2
         introduction_order: 126
         reasons:
         - standard_application
-      S-K6-CHAPTER-BRACE-BOLT-COUNT-INCREASES-EFFECTIVE-AREA:
+      S-K6-CHAPTER-BRACE-BOLT-COUNT-INCREASES-EFFECTIVE-AREA: &id128
         tier: 2
         introduction_order: 127
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-218:
+      S-K6-CHAPTER-STEEL-218: &id129
         tier: 2
         introduction_order: 128
         reasons:
         - standard_application
-      S-K6-CHAPTER-STEEL-253:
+      S-K6-CHAPTER-STEEL-253: &id130
         tier: 2
         introduction_order: 129
         reasons:
         - standard_application
-      S-K6-H-SECTION-COLUMN-WEAK-AXIS-GOVERNS-BUCKLING:
+      S-K6-H-SECTION-COLUMN-WEAK-AXIS-GOVERNS-BUCKLING: &id131
         tier: 3
         introduction_order: 130
         reasons:
         - exception_detail
-      S-K6-BUTT-ALLOWABLE:
+      S-K6-BUTT-ALLOWABLE: &id132
         tier: 3
         introduction_order: 131
         reasons:
         - exception_detail
-      S-K6-H-BEAM-ALLOWABLE-BENDING-INPUTS:
+      S-K6-H-BEAM-ALLOWABLE-BENDING-INPUTS: &id133
         tier: 3
         introduction_order: 132
         reasons:
         - exception_detail
-      S-K6-CHAPTER-STEEL-064:
+      S-K6-CHAPTER-STEEL-064: &id134
         tier: 3
         introduction_order: 133
         reasons:
         - exception_detail
-      S-K6-CHAPTER-STEEL-017:
+      S-K6-CHAPTER-STEEL-017: &id135
         tier: 3
         introduction_order: 134
         reasons:
         - exception_detail
-      S-K6-FRICTION-JOINT-POST-SLIP-RUPTURE-MODEL:
+      S-K6-FRICTION-JOINT-POST-SLIP-RUPTURE-MODEL: &id136
         tier: 3
         introduction_order: 135
         reasons:
         - exception_detail
-      S-K6-GAP-FILLER:
+      S-K6-GAP-FILLER: &id137
         tier: 3
         introduction_order: 136
         reasons:
         - exception_detail
-      S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS:
+      S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS: &id138
         tier: 3
         introduction_order: 137
         reasons:
         - exception_detail
-      S-K6-WIDER-FLANGE-REDUCES-BRACING-DEMAND:
+      S-K6-WIDER-FLANGE-REDUCES-BRACING-DEMAND: &id139
         tier: 3
         introduction_order: 138
         reasons:
         - exception_detail
-      S-K6-FRICTION-JOINT-SLIP-COEFFICIENT:
+      S-K6-FRICTION-JOINT-SLIP-COEFFICIENT: &id140
         tier: 3
         introduction_order: 139
         reasons:
         - exception_detail
-      S-K6-STEEL-THIN-SECTION-BUCKLING:
+      S-K6-STEEL-THIN-SECTION-BUCKLING: &id141
         tier: 3
         introduction_order: 140
         reasons:
         - exception_detail
-      S-K6-PLATE-SUPPORT:
+      S-K6-PLATE-SUPPORT: &id142
         tier: 3
         introduction_order: 141
         reasons:
         - exception_detail
-      S-K6-M22-HOLE:
+      S-K6-M22-HOLE: &id143
         tier: 3
         introduction_order: 142
         reasons:
         - exception_detail
-      S-K6-FULL-PENETRATION-WELD-EFFECTIVE-THROAT:
+      S-K6-FULL-PENETRATION-WELD-EFFECTIVE-THROAT: &id144
         tier: 3
         introduction_order: 143
         reasons:
         - exception_detail
-      S-K6-COLUMN-WEB-WIDTH-THICKNESS-STRICTER-THAN-BEAM:
+      S-K6-COLUMN-WEB-WIDTH-THICKNESS-STRICTER-THAN-BEAM: &id145
         tier: 3
         introduction_order: 144
         reasons:
         - exception_detail
-      S-K6-FIRST-STAGE-BENDING-CHECK-NOT-PLASTIC-BRACING-CHECK:
+      S-K6-FIRST-STAGE-BENDING-CHECK-NOT-PLASTIC-BRACING-CHECK: &id146
         tier: 3
         introduction_order: 145
         reasons:
         - exception_detail
-      S-K6-CHAPTER-STEEL-047:
+      S-K6-CHAPTER-STEEL-047: &id147
         tier: 3
         introduction_order: 146
         reasons:
         - exception_detail
-      S-K6-COLUMN-SPLICE-MINIMUM-DESIGN-STRENGTH:
+      S-K6-COLUMN-SPLICE-MINIMUM-DESIGN-STRENGTH: &id148
         tier: 3
         introduction_order: 147
         reasons:
         - exception_detail
-      S-K6-CHAPTER-STEEL-150:
+      S-K6-CHAPTER-STEEL-150: &id149
         tier: 3
         introduction_order: 148
         reasons:
         - exception_detail
-      S-K6-CHAPTER-STEEL-040:
+      S-K6-CHAPTER-STEEL-040: &id150
         tier: 3
         introduction_order: 149
         reasons:
         - exception_detail
-      S-K6-CHAPTER-STEEL-079:
+      S-K6-CHAPTER-STEEL-079: &id151
         tier: 3
         introduction_order: 150
         reasons:
         - exception_detail
-      S-K6-CHAPTER-STEEL-054:
+      S-K6-CHAPTER-STEEL-054: &id152
         tier: 3
         introduction_order: 151
         reasons:
         - exception_detail
-      S-K6-CHAPTER-EMBEDDED-MODEL:
+      S-K6-CHAPTER-EMBEDDED-MODEL: &id153
         tier: 3
         introduction_order: 152
         reasons:
         - exception_detail
-      S-K6-FILLET-WELD-EFFECTIVE-AREA:
+      S-K6-FILLET-WELD-EFFECTIVE-AREA: &id154
         tier: 3
         introduction_order: 153
         reasons:
         - exception_detail
-      S-K6-CHAPTER-STEEL-094:
+      S-K6-CHAPTER-STEEL-094: &id155
         tier: 3
         introduction_order: 154
         reasons:
         - exception_detail
-      S-K6-CHAPTER-STEEL-046:
+      S-K6-CHAPTER-STEEL-046: &id156
         tier: 3
         introduction_order: 155
         reasons:
         - exception_detail
-      S-K6-WRAPPED-BASE-SHEAR-Q2-GREATER-THAN-Q1:
+      S-K6-WRAPPED-BASE-SHEAR-Q2-GREATER-THAN-Q1: &id157
         tier: 3
         introduction_order: 156
         reasons:
         - exception_detail
-      S-K6-CHAPTER-COMPARE-SLIP-TERM:
+      S-K6-CHAPTER-COMPARE-SLIP-TERM: &id158
         tier: 3
         introduction_order: 157
         reasons:
         - exception_detail
-      S-K6-EXPOSED-BASE-RC-ANALOGY-FOR-AXIAL-AND-BENDING:
+      S-K6-EXPOSED-BASE-RC-ANALOGY-FOR-AXIAL-AND-BENDING: &id159
         tier: 3
         introduction_order: 158
         reasons:
         - exception_detail
-      S-K6-EDGE-PROCESS:
+      S-K6-EDGE-PROCESS: &id160
         tier: 3
         introduction_order: 159
         reasons:
         - exception_detail
-      S-K6-BRACE-HYSTERESIS-BY-SLENDERNESS:
+      S-K6-BRACE-HYSTERESIS-BY-SLENDERNESS: &id161
         tier: 3
         introduction_order: 160
         reasons:
         - exception_detail
-      S-K6-BRACE-SIDE-FILLET-WELD-FORCE-TRANSFER:
+      S-K6-BRACE-SIDE-FILLET-WELD-FORCE-TRANSFER: &id162
         tier: 3
         introduction_order: 161
         reasons:
         - exception_detail
-      S-K6-DIAPHRAGM-FLANGE-MISALIGNMENT-LIMIT:
+      S-K6-DIAPHRAGM-FLANGE-MISALIGNMENT-LIMIT: &id163
         tier: 3
         introduction_order: 162
         reasons:
         - exception_detail
-      S-K6-CHAPTER-STEEL-095:
+      S-K6-CHAPTER-STEEL-095: &id164
         tier: 3
         introduction_order: 163
         reasons:
         - exception_detail
-      S-K6-CHAPTER-STEEL-258:
+      S-K6-CHAPTER-STEEL-258: &id165
         tier: 3
         introduction_order: 164
         reasons:
         - exception_detail
-      S-K6-CHAPTER-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS:
+      S-K6-CHAPTER-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS: &id166
         tier: 3
         introduction_order: 165
         reasons:
         - exception_detail
-      S-K6-CHAPTER-STEEL-118:
+      S-K6-CHAPTER-STEEL-118: &id167
         tier: 3
         introduction_order: 166
         reasons:
         - exception_detail
-      S-K6-EXPOSED-BASE-SHEAR-CAPACITY-NOT-ADDITIVE:
+      S-K6-EXPOSED-BASE-SHEAR-CAPACITY-NOT-ADDITIVE: &id168
         tier: 3
         introduction_order: 167
         reasons:
         - exception_detail
-      S-K6-CHAPTER-STEEL-201:
+      S-K6-CHAPTER-STEEL-201: &id169
         tier: 3
         introduction_order: 168
         reasons:
         - exception_detail
-      S-K6-BEAM-END-STRENGTH-SECTION-LOSS-AND-TUBE-DEFORMATION:
+      S-K6-BEAM-END-STRENGTH-SECTION-LOSS-AND-TUBE-DEFORMATION: &id170
         tier: 3
         introduction_order: 169
         reasons:
         - exception_detail
-      S-K6-WRAPPED-BASE-DUCTILE-FAILURE-MODE:
+      S-K6-WRAPPED-BASE-DUCTILE-FAILURE-MODE: &id171
         tier: 3
         introduction_order: 170
         reasons:
         - exception_detail
-      S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION:
+      S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION: &id172
         tier: 3
         introduction_order: 171
         reasons:
         - exception_detail
+  steel-coverage-v6:
+    status: current
+    content_sha256: bde6432efa8d0cc69ad81180a8652493233b6f04d13e0fdb639174234dbb36a2
+    constraints: *id001
+    assignments:
+      S-K6-H-SECTION-FLANGE-BENDING: *id002
+      S-K6-CHAPTER-STEEL-031: *id003
+      S-K6-19-LATERAL-BUCKLING: *id004
+      S-K6-CHAPTER-STEEL-155: *id005
+      S-K6-NO-LATERAL-BUCKLING-SECTION-ALLOWABLE-BENDING: *id006
+      S-K6-COMPARE-HOLE-HIGH: *id007
+      S-K6-CHAPTER-STEEL-013: *id008
+      S-K6-CHAPTER-STEEL-072: *id009
+      S-K6-ELASTIC-DEFLECTION-NOT-REDUCED-BY-HIGHER-STEEL-GRADE: *id010
+      S-K6-CHAPTER-STEEL-074: *id011
+      S-K6-CHAPTER-STEEL-014: *id012
+      S-K6-CHAPTER-STEEL-137: *id013
+      S-K6-CHAPTER-STEEL-010: *id014
+      S-K6-FRICTION-JOINT-PRE-SLIP-FORCE-TRANSFER: *id015
+      S-K6-CHAPTER-STEEL-190: *id016
+      S-K6-WELD-THROAT-ALLOWABLE-SHEAR-INDEPENDENT-OF-JOINT-FORM: *id017
+      S-K6-CHAPTER-STEEL-005: *id018
+      S-K6-CHAPTER-ALLOWABLE-STRESS-DURATION: *id019
+      S-K6-CHAPTER-STEEL-290: *id020
+      S-K6-CHAPTER-STEEL-019: *id021
+      S-K6-H-SECTION-STRONG-WEAK-AXIS-RIGIDITY: *id022
+      S-K6-CHAPTER-STEEL-169: *id023
+      S-K6-CHAPTER-STEEL-049: *id024
+      S-K6-FRAME-H-SECTION-AXIS-ROLE: *id025
+      S-K6-CHAPTER-STEEL-131: *id026
+      S-K6-BRACE-HORIZONTAL-LOAD-AXIAL-FORCE: *id027
+      S-K6-BRACE-SEQUENCE: *id028
+      S-K6-RADIUS-COMPRESSION: *id029
+      S-K6-BEAM-FLANGE-WEB-FORCE-SHARING: *id030
+      S-K6-SLIP-PLANES: *id031
+      S-K6-CHAPTER-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING: *id032
+      S-K6-CHAPTER-STEEL-270: *id033
+      S-K6-CHAPTER-STEEL-073: *id034
+      S-K6-BOX-COLUMN-H-BEAM-WELD-TYPES: *id035
+      S-K6-CHAPTER-STEEL-232: *id036
+      S-K6-BUCKLING-RESTRAINED-BRACE-FORCE-ROLES: *id037
+      S-K6-CHAPTER-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM: *id038
+      S-K6-CHAPTER-STEEL-224: *id039
+      S-K6-CHAPTER-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER: *id040
+      S-K6-X-BRACE-TENSION-COMPRESSION-CAPACITY: *id041
+      S-K6-CHAPTER-STEEL-230: *id042
+      S-K6-CHAPTER-STEEL-242: *id043
+      S-K6-WRAPPED-BASE-MOMENT-DISTRIBUTION: *id044
+      S-K6-CHAPTER-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE: *id045
+      S-K6-COLUMN-BASE-TYPES-FIXITY-ORDER: *id046
+      S-K6-COMPARE-BASE-AREA: *id047
+      S-K6-EMBEDDED-BASE-FORCE-TRANSFER: *id048
+      S-K6-DEFLECTION-INERTIA-RATIO: *id049
+      S-K6-H-SECTION-STRONG-AXIS-LATERAL-RESTRAINT: *id050
+      S-K6-HIGHER-STRENGTH-STEEL-REDUCES-DEPTH-ONLY-STRENGTH-GOVERNS: *id051
+      S-K6-CHAPTER-STEEL-141: *id052
+      S-K6-CHAPTER-STEEL-021: *id053
+      S-K6-LATERAL-LOCAL-BUCKLING-INTERACTION: *id054
+      S-K6-LIMIT-SLENDERNESS-STRENGTH-RELATION: *id055
+      S-K6-CHAPTER-STEEL-145: *id056
+      S-K6-CHAPTER-STEEL-147: *id057
+      S-K6-CHAPTER-STEEL-139: *id058
+      S-K6-DISSIMILAR-STEEL-WELD-WEAKER-BASE-GOVERNS: *id059
+      S-K6-TRUSS-MEMBER-IN-OUT-PLANE-BUCKLING-LENGTH: *id060
+      S-K6-WIDTH-THICKNESS-LIMIT-DECREASES-WITH-STRENGTH: *id061
+      S-K6-CHAPTER-COMPARE-HOLE-NORMAL: *id062
+      S-K6-CHAPTER-STEEL-144: *id063
+      S-K6-LATERAL-BRACE-STRENGTH-AND-STIFFNESS: *id064
+      S-K6-18-ELASTIC-STRENGTH: *id065
+      S-K6-CHAPTER-STEEL-157: *id066
+      S-K6-FRAME-COLUMN-BUCKLING-LENGTH-RESTRAINT: *id067
+      S-K6-CHAPTER-STEEL-153: *id068
+      S-K6-CHAPTER-STEEL-159: *id069
+      S-K6-FULL-PLASTIC-LATERAL-BRACING-PLACEMENT-METHODS: *id070
+      S-K6-CHAPTER-STEEL-058: *id071
+      S-K6-BEAM-SECTION-SHAPE-LATERAL-BUCKLING: *id072
+      S-K6-CHAPTER-STEEL-071: *id073
+      S-K6-CHAPTER-STEEL-055: *id074
+      S-K6-CHAPTER-COMPARE-TENSILE-GRADE: *id075
+      S-K6-ORDINARY-BOLT-SHEAR-TRANSFER: *id076
+      S-K6-CHAPTER-STEEL-015: *id077
+      S-K6-FRICTION-JOINT-REPEATED-LOAD-BELOW-SLIP: *id078
+      S-K6-CHAPTER-STEEL-192: *id079
+      S-K6-CHAPTER-STEEL-121: *id080
+      S-K6-CHAPTER-STEEL-045: *id081
+      S-K6-PARTIAL-PENETRATION-WELD-APPLICABILITY: *id082
+      S-K6-CHAPTER-STEEL-082: *id083
+      S-K6-CHAPTER-STEEL-107: *id084
+      S-K6-CHAPTER-STEEL-092: *id085
+      S-K6-CHAPTER-STEEL-100: *id086
+      S-K6-CHAPTER-STEEL-078: *id087
+      S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT: *id088
+      S-K6-CHAPTER-STEEL-083: *id089
+      S-K6-CHAPTER-STEEL-108: *id090
+      S-K6-CHAPTER-STEEL-162: *id091
+      S-K6-MULTIPASS-HEAT-INPUT-INTERPASS-UPPER-CONTROL: *id092
+      S-K6-SHORT-BEAD: *id093
+      S-K6-SQUARE-TUBE-COLUMN-DIAPHRAGM-TYPES: *id094
+      S-K6-CHAPTER-STEEL-186: *id095
+      S-K6-CHAPTER-STEEL-026: *id096
+      S-K6-FRICTION-JOINT-SHEAR-TENSION-INTERACTION: *id097
+      S-K6-NO-SCALLOP-IMPROVES-BEAM-END-DUCTILITY: *id098
+      S-K6-CHAPTER-STEEL-177: *id099
+      S-K6-CHAPTER-STEEL-211: *id100
+      S-K6-BRACE-TO-HOLLOW-COLUMN-DIAPHRAGM-REINFORCEMENT: *id101
+      S-K6-PREHEAT-LOWER-BOUND-VS-INTERPASS-UPPER-BOUND: *id102
+      S-K6-CHAPTER-STEEL-087: *id103
+      S-K6-CHAPTER-STEEL-284: *id104
+      S-K6-CHAPTER-STEEL-208: *id105
+      S-K6-CHAPTER-STEEL-212: *id106
+      S-K6-BRACE-DUCTILITY: *id107
+      S-K6-CHAPTER-STEEL-231: *id108
+      S-K6-EXPOSED-BASE-ANCHOR-EMBEDMENT-LENGTH: *id109
+      S-K6-COMPARE-HOLE-BASE: *id110
+      S-K6-CHAPTER-STEEL-250: *id111
+      S-K6-THROUGH-DIAPHRAGM-THICKNESS-MISMATCH-PREVENTION: *id112
+      S-K6-CHAPTER-STEEL-240: *id113
+      S-K6-FLOOR-HORIZONTAL-TRUSS-SECONDARY-BEAM-AXIAL-FORCE: *id114
+      S-K6-COMPARE-EMBED-DEPTH: *id115
+      S-K6-CHAPTER-STEEL-241: *id116
+      S-K6-CHAPTER-STEEL-176: *id117
+      S-K6-HYSTERESIS-LOOP-AREA-ENERGY-ABSORPTION: *id118
+      S-K6-CHAPTER-STEEL-227: *id119
+      S-K6-WRAPPED-BASE-HEIGHT-AND-TOP-CONFINEMENT: *id120
+      S-K6-CHAPTER-STEEL-262: *id121
+      S-K6-CHAPTER-STEEL-254: *id122
+      S-K6-CHAPTER-STEEL-214: *id123
+      S-K6-DUCTILE-ANCHOR-BOLT-TYPES-AND-YIELD-SEQUENCE: *id124
+      S-K6-DOUBLE-ANGLE-BRACE-REDUCES-ECCENTRICITY: *id125
+      S-K6-EXAM-SN-C-THICKNESS: *id126
+      S-K6-CHAPTER-STEEL-215: *id127
+      S-K6-CHAPTER-BRACE-BOLT-COUNT-INCREASES-EFFECTIVE-AREA: *id128
+      S-K6-CHAPTER-STEEL-218: *id129
+      S-K6-CHAPTER-STEEL-253: *id130
+      S-K6-H-SECTION-COLUMN-WEAK-AXIS-GOVERNS-BUCKLING: *id131
+      S-K6-BUTT-ALLOWABLE: *id132
+      S-K6-H-BEAM-ALLOWABLE-BENDING-INPUTS: *id133
+      S-K6-CHAPTER-STEEL-064: *id134
+      S-K6-CHAPTER-STEEL-017: *id135
+      S-K6-FRICTION-JOINT-POST-SLIP-RUPTURE-MODEL: *id136
+      S-K6-GAP-FILLER: *id137
+      S-K6-MINIMUM-BRACE-COUNT: *id138
+      S-K6-WIDER-FLANGE-REDUCES-BRACING-DEMAND: *id139
+      S-K6-FRICTION-JOINT-SLIP-COEFFICIENT: *id140
+      S-K6-STEEL-THIN-SECTION-BUCKLING: *id141
+      S-K6-PLATE-SUPPORT: *id142
+      S-K6-M22-HOLE: *id143
+      S-K6-FULL-PENETRATION-WELD-EFFECTIVE-THROAT: *id144
+      S-K6-COLUMN-WEB-WIDTH-THICKNESS-STRICTER-THAN-BEAM: *id145
+      S-K6-FIRST-STAGE-BENDING-CHECK-NOT-PLASTIC-BRACING-CHECK: *id146
+      S-K6-CHAPTER-STEEL-047: *id147
+      S-K6-COLUMN-SPLICE-MINIMUM-DESIGN-STRENGTH: *id148
+      S-K6-CHAPTER-STEEL-150: *id149
+      S-K6-CHAPTER-STEEL-040: *id150
+      S-K6-CHAPTER-STEEL-079: *id151
+      S-K6-CHAPTER-STEEL-054: *id152
+      S-K6-CHAPTER-EMBEDDED-MODEL: *id153
+      S-K6-FILLET-WELD-EFFECTIVE-AREA: *id154
+      S-K6-CHAPTER-STEEL-094: *id155
+      S-K6-CHAPTER-STEEL-046: *id156
+      S-K6-WRAPPED-BASE-SHEAR-Q2-GREATER-THAN-Q1: *id157
+      S-K6-CHAPTER-COMPARE-SLIP-TERM: *id158
+      S-K6-EXPOSED-BASE-RC-ANALOGY-FOR-AXIAL-AND-BENDING: *id159
+      S-K6-EDGE-PROCESS: *id160
+      S-K6-BRACE-HYSTERESIS-BY-SLENDERNESS: *id161
+      S-K6-BRACE-SIDE-FILLET-WELD-FORCE-TRANSFER: *id162
+      S-K6-DIAPHRAGM-FLANGE-MISALIGNMENT-LIMIT: *id163
+      S-K6-CHAPTER-STEEL-095: *id164
+      S-K6-CHAPTER-STEEL-258: *id165
+      S-K6-CHAPTER-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS: *id166
+      S-K6-CHAPTER-STEEL-118: *id167
+      S-K6-EXPOSED-BASE-SHEAR-CAPACITY-NOT-ADDITIVE: *id168
+      S-K6-CHAPTER-STEEL-201: *id169
+      S-K6-BEAM-END-STRENGTH-SECTION-LOSS-AND-TUBE-DEFORMATION: *id170
+      S-K6-WRAPPED-BASE-DUCTILE-FAILURE-MODE: *id171
+      S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION: *id172

@@ -1,7 +1,7 @@
-edition: K6-R6
+edition: K6-R7
 units:
 - course: 初回
-  title: H形鋼の向きと横座屈
+  title: H形鋼の向きと梁の変形
   items:
   - S-K6-H-SECTION-STRONG-WEAK-AXIS-RIGIDITY
   - S-K6-FRAME-H-SECTION-AXIS-ROLE
@@ -15,7 +15,7 @@ units:
   - S-K6-ELASTIC-DEFLECTION-NOT-REDUCED-BY-HIGHER-STEEL-GRADE
   - S-K6-HIGHER-STRENGTH-STEEL-REDUCES-DEPTH-ONLY-STRENGTH-GOVERNS
   - S-K6-CHAPTER-STEEL-131
-  - S-K6-CHAPTER-STEEL-132
+  - S-K6-DEFLECTION-INERTIA-RATIO
   - S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION
 - course: 初回
   title: 鋼材と溶接の許容値
@@ -62,7 +62,7 @@ units:
   - S-K6-LATERAL-BRACE-STRENGTH-AND-STIFFNESS
   - S-K6-CHAPTER-STEEL-162
   - S-K6-FULL-PLASTIC-LATERAL-BRACING-PLACEMENT-METHODS
-  - S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS
+  - S-K6-MINIMUM-BRACE-COUNT
   - S-K6-WIDER-FLANGE-REDUCES-BRACING-DEMAND
 - course: 初回
   title: 高力ボルトの力の流れ
@@ -288,7 +288,7 @@ glossary:
   S-K6-CHAPTER-STEEL-054: 異なる金属が接触すると、周囲の水分などの条件により腐食が進む場合があります。
   S-K6-CHAPTER-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE: ここでは問題文にある標準的な継手どうしを比較します。
   S-K6-CHAPTER-STEEL-242: 基礎と柱の下端をつなぐ部分が柱脚です。
-  S-K6-CHAPTER-STEEL-132: ①と②を別々に考え、どちらも元のたわみの何倍になるかを先に予想しましょう。
+  S-K6-DEFLECTION-INERTIA-RATIO: スパンは梁を支える二つの支点の間の距離です。
   S-K6-H-BEAM-ALLOWABLE-BENDING-INPUTS: モーメント分布だけが変わった場合と、横支点間の距離だけが変わった場合を分けて考えましょう。
 notes:
 - item: S-K6-FRAME-H-SECTION-AXIS-ROLE
@@ -900,3 +900,21 @@ recalls:
   B: 0.45を使う
   answer: A
   reason: 面を増やす場合と異なり、表面の処理条件が変わった。未処理の面には適用しない。
+- item: S-K6-MINIMUM-BRACE-COUNT
+  question: H形鋼梁の全長に保有耐力横補剛を均等に配置する。弱軸まわりの細長比を230に保ち、鋼種をSN490BからSN400Bに替えると、必要な最小箇所数はどうなるか。
+  A: 変更前より増える
+  B: 変更前より減る
+  answer: B
+  reason: 補剛箇所数をnとすると、変更前は230≦130＋20nで最小5箇所。変更後は230≦170＋20nで最小3箇所になる。同じ箇所数でもSN400Bの方が許される細長比の上限が大きい。
+- item: S-K6-H-SECTION-STRONG-AXIS-LATERAL-RESTRAINT
+  question: 強軸まわりに曲げを受けるH形鋼梁で、横座屈を抑えるために横補剛で重点的に横移動を止めるのはどちらか。
+  A: 引張側のフランジ
+  B: 圧縮側のフランジ
+  answer: B
+  reason: 圧縮側のフランジが横にはらむと、梁の断面全体もねじれやすい。曲げの向きによって圧縮側が上下どちらになるかを確かめ、そこを横から支える。
+- item: S-K6-EDGE-PROCESS
+  question: 軸径20mmの高力ボルトで鋼板を接合する。切断後に縁を機械仕上げしない場合、孔中心から鋼板の縁までの最小縁端距離を長く取るのはどちらか。
+  A: 手動ガス切断縁
+  B: 自動ガス切断縁
+  answer: A
+  reason: 手動ガス切断縁はせん断切断縁と同じ区分で34mm、自動ガス切断縁は圧延縁と同じ区分で26mm。ガス切断でも手動か自動かで参照する欄が変わる。

@@ -246,6 +246,9 @@ def main():
         check_priorities(args.trial, args.chapter, export)
         comparison = load(args.trial / "comparison.json")
         require(not comparison.get("local_revision"), "再編試作を正式な新章として登録できません")
+        if comparison.get("scope"):
+            from structure_study import check_course_order
+            check_course_order(comparison["scope"], export, items)
         check_peer_questions(comparison, catalog, args.reviews)
         cards = check_pages(args.reviews, args.chapter, export, rows, items)
         if args.sheet:

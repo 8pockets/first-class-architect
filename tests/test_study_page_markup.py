@@ -67,7 +67,7 @@ def test_entry_is_progressively_enhanced_and_keeps_existing_cards(page):
 def test_previous_edition_link_stays_inside_the_daily_card(page):
     _, _, markup = page
     link = markup.by_id("previous-edition")
-    assert link["attrs"]["href"] == "k6-r5/"
+    assert link["attrs"]["href"] == "k6-r6/"
     assert "daily-card" in link["parents"][-1]["attrs"]["class"].split()
 
 
@@ -210,7 +210,7 @@ def test_favorites_are_question_controls_separate_from_answers(page):
         assert button["attrs"]["type"] == "button"
         assert button["attrs"]["aria-pressed"] == "false"
         assert "hidden" in button["attrs"]
-        assert "お気に入り：K6-R6 Q" in button["attrs"]["aria-label"]
+        assert "お気に入り：K6-R7 Q" in button["attrs"]["aria-label"]
         assert any(parent["attrs"].get("class") == "card-header" for parent in button["parents"])
         assert not any("data-answer-disclosure" in parent["attrs"] for parent in button["parents"])
     assert not any(node["attrs"].get("id") == "favorite-filter" for node in markup.elements)

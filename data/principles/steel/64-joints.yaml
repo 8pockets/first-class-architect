@@ -915,7 +915,7 @@ principles:
     conditions_completeness: complete
 - id: S-K6-SHORT-BEAD
   order: 20
-  principle: 短いビードの急冷と割れ
+  principle: ビードの長さと冷却・低温割れ
   type: rule
   question:
     prompt: 同じ厚い鋼板を同じ方法で組立溶接する。短いビードを点々と置いたとき、十分な長さのビードに比べた冷却と低温割れの傾向について、正しい結論はどちらか。

@@ -1,0 +1,54 @@
+version: 1
+variants:
+- id: fillet-area-different-values
+  parent_id: S-K6-FILLET-WELD-EFFECTIVE-AREA
+  title: 数値を変えて有効面積を求める
+  prompt: すみ肉溶接1本の有効長さ120mm、有効のど厚5.6mmとする。有効面積はいくらか。
+  choices:
+    A: 960mm²
+    B: 672mm²
+  correct: B
+  explanation: 有効面積＝有効長さ×有効のど厚なので、120×5.6＝672mm²。ここでは有効のど厚が与えられているため、その値を直接用いる。960mm²は5.6mmの代わりに8mmを掛けた値である。
+  source_pages:
+  - 32
+  source_note: 教材の有効面積の式に、自作の数値を代入した確認問題。
+  figure: null
+- id: fillet-effective-length-calculation
+  parent_id: S-K6-FILLET-WELD-EFFECTIVE-AREA
+  title: 全長と有効長さを区別する
+  prompt: すみ肉サイズ6mm、まわし溶接を含む溶接全長132mmとする。有効長さはいくらか。
+  choices:
+    A: 120mm
+    B: 132mm
+  correct: A
+  explanation: 有効長さ＝溶接全長−2×サイズより、132−2×6＝120mm。全長をそのまま使うのではなく、サイズの2倍を差し引く。
+  source_pages:
+  - 32
+  source_note: 教材の有効長さの定め方を使った自作数値例。最小長さの条件も満たす例としている。
+  figure: null
+- id: fillet-throat-different-size
+  parent_id: S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT
+  title: サイズを変えてのど厚を求める
+  prompt: 薄い方の母材板厚が10mm、すみ肉サイズが8mmの等脚45度すみ肉溶接とする。余盛・深溶込みを追加算入しないとき、有効のど厚はいくらか。
+  choices:
+    A: 8.0mm
+    B: 5.6mm
+  correct: B
+  explanation: 有効のど厚＝0.7×サイズなので、0.7×8＝5.6mm。8mmはサイズであり、有効のど厚そのものではない。サイズ8mmは薄い方の母材板厚10mm以下である。
+  source_pages:
+  - 32
+  source_note: 教材のサイズ・有効のど厚の関係を使った自作数値例。
+  figure: null
+- id: h-section-axis-reading
+  parent_id: S-K6-H-SECTION-STRONG-WEAK-AXIS-RIGIDITY
+  title: 断面図から曲がりにくい軸を読む
+  prompt: 図の二軸対称H形断面について、曲がりにくい側の曲げ軸はどちらか。水平軸をx、鉛直軸をyとしている。
+  choices:
+    A: y軸まわり
+    B: x軸まわり
+  correct: B
+  explanation: 図の向きでは水平のx軸が強軸、鉛直のy軸が弱軸であり、x軸まわりの方が曲がりにくい。単に「縦・横」を暗記せず、断面の向きと軸を対応させる。
+  source_pages:
+  - 21
+  source_note: 教材のH形断面と強軸・弱軸の対応を、自作模式図で確認する問題。
+  figure: h-section-axes

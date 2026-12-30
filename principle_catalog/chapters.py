@@ -187,6 +187,7 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
 def archived_edition(chapter: ChapterCatalog) -> tuple[Path, ChapterCatalog] | None:
     """Load the previous exercise set separately from the active catalog."""
     previous_edition = {
+        ("rc", "K7-R4"): "K7-R3",
         ("rc", "K7-R3"): "K7-R2",
         ("rc", "K7-R2"): "K7-R1",
         ("loads", "K4-R2"): "K4-R1",

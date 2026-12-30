@@ -1608,3 +1608,13 @@ retired:
     legacy_section: K6-40
     targets: []
     progress_policy: archive_only
+  S-K6-CHAPTER-STEEL-132:
+    operation: archive
+    legacy_section: K6-61
+    targets: []
+    progress_policy: archive_only
+  S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS:
+    operation: archive
+    legacy_section: K6-62
+    targets: []
+    progress_policy: archive_only

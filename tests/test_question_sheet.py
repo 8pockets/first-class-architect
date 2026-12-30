@@ -81,13 +81,13 @@ def test_published_questions_stand_alone_and_keep_sources_and_embedded_figures(c
     assert all("教材" not in "".join(row[4:9]) for row in rows)
     assert any("教材" in row[9] for row in rows)
     assert any("図1" in row[5] and row[10] for row in rows)
-    assert all(row[0].startswith("K6-R6 ") and "06_鉄骨構造.pdf" in row[9] for row in rows)
+    assert all(row[0].startswith("K6-R7 ") and "06_鉄骨構造.pdf" in row[9] for row in rows)
     prior = catalog.question_editions.editions["K6-R5"]
     by_number = {prior.reference(row[12]): row for row in rows if row[12] in prior.assignments}
     assert "たわみ" in by_number["K6-R5 Q023"][4]
-    bracing = by_number["K6-R5 Q038"]
+    bracing = next(row for row in rows if row[0] == "K6-R7 Q039")
     assert all(value in bracing[4] for value in ("170＋20n", "130＋20n", "λ＝200"))
-    assert "2箇所から4箇所" in bracing[8]
+    assert "3箇所" in bracing[5] and "4箇所" in bracing[6] and "3.5" in bracing[8]
     assert "許容値を超え" in by_number["K6-R5 Q097"][4]
 
 
@@ -127,8 +127,8 @@ def test_rc_sheet_exports_typed_explanation_and_source(catalog):
 
     rows = question_sheet_rows(catalog, "rc", BASE_URL, (study_id, first))
     assert [row[12] for row in rows] == [first, rule]
-    assert rows[0][:4] == ("K7-R3 Q028", "鉄筋コンクリート構造（RC造）", "梁の壊れ方", "骨格")
-    assert rows[1][0] == "K7-R3 Q054"
+    assert rows[0][:4] == ("K7-R4 Q028", "鉄筋コンクリート構造（RC造）", "梁の壊れ方", "骨格")
+    assert rows[1][0] == "K7-R4 Q054"
     assert rows[0][8].startswith("答えの決め手：")
     assert rows[1][8].startswith("答えの決め手：")
     assert "\n鉄筋から柱へ渡す力を比べる：" in rows[1][8]
@@ -145,11 +145,11 @@ def test_rc_floor_slabs_keep_their_numbers_and_learning_links(catalog):
     rows = question_sheet_rows(catalog, "rc", BASE_URL)
     slabs = [row for row in rows if row[2] == "床の厚さと変形"]
     expected = [
-        ("K7-R3 Q067", "slab-thickness-short-span", "標準", "B"),
-        ("K7-R3 Q068", "cantilever-slab-support-thickness", "標準", "A"),
-        ("K7-R3 Q069", "slab-omission", "発展", "B"),
-        ("K7-R3 Q070", "slab-diaphragm-stiffness", "骨格", "A"),
-        ("K7-R3 Q071", "diaphragm-wall-force", "発展", "A"),
+        ("K7-R4 Q067", "slab-thickness-short-span", "標準", "B"),
+        ("K7-R4 Q068", "cantilever-slab-support-thickness", "標準", "A"),
+        ("K7-R4 Q069", "slab-omission", "発展", "B"),
+        ("K7-R4 Q070", "slab-diaphragm-stiffness", "骨格", "A"),
+        ("K7-R4 Q071", "diaphragm-wall-force", "発展", "A"),
     ]
     for row, (number, slug, tier, answer) in zip(slabs, expected, strict=True):
         assert (row[0], row[3], row[7]) == (number, tier, answer)
@@ -160,7 +160,7 @@ def test_rc_floor_slabs_keep_their_numbers_and_learning_links(catalog):
 @pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_rc_published_numbers_sources_and_learning_keys(catalog):
     rows = question_sheet_rows(catalog, "rc", BASE_URL)
-    assert sorted(row[0] for row in rows) == [f"K7-R3 Q{n:03d}" for n in range(1, 178)]
+    assert sorted(row[0] for row in rows) == [f"K7-R4 Q{n:03d}" for n in range(1, 178)]
     assert len({row[12] for row in rows}) == len(rows)
     assert len({row[4] for row in rows}) == len(rows)
     for row in rows:
@@ -204,8 +204,8 @@ def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, e
 
 
 @pytest.mark.parametrize("chapter,counts,provisional", [
-    ("steel", {"S": 44, "A": 50, "B": 67, "C": 10}, 0),
-    ("rc", {"S": 34, "A": 55, "B": 72, "C": 16}, 0),
+    ("steel", {"S": 41, "A": 49, "B": 71, "C": 10}, 0),
+    ("rc", {"S": 31, "A": 56, "B": 74, "C": 16}, 0),
     ("timber", {"S": 5, "A": 22, "B": 31, "C": 1}, 10),
     ("loads", {"S": 17, "A": 37, "B": 46}, 10),
     ("planning", {"S": 4, "A": 34, "B": 35}, 11),
@@ -224,7 +224,7 @@ def test_priorities_are_keyed_by_sheet_id(catalog, chapter, counts, provisional)
 
 
 @pytest.mark.parametrize("chapter,links", [
-    ("rc", 98), ("steel", 137), ("timber", 12), ("loads", 66), ("planning", 30),
+    ("rc", 97), ("steel", 137), ("timber", 12), ("loads", 66), ("planning", 30),
     ("foundation", 120),
     ("construction-planning", 23), ("construction-site", 23), ("construction-filings", 28),
 ])
@@ -256,10 +256,11 @@ def test_every_prerequisite_and_available_lower_layer_is_introduced_first(catalo
         from principle_catalog.learning_plan import load_plan
         assert order == {key: row["planOrder"] for key, row in load_plan(catalog)["order"].items()}
     if chapter == "rc":
-        assert [order[r[12]] for r in rows] == list(range(1, len(rows) + 1))
+        # Q144 now belongs to the optional set. Keep the printed numbers stable.
+        assert [order[r[12]] for r in rows] == [*range(1, 144), 177, *range(144, 177)]
         key = "RC-K7-BEAM-SHEAR-RESERVE"
         subset = export_question_sheet(catalog, chapter, BASE_URL, [key])
-        assert subset["prerequisites"] == {key: ["K7-R3 Q028", "K7-R3 Q029"]}
+        assert subset["prerequisites"] == {key: ["K7-R4 Q028", "K7-R4 Q029"]}
         assert subset["introduction_order"] == {key: order[key]}
         assert order[key] > 2
 

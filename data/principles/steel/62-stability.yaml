@@ -6,7 +6,7 @@ section:
 principles:
 - id: S-K6-19-LATERAL-BUCKLING
   order: 1
-  principle: 梁の横座屈
+  principle: 曲げを受けるH形鋼梁の変形
   type: principle
   question:
     prompt: 強軸曲げを受けるH形鋼梁で、圧縮フランジが梁の材軸に沿って横にたわみ、断面全体がねじれた。この不安定現象の名称について、正しい結論はどちらか。
@@ -170,15 +170,15 @@ principles:
   type: principle
   principle: 端部の拘束と許容圧縮応力度
   question:
-    prompt: 同じ鋼種と断面の圧縮材を比較する。端部の回転を拘束して座屈長さを短くした場合、全体座屈を考慮した許容圧縮応力度について、正しい結論はどちらか。
+    prompt: 同じ鋼種・断面の圧縮材について、同じ軸まわりの全体座屈を検討する。端部の回転を拘束してその軸まわりの座屈長さを短くしたとき、この検討での許容圧縮応力度について、正しい結論はどちらか。
     choices:
       A: 拘束を強くする前より大きくなる
       B: 拘束を強くする前より小さくなる
     correct: A
-  conclusion: 端部を回りにくくすると、材が横に逃げる形を作りにくくなります。
+  conclusion: 検討する軸まわりの座屈長さが短くなると、その軸での許容圧縮応力度は大きくなります。
   reason: 座屈長さが短くなれば、同じ断面でも細長比が下がります。
   conditions:
-  - 同じ鋼種と断面の圧縮材を比較する。端部の回転を拘束して座屈長さを短くした場合、全体座屈を考慮した許容圧縮応力度について
+  - 同じ鋼種・断面の圧縮材について、同じ軸まわりの全体座屈を検討する。端部の回転を拘束してその軸まわりの座屈長さを短くしたとき、この検討での許容圧縮応力度について
   display_content:
     lesson:
       heading: 端部の拘束と許容圧縮応力度を考える
@@ -679,7 +679,7 @@ principles:
     conditions_completeness: complete
 - id: S-K6-LATERAL-BRACE-STRENGTH-AND-STIFFNESS
   order: 14
-  principle: 中間横補剛材に必要な強度と剛性
+  principle: 中間横補剛材の検討項目
   type: rule
   question:
     prompt: 強軸曲げを受ける梁で、中間横補剛材が所要横力に耐えることを確認した。許容応力度設計での確認事項について、正しい結論はどちらか。
@@ -917,15 +917,15 @@ principles:
     statement_source: verified
     explanation_completeness: complete
     conditions_completeness: complete
-- id: S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS
+- id: S-K6-MINIMUM-BRACE-COUNT
   order: 19
   principle: 均等配置横補剛の細長比条件
   type: rule
   question:
-    prompt: H形鋼梁に横補剛を均等に設ける。梁全長の弱軸細長比λと補剛箇所数nの条件を、SN400Bではλ≦170＋20n、SN490Bではλ≦130＋20nとする。λ＝200のままSN400BからSN490Bに変えるとき、必要な最小箇所数の変化として、正しい結論はどちらか。
+    prompt: H形鋼梁の横補剛を均等に配置する。梁全長の弱軸まわりの細長比λと補剛箇所数nの条件は、SN400Bでλ≦170＋20n、SN490Bでλ≦130＋20nとする。現在はSN400Bでλ＝200、横補剛は2箇所である。λを変えずにSN490Bに替えるとき、変更後に必要な最小箇所数について、正しい結論はどちらか。
     choices:
-      A: 4箇所から2箇所へ減らす
-      B: 2箇所から4箇所へ増やす
+      A: 2箇所から3箇所に増やす
+      B: 2箇所から4箇所に増やす
     correct: B
   conclusion: λ＝200を代入すると、SN400Bではn≧(200−170)÷20＝1.5、SN490Bではn≧(200−130)÷20＝3.5となる。条件を満たす最小の整数はそれぞれ2と4なので、必要な補剛箇所数は2箇所から4箇所に増える。
   conditions:
@@ -941,7 +941,7 @@ principles:
     - SN490Bでは、200≦130＋20n。n≧(200−130)÷20＝3.5なので、最小は4箇所です。
     lesson:
       heading: 二つの式に同じλ＝200を入れる
-      mistake: 4箇所から2箇所へ減らすと、SN490Bの上限は130＋20×2＝170です。必要な200に届きません。
+      mistake: 3箇所ではSN490Bの上限が130＋20×3＝190となり、200に届きません。4箇所なら上限は210です。
       takeaway: 鋼種に合う式を選び、必要な箇所数は整数へ切り上げる。
       more: 'この式は梁全長に均等に補剛を入れる場合のものです。梁の端に集めて補剛する方法には、同じ式をそのまま使いません。
 
@@ -1027,7 +1027,7 @@ principles:
       more: どちらも190を超え、210以下です。必要な箇所数を式で求めても、（205−170）÷20＝1.75と（200−170）÷20＝1.5。切り上げると両方とも2箇所です。
       related: S-K6-STEEL-THIN-SECTION-BUCKLING
   prerequisites:
-  - S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS
+  - S-K6-MINIMUM-BRACE-COUNT
   source:
     pages:
     - 9
@@ -1179,7 +1179,7 @@ principles:
       mistake: 均等配置の必要箇所数を求める式があっても、すべての梁がその方式に限られるわけではありません。集中配置では端部以外も必要な条件を確かめます。
       takeaway: 間隔をそろえる方法と、塑性化する場所を重点的に支える方法を区別する。
       diagram: restraints
-      related: S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS
+      related: S-K6-MINIMUM-BRACE-COUNT
   prerequisites:
   - S-K6-CHAPTER-STEEL-159
   source:
@@ -1388,15 +1388,15 @@ principles:
     conditions_completeness: complete
 - id: S-K6-NO-LATERAL-BUCKLING-SECTION-ALLOWABLE-BENDING
   order: 28
-  principle: 横座屈しない断面の許容曲げ応力度
+  principle: 弱軸曲げを受けるH形鋼梁の許容曲げ応力度
   type: rule
   question:
-    prompt: 幅厚比の制限を満たすH形鋼梁が弱軸まわりの曲げを受ける。横座屈による許容曲げ応力度の低減について、正しい結論はどちらか。
+    prompt: 幅厚比の制限を満たす二軸対称のH形鋼梁が弱軸まわりの曲げを受ける。横座屈による許容曲げ応力度の低減について、正しい結論はどちらか。
     choices:
       A: 許容引張応力度より小さく扱う
       B: 許容引張応力度と同じ値で扱える
     correct: B
-  conclusion: 鋼管・箱形断面、又は弱軸曲げを受ける対称H形断面は、幅厚比・径厚比の制限を満たせば、材長にかかわらず許容曲げ応力度を許容引張応力度と同じ値にできる。
+  conclusion: 弱軸曲げを受ける二軸対称のH形断面は幅厚比の制限を満たせば、材長にかかわらず許容曲げ応力度を許容引張応力度と同じ値にできる。
   conditions:
   - 横座屈のおそれがない断面・曲げ軸
   - 幅厚比又は径厚比の制限を満足
@@ -1415,8 +1415,8 @@ principles:
       heading: 二つの座屈が抑えられているかを確認する
       mistake: 「必ず小さくする」と考えると、断面の形や曲げの向きで横座屈の起こりやすさが変わる点を見落とします。
       takeaway: 横倒れは梁全体の問題、波打ちは板の問題です。両方の条件を満たすか確かめましょう。
-      more: この扱いの代表例は鋼管・箱形断面や、弱軸まわりに曲げを受ける対称なH形断面です。強軸曲げのH形鋼梁では、圧縮側が横に倒れないかを改めて検討します。
-      more_title: 同じ値を使える断面の例
+      more: 同じ断面でも、曲げる向きが違えば横座屈の起こりやすさは変わります。強軸曲げのH形鋼梁では、圧縮側が横に倒れないかを改めて検討します。
+      more_title: 強軸まわりに曲げる場合
       related: S-K6-H-SECTION-STRONG-AXIS-LATERAL-RESTRAINT
       table:
       - - 対称H形鋼
@@ -1450,7 +1450,7 @@ principles:
 - id: S-K6-CHAPTER-STEEL-153
   order: 29
   type: principle
-  principle: 閉断面梁の許容曲げ応力度
+  principle: 箱形断面梁の許容曲げ応力度
   question:
     prompt: 幅厚比の制限を満たす箱形断面梁を許容応力度設計する。横座屈に関する材長による低減の扱いとして、正しい結論はどちらか。
     choices:
@@ -1464,6 +1464,8 @@ principles:
   display_content:
     lesson:
       heading: 閉断面梁の許容曲げ応力度を考える
+      more_title: 同じ値を使える断面の例
+      more: 鋼管・箱形断面や、弱軸まわりに曲げを受ける二軸対称のH形断面が代表例です。いずれも幅厚比や径厚比など所定の制限を満たすことが前提です。
       mistake: 開断面のH形梁の強軸曲げと同じ低減を一律には適用しません。
       takeaway: 板の細さを確かめてから断面が閉じるかを見る。
       diagram: closed

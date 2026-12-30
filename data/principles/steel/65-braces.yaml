@@ -6,7 +6,7 @@ section:
 principles:
 - id: S-K6-BRACE-HORIZONTAL-LOAD-AXIAL-FORCE
   order: 1
-  principle: ブレースによる水平力から軸力への変換
+  principle: 水平力に対するブレースの働き
   type: principle
   question:
     prompt: ブレースが風圧力・地震力などの水平力へ抵抗する仕組みとして、正しい結論はどちらか。
@@ -136,7 +136,7 @@ principles:
     conditions_completeness: complete
 - id: S-K6-FLOOR-HORIZONTAL-TRUSS-SECONDARY-BEAM-AXIAL-FORCE
   order: 4
-  principle: 小梁・水平ブレース床トラスの小梁軸力
+  principle: 床トラスを構成する小梁の応力
   type: principle
   question:
     prompt: 剛床を期待せず、小梁と水平ブレースで床トラスを形成して水平せん断力を伝える場合、正しい結論はどちらか。
@@ -970,7 +970,7 @@ principles:
     conditions_completeness: complete
 - id: S-K6-CHAPTER-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM
   order: 20
-  principle: 筋かい付き骨組の柱・筋かい耐力の合算
+  principle: 筋かい付き骨組の層全体の水平抵抗
   type: rule
   question:
     prompt: 筋かい付き鉄骨造の同じ層間変形で、柱が負担する水平せん断力は200kN、筋かいの水平抵抗は300kNである。ほかに抵抗要素がない場合の層全体の水平抵抗として、正しい結論はどちらか。
@@ -1045,7 +1045,7 @@ principles:
   type: principle
   principle: X形筋かいの水平成分
   question:
-    prompt: X形筋かいで圧縮側の抵抗を無視する。引張側の降伏軸力は100kNで、筋かいと水平面の角度は60度である。筋かいの負担水平力として、正しい結論はどちらか。
+    prompt: X形筋かいで圧縮側の抵抗を無視する。引張側の筋かいが軸力100kNで降伏したとき、水平面となす角は60度である。このとき筋かいが負担する水平力として、正しい結論はどちらか。
     choices:
       A: 50kNを見込む
       B: 100kNを見込む
@@ -1053,7 +1053,7 @@ principles:
   conclusion: 斜めに働く100kNのうち、水平方向に効く量を取り出します。
   reason: 100×cos60°＝50kNです。
   conditions:
-  - X形筋かいで圧縮側の抵抗を無視する。引張側の降伏軸力は100kNで、筋かいと水平面の角度は60度である。筋かいの負担水平力として
+  - X形筋かいで圧縮側の抵抗を無視する。引張側の筋かいが軸力100kNで降伏したとき、水平面となす角は60度である。このとき筋かいが負担する水平力として
   display_content:
     lesson:
       heading: X形筋かいの水平成分を考える
@@ -1088,7 +1088,7 @@ principles:
     conditions_completeness: complete
 - id: S-K6-X-BRACE-TENSION-COMPRESSION-CAPACITY
   order: 22
-  principle: X形筋かいの引張側・圧縮側耐力の合算
+  principle: X形筋かいの終局時の圧縮抵抗
   type: rule
   question:
     prompt: X形筋かいの引張側降伏時に圧縮側は既に座屈している。圧縮側も抵抗に含める終局時評価で採用する圧縮耐力として、正しい結論はどちらか。
@@ -1280,10 +1280,10 @@ principles:
     conditions_completeness: complete
 - id: S-K6-BRACE-HYSTERESIS-BY-SLENDERNESS
   order: 26
-  principle: 筋かい細長比による履歴特性の差
+  principle: 通常のX形筋かいの細長比と履歴曲線
   type: principle
   question:
-    prompt: 接合部の剛性・強度が十分なX形筋かい架構の自作履歴図を比較する。強度とグラフの尺度が同じとき、細長比と原点付近の抵抗について正しい結論はどちらか。
+    prompt: 座屈拘束のない通常のX形筋かい架構に、同じ繰返し水平変形を与えた。接合部の剛性・強度は十分で、架構の最大水平耐力と図の縮尺は同じとする。図1・図2と筋かいの細長比の対応として、正しい結論はどちらか。
     figure: brace-loops-v2
     choices:
       A: 図1は小細長比、図2は大細長比に対応する
@@ -1291,8 +1291,8 @@ principles:
     correct: A
   conclusion: 中央でも力を負担する図1は細長比が小さく、原点付近でくびれる図2は細長比が大きい筋かいです。
   conditions:
-  - X形筋かい架構へ繰返し水平荷重が作用する場合
-  - 同じ基準強度で筋かい細長比の大小を比較
+  - 座屈拘束のない通常のX形筋かい架構で、接合部の剛性・強度が十分な場合
+  - 同じ繰返し水平変形を与え、最大水平耐力と図の縮尺をそろえて比較
   reason: '横軸は変形、縦軸は水平力です。細長い筋かいは押されると座屈しやすく、逆向きに引き始めても、たるみが取れて真っすぐになるまでは大きな力を出せません。
 
     図2では力が小さいまま変形が進みます。図1は圧縮側も抵抗しやすく、同じ変形の位置で上下の線がより離れています。'

@@ -49,8 +49,11 @@ def test_only_equivalent_questions_project_history(catalog_source, steel_r3):
             "itemId": by_number[target],
             "revision": after[by_number[target]],
         }
-        for source, target in ((72, 75), (76, 84), (131, 130))
+        for source, target in ((76, 84), (131, 130))
     }
+    # R7 tests rounding the minimum count. The old direction-only comparison stays in R6.
+    assert by_number[72] not in transition["equivalents"]
+    assert by_number[75] not in after
     assert set(before) - set(after) <= set(transition["legacy"])
     retired = catalog_source.migration.retired
     assert Counter(retired[key].progress_policy for key in set(before) - set(after))["carry_equivalent"] == 3
@@ -60,6 +63,9 @@ def test_only_equivalent_questions_project_history(catalog_source, steel_r3):
 def test_r6_keeps_only_equivalent_ids_and_archives_the_rest(catalog_source, steel_r5, public_site):
     from principle_catalog.learning_plan import load_plan
 
+    from pathlib import Path
+    from principle_catalog.catalog import load_catalog
+    catalog_source = load_catalog(Path("data/principles/steel/archive/k6-r6/manifest.yaml"))
     assert catalog_source.question_editions.current == "K6-R6"
     old, new = _revisions(steel_r5), _revisions(catalog_source)
     retained = set(old) & set(new)

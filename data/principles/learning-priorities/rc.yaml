@@ -3,8 +3,8 @@ structure.rc.v3-compression-tension:
   basis: 出題と理解
   direct: true
 structure.rc.v3-strength-modulus:
-  rank: S
-  basis: 不可欠な前提
+  rank: A
+  basis: 出題と理解
   direct: true
 structure.rc.density-modulus:
   rank: S
@@ -18,8 +18,8 @@ structure.rc.poisson:
   rank: B
   basis: 出題と理解
   direct: true
-structure.rc.v3-shear-modulus:
-  rank: S
+structure.rc.v4-shear-modulus-ratio:
+  rank: A
   basis: 出題と理解
   direct: true
 structure.rc.v3-concrete-weight:
@@ -154,7 +154,7 @@ structure.rc.v3-confined-core:
   rank: S
   basis: 出題と理解
   direct: true
-structure.rc.v3-column-main-ductility:
+structure.rc.v4-column-ductility-reserve:
   rank: A
   basis: 出題と理解
   direct: true
@@ -323,15 +323,15 @@ structure.rc.v3-corner-opening-crack:
   basis: 出題と理解
   direct: true
 structure.rc.v3-opening-limit:
-  rank: S
-  basis: 不可欠な前提
+  rank: A
+  basis: 出題と理解
   direct: true
 structure.rc.v3-shear-wall-opening-dimensions:
   rank: A
   basis: 出題と理解
   direct: true
 structure.rc.v3-opening-stiffness:
-  rank: A
+  rank: B
   basis: 出題と理解
   direct: true
 structure.rc.shear-crack-wall:
@@ -542,8 +542,8 @@ structure.rc.cantilever-vertical-motion:
   rank: B
   basis: 出題と理解
   direct: true
-structure.rc.v3-core-long-span:
-  rank: A
+structure.rc.v4-core-force-share:
+  rank: B
   basis: 出題と理解
   direct: true
 structure.rc.v3-thick-bar-splice:
@@ -570,10 +570,10 @@ structure.rc.v3-hook-versus-straight:
   rank: B
   basis: 出題と理解
   direct: true
-structure.rc.v3-cross-tie-tail:
+structure.rc.v4-cross-tie-extension:
   rank: C
   basis: 出題と理解
-  direct: true
+  direct: false
 structure.rc.l-beam-hook:
   rank: B
   basis: 出題と理解
