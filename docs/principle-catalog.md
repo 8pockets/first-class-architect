@@ -13,6 +13,7 @@
 | 構造計画 | [K5-R2の73問](../data/principles/chapters/planning.yaml)。骨格23問、標準36問、発展14問。比較問題9問を末尾に追加。章別PDF「05_構造計画.pdf」、本試験の図表と各問の告示を参照。[旧版81問](../data/principles/chapters/archive/k5-r1/planning.yaml)から51問の学習IDと学習版を維持。10問を別の判断に改め、3問を新設。残る20問は他問や解説にまとめた。旧版は `chapters/planning/k5-r1/` で参照できる。 |
 | RC造 | [K7-R2の133問](../data/principles/chapters/rc.yaml)。骨格24問、標準71問、発展38問。比較問題13問を末尾に追加。主教材P224、章別PDF「07_鉄筋コンクリート構造.pdf」、各問の規準や法令を参照。[旧版180問](../data/principles/chapters/archive/k7-r1/rc.yaml)のうち、115問は学習IDと学習版を維持。判断を変えた5問は新しいIDを使う。49問の内容は関連する解説へ、11問は旧版に残す。旧版の記録と途中のセットは `chapters/rc/k7-r1/` で確認できる。 |
 | 木質構造 | [K10-R2の59問](../data/principles/chapters/timber.yaml)。骨格21問、標準25問、発展13問。比較問題13問を末尾に追加。章別PDF「10_木質構造.pdf」、公式問題の図表、改正後の施行令・告示・確認申請マニュアルを参照。[旧版58問](../data/principles/chapters/archive/k10-r1/timber.yaml)のうち35問は学習IDと学習版を維持。9問を差し替え、2問を新設。14問はほかの設問や解説に統合した。旧版は `chapters/timber/k10-r1/` で参照できる。 |
+| 地盤・基礎構造 | [K11-R1の115問](../data/principles/chapters/foundation.yaml)。骨格31問、標準60問、発展24問。章別PDF「11_地盤・土質.pdf」「12_基礎構造.pdf」、各問の告示・設計指針と公式問題を参照。[参考画像用の比較表](../principle_catalog/foundation_tables.py)はビルド時にSVGとして出力する。 |
 
 ## 作問と出典確認
 

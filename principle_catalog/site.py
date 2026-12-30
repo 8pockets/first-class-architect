@@ -16,6 +16,7 @@ import principle_catalog.catalog as catalog_module
 from principle_catalog.subjects import SUBJECTS, home_path, subject_for
 from principle_catalog.chapters import ChapterCatalog, archived_edition, load_chapters
 from principle_catalog.figures import question_figure
+from principle_catalog.foundation_tables import FOUNDATION_TABLES
 from principle_catalog.lesson_diagrams import render_diagram
 from principle_catalog.learning_priority import LearningPriority, RANK_LABELS, load_priorities
 from principle_catalog.question_sheet import question_sheet_id
@@ -64,6 +65,7 @@ _OUTPUT_MARKER = ".principle-catalog-output"
 _OUTPUT_MARKER_CONTENT = "first-class-architect-principle-catalog:v1\n"
 _BASE_URL = re.compile(r"^https://[A-Za-z0-9.-]+/(?:[A-Za-z0-9._~-]+/)*$")
 _PUBLIC_ASSETS = (
+    *FOUNDATION_TABLES,
     "rule-lessons.css", "rule-demos.js",
     "heroui.css", "styles.css", "figure-viewer.js", "catalog.js", "answer-history.js", "study-session.js",
     "study-navigation.js", "study-ui.js", "practice-ui.js", "research.js", "chapter-home.js",
@@ -139,6 +141,8 @@ _RESEARCH_EVIDENCE_SUPPORT_LABELS = {
 
 
 def _asset_text(name: str) -> str:
+    if name in FOUNDATION_TABLES:
+        return FOUNDATION_TABLES[name]
     path = Path(__file__).with_name("static") / name
     return path.read_text(encoding="utf-8")
 

@@ -3,11 +3,13 @@ import re
 import struct
 from copy import deepcopy
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
 import yaml
 
 from principle_catalog import site
+from principle_catalog.foundation_tables import FOUNDATION_TABLES
 from principle_catalog.subjects import home_path, subject_for
 from principle_catalog.catalog import display_principles
 from principle_catalog.research import google_search_url
@@ -79,8 +81,16 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, cat
         "history-transfer/index.html", "assets/history-transfer.js", "assets/history-transfer-ui.js",
         "assets/explanation-images.js", "assets/explanation-images.css",
         "assets/rule-demos.js", "assets/rule-lessons.css",
+        *(f"assets/{name}" for name in FOUNDATION_TABLES),
         "assets/steel-app.js", "assets/steel-journal.js", "assets/steel-store.js",
     }
+    for name, svg in FOUNDATION_TABLES.items():
+        for build in (worker, pages):
+            assert (build / "assets" / name).read_text() == svg
+        root = ElementTree.fromstring(svg)
+        assert root.get("role") == "img"
+        assert root.findtext("{http://www.w3.org/2000/svg}title")
+        assert all(node.tag.rsplit("}", 1)[-1] in {"svg", "rect", "text", "title"} for node in root.iter())
     manifest = json.loads((worker / "assets/review-items.json").read_text())
     home_items = {}
     for subject in subjects:

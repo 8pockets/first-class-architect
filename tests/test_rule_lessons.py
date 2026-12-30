@@ -10,6 +10,7 @@ from principle_catalog import catalog
 from principle_catalog.catalog import CatalogError, display_facets
 from principle_catalog.chapters import archived_edition
 from principle_catalog.construction_diagrams import CONSTRUCTION_DIAGRAMS, FILING_DIAGRAMS, SITE_DIAGRAMS
+from principle_catalog.foundation_diagrams import FOUNDATION_DIAGRAMS
 from principle_catalog.lesson_diagrams import DIAGRAMS, render_diagram
 from principle_catalog.load_diagrams import LOAD_DIAGRAMS
 from principle_catalog.models import RuleDisplayContent
@@ -71,7 +72,8 @@ def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revis
     diagrams.update(display_facets(steel_r3, item).lesson.diagram for item in steel_r3.principles
                     if display_facets(steel_r3, item).lesson.diagram)
     assert diagrams == set(DIAGRAMS).difference(
-        RC_DIAGRAMS, TIMBER_DIAGRAMS, LOAD_DIAGRAMS, PLANNING_DIAGRAMS, CONSTRUCTION_DIAGRAMS, FILING_DIAGRAMS, SITE_DIAGRAMS,
+        RC_DIAGRAMS, TIMBER_DIAGRAMS, LOAD_DIAGRAMS, PLANNING_DIAGRAMS, FOUNDATION_DIAGRAMS,
+        CONSTRUCTION_DIAGRAMS, FILING_DIAGRAMS, SITE_DIAGRAMS,
     )
 
 
@@ -162,6 +164,9 @@ def test_uniform_bracing_example_crosses_a_threshold_but_the_counterexample_does
     }),
     ("planning", {"principle": 44, "rule": 22, "identification": 7}, PLANNING_DIAGRAMS, {
         "planning-limit", "planning-center", "planning-pdelta", "planning-length",
+    }),
+    ("foundation", {"principle": 50, "rule": 52, "identification": 13}, FOUNDATION_DIAGRAMS, {
+        "foundation-rigidity", "foundation-soil-spring",
     }),
     ("construction-planning", {"principle": 16, "rule": 16, "identification": 8}, CONSTRUCTION_DIAGRAMS, {
         "construction-join", "construction-delay",

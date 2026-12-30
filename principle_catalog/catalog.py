@@ -910,6 +910,7 @@ def _load_lesson(value: Any, path: Path, label: str) -> Lesson:
         "planning-limit", "planning-center", "planning-pdelta", "planning-length",
         "loads-speed", "loads-rt", "loads-depth", "loads-brace-share", "loads-site-gain",
         "timber-quantity", "timber-balance",
+        "foundation-soil-spring", "foundation-rigidity",
         "rc-span", "rc-spacing", "rc-moment", "rc-pitch",
     }:
         _fail(path, f"{label}.demo is unknown")
