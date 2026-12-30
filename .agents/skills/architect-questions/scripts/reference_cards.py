@@ -9,7 +9,7 @@ def lines(value, width):
     line, length = "", 0
     for part in re.findall(r"[A-Za-z0-9₀₁₂₃]+(?:[./][0-9]+)*|.", value):
         size = sum(2 if unicodedata.east_asian_width(c) in "WFA" else 1 for c in part)
-        if length and size + length > width:
+        if length and size + length > width and part not in "、。）」":
             yield line
             line, length = "", 0
         line += part

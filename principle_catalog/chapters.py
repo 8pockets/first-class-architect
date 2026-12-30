@@ -192,6 +192,7 @@ def archived_edition(chapter: ChapterCatalog) -> tuple[Path, ChapterCatalog] | N
         ("rc", "K7-R2"): "K7-R1",
         ("loads", "K4-R2"): "K4-R1",
         ("planning", "K5-R2"): "K5-R1",
+        ("timber", "K10-R3"): "K10-R2",
         ("timber", "K10-R2"): "K10-R1",
     }.get((chapter.id, chapter.question_edition))
     if previous_edition is None:

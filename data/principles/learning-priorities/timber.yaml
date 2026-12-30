@@ -1,60 +1,252 @@
-# 学科Ⅳの同じ判断を直接確認したかを direct に記す。
-structure.timber.embed: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.base-depth: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.hold-down: {rank: B, basis: 理解と応用, direct: false}
-structure.timber.post: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.post-check: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.cut: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.slender: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.three-storey: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.kerf: {rank: B, basis: 理解と応用, direct: false}
-structure.timber.lateral: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.notch: {rank: B, basis: 理解と応用, direct: false}
-structure.timber.beam-section: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.purlin: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.brace-role: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.brace-end: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.brace-cross: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.knee: {rank: B, basis: 理解と応用, direct: false}
-structure.timber.corner: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.combined: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.x-brace: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.add: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.cap: {rank: B, basis: 理解と応用, direct: false}
-structure.timber.panel-sides: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.hanging: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.direction: {rank: S, basis: 出題と理解, direct: true}
-structure.timber.effective: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.quake: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.attic: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.wind-face: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.wind-height: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.wind-storey: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.govern: {rank: B, basis: 理解と応用, direct: false}
-structure.timber.eccentric: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.strip: {rank: S, basis: 出題と理解, direct: true}
-structure.timber.recess-area: {rank: S, basis: 出題と理解, direct: true}
-structure.timber.lower-roof: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.edge: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.edge-panel: {rank: B, basis: 理解と応用, direct: false}
-structure.timber.fill: {rank: S, basis: 出題と理解, direct: true}
-structure.timber.ratio-side: {rank: S, basis: 出題と理解, direct: true}
-structure.timber.limit: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.exception: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.floor-retrofit: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.floor-path: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.roof: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.retrofit: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.diagonal-rating: {rank: B, basis: 理解と応用, direct: false}
-structure.timber.brace-hardware: {rank: B, basis: 理解と応用, direct: false}
-structure.timber.fiber-point: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.wet-modulus: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.decay: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.shrink-axis: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.wood-strength: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.long-normal: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.short-normal: {rank: A, basis: 出題と理解, direct: true}
-structure.timber.long-snow: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.short-snow: {rank: B, basis: 出題と理解, direct: true}
-structure.timber.lamina: {rank: B, basis: 理解と応用, direct: false}
-structure.timber.glulam-grade: {rank: C, basis: 出題と理解, direct: true}
+structure.timber.embed:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.base-depth:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-rise:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-scarf:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-spacing:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.post:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.cut:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-load:
+  rank: B
+  basis: 出題と理解
+  direct: false
+structure.timber.three-storey:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.slender:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.kerf:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.lateral:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.beam-section:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.purlin:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-strut:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.floor-retrofit:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-knee-post:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.combined:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.corner:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-tension:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-compression:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.timber.brace-cross:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.brace-end:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-brace-pair:
+  rank: B
+  basis: 出題と理解
+  direct: false
+structure.timber.x-brace:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.cap:
+  rank: B
+  basis: 出題と理解
+  direct: false
+structure.timber.add:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-both:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-stack:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.effective:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.direction:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.quake:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-area:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.wind-face:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.wind-height:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.wind-storey:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.govern:
+  rank: B
+  basis: 出題と理解
+  direct: false
+structure.timber.v3-threshold:
+  rank: B
+  basis: 出題と理解
+  direct: false
+structure.timber.attic:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.eccentric:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.strip:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.edge:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.recess-area:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-canopy:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.fill:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-balance:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-exception-pair:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.limit:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-unequal:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-twist:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-alignment:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.floor-path:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-slab:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-settlement:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-reinforce:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-roof:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.post-check:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.timber.notch:
+  rank: B
+  basis: 出題と理解
+  direct: false
+structure.timber.roof:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-light-cross:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-floor-count:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.timber.v3-fixity:
+  rank: B
+  basis: 出題と理解
+  direct: false
+structure.timber.v3-scatter:
+  rank: B
+  basis: 出題と理解
+  direct: true

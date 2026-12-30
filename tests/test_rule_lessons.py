@@ -163,7 +163,7 @@ def test_uniform_bracing_example_crosses_a_threshold_but_the_counterexample_does
         "rc-order", "rc-slab", "rc-vibration", "rc-modulus",
         "rc-span", "rc-spacing", "rc-moment", "rc-pitch",
     }),
-    ("timber", {"principle": 22, "rule": 34, "identification": 3}, TIMBER_DIAGRAMS, {
+    ("timber", {"principle": 27, "rule": 35, "identification": 1}, TIMBER_DIAGRAMS, {
         "timber-quantity", "timber-balance",
     }),
     ("loads", {"principle": 24, "rule": 73, "identification": 3}, LOAD_DIAGRAMS, {

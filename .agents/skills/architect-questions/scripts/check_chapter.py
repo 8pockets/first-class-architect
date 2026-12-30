@@ -224,9 +224,54 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def check_rebuild(comparison, enabled, trial, chapter, reviews, items):
+    """Keep the new-chapter path separate. A rebuild must have a readable predecessor."""
+    require(bool(comparison.get("local_revision")) == enabled,
+            "再編試作は --rebuild を指定し、新章の試作と区別してください")
+    if not enabled:
+        return
+    from principle_catalog.catalog import display_facets, load_catalog
+    from principle_catalog.chapters import _load_chapter, archived_edition
+    from principle_catalog.learning_plan import load_plan
+    from principle_catalog.site import _question_revision
+
+    require(comparison.get("subject") == "構造" and comparison.get("scope", {}).get("chapter") == chapter,
+            "章別の根拠表がある構造の再編試作を指定してください")
+    active = _load_chapter(Path("data/principles/chapters") / f"{chapter}.yaml", load_catalog().taxonomy.display_schema)
+    previous = archived_edition(active)
+    require(previous is not None, "直前の版の教材をGit履歴から読み出せません")
+    _, earlier_chapter = previous
+    earlier = earlier_chapter
+    editions = {active.question_edition, earlier.question_edition}
+    prior = {p.id: p for p in earlier.principles}
+    before = set(prior)
+    while previous := archived_edition(earlier):
+        _, earlier = previous
+        require(earlier.question_edition not in editions, "旧版の対応が循環しています")
+        editions.add(earlier.question_edition)
+        before.update(earlier.question_numbers)
+    by_id = {p["itemId"]: p["revision"] for p in items.values()}
+    for item in active.principles:
+        if item.id not in prior:
+            require(item.id not in before and item.review_revision is None, f"{item.id} に旧版のIDや学習版を転用しています")
+            continue
+        old = prior[item.id]
+        require(old.question.correct == item.question.correct and
+                by_id.get(item.id) == _question_revision(old, display_facets(earlier_chapter, old)),
+                f"{item.id} の引継ぎ対象の正答・学習版が旧版と異なります")
+    plan = load_plan(active)
+    require(plan and plan["edition"] == active.question_edition, "再編版の学習計画を照合してください")
+    target = reviews.parent / f"{chapter}-{plan['edition'].split('-')[-1].lower()}"
+    for image in (trial / "reference").glob("*.svg"):
+        built = target / image.name
+        require(built.is_file() and built.read_bytes() == image.read_bytes(),
+                f"{image.name} が再編試作の参考画像と一致しません")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--chapter", required=True)
+    p.add_argument("--rebuild", action="store_true", help="既存の構造章の再編として履歴・版・参考画像も検査する")
     p.add_argument("--trial", type=Path, required=True, help="新章の試作と記入済み再判定表・解説監査表のフォルダ")
     p.add_argument("--base-url", required=True, help="配信先のサイトURL。L列のリンクを完全一致で照合する")
     p.add_argument("--export", type=Path, required=True, help="正式な章全体の export-question-sheet 出力")
@@ -245,7 +290,7 @@ def main():
         check_trial(args.trial, args.chapter, export)
         check_priorities(args.trial, args.chapter, export)
         comparison = load(args.trial / "comparison.json")
-        require(not comparison.get("local_revision"), "再編試作を正式な新章として登録できません")
+        check_rebuild(comparison, args.rebuild, args.trial, args.chapter, args.reviews, items)
         if comparison.get("scope"):
             from structure_study import check_course_order
             check_course_order(comparison["scope"], export, items)
@@ -264,6 +309,7 @@ def main():
                     "本番の取得先とビルドを分けてください")
             public_catalog = load(args.published)
             published = chapter_items(public_catalog, args.chapter)
+            check_rebuild(comparison, args.rebuild, args.trial, args.chapter, args.published, published)
             require(items == published, "配信された章の問題・学習版がビルドと一致しません")
             check_peer_questions(comparison, public_catalog, args.published)
             live = check_pages(args.published, args.chapter, export, rows, published)

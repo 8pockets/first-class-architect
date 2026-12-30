@@ -2,15 +2,15 @@ version: 1
 id: timber
 title: 木質構造
 order: 30
-question_edition: K10-R2
+question_edition: K10-R3
 sections:
 - id: foundations
-  title: 基礎と柱脚
+  title: 基礎の寸法と緊結
   principles:
   - id: embed
     number: 1
     type: rule
-    tier: 1
+    tier: 2
     principle: 凍結のおそれがないときの布基礎の根入れ
     question:
       prompt: 木造住宅の布基礎を平成12年建設省告示第1347号の仕様で設計する。凍結のおそれや根入れの緩和はない。地盤面から底盤下面まで20cmとしたとき、正しい結論はどちらか。
@@ -20,14 +20,13 @@ sections:
       correct: B
     conclusion: 布基礎の根入れは24cm以上必要なので、20cmでは4cm不足します。
     reason: 根入れは地盤面から基礎の底までの深さです。壁の下を帯状に支える布基礎では24cmが下限です。24−20＝4cmだけ深さが足りません。
-    conditions:
+    conditions: &id001
     - 凍結する地域で別の防止措置がなければ、凍結深度も満たします。例えば深度45cmなら、30cmでは冬に基礎の下の土まで凍り得ます。
     display_content:
       rule: 布基礎の根入れは24cm以上必要なので、20cmでは4cm不足します。
       applicability:
       - 根入れは地盤面から基礎の底までの深さです。壁の下を帯状に支える布基礎では24cmが下限です。24−20＝4cmだけ深さが足りません。
-      numbers_exceptions:
-      - 凍結する地域で別の防止措置がなければ、凍結深度も満たします。例えば深度45cmなら、30cmでは冬に基礎の下の土まで凍り得ます。
+      numbers_exceptions: *id001
       lesson:
         heading: 地面からどこまで測る？
         mistake: 8cmの余裕はべた基礎の12cmを引いた値です。帯と帯の間の防湿用コンクリートは、荷重を受ける底盤と区別します。
@@ -46,8 +45,8 @@ sections:
         related: structure.timber.base-depth
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P2・10（問題コード 23101）
+      title: 10_木質構造.pdf
+      locator: PDF P2・P10（問題コード 23101）
       supports:
       - statement
       - explanation
@@ -60,24 +59,10 @@ sections:
       - explanation
       - conditions
       url: https://www.mlit.go.jp/common/001845916.pdf#page=124
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P10
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P2・10（問題コード 07093）
-      supports:
-      - statement
-      - explanation
-      - conditions
   - id: base-depth
     number: 2
     type: rule
-    tier: 2
+    tier: 1
     principle: 布基礎とべた基礎の底盤厚
     question:
       prompt: 木造住宅の布基礎で、底盤の厚さを135mmとした。平成12年建設省告示第1347号の一般の仕様で厚さを照合するとき、正しい結論はどちらか。
@@ -87,14 +72,13 @@ sections:
       correct: A
     conclusion: 布基礎の底盤は150mm以上が必要で、15mm薄い案です。
     reason: 柱から来た力が地盤へ広がる水平の板が底盤です。この板の上面から下面までを測り、15cm＝150mmから135mmを引きます。
-    conditions:
+    conditions: &id002
     - べた基礎の底盤の下限は120mmです。ここでは厚さだけを比べます。
     display_content:
       rule: 布基礎の底盤は150mm以上が必要で、15mm薄い案です。
       applicability:
       - 柱から来た力が地盤へ広がる水平の板が底盤です。この板の上面から下面までを測り、15cm＝150mmから135mmを引きます。
-      numbers_exceptions:
-      - べた基礎の底盤の下限は120mmです。ここでは厚さだけを比べます。
+      numbers_exceptions: *id002
       lesson:
         heading: 立上りと底盤のどこを測る？
         mistake: 135−120＝15mmは、べた基礎の底盤を照合したときの余裕です。
@@ -111,12 +95,12 @@ sections:
           - 30cm以上
           - 30cm以上
         more_title: 地上高さの出発点
-        more: 地盤面をゼロとして立上りの上端までを測ります。底盤から42cmあっても、地盤面から28cmなら2cm不足です。
+        more: 地盤面をゼロとして立上りの上端までを測ります。底盤の上面からの距離とは測り始める位置が違います。
         related: structure.timber.embed
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P2・10（問題コード 07093）
+      title: 10_木質構造.pdf
+      locator: PDF P2・P10（問題コード 07093）
       supports:
       - statement
       - explanation
@@ -129,93 +113,128 @@ sections:
       - explanation
       - conditions
       url: https://www.mlit.go.jp/common/001845916.pdf#page=124
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P2・10（問題コード 23102）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: hold-down
+  - id: v3-rise
     number: 3
-    type: identification
-    tier: 1
-    principle: 柱の引抜きと柱脚金物
+    type: rule
+    tier: 2
+    principle: 基礎の地上高さ
     question:
-      prompt: 木造の耐力壁を横から押すと、一端の柱脚が土台から浮こうとする。柱に直接留め、専用アンカーで基礎に引張力を渡す金物の名称について、正しい結論はどちらか。
+      prompt: 木造住宅の外周で、べた基礎の底盤上面は地盤面より60mm低い。底盤上面から基礎立上りの上端までの高さは340mmとした。告示第1347号の一般仕様で立上りの地上高さを調べるとき、正しい結論はどちらか。
       choices:
-        A: ホールダウン金物である
-        B: かね折り金物である
-      correct: A
-    conclusion: 柱の引抜きに抵抗するこの納まりはホールダウン金物です。
-    reason: 壁を横から押すと、片方の柱脚が沈み込み、反対の柱脚が浮こうとします。浮く側では柱の側面から金物、アンカー、基礎へと引張力を渡します。
-    conditions:
-    - 柱脚を基礎まで直接つなぐ納まりを想定しています。
+        A: 下限を40mm上回る
+        B: 下限を20mm下回る
+      correct: B
+    conclusion: 地上に出るのは280mmで、下限の300mmまで20mm足りません。
+    reason: 地盤面に線を引くと、340mmのうち60mmは土の中です。地面の湿気や水はねから基礎の上に載る土台を遠ざけるため、基礎の地上部分を測ります。340−60＝280mmです。
+    conditions: &id003
+    - 告示の標準的な外周部の立上りです。底盤自体の厚さや根入れは別々に確認します。
     display_content:
-      definition: 柱の引抜きに抵抗するこの納まりはホールダウン金物です。
-      distinguishing_conditions:
-      - 壁を横から押すと、片方の柱脚が沈み込み、反対の柱脚が浮こうとします。浮く側では柱の側面から金物、アンカー、基礎へと引張力を渡します。
-      - 柱脚を基礎まで直接つなぐ納まりを想定しています。
       lesson:
-        heading: 土台の滑りと柱の浮きはどう違う？
-        mistake: かね折り金物は横材の接合用です。柱から基礎へ縦につながる引張りの経路がありません。
-        takeaway: 柱脚をつかんで引き留めるのがホールダウン。
-        diagram: timber-hold
+        heading: 基礎の高さはどこから測る？
+        mistake: 340mmをそのまま使うと、土に隠れた60mmまで地上の高さに含めてしまいます。
+        takeaway: 地盤面から立上り上端までの高さを測る。
         table:
-        - - 力を受け渡す所
-          - 着目する動き
-          - この例の金物
-        - - 柱脚と基礎
-          - 柱が浮く
-          - ホールダウン
-        - - 土台と基礎
-          - 土台が滑る
-          - アンカーボルト
-        more_title: 上下の壁が市松状にずれたら
-        more: 同じ向きに壁を押すと、右端が押し込まれる間は左端が引かれます。上の壁の右端と下の壁の左端が同じ柱の線上に並ぶと、転倒による軸力は圧縮と引張りで打ち消し合う向きです。大きさは別に計算します。
+        - - 区間
+          - 長さ
+        - - 底盤上面から立上り上端
+          - 340mm
+        - - うち地中
+          - 60mm
+        - - うち地上
+          - 280mm
+      rule: 地上に出るのは280mmで、下限の300mmまで20mm足りません。
+      applicability:
+      - 地盤面に線を引くと、340mmのうち60mmは土の中です。地面の湿気や水はねから基礎の上に載る土台を遠ざけるため、基礎の地上部分を測ります。340−60＝280mmです。
+      numbers_exceptions: *id003
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P12・24
+      title: 10_木質構造.pdf
+      locator: PDF P2・P10（問題コード 23102）
       supports:
       - statement
       - explanation
       - conditions
+    - kind: notification
+      title: 平成12年建設省告示第1347号
+      locator: 第1（布基礎・べた基礎の仕様）／国土交通省 解説 第3章
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001845916.pdf#page=125
+  - id: v3-scarf
+    number: 4
+    type: principle
+    tier: 2
+    principle: 土台継手付近のアンカー位置
+    question:
+      prompt: 木造の土台を長さ方向に継ぎ、片方の端を上、相手の端を下に重ねた。継手のごく近くで、片方の材だけを貫くアンカーボルトを1本置く。継手の浮上がりを抑える位置について、正しい結論はどちらか。
+      choices:
+        A: 上に重なる材の側に置く
+        B: 下に潜る材の側に置く
+      correct: A
+    conclusion: 上に重なる側を基礎に留めます。
+    reason: 継手で下の材が浮こうとすると、上の材を押し上げます。上を留めておけば、重なりを通じて下の動きも拘束できます。
+    conditions:
+    - 上と下の端が重なり、片方を留める位置を選ぶ場合です。壁端の引抜きは別に確認します。
+    display_content:
+      lesson:
+        heading: 押さえる力が両方に届くのは？
+        mistake: 下だけを留めても、上の材は下から離れる向きに動けます。
+        takeaway: 重なる継手は上から押さえる。
+    sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P12・25
+      title: 10_木質構造.pdf
+      locator: PDF P12・P25
       supports:
       - statement
       - explanation
       - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第42条第2項
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338
+  - id: v3-spacing
+    number: 5
+    type: principle
+    tier: 2
+    principle: 長い区間のアンカーの間隔
+    question:
+      prompt: 木造2階建ての土台で、両端の柱付近のアンカーボルトの間隔が3.6mになった。木造軸組の一般的な配置目安で、この区間の中間にもボルトが必要かについて、正しい結論はどちらか。
+      choices:
+        A: 両端の2本で足りる
+        B: 中間にも1本必要になる
+      correct: B
+    conclusion: 中央に1本足すと、両側がそれぞれ1.8mになります。
+    reason: 土台はボルトを通して横ずれや浮上がりを基礎に伝えます。両端を固定しても、その間の長い部分は動きやすくなります。3.6mはこの例で使う2階建ての標準的な間隔2.7mを超えます。
+    conditions:
+    - 2階建ての一般部の納まり例で比較します。設計条件や仕様書で間隔の指定がある場合はそれに従います。
+    display_content:
+      lesson:
+        heading: 両端を留めた後は何を測る？
+        mistake: 両端を押さえたかを確認しただけでは、ボルト同士の最大間隔が決まりません。
+        takeaway: 壁端を押さえ、次に区間の長さを見る。
+        more_title: 条件を変えると？
+        more: 土台のアンカーと、壁が浮こうとする側の柱を直接つかむホールダウン金物は、留める部材が違います。柱の引張力を基礎へ渡すときは接合部の経路をたどります。
+        table:
+        - - 追加
+          - 最大間隔
+          - 2.7m以下
+        - - なし
+          - 3.6m
+          - 超える
+        - - 中央に1本
+          - 1.8m
+          - 満たす
+    sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P7（問題コード 27093）
+      title: 10_木質構造.pdf
+      locator: PDF P12・P25
       supports:
       - statement
       - explanation
       - conditions
-    - kind: government_spec
-      title: 国土交通省 木造計画・設計基準の資料（令和7年改定）
-      locator: 耐力壁の配置と柱接合部の引張力
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001884796.pdf#page=81
 - id: columns
   title: 柱と横架材
   principles:
   - id: post
-    number: 4
+    number: 6
     type: rule
     tier: 1
     principle: 上下階の隅柱を分ける条件
@@ -227,14 +246,13 @@ sections:
       correct: B
     conclusion: 同等以上の耐力を接合部で確保すれば、隅を管柱にできます。
     reason: 二層を貫く一本の通し柱は、階の境でも力を伝えます。管柱はその位置で木が途切れるため、上下の柱をつなぐ部分に金物などで力の通り道を作ります。
-    conditions:
+    conditions: &id004
     - 隅柱またはこれに準ずる柱の規定です。金物を付けた事実だけでは足りず、通し柱と同等以上の耐力を確認します。
     display_content:
       rule: 同等以上の耐力を接合部で確保すれば、隅を管柱にできます。
       applicability:
       - 二層を貫く一本の通し柱は、階の境でも力を伝えます。管柱はその位置で木が途切れるため、上下の柱をつなぐ部分に金物などで力の通り道を作ります。
-      numbers_exceptions:
-      - 隅柱またはこれに準ずる柱の規定です。金物を付けた事実だけでは足りず、通し柱と同等以上の耐力を確認します。
+      numbers_exceptions: *id004
       lesson:
         heading: 階の境を通り抜ける力を見る
         mistake: 通し柱を使う原則には例外があります。単に金物があるかではなく、同等以上の耐力を確保したかで見ます。
@@ -242,8 +260,8 @@ sections:
         diagram: timber-post
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P2・13（問題コード 04093）
+      title: 10_木質構造.pdf
+      locator: PDF P2・P13（問題コード 04093）
       supports:
       - statement
       - explanation
@@ -256,8 +274,2239 @@ sections:
       - explanation
       - conditions
       url: https://laws.e-gov.go.jp/law/325CO0000000338
+  - id: cut
+    number: 7
+    type: rule
+    tier: 1
+    principle: 柱の欠取りと所要断面積
+    question:
+      prompt: 施行令の小径から求めた主要な木柱の所要断面積は144cm²、実断面積は180cm²である。仕口で48cm²欠き取るとき、柱の欠取りに関する補強規定について、正しい結論はどちらか。
+      choices:
+        A: 補強を要する割合に達する
+        B: 補強を要する割合に達しない
+      correct: A
+    conclusion: 所要断面積のちょうど3分の1に達し、補強が必要です。
+    reason: 仕口で木を削ると、その場所で力を渡せる繊維が減ります。補強が必要になる境目は、必要な小径から求めた所要断面積で決まります。ここでは144÷3＝48cm²です。
+    conditions: &id005
+    - 「3分の1以上」は48cm²ちょうどを含みます。これより小さい場合も部材の安全確認は必要です。
+    display_content:
+      rule: 所要断面積のちょうど3分の1に達し、補強が必要です。
+      applicability:
+      - 仕口で木を削ると、その場所で力を渡せる繊維が減ります。補強が必要になる境目は、必要な小径から求めた所要断面積で決まります。ここでは144÷3＝48cm²です。
+      numbers_exceptions: *id005
+      lesson:
+        heading: 実際の柱を太くしたら基準も増える？
+        mistake: 実断面積180cm²を3で割った60cm²まで待つと、補強すべき欠取りを見逃します。
+        takeaway: 所要面積で割る。3分の1を含める。
+        diagram: timber-cut
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P2・P13（問題コード 01101）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第43条第4項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+  - id: v3-load
+    number: 8
+    type: rule
+    tier: 3
+    principle: 柱の小径と荷重条件
+    question:
+      prompt: 2025年4月施行の告示第1349号第1の通常の割合式を使う木柱を比べる。壁が付かない方向で、横架材間の鉛直距離は同じとする。屋根の固定荷重が増し、その階の負担する単位面積当たり荷重が大きくなった。式から求める柱の小径について、正しい結論はどちらか。
+      choices:
+        A: 大きくなる
+        B: 変わらない
+      correct: A
+    conclusion: 負担する荷重が増すほど、通常の式で必要な小径は大きくなります。
+    reason: 柱が強く押されると、少しのたわみがさらに曲げを生みます。横から支える間隔が同じでも、押す力が大きい方には太い柱が必要です。式の荷重項は固定荷重と積載荷重の和に比例します。
+    conditions: &id006
+    - 壁が付く方向の扱いや、所定の計算で安全を確認した場合は別に調べます。
+    display_content:
+      lesson:
+        heading: 同じ長さの柱でも必要な太さが変わるのは？
+        mistake: 昔の表の比を固定すると、屋根を重くしても必要な太さが変わらなくなります。
+        takeaway: 横架材の間隔と、その階が負担する荷重を見る。
+        table:
+        - - 固定する条件
+          - 変化させる条件
+          - 必要な小径
+        - - 横架材間の距離
+          - 負担荷重が増加
+          - 大きくなる
+        - - 横架材間の距離
+          - 負担荷重が減少
+          - 小さくなる
+        more_title: 条件を変えると？
+        more: 2025年4月施行の通常式では、従来の表にあった比を一律の下限に使いません。
+      rule: 負担する荷重が増すほど、通常の式で必要な小径は大きくなります。
+      applicability:
+      - 柱が強く押されると、少しのたわみがさらに曲げを生みます。横から支える間隔が同じでも、押す力が大きい方には太い柱が必要です。式の荷重項は固定荷重と積載荷重の和に比例します。
+      numbers_exceptions: *id006
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P2・P13（問題コード 01104）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第43条第1項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+    - kind: notification
+      title: 平成12年建設省告示第1349号
+      locator: 第1（令和6年国土交通省告示第447号による改正）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+    - kind: notification
+      title: 平成12年建設省告示第1349号（令和6年国土交通省告示第447号による改正）
+      locator: 第1第1項ただし書・第2、改正告示PDF P36
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf#page=36
+  - id: three-storey
+    number: 9
+    type: rule
+    tier: 1
+    principle: 三階建て一階の柱の小径
+    question:
+      prompt: 地上3階建ての木造で、1階の主要な柱の小径を張り間方向135mm、桁行方向120mmとした。施行令第43条第2項のただし書を使わない。桁行方向の小径について、正しい結論はどちらか。
+      choices:
+        A: 桁行方向は下限を満たす
+        B: 桁行方向は下限を満たさない
+      correct: B
+    conclusion: 両方向それぞれに135mmが必要で、桁行方向が15mm不足します。
+    reason: 下の階の柱は上の階から来る荷重も受けます。この規定では断面の縦と横に別々の物差しを当て、120mmの側も135mmと比べます。
+    conditions: &id007
+    - 地階を除く階数が3以上の1階が対象です。例外を使うには、柱の上下を所定の方法で緊結し、さらに指定の構造計算で安全を確かめます。
+    display_content:
+      rule: 両方向それぞれに135mmが必要で、桁行方向が15mm不足します。
+      applicability:
+      - 下の階の柱は上の階から来る荷重も受けます。この規定では断面の縦と横に別々の物差しを当て、120mmの側も135mmと比べます。
+      numbers_exceptions: *id007
+      lesson:
+        heading: 断面の短い辺にも物差しを当てる
+        mistake: 張り間方向の135mmで確認を終えると、もう一方の不足を見落とします。
+        takeaway: 1階の二辺を一辺ずつ135mmと比べる。
+        diagram: timber-section
+        related: structure.timber.post-check
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P2・P13（問題コード 03104）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第43条第2項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+  - id: slender
+    number: 10
+    type: rule
+    tier: 1
+    principle: 木柱の有効細長比と限度
+    question:
+      prompt: 構造耐力上主要な木柱の座屈長さは3,600mm、検討する断面の最小断面二次半径は24mmである。有効細長比を座屈長さ÷最小断面二次半径として、施行令の上限と比べるとき、正しい結論はどちらか。
+      choices:
+        A: 上限を満たす
+        B: 上限を超える
+      correct: A
+    conclusion: 有効細長比は150で、150以下という条件を満たします。
+    reason: 座屈長さは、柱が横にはらむときに効く長さです。断面二次半径は断面の曲がりにくさを長さで表した量です。最小値を使うと最も曲がりやすい向きで3,600÷24＝150になります。
+    conditions: &id008
+    - 上限は150以下です。同じ断面で座屈長さが3,624mmになれば151で上限を超えます。
+    display_content:
+      rule: 有効細長比は150で、150以下という条件を満たします。
+      applicability:
+      - 座屈長さは、柱が横にはらむときに効く長さです。断面二次半径は断面の曲がりにくさを長さで表した量です。最小値を使うと最も曲がりやすい向きで3,600÷24＝150になります。
+      numbers_exceptions: *id008
+      lesson:
+        heading: 太さと長さをどう比べる？
+        mistake: 150未満と読むと、ちょうど150の柱を不適合としてしまいます。
+        takeaway: 木柱の有効細長比は150を含む。
+        diagram: timber-buckling
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P2・P13（問題コード 07091）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第43条第6項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+  - id: kerf
+    number: 11
+    type: principle
+    tier: 1
+    principle: 心持ち材の乾燥と背割り
+    question:
+      prompt: 木造住宅の柱に髄を含む心持ち材を使う。見える面に乾燥割れが出るのを抑えたい。裏側から髄の近くまで繊維に沿って切れ目を入れる背割りの採用について、正しい結論はどちらか。
+      choices:
+        A: 割れを誘導するため採用できる
+        B: 割れが他面に広がるため避ける
+      correct: A
+    conclusion: 背割りに開きを集め、見える面に乾燥割れが散るのを抑えます。
+    reason: 髄を含む心持ち材では、木口に年輪が輪になって見えます。乾燥すると年輪に沿う向きが半径方向より大きく縮もうとします。輪を先に一か所切っておくと、切れ目が開いて他の面を引っ張る力が和らぎます。
+    conditions:
+    - 乾燥による割れを制御する加工で、割れを完全に防ぐ保証はありません。
+    display_content:
+      lesson:
+        heading: わざと切ると、なぜ他の面を守れる？
+        mistake: 意図的な切れ目自体は開きます。その一か所の開きと、残りの面の割れを分けて見ます。
+        takeaway: 先に開く場所を決めておく。
+        diagram: timber-kerf
+        more_title: この判断が使える範囲
+        more: 乾燥による割れを制御する加工で、割れを完全に防ぐ保証はありません。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P2（問題コード 06091）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: local_government
+      title: 岐阜県 木材の乾燥と割れの解説
+      locator: PDF P39（心持ち材と収縮の異方性）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.pref.gifu.lg.jp/uploaded/attachment/39726.pdf#page=39
+  - id: lateral
+    number: 12
+    type: principle
+    tier: 1
+    principle: 長方形の梁の横曲げと幅
+    question:
+      prompt: 縦長の長方形断面の木梁で、横座屈を抑えるため横にはらむ曲げへの抵抗を高めたい。材質と支点間距離は同じで、梁幅か梁せいの一方を10％増すとき、正しい結論はどちらか。
+      choices:
+        A: 梁幅を増すほうが効果が大きい
+        B: 梁せいを増すほうが効果が大きい
+      correct: A
+    conclusion: 横曲げに対しては幅を増すほうが効きます。
+    reason: 横にはらむと、断面の左右の縁ほど大きく伸び縮みします。幅を広げると、力を受け持つ木が増え、中心から遠い位置で曲げに抵抗できます。幅をb、せいをhとすると、この向きの断面二次モーメントはhb³/12。幅を10％増すと1.331倍、せいなら1.1倍です。
+    conditions:
+    - 横方向の曲がりにくさの比較です。横座屈耐力にはねじりや横補剛も関わります。
+    display_content:
+      lesson:
+        heading: 曲がる方向を先に決める
+        mistake: せいが3乗で効くのは上下にたわむ曲げです。その式を横向きに使うと大小が逆になります。
+        takeaway: 曲がる向きの寸法が3乗。
+        diagram: timber-lateral
+        more_title: この判断が使える範囲
+        more: 横方向の曲がりにくさの比較です。横座屈耐力にはねじりや横補剛も関わります。
+        related: structure.timber.notch
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P2（問題コード 06092）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: beam-section
+    number: 13
+    type: principle
+    tier: 1
+    principle: 上端を欠いた床梁の曲げに用いる有効断面
+    question:
+      prompt: 単純支持の木製床梁に下向きの等分布荷重が作用する。中央付近の上端を全幅にわたって浅く欠き取り、残る断面は長方形である。この位置で曲げの検討に使う有効断面について、正しい結論はどちらか。
+      choices:
+        A: 欠き取る前の全断面を使える
+        B: 欠き取った残りの正味断面を使える
+      correct: B
+    conclusion: 上端の欠取りを除き、実際に木が残る正味断面を有効断面として使えます。
+    reason: 中央が下がると上端は縮みます。そこを削ると、なくなった部分は圧縮力を受け取れません。曲げを検討する断面の上端は、切欠きの底まで下がります。
+    conditions:
+    - 中央付近の圧縮側の浅い欠取りについての扱いです。割れやせん断、加工の可否は別に確かめます。
+    display_content:
+      lesson:
+        heading: 切り取った帯は力を受け持てる？
+        mistake: 切欠きの両隣で梁が元のせいを保っていても、この位置に全断面を使うと曲げへの抵抗を過大に見積もります。
+        takeaway: 切欠きの位置で梁を輪切りにし、残る高さを見る。
+        diagram: timber-net
+        more_title: 断面の寸法で確かめる
+        more: 幅120mm、せい300mmの梁で、上から全幅を30mm欠けば、残るせいは270mm。正味面積は120×270＝32,400mm²です。曲げの計算ではこの幅と残りのせいから断面係数を求めます。
+        related: structure.timber.notch
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P2・P14（問題コード 06094）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: official_exam
+      title: 2024年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問9 肢4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: purlin
+    number: 14
+    type: principle
+    tier: 1
+    principle: 母屋の継手と曲げの小さい位置
+    question:
+      prompt: 和小屋の母屋を小屋束で支える。束間を単純梁とみなし、等分布荷重による曲げの小さい位置で長さ方向に継ぎたい。支点近くと束間中央なら、正しい結論はどちらか。
+      choices:
+        A: 小屋束の近くが適する
+        B: 小屋束間の中央が適する
+      correct: A
+    conclusion: 曲げが小さい小屋束の近くが適します。
+    reason: 屋根を支える横材が母屋、その下の短い柱が小屋束です。単純梁の曲げモーメントは支点でゼロになり、中央で最大になります。繊維が途切れる継手を大きな曲げから遠ざけます。
+    conditions:
+    - ここでは曲げの比較です。実際にはせん断や継手の加工、連続梁の応力も確認します。
+    display_content:
+      lesson:
+        heading: 母屋のどこで継ぐと曲げが小さい？
+        mistake: 中央は左右対称でせん断力の小さい位置ですが、曲げはそこで最大です。
+        takeaway: 母屋は曲げの山を避けて継ぐ。
+        diagram: timber-moment
+        more_title: 継手と仕口の見分け方
+        more: 母屋を長さ方向に延ばすように二材をつなぐ所が継手です。例えば柱と梁が交わって力を伝える所は仕口です。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P2・P14（問題コード 06093）
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: joints
+  title: 床と軸組の接合
+  principles:
+  - id: v3-strut
+    number: 15
+    type: rule
+    tier: 2
+    principle: 火打ちを省略する条件
+    question:
+      prompt: 木造2階建てで2階の床組の隅に火打材を設けない計画とした。この状態で国土交通大臣の定める基準に従った構造計算を行い、安全を確認した。施行令第46条第3項の取扱いについて、正しい結論はどちらか。
+      choices:
+        A: 床組の火打材を省略できる
+        B: 床組の火打材は別に設ける
+      correct: A
+    conclusion: 火打材がない計画で所定の安全確認をしたので、省略できます。
+    reason: 四隅をつないだだけの床は、横から押すと平行四辺形にゆがみます。火打材を外しても床面と接合部で力を伝えられるかを計算で確認したのがこの例です。
+    conditions: &id009
+    - 床面を固める方法には隅に火打材を入れる方法や、構造用合板を所定の方法で張る方法があります。
+    display_content:
+      lesson:
+        heading: 隅の斜材を省くには何を確かめる？
+        mistake: 壁の量だけを満たしても、壁まで力を届ける床の確認は残ります。
+        takeaway: 省く部材のない状態で安全を確認する。
+      rule: 火打材がない計画で所定の安全確認をしたので、省略できます。
+      applicability:
+      - 四隅をつないだだけの床は、横から押すと平行四辺形にゆがみます。火打材を外しても床面と接合部で力を伝えられるかを計算で確認したのがこの例です。
+      numbers_exceptions: *id009
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P3・P7・P14（問題コード 24102）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第46条第3項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+    - kind: government_spec
+      title: 国土交通省 木造一戸建て住宅の確認申請・審査マニュアル
+      locator: PDF P133（床組・小屋ばり組の水平構面）
+      supports:
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001845916.pdf#page=133
+  - id: floor-retrofit
+    number: 16
+    type: principle
+    tier: 1
+    principle: 吹抜けを囲む火打梁が直接改善する不具合
+    question:
+      prompt: 木造住宅の2階に大きな吹抜けがある。梁や胴差で囲まれた開口の隅に火打梁を入れ、両端を緊結した。地震時に開口の四隅が平行四辺形にゆがむのを抑える効果について、正しい結論はどちらか。
+      choices:
+        A: 床面内のゆがみを抑えられる
+        B: 床面内のゆがみは抑えられない
+      correct: A
+    conclusion: 火打梁は吹抜けの隅を三角形にし、床面内のゆがみを抑えます。
+    reason: 床を上から見ると、四角い開口は地震の横力で平行四辺形にゆがもうとします。隅に斜材を入れると、角度を変えるには斜材を伸ばすか縮める必要があるので、ゆがみにくくなります。
+    conditions:
+    - 梁との接合が十分で、火打梁が伸び縮みに抵抗できる場合です。
+    display_content:
+      lesson:
+        heading: 火打梁が止めるのはどんな動き？
+        mistake: 吹抜けには床板がなくても、縁の梁を斜材でつなげば角を三角形に固められます。
+        takeaway: 床を上から見て、隅の三角形を探す。
+        diagram: timber-floor
+        related: structure.timber.floor-path
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P3・P14（問題コード 05094）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: v3-knee-post
+    number: 17
+    type: principle
+    tier: 1
+    principle: 方づえによる柱の先行破壊
+    question:
+      prompt: 木造で柱の中ほどに取り付く斜材の方づえに水平力を負担させる。方づえと接合部の耐力は確認した。柱が方づえより先に壊れないかについて、正しい結論はどちらか。
+      choices:
+        A: 柱の先行破壊も確認する必要がある
+        B: 柱の先行破壊の確認は省ける
+      correct: A
+    conclusion: 方づえの力で柱が先に壊れないか、柱の曲げと軸力を調べます。
+    reason: 方づえが柱を斜めに押す力を、縦と横に分けます。縦の成分は柱を軸方向に押し、横の成分は支点の間にある柱を横へたわませます。柱が先に壊れないよう、軸力と曲げを合わせて確かめます。
+    conditions:
+    - 方づえ自体、接合部、柱の補強も含めて安全性を確認します。
+    display_content:
+      lesson:
+        heading: 斜めの矢印を二方向に分ける
+        mistake: 方づえや金物が十分強くても、力を受ける柱の中ほどに大きな曲げが生じます。柱が先に折れると、斜材の強さを生かせません。
+        takeaway: 方づえの端で柱を横から押す力を見る。
+        diagram: timber-knee
+        more_title: この判断が使える範囲
+        more: 柱の頭と足元を結ぶ線上の途中に横向きの力が働きます。方づえが長くなって取付け位置が下がると、柱の曲げ方も変わります。
+        related: structure.timber.brace-end
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P3・P17（問題コード 03102）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第46条第2項第二号
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+  - id: combined
+    number: 18
+    type: principle
+    tier: 2
+    principle: 釘とボルトの耐力を足せない理由
+    question:
+      prompt: 木材同士の一つの接合部で釘とボルトを併用した。両者が同じ変形でどれだけ抵抗するかは未確認である。単独で求めた各許容耐力の合計をそのまま設計に使う判断について、正しい結論はどちらか。
+      choices:
+        A: 合計をそのまま使えない
+        B: 合計をそのまま使える
+      correct: A
+    conclusion: 各接合法の許容耐力を単純には足せません。
+    reason: 木材が少しずれた時点を考えます。釘はすでに曲がって抵抗していても、ボルトは孔のすき間が埋まるまで木に当たらないことがあります。それぞれが設計上の耐力を出すずれの大きさは同じとは限りません。
+    conditions:
+    - 併用の性能を別途確認していない通常の接合です。
+    display_content:
+      lesson:
+        heading: 同じずれで二つの力を読む
+        mistake: 単独の値を加えると、それぞれ別のずれで出せる力が同時に出ると仮定してしまいます。
+        takeaway: 同じずれで効く力を見る。単独の許容耐力は単純に足さない。
+        diagram: timber-slip
+        more_title: 図の縦の破線は何を表す？
+        more: 同じずれで二つの線を読みます。一方の耐力が大きくなった段階で他方がどれだけ負担できるか、変形をそろえて確かめます。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P3（問題コード 22092）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: corner
+    number: 19
+    type: identification
+    tier: 1
+    principle: 出隅で胴差同士をつなぐ金物
+    question:
+      prompt: 木造の出隅で、別々の方向から来る胴差同士を帯状の金物で結ぶ。上から見ると金物は通し柱の二つの面に沿って直角に曲がっている。この金物の名称について、正しい結論はどちらか。
+      choices:
+        A: かど金物である
+        B: かね折り金物である
+      correct: B
+    conclusion: 直交する二本の胴差を隅でつなぐのは、かね折り金物です。
+    reason: 胴差は外周で上下階の境を通る横材です。一方の胴差から帯をたどると、柱の角を回り、もう一方の胴差に届きます。
+    conditions:
+    - 伝統的な木造用補強金物の用途を見分けます。
+    display_content:
+      definition: 直交する二本の胴差を隅でつなぐのは、かね折り金物です。
+      distinguishing_conditions:
+      - 胴差は外周で上下階の境を通る横材です。一方の胴差から帯をたどると、柱の角を回り、もう一方の胴差に届きます。
+      - 伝統的な木造用補強金物の用途を見分けます。
+      lesson:
+        heading: 帯の両端が留まる材を探す
+        mistake: かど金物は柱と土台など縦材と横材を結ぶものです。「出隅」という場所の名前では選べません。
+        takeaway: 胴差から胴差へ角を曲がる帯。
+        diagram: timber-corner
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P7・P24（問題コード 04092）
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: wall-strength
+  title: 筋かいと壁の倍率
+  principles:
+  - id: v3-tension
+    number: 20
+    type: rule
+    tier: 1
+    principle: 引張専用の木筋かいの最小寸法
+    question:
+      prompt: 木造軸組に幅90mmの木の筋かいを入れる。引張力だけを負担させ、施行令第45条の木材の寸法規定を使う。厚さの最小値について、正しい結論はどちらか。
+      choices:
+        A: 15mmである
+        B: 30mmである
+      correct: A
+    conclusion: 引張りだけなら、幅90mmで厚さ15mmが下限です。
+    reason: 筋かいが両端から引かれると材はまっすぐに伸びようとします。押されたときのように途中で横へ逃げる座屈は起こりません。
+    conditions: &id010
+    - ここで選ぶのは木材の断面寸法です。端部を緊結し、壁倍率は別に調べます。
+    display_content:
+      lesson:
+        heading: 引かれる斜材はどの断面から？
+        mistake: 押される斜材に必要な厚さまで要求すると、引張りだけを負担する木材の下限を大きく見積もります。
+        takeaway: 木の引張専用は厚さ15mm、幅90mmから。
+        more_title: 条件を変えると？
+        more: 15×90mmの木筋かいは、所定の釘打ちで端部を留める納まりの例があります。
+        diagram: timber-brace
+      rule: 引張りだけなら、幅90mmで厚さ15mmが下限です。
+      applicability:
+      - 筋かいが両端から引かれると材はまっすぐに伸びようとします。押されたときのように途中で横へ逃げる座屈は起こりません。
+      numbers_exceptions: *id010
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P3・P15（問題コード 30094）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第45条第1・2項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+    - kind: government_spec
+      title: 国土交通省 木造一戸建て住宅の確認申請・審査マニュアル
+      locator: PDF P131（表3-24 筋かい端部の接合）
+      supports:
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001845916.pdf#page=131
+  - id: v3-compression
+    number: 21
+    type: rule
+    tier: 1
+    principle: 圧縮も受ける木筋かいの最小寸法
+    question:
+      prompt: 木造の筋かいに厚さ24mm、幅90mmの木材を使いたい。風向きが変わると同じ材が押される設計とする。施行令第45条の木材の寸法規定で、圧縮時の厚さについて、正しい結論はどちらか。
+      choices:
+        A: 下限より9mm厚い
+        B: 下限より6mm薄い
+      correct: B
+    conclusion: 下限は30mmなので、24mmでは6mm足りません。
+    reason: 押された細長い材は、わずかな曲がりから横にはらむ座屈を起こし得ます。圧縮も受ける木材には厚さ30mm以上、幅90mm以上が必要です。
+    conditions: &id011
+    - 幅は下限に達しています。同等材料や認定の適用を考えない例です。
+    display_content:
+      lesson:
+        heading: 風が反対から来たら？
+        mistake: 9mmの余裕は、引張り専用の下限15mmを引いた場合です。
+        takeaway: 押される向きがあれば厚さ30mmから。
+        diagram: timber-brace
+        more_title: 条件を変えると？
+        more: 厚さ30mmでも幅80mmでは、幅の下限90mmを満たしません。
+      rule: 下限は30mmなので、24mmでは6mm足りません。
+      applicability:
+      - 押された細長い材は、わずかな曲がりから横にはらむ座屈を起こし得ます。圧縮も受ける木材には厚さ30mm以上、幅90mm以上が必要です。
+      numbers_exceptions: *id011
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P3・P15（問題コード 03103・01102）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第45条第1・2項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+  - id: brace-cross
+    number: 22
+    type: rule
+    tier: 1
+    principle: 間柱との交差部で守る断面
+    question:
+      prompt: 木造の壁内で1本の筋かいが仕上下地用の間柱と交差する。どちらか一方を欠いて納めたい。筋かいがたすき掛けでないとき、施行令の欠取りの規定について、正しい結論はどちらか。
+      choices:
+        A: 筋かいを欠いて間柱を通す
+        B: 間柱を欠いて筋かいを通す
+      correct: B
+    conclusion: 間柱側で調整し、斜めの筋かいの断面を保ちます。
+    reason: 筋かいは壁が平行四辺形になるのを、長さ方向に引いたり押したりして防ぎます。途中を削ると細い部分に力が集中し、押されたときには折れ曲がりやすくなります。
+    conditions: &id012
+    - 筋かい同士のたすき掛けでやむを得ず欠き、必要な補強をする場合は別です。
+    display_content:
+      rule: 間柱側で調整し、斜めの筋かいの断面を保ちます。
+      applicability:
+      - 筋かいは壁が平行四辺形になるのを、長さ方向に引いたり押したりして防ぎます。途中を削ると細い部分に力が集中し、押されたときには折れ曲がりやすくなります。
+      numbers_exceptions: *id012
+      lesson:
+        heading: 力を端まで運ぶのはどの材？
+        mistake: 間柱はここでは仕上げを支えます。縦の材を残そうと斜材を削ると、肝心の抵抗材を弱めます。
+        takeaway: 間柱との交差では斜めの材を守る。
+        diagram: timber-cross
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P3・P15（問題コード 04094）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第45条第4項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+  - id: brace-end
+    number: 23
+    type: rule
+    tier: 1
+    principle: 筋かいの緊結位置
+    question:
+      prompt: 木造の筋かいの一端を柱と梁の仕口に、他端を仕口から離れた柱の途中に、それぞれ金物で緊結した。壁倍率の算定は行わず、2025年4月施行の令第45条第3項だけで端部の位置を判定するとき、正しい結論はどちらか。
+      choices:
+        A: この配置は位置の条件を満たさない
+        B: この配置は位置の条件を満たす
+      correct: B
+    conclusion: 両端を緊結し、一方を仕口に置いたので、この位置条件を満たします。
+    reason: 仕口は柱と梁などが出合う接合部です。二つの端を固定した上で、そのうち少なくとも一端が仕口に来るかを確かめます。
+    conditions: &id013
+    - 施行令の位置条件の判定です。この結果だけで告示の壁倍率を決めることはできません。
+    display_content:
+      rule: 両端を緊結し、一方を仕口に置いたので、この位置条件を満たします。
+      applicability:
+      - 仕口は柱と梁などが出合う接合部です。二つの端を固定した上で、そのうち少なくとも一端が仕口に来るかを確かめます。
+      numbers_exceptions: *id013
+      lesson:
+        heading: 緊結する端と、仕口に来る端を分ける
+        mistake: 両端に必要なのは緊結です。両端とも仕口に置くことまで同項で求めてはいません。
+        takeaway: 両端を留め、一端以上を仕口へ。
+        diagram: timber-end
+        more_title: 仕口から離れるとなぜ注意が必要？
+        more: 斜めの力が柱の途中に届くと、柱を横から押す成分で曲げが生じます。柱や接合部の安全と、倍率を使うための端部条件を別に確認します。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P7・P15（問題コード 28091）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第45条第3項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+    - kind: official_exam
+      title: 令和8年 一級建築士試験
+      locator: 学科Ⅳ 問9 肢2
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka4_5.pdf
+    - kind: notification
+      title: 昭和56年建設省告示第1100号（令和6年国土交通省告示第447号による改正）
+      locator: 別表第1 備考一（両端の緊結位置）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+  - id: v3-brace-pair
+    number: 24
+    type: rule
+    tier: 2
+    principle: 幅90mmの木筋かいと片掛けの倍率
+    question:
+      prompt: 横架材の上端間の鉛直距離が2.8mの木造軸組に、幅90mmの木筋かいを1本入れる。両端の緊結は各断面の仕様に適合し、面材は使わない。厚さ30mmと45mmについて、告示第1100号の壁倍率の組合せとして、正しい結論はどちらか。
+      choices:
+        A: 30mmは2.0倍、45mmは1.5倍
+        B: 30mmは1.5倍、45mmは2.0倍
+      correct: B
+    conclusion: 幅90mmの片筋かいでは、厚さ30mmなら1.5倍、45mmなら2倍です。
+    reason: 柱と柱の間の斜材が水平力を受け、軸方向に引かれたり押されたりします。厚みが増すと押されたときに面外へ曲がりにくくなります。高さ補正がないこの条件では、厚さ30mmが1.5倍、45mmが2倍です。
+    conditions: &id014
+    - 横架材の上端間の鉛直距離が3.2mを超える場合には、告示の高さによる補正を確認します。
+    display_content:
+      rule: 幅90mmの片筋かいでは、厚さ30mmなら1.5倍、45mmなら2倍です。
+      applicability:
+      - 柱と柱の間の斜材が水平力を受け、軸方向に引かれたり押されたりします。厚みが増すと押されたときに面外へ曲がりにくくなります。高さ補正がないこの条件では、厚さ30mmが1.5倍、45mmが2倍です。
+      numbers_exceptions: *id014
+      lesson:
+        heading: 同じ幅で断面のどこが変わる？
+        mistake: 薄い方を2倍とすると、押されたときに横へ曲がりやすい材を高く評価してしまいます。幅と厚さの順序をそろえます。
+        takeaway: 幅と厚さ、斜材が一本か二本かを確かめる。
+        table:
+        - - 片筋かいの断面
+          - 所定の端部緊結時の倍率
+        - - 30 × 90 mm
+          - '1.5'
+        - - 45 × 90 mm
+          - '2'
+        - - 90 × 90 mm
+          - '3'
+        more_title: 金物を強くしたら倍率も上がる？
+        more: 幅90mmで厚さ30mmの片筋かいは1.5倍です。端部の金物を強くしても木の断面は変わらないため、そのまま厚さ45mmの倍率にはできません。国交省のマニュアルによるZマーク金物の組合せ例は、30×90mmにBP、45×90mmにBP-2です。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P15・P26
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第46条
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_46
+    - kind: notification
+      title: 昭和56年建設省告示第1100号（改正後）
+      locator: 別表第一 木材の筋かい
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf#page=13
+    - kind: government_spec
+      title: 国土交通省 木造一戸建て住宅の確認申請・審査マニュアル
+      locator: PDF P131（表3-24 筋かいプレートの組合せ）
+      supports:
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001845916.pdf#page=131
+  - id: x-brace
+    number: 25
+    type: rule
+    tier: 1
+    principle: 九センチ角のたすき掛け
+    question:
+      prompt: 横架材の上端間の垂直距離が2.8mの木造軸組で、90mm角の木筋かいをたすき掛けにする。面材は使わない。昭和56年建設省告示第1100号の仕様で片掛けの倍率が3のとき、正しい結論はどちらか。
+      choices:
+        A: たすき掛けの倍率は5になる
+        B: たすき掛けの倍率は6になる
+      correct: A
+    conclusion: 90mm角のたすき掛けには倍率5が指定されています。
+    reason: 同じ柱間で2本が交差すると、一方が押され、もう一方は引かれます。90mm角以上は、交差した場合の数値が告示の表に個別に定められています。
+    conditions: &id015
+    - 横架材の上端間は2.8mです。3.2mを超えると筋かいの倍率に高さに応じた補正の確認が必要です。
+    display_content:
+      rule: 90mm角のたすき掛けには倍率5が指定されています。
+      applicability:
+      - 同じ柱間で2本が交差すると、一方が押され、もう一方は引かれます。90mm角以上は、交差した場合の数値が告示の表に個別に定められています。
+      numbers_exceptions: *id015
+      lesson:
+        heading: 掛け算の前に表の例外を読む
+        mistake: 片掛け3を単純に2倍すると6です。他の壁との併用で決まる上限を当てる前に、この筋かい自体に指定された倍率5を読みます。
+        takeaway: 9cm角は片掛け3、たすき掛け5。
+        diagram: timber-xbrace
+        related: structure.timber.cap
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P5・P26（問題コード 07092・29093）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第2・別表第1（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+  - id: cap
+    number: 26
+    prerequisites:
+    - add
+    type: rule
+    tier: 1
+    principle: 併用する軸組の倍率の上限
+    question:
+      prompt: 2025年4月施行の告示を適用する木造軸組で、併用できる壁と筋かいの規定倍率の合計が7.5になった。個別の補正は反映済みで大臣認定は使わない。壁量計算に算入する倍率について、正しい結論はどちらか。
+      choices:
+        A: 5.0となる
+        B: 7.0となる
+      correct: B
+    conclusion: 合算後に上限を当て、倍率7.0で算入します。
+    reason: 二つの仕様の値を足すのが第一段階、告示で認める範囲に収めるのが第二段階です。7.5のうち上限を超える0.5は計算に入れません。
+    conditions: &id016
+    - 告示の併用規定を使う軸組です。個別の認定条件とは区別します。
+    display_content:
+      rule: 合算後に上限を当て、倍率7.0で算入します。
+      applicability:
+      - 二つの仕様の値を足すのが第一段階、告示で認める範囲に収めるのが第二段階です。7.5のうち上限を超える0.5は計算に入れません。
+      numbers_exceptions: *id016
+      lesson:
+        heading: 合計のどこまで算入できる？
+        mistake: 5.0は改正前の合算上限です。現行でも90mm角のたすき掛け自体は5.0ですが、合算の上限とは意味が違います。
+        takeaway: 個別の倍率を確かめ、最後に合算上限7。
+        table:
+        - - 合計
+          - 算入倍率
+        - - '6.5'
+          - '6.5'
+        - - '7.0'
+          - '7.0'
+        - - '7.5'
+          - '7.0'
+        more_title: 旧基準の問題を読むとき
+        more: 2025年4月施行の改正で、告示の組合せの合計に使う上限は5から7になりました。筋かい自体の種類ごとに定めた倍率とは区別します。
+        related: structure.timber.x-brace
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P4・P5・P26（問題コード 19201・04102）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第2第十三号（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+  - id: add
+    number: 27
+    type: rule
+    tier: 1
+    principle: 面材と筋かいの倍率の合算
+    question:
+      prompt: 木造の同じ柱間に、告示仕様で倍率2.0の筋かいと片面に倍率2.5の構造用合板を設ける。軸組の高さによる補正はない。壁量計算に使う倍率について、正しい結論はどちらか。
+      choices:
+        A: 2.5となる
+        B: 4.5となる
+      correct: B
+    conclusion: 同じ区間の二つの倍率を足して4.5とします。
+    reason: 横から押されると、斜めに渡した筋かいが伸び縮みに抵抗し、面材の周囲の釘も合板のずれに抵抗します。この二つを組み合わせる告示仕様では、同じ壁の長さに使う倍率を2.0＋2.5＝4.5とします。
+    conditions: &id017
+    - 告示で認めた組合せに限ります。壁の実長を2倍にしてから4.5を掛けると重複します。
+    display_content:
+      rule: 同じ区間の二つの倍率を足して4.5とします。
+      applicability:
+      - 横から押されると、斜めに渡した筋かいが伸び縮みに抵抗し、面材の周囲の釘も合板のずれに抵抗します。この二つを組み合わせる告示仕様では、同じ壁の長さに使う倍率を2.0＋2.5＝4.5とします。
+      numbers_exceptions: *id017
+      lesson:
+        heading: 同じ柱間に二つの仕組みがあるとき
+        mistake: 2.5を採ると、合板と一緒に働く筋かいの分を落とします。
+        takeaway: 併用条件を確認し、同じ枠の倍率を足す。
+        diagram: timber-panel
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P5・P26（問題コード 01094）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第2第十三号（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+  - id: v3-both
+    number: 28
+    type: rule
+    tier: 2
+    principle: 面材を裏表各一枚にする場合
+    question:
+      prompt: 木造の同じ柱間の表と裏に、片面の倍率が2.5の構造用合板を各1枚張った。それぞれを軸組に告示どおりに釘打ちし、筋かいは使わない。壁量計算に用いるこの軸組の倍率について、正しい結論はどちらか。
+      choices:
+        A: 5.0を見込める
+        B: 2.5まで見込める
+      correct: A
+    conclusion: 両面がそれぞれ有効なので2.5＋2.5＝5.0です。
+    reason: 表側も裏側も、それぞれの釘を介して面材から柱や横架材に力を伝えます。両面の仕様が独立に成立するので、両方の倍率を足せます。
+    conditions: &id018
+    - 表裏の材がそれぞれ告示の条件を満たし、合計が併用上限以内の例です。
+    display_content:
+      lesson:
+        heading: 表と裏の釘はどこに効く？
+        mistake: 柱間が一つでも、抵抗する面が二つあることを見落としやすいところです。
+        takeaway: 表と裏で独立に有効なら加算する。
+        diagram: timber-stack
+      rule: 両面がそれぞれ有効なので2.5＋2.5＝5.0です。
+      applicability:
+      - 表側も裏側も、それぞれの釘を介して面材から柱や横架材に力を伝えます。両面の仕様が独立に成立するので、両方の倍率を足せます。
+      numbers_exceptions: *id018
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P4・P26（問題コード 30093）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第1・第2第十三号（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+    - kind: notification
+      title: 昭和56年建設省告示第1100号（令和6年国土交通省告示第447号による改正）
+      locator: 第1第十三号、第2第十三号、別表第11（面材を併用する組合せ）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+  - id: v3-stack
+    number: 29
+    type: rule
+    tier: 1
+    principle: 面材を片側に重ねた場合
+    question:
+      prompt: 片面で倍率2.5の構造用合板を、同じ側に2枚重ねた木造耐力壁を設ける。1枚張りの告示仕様を根拠に、重ね張りの個別評価を受けずに倍率5.0としてよいかについて、正しい結論はどちらか。
+      choices:
+        A: 2枚分の倍率を算入できる
+        B: 2枚分の倍率を算入できない
+      correct: B
+    conclusion: 同じ面に重ねた枚数だけで倍率を2倍にはできません。
+    reason: 外側の板の釘は内側の板を通ります。釘の木材へのかかり方や板同士のずれが変わるため、1枚張りの試験と同じ働きが二つあるとは言えません。
+    conditions: &id019
+    - 重ね張りを含む別の認定仕様を使う場合は、その適用条件を確認します。
+    display_content:
+      lesson:
+        heading: 重なった2枚の力はどこへ流れる？
+        mistake: 両面に1枚ずつなら、それぞれが直接軸組に留まります。2枚という数だけでは配置を区別できません。
+        takeaway: 同じ側に重ねても枚数倍にはしない。
+        diagram: timber-stack
+      rule: 同じ面に重ねた枚数だけで倍率を2倍にはできません。
+      applicability:
+      - 外側の板の釘は内側の板を通ります。釘の木材へのかかり方や板同士のずれが変わるため、1枚張りの試験と同じ働きが二つあるとは言えません。
+      numbers_exceptions: *id019
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P5（問題コード 03101）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第1・第2第十三号（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+    - kind: notification
+      title: 昭和56年建設省告示第1100号（令和6年国土交通省告示第447号による改正）
+      locator: 第1第十三号、第2第十三号、別表第11（面材を併用する組合せ）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+- id: quantity
+  title: 必要壁量と存在壁量
+  principles:
+  - id: effective
+    number: 30
+    type: principle
+    tier: 1
+    principle: 異なる壁倍率を長さに換算
+    question:
+      prompt: 木造の同じ階、同じ方向に、長さ1.2mで倍率2.5の壁と、長さ2.0mで倍率1.5の壁がある。算入できる壁はこの2枚だけとする。存在壁量について、正しい結論はどちらか。
+      choices:
+        A: 6.0mとなる
+        B: 3.2mとなる
+      correct: A
+    conclusion: 両方が倍率1の壁3.0m分に相当し、合計6.0mです。
+    reason: 倍率は単位長さ当たりの働きを、基準の壁の何倍かで表します。1.2×2.5＝3.0m、2.0×1.5＝3.0mと、一枚ずつ同じ基準の長さに直して足します。
+    conditions:
+    - 有効な長さと適用する倍率は確定しています。
+    display_content:
+      lesson:
+        heading: 二つの壁を同じ物差しに直す
+        mistake: 1.2＋2.0＝3.2mは実長の合計です。短くても倍率が高ければ、長い壁と同じ働きを見込めます。
+        takeaway: 一枚ごとに長さ×倍率、最後に合計。
+        diagram: timber-equivalent
+        more_title: この判断が使える範囲
+        more: 有効な長さと適用する倍率は確定しています。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P4・P18・P20（問題コード 01093）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第3（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+  - id: direction
+    number: 31
+    type: principle
+    tier: 1
+    principle: 力の方向に沿う耐力壁
+    question:
+      prompt: 木造住宅の1階で東西方向の存在壁量を集計する。平面図の耐力壁は東西か南北のいずれかに沿っている。集計する壁の向きについて、正しい結論はどちらか。
+      choices:
+        A: 南北に延びる耐力壁である
+        B: 東西に延びる耐力壁である
+      correct: B
+    conclusion: 東西に力を受けるときは、東西に延びる壁を拾います。
+    reason: 壁の下端を固定し、上端を面に沿って横へ押す場面を考えます。筋かいや面材が壁の形の崩れに抵抗し、力を下へ伝えます。
+    conditions:
+    - 直交する軸組の壁量計算で、斜めの壁はありません。
+    display_content:
+      lesson:
+        heading: 壁を上から一本の線として見る
+        mistake: 南北の壁は東西風を正面から受けますが、その風で建物が東西にずれるのを面内で支えるのは東西の壁です。
+        takeaway: 抵抗する壁の線は力と平行。
+        diagram: timber-direction
+        more_title: この判断が使える範囲
+        more: 直交する軸組の壁量計算で、斜めの壁はありません。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P4・P18・P20（問題コード 05102）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第46条第1項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第3（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+  - id: quake
+    number: 32
+    type: principle
+    tier: 1
+    principle: 地震時に同じ階の二方向を比較
+    question:
+      prompt: 平面が東西12m、南北6mの長方形の木造住宅で、同じ階の地震力に対する必要壁量を算定する。平面の張出しや小屋裏収納はない。南北方向の必要壁量を基準とした東西方向の必要壁量の倍率について、正しい結論はどちらか。
+      choices:
+        A: 2倍になる
+        B: 1倍になる
+      correct: B
+    conclusion: 同じ床面積に同じ係数を掛けるため、どちらも同じ必要壁量です。
+    reason: 地震で揺さぶられる床は、向きを変えて見ても12×6＝72m²です。この階の荷重から決まる地震用の係数も両方向で共通です。床面積に係数を掛けた量は変わりません。
+    conditions:
+    - 地震力に対する必要壁量を比べます。風の影響や実際の壁の配置は別です。
+    display_content:
+      lesson:
+        heading: 揺れる床は何枚ある？
+        mistake: 12÷6＝2は辺の長さの比です。床面積を長辺と短辺に分けて配分はしません。
+        takeaway: 地震は同じ階の床全体を見る。
+        diagram: timber-plan
+        more_title: この判断が使える範囲
+        more: 地震力に対する必要壁量を比べます。風の影響や実際の壁の配置は別です。
+        related: structure.timber.wind-face
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P3・P4・P18（問題コード 04103・01091）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第3（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+    - kind: notification
+      title: 令和7年国土交通省告示第215号
+      locator: 第1条（昭和56年建設省告示第1100号第3の改正）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/content/001879919.pdf
+    - kind: official_exam
+      title: 令和8年 一級建築士試験
+      locator: 学科Ⅳ 問9 肢3
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka4_5.pdf
+  - id: v3-area
+    number: 33
+    type: principle
+    tier: 1
+    principle: 風と地震で使う面積の違い
+    question:
+      prompt: 木造平屋で床面積は60m²、南北方向の風に対する見付面積は28m²である。28m²は床上1.35m以下の部分を除いた値である。南北方向の風圧力による必要壁量を算出するとき、風用の係数を掛ける面積について、正しい結論はどちらか。
+      choices:
+        A: 28m²を使う
+        B: 60m²を使う
+      correct: A
+    conclusion: 風上から見た面積28m²を使います。
+    reason: 風は外壁や屋根の風に向いた面を押します。風向きに直角な鉛直面に建物を写した面積のうち、所定の高さより上を見付面積として使います。
+    conditions:
+    - ここでは高さの処理を終えた数値を与えています。
+    display_content:
+      lesson:
+        heading: 風を受ける建物をどこから見る？
+        mistake: 60m²は真上から見た床の面積です。地震のときに動く建物の重さに結び付く量です。
+        takeaway: 風は立面、地震は床面積を使う。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P3・P4・P18・P19（問題コード 30091・22104）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第3（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+    - kind: notification
+      title: 令和7年国土交通省告示第215号
+      locator: 第1条（昭和56年建設省告示第1100号第3の改正）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/content/001879919.pdf
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第46条第4項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+  - id: wind-face
+    number: 34
+    type: principle
+    tier: 1
+    principle: 風を受ける鉛直投影面
+    question:
+      prompt: 東西12m、南北7mの長方形平面で高さが一定の木造住宅に、西から東へ風が吹く。張出しはない。東西方向の必要壁量を求めるとき、風を受ける見付面積の幅について、正しい結論はどちらか。
+      choices:
+        A: 東西の12mとなる
+        B: 南北の7mとなる
+      correct: B
+    conclusion: 西側から見えている南北7mが投影幅です。
+    reason: 西から見ると、手前に南北7mの壁が見えます。風を受ける建物を風向に直角な面に写した広さが見付面積です。東西12mは奥行きになり、そのまま見付幅には使えません。
+    conditions:
+    - 風に直交する面を見ます。算定対象となる高さは別に決めます。
+    display_content:
+      lesson:
+        heading: 西から家の正面を見ると何が見える？
+        mistake: 12mは力に沿う壁を探すときの向きです。風を受ける面の幅とは直交します。
+        takeaway: 風を受ける面は直角、抵抗壁は平行。
+        diagram: timber-wind
+        more_title: 地震用の面積との使い分け
+        more: 地震では重さを受け持つ床を上から見ます。風では風を受ける面を風上から見ます。床面積が同じでも、風の方向で見える幅は変わります。棟が東西に延びる切妻屋根なら、桁行の東西方向では妻側、張り間の南北方向では平側の立面を使います。
+        related: structure.timber.quake
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P3・P4・P18・P19（問題コード 29091・01092）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第3（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+    - kind: official_exam
+      title: 令和8年 一級建築士試験
+      locator: 学科Ⅳ 問9 肢4
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka4_5.pdf
+  - id: wind-height
+    number: 35
+    prerequisites:
+    - wind-face
+    type: rule
+    tier: 1
+    principle: 見付面積の下端と上階
+    question:
+      prompt: 木造2階建てで1階床面を高さ0mとする。2階床面は3.00m、平らな屋根の上端は6.00m、見付幅は一定で8m。突出物はない。1階の風による必要壁量に使う見付面積について、正しい結論はどちらか。
+      choices:
+        A: 37.2m²となる
+        B: 48.0m²となる
+      correct: A
+    conclusion: 1階床から1.35mを超える部分の面積は37.2m²です。
+    reason: 1階には上階が受けた風の力も伝わります。屋根までを見通して、床から1.35m以下の帯を除きます。高さ6.00−1.35＝4.65mに幅8mを掛けます。
+    conditions: &id020
+    - 1階の見付面積には、2階の外壁と屋根のうち見付けに入る部分も含めます。
+    display_content:
+      rule: 1階床から1.35mを超える部分の面積は37.2m²です。
+      applicability:
+      - 1階には上階が受けた風の力も伝わります。屋根までを見通して、床から1.35m以下の帯を除きます。高さ6.00−1.35＝4.65mに幅8mを掛けます。
+      numbers_exceptions: *id020
+      lesson:
+        heading: どの階の床に物差しを置く？
+        mistake: 48m²は立面全体です。上階を含めますが、下の帯8×1.35＝10.8m²は除きます。
+        takeaway: 検討階の床から1.35mを超えて屋根まで。
+        diagram: timber-height
+        related: structure.timber.wind-storey
+        more_title: 2階の床の高さで止めてもいい？
+        more: 1階の壁は、上階が受ける風の力も土台に伝えます。1階床から1.35mを超える部分は、2階の外壁や屋根も含めて写します。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P4・P19（問題コード 25093・01092）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第3（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+  - id: wind-storey
+    number: 36
+    type: rule
+    tier: 1
+    principle: 階が異なるときの風の見付面積に乗じる係数
+    question:
+      prompt: 木造2階建ての住宅で、風による必要壁量を求める。強風を理由に特定行政庁が指定する区域の外で、1階と2階の見付面積は異なる。見付面積1m²に乗じる告示の数値について、正しい結論はどちらか。
+      choices:
+        A: 1階と2階に同じ数値を用いる
+        B: 1階に2階より大きな数値を用いる
+      correct: A
+    conclusion: 強風の指定区域外では、1階も2階も50cm/m²を使います。
+    reason: 下の階では、上の階が受ける風も考えるため、見付面積が広くなります。面積1m²を何cmの必要壁量に換算するかは区域で決めます。
+    conditions: &id021
+    - 強風の指定区域では、50cm/m²を超え75cm/m²以下の範囲で特定行政庁が定める数値を使います。
+    display_content:
+      rule: 強風の指定区域外では、1階も2階も50cm/m²を使います。
+      applicability:
+      - 下の階では、上の階が受ける風も考えるため、見付面積が広くなります。面積1m²を何cmの必要壁量に換算するかは区域で決めます。
+      numbers_exceptions: *id021
+      lesson:
+        heading: 階で変わるのは係数か、面積か？
+        mistake: 下の階の必要壁量が大きくても、1階の係数を大きくした結果とは限りません。各階の床から測り直した見付面積を比べます。
+        takeaway: 風は区域で係数を選び、階ごとに面積を求める。
+        table:
+        - - 指定区域外の例
+          - 見付面積
+          - 必要壁量
+        - - 1階
+          - 32m²
+          - 32×50＝1,600cm
+        - - 2階
+          - 16m²
+          - 16×50＝800cm
+        related: structure.timber.wind-height
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P4・P19（問題コード 04104）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第3（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+  - id: govern
+    number: 37
+    type: principle
+    tier: 1
+    principle: 地震と風の両方を満たす壁量
+    question:
+      prompt: 木造2階建ての1階で、東西方向の必要壁量は地震で11m、風で14m、存在壁量は13mである。南北方向は必要壁量10m、存在壁量12mである。東西方向の壁量について、正しい結論はどちらか。
+      choices:
+        A: 2m余裕がある
+        B: 1m不足する
+      correct: B
+    conclusion: 風に必要な14mに対して、1m足りません。
+    reason: 同じ13mが二つの条件を別々に満たす必要があります。地震では13−11＝2mの余裕があっても、風では13−14＝−1mです。南北方向に2m余裕があっても、その分を東西方向へ回すことはできません。
+    conditions:
+    - 同じ階・方向で比べ、配置の釣合いは別に確認します。
+    display_content:
+      lesson:
+        heading: 二つの目標に一本の壁量を当てる
+        mistake: 2mは地震についての余裕です。風の不足に振り替えたり、二つの必要量を足したりはしません。
+        takeaway: 地震と風の大きい方に届くかを見る。
+        demo: timber-quantity
+        more_title: もう一方の方向に余裕があれば？
+        more: 風で決まった必要壁量に対し、東西で1m不足、南北で3m余る家を考えます。南北の壁が多くても、東西からの横力に抵抗する東西の壁は依然1m不足です。方向別に確認します。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P3・P18・P20（問題コード 29091）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第3（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+    - kind: notification
+      title: 令和7年国土交通省告示第215号
+      locator: 第1条（昭和56年建設省告示第1100号第3の改正）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/content/001879919.pdf
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第46条第4項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+    prerequisites:
+    - effective
+    - direction
+  - id: v3-threshold
+    number: 38
+    type: rule
+    tier: 3
+    principle: 小屋裏収納を無視できる境界
+    question:
+      prompt: 木造住宅の最上階の床面積は96m²で、この階に属する小屋裏物置が一つある。その水平投影面積は12m²である。告示第1100号第3の地震用壁量計算でこの階に加える小屋裏面積について、正しい結論はどちらか。
+      choices:
+        A: 加算をゼロにできない
+        B: 加算をゼロにできる
+      correct: B
+    conclusion: 12÷96＝1/8なので、小屋裏面積をゼロにできます。
+    reason: 最初に比較するのは物置を真上から写した面積と、その階の床面積です。告示の例外は「8分の1以下」で、ちょうども含みます。
+    conditions: &id022
+    - この扱いは壁量の計算用です。物置の利用条件や階数の判断とは区別します。
+    display_content:
+      lesson:
+        heading: 8分の1ちょうどを含む？
+        mistake: 12m²を少しでも超えると、この例外は使えず、平均の内法高さを使った換算に進みます。
+        takeaway: 投影面積で境界を確かめ、超えたら高さで換算。
+        table:
+        - - 投影面積
+          - 床96m²の1/8と比較
+          - ゼロ扱い
+        - - 12m²
+          - 同じ
+          - できる
+        - - 13m²
+          - 超える
+          - できない
+      rule: 12÷96＝1/8なので、小屋裏面積をゼロにできます。
+      applicability:
+      - 最初に比較するのは物置を真上から写した面積と、その階の床面積です。告示の例外は「8分の1以下」で、ちょうども含みます。
+      numbers_exceptions: *id022
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P4（問題コード 22103・25091）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第3第2項（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+    - kind: notification
+      title: 令和7年国土交通省告示第215号
+      locator: 第1条（昭和56年建設省告示第1100号第3の改正）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/content/001879919.pdf
+  - id: attic
+    number: 39
+    prerequisites:
+    - quake
+    type: rule
+    tier: 2
+    principle: 小屋裏収納の面積補正
+    question:
+      prompt: 木造住宅の最上階80m²に、水平投影面積14m²、平均内法高さ1.2mの小屋裏収納が一つある。告示第1100号第3による地震用壁量計算で、収納分を加えたこの階の面積について、正しい結論はどちらか。
+      choices:
+        A: 94m²とする
+        B: 88m²とする
+      correct: B
+    conclusion: 収納分を8m²に換算し、80＋8＝88m²とします。
+    reason: 収納の水平投影面積14m²は最上階の床面積の1/8、つまり10m²を超えます。収納の容積を高さ2.1mの箱に置き換えると、底の面積は14×1.2÷2.1＝8m²です。この8m²を80m²に加えます。
+    conditions: &id023
+    - この告示の壁量計算では、投影面積がその階の床面積の1/8以下なら加算をゼロにできます。
+    display_content:
+      rule: 収納分を8m²に換算し、80＋8＝88m²とします。
+      applicability:
+      - 収納の水平投影面積14m²は最上階の床面積の1/8、つまり10m²を超えます。収納の容積を高さ2.1mの箱に置き換えると、底の面積は14×1.2÷2.1＝8m²です。この8m²を80m²に加えます。
+      numbers_exceptions: *id023
+      lesson:
+        heading: 低い小屋裏を床と同じ広さで足す？
+        mistake: 94m²は14m²を直接足した値です。小屋裏の高さを反映する換算が抜けています。
+        takeaway: まず1/8を確認し、平均高さを2.1mで割って補正。
+        diagram: timber-attic
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P4（問題コード 22103・25091）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第3第2項（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+    - kind: notification
+      title: 令和7年国土交通省告示第215号
+      locator: 第1条（昭和56年建設省告示第1100号第3の改正）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/content/001879919.pdf
+- id: balance
+  title: 壁の配置と四分割
+  principles:
+  - id: eccentric
+    number: 40
+    type: rule
+    tier: 1
+    principle: 偏心率を使う配置確認
+    question:
+      prompt: 木造2階建ての全階・両方向で所定の方法により偏心率を求め、最大値が0.30となった。告示の壁配置の確認について、正しい結論はどちらか。
+      choices:
+        A: 四分割法による確認を省ける
+        B: 四分割法による確認も要する
+      correct: A
+    conclusion: 全て0.3以下なので、四分割法による追加確認は省けます。
+    reason: 重さの中心が重心、壁などが水平力に抵抗する中心が剛心です。偏心率はこのずれを建物のねじれにくさも考慮して表す値です。階や方向を一つずつ調べ、最大値と上限を比べます。
+    conditions: &id024
+    - 壁の配置を確かめる別の方法として、全階の両方向が0.3以下なら四分割法を省けます。階全体に必要な壁量は別に確認します。
+    display_content:
+      rule: 全て0.3以下なので、四分割法による追加確認は省けます。
+      applicability:
+      - 重さの中心が重心、壁などが水平力に抵抗する中心が剛心です。偏心率はこのずれを建物のねじれにくさも考慮して表す値です。階や方向を一つずつ調べ、最大値と上限を比べます。
+      numbers_exceptions: *id024
+      lesson:
+        heading: どの階、どの向きまで見る？
+        mistake: 0.30は0.3以下に含まれます。各階の平均が0.30という条件なら、超える階が隠れるおそれがあります。
+        takeaway: 全ての階の両方向を調べ、最大値を0.3と比べる。
+        related: structure.timber.strip
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P5・P21（問題コード 18101・05104）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第4（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+  - id: strip
+    number: 41
+    prerequisites:
+    - direction
+    type: rule
+    tier: 1
+    principle: 調べる方向と両端の帯
+    question:
+      prompt: 四分割法で木造住宅の東西方向の壁配置を見る。平面は東西12m、南北8mの長方形である。計算する二つの側端部分について、正しい結論はどちらか。
+      choices:
+        A: 西端と東端から各3mの帯をとる
+        B: 北端と南端から各2mの帯をとる
+      correct: B
+    conclusion: 東西に延びる壁の偏りを見るので、北端と南端から2mずつ取ります。
+    reason: 東西に延びる壁が北に偏ると、東へ揺れたとき南側のほうが大きく動き、床が回りやすくなります。そこで、力に直角な南北8mを4等分し、北端と南端から各2mの帯で壁の偏りを調べます。
+    conditions: &id025
+    - 長方形平面で、各階の外形から測ります。
+    display_content:
+      rule: 東西に延びる壁の偏りを見るので、北端と南端から2mずつ取ります。
+      applicability:
+      - 東西に延びる壁が北に偏ると、東へ揺れたとき南側のほうが大きく動き、床が回りやすくなります。そこで、力に直角な南北8mを4等分し、北端と南端から各2mの帯で壁の偏りを調べます。
+      numbers_exceptions: *id025
+      lesson:
+        heading: 東西に押すのに、なぜ南北を分ける？
+        mistake: 東西12mを4等分した3mの帯で比べるのは南北方向の壁配置です。
+        takeaway: 調べる向きに直角な全幅を4で割る。
+        diagram: timber-strip
+        related: structure.timber.eccentric
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P5・P6・P21（問題コード 07102・18102）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第4（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+  - id: edge
+    number: 42
+    prerequisites:
+    - strip
+    type: rule
+    tier: 1
+    principle: 四分の一の境界線上の壁
+    question:
+      prompt: 木造の四分割法で、南北に延びる耐力壁の中心線全体が、西の側端部分と中央部との境界線に重なる。ほかの算入条件を満たすとき、西側の存在壁量について、正しい結論はどちらか。
+      choices:
+        A: この壁の全長を算入する
+        B: この壁は算入から外す
+      correct: A
+    conclusion: 中心線が境界上にあるので、この壁は全長を拾います。
+    reason: 平面図で壁を厚さのない中心線として見ます。今回はその線が端から端まで境界に重なり、帯の対象として扱う長さが全長になります。
+    conditions: &id026
+    - 壁と境界線が平行に一致する場合です。横切る壁の長さの話とは区別します。
+    display_content:
+      rule: 中心線が境界上にあるので、この壁は全長を拾います。
+      applicability:
+      - 平面図で壁を厚さのない中心線として見ます。今回はその線が端から端まで境界に重なり、帯の対象として扱う長さが全長になります。
+      numbers_exceptions: *id026
+      lesson:
+        heading: 境界に沿う壁を一本の線にする
+        mistake: 壁の厚さの半分が帯から外に出ても、中心線は境界上です。中央部にある壁として除外したり、長さを半分にしたりしません。
+        takeaway: 境界上の中心線も帯に含む。
+        diagram: timber-edge-west
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P5・P21（問題コード 07101）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第4（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+    - kind: official_exam
+      title: 2025年度 一級建築士試験
+      locator: 学科Ⅳ（構造）問10 肢1
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
+  - id: recess-area
+    number: 43
+    prerequisites:
+    - strip
+    type: principle
+    tier: 1
+    principle: 入隅でも四分の一の境界を通して求める側端の必要壁量
+    question:
+      prompt: 木造平屋の東西12m、南北8mの長方形から、北東隅を東西4m、南北1m切り取った。四分割法で東西方向を調べる。地震用の係数は25cm/m²、面積補正はない。北の側端を全体の外形で決めるか、欠けた区間のみ南北7mとして取り直すかで迷った。北側の必要壁量について、正しい結論はどちらか。
+      choices:
+        A: 5.75mとなる
+        B: 5.00mとなる
+      correct: B
+    conclusion: 北の帯の床面積は20m²です。必要壁量は20×25＝500cm、つまり5.00mです。
+    reason: 南北の最も外側の間は8mです。北端から8÷4＝2mの位置に、境界線をまっすぐ通します。長方形の帯12×2＝24m²から、北東の欠け4×1＝4m²を除きます。帯の床20m²に0.25m/m²を掛けると5.00mです。
+    conditions:
+    - 帯に残る床の面積に、側端部分の地震用の係数を掛けます。
+    display_content:
+      lesson:
+        heading: へこんだ所で境界を引き直す？
+        mistake: 5.75mは全床面積92m²を4で割って23m²とした値です。欠けた区間で帯を引き直しても同じ誤りになります。4等分するのは外形の幅です。
+        takeaway: 外形で線を一本引き、その中にある床を数える。
+        diagram: timber-recess
+        more_title: 欠けが帯より深いとき
+        more: 欠けが北から3mに延びても、帯に入る深さは2mまでです。幅4mなら除く面積は4×2で、残る床は16m²です。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P21・P27・P28・P29・P30・P33・P36・P38・P39・P40
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第4（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+    - kind: official_exam
+      title: 令和8年 一級建築士試験
+      locator: 学科Ⅳ 問10
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka4_5.pdf
+    - kind: notification
+      title: 令和7年国土交通省告示第215号
+      locator: 第1条（昭和56年建設省告示第1100号第3の改正）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/jutakukentiku/build/content/001879919.pdf
+    - kind: government_spec
+      title: 改正建築基準法 2階建ての木造一戸建て住宅（軸組構法）等の確認申請・審査マニュアル（2025年施行対応版）
+      locator: 第3章 四分割法「凹凸のある平面の場合の考え方」
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001845916.pdf#page=105
+  - id: v3-canopy
+    number: 44
+    type: rule
+    tier: 1
+    principle: 側端ごとの階数
+    question:
+      prompt: 木造2階建て住宅の四分割法で、1階の東側の側端部分を調べる。この帯は全て下屋で、2階外壁の中心線は帯の内側の境界からさらに西へ1m離れている。東側の必要壁量を算定する階数について、正しい結論はどちらか。
+      choices:
+        A: 平屋として扱える
+        B: 2階建ての1階としてのみ扱う
+      correct: A
+    conclusion: この側端の上には2階がないので、平屋として扱えます。
+    reason: 両端を比べるときは、その部分が支える荷重に応じて必要な量を考えます。東の帯を上まで見通すと、載っているのは下屋の屋根です。
+    conditions: &id027
+    - この帯の上に2階がかかる場合は、同じ条件では判定できません。
+    display_content:
+      lesson:
+        heading: 帯の真上に何が載っている？
+        mistake: 建物全体が2階建てという情報だけで決めると、下屋側の負担を大きく見積もります。
+        takeaway: 側端ごとに上階のかかり方を調べる。
+        table:
+        - - 見る部分
+          - 階数の取り方
+        - - 上に2階がかからない帯
+          - 平屋の扱いが可能
+        - - 上に2階がある帯
+          - 2階建ての1階
+      rule: この側端の上には2階がないので、平屋として扱えます。
+      applicability:
+      - 両端を比べるときは、その部分が支える荷重に応じて必要な量を考えます。東の帯を上まで見通すと、載っているのは下屋の屋根です。
+      numbers_exceptions: *id027
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P6・P34・P35（問題コード 05101）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 改正建築基準法 2階建ての木造一戸建て住宅（軸組構法）等の確認申請・審査マニュアル（2025年施行対応版）
+      locator: 第3章「2階建ての下屋部分の扱い」PDF P105
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001845916.pdf#page=105
+    - kind: notification
+      title: 昭和56年建設省告示第1100号（令和6年国土交通省告示第447号による改正）
+      locator: 第4第一号（側端部分の必要壁量）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+    prerequisites:
+    - strip
+  - id: fill
+    number: 45
+    type: principle
+    tier: 1
+    principle: 一つの側の壁量充足率
+    question:
+      prompt: 四分割法で一方の側端部分の存在壁量が3.2m、必要壁量が4.0mだった。この部分の壁量充足率について、正しい結論はどちらか。
+      choices:
+        A: 1.25となる
+        B: 0.80となる
+      correct: B
+    conclusion: 必要な量を1とすると実際にある量は8割で、充足率は0.80です。
+    reason: 必要な4.0mを基準の1とします。そこに実際にある3.2mを比べるので、存在壁量÷必要壁量＝3.2÷4.0＝0.80です。
+    conditions:
+    - 片方の帯での充足率です。これだけで建物全体や両側の釣合いは判定できません。
+    display_content:
+      lesson:
+        heading: 必要な壁の何割まで用意できた？
+        mistake: 4.0÷3.2＝1.25は今の壁を何倍にすれば必要量に届くかを表し、分子と分母が逆です。
+        takeaway: ある量を要る量で割る。
+        diagram: timber-fill
+        more_title: この判断が使える範囲
+        more: 一つの側端の比です。この値だけでは両側の釣合いは判定できません。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P6・P21・P22・P32・P37（問題コード 04101）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第4（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+  - id: v3-balance
+    number: 46
+    type: rule
+    tier: 1
+    principle: 壁率比の式
+    question:
+      prompt: 木造の四分割法で、同一階・同一方向の二つの側端の壁量充足率が0.60と0.90だった。この方向の壁率比について、正しい結論はどちらか。
+      choices:
+        A: 2/3である
+        B: 3/2である
+      correct: A
+    conclusion: 小さい0.60を大きい0.90で割り、壁率比は2/3です。
+    reason: 必要量に対して確保できた割合が小さい側は、大きい側の何割に当たるかを見ます。大きい側を基準の1とするので、そちらが分母です。
+    conditions: &id028
+    - 充足率は両方とも正の値です。両側が等しいときは壁率比が1になります。
+    display_content:
+      lesson:
+        heading: どちらの充足率を分母に置く？
+        mistake: 3/2は逆に割った結果です。小さい方が大きい方の150％になることはありません。
+        takeaway: 充足率の小さい方を大きい方で割る。
+        table:
+        - - 小さい側
+          - 大きい側
+          - 壁率比
+        - - '0.60'
+          - '0.90'
+          - 2/3
+        - - '0.60'
+          - '0.60'
+          - '1'
+      rule: 小さい0.60を大きい0.90で割り、壁率比は2/3です。
+      applicability:
+      - 必要量に対して確保できた割合が小さい側は、大きい側の何割に当たるかを見ます。大きい側を基準の1とするので、そちらが分母です。
+      numbers_exceptions: *id028
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P5・P6・P21・P31（問題コード 07103・18104）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第4（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+    prerequisites:
+    - fill
+  - id: v3-exception-pair
+    number: 47
+    prerequisites:
+    - fill
+    type: rule
+    tier: 1
+    principle: 壁率比の確認を省ける条件
+    question:
+      prompt: 木造住宅の四分割法で、全階・両方向の各側端の壁量充足率の最小値が、住宅甲では1.00、住宅乙では1.01である。偏心率による確認は行わない。壁率比の基準を満たすかの確認について、正しい結論はどちらか。
+      choices:
+        A: 甲は確認が必要で、乙は省略できる
+        B: 甲も乙も確認が必要である
+      correct: A
+    conclusion: 甲は壁率比を確認します。乙は全ての充足率が1を超えるので確認を省略できます。
+    reason: 必要量と存在量が一致すれば充足率は1です。告示で壁率比による確認を省けるのは、全ての側で必要な量を上回る場合です。
+    conditions: &id029
+    - 確認を省けないことと、計算した壁率比が不適合であることは別です。
+    display_content:
+      rule: 甲は壁率比を確認します。乙は全ての充足率が1を超えるので確認を省略できます。
+      applicability:
+      - 必要量と存在量が一致すれば充足率は1です。告示で壁率比による確認を省けるのは、全ての側で必要な量を上回る場合です。
+      numbers_exceptions: *id029
+      lesson:
+        heading: 等しい場合を含む言葉か確認する
+        mistake: 0.5以上かを確かめる前に、全ての側端で存在壁量が必要壁量を上回っているかを見ます。その場合は比が小さくても例外に該当します。
+        takeaway: 省略は全て1超。1ちょうどは確認へ。
+        table:
+        - - 最小の充足率
+          - 例外による省略
+        - - '1.00'
+          - 不可
+        - - '1.01'
+          - 可
+        related: structure.timber.limit
+        more_title: 条件を変えると？
+        more: 例えば両端が1.00と2.50なら比は0.40です。もし両方が1以上というだけで省けば、この偏りを見落とします。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P5・P6・P21・P31（問題コード 05103・07104）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第4（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+  - id: limit
+    number: 48
+    prerequisites:
+    - v3-balance
+    type: rule
+    tier: 1
+    principle: 壁率比の合否の境界
+    question:
+      prompt: 木造のある階で同じ方向の両側の壁量充足率が0.8と1.6である。偏心率による確認は行わない。四分割法で求めるこの方向の壁率比について、正しい結論はどちらか。
+      choices:
+        A: 壁率比の基準を満たさない
+        B: 壁率比の基準を満たす
+      correct: B
+    conclusion: 壁率比は0.8÷1.6＝0.5で、基準を満たします。
+    reason: 小さい側が大きい側のちょうど半分あります。四分割法で釣合いを確かめるこの基準は0.5以上なので、等号を含みます。
+    conditions: &id030
+    - 各階・両方向で確認します。階全体の必要壁量の充足は別の判定です。
+    display_content:
+      rule: 壁率比は0.8÷1.6＝0.5で、基準を満たします。
+      applicability:
+      - 小さい側が大きい側のちょうど半分あります。四分割法で釣合いを確かめるこの基準は0.5以上なので、等号を含みます。
+      numbers_exceptions: *id030
+      lesson:
+        heading: 小さい側が半分に届く？
+        mistake: 片側が1を下回るだけで不合格とは決まりません。そこで両側の釣合いを比較します。
+        takeaway: 壁率比の境は0.5を含む。
+        demo: timber-balance
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P6・P21・P32・P37（問題コード 04091・07104・18105）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第4（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+  - id: v3-unequal
+    number: 49
+    type: principle
+    tier: 1
+    principle: 両端の面積が違うときの壁率比
+    question:
+      prompt: 四分割法で木造平屋の東西方向を調べる。北の帯の床は12m²、南の帯は24m²。単位床面積当たりの必要壁量は両側とも25cm/m²で、存在壁量はどちらも2.4mである。この方向の壁率比について、正しい結論はどちらか。
+      choices:
+        A: 1.00である
+        B: 0.50である
+      correct: B
+    conclusion: 北の充足率は0.80、南は0.40です。比は0.40÷0.80＝0.50です。
+    reason: 必要量は北が12×0.25＝3m、南が24×0.25＝6mです。存在壁量が同じでも南の床は倍の広さなので、必要量に対する割合は北の半分です。
+    conditions:
+    - 地震用の係数はこの例で与えた値です。面積の加算はありません。
+    display_content:
+      lesson:
+        heading: 同じ長さの壁があれば釣り合う？
+        mistake: 2.4÷2.4は壁そのものの比です。必要量が異なると、充足率の比とは一致しません。
+        takeaway: 各側で必要量を求めてから充足率を比べる。
+        table:
+        - - 側端
+          - 必要壁量
+          - 充足率
+        - - 北 12m²
+          - 3m
+          - 2.4÷3＝0.80
+        - - 南 24m²
+          - 6m
+          - 2.4÷6＝0.40
+        more_title: 壁の量も違うときは？
+        more: 北の必要量が6mで存在量が3m、南の必要量が3mで存在量が2mなら、どちらが手薄でしょう。北は3÷6＝1/2、南は2÷3＝2/3。壁の量は北が多くても、必要量に対する割合は北が小さく、比は（1/2）÷（2/3）＝0.75です。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P22・P29・P30・P33・P36・P39・P40
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 昭和56年建設省告示第1100号
+      locator: 第4（2025年4月施行の基準）
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/common/001746169.pdf
+    prerequisites:
+    - fill
+    - v3-balance
+- id: floors
+  title: 耐震改修と力の伝わり方
+  principles:
+  - id: v3-twist
+    number: 50
+    type: principle
+    tier: 2
+    principle: 偏在と剛床の回転
+    question:
+      prompt: 木造住宅の床を面内に変形しない剛床とみなす。重心は平面中央、東西方向の抵抗の中心は北に偏っている。重心に東向きの水平力を加えたときの床全体の動きについて、正しい結論はどちらか。
+      choices:
+        A: 並進に回転が加わる
+        B: 回転せずに並進する
+      correct: A
+    conclusion: 床は東へ移動しながら、平面内で回転します。
+    reason: 東に押す力と、それに抵抗する力の作用線が南北にずれます。ずれた距離が腕になり、床を回そうとするモーメントが生まれます。
+    conditions:
+    - 壁が負担する力に偏りがある例です。力の作用線が抵抗の中心を通れば、この偏りによる回転は生じません。
+    display_content:
+      lesson:
+        heading: 形の変わらない板は回れる？
+        mistake: 剛床とは板そのものがゆがまないという仮定です。机の上の定規を端で押せば、形を保ったまま回ります。
+        takeaway: 床がゆがむことと、床全体が回ることを分ける。
+        diagram: timber-torsion
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P7（問題コード 22093）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: v3-alignment
+    number: 51
+    type: principle
+    tier: 2
+    principle: 市松状に置いた耐力壁と端の柱
+    question:
+      prompt: 木造2階建ての連続した3区画で、2階は中央の区画、1階は左右の区画に耐力壁を置く。上下の柱は通りがそろい、接合部で軸力を渡せる。2階の壁の両端に生じる引張力と圧縮力を1階の壁付き柱へ渡す配置として、正しい結論はどちらか。
+      choices:
+        A: この配置は有効である
+        B: この配置は有効でない
+      correct: A
+    conclusion: 市松状に配置しても、2階の壁の両端には、直下に1階の壁が付いた柱があります。
+    reason: 左から柱を①②③④とします。2階の壁は②と③の間にあり、転倒しようとすると一方の柱が引かれ、他方は押されます。1階では②が左の壁の右端、③が右の壁の左端です。どちらも力を下へ渡せます。
+    conditions:
+    - 上下の柱がそろい接合部が力を伝える例です。壁の位置のずれに伴う床面の力の伝達も別に確認します。
+    display_content:
+      lesson:
+        heading: 壁の両端の柱を下へたどる
+        mistake: 壁の真下が空いていても、壁の両端の柱には隣の区画の壁が取り付いています。上下で壁の中心だけを比べると見落とします。
+        takeaway: 市松状でも、端の柱から力を下ろせる配置がある。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P7（問題コード 27093）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: floor-path
+    number: 52
+    type: principle
+    tier: 1
+    principle: 上下階の壁のずれを補う床の位置
+    question:
+      prompt: 木造2階建てで、1階と2階の耐力壁の位置がずれている。1階の土台は健全なRC造のべた基礎に緊結されている。上下の壁の間で水平力を伝えるため、構造用合板を梁や桁に直張りして補強する床について、正しい結論はどちらか。
+      choices:
+        A: 2階の床が適している
+        B: 1階の床が適している
+      correct: A
+    conclusion: 上の壁の足元と下の壁の頭をつなぐ2階床を補強します。
+    reason: 上の壁を下へたどると、2階床に着いても真下には下の壁がありません。合板を梁や桁に留めて床を一枚の板のように働かせると、水平力は床を横に伝わり、離れた位置の下の壁へ届きます。
+    conditions:
+    - 壁から床、床から壁まで接合部を通して力を渡せることが前提です。
+    display_content:
+      lesson:
+        heading: 上の壁の力はどの床を横切る？
+        mistake: 1階床は下の壁の足元にあります。この位置にはすでに土台と基礎があり、1階床を固めても上下の壁の間を橋渡しできません。
+        takeaway: 上の壁の足元と下の壁の頭を結ぶ床を見る。
+        diagram: timber-transfer
+        related: structure.timber.floor-retrofit
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P8（問題コード 05093）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: v3-slab
+    number: 53
+    type: principle
+    tier: 1
+    principle: 緊結済みのべた基礎と一階床
+    question:
+      prompt: 既存の木造2階建てで、1階の全ての耐力壁の土台が健全で十分に剛な鉄筋コンクリートのべた基礎に緊結されている。1階の床板だけを構造用合板に替える。壁脚間の水平力の伝達を改善する効果について、正しい結論はどちらか。
+      choices:
+        A: 大きな効果を見込みやすい
+        B: 追加の効果は限られる
+      correct: B
+    conclusion: べた基礎で足元をつないでいるので、1階床の張替えだけによる効果は限られます。
+    reason: 横力を受けた耐力壁の足元から、土台とアンカーを通って一体の基礎に力が流れます。既に剛な面があるところに別の面を加える計画です。
+    conditions:
+    - 基礎のひび割れや土台の緊結不足がある場合は、まずその位置の力の伝達を調べます。
+    display_content:
+      lesson:
+        heading: 壁の足元を既につないでいるものは？
+        mistake: 2階床の下には基礎がありません。上の壁と下の壁をつなぐ床の補強と区別します。
+        takeaway: 壁脚同士をつなぐ経路が既にあるか確かめる。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P8（問題コード 05092）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: v3-settlement
+    number: 54
+    type: principle
+    tier: 1
+    principle: 不同沈下と床補強
+    question:
+      prompt: 木造住宅の一部で地盤が沈み続け、基礎に高低差が生じている。1階床の四隅に火打材を追加する案について、不同沈下の進行を抑える対策としての効果を考えるとき、正しい結論はどちらか。
+      choices:
+        A: この対策だけでは進行を抑えにくい
+        B: この対策だけで進行を抑えやすい
+      correct: A
+    conclusion: 床を面内で固めても、地盤の局所的な沈みは抑えにくいです。
+    reason: 床の隅の斜材は、水平方向に押されて角度が変わるのを抑えます。基礎の高さが場所によって変わる原因は、下で建物を支える地盤にあります。
+    conditions:
+    - 沈下が進行する例です。基礎と地盤の状態、沈下の原因を調べて対策を決めます。
+    display_content:
+      lesson:
+        heading: 地盤の沈みと床のゆがみは同じ向き？
+        mistake: 床の水平剛性の「水平」は、床面を水平に戻すという意味ではありません。
+        takeaway: 変形の向きと原因に合った箇所を補強する。
+        diagram: timber-settle
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P8（問題コード 02102）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: v3-reinforce
+    number: 55
+    type: principle
+    tier: 1
+    principle: 無筋布基礎を一体増し打ちする効果
+    question:
+      prompt: 既存木造住宅の健全な無筋コンクリート布基礎の側面に鉄筋コンクリートを増し打ちする。差し筋をあと施工アンカーで定着させ新旧を一体化した。地震時の基礎の曲げに対する補強として、正しい結論はどちらか。
+      choices:
+        A: 曲げに抵抗する効果は見込めない
+        B: 曲げに抵抗する効果を見込める
+      correct: B
+    conclusion: 無筋の基礎に鉄筋コンクリートを一体化すると、曲げに対する抵抗を高められます。
+    reason: ひび割れが開こうとすると、旧基礎だけでは引張りに抵抗しにくくなります。境を越えて力を渡せば、新たに設けた鉄筋の入る部分にも抵抗を分担させられます。
+    conditions:
+    - 既存部の強度、定着、配筋と接合面を確認して補強する場合です。
+    display_content:
+      lesson:
+        heading: 曲げで引かれる部分の力をどこに渡す？
+        mistake: コンクリートだけでは引張りに弱くても、一体化すれば増し打ちした部分の鉄筋に引張力を伝えられます。
+        takeaway: 差し筋でつなぎ、増し打ち側の鉄筋にも力を渡す。
+        diagram: timber-retrofit
+        more_title: この判断が使える範囲
+        more: 既存部の強度、定着、配筋と接合面を確認して補強する場合です。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P8（問題コード 05091）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: v3-roof
+    number: 56
+    type: principle
+    tier: 1
+    principle: 屋根の軽量化
+    question:
+      prompt: 木造住宅で、重い瓦を軽い屋根材に替えた。耐力壁を変えず、同じ水平加速度を受けるとする。屋根の重さに由来する地震時の水平力について、正しい結論はどちらか。
+      choices:
+        A: 変わらない
+        B: 小さくなる
+      correct: B
+    conclusion: 屋根の質量が減る分、同じ加速度で生じる水平力は小さくなります。
+    reason: 同じ速さで動く重い台車と軽い台車を同じ時間で止めると、重い台車ほど大きな力が要ります。建物でも慣性力は質量と加速度の積です。
+    conditions:
+    - 屋根に作用する地震力の比較です。風の力や壁・接合部の耐力はそれぞれ別に確認します。
+    display_content:
+      lesson:
+        heading: 軽くした屋根を揺らすと？
+        mistake: 壁を増やさなくても、壁が受け持つ力を減らすことで余裕が生まれます。
+        takeaway: 屋根の軽量化で減るのは地震のときに受ける力。
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P8（問題コード 02104）
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: exceptions
+  title: 境界と例外の演習
+  principles:
   - id: post-check
-    number: 5
+    number: 57
     type: rule
     tier: 1
     principle: 所定の構造計算で安全を確認した柱の小径と割合式
@@ -269,14 +2518,13 @@ sections:
       correct: B
     conclusion: 所定の構造計算で安全を確認したため、通常の割合式の適用を省けます。
     reason: 小径は検討する向きの柱の太さです。柱を横から支える梁などの間が長いほど、柱は横にはらみやすくなります。通常は横架材間の垂直距離に対して必要な太さを求めます。ここでは告示第2の計算で安全を確かめたので、第1のただし書が使えます。
-    conditions:
+    conditions: &id031
     - 壁が付く方向の扱いとは別の例外です。有効細長比などの確認は残ります。
     display_content:
       rule: 所定の構造計算で安全を確認したため、通常の割合式の適用を省けます。
       applicability:
       - 小径は検討する向きの柱の太さです。柱を横から支える梁などの間が長いほど、柱は横にはらみやすくなります。通常は横架材間の垂直距離に対して必要な太さを求めます。ここでは告示第2の計算で安全を確かめたので、第1のただし書が使えます。
-      numbers_exceptions:
-      - 壁が付く方向の扱いとは別の例外です。有効細長比などの確認は残ります。
+      numbers_exceptions: *id031
       lesson:
         heading: 横架材の間隔は何に使う？
         mistake: 壁がない場合でも、所定の計算をしたかで扱いが分かれます。計算の種類を問わず省けるわけではありません。
@@ -287,8 +2535,8 @@ sections:
         related: structure.timber.three-storey
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P2・13（問題コード 01104）
+      title: 10_木質構造.pdf
+      locator: PDF P2・P13（問題コード 01104）
       supports:
       - statement
       - explanation
@@ -325,208 +2573,10 @@ sections:
       - explanation
       - conditions
       url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: cut
-    number: 6
-    type: rule
-    tier: 2
-    principle: 柱の欠取りと所要断面積
-    question:
-      prompt: 施行令の小径から求めた主要な木柱の所要断面積は144cm²、実断面積は180cm²である。仕口で48cm²欠き取るとき、柱の欠取りに関する補強規定について、正しい結論はどちらか。
-      choices:
-        A: 補強を要する割合に達する
-        B: 補強を要する割合に達しない
-      correct: A
-    conclusion: 所要断面積のちょうど3分の1に達し、補強が必要です。
-    reason: 仕口で木を削ると、その場所で力を渡せる繊維が減ります。補強が必要になる境目は、必要な小径から求めた所要断面積で決まります。ここでは144÷3＝48cm²です。
-    conditions:
-    - 「3分の1以上」は48cm²ちょうどを含みます。これより小さい場合も部材の安全確認は必要です。
-    display_content:
-      rule: 所要断面積のちょうど3分の1に達し、補強が必要です。
-      applicability:
-      - 仕口で木を削ると、その場所で力を渡せる繊維が減ります。補強が必要になる境目は、必要な小径から求めた所要断面積で決まります。ここでは144÷3＝48cm²です。
-      numbers_exceptions:
-      - 「3分の1以上」は48cm²ちょうどを含みます。これより小さい場合も部材の安全確認は必要です。
-      lesson:
-        heading: 実際の柱を太くしたら基準も増える？
-        mistake: 実断面積180cm²を3で割った60cm²まで待つと、補強すべき欠取りを見逃します。
-        takeaway: 所要面積で割る。3分の1を含める。
-        diagram: timber-cut
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P2・13（問題コード 01101）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第43条第4項
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338
-  - id: slender
-    number: 7
-    type: rule
-    tier: 1
-    principle: 木柱の有効細長比と限度
-    question:
-      prompt: 構造耐力上主要な木柱の座屈長さは3,600mm、検討する断面の最小断面二次半径は24mmである。有効細長比を座屈長さ÷最小断面二次半径として、施行令の上限と比べるとき、正しい結論はどちらか。
-      choices:
-        A: 上限を満たす
-        B: 上限を超える
-      correct: A
-    conclusion: 有効細長比は150で、150以下という条件を満たします。
-    reason: 座屈長さは、柱が横にはらむときに効く長さです。断面二次半径は断面の曲がりにくさを長さで表した量です。最小値を使うと最も曲がりやすい向きで3,600÷24＝150になります。
-    conditions:
-    - 上限は150以下です。同じ断面で座屈長さが3,624mmになれば151で上限を超えます。
-    display_content:
-      rule: 有効細長比は150で、150以下という条件を満たします。
-      applicability:
-      - 座屈長さは、柱が横にはらむときに効く長さです。断面二次半径は断面の曲がりにくさを長さで表した量です。最小値を使うと最も曲がりやすい向きで3,600÷24＝150になります。
-      numbers_exceptions:
-      - 上限は150以下です。同じ断面で座屈長さが3,624mmになれば151で上限を超えます。
-      lesson:
-        heading: 太さと長さをどう比べる？
-        mistake: 150未満と読むと、ちょうど150の柱を不適合としてしまいます。
-        takeaway: 木柱の有効細長比は150を含む。
-        diagram: timber-buckling
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P2・13（問題コード 07091）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第43条第6項
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338
-  - id: three-storey
-    number: 8
+  - id: notch
+    number: 58
     type: rule
     tier: 3
-    principle: 三階建て一階の柱の小径
-    question:
-      prompt: 地上3階建ての木造で、1階の主要な柱の小径を張り間方向135mm、桁行方向120mmとした。施行令第43条第2項のただし書を使わない。桁行方向の小径について、正しい結論はどちらか。
-      choices:
-        A: 桁行方向は下限を満たす
-        B: 桁行方向は下限を満たさない
-      correct: B
-    conclusion: 両方向それぞれに135mmが必要で、桁行方向が15mm不足します。
-    reason: 下の階の柱は上の階から来る荷重も受けます。この規定では断面の縦と横に別々の物差しを当て、120mmの側も135mmと比べます。
-    conditions:
-    - 地階を除く階数が3以上の1階が対象です。例外を使うには、柱の上下を所定の方法で緊結し、さらに指定の構造計算で安全を確かめます。
-    display_content:
-      rule: 両方向それぞれに135mmが必要で、桁行方向が15mm不足します。
-      applicability:
-      - 下の階の柱は上の階から来る荷重も受けます。この規定では断面の縦と横に別々の物差しを当て、120mmの側も135mmと比べます。
-      numbers_exceptions:
-      - 地階を除く階数が3以上の1階が対象です。例外を使うには、柱の上下を所定の方法で緊結し、さらに指定の構造計算で安全を確かめます。
-      lesson:
-        heading: 断面の短い辺にも物差しを当てる
-        mistake: 張り間方向の135mmで確認を終えると、もう一方の不足を見落とします。
-        takeaway: 1階の二辺を一辺ずつ135mmと比べる。
-        diagram: timber-section
-        related: structure.timber.post-check
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P2・13（問題コード 03104）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第43条第2項
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338
-  - id: kerf
-    number: 9
-    type: principle
-    tier: 2
-    principle: 心持ち材の乾燥と背割り
-    question:
-      prompt: 中心に髄を含む木の角柱で、裏面から髄の近くまで繊維に沿って切れ目を入れる背割りを行う。乾燥時に他の面に生じる割れについて、正しい結論はどちらか。
-      choices:
-        A: 他の面の割れを抑える効果がある
-        B: 他の面の割れを広げる作用がある
-      correct: A
-    conclusion: 背割りに開きを集め、見える面に乾燥割れが散るのを抑えます。
-    reason: 髄を含む心持ち材では、木口に年輪が輪になって見えます。乾燥すると年輪に沿う向きが半径方向より大きく縮もうとします。輪を先に一か所切っておくと、切れ目が開いて他の面を引っ張る力が和らぎます。
-    conditions:
-    - 乾燥による割れを制御する加工で、割れを完全に防ぐ保証はありません。
-    display_content:
-      lesson:
-        heading: わざと切ると、なぜ他の面を守れる？
-        mistake: 意図的な切れ目自体は開きます。その一か所の開きと、残りの面の割れを分けて見ます。
-        takeaway: 先に開く場所を決めておく。
-        diagram: timber-kerf
-        more_title: この判断が使える範囲
-        more: 乾燥による割れを制御する加工で、割れを完全に防ぐ保証はありません。
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P2（問題コード 06091）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: local_government
-      title: 岐阜県 木材の乾燥と割れの解説
-      locator: PDF P39（心持ち材と収縮の異方性）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.pref.gifu.lg.jp/uploaded/attachment/39726.pdf#page=39
-  - id: lateral
-    number: 10
-    type: principle
-    tier: 2
-    principle: 長方形の梁の横曲げと幅
-    question:
-      prompt: 縦長の長方形断面の木梁で、横座屈を抑えるため横にはらむ曲げへの抵抗を高めたい。材質と支点間距離は同じで、梁幅か梁せいの一方を10％増すとき、正しい結論はどちらか。
-      choices:
-        A: 梁幅を増すほうが効果が大きい
-        B: 梁せいを増すほうが効果が大きい
-      correct: A
-    conclusion: 横曲げに対しては幅を増すほうが効きます。
-    reason: 横にはらむと、断面の左右の縁ほど大きく伸び縮みします。幅を広げると、力を受け持つ木が増え、中心から遠い位置で曲げに抵抗できます。幅をb、せいをhとすると、この向きの断面二次モーメントはhb³/12。幅を10％増すと1.331倍、せいなら1.1倍です。
-    conditions:
-    - 横方向の曲がりにくさの比較です。横座屈耐力にはねじりや横補剛も関わります。
-    display_content:
-      lesson:
-        heading: 曲がる方向を先に決める
-        mistake: せいが3乗で効くのは上下にたわむ曲げです。その式を横向きに使うと大小が逆になります。
-        takeaway: 曲がる向きの寸法が3乗。
-        diagram: timber-lateral
-        more_title: この判断が使える範囲
-        more: 横方向の曲がりにくさの比較です。横座屈耐力にはねじりや横補剛も関わります。
-        related: structure.timber.notch
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P2（問題コード 06092）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: notch
-    number: 11
-    type: rule
-    tier: 1
     principle: 梁中央の下縁と引張り
     question:
       prompt: 木造の単純支持の床梁に下向きの等分布荷重がかかる。中央付近に耐力上支障のある欠込みを計画した。施行令第44条が特に禁じる位置について、正しい結論はどちらか。
@@ -536,14 +2586,13 @@ sections:
       correct: A
     conclusion: 中央付近の下側に、耐力を損なう欠込みは設けられません。
     reason: 両端で支えた梁の中央が下がると、上の繊維は縮み、下の繊維は伸びます。下側を切ると引張りを運ぶ長い繊維が途切れ、切り口に力も集中します。
-    conditions:
+    conditions: &id032
     - 中央付近の下側に関する条文です。ほかの位置の安全性も個別に確認します。
     display_content:
       rule: 中央付近の下側に、耐力を損なう欠込みは設けられません。
       applicability:
       - 両端で支えた梁の中央が下がると、上の繊維は縮み、下の繊維は伸びます。下側を切ると引張りを運ぶ長い繊維が途切れ、切り口に力も集中します。
-      numbers_exceptions:
-      - 中央付近の下側に関する条文です。ほかの位置の安全性も個別に確認します。
+      numbers_exceptions: *id032
       lesson:
         heading: たわんだ梁の外側をなぞる
         mistake: 上側には圧縮が生じます。荷重を載せる面と、引張りで開く側は違います。
@@ -552,8 +2601,8 @@ sections:
         related: structure.timber.beam-section
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P2・14（問題コード 06094）
+      title: 10_木質構造.pdf
+      locator: PDF P14
       supports:
       - statement
       - explanation
@@ -566,382 +2615,85 @@ sections:
       - explanation
       - conditions
       url: https://laws.e-gov.go.jp/law/325CO0000000338
-  - id: beam-section
-    number: 12
-    type: principle
-    tier: 2
-    principle: 上端を欠いた床梁の曲げに用いる有効断面
-    question:
-      prompt: 単純支持の木製床梁に下向きの等分布荷重が作用する。中央付近の上端を全幅にわたって浅く欠き取り、残る断面は長方形である。この位置で曲げの検討に使う有効断面について、正しい結論はどちらか。
-      choices:
-        A: 欠き取る前の全断面を使える
-        B: 欠き取った残りの正味断面を使える
-      correct: B
-    conclusion: 上端の欠取りを除き、実際に木が残る正味断面を有効断面として使えます。
-    reason: 中央が下がると上端は縮みます。そこを削ると、なくなった部分は圧縮力を受け取れません。曲げを検討する断面の上端は、切欠きの底まで下がります。
-    conditions:
-    - 中央付近の圧縮側の浅い欠取りについての扱いです。割れやせん断、加工の可否は別に確かめます。
-    display_content:
-      lesson:
-        heading: 切り取った帯は力を受け持てる？
-        mistake: 切欠きの両隣で梁が元のせいを保っていても、この位置に全断面を使うと曲げへの抵抗を過大に見積もります。
-        takeaway: 切欠きの位置で梁を輪切りにし、残る高さを見る。
-        diagram: timber-net
-        more_title: 断面の寸法で確かめる
-        more: 幅120mm、せい300mmの梁で、上から全幅を30mm欠けば、残るせいは270mm。正味面積は120×270＝32,400mm²です。曲げの計算ではこの幅と残りのせいから断面係数を求めます。
-        related: structure.timber.notch
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P2・14（問題コード 06094）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 2024年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問9 肢4
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-    prerequisites:
-    - notch
-  - id: purlin
-    number: 13
-    type: principle
-    tier: 2
-    principle: 母屋の継手と曲げの小さい位置
-    question:
-      prompt: 和小屋の母屋を小屋束で支える。束間を単純梁とみなし、等分布荷重による曲げの小さい位置で長さ方向に継ぎたい。支点近くと束間中央なら、正しい結論はどちらか。
-      choices:
-        A: 小屋束の近くが適する
-        B: 小屋束間の中央が適する
-      correct: A
-    conclusion: 曲げが小さい小屋束の近くが適します。
-    reason: 屋根を支える横材が母屋、その下の短い柱が小屋束です。単純梁の曲げモーメントは支点でゼロになり、中央で最大になります。繊維が途切れる継手を大きな曲げから遠ざけます。
-    conditions:
-    - ここでは曲げの比較です。実際にはせん断や継手の加工、連続梁の応力も確認します。
-    display_content:
-      lesson:
-        heading: 母屋のどこで継ぐと曲げが小さい？
-        mistake: 中央は左右対称でせん断力の小さい位置ですが、曲げはそこで最大です。
-        takeaway: 母屋は曲げの山を避けて継ぐ。
-        diagram: timber-moment
-        more_title: 継手と仕口の見分け方
-        more: 母屋を長さ方向に延ばすように二材をつなぐ所が継手です。例えば柱と梁が交わって力を伝える所は仕口です。
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P2・23（問題コード 06093）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P23
-      supports:
-      - statement
-      - explanation
-      - conditions
-- id: joints
-  title: 筋かいと接合部
-  principles:
-  - id: brace-role
-    number: 14
+  - id: roof
+    number: 59
     type: rule
     tier: 1
-    principle: 引張専用と圧縮兼用での木筋かいの寸法の使い分け
+    principle: 小屋組の振れ止めの省略
     question:
-      prompt: 木造軸組の筋かいに厚さ24mm、幅90mmの木材を使う。施行令第45条の木材の寸法規定を適用し、同等材料や認定の扱いは使わない。寸法を満たす用途について、正しい結論はどちらか。
+      prompt: 木造2階建ての小屋組について、振れ止めを設けない状態で、国土交通大臣が定める基準に従った構造計算により安全を確認した。施行令第46条第3項の適用について、正しい結論はどちらか。
       choices:
-        A: 引張り専用でも圧縮兼用でも使える
-        B: 引張り専用で使え、圧縮兼用では使えない
+        A: 小屋組の振れ止めを省略できない
+        B: 小屋組の振れ止めを省略できる
       correct: B
-    conclusion: 厚さ24mmは引張り専用には使えます。圧縮も受けるには6mm不足します。
-    reason: 薄い板の両端を押すと板は横に逃げてたわむことがあります。これが座屈です。引く場合には起きないため、両方を負担するなら圧縮用の厚さを確保します。
-    conditions:
-    - 同条の木材の寸法を比べています。幅90mmは両方の下限を満たします。
+    conclusion: 所定の計算で省略した状態の安全が確かめられたので、振れ止めを省けます。
+    reason: 屋根を支える小屋組が横に倒れ込む動きを抑えるのが振れ止めです。設けるのが原則ですが、その動きに対する安全を所定の計算で確かめる方法もあります。
+    conditions: &id033
+    - 大臣が定める基準に従った安全確認が必要です。
     display_content:
-      rule: 厚さ24mmは引張り専用には使えます。圧縮も受けるには6mm不足します。
+      rule: 所定の計算で省略した状態の安全が確かめられたので、振れ止めを省けます。
       applicability:
-      - 薄い板の両端を押すと板は横に逃げてたわむことがあります。これが座屈です。引く場合には起きないため、両方を負担するなら圧縮用の厚さを確保します。
-      numbers_exceptions:
-      - 同条の木材の寸法を比べています。幅90mmは両方の下限を満たします。
+      - 屋根を支える小屋組が横に倒れ込む動きを抑えるのが振れ止めです。設けるのが原則ですが、その動きに対する安全を所定の計算で確かめる方法もあります。
+      numbers_exceptions: *id033
       lesson:
-        heading: 同じ板でも、押されると何が起きる？
-        mistake: 15mmを超えただけでは圧縮に使えません。30−24＝6mmの不足です。
-        takeaway: 木の筋かいは引き15、押し30、幅はどちらも90mm。
+        heading: 省略した状態を何で確かめた？
+        mistake: 壁量計算を済ませたという条件だけでは、この例外を使えません。設問では小屋組の安全まで確認済みです。
+        takeaway: 振れ止めの例外は所定の計算とセット。
+        diagram: timber-roof
+    sources:
+    - kind: study_material
+      title: 10_木質構造.pdf
+      locator: PDF P7（問題コード 01103）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第46条第3項
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+  - id: v3-light-cross
+    number: 60
+    type: rule
+    tier: 2
+    principle: 30mm厚の筋かいのたすき掛け
+    question:
+      prompt: 木造軸組に、厚さ30mm、幅90mmの木筋かいを交差させて2本入れた。横架材上端間の鉛直距離は2.8mで、各端部と交差部は告示仕様を満たす。片掛けが1.5のとき、このたすき掛けの壁倍率について、正しい結論はどちらか。
+      choices:
+        A: 3.0となる
+        B: 1.5となる
+      correct: A
+    conclusion: この断面では片掛けの2倍、1.5×2＝3.0です。
+    reason: 斜材を逆向きに加えると、一方が引かれるときに他方が押され、どちらも抵抗します。この仕様では告示が片掛けの数値を2倍する扱いを定めています。
+    conditions: &id034
+    - 同じ高さでも、断面が90mm角のたすき掛けには別の値が定められています。
+    display_content:
+      lesson:
+        heading: 細い筋かいを交差させると？
+        mistake: 1本しか効かないと考えると、圧縮も負担する木筋かいの働きを見落とします。
+        takeaway: まず断面を見てから、たすき掛けの倍率を選ぶ。
         table:
-        - - 負担する力
-          - 厚さの下限
-          - 幅の下限
-        - - 引張りのみ
-          - 15mm
-          - 90mm
-        - - 圧縮を含む
-          - 30mm
-          - 90mm
-        diagram: timber-brace
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P3・15（問題コード 03103・30094）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第45条第1・2項
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338
-  - id: brace-end
-    number: 15
-    type: rule
-    tier: 1
-    principle: 筋かいの緊結位置
-    question:
-      prompt: 2025年4月時点の施行令第45条第3項で木造の筋かい端部を確認する。一端は柱と梁の仕口に、他端は仕口から離れた柱の途中に、それぞれ金物で緊結した。同項の位置の条件について、正しい結論はどちらか。
-      choices:
-        A: 仕口での緊結は両端に必要である
-        B: 仕口での緊結は一端で足りる
-      correct: B
-    conclusion: 両端を緊結し、一方を仕口に置いたので、この位置条件を満たします。
-    reason: 仕口は柱と梁などが出合う接合部です。二つの端を固定した上で、そのうち少なくとも一端が仕口に来るかを確かめます。
-    conditions:
-    - この設問は令第45条第3項の位置条件です。告示の筋かい倍率を使う場合は、両端を仕口またはその周辺に緊結する条件を別に確かめます。
-    display_content:
-      rule: 両端を緊結し、一方を仕口に置いたので、この位置条件を満たします。
+        - - 断面（mm）
+          - 片掛け
+          - たすき掛け
+        - - 30×90
+          - '1.5'
+          - '3'
+        - - 90×90
+          - '3'
+          - '5'
+      rule: この断面では片掛けの2倍、1.5×2＝3.0です。
       applicability:
-      - 仕口は柱と梁などが出合う接合部です。二つの端を固定した上で、そのうち少なくとも一端が仕口に来るかを確かめます。
-      numbers_exceptions:
-      - この設問は令第45条第3項の位置条件です。告示の筋かい倍率を使う場合は、両端を仕口またはその周辺に緊結する条件を別に確かめます。
-      lesson:
-        heading: 緊結する端と、仕口に来る端を分ける
-        mistake: 両端に必要なのは緊結です。両端とも仕口に置くことまで同項で求めてはいません。
-        takeaway: 両端を留め、一端以上を仕口へ。
-        diagram: timber-end
-        more_title: 仕口から離れるとなぜ注意が必要？
-        more: 斜めの力が柱の途中に届くと、柱を横から押す成分で曲げが生じます。緊結位置の規定を満たしても、柱や接合部の安全は別に確認します。
-        related: structure.timber.knee
+      - 斜材を逆向きに加えると、一方が引かれるときに他方が押され、どちらも抵抗します。この仕様では告示が片掛けの数値を2倍する扱いを定めています。
+      numbers_exceptions: *id034
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P7・15（問題コード 28091）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第45条第3項
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338
-    - kind: official_exam
-      title: 令和8年 一級建築士試験
-      locator: 学科Ⅳ 問9 肢2
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka4_5.pdf
-    - kind: notification
-      title: 昭和56年建設省告示第1100号（令和6年国土交通省告示第447号による改正）
-      locator: 別表第1 備考一（両端の緊結位置）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-  - id: brace-cross
-    number: 16
-    type: rule
-    tier: 2
-    principle: 間柱との交差部で守る断面
-    question:
-      prompt: 木造の壁内で1本の筋かいが仕上下地用の間柱と交差する。どちらか一方を欠いて納めたい。筋かいがたすき掛けでないとき、施行令の欠取りの規定について、正しい結論はどちらか。
-      choices:
-        A: 筋かいを欠いて間柱を通す
-        B: 間柱を欠いて筋かいを通す
-      correct: B
-    conclusion: 間柱側で調整し、斜めの筋かいの断面を保ちます。
-    reason: 筋かいは壁が平行四辺形になるのを、長さ方向に引いたり押したりして防ぎます。途中を削ると細い部分に力が集中し、押されたときには折れ曲がりやすくなります。
-    conditions:
-    - 筋かい同士のたすき掛けでやむを得ず欠き、必要な補強をする場合は別です。
-    display_content:
-      rule: 間柱側で調整し、斜めの筋かいの断面を保ちます。
-      applicability:
-      - 筋かいは壁が平行四辺形になるのを、長さ方向に引いたり押したりして防ぎます。途中を削ると細い部分に力が集中し、押されたときには折れ曲がりやすくなります。
-      numbers_exceptions:
-      - 筋かい同士のたすき掛けでやむを得ず欠き、必要な補強をする場合は別です。
-      lesson:
-        heading: 力を端まで運ぶのはどの材？
-        mistake: 間柱はここでは仕上げを支えます。縦の材を残そうと斜材を削ると、肝心の抵抗材を弱めます。
-        takeaway: 間柱との交差では斜めの材を守る。
-        diagram: timber-cross
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P3・15（問題コード 04094）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第45条第4項
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338
-  - id: knee
-    number: 17
-    type: principle
-    tier: 2
-    principle: 方づえが柱に伝える力
-    question:
-      prompt: 木造軸組で柱と梁の隅に短い斜材の方づえを入れた。方づえは柱の途中に取り付き、水平力を負担する。方づえから柱に伝わる力による柱の応力について、正しい結論はどちらか。
-      choices:
-        A: 柱の軸力と曲げを考える
-        B: 柱の軸力だけを考える
-      correct: A
-    conclusion: 方づえが柱を横から押すため、柱に生じる曲げを確認します。
-    reason: 方づえが柱を斜めに押す力を、縦と横に分けます。縦の成分は柱を軸方向に押し、横の成分は支点の間にある柱を横へたわませます。柱が先に壊れないよう、軸力と曲げを合わせて確かめます。
-    conditions:
-    - 方づえ自体、接合部、柱の補強も含めて安全性を確認します。
-    display_content:
-      lesson:
-        heading: 斜めの矢印を二方向に分ける
-        mistake: 方づえに軸力しか生じないモデルでも、柱に伝わる力は斜めです。柱の軸力だけを調べると横から押す成分を見落とします。
-        takeaway: 方づえの端で柱を横から押す力を見る。
-        diagram: timber-knee
-        more_title: この判断が使える範囲
-        more: 方づえ自体、接合部、柱の補強も含めて安全性を確認します。
-        related: structure.timber.brace-end
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P3・17（問題コード 03102）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第46条第2項第二号
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338
-  - id: corner
-    number: 18
-    type: identification
-    tier: 3
-    principle: 出隅で胴差同士をつなぐ金物
-    question:
-      prompt: 木造の出隅で、別々の方向から来る胴差同士を帯状の金物で結ぶ。上から見ると金物は通し柱の二つの面に沿って直角に曲がっている。この金物の名称について、正しい結論はどちらか。
-      choices:
-        A: かど金物である
-        B: かね折り金物である
-      correct: B
-    conclusion: 直交する二本の胴差を隅でつなぐのは、かね折り金物です。
-    reason: 胴差は外周で上下階の境を通る横材です。一方の胴差から帯をたどると、柱の角を回り、もう一方の胴差に届きます。
-    conditions:
-    - 伝統的な木造用補強金物の用途を見分けます。
-    display_content:
-      definition: 直交する二本の胴差を隅でつなぐのは、かね折り金物です。
-      distinguishing_conditions:
-      - 胴差は外周で上下階の境を通る横材です。一方の胴差から帯をたどると、柱の角を回り、もう一方の胴差に届きます。
-      - 伝統的な木造用補強金物の用途を見分けます。
-      lesson:
-        heading: 帯の両端が留まる材を探す
-        mistake: かど金物は柱と土台など縦材と横材を結ぶものです。「出隅」という場所の名前では選べません。
-        takeaway: 胴差から胴差へ角を曲がる帯。
-        diagram: timber-corner
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P7・24（問題コード 04092）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: combined
-    number: 19
-    type: principle
-    tier: 3
-    principle: 釘とボルトの耐力を足せない理由
-    question:
-      prompt: 木材同士の一つの接合部で釘とボルトを併用した。両者が同じ変形でどれだけ抵抗するかは未確認である。単独で求めた各許容耐力の合計をそのまま設計に使う判断について、正しい結論はどちらか。
-      choices:
-        A: 合計をそのまま使えない
-        B: 合計をそのまま使える
-      correct: A
-    conclusion: 各接合法の許容耐力を単純には足せません。
-    reason: 木材が少しずれた時点を考えます。釘はすでに曲がって抵抗していても、ボルトは孔のすき間が埋まるまで木に当たらないことがあります。それぞれが設計上の耐力を出すずれの大きさは同じとは限りません。
-    conditions:
-    - 併用の性能を別途確認していない通常の接合です。
-    display_content:
-      lesson:
-        heading: 同じずれで二つの力を読む
-        mistake: 単独の値を加えると、それぞれ別のずれで出せる力が同時に出ると仮定してしまいます。
-        takeaway: 同じずれで効く力を見る。単独の許容耐力は単純に足さない。
-        diagram: timber-slip
-        more_title: 図の縦の破線は何を表す？
-        more: 同じずれで二つの線を読みます。一方の耐力が大きくなった段階で他方がどれだけ負担できるか、変形をそろえて確かめます。
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P3・24（問題コード 22092）
-      supports:
-      - statement
-      - explanation
-      - conditions
-- id: wall-strength
-  title: 壁の仕様と倍率
-  principles:
-  - id: x-brace
-    number: 20
-    type: rule
-    tier: 2
-    principle: 九センチ角のたすき掛け
-    question:
-      prompt: 横架材の上端間の垂直距離が2.8mの木造軸組で、90mm角の木筋かいをたすき掛けにする。面材は使わない。昭和56年建設省告示第1100号の仕様で片掛けの倍率が3のとき、正しい結論はどちらか。
-      choices:
-        A: たすき掛けの倍率は5になる
-        B: たすき掛けの倍率は6になる
-      correct: A
-    conclusion: 90mm角のたすき掛けには倍率5が指定されています。
-    reason: 同じ枠の中で二本の斜材が交差します。告示の表ではたすき掛けの基本は片掛けの2倍ですが、90mm角以上には個別の値があります。
-    conditions:
-    - 横架材の上端間は2.8mです。3.2mを超えると筋かいの倍率に高さに応じた補正の確認が必要です。
-    display_content:
-      rule: 90mm角のたすき掛けには倍率5が指定されています。
-      applicability:
-      - 同じ枠の中で二本の斜材が交差します。告示の表ではたすき掛けの基本は片掛けの2倍ですが、90mm角以上には個別の値があります。
-      numbers_exceptions:
-      - 横架材の上端間は2.8mです。3.2mを超えると筋かいの倍率に高さに応じた補正の確認が必要です。
-      lesson:
-        heading: 掛け算の前に表の例外を読む
-        mistake: 片掛け3を単純に2倍すると6です。他の壁との併用で決まる上限を当てる前に、この筋かい自体に指定された倍率5を読みます。
-        takeaway: 9cm角は片掛け3、たすき掛け5。
-        diagram: timber-xbrace
-        related: structure.timber.cap
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P5・15・20・26（問題コード 07092）
+      title: 10_木質構造.pdf
+      locator: PDF P26
       supports:
       - statement
       - explanation
@@ -954,623 +2706,40 @@ sections:
       - explanation
       - conditions
       url: https://www.mlit.go.jp/common/001746169.pdf
-  - id: add
-    number: 21
-    type: rule
-    tier: 1
-    principle: 面材と筋かいの倍率の合算
-    question:
-      prompt: 木造の同じ柱間に、告示仕様で倍率2.0の筋かいと片面に倍率2.5の構造用合板を設ける。軸組の高さによる補正はない。壁量計算に使う倍率について、正しい結論はどちらか。
-      choices:
-        A: 2.5となる
-        B: 4.5となる
-      correct: B
-    conclusion: 同じ区間の二つの倍率を足して4.5とします。
-    reason: 横から押されると、斜めに渡した筋かいが伸び縮みに抵抗し、面材の周囲の釘も合板のずれに抵抗します。この二つを組み合わせる告示仕様では、同じ壁の長さに使う倍率を2.0＋2.5＝4.5とします。
-    conditions:
-    - 告示で認めた組合せに限ります。壁の実長を2倍にしてから4.5を掛けると重複します。
-    display_content:
-      rule: 同じ区間の二つの倍率を足して4.5とします。
-      applicability:
-      - 横から押されると、斜めに渡した筋かいが伸び縮みに抵抗し、面材の周囲の釘も合板のずれに抵抗します。この二つを組み合わせる告示仕様では、同じ壁の長さに使う倍率を2.0＋2.5＝4.5とします。
-      numbers_exceptions:
-      - 告示で認めた組合せに限ります。壁の実長を2倍にしてから4.5を掛けると重複します。
-      lesson:
-        heading: 同じ柱間に二つの仕組みがあるとき
-        mistake: 2.5を採ると、合板と一緒に働く筋かいの分を落とします。
-        takeaway: 併用条件を確認し、同じ枠の倍率を足す。
-        diagram: timber-panel
-        related: structure.timber.panel-sides
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P4・5・20・26（問題コード 01094・30093）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第2第十三号（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-  - id: cap
-    number: 22
-    prerequisites:
-    - add
-    type: rule
+  - id: v3-floor-count
+    number: 61
+    type: principle
     tier: 2
-    principle: 併用する軸組の倍率の上限
+    principle: 階全体の地震時の必要壁量
     question:
-      prompt: 2025年4月施行の告示を適用する木造軸組で、併用できる壁と筋かいの規定倍率の合計が7.5になった。個別の補正は反映済みで大臣認定は使わない。壁量計算に算入する倍率について、正しい結論はどちらか。
+      prompt: 木造平屋の床は東西10m、南北8mの長方形である。地震用の単位床面積当たりの必要壁量を25cm/m²とし、床面積の加算はない。階全体の東西方向の必要壁量について、正しい結論はどちらか。
       choices:
-        A: 7.5となる
-        B: 7.0となる
-      correct: B
-    conclusion: 合算後に上限を当て、倍率7.0で算入します。
-    reason: 二つの仕様の値を足すのが第一段階、告示で認める範囲に収めるのが第二段階です。7.5のうち上限を超える0.5は計算に入れません。
+        A: 20mとなる
+        B: 5mとなる
+      correct: A
+    conclusion: 床全体の80m²に0.25m/m²を掛け、必要壁量は20mです。
+    reason: 地震で動く床全体を対象にします。10×8＝80m²です。1m²につき25cmなので80×25＝2,000cm、100で割ると20mです。
     conditions:
-    - 告示の併用規定を使う軸組です。個別の認定条件とは区別します。
+    - この設問の係数を使う地震の計算です。四分割法の帯の部分だけを求める場面とは区別します。
     display_content:
-      rule: 合算後に上限を当て、倍率7.0で算入します。
-      applicability:
-      - 二つの仕様の値を足すのが第一段階、告示で認める範囲に収めるのが第二段階です。7.5のうち上限を超える0.5は計算に入れません。
-      numbers_exceptions:
-      - 告示の併用規定を使う軸組です。個別の認定条件とは区別します。
       lesson:
-        heading: 合計のどこまで算入できる？
-        mistake: 7.5は上限を当てる前の合計です。超過分を切るこの手順は、実際に壊れる荷重の予測ではありません。
-        takeaway: 個別の倍率を確かめ、最後に合算上限7。
+        heading: 壁の量をどの範囲で調べる？
+        mistake: 5mは端の4分の1の帯だけに係数を掛けた場合です。配置の釣合いを調べるときと、階全体の量を調べるときで、対象にする床が違います。
+        takeaway: 階全体の床の形を確かめ、cmをmに直す。
         table:
-        - - 合計
-          - 算入倍率
-        - - '6.5'
-          - '6.5'
-        - - '7.0'
-          - '7.0'
-        - - '7.5'
-          - '7.0'
-        more_title: 旧基準の問題を読むとき
-        more: 2025年4月施行の改正で、告示の組合せの合計に使う上限は5から7になりました。筋かい自体の種類ごとに定めた倍率とは区別します。
-        related: structure.timber.x-brace
+        - - 対象
+          - 面積
+          - 必要量
+        - - 階全体
+          - 80m²
+          - 20m
+        - - 端の帯一つ
+          - 20m²
+          - 5m
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P4・5・20・26（問題コード 19201・04102）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第2第十三号（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-  - id: panel-sides
-    number: 23
-    type: rule
-    tier: 2
-    principle: 合板を両面に分けた場合と片面に重ねた場合の加算
-    question:
-      prompt: 木造軸組に、片面1枚で倍率2.5の構造用合板を2枚張る。釘の種類・間隔などは告示仕様とし、大臣認定や個別の評価は用いない。壁量計算で倍率5.0とできる張り方について、正しい結論はどちらか。
-      choices:
-        A: 片面に2枚を重ねて張る場合である
-        B: 両面に1枚ずつ分けて張る場合である
-      correct: B
-    conclusion: 両面に1枚ずつ所定の方法で張れば、倍率は2.5＋2.5＝5.0です。
-    reason: 水平に切った断面で、柱と合板の接する面をたどります。表と裏に分けると、どちらも枠に直接留められます。片面に重ねると、外側の板と枠の間には内側の板が挟まります。
-    conditions:
-    - 告示で併用できる合板の仕様を比べます。別の認定工法はその評価条件で扱います。
-    display_content:
-      rule: 両面に1枚ずつ所定の方法で張れば、倍率は2.5＋2.5＝5.0です。
-      applicability:
-      - 水平に切った断面で、柱と合板の接する面をたどります。表と裏に分けると、どちらも枠に直接留められます。片面に重ねると、外側の板と枠の間には内側の板が挟まります。
-      numbers_exceptions:
-      - 告示で併用できる合板の仕様を比べます。別の認定工法はその評価条件で扱います。
-      lesson:
-        heading: 2枚目は枠のどちら側に留める？
-        mistake: 枚数が同じでも釘の効き方が違います。片面に2枚重ねた仕様に、両面の加算をそのまま使えません。
-        takeaway: 枚数を数える前に、柱に直接留める面を数える。
-        diagram: timber-stack
-        more_title: 真壁と大壁という呼び方
-        more: 室内から柱が見え、仕上げが柱の間で止まる納まりを真壁、柱を覆う納まりを大壁と呼びます。仕上げの見え方だけでは、構造用合板を何面に留めたかは分かりません。
-        related: structure.timber.add
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P5・20（問題コード 03101）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第1・第2第十三号（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P16
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号（令和6年国土交通省告示第447号による改正）
-      locator: 第1第十三号、第2第十三号、別表第11（面材を併用する組合せ）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-    - kind: official_exam
-      title: 2018年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問9 肢3
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-    - kind: official_exam
-      title: 2021年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問10 肢1
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: hanging
-    number: 24
-    type: rule
-    tier: 3
-    principle: 垂れ壁を算入するための両側の壁
-    question:
-      prompt: 木造の開口上にある面材の垂れ壁を、告示第1100号別表第10の準耐力壁等として算入したい。左右には同じ側に同じ面材を同じ方法で張った準耐力壁が連続し、ほかの要件も満たす。両側の壁の種類について、正しい結論はどちらか。
-      choices:
-        A: 両側が準耐力壁でも満たす
-        B: 両側が準耐力壁では満たさない
-      correct: A
-    conclusion: 両側とも準耐力壁で、この配置条件を満たします。
-    reason: 窓の上の横材がまぐさ、下の横材が窓台です。まぐさの上に残る短い壁が垂れ壁です。準耐力壁は、通常の耐力壁の仕様を全ては満たさなくても、一定の抵抗を見込める壁です。
-    conditions:
-    - ここで左右の面材に必要な高さは、上下の横架材の内側から内側までの高さの8割以上です。準耐力壁でも、この高さと同じ側・同じ材料・同じ留め方という条件を満たせます。
-    display_content:
-      rule: 両側とも準耐力壁で、この配置条件を満たします。
-      applicability:
-      - 窓の上の横材がまぐさ、下の横材が窓台です。まぐさの上に残る短い壁が垂れ壁です。準耐力壁は、通常の耐力壁の仕様を全ては満たさなくても、一定の抵抗を見込める壁です。
-      numbers_exceptions:
-      - ここで左右の面材に必要な高さは、上下の横架材の内側から内側までの高さの8割以上です。準耐力壁でも、この高さと同じ側・同じ材料・同じ留め方という条件を満たせます。
-      lesson:
-        heading: 開口の左右に何が続く？
-        mistake: 両側とも通常の耐力壁が必要とすると、告示で認める準耐力壁の組合せを落とします。
-        takeaway: 左右それぞれで耐力壁か準耐力壁を探す。
-        diagram: timber-hanging
-        related: structure.timber.edge-panel
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P17・18
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第1第十二号（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-    - kind: official_exam
-      title: 令和8年 一級建築士試験
-      locator: 学科Ⅳ 問9 肢1
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka4_5.pdf
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P17
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号（令和6年国土交通省告示第447号による改正）
-      locator: 別表第10（一）両端の柱のそれぞれに連続する壁、PDF P28〜29
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-    - kind: government_spec
-      title: 改正建築基準法 2階建ての木造一戸建て住宅（軸組構法）等の確認申請・審査マニュアル（2025年施行対応版）
-      locator: 第3章 表3-7（準耐力壁等）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001845916.pdf#page=97
-- id: quantity
-  title: 必要壁量と存在壁量
-  principles:
-  - id: direction
-    number: 25
-    type: principle
-    tier: 1
-    principle: 力の方向に沿う耐力壁
-    question:
-      prompt: 木造住宅の1階で東西方向の存在壁量を集計する。平面図の耐力壁は東西か南北のいずれかに沿っている。集計する壁の向きについて、正しい結論はどちらか。
-      choices:
-        A: 南北に延びる耐力壁である
-        B: 東西に延びる耐力壁である
-      correct: B
-    conclusion: 東西に力を受けるときは、東西に延びる壁を拾います。
-    reason: 壁の下端を固定し、上端を面に沿って横へ押す場面を考えます。筋かいや面材が壁の形の崩れに抵抗し、力を下へ伝えます。
-    conditions:
-    - 直交する軸組の壁量計算で、斜めの壁はありません。
-    display_content:
-      lesson:
-        heading: 壁を上から一本の線として見る
-        mistake: 南北の壁は東西風を正面から受けますが、その風で建物が東西にずれるのを面内で支えるのは東西の壁です。
-        takeaway: 抵抗する壁の線は力と平行。
-        diagram: timber-direction
-        more_title: この判断が使える範囲
-        more: 直交する軸組の壁量計算で、斜めの壁はありません。
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P4・18・20（問題コード 05102）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第46条第1項
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第3（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-  - id: effective
-    number: 26
-    type: principle
-    tier: 1
-    principle: 異なる壁倍率を長さに換算
-    question:
-      prompt: 木造の同じ階、同じ方向に、長さ1.2mで倍率2.5の壁と、長さ2.0mで倍率1.5の壁がある。算入できる壁はこの2枚だけとする。存在壁量について、正しい結論はどちらか。
-      choices:
-        A: 6.0mとなる
-        B: 3.2mとなる
-      correct: A
-    conclusion: 両方が倍率1の壁3.0m分に相当し、合計6.0mです。
-    reason: 倍率は単位長さ当たりの働きを、基準の壁の何倍かで表します。1.2×2.5＝3.0m、2.0×1.5＝3.0mと、一枚ずつ同じ基準の長さに直して足します。
-    conditions:
-    - 有効な長さと適用する倍率は確定しています。
-    display_content:
-      lesson:
-        heading: 二つの壁を同じ物差しに直す
-        mistake: 1.2＋2.0＝3.2mは実長の合計です。短くても倍率が高ければ、長い壁と同じ働きを見込めます。
-        takeaway: 一枚ごとに長さ×倍率、最後に合計。
-        diagram: timber-equivalent
-        more_title: この判断が使える範囲
-        more: 有効な長さと適用する倍率は確定しています。
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P4・18・20（問題コード 01093）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第3（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-  - id: quake
-    number: 27
-    type: principle
-    tier: 1
-    principle: 地震時に同じ階の二方向を比較
-    question:
-      prompt: 平面が東西12m、南北6mの長方形の木造住宅で、同じ階の地震力に対する必要壁量を算定する。単位床面積当たりの必要壁量は両方向で共通とする。南北方向の必要壁量を基準とした東西方向の必要壁量の倍率について、正しい結論はどちらか。
-      choices:
-        A: 2倍になる
-        B: 1倍になる
-      correct: B
-    conclusion: 同じ床面積に同じ係数を掛けるため、どちらも同じ必要壁量です。
-    reason: 地震で揺さぶられる床は向きを変えて見ても12×6＝72m²です。荷重から求めた係数を両方向で共通にすれば、面積に掛けた結果も変わりません。
-    conditions:
-    - 地震力に対する必要壁量を比べます。風の影響や実際の壁の配置は別です。
-    display_content:
-      lesson:
-        heading: 揺れる床は何枚ある？
-        mistake: 12÷6＝2は辺の長さの比です。床面積を長辺と短辺に分けて配分はしません。
-        takeaway: 地震は同じ階の床全体を見る。
-        diagram: timber-plan
-        more_title: この判断が使える範囲
-        more: 地震力に対する必要壁量を比べます。風の影響や実際の壁の配置は別です。
-        related: structure.timber.wind-face
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P3・18・19（問題コード 04103）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第3（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-    - kind: notification
-      title: 令和7年国土交通省告示第215号
-      locator: 第1条（昭和56年建設省告示第1100号第3の改正）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/jutakukentiku/build/content/001879919.pdf
-    - kind: official_exam
-      title: 令和8年 一級建築士試験
-      locator: 学科Ⅳ 問9 肢3
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka4_5.pdf
-  - id: attic
-    number: 28
-    prerequisites:
-    - quake
-    type: rule
-    tier: 3
-    principle: 小屋裏収納の面積補正
-    question:
-      prompt: 木造住宅の最上階80m²に、水平投影面積14m²、平均内法高さ1.2mの小屋裏収納が一つある。告示第1100号第3による地震用壁量計算で、収納分を加えたこの階の面積について、正しい結論はどちらか。
-      choices:
-        A: 80＋14＝94m²とする
-        B: 80＋14×1.2÷2.1＝88m²とする
-      correct: B
-    conclusion: 収納分を8m²に換算し、80＋8＝88m²とします。
-    reason: 収納の水平投影面積14m²は最上階の床面積の1/8、つまり10m²を超えます。収納の容積を高さ2.1mの箱に置き換えると、底の面積は14×1.2÷2.1＝8m²です。この8m²を80m²に加えます。
-    conditions:
-    - この告示の壁量計算では、投影面積がその階の床面積の1/8以下なら加算をゼロにできます。
-    display_content:
-      rule: 収納分を8m²に換算し、80＋8＝88m²とします。
-      applicability:
-      - 収納の水平投影面積14m²は最上階の床面積の1/8、つまり10m²を超えます。収納の容積を高さ2.1mの箱に置き換えると、底の面積は14×1.2÷2.1＝8m²です。この8m²を80m²に加えます。
-      numbers_exceptions:
-      - この告示の壁量計算では、投影面積がその階の床面積の1/8以下なら加算をゼロにできます。
-      lesson:
-        heading: 低い小屋裏を床と同じ広さで足す？
-        mistake: 94m²は14m²を直接足した値です。小屋裏の高さを反映する換算が抜けています。
-        takeaway: まず1/8を確認し、平均高さを2.1mで割って補正。
-        diagram: timber-attic
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P4・18（問題コード 22103）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第3第2項（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-    - kind: notification
-      title: 令和7年国土交通省告示第215号
-      locator: 第1条（昭和56年建設省告示第1100号第3の改正）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/jutakukentiku/build/content/001879919.pdf
-  - id: wind-face
-    number: 29
-    type: principle
-    tier: 1
-    principle: 風を受ける鉛直投影面
-    question:
-      prompt: 東西12m、南北7mの長方形平面で高さが一定の木造住宅に、西から東へ風が吹く。張出しはない。東西方向の必要壁量を求めるとき、風を受ける見付面積の幅について、正しい結論はどちらか。
-      choices:
-        A: 東西の12mとなる
-        B: 南北の7mとなる
-      correct: B
-    conclusion: 西側から見えている南北7mが投影幅です。
-    reason: 西から見ると、手前に南北7mの壁が見えます。風を受ける建物を風向に直角な面に写した広さが見付面積です。東西12mは奥行きになり、そのまま見付幅には使えません。
-    conditions:
-    - 風に直交する面を見ます。算定対象となる高さは別に決めます。
-    display_content:
-      lesson:
-        heading: 西から家の正面を見ると何が見える？
-        mistake: 12mは力に沿う壁を探すときの向きです。風を受ける面の幅とは直交します。
-        takeaway: 風を受ける面は直角、抵抗壁は平行。
-        diagram: timber-wind
-        more_title: 地震用の面積との使い分け
-        more: 地震では重さを受け持つ床を上から見ます。風では風を受ける面を風上から見ます。床面積が同じでも、風の方向で見える幅は変わります。
-        related: structure.timber.quake
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P3・18・19（問題コード 30091）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第3（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-    - kind: official_exam
-      title: 令和8年 一級建築士試験
-      locator: 学科Ⅳ 問9 肢4
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka4_5.pdf
-  - id: wind-height
-    number: 30
-    prerequisites:
-    - wind-face
-    type: rule
-    tier: 2
-    principle: 見付面積の下端と上階
-    question:
-      prompt: 木造2階建ての1階床を高さ0mとし、平らな屋根の上端が6.00m、見付幅が一定の8mである。突出物はない。1階の風による必要壁量に使う見付面積について、正しい結論はどちらか。
-      choices:
-        A: 37.2m²となる
-        B: 48.0m²となる
-      correct: A
-    conclusion: 1階床から1.35mを超える部分の面積は37.2m²です。
-    reason: 1階には上階が受けた風の力も伝わります。屋根までを見通して、床から1.35m以下の帯を除きます。高さ6.00−1.35＝4.65mに幅8mを掛けます。
-    conditions:
-    - 直方体の立面を想定します。1.35mは告示の計算上の区切りです。
-    display_content:
-      rule: 1階床から1.35mを超える部分の面積は37.2m²です。
-      applicability:
-      - 1階には上階が受けた風の力も伝わります。屋根までを見通して、床から1.35m以下の帯を除きます。高さ6.00−1.35＝4.65mに幅8mを掛けます。
-      numbers_exceptions:
-      - 直方体の立面を想定します。1.35mは告示の計算上の区切りです。
-      lesson:
-        heading: どの階の床に物差しを置く？
-        mistake: 48m²は立面全体です。上階を含めますが、下の帯8×1.35＝10.8m²は除きます。
-        takeaway: 検討階の床から1.35mを超えて屋根まで。
-        diagram: timber-height
-        related: structure.timber.wind-storey
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P4・19（問題コード 01092）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第3（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-  - id: wind-storey
-    number: 31
-    type: rule
-    tier: 2
-    principle: 階が異なるときの風の見付面積に乗じる係数
-    question:
-      prompt: 木造2階建ての住宅で、風による必要壁量を求める。強風を理由に特定行政庁が指定する区域の外で、1階と2階の見付面積は異なる。見付面積1m²に乗じる告示の数値について、正しい結論はどちらか。
-      choices:
-        A: 1階と2階に同じ数値を用いる
-        B: 1階に2階より大きな数値を用いる
-      correct: A
-    conclusion: 強風の指定区域外では、1階も2階も50cm/m²を使います。
-    reason: 下の階では、上の階が受ける風も考えるため、見付面積が広くなります。面積1m²を何cmの必要壁量に換算するかは区域で決めます。
-    conditions:
-    - 強風の指定区域では、50cm/m²を超え75cm/m²以下の範囲で特定行政庁が定める数値を使います。
-    display_content:
-      rule: 強風の指定区域外では、1階も2階も50cm/m²を使います。
-      applicability:
-      - 下の階では、上の階が受ける風も考えるため、見付面積が広くなります。面積1m²を何cmの必要壁量に換算するかは区域で決めます。
-      numbers_exceptions:
-      - 強風の指定区域では、50cm/m²を超え75cm/m²以下の範囲で特定行政庁が定める数値を使います。
-      lesson:
-        heading: 階で変わるのは係数か、面積か？
-        mistake: 下の階の必要壁量が大きくても、1階の係数を大きくした結果とは限りません。各階の床から測り直した見付面積を比べます。
-        takeaway: 風は区域で係数を選び、階ごとに面積を求める。
-        table:
-        - - 指定区域外の例
-          - 見付面積
-          - 必要壁量
-        - - 1階
-          - 32m²
-          - 32×50＝1,600cm
-        - - 2階
-          - 16m²
-          - 16×50＝800cm
-        related: structure.timber.wind-height
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P4・19（問題コード 04104・22104）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第3（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-  - id: govern
-    number: 32
-    type: principle
-    tier: 1
-    principle: 地震と風の両方を満たす壁量
-    question:
-      prompt: 木造住宅の1階で、東西方向の必要壁量は地震に対し11m、風に対し14m、同方向の存在壁量は13mである。この階・方向の壁量について、正しい結論はどちらか。
-      choices:
-        A: 2m余裕がある
-        B: 1m不足する
-      correct: B
-    conclusion: 風に必要な14mに対して、1m足りません。
-    reason: 同じ13mが二つの条件を別々に満たす必要があります。地震では13−11＝2mの余裕があっても、風では13−14＝−1mです。
-    conditions:
-    - 同じ階・方向で比べ、配置の釣合いは別に確認します。
-    display_content:
-      lesson:
-        heading: 二つの目標に一本の壁量を当てる
-        mistake: 2mは地震についての余裕です。風の不足に振り替えたり、二つの必要量を足したりはしません。
-        takeaway: 地震と風の大きい方に届くかを見る。
-        demo: timber-quantity
-        more_title: 壁量計算の対象を確かめる
-        more: 木造の一般の仕様で令第46条第4項の対象は、階数が2以上か、延べ面積が50m²を超える建物です。同じ階・方向で二つの必要量を比べた後、壁配置の釣合いも確認します。
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P3・18・19・20（問題コード 29091）
+      title: 10_木質構造.pdf
+      locator: PDF P4・P18・P19・P27・P31・P32
       supports:
       - statement
       - explanation
@@ -1599,1344 +2768,84 @@ sections:
       - explanation
       - conditions
       url: https://laws.e-gov.go.jp/law/325CO0000000338
-- id: balance
-  title: 四分割法と壁配置
-  principles:
-  - id: eccentric
-    number: 33
-    type: rule
-    tier: 2
-    principle: 偏心率を使う配置確認
-    question:
-      prompt: 木造2階建ての全階・両方向で所定の方法により偏心率を求め、最大値が0.30となった。告示の壁配置の確認について、正しい結論はどちらか。
-      choices:
-        A: 四分割法による確認を省ける
-        B: 四分割法による確認も要する
-      correct: A
-    conclusion: 全て0.3以下なので、四分割法による追加確認は省けます。
-    reason: 地震の力は重心に働き、壁の抵抗の中心は剛心です。東へ押す力の線より剛心が北にあると、床は東へ動きながら回ります。偏心率はこのずれを建物のねじれにくさも考慮して表す値です。
-    conditions:
-    - 壁の配置を確かめる別の方法として、全階の両方向が0.3以下なら四分割法を省けます。階全体に必要な壁量は別に確認します。
-    display_content:
-      rule: 全て0.3以下なので、四分割法による追加確認は省けます。
-      applicability:
-      - 地震の力は重心に働き、壁の抵抗の中心は剛心です。東へ押す力の線より剛心が北にあると、床は東へ動きながら回ります。偏心率はこのずれを建物のねじれにくさも考慮して表す値です。
-      numbers_exceptions:
-      - 壁の配置を確かめる別の方法として、全階の両方向が0.3以下なら四分割法を省けます。階全体に必要な壁量は別に確認します。
-      lesson:
-        heading: 剛心が重心から離れるとどうなる？
-        mistake: 0.30は0.3以下に含まれます。各階の平均が0.30という条件なら、超える階が隠れるおそれがあります。
-        takeaway: 最大でも0.3なら配置確認は偏心率で可能。
-        diagram: timber-torsion
-        related: structure.timber.strip
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P5・21（問題コード 18101・05104）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第4（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P7・21（問題コード 22093）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: strip
-    number: 34
-    prerequisites:
-    - direction
-    type: rule
-    tier: 1
-    principle: 調べる方向と両端の帯
-    question:
-      prompt: 四分割法で木造住宅の東西方向の壁配置を見る。平面は東西12m、南北8mの長方形である。計算する二つの側端部分について、正しい結論はどちらか。
-      choices:
-        A: 西端と東端から各3mの帯をとる
-        B: 北端と南端から各2mの帯をとる
-      correct: B
-    conclusion: 東西に延びる壁の偏りを見るので、北端と南端から2mずつ取ります。
-    reason: 東西に延びる壁が北に偏ると、東へ揺れたとき南側のほうが大きく動き、床が回りやすくなります。そこで、力に直角な南北8mを4等分し、北端と南端から各2mの帯で壁の偏りを調べます。
-    conditions:
-    - 長方形平面で、各階の外形から測ります。
-    display_content:
-      rule: 東西に延びる壁の偏りを見るので、北端と南端から2mずつ取ります。
-      applicability:
-      - 東西に延びる壁が北に偏ると、東へ揺れたとき南側のほうが大きく動き、床が回りやすくなります。そこで、力に直角な南北8mを4等分し、北端と南端から各2mの帯で壁の偏りを調べます。
-      numbers_exceptions:
-      - 長方形平面で、各階の外形から測ります。
-      lesson:
-        heading: 東西に押すのに、なぜ南北を分ける？
-        mistake: 東西12mを4等分した3mの帯で比べるのは南北方向の壁配置です。
-        takeaway: 調べる向きに直角な全幅を4で割る。
-        diagram: timber-strip
-        related: structure.timber.eccentric
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P5・6・21・22（問題コード 07102・18102）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第4（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-  - id: recess-area
-    number: 35
-    prerequisites:
-    - strip
-    type: principle
-    tier: 2
-    principle: 入隅でも四分の一の境界を通して求める側端の必要壁量
-    question:
-      prompt: 木造平屋の東西12m、南北8mの長方形から、北東隅を東西4m、南北1mだけ切り取った。四分割法で東西方向を調べる。床面積1m²当たりの地震用必要壁量が25cmで面積補正がないとき、北側の側端部分の必要壁量について、正しい結論はどちらか。
-      choices:
-        A: 5.75mとなる
-        B: 5.00mとなる
-      correct: B
-    conclusion: 北の帯の床面積は20m²です。必要壁量は20×25＝500cm、つまり5.00mです。
-    reason: 南北の最も外側の間は8mです。北端から8÷4＝2mの位置に、境界線をまっすぐ通します。長方形の帯12×2＝24m²から、北東の欠け4×1＝4m²を除きます。
-    conditions:
-    - 帯に残る床の面積に、側端部分の地震用の係数を掛けます。
-    display_content:
-      lesson:
-        heading: へこんだ所で境界を引き直す？
-        mistake: 5.75mは全床面積92m²を4で割って23m²とした値です。欠けた区間で帯を引き直しても同じ誤りになります。4等分するのは外形の幅です。
-        takeaway: 外形で線を一本引き、その中にある床を数える。
-        diagram: timber-recess
-        more_title: 欠けが帯より深いとき
-        more: 欠けが北から3mに延びても、帯に入る深さは2mまでです。幅4mなら除く面積は4×2で、残る床は16m²です。
-        related: structure.timber.lower-roof
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P27・28・30・38
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第4（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-    - kind: official_exam
-      title: 令和8年 一級建築士試験
-      locator: 学科Ⅳ 問10
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka4_5.pdf
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P6・21・22・32・37（問題コード 04101）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 令和7年国土交通省告示第215号
-      locator: 第1条（昭和56年建設省告示第1100号第3の改正）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/jutakukentiku/build/content/001879919.pdf
-    - kind: government_spec
-      title: 改正建築基準法 2階建ての木造一戸建て住宅（軸組構法）等の確認申請・審査マニュアル（2025年施行対応版）
-      locator: 第3章 四分割法「凹凸のある平面の場合の考え方」
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001845916.pdf#page=105
-  - type: rule
-    sources:
-    - kind: government_spec
-      title: 改正建築基準法 2階建ての木造一戸建て住宅（軸組構法）等の確認申請・審査マニュアル（2025年施行対応版）
-      locator: 第3章「2階建ての下屋部分の扱い」PDF P105
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001845916.pdf#page=105
-    - kind: notification
-      title: 昭和56年建設省告示第1100号（令和6年国土交通省告示第447号による改正）
-      locator: 第4第一号（側端部分の必要壁量）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-    - kind: official_exam
-      title: 2020年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問9 肢3
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-    - kind: official_exam
-      title: 2023年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問10 肢1
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-    display_content:
-      lesson:
-        heading: 2階の重さがかかる側端はどこ？
-        mistake: 建物全体の階数を一律に使うと、上階がかからない下屋まで2階建ての1階として扱ってしまいます。
-        takeaway: 下屋では2階外壁の中心線と帯の境界を重ねる。
-        diagram: timber-lower-roof
-        related: structure.timber.edge
-      rule: 2階外壁の中心線が境界と一致するため、北側には平屋の値を使えます。
-      applicability:
-      - 下屋は2階のない張出し部分の屋根です。1階の北端から南北全幅の1/4を取って帯を描き、上から2階の外壁の中心線を重ねます。中心線が境界で止まると、帯の内側まで2階は入りません。
-      numbers_exceptions:
-      - 2階建ての1階で側端の必要壁量を求める場合です。2階が少しでも帯にかかれば、2階建ての1階の値を使います。
-    id: lower-roof
-    number: 36
-    principle: 下屋で二階外壁の位置に応じて選ぶ側端の必要壁量
-    tier: 3
-    question:
-      prompt: 木造2階建ての四分割法で、1階の北側の側端部分を調べる。2階は南側にあり、北側に張り出した1階の上は下屋である。2階北外壁の中心線が1階の北端からちょうど1/4の境界線と重なるとき、木造一戸建て住宅の確認申請・審査マニュアル（2025年施行対応版）による北側の必要壁量について、正しい結論はどちらか。
-      choices:
-        A: 平屋の値を使える
-        B: 2階建ての1階の値に限られる
-      correct: A
-    prerequisites:
-    - strip
-    conclusion: 2階外壁の中心線が境界と一致するため、北側には平屋の値を使えます。
-    reason: 下屋は2階のない張出し部分の屋根です。1階の北端から南北全幅の1/4を取って帯を描き、上から2階の外壁の中心線を重ねます。中心線が境界で止まると、帯の内側まで2階は入りません。
-    conditions:
-    - 2階建ての1階で側端の必要壁量を求める場合です。2階が少しでも帯にかかれば、2階建ての1階の値を使います。
-  - id: edge
-    number: 37
-    prerequisites:
-    - strip
+  - id: v3-fixity
+    number: 62
     type: rule
     tier: 3
-    principle: 四分の一の境界線上の壁
+    principle: 告示倍率での筋かい端部の緊結
     question:
-      prompt: 木造の四分割法で、南北に延びる耐力壁の中心線全体が、西の側端部分と中央部との境界線に重なる。ほかの算入条件を満たすとき、西側の存在壁量について、正しい結論はどちらか。
+      prompt: 木筋かいの一端を柱と梁の仕口に、他端を仕口の周辺からも離れた柱の中ほどに金物で緊結した。告示第1100号別表第1の木材の筋かいとして、表の壁倍率を使うための端部位置の条件について、正しい結論はどちらか。
       choices:
-        A: この壁の全長を算入する
-        B: この壁は算入から外す
-      correct: A
-    conclusion: 中心線が境界上にあるので、この壁は全長を拾います。
-    reason: 平面図で壁を厚さのない中心線として見ます。今回はその線が端から端まで境界に重なり、帯の対象として扱う長さが全長になります。
-    conditions:
-    - 壁と境界線が平行に一致する場合です。横切る壁の長さの話とは区別します。
-    display_content:
-      rule: 中心線が境界上にあるので、この壁は全長を拾います。
-      applicability:
-      - 平面図で壁を厚さのない中心線として見ます。今回はその線が端から端まで境界に重なり、帯の対象として扱う長さが全長になります。
-      numbers_exceptions:
-      - 壁と境界線が平行に一致する場合です。横切る壁の長さの話とは区別します。
-      lesson:
-        heading: 境界に沿う壁を一本の線にする
-        mistake: 壁の厚さの半分が帯から外に出ても、中心線は境界上です。中央部にある壁として除外したり、長さを半分にしたりしません。
-        takeaway: 境界上の中心線も帯に含む。
-        diagram: timber-edge-west
-        related: structure.timber.lower-roof
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P5・21（問題コード 07101）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第4（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-    - kind: official_exam
-      title: 2025年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問10 肢1
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - type: rule
-    sources:
-    - kind: notification
-      title: 昭和56年建設省告示第1100号（令和6年国土交通省告示第447号による改正）
-      locator: 第3第1項第一号、第4第一号（準耐力壁等の取扱い）PDF P9・11
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-    - kind: notification
-      title: 令和7年国土交通省告示第215号
-      locator: 第1条（昭和56年建設省告示第1100号第3の改正）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/jutakukentiku/build/content/001879919.pdf
-    display_content:
-      lesson:
-        heading: 階全体で数えた壁を、帯にも入れられる？
-        mistake: 階全体の集計値をそのまま端の集計に写すと、端に頼れる壁が実際より多く見えてしまいます。
-        takeaway: 階全体と側端で、準耐力壁を数える条件を分ける。
-        table:
-        - - 安全確認がない例
-          - 準耐力壁の扱い
-        - - 階全体の地震用壁量
-          - 所定の範囲で算入できる
-        - - 四分割法の側端
-          - 算入から外す
-        related: structure.timber.hanging
-      rule: 柱が折れて急に抵抗を失う危険を調べていないため、側端部分には算入できません。
-      applicability:
-      - 開口周りの短い壁に力が集まり、柱が折れると、その壁は急に抵抗を失います。四分割法では、こうした急な低下が生じるおそれがないと確かめた準耐力壁等に限って、端の壁量に含めます。
-      numbers_exceptions:
-      - 階全体の地震用の壁量でも、この安全確認をしない場合は、準耐力壁等を除く軸組だけで必要壁量の1/2以上を確保します。
-    id: edge-panel
-    number: 38
-    principle: 階の壁量に含めた準耐力壁等を側端にも算入する条件
-    tier: 3
-    question:
-      prompt: 木造住宅で、地震に対する階全体の存在壁量に算入した準耐力壁が、四分割法の側端部分にある。柱の折損などによる急激な耐力低下の有無は未検証である。告示第1100号第4による側端部分の存在壁量について、正しい結論はどちらか。
-      choices:
-        A: この準耐力壁を算入できる
-        B: この準耐力壁を算入できない
+        A: この緊結位置で満たす
+        B: この緊結位置では満たさない
       correct: B
-    prerequisites:
-    - strip
-    conclusion: 柱が折れて急に抵抗を失う危険を調べていないため、側端部分には算入できません。
-    reason: 開口周りの短い壁に力が集まり、柱が折れると、その壁は急に抵抗を失います。四分割法では、こうした急な低下が生じるおそれがないと確かめた準耐力壁等に限って、端の壁量に含めます。
-    conditions:
-    - 階全体の地震用の壁量でも、この安全確認をしない場合は、準耐力壁等を除く軸組だけで必要壁量の1/2以上を確保します。
-  - id: fill
-    number: 39
-    type: principle
-    tier: 1
-    principle: 一つの側の壁量充足率
-    question:
-      prompt: 四分割法で一方の側端部分の存在壁量が3.2m、必要壁量が4.0mだった。この部分の壁量充足率について、正しい結論はどちらか。
-      choices:
-        A: 1.25となる
-        B: 0.80となる
-      correct: B
-    conclusion: 必要な量を1とすると実際にある量は8割で、充足率は0.80です。
-    reason: 必要な4.0mを基準の1とします。そこに実際にある3.2mを比べるので、存在壁量÷必要壁量＝3.2÷4.0＝0.80です。
-    conditions:
-    - 片方の帯での充足率です。これだけで建物全体や両側の釣合いは判定できません。
+    conclusion: 柱の途中の一端が仕口の周辺からも外れるので、表の倍率の条件に届きません。
+    reason: 斜材の力を柱と梁の交点近くで渡すと、力を次の材に流しやすくなります。柱の中ほどに伝えると横向きの力で柱が曲がります。告示の表では両端とも仕口かその周辺に留めます。
+    conditions: &id035
+    - 施行令第45条第3項の位置条件と、表の倍率を使う条件を分けて確認します。
     display_content:
       lesson:
-        heading: 必要な壁の何割まで用意できた？
-        mistake: 4.0÷3.2＝1.25は今の壁を何倍にすれば必要量に届くかを表し、分子と分母が逆です。
-        takeaway: ある量を要る量で割る。
-        diagram: timber-fill
-        more_title: この判断が使える範囲
-        more: 一つの側端の比です。この値だけでは両側の釣合いは判定できません。
-        related: structure.timber.ratio-side
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P6・21・22・37（問題コード 04101）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第4（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-  - id: ratio-side
-    number: 40
-    prerequisites:
-    - fill
-    type: principle
-    tier: 2
-    principle: 両端の必要量が違うときの壁率比の分子の選択
-    question:
-      prompt: 木造の四分割法で、同じ階の東西方向を調べる。北側は存在壁量3m、必要壁量2m、南側は存在壁量4m、必要壁量5mである。壁率比を求めるとき、分子に使う壁量充足率について、正しい結論はどちらか。
-      choices:
-        A: 南側の充足率を使う
-        B: 北側の充足率を使う
-      correct: A
-    conclusion: 南側は充足率が0.8で、北側の1.5より小さいため、南側を分子にします。
-    reason: 北は必要な2mに対して3mあるので3÷2＝1.5です。南は4mあっても5m必要なので、4÷5＝0.8です。必要量に対して満たせた割合で比べ、小さいほうを大きいほうで割ります。
-    conditions:
-    - 壁率比は0.8÷1.5＝約0.53です。
-    display_content:
-      lesson:
-        heading: 壁の量が多い南側が、なぜ手薄になる？
-        mistake: 存在壁量だけを見ると3mの北側が小さく見えます。各側で必要量が違うので、壁の長さをそのまま比べると順番が逆になります。
-        takeaway: 各側で「ある÷必要」、次に「小÷大」。
-        table:
-        - - 側端
-          - 存在壁量
-          - 必要壁量
-          - 充足率
-        - - 北
-          - 3m
-          - 2m
-          - '1.5'
-        - - 南
-          - 4m
-          - 5m
-          - '0.8'
-        diagram: timber-ratio-side
-        more_title: 同じ長さの壁でも？
-        more: 両側に3mずつあっても、必要量が2mと4mなら充足率は1.5と0.75です。壁率比は0.75÷1.5＝0.50になります。
-        related: structure.timber.fill
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P29・30・33・39・40
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第4（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P5・6・21・29・36・38・39（問題コード 07103・18104）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: limit
-    number: 41
-    prerequisites:
-    - ratio-side
-    type: rule
-    tier: 2
-    principle: 壁率比の合否の境界
-    question:
-      prompt: 木造のある階で同じ方向の両側の壁量充足率が0.8と1.6である。偏心率による確認は行わない。四分割法で求めるこの方向の壁率比について、正しい結論はどちらか。
-      choices:
-        A: 壁率比の基準を満たさない
-        B: 壁率比の基準を満たす
-      correct: B
-    conclusion: 壁率比は0.8÷1.6＝0.5で、基準を満たします。
-    reason: 小さい側が大きい側のちょうど半分あります。四分割法で釣合いを確かめるこの基準は0.5以上なので、等号を含みます。
-    conditions:
-    - 各階・両方向で確認します。階全体の必要壁量の充足は別の判定です。
-    display_content:
-      rule: 壁率比は0.8÷1.6＝0.5で、基準を満たします。
+        heading: 表の倍率を使うには両端がどこに必要？
+        mistake: 片方が仕口なら足りると判断すると、倍率の表に付いた両端についての条件を見落とします。
+        takeaway: 表の倍率を使うときは両端とも仕口かその周辺へ。
+        diagram: timber-end
+      rule: 柱の途中の一端が仕口の周辺からも外れるので、表の倍率の条件に届きません。
       applicability:
-      - 小さい側が大きい側のちょうど半分あります。四分割法で釣合いを確かめるこの基準は0.5以上なので、等号を含みます。
-      numbers_exceptions:
-      - 各階・両方向で確認します。階全体の必要壁量の充足は別の判定です。
-      lesson:
-        heading: 小さい側が半分に届く？
-        mistake: 片側が1を下回るだけで不合格とは決まりません。そこで両側の釣合いを比較します。
-        takeaway: 壁率比の境は0.5を含む。
-        demo: timber-balance
-        related: structure.timber.exception
+      - 斜材の力を柱と梁の交点近くで渡すと、力を次の材に流しやすくなります。柱の中ほどに伝えると横向きの力で柱が曲がります。告示の表では両端とも仕口かその周辺に留めます。
+      numbers_exceptions: *id035
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P6・21・22・32・37（問題コード 04091・18105）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第4（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-  - id: exception
-    number: 42
-    prerequisites:
-    - fill
-    type: rule
-    tier: 3
-    principle: 壁率比の確認を省ける条件
-    question:
-      prompt: 木造の四分割法で、全階・両方向の各側端の壁量充足率を求めた。最小が1.00、ほかは全て1より大きい。偏心率を用いずに壁率比の確認を一律に省けるかについて、正しい結論はどちらか。
-      choices:
-        A: この条件では一律に省けない
-        B: この条件で一律に省ける
-      correct: A
-    conclusion: 1.00の側があるため、「全て1を超える」とする例外は使えません。
-    reason: 必要量と存在量が一致すれば充足率は1です。告示で壁率比による確認を省けるのは、全ての側で必要な量を上回る場合です。
-    conditions:
-    - 確認を省けないことと、計算した壁率比が不適合であることは別です。
-    display_content:
-      rule: 1.00の側があるため、「全て1を超える」とする例外は使えません。
-      applicability:
-      - 必要量と存在量が一致すれば充足率は1です。告示で壁率比による確認を省けるのは、全ての側で必要な量を上回る場合です。
-      numbers_exceptions:
-      - 確認を省けないことと、計算した壁率比が不適合であることは別です。
-      lesson:
-        heading: 等しい場合を含む言葉か確認する
-        mistake: 必要量を満たすという意味の1以上と、例外の条件である1超を入れ替えると境界で誤ります。
-        takeaway: 省略は全て1超。1ちょうどは確認へ。
-        table:
-        - - 最小の充足率
-          - 例外による省略
-        - - '1.00'
-          - 不可
-        - - '1.01'
-          - 可
-        related: structure.timber.limit
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P6・21・31・34・35（問題コード 05103）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 昭和56年建設省告示第1100号
-      locator: 第4（2025年4月施行の基準）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf
-- id: floors
-  title: 床組と耐震補強
-  principles:
-  - id: floor-retrofit
-    number: 43
-    type: principle
-    tier: 1
-    principle: 吹抜けを囲む火打梁が直接改善する不具合
-    question:
-      prompt: 木造住宅で、地盤の圧縮による不同沈下と、地震時の吹抜け周りの床のゆがみが問題になった。2階床の吹抜けの隅に火打梁を斜めに入れ、両端を固定する。直接改善できるものについて、正しい結論はどちらか。
-      choices:
-        A: 吹抜け周りの床の面内変形である
-        B: 地盤の圧縮による基礎の不同沈下である
-      correct: A
-    conclusion: 火打梁は吹抜けの隅を三角形にし、床面内のゆがみを抑えます。
-    reason: 床を上から見ると、四角い開口は地震の横力で平行四辺形にゆがもうとします。隅に斜材を入れると、角度を変えるには斜材を伸ばすか縮める必要があるので、ゆがみにくくなります。
-    conditions:
-    - 地盤の沈下の原因には別の調査と対策が必要です。
-    display_content:
-      lesson:
-        heading: 火打梁が止めるのはどんな動き？
-        mistake: 不同沈下は基礎の下で地盤が縮むためです。床の角を固めても、地盤が縮む原因には直接働きかけません。
-        takeaway: 床を上から見て、隅の三角形を探す。
-        diagram: timber-floor
-        more_title: 屋根を軽くする対策の狙い
-        more: 屋根に生じる水平加速度が同じなら、屋根の質量を元の70％にすると屋根の慣性力も70％になります。床の形を保つ補強とは、変える量が違います。
-        related: structure.timber.floor-path
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P3・14（問題コード 24102・05094）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P8（問題コード 02102）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P8（問題コード 02104）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: floor-path
-    number: 44
-    type: principle
-    tier: 1
-    principle: 上下階の壁のずれを補う床の位置
-    question:
-      prompt: 木造2階建てで、1階と2階の耐力壁の位置がずれている。1階の土台は健全なRC造のべた基礎に緊結されている。上下の壁の間で水平力を伝えるため、構造用合板を梁や桁に直張りして補強する床について、正しい結論はどちらか。
-      choices:
-        A: 2階の床が適している
-        B: 1階の床が適している
-      correct: A
-    conclusion: 上の壁の足元と下の壁の頭をつなぐ2階床を補強します。
-    reason: 上の壁を下へたどると、2階床に着いても真下には下の壁がありません。合板を梁や桁に留めて床を一枚の板のように働かせると、水平力は床を横に伝わり、離れた位置の下の壁へ届きます。
-    conditions:
-    - 壁から床、床から壁まで接合部を通して力を渡せることが前提です。
-    display_content:
-      lesson:
-        heading: 上の壁の力はどの床を横切る？
-        mistake: 1階床は下の壁の足元にあります。この位置にはすでに土台と基礎があり、1階床を固めても上下の壁の間を橋渡しできません。
-        takeaway: 上の壁の足元と下の壁の頭を結ぶ床を見る。
-        diagram: timber-transfer
-        related: structure.timber.floor-retrofit
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P8・14（問題コード 05093・25103）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P8（問題コード 05092）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: roof
-    number: 45
-    type: rule
-    tier: 2
-    principle: 小屋組の振れ止めの省略
-    question:
-      prompt: 木造2階建ての小屋組について、振れ止めを設けない状態で、国土交通大臣が定める基準に従った構造計算により安全を確認した。施行令第46条第3項の適用について、正しい結論はどちらか。
-      choices:
-        A: 小屋組の振れ止めを省略できない
-        B: 小屋組の振れ止めを省略できる
-      correct: B
-    conclusion: 所定の計算で省略した状態の安全が確かめられたので、振れ止めを省けます。
-    reason: 屋根を支える小屋組が横に倒れ込む動きを抑えるのが振れ止めです。設けるのが原則ですが、その動きに対する安全を所定の計算で確かめる方法もあります。
-    conditions:
-    - 大臣が定める基準に従った安全確認が必要です。
-    display_content:
-      rule: 所定の計算で省略した状態の安全が確かめられたので、振れ止めを省けます。
-      applicability:
-      - 屋根を支える小屋組が横に倒れ込む動きを抑えるのが振れ止めです。設けるのが原則ですが、その動きに対する安全を所定の計算で確かめる方法もあります。
-      numbers_exceptions:
-      - 大臣が定める基準に従った安全確認が必要です。
-      lesson:
-        heading: 省略した状態を何で確かめた？
-        mistake: 壁量計算を済ませたという条件だけでは、この例外を使えません。設問では小屋組の安全まで確認済みです。
-        takeaway: 振れ止めの例外は所定の計算とセット。
-        diagram: timber-roof
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P7（問題コード 01103）
+      title: 10_木質構造.pdf
+      locator: PDF P7・P15（問題コード 28091）
       supports:
       - statement
       - explanation
       - conditions
     - kind: law
       title: 建築基準法施行令
-      locator: 第46条第3項
+      locator: 第45条第3項
       supports:
       - statement
       - explanation
       - conditions
       url: https://laws.e-gov.go.jp/law/325CO0000000338
-  - id: retrofit
-    number: 46
-    type: principle
-    tier: 2
-    principle: 既存無筋基礎と増設部分の一体化
-    question:
-      prompt: 既存木造住宅の健全な無筋コンクリート布基礎の側面に、鉄筋コンクリートを増し打ちする。新旧の境を横切るように、あと施工アンカーで差し筋を定着させた。この差し筋の役割について、正しい結論はどちらか。
-      choices:
-        A: 境のずれを許し、新旧を分離する
-        B: 境のずれを抑え、新旧を一体化する
-      correct: B
-    conclusion: 差し筋が新旧の境をまたぎ、一緒に力を負担できるようにします。
-    reason: ひび割れが開こうとすると、旧基礎だけでは引張りに抵抗しにくくなります。境を越えて力を渡せば、新たに設けた鉄筋の入る部分にも抵抗を分担させられます。
-    conditions:
-    - 既存部の強度、定着、配筋と接合面を確認して補強する場合です。
-    display_content:
-      lesson:
-        heading: 横に並べた二つの基礎をどう結ぶ？
-        mistake: 境を自由に滑らせると、一方が動いてももう一方は同じように働けません。
-        takeaway: 増し打ちの境を越えて力を渡す。
-        diagram: timber-retrofit
-        more_title: この判断が使える範囲
-        more: 既存部の強度、定着、配筋と接合面を確認して補強する場合です。
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 木質構造（章別版）
-      locator: PDF P8（問題コード 05091）
-      supports:
-      - statement
-      - explanation
-      - conditions
-- id: compare-brace
-  title: 木筋かいの断面と倍率
-  principles:
-  - id: diagonal-rating
-    number: 47
-    type: rule
-    tier: 1
-    principle: 木筋かいの厚さと片筋かいの倍率
-    question:
-      prompt: 高さ2.8mの木造軸組に幅90mmの木筋かいを1本入れ、厚さを45mmとする。各仕様の端部緊結を満たし、面材の併用や認定はない。告示第1100号の壁倍率として、正しい結論はどちらか。
-      choices:
-        A: 3倍とする
-        B: 2倍とする
-      correct: B
-    conclusion: 幅90mmで厚さ45mmの片筋かいは、所定の緊結を行った標準仕様で壁倍率2です。
-    reason: 柱と柱の間の斜材が水平力を受け、軸方向に引かれたり押されたりします。厚みが増すと押されたときに面外へ曲がりにくくなります。高さ補正がないこの条件では、厚さ30mmが1.5倍、45mmが2倍です。
-    conditions:
-    - 高さ補正がないこの条件では、厚さ30mmが1.5倍、45mmが2倍です。
-    display_content:
-      rule: 幅90mmで厚さ45mmの片筋かいは、所定の緊結を行った標準仕様で壁倍率2です。
-      applicability:
-      - 柱と柱の間の斜材が水平力を受け、軸方向に引かれたり押されたりします。厚みが増すと押されたときに面外へ曲がりにくくなります。
-      numbers_exceptions:
-      - 高さ補正がないこの条件では、厚さ30mmが1.5倍、45mmが2倍です。
-      lesson:
-        heading: 同じ幅で断面のどこが変わる？
-        mistake: 3倍は90mm角の片筋かいの値です。幅90mmという情報だけで、正方形の断面を選ばないようにします。
-        takeaway: 幅と厚さ、斜材が一本か二本かを確かめる。
-        table: &id001
-        - - 片筋かいの断面
-          - 所定の端部緊結時の倍率
-        - - 30 × 90 mm
-          - '1.5'
-        - - 45 × 90 mm
-          - '2'
-        - - 90 × 90 mm
-          - '3'
-    sources:
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第46条
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_46
     - kind: notification
-      title: 昭和56年建設省告示第1100号（改正後）
-      locator: 別表第一 木材の筋かい
+      title: 昭和56年建設省告示第1100号（令和6年国土交通省告示第447号による改正）
+      locator: 別表第1 備考一（両端の緊結位置）
       supports:
       - statement
       - explanation
       - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf#page=13
-    - kind: study_material
-      title: 合格ロケット2026 構造・文章問題（通し版）
-      locator: PDF P352 木筋かいの厚さと片筋かいの倍率
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: brace-hardware
-    number: 48
-    type: rule
-    tier: 3
-    principle: 金物の強さと木筋かいの規定倍率
-    question:
-      prompt: 高さ2.8mの軸組に幅90mm、厚さ30mmの木筋かいを1本入れる。面材はない。断面と取付けに適合する十分な耐力の金物を使い、端部の緊結条件を満たした場合、告示の壁倍率について、正しい結論はどちらか。
-      choices:
-        A: 軸部の断面に対応して1.5倍とする
-        B: 金物の強さを見込んで2倍とする
-      correct: A
-    conclusion: 30mm厚の断面は、端部金物を強くしても片筋かいの規定倍率は1.5です。
-    reason: 梁や土台からの力は金物を通って筋かいに流れます。端を十分強くつないでも、途中の木材の厚さは変わりません。倍率2の片筋かいには幅90mm以上、厚さ45mm以上の断面と、それに対応する緊結の両方が必要です。
-    conditions:
-    - 倍率2の片筋かいには幅90mm以上、厚さ45mm以上の断面と、それに対応する緊結の両方が必要です。
-    display_content:
-      rule: 30mm厚の断面は、端部金物を強くしても片筋かいの規定倍率は1.5です。
-      applicability:
-      - 梁や土台からの力は金物を通って筋かいに流れます。端を十分強くつないでも、途中の木材の厚さは変わりません。
-      numbers_exceptions:
-      - 倍率2の片筋かいには幅90mm以上、厚さ45mm以上の断面と、それに対応する緊結の両方が必要です。
-      lesson:
-        heading: 金物と木材はどちらも力を通せる？
-        mistake: 金物の呼び方だけでは倍率を決められません。例えば30×90mmでBP、45×90mmでBP-2を用いる仕様があります。金物ごとに指定の釘やボルトも確認します。
-        takeaway: 筋かい本体と端部接合の二つの条件を確認する。
-        table: *id001
-    sources:
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第46条
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_46
-    - kind: notification
-      title: 昭和56年建設省告示第1100号（改正後）
-      locator: 別表第一 木材の筋かい
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/common/001746169.pdf#page=13
-    - kind: study_material
-      title: 合格ロケット2026 構造・文章問題（通し版）
-      locator: PDF P352 金物の強さと木筋かいの規定倍率
-      supports:
-      - statement
-      - explanation
-      - conditions
-- id: compare-drying
-  title: 木材の水分・収縮・強度
-  principles:
-  - id: fiber-point
-    number: 49
-    type: principle
-    tier: 1
-    principle: 繊維飽和点を境にした木材の収縮
-    question:
-      prompt: 生材を乾燥させ、含水率が繊維飽和点を上から下へ通過する。木材の寸法が水分の減少に伴って大きく縮み始める範囲として、正しい結論はどちらか。
-      choices:
-        A: 繊維飽和点を下回った範囲を選ぶ
-        B: 繊維飽和点を上回る範囲を選ぶ
-      correct: A
-    conclusion: 木材は乾燥して含水率が繊維飽和点を下回ると、収縮が目立つようになります。
-    reason: 含水率が約30％を超える範囲では、主に細胞の空洞にある自由水が減り、寸法はあまり変わりません。繊維飽和点を下回ると細胞壁に含まれる結合水が減り、壁そのものが縮みます。
-    conditions:
-    - 繊維飽和点を下回ると細胞壁に含まれる結合水が減り、壁そのものが縮みます。
-    display_content:
-      lesson:
-        heading: 水は細胞のどこから抜ける？
-        mistake: 水の質量が減る量と、部材の寸法が縮む量は同じ割合ではありません。約30％は樹種などで変わる目安です。
-        takeaway: 空洞の水か細胞壁の水かを分ける。
-        table:
-        - - 乾燥時に減る水
-          - 寸法の変化
-        - - 繊維飽和点より上の自由水
-          - 小さい
-        - - 繊維飽和点より下の結合水
-          - 収縮が目立つ
-        diagram: compare-water
-    sources:
-    - kind: study_material
-      title: 合格ロケット2026 構造・文章問題（通し版）
-      locator: PDF P13・P14 繊維飽和点を境にした木材の収縮
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: wet-modulus
-    number: 50
+      url: https://www.mlit.go.jp/common/001746169.pdf
+    prerequisites:
+    - brace-end
+  - id: v3-scatter
+    number: 63
     type: principle
     tier: 2
-    principle: 気乾から繊維飽和点までの含水率とヤング係数
+    principle: 一階の耐力壁の偏在と床剛性
     question:
-      prompt: 同じ木材の含水率を、常温で気乾状態から繊維飽和点まで上げる。腐朽は生じていない。繊維方向のヤング係数の一般的な変化について、正しい結論はどちらか。
+      prompt: 既存木造2階建てで、1階の耐力壁が北側に偏っている。2階床の接合部は健全だが、床面が柔らかく南側から北側へ地震力を十分伝えられない。2階床の面内剛性を高める補強による力の伝達について、正しい結論はどちらか。
       choices:
-        A: 大きくなる
-        B: 小さくなる
-      correct: B
-    conclusion: 気乾状態から繊維飽和点に近づくほど、一般に木材のヤング係数は小さくなります。
-    reason: 乾燥の図を右から中央へ逆にたどると、細胞壁が水を吸います。結合水が増えると細胞壁は変形しやすくなります。同じ応力度でもひずみが増すため、応力度をひずみで割ったヤング係数は下がります。この範囲では強度も一般に低下します。
-    conditions:
-    - この範囲では強度も一般に低下します。
-    display_content:
-      lesson:
-        heading: 細胞壁に水分が増えると？
-        mistake: 水を含んで重くなることと、変形しにくくなることは別です。飽和点を超えると水分が増えても強度や剛性の変化は小さくなります。
-        takeaway: 飽和点より下では、湿るほど変形しやすい。
-        table:
-        - - 含水率を上げる範囲
-          - 主に増える水
-          - ヤング係数
-        - - 気乾から繊維飽和点まで
-          - 結合水
-          - 低下
-        - - 繊維飽和点を超えた範囲
-          - 自由水
-          - 変化は小さい
-        diagram: compare-water
-    sources:
-    - kind: study_material
-      title: 合格ロケット2026 構造・文章問題（通し版）
-      locator: PDF P13 気乾から繊維飽和点までの含水率とヤング係数
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 建築技術教育普及センター 2019年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問27 肢4
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-    - kind: official_exam
-      title: 建築技術教育普及センター 2022年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問27 肢1
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: decay
-    number: 51
-    type: principle
-    tier: 2
-    principle: 乾燥と木材の腐朽のしやすさ
-    question:
-      prompt: 同じ未処理の木材を用い、腐朽菌が活動できる温度と酸素を確保する。含水率が15％の状態と35％の状態がそれぞれ長く続く場合、一般に腐朽しやすい方として、正しい結論はどちらか。
-      choices:
-        A: 含水率35％の材を選ぶ
-        B: 含水率15％の材を選ぶ
+        A: 北側の壁へ伝えやすくなる
+        B: 北側の壁へ伝えにくくなる
       correct: A
-    conclusion: 温度と酸素がそろう場合、乾燥した材より含水率35％が続く材のほうが腐朽しやすくなります。
-    reason: 腐朽は菌が木の成分を分解する現象です。菌の活動には水分が必要です。雨水を受け続ける柱脚などで乾燥しにくい状態が続くと、腐朽が進みやすくなります。
+    conclusion: 2階床を固めると、離れた耐力壁にも力が届きやすくなります。
+    reason: 柔らかい床では南側だけが大きく変形し、せっかくの北側の壁が働きにくくなります。床が一体となって動けば離れた部分まで横力を運べます。
     conditions:
-    - 雨水を受け続ける柱脚などで乾燥しにくい状態が続くと、腐朽が進みやすくなります。
+    - 床自体と接合部の耐力も確保します。壁が偏ったままなので、ねじれの検討は残ります。
     display_content:
       lesson:
-        heading: 水分が残ると何が進む？
-        mistake: 繊維飽和点は細胞壁の水分に関する境目です。腐朽開始を一つの含水率で決める境界ではなく、温度、酸素、継続時間も関係します。
-        takeaway: 水が入る経路と乾く経路を一緒に考える。
-        table:
-        - - 温度と酸素が適当な場合
-          - 腐朽のしやすさ
-        - - 含水率15％のまま
-          - 低い
-        - - 含水率35％のまま
-          - 高い
+        heading: 離れた壁が働くには何が必要？
+        mistake: 壁の位置が動かなくても、その壁までの力の経路は改善できます。
+        takeaway: 床補強で伝達は改善する。壁の偏りは別に調べる。
     sources:
     - kind: study_material
-      title: 合格ロケット2026 構造・文章問題（通し版）
-      locator: PDF P14 乾燥と木材の腐朽のしやすさ
+      title: 10_木質構造.pdf
+      locator: PDF P7・P8（問題コード 22093・25103）
       supports:
       - statement
       - explanation
       - conditions
-    - kind: official_exam
-      title: 建築技術教育普及センター 2018年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問27 肢2
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: shrink-axis
-    number: 52
-    type: principle
-    tier: 2
-    principle: 年輪と繊維で決まる収縮の大きさの順
-    question:
-      prompt: 一般的な木材を繊維飽和点以下で乾燥させる。年輪に沿う接線方向、半径方向、繊維方向を、収縮率の大きい順に並べるとき、正しい結論はどちらか。
-      choices:
-        A: 接線方向、半径方向、繊維方向の順になる
-        B: 半径方向、接線方向、繊維方向の順になる
-      correct: A
-    conclusion: 乾燥収縮率は一般に年輪の接線方向が最大で、半径方向、繊維方向の順に小さくなります。
-    reason: 木口の年輪に沿う向きが接線方向、中心から外へ向かうのが半径方向です。細胞の並びと放射組織などの影響で二方向の縮み方が違い、板が反る原因になります。幹に沿う繊維方向の収縮はわずかです。
-    conditions:
-    - 幹に沿う繊維方向の収縮はわずかです。
-    display_content:
-      lesson:
-        heading: 丸太から板を取ると、どちらに縮む？
-        mistake: 半径方向も木口の中の向きです。木口に垂直な繊維方向と取り違えないようにします。
-        takeaway: 年輪に沿う、年輪を横切る、幹に沿うの順に縮みが小さくなる。
-        diagram: compare-rings
-    sources:
-    - kind: study_material
-      title: 合格ロケット2026 構造・文章問題（通し版）
-      locator: PDF P14 年輪と繊維で決まる収縮の大きさの順
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 建築技術教育普及センター 2019年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問27 肢3
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-    - kind: official_exam
-      title: 建築技術教育普及センター 2024年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問27 肢4
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: wood-strength
-    number: 53
-    type: rule
-    tier: 2
-    principle: 製材の荷重方向と基準強度の大小
-    question:
-      prompt: 無等級のスギ製材の繊維方向について、曲げ、圧縮、引張り、せん断の基準強度を比較する。大きい順として、正しい結論はどちらか。
-      choices:
-        A: 引張り、圧縮、曲げ、せん断の順になる
-        B: 曲げ、圧縮、引張り、せん断の順になる
-      correct: B
-    conclusion: 無等級のスギの基準強度は、曲げ、圧縮、引張り、せん断の順に大きい値から並びます。
-    reason: 柱を縦に押す力、材の両端を引く力、繊維の束をずらす力では抵抗の仕方が違います。告示の基準強度で比べると、曲げが最も大きく、繊維に沿ってずれるせん断が最も小さくなります。
-    conditions:
-    - 告示の基準強度で比べると、曲げが最も大きく、繊維に沿ってずれるせん断が最も小さくなります。
-    display_content:
-      rule: 無等級のスギの基準強度は、曲げ、圧縮、引張り、せん断の順に大きい値から並びます。
-      applicability:
-      - 柱を縦に押す力、材の両端を引く力、繊維の束をずらす力では抵抗の仕方が違います。
-      numbers_exceptions:
-      - 告示の基準強度で比べると、曲げが最も大きく、繊維に沿ってずれるせん断が最も小さくなります。
-      lesson:
-        heading: 同じ木材でも力の向きで何が変わる？
-        mistake: 製材の引張りでは節などによる断面の弱点が効きます。小さな無欠点材の実験値と告示の基準強度は分けます。
-        takeaway: 樹種と等級を固定し、曲げ・圧縮・引張り・せん断の列を読む。
-        table:
-        - - 無等級スギの基準強度
-          - 大きい順
-        - - 曲げ
-          - '1'
-        - - 圧縮
-          - '2'
-        - - 引張り
-          - '3'
-        - - せん断
-          - '4'
-    sources:
-    - kind: notification
-      title: 平成12年建設省告示第1452号
-      locator: 無等級材の基準強度・すぎ
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: study_material
-      title: 合格ロケット2026 構造・文章問題（通し版）
-      locator: PDF P6・P7・P14 製材の荷重方向と基準強度の大小
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 建築技術教育普及センター 2020年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問27 肢4
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-    - kind: official_exam
-      title: 建築技術教育普及センター 2024年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問27 肢2
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-- id: compare-duration
-  title: 荷重の期間と許容応力度
-  principles:
-  - id: long-normal
-    number: 54
-    type: rule
-    tier: 1
-    principle: 木材の基準強度から常時の長期許容応力度を選ぶ
-    question:
-      prompt: 通常の乾燥した屋内の木材に、繊維方向の圧縮力が作用する。圧縮の基準強度をFcとし、積雪時以外で座屈の補正をしない。施行令第89条の長期許容圧縮応力度として、正しい結論はどちらか。
-      choices:
-        A: 1.1Fc/3を用いる
-        B: Fc/3を用いる
-      correct: A
-    conclusion: 通常の長期許容圧縮応力度は、木材の圧縮の基準強度Fcに1.1/3を掛けた値です。
-    reason: 木材は荷重を受け続けると時間とともに変形が進みます。長期に使える応力度は短期より低く設定されます。例えばFcが18N/mm²なら18×1.1÷3＝6.6N/mm²です。
-    conditions:
-    - 例えばFcが18N/mm²なら18×1.1÷3＝6.6N/mm²です。
-    display_content:
-      rule: 通常の長期許容圧縮応力度は、木材の圧縮の基準強度Fcに1.1/3を掛けた値です。
-      applicability:
-      - 木材は荷重を受け続けると時間とともに変形が進みます。長期に使える応力度は短期より低く設定されます。
-      numbers_exceptions:
-      - 例えばFcが18N/mm²なら18×1.1÷3＝6.6N/mm²です。
-      lesson:
-        heading: 同じ大きさの力を何年も受けると？
-        mistake: Fc/3は普通コンクリートの長期許容圧縮応力度で使う形です。材料を見ずに分母の3だけを覚えると混同します。
-        takeaway: 木材の通常時は長期の分子に1.1を置く。
-        table: &id002
-        - - 木材の基準強度をFとする
-          - 長期
-          - 短期
-        - - 通常
-          - 1.1 F / 3
-          - 2 F / 3
-        - - 積雪時
-          - 通常の長期 × 1.3
-          - 通常の短期 × 0.8
-    sources:
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第89条
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_89
-    - kind: study_material
-      title: 合格ロケット2026 構造・文章問題（通し版）
-      locator: PDF P8・P15 木材の基準強度から常時の長期許容応力度を選ぶ
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: short-normal
-    number: 55
-    type: rule
-    tier: 2
-    principle: 木材の短期許容応力度と長期の比
-    question:
-      prompt: 常時湿潤でない木材の繊維方向の曲げで、積雪時以外の許容応力度を比べる。施行令第89条の短期の値は長期の値の何倍かについて、正しい結論はどちらか。
-      choices:
-        A: 約1.50倍となる
-        B: 約1.82倍となる
-      correct: B
-    conclusion: 木材の短期は長期の2÷1.1で、約1.82倍です。
-    reason: 同じ曲げの基準強度Fbに対し、通常の長期は1.1Fb/3、短期は2Fb/3です。短期を長期で割るとFbと分母の3が消え、2/1.1だけが残ります。
-    conditions:
-    - 短期を長期で割るとFbと分母の3が消え、2/1.1だけが残ります。
-    display_content:
-      rule: 木材の短期は長期の2÷1.1で、約1.82倍です。
-      applicability:
-      - 同じ曲げの基準強度Fbに対し、通常の長期は1.1Fb/3、短期は2Fb/3です。
-      numbers_exceptions:
-      - 短期を長期で割るとFbと分母の3が消え、2/1.1だけが残ります。
-      lesson:
-        heading: 同じ材料の二つの許容値を比べるには？
-        mistake: 鋼材の一般的な引張りの短期と長期の比1.5を流用すると、木材の長期の1.1を見落とします。
-        takeaway: 同じ基準強度を使っているか確かめ、式同士を割る。
-        table: *id002
-    sources:
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第89条
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_89
-    - kind: study_material
-      title: 合格ロケット2026 構造・文章問題（通し版）
-      locator: PDF P8・P15 木材の短期許容応力度と長期の比
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 建築技術教育普及センター 2025年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問27 肢3
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: long-snow
-    number: 56
-    type: rule
-    tier: 3
-    principle: 木材の積雪時の長期許容応力度の補正
-    question:
-      prompt: 多雪区域で施行令第82条第一号から第三号により、積雪時の木材の長期許容曲げ応力度を求める。同じ材の積雪時以外の長期許容曲げ応力度に乗じる係数として、正しい結論はどちらか。
-      choices:
-        A: 0.8を乗じる
-        B: 1.3を乗じる
-      correct: B
-    conclusion: 積雪時の長期許容応力度は通常の長期の1.3倍です。
-    reason: 木材は荷重の継続時間が長いほど変形が進みます。積雪の長期は常時の長期より作用する期間が短いため、許容値を大きく取ります。曲げなら1.1Fb/3に1.3を掛けて1.43Fb/3です。
-    conditions:
-    - 曲げなら1.1Fb/3に1.3を掛けて1.43Fb/3です。
-    display_content:
-      rule: 積雪時の長期許容応力度は通常の長期の1.3倍です。
-      applicability:
-      - 木材は荷重の継続時間が長いほど変形が進みます。積雪の長期は常時の長期より作用する期間が短いため、許容値を大きく取ります。
-      numbers_exceptions:
-      - 曲げなら1.1Fb/3に1.3を掛けて1.43Fb/3です。
-      lesson:
-        heading: 一年中続く荷重と積雪期間だけの荷重は？
-        mistake: 0.8を掛けるのは短期側です。積雪荷重自体の組合せ係数0.7とも区別します。
-        takeaway: 長期の雪は通常の長期より短いので許容値は上がる。
-        table: *id002
-    sources:
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第89条
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_89
-    - kind: study_material
-      title: 合格ロケット2026 構造・文章問題（通し版）
-      locator: PDF P8・P15 木材の積雪時の長期許容応力度の補正
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: short-snow
-    number: 57
-    type: rule
-    tier: 3
-    principle: 木材の積雪時の短期許容応力度の補正
-    question:
-      prompt: 木材の繊維方向の短期許容圧縮応力度が積雪時以外で12N/mm²である。施行令第82条第一号から第三号による積雪時の短期の値について、正しい結論はどちらか。
-      choices:
-        A: 9.6N/mm²とする
-        B: 15.6N/mm²とする
-      correct: A
-    conclusion: 積雪時の短期許容応力度は通常の短期の0.8倍です。12×0.8＝9.6N/mm²です。
-    reason: 積雪は短期として調べても、突風や地震のように一瞬で去る力より長く作用します。木材の継続荷重に対する性質を踏まえ、通常の短期より許容値を低く取ります。
-    conditions:
-    - 木材の継続荷重に対する性質を踏まえ、通常の短期より許容値を低く取ります。
-    display_content:
-      rule: 積雪時の短期許容応力度は通常の短期の0.8倍です。12×0.8＝9.6N/mm²です。
-      applicability:
-      - 積雪は短期として調べても、突風や地震のように一瞬で去る力より長く作用します。
-      numbers_exceptions:
-      - 木材の継続荷重に対する性質を踏まえ、通常の短期より許容値を低く取ります。
-      lesson:
-        heading: 短期なのに許容値を下げる理由は？
-        mistake: 1.3を掛けて15.6N/mm²とするのは長期側の補正との混同です。雪の重さに0.8を掛ける計算でもありません。
-        takeaway: 短期の雪は通常の短期より長いので許容値は下がる。
-        table: *id002
-    sources:
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第89条
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_89
-    - kind: study_material
-      title: 合格ロケット2026 構造・文章問題（通し版）
-      locator: PDF P8・P15 木材の積雪時の短期許容応力度の補正
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 建築技術教育普及センター 2022年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問27 肢2
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-- id: compare-glulam
-  title: 集成材の配置と強度等級
-  principles:
-  - id: lamina
-    number: 58
-    type: principle
-    tier: 2
-    principle: 曲げを受ける異等級構成集成材のひき板の配置
-    question:
-      prompt: 鉛直荷重で曲げを受ける対称異等級構成の構造用集成材の梁を、ひき板の積層面を水平にして用いる。強度と剛性の高いひき板を優先して配置する場所として、正しい結論はどちらか。
-      choices:
-        A: 梁の上面と下面に近い外層を選ぶ
-        B: 梁のせいの中央に近い内層を選ぶ
-      correct: A
-    conclusion: 曲げの影響が大きい上面・下面近くの外層に、強度・剛性の高いひき板を配置します。
-    reason: 単純梁が下へたわむと、中央部の上面は縮み、下面は伸びます。中立軸から離れるほどひずみが大きくなるので、曲げに強い板を外側に配すると材料を有効に使えます。
-    conditions:
-    - 中立軸から離れるほどひずみが大きくなるので、曲げに強い板を外側に配すると材料を有効に使えます。
-    display_content:
-      lesson:
-        heading: 曲がる梁で伸び縮みが大きい場所は？
-        mistake: せいの中央近くでは曲げによる伸び縮みが小さくなります。同一等級構成では同じ等級の板を使うので、この使い分けはありません。
-        takeaway: 積層面と荷重の向きを見て、中立軸から遠い層を探す。
-        diagram: compare-lamina
-    sources:
-    - kind: government_spec
-      title: 農林水産省 集成材の日本農林規格
-      locator: 構造用集成材の等級と曲げ性能
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.maff.go.jp/j/jas/jas_kikaku/attach/pdf/kokujikaisei-472.pdf
-    - kind: study_material
-      title: 合格ロケット2026 構造・文章問題（通し版）
-      locator: PDF P9・P16 曲げを受ける異等級構成集成材のひき板の配置
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: glulam-grade
-    number: 59
-    type: identification
-    tier: 3
-    principle: 構造用集成材の強度等級の読み方と単位
-    question:
-      prompt: JASの対称異等級構成集成材に表示された強度等級E120-F330を読み取る。寸法補正前の曲げヤング係数の平均値の基準と曲げ強さの基準の組合せとして、正しい結論はどちらか。
-      choices:
-        A: 120kN/mm²と330N/mm²を表す
-        B: 12kN/mm²と33N/mm²を表す
-      correct: B
-    conclusion: E120は曲げヤング係数の平均値の基準12kN/mm²、F330は曲げ強さの基準33N/mm²を表します。
-    reason: Eは曲げたときの変形しにくさ、Fは曲げに対する強さの区分です。E120は120×100＝12,000N/mm²で、1,000で割ると12kN/mm²です。F330は330÷10＝33N/mm²です。
-    conditions:
-    - F330は330÷10＝33N/mm²です。
-    display_content:
-      definition: E120は曲げヤング係数の平均値の基準12kN/mm²、F330は曲げ強さの基準33N/mm²を表します。
-      distinguishing_conditions:
-      - Eは曲げたときの変形しにくさ、Fは曲げに対する強さの区分です。E120は120×100＝12,000N/mm²で、1,000で割ると12kN/mm²です。
-      - F330は330÷10＝33N/mm²です。
-      lesson:
-        heading: 二つの数値は何を測る？
-        mistake: 記号の数字をそのまま単位付きの値にはできません。またEの平均値の基準と個々の製品に使う下限値は別です。
-        takeaway: Eは硬さ、Fは強さ。単位をそろえて表示を読む。
-        table:
-        - - 強度等級
-          - 示す量
-          - 基準値
-        - - E120
-          - 曲げヤング係数の平均
-          - 12 kN/mm²
-        - - F330
-          - 曲げ強さ
-          - 33 N/mm²
-    sources:
-    - kind: government_spec
-      title: 農林水産省 集成材の日本農林規格
-      locator: 構造用集成材の等級と曲げ性能
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.maff.go.jp/j/jas/jas_kikaku/attach/pdf/kokujikaisei-472.pdf
-    - kind: study_material
-      title: 合格ロケット2026 構造・文章問題（通し版）
-      locator: PDF P7・P16 構造用集成材の強度等級の読み方と単位
-      supports:
-      - statement
-      - explanation
-      - conditions
+    prerequisites:
+    - v3-twist
