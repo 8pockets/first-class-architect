@@ -157,10 +157,11 @@ export async function refreshReports(env: Env, origin: string, sheets: SheetsCli
   const asset = await env.ASSETS.fetch(new URL("/assets/review-items.json", origin));
   if (!asset.ok) throw new Error("Unavailable question metadata");
   const questions = (await asset.json<Question[]>()).filter(q => chapterSubject(q.chapter) === subject);
-  if (questions.some(q => q.chapter === "steel" && q.number.startsWith("K6-R6 "))) {
+  if (questions.some(q => (q.chapter === "steel" && q.number.startsWith("K6-R6 ")) ||
+      (q.chapter === "rc" && q.number.startsWith("K7-R3 ")))) {
     const archive = await env.ASSETS.fetch(new URL("/assets/archived-items.json", origin));
     if (!archive.ok) throw new Error("Unavailable question archive");
-    questions.push(...await archive.json<Question[]>());
+    questions.push(...(await archive.json<Question[]>()).filter(q => chapterSubject(q.chapter) === subject));
   }
   let operations = initial;
   for (let attempt = 0; attempt < 3; attempt++) {

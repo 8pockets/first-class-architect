@@ -11,7 +11,7 @@
 | 鉄骨構造 | K6-R6の171問。章別PDF「06_鉄骨構造.pdf」P1〜58。骨格47問、標準82問、発展42問。[演習順と補足](../data/principles/steel/learning-plan.yaml)に従い、通常は初回112問と追加36問、苦手別23問は任意で出題する。K6-R5と判断が一致する81問は学習IDと学習版を維持し、90問は新規IDを使う。[旧版177問](../data/principles/steel/archive/k6-r5/manifest.yaml)の記録と途中セットは `chapters/steel/k6-r5/` で確認できる。 [鉄骨の公式出題照合](./research/steel-official-exam-coverage.md) |
 | 荷重・外力 | [K4-R2の100問](../data/principles/chapters/loads.yaml)。骨格26問、標準54問、発展20問。比較問題12問を末尾に追加。章別PDF「04_荷重・外力.pdf」、各問の法令・告示と規準を参照。[旧版104問](../data/principles/chapters/archive/k4-r1/loads.yaml)のうち84問は学習IDと学習版を維持。判断を変えた4問は新規IDを使う。13問は関連する解説にまとめ、3問は旧版で参照する。旧版の記録と途中のセットは `chapters/loads/k4-r1/` で確認できる。 |
 | 構造計画 | [K5-R2の73問](../data/principles/chapters/planning.yaml)。骨格23問、標準36問、発展14問。比較問題9問を末尾に追加。章別PDF「05_構造計画.pdf」、本試験の図表と各問の告示を参照。[旧版81問](../data/principles/chapters/archive/k5-r1/planning.yaml)から51問の学習IDと学習版を維持。10問を別の判断に改め、3問を新設。残る20問は他問や解説にまとめた。旧版は `chapters/planning/k5-r1/` で参照できる。 |
-| RC造 | [K7-R2の133問](../data/principles/chapters/rc.yaml)。骨格24問、標準71問、発展38問。比較問題13問を末尾に追加。主教材P224、章別PDF「07_鉄筋コンクリート構造.pdf」、各問の規準や法令を参照。[旧版180問](../data/principles/chapters/archive/k7-r1/rc.yaml)のうち、115問は学習IDと学習版を維持。判断を変えた5問は新しいIDを使う。49問の内容は関連する解説へ、11問は旧版に残す。旧版の記録と途中のセットは `chapters/rc/k7-r1/` で確認できる。 |
+| RC造 | [K7-R3の177問](../data/principles/chapters/rc.yaml)。章別PDF「07_鉄筋コンクリート構造.pdf」P1〜94。骨格45問、標準89問、発展43問。[演習順と補足](../data/principles/chapters/learning-plans/rc/learning-plan.yaml)は初回110問、追加64問、手動の苦手別3問、採点外の暗記チェック16問、補足29項目。[K7-R2の133問](../data/principles/chapters/archive/k7-r2/rc.yaml)と判断が一致する91問は学習IDと学習版を維持し、86問は新規IDを使う。K7-R2と[K7-R1](../data/principles/chapters/archive/k7-r1/rc.yaml)の記録や途中セットは各旧版から参照できる。 |
 | 木質構造 | [K10-R2の59問](../data/principles/chapters/timber.yaml)。骨格21問、標準25問、発展13問。比較問題13問を末尾に追加。章別PDF「10_木質構造.pdf」、公式問題の図表、改正後の施行令・告示・確認申請マニュアルを参照。[旧版58問](../data/principles/chapters/archive/k10-r1/timber.yaml)のうち35問は学習IDと学習版を維持。9問を差し替え、2問を新設。14問はほかの設問や解説に統合した。旧版は `chapters/timber/k10-r1/` で参照できる。 |
 | 地盤・基礎構造 | [K11-R1の115問](../data/principles/chapters/foundation.yaml)。骨格31問、標準60問、発展24問。章別PDF「11_地盤・土質.pdf」「12_基礎構造.pdf」、各問の告示・設計指針と公式問題を参照。[参考画像用の比較表](../principle_catalog/foundation_tables.py)はビルド時にSVGとして出力する。 |
 
@@ -47,17 +47,17 @@
 
 [科目設定](../principle_catalog/subjects.json)で表示名、教材ディレクトリ、問題版の先頭文字、Workerの保存先を管理する。構造の章IDとURLはそのまま維持する。追加科目の章IDは `科目ID-章の短い英名` とし、例えば施工計画は `construction-planning`、学習IDは `construction.planning.<設問ID>` とする。構造計画の `planning` とは別の章。問題番号は構造 K、施工 C、計画 P、環境・設備 E、法規 L に教材の章番号を続ける。科目内で章名を一意に保つ。TOPは構造が `/`、他科目が `/subjects/<科目ID>/`。問題を登録した科目だけにタブが付く。
 
-[RC造の定義](../data/principles/chapters/rc.yaml) を参考に `data/principles/chapters/<チャプターID>.yaml` を追加する。たとえばRC造の「梁の降伏とせん断余裕」は、チャプター `rc` の小項目 `beams` に入っている。
+[RC造の定義](../data/principles/chapters/rc.yaml) を参考に `data/principles/chapters/<チャプターID>.yaml` を追加する。たとえばRC造の「材料の強さと剛性」は、チャプター `rc` の小項目 `unit-1` に入っている。
 
 | 設定 | 記載内容 |
 | --- | --- |
 | `version`、`id`、`title`、`order` | 形式の版は `1`。チャプターIDはファイル名と一致させ、英小文字で始まる40文字以内の小文字・数字・ハイフンの文字列とする。`steel` は既存の鉄骨専用。`title` がTOPの名前。追加章は正の整数 `order`、同じ値ではIDの順に読み込む。 |
-| `question_edition` | 問題一覧を作る章には教材の章番号と問題版を `K7-R2` の形式で指定する。TOP・お気に入り・習熟度別では科目内で章番号順に並ぶ。問題版のない章は末尾に読み込み順で並ぶ。版を進める場合も `K7` のような章コードを維持する。 |
+| `question_edition` | 問題一覧を作る章には教材の章番号と問題版を `K7-R3` の形式で指定する。TOP・お気に入り・習熟度別では科目内で章番号順に並ぶ。問題版のない章は末尾に読み込み順で並ぶ。版を進める場合も `K7` のような章コードを維持する。 |
 | `sections` | 小項目の `id`、`title`、出題する `principles`。小項目には一問以上を置く。 |
 | `principles` の各項目 | 固定の `id`、`type`、`tier`、題名 `principle`、`question`、`conclusion`、`reason`、`conditions`、`sources`。問題版がある章では正の整数 `number` を重複なく割り当てる。規定・識別には型に合う `display_content` も記載する。 |
 | `question` | 設問を `prompt`、選択肢を `choices.A` と `choices.B`、正解の記号を `correct` に記載する。 |
 | `tier` | 骨格が `1`、標準が `2`、発展が `3`。骨格から使用する最高の層まで、各層に問題を置く。 |
-| `prerequisites` | 判断に必要な前提がある場合だけ、同じ章の問題の `id` を配列で指定する。RC造のK7-R2 Q005なら `[beam-flexure-shear, beam-clear-span]` と書く。重複、未知のID、上の層への依存、自分自身を含む循環はエラー。番号の大小は問わない。 |
+| `prerequisites` | 判断に必要な前提がある場合だけ、同じ章の問題の `id` を配列で指定する。RC造のK7-R3 Q030なら `[beam-flexure-shear, v3-beam-clear-span]` と書く。重複、未知のID、上の層への依存、自分自身を含む循環はエラー。番号の大小は問わない。 |
 | `display_content` | 原理には `lesson` だけを入れ、本文には `conclusion` と `reason` を使う。規定は `rule`、空でない配列 `applicability`、配列 `numbers_exceptions`。識別は `definition` と空でない配列 `distinguishing_conditions`。規定と識別にも `lesson` を加える。 |
 | 旧形式の解説 | `lesson` がない場合も読み込める。旧形式の原理は `display_content` を省き、識別は `confusable_points` の配列を使う。識別を改訂するときは `confusable_points` を `lesson.mistake` に移す。 |
 | `sources` | 各出典に `kind`、`title`、`locator`、`supports` を記載する。複数の出典を合わせて `statement`、`explanation`、`conditions` の3つを支える。必要に応じて `url` にHTTPSの参照先を記載する。 |
@@ -102,7 +102,7 @@
 
 | 列 | 鉄骨構造の例 | RC造の例 | 採番規則 |
 | --- | --- | --- | --- |
-| A 問題番号 | `K6-R6 Q001` | `K7-R2 Q001` | 問題版とゼロ埋めした番号。新規問題には未使用の次の番号を振る。同じ版では表示順を変えても既存番号を維持する。 |
+| A 問題番号 | `K6-R6 Q001` | `K7-R3 Q028` | 問題版とゼロ埋めした番号。新規問題には未使用の次の番号を振る。同じ版では表示順を変えても既存番号を維持する。 |
 | M 問題ID | `S-K6-FRAME-H-SECTION-AXIS-ROLE` | `RC-K7-BEAM-FLEXURE-SHEAR` | 構造の略号、教材の章コード、問題の識別子を大文字とハイフンでつなぐ。版を進めても問題IDを維持する。 |
 | X 学習ID | `S-K6-FRAME-H-SECTION-AXIS-ROLE` | `structure.rc.beam-flexure-shear` | 教材の `item.id`。学習記録のD列、公開データの `itemId` と一致する。 |
 
@@ -116,7 +116,7 @@
 3. A:Mを文字列として保存する。L列には表示URLと同じリンク先を設定する。既存の鉄骨の旧固定リンクは維持する。X列には同じ行のM列で引いた `learning_ids` の値を文字列で保存する。N列はどの章も `problem, INDEX($X:$X, ROW())` で同じ行の学習IDを参照する。新しい行には既存のN列から数式だけをコピーする。新しいタブでも鉄骨と同じ式を使う。初めての科目では式だけを移し、同じブックの学習記録を参照する。学習記録・既存の回答やメモを他科目へ転記しない。保存先は対象の問題一覧に限定する。
    N列「理解メモ」は閲覧用。新しいタブでも `N2:N` に編集時の警告を設定し、データの入力規則でカスタム数式 `=ISFORMULA(N2)` を使って無効な入力を拒否する。問題を追加したら、追加行にも数式と入力規則があることを確認する。
 4. O列「学習優先度」にはM列のIDで照合した `rank` を文字列として、`note` をセルのメモとして別に書き込む。優先度だけの更新ではA:Nを保つ。N列に空欄を含めた一括書き込みは避ける。
-5. P列「前提問題」は同じ章・版の番号を `Q001、Q002` の形式で記入し、指定なしは空欄とする。章別の演習順を指定した鉄骨構造では、Q列の1〜148を通常出題に使い、149〜171を苦手別として手動選択に限る。Q列「新規導入順（全層）」は全層を未着手から始めたときの順番を数値で記入する。本人の着手や復習は含まない。問題の追加、優先度や前提の変更時は章全体を再出力して差分を反映し、行の並びは保つ。
+5. P列「前提問題」は同じ章・版の番号を `Q001、Q002` の形式で記入し、指定なしは空欄とする。章別の演習順を指定した鉄骨構造では、Q列の1〜148を通常出題に使い、149〜171を苦手別として手動選択に限る。RC造は1〜174が通常出題、175〜177が苦手別。Q列「新規導入順（全層）」は全層を未着手から始めたときの順番を数値で記入する。本人の着手や復習は含まない。問題の追加、優先度や前提の変更時は章全体を再出力して差分を反映し、行の並びは保つ。
 6. 保存後に見出しと更新行を読み直す。A:Xの列順、A列の採番、M列とX列それぞれの一意性を確認し、追加行のA:Mとリンク先、既存行の更新箇所、O列とメモ、P列、Q列、X列をエクスポートと照合する。N列は同じ行のX列を参照していることと、既存の理解メモが保たれていることを確認する。計算エラーがないことと保存件数を報告し、アクセスできない場合や不一致が残る場合は未完了の範囲を示す。
 
 ### 解説画像を登録・差し替えする

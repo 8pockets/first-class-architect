@@ -15,7 +15,12 @@ const index = JSON.parse($("favorite-items").textContent);
 // order differ: favorites are live, mastery is a snapshot until refiltered.
 const mastery = $("mastery-items") ? JSON.parse($("mastery-items").textContent) : null;
 const archives = JSON.parse($("steel-history")?.textContent || "{}").favorites ?? {};
-if (!mastery && index.steel) index.steel.push(...Object.keys(archives));
+if (!mastery) {
+  for (const id of Object.keys(archives)) {
+    const chapter = id.startsWith("structure.") ? id.split(".")[1] : "steel";
+    index[chapter]?.push(id);
+  }
+}
 const pageName = mastery ? "習熟度別の問題" : "お気に入り";
 const items = Object.entries(index).flatMap(([chapter, ids]) => ids.map(itemId => ({ chapter, itemId })));
 const chapters = new Map(items.map(item => [item.itemId, item.chapter]));

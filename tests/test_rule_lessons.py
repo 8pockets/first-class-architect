@@ -159,7 +159,7 @@ def test_uniform_bracing_example_crosses_a_threshold_but_the_counterexample_does
 
 
 @pytest.mark.parametrize("chapter_id,types,drawings,expected_demos", [
-    ("rc", {"principle": 105, "rule": 28}, RC_DIAGRAMS, {
+    ("rc", {"principle": 146, "rule": 31}, RC_DIAGRAMS, {
         "rc-order", "rc-slab", "rc-vibration", "rc-modulus",
         "rc-span", "rc-spacing", "rc-moment", "rc-pitch",
     }),
@@ -224,9 +224,12 @@ def test_chapter_cards_and_sheet_keep_each_lesson_and_only_the_approved_revision
             assert f'data-demo="{lesson.demo}"' in rendered
     if previous:
         if chapter_id == "rc":
-            assert demos == {"rc-order", "rc-slab", "rc-modulus", "rc-span", "rc-moment"}
+            assert demos == {"rc-order", "rc-slab", "rc-modulus", "rc-span", "rc-moment", "rc-spacing"}
         else:
             assert demos == expected_demos
+    while archived:
+        _, previous = archived
+        archived = archived_edition(previous)
         for item in previous.principles:
             lesson = display_facets(previous, item).lesson
             if lesson.diagram:

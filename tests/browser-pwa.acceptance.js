@@ -953,7 +953,10 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       "rc-spacing": ["100mm", { 1000: "100mm", 1001: "150mm" }],
       "rc-pitch": ["220mm", { 480: "240mm", 500: "250mm", 520: "250mm" }],
     };
-    await checkRCDemos(page, login, "/chapters/rc/", hasRCArchive ? current : original);
+    const hasR2 = existsSync("_site-worker/chapters/rc/k7-r2/index.html");
+    const latest = { ...current, "rc-spacing": original["rc-spacing"] };
+    await checkRCDemos(page, login, "/chapters/rc/", hasR2 ? latest : hasRCArchive ? current : original);
+    if (hasR2) await checkRCDemos(page, login, "/chapters/rc/k7-r2/", current);
     if (hasRCArchive) await checkRCDemos(page, login, "/chapters/rc/k7-r1/", original);
   });
 

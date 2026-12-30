@@ -962,7 +962,7 @@ def test_research_page_shows_exact_provisional_content_and_keeps_root_confirmed_
         page.relative_to(public_site).as_posix() for page in public_site.rglob("*.html")
     } == {
         "index.html", "404.html", "research/index.html", "chapters/steel/index.html", "chapters/steel/k6-r3/index.html", "chapters/steel/k6-r5/index.html",
-        "chapters/rc/k7-r1/index.html",
+        "chapters/rc/k7-r1/index.html", "chapters/rc/k7-r2/index.html",
         "chapters/loads/k4-r1/index.html",
         "chapters/planning/k5-r1/index.html",
         "chapters/timber/k10-r1/index.html",

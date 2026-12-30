@@ -12,6 +12,7 @@ from principle_catalog.site import _question_revision
 
 def test_rc_r2_preserves_only_unchanged_questions(extra_chapters):
     current = next(chapter for chapter in extra_chapters if chapter.id == "rc")
+    _, current = archived_edition(current)
     directory, previous = archived_edition(current)
     assert current.question_edition == "K7-R2"
     assert previous.question_edition == "K7-R1"
@@ -38,6 +39,40 @@ def test_rc_previous_edition_stays_out_of_home_progress(public_site, extra_chapt
     home = (public_site / "index.html").read_text()
     rows = json.loads(re.search(r'id="chapter-items">([^<]+)', home)[1])["rc"]
     current = next(chapter for chapter in extra_chapters if chapter.id == "rc")
-    assert len(rows) == 133
+    assert len(rows) == 177
+    assert (public_site / "chapters/rc/k7-r2/index.html").is_file()
     assert {item["itemId"] for item in rows} == set(current.question_numbers)
     assert (public_site / "chapters/rc/k7-r1/index.html").is_file()
+
+
+def test_rc_r3_keeps_only_reviewed_decisions(extra_chapters, public_site):
+    from principle_catalog.learning_plan import load_plan
+
+    current = next(chapter for chapter in extra_chapters if chapter.id == "rc")
+    _, prior = archived_edition(current)
+    _, earliest = archived_edition(prior)
+    assert current.question_edition == "K7-R3"
+    assert Counter(current.tiers.values()) == {1: 45, 2: 89, 3: 43}
+    old = {p.id: p for p in prior.principles}
+    new = {p.id: p for p in current.principles}
+    shared = old.keys() & new.keys()
+    assert len(shared) == 91
+    assert not (earliest.tiers.keys() - old.keys()) & new.keys()
+    assert sum(old[k].question == new[k].question for k in shared) == 83
+    for key in shared:
+        assert old[key].question.correct == new[key].question.correct
+        assert _question_revision(old[key], display_facets(prior, old[key])) == _question_revision(
+            new[key], display_facets(current, new[key]),
+        )
+    assert all(new[k].review_revision is None for k in new.keys() - shared)
+    plan = load_plan(current)
+    assert [sum(len(u["items"]) for u in plan["units"] if u["course"] == phase)
+            for phase in ("初回", "追加", "苦手別")] == [110, 64, 3]
+    assert len(plan["recalls"]) == 16 and len(plan["notes"]) == 29
+    assert len(list((public_site / "assets/rc-r3").glob("*.svg"))) == 39
+    favorites = (public_site / "favorites/index.html").read_text()
+    archives = json.loads(re.search(r'id="steel-history">([^<]+)', favorites)[1])["favorites"]
+    expected = {key: edition.question_edition.lower() for edition in (earliest, prior)
+                for key in edition.tiers if key not in new}
+    assert len(expected) == 107
+    assert {k: v for k, v in archives.items() if k.startswith("structure.rc.")} == expected

@@ -39,6 +39,7 @@ class ChapterCatalog:
     tiers: dict[str, CoverageTier]
     question_edition: str | None = None
     question_numbers: dict[str, int] = field(default_factory=dict)
+    plan_path: Path | None = None
 
     @property
     def question_series(self) -> str | None:
@@ -177,6 +178,7 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
         principles = [replace(item, review_revision=revisions.get(item.id)) for item in principles]
     chapter = ChapterCatalog(
         chapter_id, title, order, tuple(principles), taxonomy, tiers, question_edition, question_numbers,
+        plan_path=path.parent / "learning-plans" / chapter_id / "learning-plan.yaml",
     )
     validation._check_explanations(chapter, path)
     return chapter
@@ -185,6 +187,7 @@ def _load_chapter(path: Path, schema: DisplaySchema) -> ChapterCatalog:
 def archived_edition(chapter: ChapterCatalog) -> tuple[Path, ChapterCatalog] | None:
     """Load the previous exercise set separately from the active catalog."""
     previous_edition = {
+        ("rc", "K7-R3"): "K7-R2",
         ("rc", "K7-R2"): "K7-R1",
         ("loads", "K4-R2"): "K4-R1",
         ("planning", "K5-R2"): "K5-R1",

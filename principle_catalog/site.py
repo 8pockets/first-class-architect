@@ -1551,7 +1551,7 @@ def _page(
     exam_audit: ExamCoverageAudit | None = None,
     *,
     archive: Path | None = None,
-    previous: ChapterCatalog | None = None,
+    prior_editions: tuple[ChapterCatalog, ...] = (),
     worker: bool = False,
 ) -> str:
     history_script = ""
@@ -1566,25 +1566,32 @@ def _page(
         current_edition = None
         legacy_anchor_aliases, legacy_search_aliases = {}, {}
         identity_route_notices = legacy_section_routes = ""
-        if previous and previous.question_edition:
-            previous_url = previous.question_edition.lower() + "/"
-            # Never regrade old answers. Resume on the old page when a saved
-            # item has left the chapter or moved outside the learner's scope.
-            legacy = {key: tier for key, tier in previous.tiers.items()
-                      if key not in catalog.tiers or catalog.tiers[key] > tier}
+        if prior_editions:
+            # Oldest first, so each old link opens the most recent matching version.
+            archives = {old.question_edition.lower(): old.tiers for old in prior_editions}
+            previous_url = next(reversed(archives)) + "/"
+            # A learner may still have a set saved at an earlier, lower tier.
+            legacy = {}
+            destinations = {}
+            for folder, tiers in archives.items():
+                for key, tier in tiers.items():
+                    if key not in catalog.tiers or catalog.tiers[key] > tier:
+                        legacy[key] = min(tier, legacy.get(key, tier))
+                        destinations[key] = folder
             history_script = (
                 '<script type="application/json" id="chapter-history">'
-                + json.dumps({"legacy": legacy}, separators=(",", ":")) + "</script>"
+                + json.dumps({"legacy": legacy, "archives": archives}, separators=(",", ":")) + "</script>"
             )
             identity_route_notices = "".join(
                 f'<section class="migration-notice legacy-route" id="{key}" data-unpublished-route>'
-                f'<h2>旧版の問題です</h2><a href="{previous_url}#{key}">'
+                f'<h2>旧版の問題です</h2><a href="{destinations[key]}/#{key}">'
                 '旧版の問題と記録を開く</a></section>'
                 for key in legacy if key not in catalog.tiers
             )
         scheme = f"{chapter_id}-coverage"
         max_tier = max(catalog.tiers.values())
-        scope_note = ""
+        plan = load_plan(catalog)
+        scope_note = f"対象　{plan['source_title']}（PDF P1〜P{plan['last_page']}）" if plan else ""
         placeholder = "例：曲げ、せん断"
     else:
         chapter_id, title = "steel", "鉄骨構造"
@@ -1644,6 +1651,11 @@ def _page(
         previous_edition_link = (
             f'<a id="previous-edition" href="{previous_url}">旧版の問題・お気に入り・メモ'
             f'{_action_icon("right")}</a>'
+        )
+    for old in reversed(prior_editions[:-1]):
+        previous_edition_link += (
+            f'<a class="earlier-edition" href="{old.question_edition.lower()}/">'
+            f'さらに前の版（{old.question_edition}）</a>'
         )
     if previous_url == "k6-r5/":
         previous_edition_link += '<a class="earlier-edition" href="k6-r3/">さらに前の版（K6-R3）</a>'
@@ -2354,17 +2366,30 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
         chapter_pages = {"chapters/steel/index.html": _page(
             base_url, catalog, research_queries, exam_audit, worker=worker,
         )}
+        archived_favorites = dict(transitions["favorites"])
         for chapter in chapters:
-            past = archived_edition(chapter)
             folder = f"chapters/{chapter.id}/"
-            chapter_pages[folder + "index.html"] = _page(
-                base_url, chapter, previous=past[1] if past else None, worker=worker,
-            )
-            if past:
-                directory, previous = past
+            previous = []
+            past = archived_edition(chapter)
+            while past:
+                directory, old = past
+                previous.append(old)
                 chapter_pages[f"{folder}{directory.name}/index.html"] = _page(
-                    base_url, previous, archive=directory, worker=worker,
+                    base_url, old, archive=directory, worker=worker,
                 )
+                # Only retired keys appear in the archive index. A shared key
+                # belongs to its latest edition, including in favorite reports.
+                if chapter.id == "rc":
+                    title = f"{old.title}（旧版 {old.question_edition}）"
+                    for row in _review_items([(old.id, title, old, old.principles)]):
+                        key = row["itemId"]
+                        if key not in chapter.tiers and key not in archived_rows:
+                            archived_favorites[key] = directory.name
+                            archived_rows[key] = {**row, "archive": directory.name}
+                past = archived_edition(old)
+            chapter_pages[folder + "index.html"] = _page(
+                base_url, chapter, prior_editions=tuple(reversed(previous)), worker=worker,
+            )
         # Sort only the UI. Keep the review manifest stable and unnumbered chapters in order/id order.
         navigation = sorted(index_chapters, key=lambda row: _chapter_number(row[2]) or float("inf"))
         available = [key for key in SUBJECTS if any(subject_for(row[0]) == key for row in navigation)]
@@ -2378,13 +2403,13 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
                 chapter_pages[f"{folder}{name}/index.html"] = _collection_page(
                     base_url, rows, worker=worker, subject=subject, mastery=name == "mastery",
                 )
-        if archives:
+        if archives or archived_favorites:
             for name in ("chapters/steel/index.html", "index.html", "favorites/index.html", "mastery/index.html"):
                 if name not in chapter_pages:
                     continue
                 payload = transitions if name.startswith("chapters/") else {"equivalents": transitions["equivalents"]}
                 if name in {"index.html", "favorites/index.html"}:
-                    payload["favorites"] = transitions["favorites"]
+                    payload["favorites"] = archived_favorites
                 data = json.dumps(payload, separators=(",", ":")).replace("<", "\\u003c")
                 chapter_pages[name] = chapter_pages[name].replace(
                     "</head>", f'<script type="application/json" id="steel-history">{data}</script></head>',
@@ -2413,6 +2438,8 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
         )
         (temp / _OUTPUT_MARKER).write_text(_OUTPUT_MARKER_CONTENT, encoding="utf-8")
         references = copy_references(catalog, assets)
+        for chapter in chapters:
+            references.update(copy_references(chapter, assets))
         for asset in _PUBLIC_ASSETS:
             if asset == "og.png":
                 og_source = Path(__file__).with_name("static") / asset

@@ -186,10 +186,15 @@ def check_pages(reviews, chapter, export, rows, items):
             "data-coverage-tier": str(tier), "data-coverage-label": row[3],
             "data-prerequisites": " ".join(deps), "data-introduction-order": str(n),
         }
+        plan = {}
+        if "planOrder" in item:
+            plan = {"planOrder": item["planOrder"], "manualOnly": item["manualOnly"]}
+            fields["data-plan-order"] = str(item["planOrder"])
+            fields["data-manual-only"] = "true" if item["manualOnly"] else None
         for field, expected in fields.items():
             require(card.get(field) == expected, f"{root} の {key} の章画面で {field} が不一致です")
         require(entry == dict(itemId=item["itemId"], revision=item["revision"], section=item["section"],
-                              tier=tier, order=n, learningPriority=rank, prerequisites=deps),
+                              tier=tier, order=n, learningPriority=rank, prerequisites=deps, **plan),
                 f"{root} の {key} のTOP学習データが不一致です")
     # Q is the scheduler's output, not the raw order on each card.
     require(_introduction_order(home) == {item["itemId"]: export["introduction_order"][key]
