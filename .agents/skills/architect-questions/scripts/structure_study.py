@@ -210,6 +210,41 @@ def reference_cards(scope):
     return {**scope["tac"]["cards"], **scope.get("illustrations", {})}
 
 
+def earlier_examples(scope, items, links):
+    """先に開く解説・図の例と、後で選ぶ数値の重なりを列挙する。正誤の判定は行わない。"""
+    def numbers(value):
+        # 数式・寸法の積を分け、m²の2や「第45条」の45を値として扱わない。
+        value = unicodedata.normalize("NFKC", value.replace("²", "").replace("³", ""))
+        value = re.sub(r"第?\d+(?:年|月|条|項|号|階|枚|本)", "", value)
+        values = {v.rstrip("0").rstrip(".") if "." in v else v
+                  for v in re.findall(r"\d+(?:\.\d+)?", value)}
+        return values - {"0", "1", "2"}
+
+    order = [key for phase in PHASES for key in scope["courses"][phase]]
+    cards = reference_cards(scope)
+    examples, results = [], []
+    for slug in order:
+        item = items[slug]
+        question = item["question"]
+        prompt = numbers(question["prompt"])
+        choices = numbers(" ".join(question["choices"].values()))
+        for earlier, source, values in examples:
+            overlap = values & (prompt | choices)
+            if len(overlap) >= 2 and overlap & prompt and overlap & choices:
+                results.append({"earlier": earlier, "later": slug, "source": source, "values": sorted(overlap)})
+        lesson = item.get("display_content", {}).get("lesson", {})
+        parts = [item.get("conclusion", ""), item.get("reason", ""), *item.get("conditions", []),
+                 *(lesson.get(k, "") for k in ("heading", "takeaway", "mistake", "more", "more_title")),
+                 *(v for row in lesson.get("table", []) for v in row)]
+        examples.append((slug, "解説", numbers(" ".join(parts))))
+        for key in sorted(links.get(slug, [])):
+            card = cards[key]
+            cells = [cell for row in card["rows"] for cell in row]
+            labels = [text for _, _, text in card.get("sketch", {}).get("labels", [])]
+            examples.append((slug, key, numbers(" ".join([card["title"], *cells, *labels]))))
+    return results
+
+
 def verify_image_review(audit, links):
     checks = audit.get("参考画像監査", {})
     require(checks.keys() == links.keys(), "TACの参考画像を設問ごとに確認してください")

@@ -118,3 +118,67 @@ def test_local_image_is_an_accessible_asset(study, example):
     assert "値 &lt; 境界" in comparison_svg(card)
     block = image_block("size", card)
     assert "data:image/svg+xml;base64," in block and "長くなる" in block and "参考画像を拡大" in block
+
+
+def test_earlier_examples_follow_practice_order_and_include_drawings(study):
+    # A correct number can be in the sketch, even when the row text is harmless.
+    scope = {"courses": {"初回": ["start"], "追加": ["end"], "苦手別": []},
+             "tac": {"cards": {"width": {"title": "壁", "rows": [["風", "側面"]],
+                                          "sketch": {"labels": [[1, 2, "幅７ｍ、高さ12.00m"]]}}}}}
+    items = {
+        "end": {"question": {"prompt": "東西12m、南北7mで風が吹く。", "choices": {"A": "12m", "B": "7m"}}},
+        "start": {"question": {"prompt": "面積を求める。", "choices": {"A": "床", "B": "立面"}},
+                  "reason": "第12条の図で7m²。"},
+    }
+    links = {"start": {"width"}}
+    assert study.earlier_examples(scope, items, links) == [
+        {"earlier": "start", "later": "end", "source": "width", "values": ["12", "7"]}
+    ]
+    scope["courses"].update(初回=["end"], 追加=["start"])
+    assert not study.earlier_examples(scope, items, links)
+
+
+def test_earlier_examples_keep_the_values_in_separate_questions(study):
+    scope = {"courses": {"初回": ["one", "two", "next"], "追加": [], "苦手別": []},
+             "tac": {"cards": {}}}
+    source = {"question": {"prompt": "梁", "choices": {"A": "上", "B": "下"}}}
+    items = {"one": {**source, "reason": "厚さ24mm"}, "two": {**source, "reason": "6mm不足"},
+             "next": {"question": {"prompt": "24mm厚", "choices": {"A": "6mm不足", "B": "9mm余る"}}}}
+    assert not study.earlier_examples(scope, items, {})
+    items["one"]["display_content"] = {"lesson": {"table": [["24mm", "6mm不足"]]}}
+    findings = study.earlier_examples(scope, items, {})
+    assert len(findings) == 1 and findings[0]["source"] == "解説"
+
+
+def test_reference_line_does_not_isolate_japanese_punctuation(study):
+    from reference_cards import lines
+
+    assert list(lines("算入できる。次の面", 10)) == ["算入できる。", "次の面"]
+
+
+def test_chapter_revision_requires_an_explicit_check_and_matching_assets(study, tmp_path, extra_chapters):
+    import check_chapter
+    from principle_catalog.catalog import display_facets
+    from principle_catalog.site import _question_revision
+
+    revision = {"local_revision": True, "subject": "構造", "scope": {"chapter": "timber"}}
+    for compare, enabled in [(revision, False), ({}, True)]:
+        with pytest.raises(ValueError, match="--rebuild"):
+            check_chapter.check_rebuild(compare, enabled, None, "timber", None, {})
+    chapter = next(c for c in extra_chapters if c.id == "timber")
+    review = tmp_path / "assets" / "review-items.json"
+    target = review.parent / "timber-r3"
+    target.mkdir(parents=True)
+    trial = tmp_path / "trial"
+    (trial / "reference").mkdir(parents=True)
+    image = trial / "reference" / "side.svg"
+    image.write_text("visual from trial")
+    items = {p.id: {"itemId": p.id, "revision": _question_revision(p, display_facets(chapter, p))}
+             for p in chapter.principles}
+    with pytest.raises(ValueError, match="side.svg"):
+        check_chapter.check_rebuild(revision, True, trial, "timber", review, items)
+    (target / image.name).write_bytes(image.read_bytes())
+    check_chapter.check_rebuild(revision, True, trial, "timber", review, items)
+    items["structure.timber.embed"]["revision"] = "unknown"
+    with pytest.raises(ValueError, match="学習版"):
+        check_chapter.check_rebuild(revision, True, trial, "timber", review, items)

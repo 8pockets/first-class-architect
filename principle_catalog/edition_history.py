@@ -12,7 +12,7 @@ from zipfile import ZipFile
 # New editions can refer directly to the previous release's normal data tree.
 _BASE = "bb2c4660b230656a92da7db369929dd78fdd8d70"
 _ORIGINAL = {"K6-R3", "K6-R5", "K6-R6", "K7-R1", "K7-R2", "K7-R3", "K4-R1", "K5-R1", "K10-R1"}
-_RELEASES: dict[str, str] = {}
+_RELEASES: dict[str, str] = {"K10-R2": "caa89d96bec02aa33c5f35ab8f4e9f39ece2f8dc"}
 
 
 @cache

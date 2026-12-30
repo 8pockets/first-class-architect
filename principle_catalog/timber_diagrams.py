@@ -146,7 +146,7 @@ TIMBER_DIAGRAMS = {
         line("M36 96l-12 22h24ZM324 96l-12 22h24Z", BLUE),
     ),
     "timber-net": scene(
-        "欠き取った位置の断面", "残る高さは300−30＝270mm",
+        "例　欠き取った位置の断面", "残る高さは300−30＝270mm",
         box(134, 48, 48, 120), box(134, 48, 48, 12, GRAY),
         line("M182 54H239", RUST), label(291, 59, "除く30mm", RUST),
         label(158, 41, "120mm"), label(266, 119, "残り270mm"),
@@ -274,7 +274,7 @@ TIMBER_DIAGRAMS = {
         label(311, 99, "4.65m"),
     ),
     "timber-attic": scene(
-        "同じ容積を高さ2.1mに換算", "高さを増すと必要な床面積が減る",
+        "同じ容積を高さ2.1mに換算", "同じ容積を高さ2.1mに直すと底面は8m²",
         box(29, 83, 126, 60), box(226, 38, 72, 105, FILL),
         label(92, 119, "1.2m"), label(262, 97, "2.1m"),
         label(92, 164, "14m²"), label(262, 164, "8m²"), label(189, 114, "→"),
@@ -282,9 +282,9 @@ TIMBER_DIAGRAMS = {
     "timber-torsion": scene(
         "重心に働く力と北寄りの剛心", "点線で示す距離がねじりの腕になる",
         PLAN, dot(180, 68, BLUE), label(218, 72, "剛心", BLUE),
-        line("M180 72V119", INK, dashed=True),
-        line("M90 119H265m-10 -6l10 6 -10 6", RUST, 3),
-        dot(180, 119), label(180, 145, "重心", RUST),
+        line("M180 72V108", INK, dashed=True),
+        line("M90 108H265m-10 -6l10 6 -10 6", RUST, 3),
+        dot(180, 108), label(180, 135, "重心", RUST),
         line("M153 55Q110 57 131 92m-11 -7l11 7 1 -13", BLUE),
     ),
     "timber-strip": scene(

@@ -70,6 +70,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, cat
         "assets/steel-r6/limit.svg", "assets/rc-r3/elastic.svg", "assets/rc-r3/reserve.svg",
         *chapter_pages, "_redirects", "assets/records.js", "assets/records.css",
         *(f"assets/steel-r7/{p.name}" for p in Path("data/principles/steel/reference").glob("*.svg")),
+        *(f"assets/timber-r3/{p.name}" for p in Path("data/principles/chapters/learning-plans/timber/reference").glob("*.svg")),
         *(f"assets/rc-r4/{p.name}" for p in Path("data/principles/chapters/learning-plans/rc/reference").glob("*.svg")),
         "favorites/index.html", "mastery/index.html", "assets/favorites.js", "assets/favorite-page.js",
         "assets/chapter-legacy.js", "assets/chapter-home.js", "assets/review-items.json",

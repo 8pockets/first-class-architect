@@ -1,0 +1,209 @@
+edition: K10-R3
+source_title: 10_木質構造.pdf
+last_page: 40
+units:
+- course: 初回
+  title: 柱と基礎の寸法
+  items:
+  - structure.timber.base-depth
+  - structure.timber.post
+  - structure.timber.cut
+  - structure.timber.three-storey
+  - structure.timber.slender
+  - structure.timber.post-check
+- course: 初回
+  title: 梁と柱の力の流れ
+  items:
+  - structure.timber.kerf
+  - structure.timber.lateral
+  - structure.timber.beam-section
+  - structure.timber.purlin
+  - structure.timber.floor-retrofit
+  - structure.timber.v3-knee-post
+- course: 初回
+  title: 接合部と筋かい
+  items:
+  - structure.timber.corner
+  - structure.timber.v3-tension
+  - structure.timber.brace-cross
+  - structure.timber.brace-end
+  - structure.timber.roof
+- course: 初回
+  title: 軸組の倍率
+  items:
+  - structure.timber.v3-compression
+  - structure.timber.x-brace
+  - structure.timber.add
+  - structure.timber.v3-stack
+  - structure.timber.cap
+- course: 初回
+  title: 地震と風を分ける
+  items:
+  - structure.timber.direction
+  - structure.timber.quake
+  - structure.timber.effective
+  - structure.timber.wind-face
+  - structure.timber.wind-height
+  - structure.timber.wind-storey
+  - structure.timber.v3-area
+  - structure.timber.govern
+- course: 初回
+  title: 四分割の側端
+  items:
+  - structure.timber.eccentric
+  - structure.timber.strip
+  - structure.timber.edge
+  - structure.timber.recess-area
+  - structure.timber.v3-canopy
+- course: 初回
+  title: 充足率と壁率比
+  items:
+  - structure.timber.fill
+  - structure.timber.v3-balance
+  - structure.timber.limit
+  - structure.timber.v3-exception-pair
+  - structure.timber.v3-unequal
+- course: 初回
+  title: 床と耐震改修
+  items:
+  - structure.timber.floor-path
+  - structure.timber.v3-slab
+  - structure.timber.v3-settlement
+  - structure.timber.v3-reinforce
+  - structure.timber.v3-roof
+- course: 追加
+  title: 基礎と土台
+  items:
+  - structure.timber.embed
+  - structure.timber.v3-rise
+  - structure.timber.v3-scarf
+  - structure.timber.v3-spacing
+- course: 追加
+  title: 接合と倍率の比較
+  items:
+  - structure.timber.v3-strut
+  - structure.timber.combined
+  - structure.timber.v3-both
+  - structure.timber.v3-brace-pair
+  - structure.timber.v3-light-cross
+- course: 追加
+  title: 面積と壁の配置
+  items:
+  - structure.timber.v3-floor-count
+  - structure.timber.attic
+  - structure.timber.v3-twist
+  - structure.timber.v3-alignment
+  - structure.timber.v3-scatter
+- course: 苦手別
+  title: 条件を変えたとき
+  items:
+  - structure.timber.v3-load
+  - structure.timber.notch
+  - structure.timber.v3-threshold
+  - structure.timber.v3-fixity
+glossary:
+  structure.timber.post: 管柱は階ごとに分かれた柱です。
+  structure.timber.lateral: 梁幅は断面の横寸法、梁せいは縦寸法です。
+  structure.timber.corner: 胴差は階の境で柱をつなぐ横材です。
+  structure.timber.brace-end: 仕口は柱と梁などの部材が交わる接合部です。
+  structure.timber.wind-height: 見付幅は風上から建物を正面に見た横幅です。
+  structure.timber.v3-canopy: 下屋は上階の外壁から張り出した低い屋根の部分です。
+  structure.timber.v3-twist: 並進は床全体が向きを変えずに移動する動きです。
+notes:
+- item: structure.timber.v3-spacing
+  title: 柱脚の引抜きに対する金物
+  pages:
+  - 12
+  - 24
+  lines:
+  - 土台のアンカーと、壁が浮こうとする側の柱を直接つかむホールダウン金物は、留める部材が違います。
+- item: null
+  title: 床下の空気と点検経路
+  pages:
+  - 11
+  lines:
+  - 外周部の換気口は湿気を外へ逃がします。内部の人通口は床下の点検経路です。基礎パッキンを使う方式では、土台と基礎の隙間を通して換気します。
+- item: null
+  title: 柱と仕上げ面
+  pages:
+  - 16
+  lines:
+  - 柱が室内側から見える真壁と、仕上げで柱を覆う大壁を区別します。壁の厚さは筋かいや金物を納める余地にも関係します。
+- item: null
+  title: 開口まわりの名称
+  pages:
+  - 17
+  lines:
+  - 窓を囲む横材は上がまぐさ、下が窓台です。柱の間で下地を受ける縦材が間柱です。
+- item: null
+  title: 継手と仕口
+  pages:
+  - 14
+  - 23
+  lines:
+  - 長さ方向につなぐ部分は継手、柱と梁のように材が交わる部分は仕口です。継手には応力の小さい位置を選びます。
+- item: null
+  title: アンカーを先に置く位置
+  pages:
+  - 12
+  - 25
+  lines:
+  - 筋かいのある壁は風向きが逆転すると浮こうとする側が入れ替わります。壁の両端の柱の足元付近を留めてから、中間の間隔を確認します。
+- item: null
+  title: 引張りを受ける鋼製の筋かい
+  pages:
+  - 15
+  lines:
+  - 引張専用の鉄筋なら径9mm以上です。細い鉄筋は押されると横へたわみやすいため、圧縮も負担させる場合と区別します。
+- item: null
+  title: 柱の足元の保護
+  pages:
+  - 13
+  lines:
+  - 地面に近い柱は湿りやすく、地盤面から1m以内では防腐措置にも注意します。柱の寸法だけでは腐朽を防げません。
+- item: null
+  title: 過去問の数値を使うとき
+  pages:
+  - 19
+  - 32
+  - 37
+  - 38
+  lines:
+  - 地震用の係数は設問で指定された数値を使います。解説用の別の係数に置き換えると、同じ平面でも必要壁量や充足率は変わります。
+recalls:
+- item: structure.timber.v3-brace-pair
+  question: Zマーク金物の標準例で45×90mmの片筋かいに対応するのは？
+  A: BP-2
+  B: BP
+  answer: A
+  reason: 30×90mmの例がBP、45×90mmの例がBP-2です。金物の記号だけで倍率は決まりません。
+- item: structure.timber.v3-tension
+  question: 引張り専用の15×90mmの木筋かいで、所定の釘打ちによる端部の緊結例はある？
+  A: ない
+  B: ある
+  answer: B
+  reason: 接合具の種類や本数などの仕様を確かめます。全ての断面に同じプレートを使うわけではありません。
+- item: structure.timber.v3-compression
+  question: 圧縮を受ける木筋かいを厚さ30mm、幅80mmとした。令の寸法規定を満たす？
+  A: 満たす
+  B: 満たさない
+  answer: B
+  reason: 厚さが足りていても、幅が90mmを下回ります。
+- item: structure.timber.wind-face
+  question: 棟が東西に走る切妻屋根で、張り間方向に風を受ける立面は？
+  A: 妻側
+  B: 平側
+  answer: B
+  reason: この例の張り間は南北方向。南北から見た平側の面を選びます。
+- item: structure.timber.wind-height
+  question: 2階建てで1階の風用の見付面積を求める。1階床から1.35mより上を取るとき、上端はどこまで？
+  A: 2階床の高さまで
+  B: 2階の外壁や屋根を含む上端まで
+  answer: B
+  reason: 上階が受けた風の力も下階に流れます。2階床の高さで区切ると、その分を見落とします。
+- item: structure.timber.v3-exception-pair
+  question: 偏心率は使わず、全ての側端のうち最小の充足率が1.00なら、壁率比の確認を省ける？
+  A: 省ける
+  B: 省けない
+  answer: B
+  reason: 告示の条件は全てが1を超えること。1.00を含むときは壁率比を確認します。
