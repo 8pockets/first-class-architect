@@ -265,6 +265,8 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await page.locator("#study-start").click();
     const cards = page.locator("#study-card-list > .principle-card");
     await cards.nth(2).waitFor();
+    // Flush the newly created set before the next test resets the shared mock account.
+    await synced();
 
     const header = page.locator("#study-session");
     const checkHeader = async () => {
@@ -306,6 +308,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await page.locator("#study-start").click();
     const card = page.locator("#study-card-list > .principle-card").nth(2);
     await card.waitFor();
+    await synced();
     const main = page.locator("main");
     const header = page.locator("#study-session");
     const checkLayout = async () => {
@@ -313,7 +316,20 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       const pane = await main.boundingBox();
       assert.equal(bar.y, 0);
       assert.equal(bar.width, page.viewportSize().width);
-      assert.ok((await header.locator(".study-session-toolbar").boundingBox()).y >= 44);
+      assert.ok(bar.height <= 78, `iPad header is ${bar.height}px high`);
+      const count = await header.locator("#study-session-progress").boundingBox();
+      const center = count.y + count.height / 2;
+      assert.ok(center >= 46, "keep the text below the blurred edge");
+      let right = count.x + count.width;
+      for (const id of ["study-timer", "study-session-mix", "study-session-daily", "study-toggle-answers"]) {
+        const box = await header.locator("#" + id).boundingBox();
+        assert.ok(box.x > right && Math.abs(box.y + box.height / 2 - center) < 1, id);
+        right = box.x + box.width;
+      }
+      for (const button of ["#study-toggle-answers", "#study-session-menu > summary", ".appearance-button"]) {
+        const box = await header.locator(button).boundingBox();
+        assert.ok(box.height >= 44 && box.width >= 44, button);
+      }
       assert.equal(pane.y, bar.height);
       assert.equal(pane.y + pane.height, page.viewportSize().height);
       assert.equal(await main.evaluate(el => getComputedStyle(el).overflowY), "auto");
@@ -338,6 +354,9 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await card.waitFor();
     await checkLayout();
     assert.equal(await main.evaluate(el => el.scrollTop), offset);
+    // The smaller iPad can reflow the cards, so check the toolbar separately.
+    await page.setViewportSize({ width: 744, height: 1101 });
+    await checkLayout();
   });
 
   it("keeps study time on each device and preserves it through reload and finish", async t => {

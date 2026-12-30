@@ -1036,8 +1036,7 @@ figcaption { font-size: .75rem; color: var(--ink-soft); }
 .is-studying .study-return { top: 80px; }
 #study-return:not([hidden]) ~ .catalog .principle-card { scroll-margin-top: 138px; }
 /* On iPad the Home Screen status bar can blur the top of the web view even
-   with an opaque header. Clip scrolling cards below it and keep the first
-   44px clear of text and controls. */
+   with an opaque header. Clip scrolling cards below it. */
 @media screen {
   html:has(main.study-scroll) { overflow: hidden; background: var(--card); }
   body:has(> main.study-scroll) {
@@ -1050,6 +1049,18 @@ figcaption { font-size: .75rem; color: var(--ink-soft); }
     flex: none;
     margin-bottom: 0;
     padding-top: calc(44px + env(safe-area-inset-top));
+    /* Center a single line below the blurred edge. The transparent borders
+       slim the button backgrounds without shrinking their 44px touch targets. */
+    @media (min-width: 740px) {
+      padding-block: calc(26px + env(safe-area-inset-top)) 3px;
+      & .study-session-counts { display: flex; align-items: center; flex-wrap: wrap; column-gap: 14px; }
+      & #study-session-daily { margin-left: 0; }
+      & .study-session-toolbar > :is(#study-toggle-answers, #study-next-set) {
+        border-block: 5px solid transparent;
+        background-clip: padding-box;
+      }
+      & #study-set-progress { margin-top: 0; height: 3px; }
+    }
   }
   .is-studying main.study-scroll {
     flex: 1;
