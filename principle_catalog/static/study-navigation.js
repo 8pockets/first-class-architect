@@ -38,8 +38,10 @@
     return path + (search ? "?" + search : "") + (route.hash || "");
   }
 
-  function createNavigation(browser, render) {
+  function createNavigation(browser, render, studyPane) {
     const { history, location } = browser;
+    const scroller = () => studyPane?.classList.contains("study-scroll") ? studyPane : browser;
+    const scrollY = () => scroller().scrollTop ?? browser.scrollY;
     const positions = new Map();
     const page = () => history.state?.[PAGE_KEY];
     const createPage = (returnable = false) => ({ id: crypto.randomUUID(), returnable });
@@ -50,7 +52,7 @@
     let renderedUrl;
 
     function remember() {
-      if (entry) positions.set(entry.id, browser.scrollY);
+      if (entry) positions.set(entry.id, scrollY());
     }
 
     function display(options = {}) {
@@ -69,17 +71,18 @@
     function go(route, { replace = false, returnable = false, keepScroll = false, ...options } = {}) {
       const next = href(route);
       if (next === location.pathname + location.search + location.hash) {
-        display({ ...options, scroll: keepScroll ? browser.scrollY : undefined });
+        display({ ...options, scroll: keepScroll ? scrollY() : undefined });
         return;
       }
       remember();
-      if (!replace) put("replaceState", { ...entry, scroll: browser.scrollY }, location.href);
+      if (!replace) put("replaceState", { ...entry, scroll: scrollY() }, location.href);
       put(replace ? "replaceState" : "pushState", replace ? entry : createPage(returnable), next);
-      display({ ...options, scroll: keepScroll ? browser.scrollY : undefined });
+      display({ ...options, scroll: keepScroll ? scrollY() : undefined });
     }
 
     history.scrollRestoration = "manual";
     browser.addEventListener("scroll", remember, { passive: true });
+    studyPane?.addEventListener("scroll", remember, { passive: true });
     browser.addEventListener("popstate", traverse);
     browser.addEventListener("hashchange", traverse);
     browser.addEventListener("pageshow", (event) => {
@@ -89,6 +92,8 @@
 
     return {
       current, href, go, display,
+      get scrollY() { return scrollY(); },
+      scrollTo(top) { scroller().scrollTo({ top, behavior: "instant" }); },
       get key() { return entry?.id; },
       back(fallback) {
         if (entry?.returnable) {

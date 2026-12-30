@@ -295,6 +295,51 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await checkHeader();
   });
 
+  it("scrolls questions below the iPad Home Screen header and restores their position", async t => {
+    const { page, login, synced } = await open(t);
+    const landscape = { width: 1366, height: 992 };
+    await page.setViewportSize(landscape);
+    await page.addInitScript(() => Object.defineProperty(navigator, "standalone", { value: true }));
+    await page.goto("/chapters/rc/");
+    await login.click();
+    await synced();
+    await page.locator("#study-start").click();
+    const card = page.locator("#study-card-list > .principle-card").nth(2);
+    await card.waitFor();
+    const main = page.locator("main");
+    const header = page.locator("#study-session");
+    const checkLayout = async () => {
+      const bar = await header.boundingBox();
+      const pane = await main.boundingBox();
+      assert.equal(bar.y, 0);
+      assert.equal(bar.width, page.viewportSize().width);
+      assert.ok((await header.locator(".study-session-toolbar").boundingBox()).y >= 44);
+      assert.equal(pane.y, bar.height);
+      assert.equal(pane.y + pane.height, page.viewportSize().height);
+      assert.equal(await main.evaluate(el => getComputedStyle(el).overflowY), "auto");
+      assert.equal(await page.evaluate(() => document.scrollingElement.scrollHeight), page.viewportSize().height);
+      assert.equal(await page.evaluate(() => scrollY), 0);
+    };
+    await checkLayout();
+    await card.evaluate(el => el.scrollIntoView({ block: "start" }));
+    const offset = await main.evaluate(el => el.scrollTop);
+    assert.ok(offset > 0);
+    assert.equal(Math.round((await card.boundingBox()).y), (await header.boundingBox()).height + 17);
+    await checkLayout();
+    await page.setViewportSize({ width: 1024, height: 1334 });
+    await checkLayout();
+    await page.setViewportSize(landscape);
+    await page.locator("#study-session-menu > summary").click();
+    assert.equal(await main.evaluate(el => getComputedStyle(el).overflowY), "hidden");
+    await page.locator("#study-session-menu [data-close-panel]").click();
+    await page.goBack();
+    await page.locator("#study-resume").waitFor();
+    await page.goForward();
+    await card.waitFor();
+    await checkLayout();
+    assert.equal(await main.evaluate(el => el.scrollTop), offset);
+  });
+
   it("keeps study time on each device and preserves it through reload and finish", async t => {
     const first = await open(t);
     const second = await open(t);
