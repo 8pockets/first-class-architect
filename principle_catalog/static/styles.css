@@ -28,6 +28,7 @@
   --gutter: 14px;
   --gap: 14px;
   --measure: 948px;
+  --study-measure: 740px;
   --tw-inset-shadow: 0 0 transparent;
   --tw-inset-ring-shadow: 0 0 transparent;
   --tw-ring-offset-shadow: 0 0 transparent;
@@ -164,7 +165,7 @@ main > *, .catalog, .study-card-list, .card-grid, .principle-card { min-width: 0
 @media screen {
   /* Keep the same content width when the placeholder gives way to a long page. */
   html { scrollbar-gutter: stable; }
-  [data-study-loading] :is(.site-header > :not(h1, .appearance-button), main, .site-footer, .skip-link, #favorite-count),
+  [data-study-loading] :is(.site-header > :not(h1, .appearance-button), .study-session, main, .site-footer, .skip-link, #favorite-count),
   [data-study-loading="session"] .site-header .appearance-button {
     display: none !important;
   }
@@ -218,7 +219,7 @@ main > *, .catalog, .study-card-list, .card-grid, .principle-card { min-width: 0
   .loading-filter::before { content: ""; width: 140px; }
   .favorites-page .study-loading { max-width: 688px; }
   .favorites-page .loading-filter { background: var(--line); }
-  [data-study-loading="session"] .study-loading { max-width: 740px; }
+  [data-study-loading="session"] .study-loading { max-width: var(--study-measure); }
   [data-study-loading="session"] [data-chapter] :is(.loading-dashboard, .loading-filter) { display: none; }
   [data-study-loading="session"] [data-chapter] .site-header h1 { visibility: hidden; }
   .study-timeout .loading-retry { display: flex; align-items: center; gap: 8px; padding-bottom: 0; }
@@ -634,7 +635,7 @@ a.mastery-row { color: var(--ink); }
 .study-card-list {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--gap);
-  max-width: 740px;
+  max-width: var(--study-measure);
   margin-inline: auto;
 }
 .print-question-number { display: none; }
@@ -989,7 +990,7 @@ figcaption { font-size: .75rem; color: var(--ink-soft); }
 /* Sticky controls and the result of the current set */
 .is-studying .site-header, .is-studying .study-dashboard, .is-studying .site-footer,
 .is-studying .research-entry, .is-studying #study-status:not([data-error="true"]) { display: none; }
-.is-studying main { max-width: 740px; padding-top: 0; }
+.is-studying main { max-width: var(--study-measure); padding-top: 0; }
 .is-studying .study-notices {
   position: fixed;
   z-index: 9;
@@ -1002,18 +1003,18 @@ figcaption { font-size: .75rem; color: var(--ink-soft); }
 }
 .is-studying .steel-sync:has(#steel-retry:not([hidden])) { width: fit-content; margin-inline: auto; box-shadow: var(--shadow); }
 .is-studying .steel-conflicts { max-height: 40vh; overflow: auto; }
+/* WebKit checks the sticky box itself when deciding whether to blur the top edge.
+   Keep it full width and align only the controls with the study cards. */
 .study-session {
   position: sticky;
   z-index: 8;
   top: 0;
-  padding-block: 6px 10px;
+  padding: 6px max(var(--gutter), (100% - var(--study-measure)) / 2) 10px;
   margin-bottom: 17px;
   background: var(--card);
-  box-shadow: 0 0 0 100vmax var(--card);
-  clip-path: inset(0 -100vmax);
   border-bottom: 1px solid var(--line);
 }
-.study-session:has(.study-session-menu[open]) { z-index: 12; clip-path: none; box-shadow: none; }
+.study-session:has(.study-session-menu[open]) { z-index: 12; }
 .study-session-actions .action-icon { color: var(--blue); }
 .study-session-toolbar { display: flex; align-items: center; gap: 4px; }
 .study-session-toolbar .appearance-button { margin-left: -4px; margin-right: -6px; padding: 0; }

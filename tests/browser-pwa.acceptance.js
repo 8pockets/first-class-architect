@@ -255,6 +255,46 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.equal(google.steel.filter(row => row[2] === "favorite").length, 1);
   });
 
+  it("keeps the study header across the top edge when rotating and scrolling on iPad", async t => {
+    const { page, login, synced } = await open(t);
+    const landscape = { width: 1210, height: 802 };
+    await page.setViewportSize(landscape);
+    await page.goto("/chapters/rc/");
+    await login.click();
+    await synced();
+    await page.locator("#study-start").click();
+    const cards = page.locator("#study-card-list > .principle-card");
+    await cards.nth(2).waitFor();
+
+    const header = page.locator("#study-session");
+    const checkHeader = async () => {
+      const bar = await header.boundingBox();
+      const toolbar = await header.locator(".study-session-toolbar").boundingBox();
+      const card = await cards.first().boundingBox();
+      const width = await page.evaluate(() => document.documentElement.clientWidth);
+      assert.equal(bar.y, 0);
+      assert.equal(bar.x, 0);
+      assert.equal(bar.width, width);
+      assert.equal(toolbar.x, card.x);
+      assert.equal(toolbar.width, card.width);
+      assert.equal(await header.evaluate(el => getComputedStyle(el).backgroundColor),
+        await cards.first().evaluate(el => getComputedStyle(el).backgroundColor));
+      assert.ok(await header.evaluate(el => [4, innerWidth / 2, innerWidth - 4].every(x =>
+        el.contains(document.elementFromPoint(x, 4)))));
+    };
+    await checkHeader();
+    assert.ok((await cards.first().boundingBox()).y >= (await header.boundingBox()).height);
+    await cards.nth(2).evaluate(el => el.scrollIntoView({ block: "start" }));
+    assert.ok(await page.evaluate(() => scrollY > 0));
+    await checkHeader();
+    await page.setViewportSize({ width: 834, height: 1178 });
+    await checkHeader();
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.locator('html[data-theme="dark"]').waitFor();
+    await page.setViewportSize(landscape);
+    await checkHeader();
+  });
+
   it("keeps study time on each device and preserves it through reload and finish", async t => {
     const first = await open(t);
     const second = await open(t);
