@@ -16,7 +16,7 @@ import principle_catalog.catalog as catalog_module
 from principle_catalog.learning_plan import copy_references, load_plan, plan_html, recall_html
 from principle_catalog.subjects import SUBJECTS, home_path, subject_for
 from principle_catalog.chapters import ChapterCatalog, archived_edition, load_chapters
-from principle_catalog.edition_history import edition_directory
+from principle_catalog.edition_history import edition_directory, saved_editions
 from principle_catalog.figures import question_figure
 from principle_catalog.foundation_tables import FOUNDATION_TABLES
 from principle_catalog.lesson_diagrams import render_diagram
@@ -849,8 +849,8 @@ def _migration_notice(
 def _steel_archives(catalog: Catalog) -> list[str]:
     # R4 shares its questions with R5 and has no separate archive.
     editions = catalog.question_editions.editions
-    return [key for key in ("K6-R3", "K6-R5", "K6-R6")
-            if key in editions and editions[key].status == "archived"]
+    return sorted((key for key in editions if key in saved_editions() and editions[key].status == "archived"),
+                  key=lambda key: int(key.split("-R")[1]))
 
 
 def _identity_routes(
@@ -2343,6 +2343,9 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
             if worker:
                 for row in _retired_rows("steel", f"鉄骨構造（旧版 {edition}）", retired,
                                          folder, set(catalog.identities.active)):
+                    identity = catalog.identities.retired.get(row["itemId"])
+                    if identity and identity.aliases:
+                        row["aliases"] = list(identity.aliases)
                     archived_rows[row["itemId"]] = row
     chapters = load_chapters(catalog.taxonomy.display_schema)
     exam_audit = load_exam_coverage(catalog)
@@ -2400,6 +2403,17 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
                 )
             if worker:
                 chapter_pages[folder + "records/index.html"] = _records_page(subject)
+            elif any(subject_for(ch) == subject for ch, _ in redirects):
+                # Pages has no account or history API. Keep the fragment when
+                # handing a previously issued link to the authenticated site.
+                target = f"https://architect-study.8pockets.workers.dev/{folder}records/"
+                chapter_pages[folder + "records/index.html"] = f"""<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学習記録</title>{_page_styles(base_url)}
+<body><header class="site-header"><h1>学習記録</h1>{_settings_button()}</header>
+<main><a href="{target}">ログインして学習記録を確認</a></main>
+<script>location.replace("{target}" + location.search + location.hash)</script></body></html>"""
         if equivalents:
             data = json.dumps({"equivalents": equivalents}, separators=(",", ":")).replace("<", "\\u003c")
             for name in ("chapters/steel/index.html", "index.html", "favorites/index.html", "mastery/index.html"):
@@ -2468,8 +2482,8 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
             if records is not None:
                 records.extend(archived_rows.values())
             (temp / "_redirects").write_text("".join(
-                f"/chapters/{ch}/{version}/ /{home_path(subject_for(ch))}records/?chapter={ch} 302\n"
-                for ch, version in redirects
+                f"/chapters/{ch}/{version}{suffix} /{home_path(subject_for(ch))}records/?chapter={ch} 302\n"
+                for ch, version in redirects for suffix in ("", "/", "/index.html")
             ), encoding="utf-8")
             (assets / "review-items.json").write_text(
                 json.dumps(reviews, ensure_ascii=False, separators=(",", ":")), encoding="utf-8",

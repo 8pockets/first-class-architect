@@ -72,7 +72,7 @@ function render() {
       if (item.open && item.children.length === 1) item.append(content(row));
     };
     item.addEventListener("toggle", expand);
-    if (hash === row.anchor || hash === row.itemId) {
+    if (hash === row.anchor || hash === row.itemId || row.aliases?.includes(hash)) {
       match = item;
       item.open = true;
       expand();

@@ -1,7 +1,7 @@
 .records-page main { max-width: var(--study-measure); margin: 0 auto; padding: var(--pad) var(--gutter) 52px; }
 .records-page h2 { margin: 0 0 6px; font-size: 19px; }
 .record-help, #record-message { margin: 6px 0 12px; font-size: 14px; color: var(--ink-soft); }
-#record-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 14px; }
+#record-filters:not([hidden]) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 14px; }
 #record-filters select { min-width: 0; min-height: 44px; padding: 8px; font-size: 15px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
 #record-list { display: grid; gap: 10px; }
 .record-item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; scroll-margin-top: 76px; min-width: 0; }

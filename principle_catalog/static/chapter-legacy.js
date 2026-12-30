@@ -1,6 +1,18 @@
 (() => {
   function redirectLegacyLink() {
     const url = new URL(window.location.href);
+    // GitHub Pages serves the home document as its 404 fallback.
+    const previous = url.pathname.match(/\/chapters\/([a-z0-9-]+)\/[a-z]+\d+-r\d+(?:\/index\.html|\/)?$/i);
+    if (previous) {
+      const home = document.querySelector('[data-chapter-link="' + previous[1] + '"]');
+      if (home) {
+        const target = new URL("../../records/", home.href);
+        target.searchParams.set("chapter", previous[1]);
+        target.hash = url.hash;
+        location.replace(target.href);
+        return;
+      }
+    }
     if (url.searchParams.get("favorite") === "1") {
       const link = document.getElementById("study-favorites");
       if (link) {

@@ -284,7 +284,7 @@ def main() -> int:
         parser.error("--target workers requires --base-url")
     output = args.output or Path("_site-worker" if worker else "_site")
     base_url = args.base_url or "https://8pockets.github.io/first-class-architect/"
-    records = [] if worker and not args.output else None
+    records = [] if worker and output.resolve() == Path("_site-worker").resolve() else None
     published, planned = build_site(output, base_url, worker=worker,
                                     include_history_transfer=args.include_history_transfer, records=records)
     if records is not None:

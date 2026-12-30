@@ -68,6 +68,8 @@ for (const engine of [chromium, webkit]) test(engine.name() + " only recorded qu
   assert.equal(await page.locator(".saved-note").innerText(), "<b>メモ</b>");
   assert.equal(await page.locator(".record-log").count(), sample.length - 2);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await page.setViewportSize({ width: 320, height: 740 });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await page.getByLabel("記録の種類").selectOption("note");
   assert.equal(await page.locator(".record-item").count(), 1);
   await page.goto("/favorites/?chapter=steel");
@@ -86,6 +88,7 @@ for (const engine of [chromium, webkit]) test(engine.name() + " only recorded qu
   await page.goto("/records/");
   await ready();
   await page.locator("#steel-logout").click();
+  await page.getByRole("button", { name: "ログアウトする" }).click();
   await page.locator(".record-item").first().waitFor({ state: "detached" });
   assert.equal(await page.locator(".record-item").count(), 0);
   assert.deepEqual(errors, []);

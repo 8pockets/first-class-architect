@@ -122,6 +122,8 @@ jobs:
         run: uv run --locked python -m principle_catalog build --output _site
       - name: Build Worker static assets
         run: uv run --locked python -m principle_catalog build --target workers --base-url "$PRODUCTION_URL"
+      - name: Check read-only record boundaries
+        run: uv run --locked python .agents/skills/architect-questions/scripts/check_records.py
       - name: Typecheck and test Worker
         env:
           WRANGLER_SEND_METRICS: "false"

@@ -32,6 +32,10 @@ def _snapshot(commit: str) -> TemporaryDirectory:
     return temp
 
 
+def saved_editions() -> set[str]:
+    return _ORIGINAL | _RELEASES.keys()
+
+
 def edition_directory(edition: str) -> Path:
     group = "steel" if edition.startswith("K6-") else "chapters"
     if edition in _ORIGINAL:

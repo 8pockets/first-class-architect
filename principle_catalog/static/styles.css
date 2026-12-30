@@ -149,7 +149,7 @@ main > *, .catalog, .study-card-list, .card-grid, .principle-card { min-width: 0
   box-shadow: var(--shadow);
   border-radius: var(--surface-radius);
 }
-.list-heading, .study-dashboard-heading, #previous-edition, .chapter-title, .progress-caption,
+.list-heading, .study-dashboard-heading, .chapter-title, .progress-caption,
 .plan-mix, .filter-actions, .sheet-heading, .result-review, .study-weakness div > * {
   display: flex;
   align-items: center;
@@ -494,11 +494,9 @@ progress::-moz-progress-bar { background: var(--fill); border-radius: 99px; }
 .study-actions > :is(button, a) { width: 100%; min-width: 0; padding: 6px 3px; font-size: .8125rem; }
 .study-actions .favorite-link { background: var(--wash); }
 .progress-card h2 { margin: 0 0 15px 2px; }
-.study-progress-summary, #previous-edition { margin: 15px 0 calc(2px - var(--pad)); border-top: 1px solid var(--line); }
+.study-progress-summary { margin: 15px 0 calc(2px - var(--pad)); border-top: 1px solid var(--line); }
 .study-progress-summary[open] { margin-bottom: 0; }
 .study-progress-summary > summary, #filter-title { min-height: 54px; }
-#previous-edition { min-height: 55px; }
-#previous-edition .action-icon { width: 15px; color: var(--ink-soft); }
 .study-metrics { margin: 6px 0 16px; }
 .study-metrics > div { display: grid; gap: 2px; padding: 11px 13px; border-radius: 14px; background: var(--paper); }
 .study-metrics strong { font-size: 1.375rem; line-height: 1.3; }
@@ -1257,11 +1255,7 @@ html:has(.study-session-menu[open], .catalog-about[open]) { overflow: hidden; }
   .chapter-title h2 { font-size: 1.125rem; }
   #overall-progress .progress-pair > div { margin: 0; }
   .study-dashboard:has(.study-progress-summary[open]),
-  .study-dashboard:has(#previous-edition):has(.mastery-panel[open]) { align-items: start; }
-  /* Keep the two footer rows aligned even when the completed plan is shorter. */
-  .daily-card:has(#previous-edition) { display: flex; flex-direction: column; gap: 0; }
-  .study-actions:has(+ #previous-edition) { margin-bottom: 6px; }
-  #previous-edition { margin-top: auto; }
+  .study-dashboard:has(.mastery-panel[open]) { align-items: start; }
   .controls:not(#mastery-controls) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .advanced-filter-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2187,22 +2181,6 @@ dialog::backdrop { background: var(--backdrop); }
 .due-actions { justify-content: space-between; }
 .due-actions a { display: flex; align-items: center; min-height: 44px; }
 
-.edition-link, #archive-records {
-  margin: .25rem 0 .7rem;
-  font-size: .9rem;
-  overflow-wrap: anywhere;
-}
-#archive-records ul {
-  max-height: 38vh;
-  overflow: auto;
-  padding-left: 1.5rem;
-}
-#archive-records a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
 /* Short themed sets and optional reading in the chapter dashboard. */
 .unit-menu {
   margin-top: 1rem;
@@ -2239,8 +2217,7 @@ dialog::backdrop { background: var(--backdrop); }
 .unit-menu details details, .recall-check { padding-inline: .7rem; }
 .unit-menu li { line-height: 1.7; }
 .unit-menu ul { padding-left: 1.2rem; }
-.earlier-edition { display: block; font-size: .875rem; text-align: center; padding: .7rem; }
-@media print { .unit-menu, .study-glossary, .recall-group, .earlier-edition { display: none; } }
+@media print { .unit-menu, .study-glossary, .recall-group { display: none; } }
 .unit-menu summary, .study-glossary summary, .recall-group summary {
   display: flex;
   align-items: center;
