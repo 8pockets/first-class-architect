@@ -56,14 +56,14 @@ groups:
     title: 溶接継目の形式と許容せん断応力度
     order: 11
   - id: steel.materials.steel-005
-    title: 高強度鋼で断面を縮小した後の確認
+    title: 小断面化した梁のたわみ
     order: 12
 - id: steel.stability
   title: 圧縮材と梁の安定
   order: 2
   subtopics:
   - id: steel.stability.beam-lateral-buckling
-    title: 横座屈と断面の性質
+    title: 曲げを受ける梁の変形と断面
     order: 1
   - id: steel.stability.radius-compression
     title: 圧縮材の細長比と座屈長さ
@@ -75,7 +75,7 @@ groups:
     title: 曲げ座屈と局部座屈
     order: 4
   - id: steel.stability.no-lateral-buckling-section-allowable-bending
-    title: 横座屈しない断面の許容曲げ応力度
+    title: 断面形状・曲げの向きと許容曲げ応力度
     order: 5
   - id: steel.stability.steel-169
     title: 塑性変形と板の寸法
@@ -91,7 +91,7 @@ groups:
     title: 高力ボルトの寸法と等級
     order: 2
   - id: steel.bolts.friction-joint-pre-slip-force-transfer
-    title: 高力ボルト摩擦接合のすべり前の伝力機構
+    title: 高力ボルト摩擦接合の伝力と耐力
     order: 3
   - id: steel.bolts.steel-190
     title: 添え板とフィラー
@@ -147,16 +147,16 @@ groups:
     title: 圧縮側の筋かい耐力
     order: 4
   - id: steel.braces.braced-frame-column-brace-capacity-sum
-    title: 筋かい付き骨組の柱・筋かい耐力の合算
+    title: 筋かい付き骨組の水平抵抗
     order: 5
   - id: steel.braces.x-brace-tension-compression-capacity
-    title: X形筋かいの引張側・圧縮側耐力の合算
+    title: X形筋かいの終局時の抵抗
     order: 6
   - id: steel.braces.steel-230
     title: 座屈後の抵抗の変化
     order: 7
   - id: steel.braces.steel-232
-    title: 座屈拘束型のエネルギー吸収
+    title: 履歴曲線とエネルギー吸収
     order: 8
   - id: steel.braces.buckling-restrained-brace-force-roles
     title: 座屈拘束ブレースの芯材と拘束材の役割
@@ -189,7 +189,7 @@ assignments:
   S-K6-H-SECTION-FLANGE-BENDING: steel.materials.h-section-flange-bending
   S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION: steel.materials.steel-131
   S-K6-CHAPTER-STEEL-131: steel.materials.steel-131
-  S-K6-CHAPTER-STEEL-132: steel.materials.steel-131
+  S-K6-DEFLECTION-INERTIA-RATIO: steel.materials.steel-131
   S-K6-CHAPTER-STEEL-013: steel.materials.steel-013
   S-K6-CHAPTER-STEEL-017: steel.materials.steel-013
   S-K6-CHAPTER-STEEL-010: steel.materials.steel-010
@@ -222,7 +222,7 @@ assignments:
   S-K6-CHAPTER-STEEL-155: steel.stability.steel-155
   S-K6-CHAPTER-STEEL-157: steel.stability.steel-155
   S-K6-H-BEAM-ALLOWABLE-BENDING-INPUTS: steel.stability.steel-155
-  S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS: steel.stability.steel-155
+  S-K6-MINIMUM-BRACE-COUNT: steel.stability.steel-155
   S-K6-WIDER-FLANGE-REDUCES-BRACING-DEMAND: steel.stability.steel-155
   S-K6-H-SECTION-STRONG-AXIS-LATERAL-RESTRAINT: steel.stability.steel-155
   S-K6-CHAPTER-STEEL-159: steel.stability.steel-155

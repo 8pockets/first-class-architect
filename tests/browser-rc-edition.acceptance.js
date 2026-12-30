@@ -9,9 +9,11 @@ const home = origin + "/chapters/rc/";
 const savedKey = "architect-structure-study-session:v1:rc";
 
 for (const version of [
-  { path: "k7-r1/", selector: ".earlier-edition", size: 180, tier: 1, number: "Q009",
+  { path: "k7-r3/", selector: "#previous-edition", size: 177, tier: 3, number: "Q006",
+    retired: "v3-shear-modulus", changed: "v3-cross-tie-tail", next: "v4-cross-tie-extension" },
+  { path: "k7-r1/", selector: '[href="k7-r1/"]', size: 180, tier: 1, number: "Q009",
     retired: "secondary-beam-deflection", changed: "modular-ratio", next: "design-modulus-ratio" },
-  { path: "k7-r2/", selector: "#previous-edition", size: 133, tier: 2, number: "Q002",
+  { path: "k7-r2/", selector: '[href="k7-r2/"]', size: 133, tier: 2, number: "Q002",
     retired: "beam-clear-span", changed: "short-column-force", next: "v3-short-column-force" },
 ]) test(version.path + " unfinished sets, archived notes and answers remain available", async () => {
   const browser = await chromium.launch();
@@ -30,7 +32,7 @@ for (const version of [
     });
     await page.goto(home);
     const previous = page.locator(".daily-card " + version.selector);
-    assert.equal(await page.locator("#previous-edition").getAttribute("href"), "k7-r2/");
+    assert.equal(await page.locator("#previous-edition").getAttribute("href"), "k7-r3/");
     await previous.waitFor();
     assert.equal(await previous.getAttribute("href"), version.path);
     assert.ok((await previous.boundingBox()).height >= 44);

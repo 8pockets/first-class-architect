@@ -13,6 +13,7 @@ from principle_catalog.site import _question_revision
 def test_rc_r2_preserves_only_unchanged_questions(extra_chapters):
     current = next(chapter for chapter in extra_chapters if chapter.id == "rc")
     _, current = archived_edition(current)
+    _, current = archived_edition(current)
     directory, previous = archived_edition(current)
     assert current.question_edition == "K7-R2"
     assert previous.question_edition == "K7-R1"
@@ -49,6 +50,8 @@ def test_rc_r3_keeps_only_reviewed_decisions(extra_chapters, public_site):
     from principle_catalog.learning_plan import load_plan
 
     current = next(chapter for chapter in extra_chapters if chapter.id == "rc")
+    active = current
+    _, current = archived_edition(active)
     _, prior = archived_edition(current)
     _, earliest = archived_edition(prior)
     assert current.question_edition == "K7-R3"
@@ -75,4 +78,5 @@ def test_rc_r3_keeps_only_reviewed_decisions(extra_chapters, public_site):
     expected = {key: edition.question_edition.lower() for edition in (earliest, prior)
                 for key in edition.tiers if key not in new}
     assert len(expected) == 107
+    expected.update({k: "k7-r3" for k in current.tiers if k not in active.tiers})
     assert {k: v for k, v in archives.items() if k.startswith("structure.rc.")} == expected

@@ -218,6 +218,11 @@ def built_chapter(tmp_path_factory):
     shutil.copy("data/public_progress.yaml", root / "data")
     shutil.copy(source, root / "data/principles/chapters/test-topic.yaml")
     ids = json.loads((trial / "export.json").read_text())["learning_ids"]
+    plan = dict(edition="K98-R1", source_title=pdf.name, last_page=2, glossary={}, notes=[], recalls=[],
+                units=[dict(course="初回", title="架構", items=list(reversed(ids.values())))])
+    dest = root / "data/principles/chapters/learning-plans/test-topic/learning-plan.yaml"
+    dest.parent.mkdir(parents=True)
+    dest.write_text(yaml.safe_dump(plan))
     survey = _load_yaml(trial / "priority.yaml")
     assert all(d["judgment"] == candidates[d["item"]] for d in survey["decisions"])
     survey["checked_years"] = list(range(2007, 2027))
@@ -260,6 +265,8 @@ def built_chapter(tmp_path_factory):
     for role, audit in selection["監査"].items():
         audit.update(方法="自己点検", 理由="テスト用の仮章", 判定="合格", 所見=f"{role}のテスト")
     for key, notes in selection["採用"].items():
+        notes.update(一つの判断と反例="梁の断面を固定", 見出しと先行解説="架構だけでは選べない",
+                     **{"図の向き・軸・単位": "梁の両端の比較"})
         notes.update(採用根拠="独立した判断", 失う判断=key, 代替できない理由="判断が逆転",
                      初見での応用="他の架構", 学習時間を使う理由="取り違えを防ぐ",
                      比較={other: f"{key}と{other}の仮の条件差" for other in notes["比較"]})
@@ -581,3 +588,30 @@ def test_local_structure_rebuild_preserves_registered_edition(tmp_path, built_ch
     report = json.loads((out / "report.json").read_text())
     assert "practice-preview.html" in report["trial"]["files"]
     assert report["study_order"]["test-topic"]["order_checked"]
+
+
+def test_append_uses_revised_learning_plan_without_touching_the_original(tmp_path, built_chapter):
+    root = built_chapter
+    original = root / "data/principles/chapters/learning-plans/test-topic/learning-plan.yaml"
+    src = _load_yaml(root / "input.yaml")
+    section = src["sections"][0]
+    card = section["principles"][-1]
+    card.update(id="append-example", number=3)
+    card["question"]["prompt"] = "追加分の別の架構について。" + card["question"]["prompt"]
+    section["principles"] = [card]
+    draft = tmp_path / "append.yaml"
+    draft.write_text(yaml.safe_dump({k: src[k] for k in ("id", "question_edition", "sections")}))
+    plan = _load_yaml(original)
+    key = "structure.test-topic.append-example"
+    plan["units"][-1]["items"].append(key)
+    revised = tmp_path / "plan.yaml"
+    revised.write_text(yaml.safe_dump(plan))
+    cmd = [sys.executable, str(SCRIPTS / "review.py"), "--repo", str(root), "--draft", str(draft)]
+    missing = subprocess.run([*cmd, "--out", str(tmp_path / "missing")], capture_output=True, text=True)
+    assert missing.returncode and "--learning-plan" in missing.stderr + missing.stdout
+    out = tmp_path / "trial"
+    subprocess.run([*cmd, "--learning-plan", str(revised), "--out", str(out)], check=True)
+    result = json.loads((out / "export.json").read_text())
+    assert list(result["learning_ids"].values()) == [key]
+    assert [row[0] for row in result["rows"]] == ["K98-R1 Q003"]
+    assert key not in original.read_text()

@@ -92,6 +92,7 @@ decisions:
 `draft.yaml` は作業用に台帳の外に置く。小項目は `id`、`title`、`principles`。問題は `docs/principle-catalog.md` に従い、各問の出典位置 `locator` に使用したコードを記す。初見用コードは記さない。
 
 - 新章は `version`、`id`、`title`、`order`、`question_edition`（初版）、`sections` の6キーで章全体を渡す。仮番号は1から連番。正本の章ファイルを作る前に行う。出力先の `draft.yaml` は再判定した内容を照合するために保存する。[一括実行](chapter-release.md)では最新の試作先 `$TRIAL` を使う。
+- 学習計画のある章では、更新した章全体の計画を用意する。構造の本登録前の照合は[章全体の再編試作](structure.md#試作時の照合)を使う。追加分だけ先に確認する場合は下記コマンドに `--learning-plan "$WORK/learning-plan.yaml"` を付ける。既存の計画・番号・版を含む全問の重複と前提順を一時コピー内で検査する。計画を除去して検査を通さない。
 - 既存の番号付き追加章には `id`、`question_edition`（現在の版）、`sections` の3キーで追加分だけを渡す。最大番号の次から仮採番する。既存章を丸ごと置換しない。
 
 ```sh

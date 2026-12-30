@@ -21,8 +21,8 @@ def test_ten_year_audit_distinguishes_screening_and_semantic_verification(catalo
     assert audit.questions == 300
     assert audit.steel_questions == 86
     assert audit.objectives == 265
-    assert audit.verified == 123
-    assert audit.open_objectives == 142
+    assert audit.verified == 118
+    assert audit.open_objectives == 147
 
 
 @pytest.mark.fixed_catalog

@@ -1,4 +1,4 @@
-edition: K7-R3
+edition: K7-R4
 source_title: 07_鉄筋コンクリート構造.pdf
 last_page: 94
 units:
@@ -13,7 +13,7 @@ units:
   title: 計算に使う値
   items:
   - structure.rc.poisson
-  - structure.rc.v3-shear-modulus
+  - structure.rc.v4-shear-modulus-ratio
   - structure.rc.v3-concrete-weight
   - structure.rc.rc-rebar-weight
   - structure.rc.lightweight-shear
@@ -68,7 +68,7 @@ units:
   items:
   - structure.rc.axial-ductility
   - structure.rc.v3-confined-core
-  - structure.rc.v3-column-main-ductility
+  - structure.rc.v4-column-ductility-reserve
   - structure.rc.axial-shear-strength
 - course: 初回
   title: 腰壁とスリット
@@ -219,7 +219,7 @@ units:
   - structure.rc.bond-cover-reduction
   - structure.rc.v3-tension-shift
   - structure.rc.cantilever-vertical-motion
-  - structure.rc.v3-core-long-span
+  - structure.rc.v4-core-force-share
 - course: 追加
   title: 継手の種類と位置
   items:
@@ -230,9 +230,8 @@ units:
   - structure.rc.v3-exterior-development
   - structure.rc.v3-hook-versus-straight
 - course: 追加
-  title: 梁の納まり
+  title: 柱・梁の納まり
   items:
-  - structure.rc.v3-cross-tie-tail
   - structure.rc.l-beam-hook
   - structure.rc.rc-sub-stirrup
   - structure.rc.rc-cap-tie
@@ -284,6 +283,7 @@ units:
   - structure.rc.carbonation-test
   - structure.rc.slab-cracking
   - structure.rc.rebar-proof
+  - structure.rc.v4-cross-tie-extension
 glossary: {}
 notes:
 - item: structure.rc.wall-boundary-ductility
@@ -317,7 +317,7 @@ notes:
 - item: structure.rc.freeze-thaw
   title: アルカリシリカ反応
   lines:
-  - 水を吸った反応生成物が膨張し、内部から押し広げられてひび割れます。凍結がなくても起こります。
+  - アルカリシリカ反応では、骨材中の反応性シリカがコンクリート中のアルカリと反応します。その生成物が水を吸って膨張し、コンクリートを内部から押し広げてひび割れを生じさせます。凍結がなくても起こります。
   pages:
   - 65
   codes: []
@@ -449,7 +449,7 @@ notes:
   - 62
   - 63
   codes: []
-- item: structure.rc.v3-core-long-span
+- item: structure.rc.v4-core-force-share
   title: 架構の形式
   lines:
   - 柱と梁を剛につないで変形に抵抗するラーメンと、壁を主体に抵抗する形式があります。
@@ -472,7 +472,7 @@ notes:
   - 38
   - 42
   codes: []
-- item: structure.rc.slab-thickness-short-span
+- item: structure.rc.slab-omission
   title: 長期たわみへの配慮
   lines:
   - クリープを抑えるための目安として短辺有効スパンの1/30以上を確保する考え方があります。告示の検証省略には等号が入りません。
@@ -609,3 +609,39 @@ recalls:
   B: 10、20 N/mm²
   answer: B
   reason: 長期は30÷3、短期はその2倍です。
+- item: structure.rc.v4-shear-modulus-ratio
+  question: 弾性範囲の軽量コンクリート1種でポアソン比を同じ0.2とする。ヤング係数が大きい方のせん断弾性係数はどうなるか。
+  A: 小さくなる
+  B: 大きくなる
+  answer: B
+  reason: G＝E÷{2×(1＋ν)}。νが同じなら分母が同じなので、Eが増すとGも増します。
+- item: structure.rc.v4-column-ductility-reserve
+  question: 同じ鋼種の引張主筋を増やす。断面寸法と軸力が同じで、引張主筋が先に降伏する範囲では、RC柱の曲げ耐力はどうなるか。
+  A: 大きくなる
+  B: 小さくなる
+  answer: A
+  reason: 降伏時に主筋が負担できる引張力が増すためです。せん断破壊までの余裕は別に確認します。
+- item: structure.rc.v3-minimum-transverse-ratio
+  question: 梁せい600mmの一般のRC梁で、施行令第78条の仕様規定と日本建築学会RC規準の一般部のあばら筋間隔の上限を、この順で選ぶ。
+  A: 450mmと300mm
+  B: 450mmと250mm
+  answer: B
+  reason: 施行令では600×3/4＝450mm。RC規準では600÷2＝300mmと250mmの小さい方を採ります。
+- item: structure.rc.v4-core-force-share
+  question: 水平力を主にRCコアに負担させ、コアから外周の鉄骨柱まで長い鉄骨梁を架ける。中間柱の少ないオフィスに適しているか。
+  A: 適している
+  B: 適していない
+  answer: A
+  reason: 長い鉄骨梁が床の重さを両端へ伝えるので、途中に柱を置かずに広い空間を取りやすくなります。
+- item: structure.rc.v4-cross-tie-extension
+  question: RC柱の副帯筋の片端を180度フックとする。もう一端の余長を径の8倍以上取り、外周帯筋で囲まれたコア内に納める。この端は90度フックにできるか。
+  A: できない
+  B: できる
+  answer: B
+  reason: 副帯筋の一端で、余長部がコア内に入り周囲から拘束される場合です。
+- item: structure.rc.l-beam-hook
+  question: 片側に床を一体打ちするRC梁で、U形のあばら筋の上をキャップタイで閉じる。床がない側の端を90度と135度から選ぶ。
+  A: 135度
+  B: 90度
+  answer: A
+  reason: 床がない側は、フックが開くのを床で押さえられません。床側の90度の扱いは使えません。

@@ -80,7 +80,7 @@ Web Locks に対応したブラウザでは、同じアカウントのタブが�
 
 [固定データのジョブ](../.github/workflows/regression.yml) は専用の作業環境で `data/` だけを `FIXTURE_COMMIT` の版にする。コードとテストには検証中のコミットを使う。問題を追加するたびに固定データを更新する必要はない。形式変更で更新する場合は、対象の問題と旧URLが残り、ブラウザテストが通ることを確認する。新章固有の画面は公開前に最新データのモックでも確認する。
 
-新しいPythonテストは既定で最新の全問を使う。入力を意図的に壊す場合など、固定データで再現できるテストだけに `@pytest.mark.fixed_catalog` を付ける。手元の `uv run --locked python -m pytest` は従来どおり作業中のデータで両方を実行する。
+新しいPythonテストは既定で最新の全問を使う。入力を意図的に壊す場合など、固定データで再現できるテストだけに `@pytest.mark.fixed_catalog` を付ける。手元では現行教材に `uv run --locked python -m pytest -m "not fixed_catalog"` を使う。固定教材用は独立した一時コピーで [回帰テスト](../.github/workflows/regression.yml) と同じ教材を使い、`-m fixed_catalog` で実行する。
 
 Workersには `catalog` の生成物だけを渡す。GitHub Pagesも最新の全問から生成し、公開前に固定データのPythonテストの成功を確認する。
 

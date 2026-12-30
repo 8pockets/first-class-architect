@@ -250,35 +250,38 @@ principles:
     statement_source: verified
     explanation_completeness: complete
     conditions_completeness: complete
-- id: S-K6-CHAPTER-STEEL-132
+- id: S-K6-DEFLECTION-INERTIA-RATIO
   order: 6
   type: principle
-  principle: 同じ荷重でたわみを減らす方法
+  principle: 断面二次モーメントと単純梁のたわみ
   question:
-    prompt: 同じ鋼種の単純梁に同じ中央集中荷重を載せる。①支点間距離は同じで断面二次モーメントを2倍にする場合と、②断面は同じで支点間距離を半分にする場合の曲げによる弾性たわみについて、正しい結論はどちらか。
+    prompt: 同じスパンの単純梁に同じ中央集中荷重を載せる。ヤング係数Eを変えず、全長にわたって断面二次モーメントIを2倍にしたとき、曲げによる中央の弾性たわみについて、正しい結論はどちらか。
     choices:
-      A: ①は2倍に増え、②も増加する
-      B: ①は半分に減り、②も減少する
+      A: 元のたわみの4分の1になる
+      B: 元のたわみの2分の1になる
     correct: B
-  conclusion: 断面二次モーメントを2倍にするとたわみは半分、支点間距離を半分にするとたわみは8分の1になります。
-  reason: この梁で、荷重と鋼材のヤング係数を固定すると、曲げによる中央のたわみはスパンの3乗に比例し、断面二次モーメントに反比例します。スパンを半分にすると（1/2）³＝1/8です。
+  conclusion: 断面二次モーメントIを2倍にすると、中央のたわみは元の2分の1になります。
+  reason: 荷重と支点の位置が同じなので、梁の各位置に生じる曲げモーメントは変わりません。曲がりにくさを表す曲げ剛性EIが2倍になると、各位置での曲がり具合は半分になり、中央のたわみも半分になります。
   conditions:
-  - 同じ鋼種の単純梁に同じ中央集中荷重を載せる。①支点間距離は同じで断面二次モーメントを2倍にする場合と、②断面は同じで支点間距離を半分にする場合の曲げによる弾性たわみについて
+  - 単純梁のスパン、中央集中荷重、ヤング係数Eを固定する
+  - 梁全長で断面二次モーメントIを2倍にし、曲げによる弾性たわみを比べる
   display_content:
     lesson:
-      heading: どの条件で決まる？
-      mistake: スパンが短いと荷重から支点までの距離も縮まり、曲げモーメントも小さくなります。
-      takeaway: スパンは3乗、断面二次モーメントは分母。
+      heading: 同じ力でどれだけ曲がるか
+      mistake: 「断面二次」の「二次」は、断面内の各部分の面積に中立軸からの距離の2乗を掛けて足し合わせることを指します。求めたIをもう一度2乗すると、たわみを4分の1と見誤ります。
+      takeaway: 他の条件が同じなら、曲げによるたわみは曲げ剛性EIに反比例する。
       table:
-      - - 中央集中荷重
-        - 変える値
-        - たわみ
-      - - ① 長さ一定
-        - I を2倍
+      - - 断面二次モーメント
+        - 曲げ剛性
+        - 中央のたわみ
+      - - I
+        - EI
+        - 元の値
+      - - 2I
+        - 2EI
         - 元の1/2
-      - - ② 断面一定
-        - 長さを1/2
-        - 元の1/8
+      more_title: スパンを変える場合の計算例
+      more: 中央に集中荷重Pを受ける一様な単純梁では、スパンをLとすると中央の曲げによる弾性たわみはδ＝PL³/(48EI)です。P、E、Iを変えずにLを半分にすると、たわみは元の（1/2）³＝1/8になります。
   prerequisites:
   - S-K6-CHAPTER-STEEL-131
   source:
@@ -288,10 +291,11 @@ principles:
     question_codes:
     - '05174'
     - '02173'
+    - '03173'
     authoritative_sources:
     - kind: study_material
       title: 06_鉄骨構造.pdf
-      locator: PDF P6・P7（問題コード 05174・02173）
+      locator: PDF P6・P7（問題コード 05174・02173・03173）
       supports:
       - statement
       - explanation
@@ -455,15 +459,12 @@ principles:
       mistake: Fをそのまま使うのはこの3種類の短期の基本値です。荷重が長くかかるかを先に見ます。
       takeaway: 長期の軸方向と曲げはF÷1.5。
       table:
-      - - 応力の種類
-        - 長期
-        - 短期
-      - - 引張・圧縮・曲げ
-        - F/1.5
-        - F
-      - - せん断
-        - F/(1.5√3)
-        - F/√3
+      - - 基準強度Fの例
+        - 長期の基本値（引張・圧縮・曲げ）
+      - - 235 N/mm²
+        - 約157 N/mm²
+      - - 325 N/mm²
+        - 約217 N/mm²
       more_title: 応力の種類と長期値
       more: 鋼材の長期許容支圧応力度はF/1.1で、長期許容引張応力度より大きい。
   prerequisites: []
@@ -506,6 +507,13 @@ principles:
       heading: 鋼材のせん断と引張を考える
       mistake: 1.5は長期と短期を切り替える係数です。両方とも長期なので、変えるのは力の種類です。
       takeaway: 同じ期間でせん断へ移るときは√3で割る。
+      table:
+      - - 応力の種類
+        - 長期の基本値
+      - - 引張・圧縮・曲げ
+        - F/1.5
+      - - せん断
+        - F/(1.5√3)
   prerequisites:
   - S-K6-CHAPTER-STEEL-014
   source:
@@ -694,7 +702,7 @@ principles:
     conditions_completeness: complete
 - id: S-K6-HIGHER-STRENGTH-STEEL-REDUCES-DEPTH-ONLY-STRENGTH-GOVERNS
   order: 15
-  principle: 強度支配部材での高強度鋼による断面縮小
+  principle: 鋼種と梁せいの関係
   type: principle
   question:
     prompt: 断面が曲げ強度で決まり、曲げ剛性に余裕がある梁をSN400BからSN490Bへ変更する場合、正しい結論はどちらか。
@@ -745,7 +753,7 @@ principles:
     conditions_completeness: complete
 - id: S-K6-BUTT-ALLOWABLE
   order: 16
-  principle: 完全溶込みで母材と同じ許容値を使う条件
+  principle: 完全溶込み突合せ溶接の許容引張応力度
   type: rule
   question:
     prompt: 同じ鋼材の板を適切な溶接材料で完全溶込みの突合せ溶接とし、所定の品質を確保した。静的な長期引張の許容応力度について、正しい結論はどちらか。
@@ -1001,7 +1009,7 @@ principles:
 - id: S-K6-CHAPTER-STEEL-005
   order: 20
   type: principle
-  principle: 高強度鋼で断面を縮小した後の確認
+  principle: 小断面化した梁のたわみ
   question:
     prompt: 高強度の鋼材に替えて鉄骨梁を小断面化し、必要な曲げ強度を満たした。長期の鉛直荷重によるたわみについて、正しい結論はどちらか。
     choices:

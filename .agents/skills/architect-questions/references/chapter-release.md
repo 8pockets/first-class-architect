@@ -66,7 +66,7 @@
    uv run --locked python "$SKILL/scripts/selection.py" "$TRIAL"
    ```
 
-9. 最終試作と同じ章全体を `data/principles/chapters/<章ID>.yaml`、全学習IDの評価を `data/principles/learning-priorities/<章ID>.yaml` に登録する。既存問のID・学習版・履歴を保つ。
+9. 最終試作と同じ章全体を `data/principles/chapters/<章ID>.yaml`、全学習IDの評価を `data/principles/learning-priorities/<章ID>.yaml` に登録する。構造は試作の演習区分と小セットから `data/principles/chapters/learning-plans/<章ID>/learning-plan.yaml` を作る。版・全問の学習ID・出典名とページ数・用語・補足・採点外の確認を含め、対応する自作画像も同じ階層の reference/ に登録する。試作の全層順・苦手別の各IDが正式なQ列と公開データに一致するかを `check_chapter.py` で検査する。既存問のID・学習版・履歴を保つ。
 
 ## 検証して掲載する
 
@@ -77,7 +77,9 @@
    CHAPTER=timber
    BASE=https://architect-study.8pockets.workers.dev/
    uv run --locked python -m principle_catalog validate
-   uv run --locked python -m pytest
+   uv run --locked python -m pytest -m "not fixed_catalog"
+   # 固定教材専用の検査は .github/workflows/regression.yml の独立ジョブで確認する。
+   # 手元で再現する場合も別の一時コピーだけを固定教材に差し替える。
    uv run --locked python -m principle_catalog build --target workers --base-url "$BASE"
    uv run --locked python -m principle_catalog export-question-sheet --chapter "$CHAPTER" \
      --base-url "$BASE" > "$WORK/export.json"

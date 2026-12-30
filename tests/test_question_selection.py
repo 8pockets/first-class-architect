@@ -386,3 +386,31 @@ def test_structure_rebuild_requires_an_actual_destination_for_every_judgment(too
     scope["notes"] = {}
     with pytest.raises(ValueError, match="統合先"):
         check_mapping(scope, draft, candidates, rebuild=True)
+
+
+def test_structure_needs_a_counterexample_and_choice_specific_evidence(tools):
+    notes = dict(zip(tools.STRUCTURE_CHECKS, ("荷重一定", "前問の例を変更", "引張に直交"), strict=True))
+    why = "二面の短期倍率を区別"
+    first = dict(year=2019, question=12, choice=1, ref="問12 肢1", match="直接", why=why)
+    other = dict(first, year=2020)
+    with pytest.raises(ValueError, match="同文"):
+        tools.check_structure_review("q", notes, [first, other])
+    other["same_reason"] = "後年は一面の長期値との混同が誤り"
+    tools.check_structure_review("q", notes, [first, other])
+    for field in tools.STRUCTURE_CHECKS:
+        with pytest.raises(ValueError, match=field):
+            tools.check_structure_review("q", {**notes, field: "確認済み"}, [first])
+
+
+def test_trial_order_includes_manual_items_and_must_match_publication(tools):
+    from structure_study import check_course_order
+    scope = dict(courses={"初回": ["b"], "追加": [], "苦手別": ["a"]})
+    sheet = dict(learning_ids={"A": "structure.sample.a", "B": "structure.sample.b"},
+                 introduction_order={"A": 2, "B": 1})
+    reviews = {"A": dict(planOrder=2, manualOnly=True), "B": dict(planOrder=1, manualOnly=False)}
+    check_course_order(scope, sheet, reviews)
+    with pytest.raises(ValueError, match="Q列"):
+        check_course_order(scope, dict(sheet, introduction_order={"A": 1, "B": 2}))
+    reviews["A"]["manualOnly"] = False
+    with pytest.raises(ValueError, match="苦手別"):
+        check_course_order(scope, sheet, reviews)

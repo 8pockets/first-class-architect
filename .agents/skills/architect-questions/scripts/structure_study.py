@@ -87,7 +87,7 @@ def verify_courses(scope, items):
     if "units" in scope:
         units = scope["units"]
         require(all(is_text(u.get("title")) and u.get("items") and
-                    any(set(u["items"]) <= set(courses[p]) for p in PHASES) for u in units)
+                    len(u["items"]) <= 10 and any(set(u["items"]) <= set(courses[p]) for p in PHASES) for u in units)
                 and [k for u in units for k in u["items"]] == order, "小セットの順序または演習区分が不一致です")
     require(scope.get("glossary", {}).keys() <= items.keys(), "章内の設問に用語を結び付けてください")
     pos = {key: i for i, key in enumerate(order)}
@@ -96,6 +96,21 @@ def verify_courses(scope, items):
                 f"{key} の前提が演習順で後になっています")
         require(is_text(scope["decisions"][key].get("reason")), f"{key} の独立して解く理由が必要です")
     return {p: len(courses[p]) for p in PHASES}
+
+
+def check_course_order(scope, export, reviews=None):
+    """Compare each position and manual flag, even when the same totals would pass."""
+    order = [k for phase in PHASES for k in scope["courses"][phase]]
+    manual = set(scope["courses"]["苦手別"])
+    ids = {v.rsplit(".", 1)[-1]: k for k, v in export["learning_ids"].items()}
+    require(len(ids) == len(order) and set(ids) == set(order), "演習順に対応しない設問があります")
+    for number, slug in enumerate(order, 1):
+        key = ids[slug]
+        require(export["introduction_order"][key] == number, f"{slug} の演習順とQ列が不一致です")
+        if reviews is not None:
+            item = reviews[key]
+            require(item.get("planOrder") == number and item.get("manualOnly") is (slug in manual),
+                    f"{slug} の公開用演習順・苦手別の設定を確認してください")
 
 
 def verify_supplement(scope, slug, items, local):

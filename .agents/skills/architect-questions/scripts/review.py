@@ -165,6 +165,24 @@ def priority_template(plan, index, existing, items, subject="構造", *, candida
     return {**meta, "decisions": rows}
 
 
+def stage_plan(chapter, scope):
+    """Stage the exercise order in the isolated chapter, using the site's plan loader."""
+    from structure_study import PHASES
+    from principle_catalog.learning_plan import load_plan
+
+    keys = {p.id.rsplit(".", 1)[-1]: p.id for p in chapter.principles}
+    units = []
+    for phase in PHASES:
+        slugs = scope["courses"][phase]
+        for start in range(0, len(slugs), 10):
+            units.append(dict(course=phase, items=[keys[k] for k in slugs[start:start + 10]]))
+    path = chapter.plan_path
+    path.parent.mkdir(exist_ok=True, parents=True)
+    path.write_text(yaml.safe_dump(dict(edition=chapter.question_edition, units=units,
+                                        glossary={}, notes=[], recalls=[])), encoding="utf-8")
+    return load_plan(chapter)["order"]
+
+
 def stage(draft, proposed, reserved, load_yaml):
     # The caller stages changes in a private copy. Never replace an existing chapter.
     cid = draft["id"]
@@ -336,6 +354,7 @@ def review(args):
     require(all(normalized(w) for w in args.cue), "空の点検語は使えません")
     cues = list(dict.fromkeys(["だけ", *args.cue]))
     draft = _load_yaml(args.draft) if args.draft else None
+    scope = _load_yaml(args.scope) if args.scope else None
     target = draft["id"] if draft else args.compare_chapter or args.chapter
     candidates = candidate_table(target, args.candidates, args.previous_trial)
     subject = subject_for(target or "steel")
@@ -427,11 +446,23 @@ def review(args):
                                 and all(before_ids.get(k) == v for k, v in numbers.items()),
                                 "試作の固定番号または版が変わっています")
                     ranks = load_priorities(cid, chapter.principles, path=args.ranks) if args.ranks else {}
+                    from structure_study import verify_courses
+                    verify_courses(scope, items)
+                    stage_plan(chapter, scope)
                     staged = project_draft(catalog, chapter, ranks)
                 else:
                     cid, items = stage(draft, proposed, reserved, _load_yaml)
-                    staged = export_question_sheet(catalog, cid, base, include_priorities=False)
                     chapter = next(c for c in load_chapters(catalog.taxonomy.display_schema) if c.id == cid)
+                    if chapter.plan_path.exists():
+                        require(args.learning_plan, "演習計画のある章への追加は更新後の --learning-plan を渡すか、章全体を --rebuild で試作してください")
+                        shutil.copyfile(args.learning_plan, chapter.plan_path)
+                    else:
+                        require(not args.learning_plan, "--learning-plan は演習計画のある章への追加に使います")
+                    if scope and "title" in draft:
+                        from structure_study import verify_courses
+                        verify_courses(scope, items)
+                        stage_plan(chapter, scope)
+                    staged = export_question_sheet(catalog, cid, base, include_priorities=False)
                 after = staged["rows"]
                 previous = before.get(cid, ())
                 new = [r for r in after if r not in previous]
@@ -475,7 +506,6 @@ def review(args):
     if draft and args.scope:
         from chapter_scope import verify_source, check_mapping
         require(subject == "structure" and args.candidates, "構造の --scope には --candidates が必要です")
-        scope = _load_yaml(args.scope)
         verify_source(scope, args.material)
         previous = json.loads((args.previous_trial / "comparison.json").read_text()) if args.previous_trial else {}
         if "scope" in previous:
@@ -484,6 +514,9 @@ def review(args):
         report["coverage"] = check_mapping(scope, draft, candidates, rebuild=args.rebuild)
         from structure_study import check_memory, verify_courses
         report["courses"] = verify_courses(scope, items)
+        from structure_study import check_course_order
+        if export.get("introduction_order"):
+            check_course_order(scope, export)
         report["tac"], image_links = check_memory(scope, items)
         from practice import practice_preview
         practice = practice_preview(chapter, export, scope, image_links)
@@ -548,6 +581,7 @@ def main():
     p.add_argument("--repo", type=Path, default=Path.cwd())
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--rebuild", action="store_true", help="構造の再編。既存章全体の新案を仮IDでローカル検証")
+    p.add_argument("--learning-plan", type=Path, help="既存の番号付き章に追加するときの、追加分を含む章全体の学習計画")
     p.add_argument("--ranks", type=Path, help="再編試作用の学習優先度YAML")
     p.add_argument("--chapter", help="単章の既存問題または計画を点検する章ID")
     p.add_argument("--scope", type=Path, help="構造の章別教材・全ページ・判断の根拠表")
@@ -565,6 +599,8 @@ def main():
     args = p.parse_args()
     if args.rebuild and (not args.draft or not args.scope or args.plan):
         p.error("--rebuild は --draft・--scope・--material・--candidates を使い、--plan は別に照合してください")
+    if args.learning_plan and (not args.draft or args.rebuild or not args.learning_plan.is_file()):
+        p.error("--learning-plan は既存章の --draft 差分と更新した計画ファイルを指定してください")
     if args.ranks and (not args.rebuild or not args.ranks.is_file()):
         p.error("--ranks には再編試作用の既存ファイルを指定してください")
     if args.chapter and (args.draft or args.compare_chapter):
@@ -577,7 +613,7 @@ def main():
         p.error("--previous-trial は --draft の再試作で指定してください")
     if args.compare_chapter and args.plan:
         p.error("--compare-chapter は既存の章全体を使います。--plan とは別に実行してください")
-    for attr in ("out", "ranks", "index", "plan", "draft", "candidates", "previous_trial"):
+    for attr in ("scope", "material", "learning_plan", "out", "ranks", "index", "plan", "draft", "candidates", "previous_trial"):
         if getattr(args, attr) is not None:
             setattr(args, attr, getattr(args, attr).resolve())
     try:

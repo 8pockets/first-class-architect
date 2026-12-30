@@ -1,0 +1,611 @@
+edition: K7-R3
+source_title: 07_鉄筋コンクリート構造.pdf
+last_page: 94
+units:
+- course: 初回
+  title: 材料の強さと剛性
+  items:
+  - structure.rc.v3-compression-tension
+  - structure.rc.v3-strength-modulus
+  - structure.rc.density-modulus
+  - structure.rc.v3-thermal-strain
+- course: 初回
+  title: 計算に使う値
+  items:
+  - structure.rc.poisson
+  - structure.rc.v3-shear-modulus
+  - structure.rc.v3-concrete-weight
+  - structure.rc.rc-rebar-weight
+  - structure.rc.lightweight-shear
+- course: 初回
+  title: 鉄筋の強さと許容値
+  items:
+  - structure.rc.grade-symbol
+  - structure.rc.short-main-tension
+  - structure.rc.long-stirrup-grade
+  - structure.rc.steel-grade-stiffness
+- course: 初回
+  title: ひび割れ前後の断面
+  items:
+  - structure.rc.v3-gross-section
+  - structure.rc.cracked-stiffness
+  - structure.rc.cracked-column-section
+  - structure.rc.rc-compression-bars
+  - structure.rc.design-modulus-ratio
+  - structure.rc.v3-one-sided-flange
+- course: 初回
+  title: 梁と柱の許容曲げ
+  items:
+  - structure.rc.v3-beam-tension-ratio
+  - structure.rc.v3-minimum-beam-steel
+  - structure.rc.allowable-beam-moment
+  - structure.rc.allowable-column-moment
+- course: 初回
+  title: 曲げの限界と床の協力
+  items:
+  - structure.rc.v3-ultimate-beam-moment
+  - structure.rc.v3-beam-moment-units
+  - structure.rc.slab-tensile-bars
+  - structure.rc.compression-creep
+- course: 初回
+  title: 梁の壊れ方
+  items:
+  - structure.rc.beam-flexure-shear
+  - structure.rc.v3-beam-clear-span
+  - structure.rc.beam-shear-reserve
+  - structure.rc.v3-beam-strength-class
+  - structure.rc.width-after-yield
+- course: 初回
+  title: せん断を負担するもの
+  items:
+  - structure.rc.main-bar-shear
+  - structure.rc.v3-column-long-term-allowable-shear
+  - structure.rc.allowable-axial-shear
+  - structure.rc.beam-shear-span-allowance
+  - structure.rc.shear-span-capacity
+- course: 初回
+  title: 柱のねばり
+  items:
+  - structure.rc.axial-ductility
+  - structure.rc.v3-confined-core
+  - structure.rc.v3-column-main-ductility
+  - structure.rc.axial-shear-strength
+- course: 初回
+  title: 腰壁とスリット
+  items:
+  - structure.rc.v3-short-column-force
+  - structure.rc.v3-short-column-failure
+  - structure.rc.slit-column
+  - structure.rc.slit-beam
+- course: 初回
+  title: せん断補強筋の量と効果
+  items:
+  - structure.rc.minimum-stirrup-purpose
+  - structure.rc.v3-minimum-transverse-ratio
+  - structure.rc.v3-two-leg-stirrup
+  - structure.rc.rc-stirrup-area
+- course: 初回
+  title: 付着割裂を防ぐ
+  items:
+  - structure.rc.cover-splitting
+  - structure.rc.v3-crowded-bars
+  - structure.rc.transverse-splitting
+  - structure.rc.upper-bar-bond
+- course: 初回
+  title: 梁筋を柱に定着する
+  items:
+  - structure.rc.beam-bar-strength-anchorage-length
+  - structure.rc.development-concrete
+  - structure.rc.core-anchorage
+  - structure.rc.through-bar-depth
+- course: 初回
+  title: フックと継手
+  items:
+  - structure.rc.hook-tail
+  - structure.rc.hook-development
+  - structure.rc.splice-hinge
+  - structure.rc.v3-lap-position-offset
+- course: 初回
+  title: 接合部への入力と耐力
+  items:
+  - structure.rc.joint-effective-width
+  - structure.rc.v3-joint-concrete
+  - structure.rc.joint-input-shear
+  - structure.rc.joint-beam-bar-capacity
+  - structure.rc.joint-hoop-ratio
+- course: 初回
+  title: 床の厚さと変形
+  items:
+  - structure.rc.slab-thickness-short-span
+  - structure.rc.cantilever-slab-support-thickness
+  - structure.rc.slab-omission
+  - structure.rc.slab-diaphragm-stiffness
+  - structure.rc.diaphragm-wall-force
+- course: 初回
+  title: 柱と壁の断面
+  items:
+  - structure.rc.min-column
+  - structure.rc.longitudinal-min
+  - structure.rc.wall-thickness
+  - structure.rc.v3-wall-ratio-directions
+  - structure.rc.wall-crack-control
+- course: 初回
+  title: 耐力壁の抵抗
+  items:
+  - structure.rc.wall-long-shear
+  - structure.rc.v3-wall-short-shear
+  - structure.rc.wall-column-confinement
+  - structure.rc.wall-boundary-ductility
+- course: 初回
+  title: 耐力壁の開口
+  items:
+  - structure.rc.v3-corner-opening-crack
+  - structure.rc.v3-opening-limit
+  - structure.rc.v3-shear-wall-opening-dimensions
+  - structure.rc.v3-opening-stiffness
+- course: 初回
+  title: ひび割れを読む
+  items:
+  - structure.rc.shear-crack-wall
+  - structure.rc.rc-panel-crack
+  - structure.rc.hook-pullout
+  - structure.rc.bond-crack-path
+  - structure.rc.fixed-slab-crack
+- course: 初回
+  title: 材料と許容曲げの応用
+  items:
+  - structure.rc.secant-modulus
+  - structure.rc.peak-strain-strength
+  - structure.rc.long-beam-grade
+  - structure.rc.short-beam-grade
+  - structure.rc.overbalanced-beam
+  - structure.rc.v3-underbalanced-beam
+  - structure.rc.compression-ductility
+- course: 初回
+  title: 柱の破壊と拘束
+  items:
+  - structure.rc.v3-column-shear-margin
+  - structure.rc.column-crushing
+  - structure.rc.v3-short-column-rotation
+  - structure.rc.rc-slit-out-of-plane
+  - structure.rc.v3-shear-material-factor
+  - structure.rc.hoop-hook-angle
+  - structure.rc.corner-split
+- course: 初回
+  title: 柱と梁の境界
+  items:
+  - structure.rc.bottom-hook-direction
+  - structure.rc.u-shaped-bars
+  - structure.rc.splice-strength
+  - structure.rc.joint-hoop-capacity
+  - structure.rc.foundation-uplift
+  - structure.rc.opening-steel-share
+  - structure.rc.column-crack-location
+- course: 追加
+  title: コンクリートの性質
+  items:
+  - structure.rc.tensile-flexural-strength
+  - structure.rc.rc-steel-moduli
+  - structure.rc.v3-aggregate-stiffness
+  - structure.rc.v3-slab-depth-deflection
+  - structure.rc.v3-secondary-beam-deflection
+  - structure.rc.v3-floor-diaphragm
+  - structure.rc.v3-slab-bar-spacing
+- course: 追加
+  title: 架構と柱の断面
+  items:
+  - structure.rc.v3-rigid-zone
+  - structure.rc.v3-beam-face-moment
+  - structure.rc.v3-seismic-axial-limit
+  - structure.rc.v3-circular-transform
+  - structure.rc.v3-column-buckling
+  - structure.rc.v3-end-hoop-pitch
+- course: 追加
+  title: せん断設計の条件
+  items:
+  - structure.rc.opening-location
+  - structure.rc.opening-resistant-area
+  - structure.rc.v3-beam-design-shear
+  - structure.rc.v3-transverse-grade
+  - structure.rc.concrete-shear-strength
+  - structure.rc.v3-joint-hoop-spacing
+  - structure.rc.eccentric-joint
+- course: 追加
+  title: 取り付きと配筋
+  items:
+  - structure.rc.welded-hoop
+  - structure.rc.joint-seismic-check
+  - structure.rc.v3-wall-bar-bond
+  - structure.rc.bond-cover-reduction
+  - structure.rc.v3-tension-shift
+  - structure.rc.cantilever-vertical-motion
+  - structure.rc.v3-core-long-span
+- course: 追加
+  title: 継手の種類と位置
+  items:
+  - structure.rc.v3-thick-bar-splice
+  - structure.rc.v3-lap-minimum
+  - structure.rc.v3-class-a-splice
+  - structure.rc.rc-splice-position
+  - structure.rc.v3-exterior-development
+  - structure.rc.v3-hook-versus-straight
+- course: 追加
+  title: 梁の納まり
+  items:
+  - structure.rc.v3-cross-tie-tail
+  - structure.rc.l-beam-hook
+  - structure.rc.rc-sub-stirrup
+  - structure.rc.rc-cap-tie
+  - structure.rc.foundation-lap
+  - structure.rc.rc-rectangular-opening
+  - structure.rc.v3-diagonal-beam-bars
+- course: 追加
+  title: 最上階と床の定着
+  items:
+  - structure.rc.v3-roof-bar-length
+  - structure.rc.rc-corner-head
+  - structure.rc.v3-slab-bottom-length
+- course: 追加
+  title: 壁の厚さと抵抗
+  items:
+  - structure.rc.v3-single-wall-spacing
+  - structure.rc.v3-wall-shear-stiffness
+  - structure.rc.v3-wall-strength
+  - structure.rc.wall-boundary-steel
+  - structure.rc.v3-opening-min-bar
+  - structure.rc.v3-wing-wall
+  - structure.rc.v3-discontinuous-wall
+- course: 追加
+  title: 壁の回転と終局
+  items:
+  - structure.rc.v3-coupled-walls
+  - structure.rc.v3-wall-boundary-effect
+  - structure.rc.v3-wall-post-yield
+- course: 追加
+  title: 荷重とひび割れ
+  items:
+  - structure.rc.v3-beam-gravity-crack
+  - structure.rc.rc-beam-diagonal
+  - structure.rc.rc-corner-opening
+  - structure.rc.footing-crack
+  - structure.rc.rc-two-piles
+  - structure.rc.rc-shrinkage-restraint
+- course: 追加
+  title: 耐久性と仕上げ
+  items:
+  - structure.rc.cover-durability
+  - structure.rc.coupler-cover
+  - structure.rc.rc-cover-fire
+  - structure.rc.rc-carbonation-rate
+  - structure.rc.freeze-thaw
+- course: 苦手別
+  title: 比較の再確認
+  items:
+  - structure.rc.carbonation-test
+  - structure.rc.slab-cracking
+  - structure.rc.rebar-proof
+glossary: {}
+notes:
+- item: structure.rc.wall-boundary-ductility
+  title: 連層壁を上下で押さえる梁
+  lines:
+  - 連層壁の最上部と最下部の梁には壁の変形を抑える役割があるため、曲げ剛性と強度の両方を確保します。
+  pages:
+  - 61
+  codes: []
+- item: structure.rc.rebar-proof
+  title: 降伏が明瞭でない棒鋼
+  lines:
+  - SD345の降伏点または耐力は345〜440N/mm²。下限の345は引張強さを表す値ではありません。
+  pages:
+  - 3
+  - 32
+  - 33
+  codes:
+  - '27292'
+- item: structure.rc.v3-compression-tension
+  title: 圧縮の長期と短期
+  lines:
+  - 施行令第91条の普通コンクリートの許容圧縮応力度は、長期がFc/3、短期が2Fc/3です。Fcは設計基準強度です。
+  pages:
+  - 6
+  - 27
+  - 30
+  - 31
+  codes:
+  - 04281
+- item: structure.rc.freeze-thaw
+  title: アルカリシリカ反応
+  lines:
+  - 水を吸った反応生成物が膨張し、内部から押し広げられてひび割れます。凍結がなくても起こります。
+  pages:
+  - 65
+  codes: []
+- item: structure.rc.carbonation-test
+  title: 鉄筋の腐食とひび割れ
+  lines:
+  - 鉄筋がさびて膨張すると、かぶりが押し広げられ、鉄筋に沿ってひびが入ります。
+  pages:
+  - 64
+  codes: []
+- item: structure.rc.v3-minimum-transverse-ratio
+  title: 間隔の制限
+  lines:
+  - 梁せいをDとすると、施行令のあばら筋間隔の上限は3D/4。RC規準の一般部の目安はD/2以下かつ250mm以下と、より密になります。
+  pages:
+  - 27
+  - 49
+  - 50
+  codes: []
+- item: structure.rc.cantilever-slab-support-thickness
+  title: 軽量コンクリートの支持端
+  lines:
+  - この表の軽量コンクリートでは普通の寸法制限の1.1倍以上、かつ100mm以上を確保します。
+  pages:
+  - 27
+  - 58
+  codes: []
+- item: structure.rc.slab-omission
+  title: 片持ちでの検証省略
+  lines:
+  - 告示第1459号では、片持ち床版は、厚さが持出し長さの1/10を超える場合に寸法で省略できます。
+  pages:
+  - 27
+  - 58
+  codes: []
+- item: structure.rc.v3-gross-section
+  title: モデルの選択
+  lines:
+  - 実際の床や壁が一体で働くときは、その剛性への寄与を見積もります。
+  pages:
+  - 35
+  - 36
+  codes: []
+- item: structure.rc.v3-concrete-weight
+  title: 普通コンクリートの上の区分
+  lines:
+  - 48＜Fc≦60 N/mm²では鉄筋を加える前が24、RCが25 kN/m³です。
+  pages:
+  - 31
+  codes: []
+- item: structure.rc.fixed-slab-crack
+  title: 床の開口隅
+  lines:
+  - 床の開口周りには縦横に筋を入れ、隅では想定される斜めのひびを横切るように補強します。
+  pages:
+  - 59
+  codes: []
+- item: structure.rc.grade-symbol
+  title: 鋼材の弾性限界
+  lines:
+  - 応力とひずみが比例しなくなる点と、除荷後にひずみが残り始める点は、定義が違います。
+  pages:
+  - 34
+  codes: []
+- item: structure.rc.peak-strain-strength
+  title: ピークの後
+  lines:
+  - 高強度のコンクリートは最大応力度を過ぎた後の応力低下が急になりやすく、ピークのひずみが大きくても粘りの保証にはなりません。
+  pages:
+  - 31
+  codes: []
+- item: structure.rc.v3-wall-short-shear
+  title: 短期の二つの抵抗機構
+  lines:
+  - RC規準では、ひび割れを生じない限界と、ひび割れ後に壁筋と側柱が抵抗する限界を比べ、大きい方を採ります。
+  pages:
+  - 60
+  codes: []
+- item: structure.rc.hoop-hook-angle
+  title: フックの余長
+  lines:
+  - 通常のあばら筋では180度で4d以上、135度で6d以上。拘束の条件を満たす一端を90度にするときは8d以上です。dは鉄筋径です。
+  pages:
+  - 50
+  - 51
+  - 52
+  codes: []
+- item: structure.rc.min-column
+  title: 軽量コンクリートの柱
+  lines:
+  - 仕様の目安として、軽量コンクリートの柱は支点間距離の1/10以上。普通の柱に使う1/15と区別します。
+  pages:
+  - 52
+  codes: []
+- item: structure.rc.rc-rebar-weight
+  title: 軽量1種の重量
+  lines:
+  - 軽量1種でFc≦27 N/mm²の例は、コンクリートのみ19、RCで20 kN/m³。普通の区分と混ぜないようにします。
+  pages:
+  - 31
+  codes: []
+- item: structure.rc.cover-splitting
+  title: 割裂面の違い
+  lines:
+  - 隅の鉄筋から二つの外面へ抜ける面と、同じ列の主筋を結ぶ面を区別します。
+  pages:
+  - 47
+  codes: []
+- item: structure.rc.longitudinal-min
+  title: 主筋の配置
+  lines:
+  - 普通の柱の主筋は4本以上を基本とし、本数を満たしても断面積の確認は残ります。
+  pages:
+  - 27
+  - 46
+  codes: []
+- item: structure.rc.upper-bar-bond
+  title: 力が移る面
+  lines:
+  - 付着応力度は、鉄筋が長さ方向に失った力を、その区間の鉄筋表面で受け渡すと考えます。
+  pages:
+  - 39
+  codes: []
+- item: structure.rc.column-crack-location
+  title: ひびが開く向き
+  lines:
+  - コンクリートに引張力が働く方向と、表面に見えるひびの線はほぼ直交します。
+  pages:
+  - 62
+  - 63
+  codes: []
+- item: structure.rc.v3-core-long-span
+  title: 架構の形式
+  lines:
+  - 柱と梁を剛につないで変形に抵抗するラーメンと、壁を主体に抵抗する形式があります。
+  pages:
+  - 28
+  codes: []
+- item: structure.rc.beam-flexure-shear
+  title: 力が増える段階
+  lines:
+  - 長期荷重下の使用性、短期の損傷、終局での破壊の順序を区別して考えます。
+  pages:
+  - 24
+  - 26
+  codes: []
+- item: structure.rc.cracked-column-section
+  title: 平面保持
+  lines:
+  - 曲げを受けても断面は平面を保つと仮定すると、軸方向のひずみは中立軸からの距離に比例します。
+  pages:
+  - 38
+  - 42
+  codes: []
+- item: structure.rc.slab-thickness-short-span
+  title: 長期たわみへの配慮
+  lines:
+  - クリープを抑えるための目安として短辺有効スパンの1/30以上を確保する考え方があります。告示の検証省略には等号が入りません。
+  pages:
+  - 27
+  - 58
+  codes: []
+- item: structure.rc.joint-hoop-ratio
+  title: 径と間隔
+  lines:
+  - RC規準の一般的な接合部の帯筋は丸鋼なら径9mm以上、異形ならD10以上です。比率だけで径や間隔までは確かめられません。
+  pages:
+  - 48
+  - 49
+  - 51
+  - 57
+  codes: []
+- item: structure.rc.v3-slab-depth-deflection
+  title: クリープとは
+  lines:
+  - 力が同じまま長く続いても、コンクリートの変形は少しずつ進みます。このため床の長期たわみは載荷直後より大きくなります。
+  pages:
+  - 58
+  codes: []
+- item: structure.rc.v3-short-column-force
+  title: 腰壁のある柱の内法
+  lines:
+  - 柱が自由に曲がれる区間は、梁だけで決まるとは限りません。腰壁が一体なら壁の上端から考えます。
+  pages:
+  - 35
+  - 36
+  codes: []
+- item: structure.rc.long-beam-grade
+  title: 主筋の長期上限
+  lines:
+  - D25以下の通常の異形主筋では長期は2F/3と215 N/mm²の小さい方。せん断補強用の上限は195 N/mm²です。
+  pages:
+  - 32
+  codes: []
+recalls:
+- item: structure.rc.beam-flexure-shear
+  question: 付着割裂破壊を、大変形を許すために先行させるか。
+  A: 先行させる
+  B: 先行を避ける
+  answer: B
+  reason: 主筋の力を周囲に渡せなくなる破壊です。
+- item: structure.rc.beam-flexure-shear
+  question: 粘りを期待する梁で、先に起こすのはどちらか。
+  A: 曲げ降伏
+  B: せん断破壊
+  answer: A
+  reason: 急なせん断破壊の前に曲げ降伏で変形できるようにします。
+- item: structure.rc.v3-opening-limit
+  question: 開口面積が壁面積の9％。開口周比はいくつか。
+  A: '0.30'
+  B: '0.09'
+  answer: A
+  reason: √0.09＝0.30です。面積比と周比を分けます。
+- item: structure.rc.v3-concrete-weight
+  question: Fc＝54N/mm²の普通コンクリート。鉄筋を含まない単位体積重量はどちらか。
+  A: 24 kN/m³
+  B: 25 kN/m³
+  answer: A
+  reason: 25は通常の鉄筋を含んだ値です。
+- item: structure.rc.poisson
+  question: 縦に0.1％縮み、横に0.02％広がった。ポアソン比の大きさはどちらか。
+  A: '5'
+  B: '0.2'
+  answer: B
+  reason: 0.02÷0.1＝0.2です。
+- item: structure.rc.v3-gross-section
+  question: 初期の曲げ剛性を簡略に求める。全断面のIに掛ける値はどちらか。
+  A: コンクリートのE
+  B: 両材料のEの単純平均
+  answer: A
+  reason: 断面の多くを占めるコンクリートを基準にします。
+- item: structure.rc.cantilever-slab-support-thickness
+  question: 持出し1.8m。通常の表で軽量コンクリートの支持端の下限はどちらか。
+  A: 198mm
+  B: 180mm
+  answer: A
+  reason: 180×1.1＝198mmで、100mmも超えます。
+- item: structure.rc.slab-omission
+  question: 短辺有効スパン3m、厚さ100mm。1/30以上の目安を満たすが、寸法による検証省略は可能か。
+  A: 可能
+  B: 検証が必要
+  answer: B
+  reason: 100mmはちょうど1/30です。省略はこれを超える場合です。
+- item: structure.rc.cantilever-slab-support-thickness
+  question: 普通の片持ち床で持出し1.8m、厚さ180mm。告示の寸法だけで検証を省けるか。
+  A: 省ける
+  B: 省けない
+  answer: B
+  reason: 寸法で省くには180mmを超える必要があります。
+- item: structure.rc.slab-cracking
+  question: 一般の床の最小量だけを確認する。各方向の上下合計が0.25％ならどうか。
+  A: 最小量は満たす
+  B: 最小量に不足
+  answer: A
+  reason: 最小量は0.2％以上です。ひび割れ対策の0.4％とは目的が異なります。
+- item: structure.rc.slab-cracking
+  question: 辺長比2.5で一方向に近い床。収縮対策で0.3％の目安を使えるのはどちらか。
+  A: 短辺方向
+  B: 長辺方向
+  answer: B
+  reason: 長辺方向に限る扱いで、正方形の床には用いません。
+- item: structure.rc.grade-symbol
+  question: SD345で降伏点が450N/mm²の場合、規格の上限に収まるか。
+  A: 収まる
+  B: 上回る
+  answer: B
+  reason: 上限は440N/mm²です。下限だけでは判定できません。
+- item: structure.rc.rebar-proof
+  question: 0.1％のオフセットを使うのはどちらか。
+  A: 構造用ステンレス鋼SUS304A
+  B: 異形棒鋼SD345
+  answer: A
+  reason: SD345で降伏点が明瞭でない場合は0.2％です。
+- item: structure.rc.coupler-cover
+  question: 継手金物が帯筋より外に出る箇所で、かぶり厚さをどこまで測るか。
+  A: 帯筋の中心
+  B: 継手金物の外面
+  answer: B
+  reason: 表面に近い鋼材が先に影響を受けます。
+- item: structure.rc.long-beam-grade
+  question: SD345のD22を主筋に使う。長期許容引張応力度はどちらか。
+  A: 215 N/mm²
+  B: 230 N/mm²
+  answer: A
+  reason: 2×345÷3＝230より上限215が小さい値です。
+- item: structure.rc.v3-compression-tension
+  question: Fc＝30 N/mm²の普通コンクリート。許容圧縮応力度を長期、短期の順に選ぶ。
+  A: 20、30 N/mm²
+  B: 10、20 N/mm²
+  answer: B
+  reason: 長期は30÷3、短期はその2倍です。

@@ -115,6 +115,28 @@ def make_comparison(chapter, subject, rows, existing, plan=None, *, candidates=N
             "duplicates": duplicates, "plan": plan}
 
 
+STRUCTURE_CHECKS = ("一つの判断と反例", "見出しと先行解説", "図の向き・軸・単位")
+
+
+def check_structure_review(key, notes, evidence):
+    """Record what a human verified, and flag reused explanations of direct matches."""
+    for field in STRUCTURE_CHECKS:
+        require(is_text(notes.get(field)) and normalize(notes[field]) not in {"済", "なし", "確認済み", "○", "合格"},
+                f"{key} の「{field}」に具体的な所見が必要です")
+    seen = {}
+    for entry in evidence:
+        if entry["match"] != "直接":
+            continue
+        question, choice = evidence_location(entry)
+        require(question and choice, f"{key} は直接出題の問と肢を1件ずつ指定してください")
+        location = (entry["year"], question, choice)
+        reason = normalize(entry["why"])
+        if reason in seen and seen[reason] != location:
+            require(is_text(entry.get("same_reason")) and normalize(entry["same_reason"]) != reason,
+                    f"{key} {location} は {seen[reason]} と同文です。同じ判断が必要な根拠を肢別に再確認してください")
+        seen[reason] = location
+
+
 def write_selection(folder, comparison, image_links=None):
     (folder / "comparison.json").write_text(json.dumps(comparison, ensure_ascii=False, indent=2) + "\n",
                                             encoding="utf-8")
@@ -137,6 +159,8 @@ def write_selection(folder, comparison, image_links=None):
     if comparison.get("scope"):
         rows = {note["候補ID"]: key for key, note in items.items()}
         scope = comparison["scope"]
+        for note in items.values():
+            note.update(dict.fromkeys(STRUCTURE_CHECKS, ""))
         for label, note in other.items():
             origin = scope["decisions"][note["候補ID"]]
             target = origin.get("explained_by") or origin.get("also_tested_by")
@@ -274,6 +298,8 @@ def check_items(audit, comparison, scores, survey, export):
         notes, score, decision = audit["採用"][key], ranked[slug], inputs[slug]
         require(notes["候補ID"] == slug and notes["判断"] == decision["judgment"],
                 f"{key} の候補ID・判断名を優先度と学習IDに照合してください")
+        if comparison.get("scope"):
+            check_structure_review(key, notes, decision["evidence"])
         peers = comparison["neighbors"][key]
         differences = notes["比較"]
         require(set(differences) == set(peers or ["該当なし"]) and all(is_text(v) for v in differences.values()),

@@ -97,7 +97,7 @@ def test_rewording_preserves_only_reviewed_content_and_keeps_new_objectives_sepa
     omission = items["S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION"]
     assert _revision(_render(catalog, omission)) == "b6c52dc0879340b0c034f1f5214399dc6ee02b8623999fdc06dee4d7bf42dce0"
     for key, previous in {
-        "S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS": "0736bae4616e789a88a4ab430b2b895cae90ad6f0562a274632c5d079280e64e",
+        "S-K6-MINIMUM-BRACE-COUNT": "0736bae4616e789a88a4ab430b2b895cae90ad6f0562a274632c5d079280e64e",
         "S-K6-DIAPHRAGM-FLANGE-MISALIGNMENT-LIMIT": "06cce9c6d5f0c70fb7ef80bf46f650a00fd76c97f5f3ac17c522d7dfbfd5e9ff",
     }.items():
         assert _revision(_render(catalog, items[key])) != previous

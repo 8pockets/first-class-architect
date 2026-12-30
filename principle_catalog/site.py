@@ -845,12 +845,19 @@ def _migration_notice(
 </section>""".strip()
 
 
+def _steel_archives(catalog: Catalog) -> list[str]:
+    # R4 shares its questions with R5 and has no separate archive.
+    editions = catalog.question_editions.editions
+    return [key for key in ("K6-R3", "K6-R5", "K6-R6")
+            if key in editions and editions[key].status == "archived"]
+
+
 def _archive_for(catalog: Catalog, identifier: str) -> str:
-    edition = catalog.question_editions.editions.get("K6-R5")
-    if edition and edition.status == "archived":
-        for key, identity in catalog.identities.retired.items():
-            if key in edition.assignments and identifier in (key, identity.code, *identity.aliases):
-                return "k6-r5"
+    for key, identity in catalog.identities.retired.items():
+        if identifier in (key, identity.code, *identity.aliases):
+            for edition in reversed(_steel_archives(catalog)):
+                if key in catalog.question_editions.editions[edition].assignments:
+                    return edition.lower()
     return "k6-r3"
 
 
@@ -1599,7 +1606,7 @@ def _page(
         if archive:
             title = f"鉄骨構造（旧版 {catalog.question_editions.current}）"
         elif _uses_steel_archive(catalog):
-            previous_url = "k6-r5/" if "K6-R6" in catalog.question_editions.editions else "k6-r3/"
+            previous_url = _steel_archives(catalog)[-1].lower() + "/"
         projection = load_public_progress(archive / "public_progress.yaml") if archive else load_public_progress()
         validate_public_progress(catalog, projection)
         practice_variants = load_practice(catalog, archive / "practice.yaml") if archive else load_practice(catalog)
@@ -1657,8 +1664,11 @@ def _page(
             f'<a class="earlier-edition" href="{old.question_edition.lower()}/">'
             f'さらに前の版（{old.question_edition}）</a>'
         )
-    if previous_url == "k6-r5/":
-        previous_edition_link += '<a class="earlier-edition" href="k6-r3/">さらに前の版（K6-R3）</a>'
+    if previous_url and isinstance(catalog, Catalog):
+        for old_id in reversed(_steel_archives(catalog)[:-1]):
+            previous_edition_link += (
+                f'<a class="earlier-edition" href="{old_id.lower()}/">さらに前の版（{old_id}）</a>'
+            )
     canonical_url = urljoin(base_url, f"chapters/{chapter_id}/")
     og_url = urljoin(base_url, "assets/og.png")
     link_base = "/" if worker else base_url
@@ -2324,9 +2334,7 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
     transitions = {"equivalents": {}, "legacy": {}, "archives": {}, "favorites": {}}
     archived_rows = {}
     if _uses_steel_archive(catalog):
-        for edition in ("K6-R3", "K6-R5"):
-            if edition not in catalog.question_editions.editions or catalog.question_editions.current == edition:
-                continue
+        for edition in _steel_archives(catalog):
             folder = edition.lower()
             path = catalog_module.MANIFEST_PATH.parent / "archive" / folder
             archived = catalog_module.load_catalog(path / "manifest.yaml")
@@ -2367,6 +2375,7 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
             base_url, catalog, research_queries, exam_audit, worker=worker,
         )}
         archived_favorites = dict(transitions["favorites"])
+        archive_catalogs = [old for _, old in archives.values()]
         for chapter in chapters:
             folder = f"chapters/{chapter.id}/"
             previous = []
@@ -2374,6 +2383,7 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
             while past:
                 directory, old = past
                 previous.append(old)
+                archive_catalogs.append(old)
                 chapter_pages[f"{folder}{directory.name}/index.html"] = _page(
                     base_url, old, archive=directory, worker=worker,
                 )
@@ -2416,9 +2426,10 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
                 )
             for folder, (path, previous) in archives.items():
                 html = _page(base_url, previous, archive=path, worker=worker)
-                chapter_pages[f"chapters/steel/{folder}/index.html"] = html.replace(
-                    'href="k6-r3/#', 'href="../k6-r3/#',
-                )
+                for earlier in _steel_archives(previous):
+                    prefix = f'href="{earlier.lower()}/#'
+                    html = html.replace(prefix, f'href="../{earlier.lower()}/#')
+                chapter_pages[f"chapters/steel/{folder}/index.html"] = html
         for name, html in chapter_pages.items():
             page_path = temp / name
             page_path.parent.mkdir(parents=True, exist_ok=True)
@@ -2438,7 +2449,7 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
         )
         (temp / _OUTPUT_MARKER).write_text(_OUTPUT_MARKER_CONTENT, encoding="utf-8")
         references = copy_references(catalog, assets)
-        for chapter in chapters:
+        for chapter in [*chapters, *archive_catalogs]:
             references.update(copy_references(chapter, assets))
         for asset in _PUBLIC_ASSETS:
             if asset == "og.png":

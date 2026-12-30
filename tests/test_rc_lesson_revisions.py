@@ -10,10 +10,10 @@ from principle_catalog.chapters import archived_edition
 from principle_catalog.lesson_diagrams import render_diagram
 
 
-@pytest.fixture(scope="module", params=["K7-R2", "K7-R3"])
+@pytest.fixture(scope="module", params=["K7-R2", "K7-R3", "K7-R4"])
 def cards(extra_chapters, request):
     rc = next(c for c in extra_chapters if c.id == "rc")
-    if request.param == "K7-R2":
+    while rc.question_edition != request.param:
         _, rc = archived_edition(rc)
     return {p.id.removeprefix("structure.rc."): (p.question, display_facets(rc, p).lesson)
             for p in rc.principles}
@@ -52,5 +52,5 @@ def test_rc_diagrams_show_the_geometry_in_the_question(cards):
     assert cards["opening-location"][1].diagram != cards["opening-resistant-area"][1].diagram
 
     hook = diagram("l-beam-hook")
-    assert {"一体の床スラブ", "90度フック", "斜めに戻る端"} <= {node.text for node in hook.iter("text")}
+    assert {"一体の床スラブ", "90度フック", "135度フック"} <= {node.text for node in hook.iter("text")}
     assert "同じ隅" in hook.get("aria-label")

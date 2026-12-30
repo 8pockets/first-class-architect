@@ -171,9 +171,6 @@ active:
   S-K6-TRUSS-MEMBER-IN-OUT-PLANE-BUCKLING-LENGTH:
     code: structure.steel.truss-member-in-out-plane-buckling-length
     aliases: []
-  S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS:
-    code: structure.steel.uniform-bracing-slenderness-formulas
-    aliases: []
   S-K6-WELD-THROAT-ALLOWABLE-SHEAR-INDEPENDENT-OF-JOINT-FORM:
     code: structure.steel.weld-throat-allowable-shear-independent-of-joint-form
     aliases: []
@@ -375,9 +372,6 @@ active:
   S-K6-CHAPTER-STEEL-131:
     code: structure.steel.chapter-steel-131
     aliases: []
-  S-K6-CHAPTER-STEEL-132:
-    code: structure.steel.chapter-steel-132
-    aliases: []
   S-K6-CHAPTER-STEEL-137:
     code: structure.steel.chapter-steel-137
     aliases: []
@@ -512,6 +506,12 @@ active:
     aliases: []
   S-K6-CHAPTER-STEEL-284:
     code: structure.steel.chapter-steel-284
+    aliases: []
+  S-K6-DEFLECTION-INERTIA-RATIO:
+    code: structure.steel.deflection-inertia-ratio
+    aliases: []
+  S-K6-MINIMUM-BRACE-COUNT:
+    code: structure.steel.minimum-brace-count
     aliases: []
 retired:
   S-K6-BOX-COLUMN-H-BEAM-RIGID-JOINT-WELD-TYPES:
@@ -1356,4 +1356,10 @@ retired:
     aliases: []
   S-K6-COMPARE-SRC-COMPRESSION:
     code: structure.steel.compare-src-compression
+    aliases: []
+  S-K6-CHAPTER-STEEL-132:
+    code: structure.steel.chapter-steel-132
+    aliases: []
+  S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS:
+    code: structure.steel.uniform-bracing-slenderness-formulas
     aliases: []

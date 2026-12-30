@@ -1,0 +1,357 @@
+version: 1
+display_schema:
+  source_fields:
+    primary: conclusion
+    rationale: reason
+    qualifiers: conditions
+  types:
+    principle:
+      primary_label: 結論
+      rationale_label: 理由
+      qualifiers_label: 結論を左右する条件
+    rule:
+      primary_label: 規定
+      rationale_label: 適用範囲
+      qualifiers_label: 数値・例外
+    identification:
+      primary_label: 定義
+      rationale_label: 識別条件
+      qualifiers_label: 混同注意
+groups:
+- id: steel.materials
+  title: 鋼材と架構
+  order: 1
+  subtopics:
+  - id: steel.materials.h-section-strong-weak-axis-rigidity
+    title: H形鋼の強軸・弱軸
+    order: 1
+  - id: steel.materials.frame-h-section-axis-role
+    title: H形断面柱の強軸・弱軸と架構形式
+    order: 2
+  - id: steel.materials.h-section-flange-bending
+    title: H形鋼フランジの役割
+    order: 3
+  - id: steel.materials.steel-131
+    title: 曲げ応力度とたわみの計算
+    order: 4
+  - id: steel.materials.steel-013
+    title: 鋼材の材料強度
+    order: 5
+  - id: steel.materials.steel-010
+    title: 降伏比と強度の余裕
+    order: 6
+  - id: steel.materials.steel-014
+    title: 長期荷重に用いる鋼材の値
+    order: 7
+  - id: steel.materials.steel-019
+    title: 圧縮材の耐力を決める現象
+    order: 8
+  - id: steel.materials.allowable-stress-duration
+    title: 構造用鋼材の長期・短期許容応力度
+    order: 9
+  - id: steel.materials.elastic-deflection-not-reduced-by-higher-steel-grade
+    title: 鋼種の高強度化と弾性たわみ
+    order: 10
+  - id: steel.materials.weld-throat-allowable-shear-independent-of-joint-form
+    title: 溶接継目の形式と許容せん断応力度
+    order: 11
+  - id: steel.materials.steel-005
+    title: 高強度鋼で断面を縮小した後の確認
+    order: 12
+- id: steel.stability
+  title: 圧縮材と梁の安定
+  order: 2
+  subtopics:
+  - id: steel.stability.beam-lateral-buckling
+    title: 横座屈と断面の性質
+    order: 1
+  - id: steel.stability.radius-compression
+    title: 圧縮材の細長比と座屈長さ
+    order: 2
+  - id: steel.stability.steel-155
+    title: 横支点と横補剛
+    order: 3
+  - id: steel.stability.steel-137
+    title: 曲げ座屈と局部座屈
+    order: 4
+  - id: steel.stability.no-lateral-buckling-section-allowable-bending
+    title: 横座屈しない断面の許容曲げ応力度
+    order: 5
+  - id: steel.stability.steel-169
+    title: 塑性変形と板の寸法
+    order: 6
+- id: steel.bolts
+  title: ボルト接合と疲労
+  order: 3
+  subtopics:
+  - id: steel.bolts.steel-031
+    title: 普通ボルトと高力ボルト
+    order: 1
+  - id: steel.bolts.compare-hole-high
+    title: 高力ボルトの寸法と等級
+    order: 2
+  - id: steel.bolts.friction-joint-pre-slip-force-transfer
+    title: 高力ボルト摩擦接合のすべり前の伝力機構
+    order: 3
+  - id: steel.bolts.steel-190
+    title: 添え板とフィラー
+    order: 4
+  - id: steel.bolts.steel-290
+    title: 一定荷重と疲労の検討
+    order: 5
+  - id: steel.bolts.reference-fatigue-strength-joint-type
+    title: 接合形式別の基準疲労強さ
+    order: 6
+  - id: steel.bolts.steel-049
+    title: 添え板と摩擦面の数
+    order: 7
+  - id: steel.bolts.slip-planes
+    title: 摩擦面数と本数による許容せん断耐力の比較
+    order: 8
+- id: steel.joints
+  title: 溶接と柱梁の接合
+  order: 4
+  subtopics:
+  - id: steel.joints.combined-bolt-weld-construction-order
+    title: 高力ボルト・溶接併用継手の施工順序
+    order: 1
+  - id: steel.joints.steel-072
+    title: 溶接金属とすみ肉溶接
+    order: 2
+  - id: steel.joints.steel-074
+    title: 溶込み・施工・検査
+    order: 3
+  - id: steel.joints.steel-073
+    title: 溶接の熱と変形
+    order: 4
+  - id: steel.joints.beam-flange-web-force-sharing
+    title: 梁継手と梁端の耐力
+    order: 5
+  - id: steel.joints.box-column-h-beam-weld-types
+    title: 柱継手と柱梁仕口
+    order: 6
+- id: steel.braces
+  title: 筋かいと水平力
+  order: 5
+  subtopics:
+  - id: steel.braces.brace-horizontal-load-axial-force
+    title: 筋かいの配置と水平力の分担
+    order: 1
+  - id: steel.braces.brace-sequence
+    title: 筋かい端部と有効断面
+    order: 2
+  - id: steel.braces.brace-tension-yield-compression-buckling
+    title: ブレースの引張降伏と圧縮座屈
+    order: 3
+  - id: steel.braces.steel-224
+    title: 圧縮側の筋かい耐力
+    order: 4
+  - id: steel.braces.braced-frame-column-brace-capacity-sum
+    title: 筋かい付き骨組の柱・筋かい耐力の合算
+    order: 5
+  - id: steel.braces.x-brace-tension-compression-capacity
+    title: X形筋かいの引張側・圧縮側耐力の合算
+    order: 6
+  - id: steel.braces.steel-230
+    title: 座屈後の抵抗の変化
+    order: 7
+  - id: steel.braces.steel-232
+    title: 座屈拘束型のエネルギー吸収
+    order: 8
+  - id: steel.braces.buckling-restrained-brace-force-roles
+    title: 座屈拘束ブレースの芯材と拘束材の役割
+    order: 9
+- id: steel.bases
+  title: 柱脚と耐火被覆
+  order: 6
+  subtopics:
+  - id: steel.bases.steel-270
+    title: 耐火被覆の役割
+    order: 1
+  - id: steel.bases.steel-242
+    title: 柱脚の形式の見分け方
+    order: 2
+  - id: steel.bases.compare-base-area
+    title: 露出柱脚のアンカーボルト総断面積の下限
+    order: 3
+  - id: steel.bases.embedded-base-force-transfer
+    title: 埋込み柱脚の応力伝達
+    order: 4
+  - id: steel.bases.wrapped-base-moment-distribution
+    title: 根巻き柱脚内の曲げモーメント分布
+    order: 5
+  - id: steel.bases.column-base-types-fixity-order
+    title: 柱脚の固定度と応力
+    order: 6
+assignments:
+  S-K6-H-SECTION-STRONG-WEAK-AXIS-RIGIDITY: steel.materials.h-section-strong-weak-axis-rigidity
+  S-K6-FRAME-H-SECTION-AXIS-ROLE: steel.materials.frame-h-section-axis-role
+  S-K6-H-SECTION-FLANGE-BENDING: steel.materials.h-section-flange-bending
+  S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION: steel.materials.steel-131
+  S-K6-CHAPTER-STEEL-131: steel.materials.steel-131
+  S-K6-CHAPTER-STEEL-132: steel.materials.steel-131
+  S-K6-CHAPTER-STEEL-013: steel.materials.steel-013
+  S-K6-CHAPTER-STEEL-017: steel.materials.steel-013
+  S-K6-CHAPTER-STEEL-010: steel.materials.steel-010
+  S-K6-CHAPTER-STEEL-014: steel.materials.steel-014
+  S-K6-CHAPTER-STEEL-015: steel.materials.steel-014
+  S-K6-CHAPTER-STEEL-019: steel.materials.steel-019
+  S-K6-CHAPTER-ALLOWABLE-STRESS-DURATION: steel.materials.allowable-stress-duration
+  S-K6-ELASTIC-DEFLECTION-NOT-REDUCED-BY-HIGHER-STEEL-GRADE: steel.materials.elastic-deflection-not-reduced-by-higher-steel-grade
+  S-K6-HIGHER-STRENGTH-STEEL-REDUCES-DEPTH-ONLY-STRENGTH-GOVERNS: steel.materials.elastic-deflection-not-reduced-by-higher-steel-grade
+  S-K6-BUTT-ALLOWABLE: steel.materials.weld-throat-allowable-shear-independent-of-joint-form
+  S-K6-DISSIMILAR-STEEL-WELD-WEAKER-BASE-GOVERNS: steel.materials.weld-throat-allowable-shear-independent-of-joint-form
+  S-K6-WELD-THROAT-ALLOWABLE-SHEAR-INDEPENDENT-OF-JOINT-FORM: steel.materials.weld-throat-allowable-shear-independent-of-joint-form
+  S-K6-CHAPTER-STEEL-021: steel.materials.weld-throat-allowable-shear-independent-of-joint-form
+  S-K6-CHAPTER-STEEL-005: steel.materials.steel-005
+  S-K6-19-LATERAL-BUCKLING: steel.stability.beam-lateral-buckling
+  S-K6-RADIUS-COMPRESSION: steel.stability.radius-compression
+  S-K6-CHAPTER-STEEL-145: steel.stability.radius-compression
+  S-K6-CHAPTER-STEEL-139: steel.stability.radius-compression
+  S-K6-CHAPTER-STEEL-147: steel.stability.radius-compression
+  S-K6-FRAME-COLUMN-BUCKLING-LENGTH-RESTRAINT: steel.stability.radius-compression
+  S-K6-TRUSS-MEMBER-IN-OUT-PLANE-BUCKLING-LENGTH: steel.stability.radius-compression
+  S-K6-H-SECTION-COLUMN-WEAK-AXIS-GOVERNS-BUCKLING: steel.stability.radius-compression
+  S-K6-CHAPTER-STEEL-141: steel.stability.radius-compression
+  S-K6-LIMIT-SLENDERNESS-STRENGTH-RELATION: steel.stability.radius-compression
+  S-K6-18-ELASTIC-STRENGTH: steel.stability.radius-compression
+  S-K6-CHAPTER-STEEL-150: steel.stability.radius-compression
+  S-K6-CHAPTER-STEEL-144: steel.stability.radius-compression
+  S-K6-LATERAL-BRACE-STRENGTH-AND-STIFFNESS: steel.stability.steel-155
+  S-K6-CHAPTER-STEEL-162: steel.stability.steel-155
+  S-K6-CHAPTER-STEEL-155: steel.stability.steel-155
+  S-K6-CHAPTER-STEEL-157: steel.stability.steel-155
+  S-K6-H-BEAM-ALLOWABLE-BENDING-INPUTS: steel.stability.steel-155
+  S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS: steel.stability.steel-155
+  S-K6-WIDER-FLANGE-REDUCES-BRACING-DEMAND: steel.stability.steel-155
+  S-K6-H-SECTION-STRONG-AXIS-LATERAL-RESTRAINT: steel.stability.steel-155
+  S-K6-CHAPTER-STEEL-159: steel.stability.steel-155
+  S-K6-FULL-PLASTIC-LATERAL-BRACING-PLACEMENT-METHODS: steel.stability.steel-155
+  S-K6-FIRST-STAGE-BENDING-CHECK-NOT-PLASTIC-BRACING-CHECK: steel.stability.steel-155
+  S-K6-STEEL-THIN-SECTION-BUCKLING: steel.stability.steel-137
+  S-K6-CHAPTER-STEEL-137: steel.stability.steel-137
+  S-K6-LATERAL-LOCAL-BUCKLING-INTERACTION: steel.stability.steel-137
+  S-K6-NO-LATERAL-BUCKLING-SECTION-ALLOWABLE-BENDING: steel.stability.no-lateral-buckling-section-allowable-bending
+  S-K6-CHAPTER-STEEL-153: steel.stability.no-lateral-buckling-section-allowable-bending
+  S-K6-BEAM-SECTION-SHAPE-LATERAL-BUCKLING: steel.stability.no-lateral-buckling-section-allowable-bending
+  S-K6-PLATE-SUPPORT: steel.stability.steel-169
+  S-K6-COLUMN-WEB-WIDTH-THICKNESS-STRICTER-THAN-BEAM: steel.stability.steel-169
+  S-K6-CHAPTER-STEEL-169: steel.stability.steel-169
+  S-K6-WIDTH-THICKNESS-LIMIT-DECREASES-WITH-STRENGTH: steel.stability.steel-169
+  S-K6-CHAPTER-COMPARE-HOLE-NORMAL: steel.bolts.steel-031
+  S-K6-ORDINARY-BOLT-SHEAR-TRANSFER: steel.bolts.steel-031
+  S-K6-CHAPTER-STEEL-026: steel.bolts.steel-031
+  S-K6-CHAPTER-STEEL-031: steel.bolts.steel-031
+  S-K6-CHAPTER-COMPARE-TENSILE-GRADE: steel.bolts.compare-hole-high
+  S-K6-M22-HOLE: steel.bolts.compare-hole-high
+  S-K6-EDGE-PROCESS: steel.bolts.compare-hole-high
+  S-K6-COMPARE-HOLE-HIGH: steel.bolts.compare-hole-high
+  S-K6-CHAPTER-STEEL-064: steel.bolts.compare-hole-high
+  S-K6-CHAPTER-STEEL-058: steel.bolts.compare-hole-high
+  S-K6-FRICTION-JOINT-PRE-SLIP-FORCE-TRANSFER: steel.bolts.friction-joint-pre-slip-force-transfer
+  S-K6-FRICTION-JOINT-SHEAR-TENSION-INTERACTION: steel.bolts.friction-joint-pre-slip-force-transfer
+  S-K6-FRICTION-JOINT-REPEATED-LOAD-BELOW-SLIP: steel.bolts.friction-joint-pre-slip-force-transfer
+  S-K6-CHAPTER-STEEL-071: steel.bolts.friction-joint-pre-slip-force-transfer
+  S-K6-FRICTION-JOINT-POST-SLIP-RUPTURE-MODEL: steel.bolts.friction-joint-pre-slip-force-transfer
+  S-K6-CHAPTER-STEEL-190: steel.bolts.steel-190
+  S-K6-GAP-FILLER: steel.bolts.steel-190
+  S-K6-CHAPTER-STEEL-192: steel.bolts.steel-190
+  S-K6-CHAPTER-STEEL-045: steel.bolts.steel-290
+  S-K6-CHAPTER-STEEL-290: steel.bolts.steel-290
+  S-K6-CHAPTER-STEEL-040: steel.bolts.steel-290
+  S-K6-CHAPTER-STEEL-046: steel.bolts.steel-290
+  S-K6-CHAPTER-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE: steel.bolts.reference-fatigue-strength-joint-type
+  S-K6-CHAPTER-STEEL-047: steel.bolts.reference-fatigue-strength-joint-type
+  S-K6-CHAPTER-STEEL-054: steel.bolts.steel-049
+  S-K6-CHAPTER-STEEL-049: steel.bolts.steel-049
+  S-K6-FRICTION-JOINT-SLIP-COEFFICIENT: steel.bolts.slip-planes
+  S-K6-CHAPTER-STEEL-055: steel.bolts.slip-planes
+  S-K6-SLIP-PLANES: steel.bolts.slip-planes
+  S-K6-CHAPTER-COMPARE-SLIP-TERM: steel.bolts.slip-planes
+  S-K6-CHAPTER-STEEL-121: steel.joints.combined-bolt-weld-construction-order
+  S-K6-CHAPTER-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER: steel.joints.combined-bolt-weld-construction-order
+  S-K6-CHAPTER-STEEL-100: steel.joints.steel-072
+  S-K6-CHAPTER-STEEL-072: steel.joints.steel-072
+  S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT: steel.joints.steel-072
+  S-K6-CHAPTER-STEEL-087: steel.joints.steel-072
+  S-K6-FILLET-WELD-EFFECTIVE-AREA: steel.joints.steel-072
+  S-K6-CHAPTER-STEEL-074: steel.joints.steel-074
+  S-K6-FULL-PENETRATION-WELD-EFFECTIVE-THROAT: steel.joints.steel-074
+  S-K6-CHAPTER-STEEL-082: steel.joints.steel-074
+  S-K6-PARTIAL-PENETRATION-WELD-APPLICABILITY: steel.joints.steel-074
+  S-K6-CHAPTER-STEEL-078: steel.joints.steel-074
+  S-K6-CHAPTER-STEEL-094: steel.joints.steel-074
+  S-K6-CHAPTER-STEEL-095: steel.joints.steel-074
+  S-K6-CHAPTER-STEEL-083: steel.joints.steel-074
+  S-K6-CHAPTER-STEEL-092: steel.joints.steel-074
+  S-K6-CHAPTER-STEEL-079: steel.joints.steel-074
+  S-K6-CHAPTER-STEEL-108: steel.joints.steel-074
+  S-K6-CHAPTER-STEEL-107: steel.joints.steel-074
+  S-K6-SHORT-BEAD: steel.joints.steel-073
+  S-K6-MULTIPASS-HEAT-INPUT-INTERPASS-UPPER-CONTROL: steel.joints.steel-073
+  S-K6-CHAPTER-STEEL-186: steel.joints.steel-073
+  S-K6-PREHEAT-LOWER-BOUND-VS-INTERPASS-UPPER-BOUND: steel.joints.steel-073
+  S-K6-CHAPTER-STEEL-073: steel.joints.steel-073
+  S-K6-NO-SCALLOP-IMPROVES-BEAM-END-DUCTILITY: steel.joints.beam-flange-web-force-sharing
+  S-K6-CHAPTER-STEEL-284: steel.joints.beam-flange-web-force-sharing
+  S-K6-BEAM-FLANGE-WEB-FORCE-SHARING: steel.joints.beam-flange-web-force-sharing
+  S-K6-CHAPTER-STEEL-118: steel.joints.beam-flange-web-force-sharing
+  S-K6-BEAM-END-STRENGTH-SECTION-LOSS-AND-TUBE-DEFORMATION: steel.joints.beam-flange-web-force-sharing
+  S-K6-CHAPTER-STEEL-201: steel.joints.beam-flange-web-force-sharing
+  S-K6-CHAPTER-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS: steel.joints.box-column-h-beam-weld-types
+  S-K6-CHAPTER-STEEL-177: steel.joints.box-column-h-beam-weld-types
+  S-K6-CHAPTER-STEEL-176: steel.joints.box-column-h-beam-weld-types
+  S-K6-BOX-COLUMN-H-BEAM-WELD-TYPES: steel.joints.box-column-h-beam-weld-types
+  S-K6-SQUARE-TUBE-COLUMN-DIAPHRAGM-TYPES: steel.joints.box-column-h-beam-weld-types
+  S-K6-THROUGH-DIAPHRAGM-THICKNESS-MISMATCH-PREVENTION: steel.joints.box-column-h-beam-weld-types
+  S-K6-DIAPHRAGM-FLANGE-MISALIGNMENT-LIMIT: steel.joints.box-column-h-beam-weld-types
+  S-K6-EXAM-SN-C-THICKNESS: steel.joints.box-column-h-beam-weld-types
+  S-K6-COLUMN-SPLICE-MINIMUM-DESIGN-STRENGTH: steel.joints.box-column-h-beam-weld-types
+  S-K6-BRACE-HORIZONTAL-LOAD-AXIAL-FORCE: steel.braces.brace-horizontal-load-axial-force
+  S-K6-BRACE-SIDE-FILLET-WELD-FORCE-TRANSFER: steel.braces.brace-horizontal-load-axial-force
+  S-K6-BRACE-TO-HOLLOW-COLUMN-DIAPHRAGM-REINFORCEMENT: steel.braces.brace-horizontal-load-axial-force
+  S-K6-FLOOR-HORIZONTAL-TRUSS-SECONDARY-BEAM-AXIAL-FORCE: steel.braces.brace-horizontal-load-axial-force
+  S-K6-CHAPTER-STEEL-208: steel.braces.brace-sequence
+  S-K6-BRACE-SEQUENCE: steel.braces.brace-sequence
+  S-K6-CHAPTER-STEEL-211: steel.braces.brace-sequence
+  S-K6-CHAPTER-STEEL-212: steel.braces.brace-sequence
+  S-K6-CHAPTER-STEEL-214: steel.braces.brace-sequence
+  S-K6-CHAPTER-STEEL-215: steel.braces.brace-sequence
+  S-K6-DOUBLE-ANGLE-BRACE-REDUCES-ECCENTRICITY: steel.braces.brace-sequence
+  S-K6-CHAPTER-STEEL-218: steel.braces.brace-sequence
+  S-K6-CHAPTER-BRACE-BOLT-COUNT-INCREASES-EFFECTIVE-AREA: steel.braces.brace-sequence
+  S-K6-CHAPTER-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING: steel.braces.brace-tension-yield-compression-buckling
+  S-K6-BRACE-DUCTILITY: steel.braces.brace-tension-yield-compression-buckling
+  S-K6-CHAPTER-STEEL-231: steel.braces.brace-tension-yield-compression-buckling
+  S-K6-CHAPTER-STEEL-224: steel.braces.steel-224
+  S-K6-CHAPTER-STEEL-240: steel.braces.braced-frame-column-brace-capacity-sum
+  S-K6-CHAPTER-STEEL-241: steel.braces.braced-frame-column-brace-capacity-sum
+  S-K6-CHAPTER-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM: steel.braces.braced-frame-column-brace-capacity-sum
+  S-K6-CHAPTER-STEEL-227: steel.braces.braced-frame-column-brace-capacity-sum
+  S-K6-X-BRACE-TENSION-COMPRESSION-CAPACITY: steel.braces.x-brace-tension-compression-capacity
+  S-K6-CHAPTER-STEEL-230: steel.braces.steel-230
+  S-K6-CHAPTER-STEEL-232: steel.braces.steel-232
+  S-K6-HYSTERESIS-LOOP-AREA-ENERGY-ABSORPTION: steel.braces.steel-232
+  S-K6-BRACE-HYSTERESIS-BY-SLENDERNESS: steel.braces.steel-232
+  S-K6-BUCKLING-RESTRAINED-BRACE-FORCE-ROLES: steel.braces.buckling-restrained-brace-force-roles
+  S-K6-CHAPTER-STEEL-270: steel.bases.steel-270
+  S-K6-CHAPTER-STEEL-242: steel.bases.steel-242
+  S-K6-EXPOSED-BASE-ANCHOR-EMBEDMENT-LENGTH: steel.bases.steel-242
+  S-K6-COMPARE-BASE-AREA: steel.bases.compare-base-area
+  S-K6-CHAPTER-STEEL-250: steel.bases.compare-base-area
+  S-K6-COMPARE-HOLE-BASE: steel.bases.compare-base-area
+  S-K6-EMBEDDED-BASE-FORCE-TRANSFER: steel.bases.embedded-base-force-transfer
+  S-K6-COMPARE-EMBED-DEPTH: steel.bases.embedded-base-force-transfer
+  S-K6-CHAPTER-EMBEDDED-MODEL: steel.bases.embedded-base-force-transfer
+  S-K6-WRAPPED-BASE-MOMENT-DISTRIBUTION: steel.bases.wrapped-base-moment-distribution
+  S-K6-WRAPPED-BASE-SHEAR-Q2-GREATER-THAN-Q1: steel.bases.wrapped-base-moment-distribution
+  S-K6-WRAPPED-BASE-DUCTILE-FAILURE-MODE: steel.bases.wrapped-base-moment-distribution
+  S-K6-WRAPPED-BASE-HEIGHT-AND-TOP-CONFINEMENT: steel.bases.wrapped-base-moment-distribution
+  S-K6-CHAPTER-STEEL-262: steel.bases.wrapped-base-moment-distribution
+  S-K6-EXPOSED-BASE-RC-ANALOGY-FOR-AXIAL-AND-BENDING: steel.bases.column-base-types-fixity-order
+  S-K6-EXPOSED-BASE-SHEAR-CAPACITY-NOT-ADDITIVE: steel.bases.column-base-types-fixity-order
+  S-K6-DUCTILE-ANCHOR-BOLT-TYPES-AND-YIELD-SEQUENCE: steel.bases.column-base-types-fixity-order
+  S-K6-COLUMN-BASE-TYPES-FIXITY-ORDER: steel.bases.column-base-types-fixity-order
+  S-K6-CHAPTER-STEEL-254: steel.bases.column-base-types-fixity-order
+  S-K6-CHAPTER-STEEL-253: steel.bases.column-base-types-fixity-order
+  S-K6-CHAPTER-STEEL-258: steel.bases.column-base-types-fixity-order

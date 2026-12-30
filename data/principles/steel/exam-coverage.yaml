@@ -2,24 +2,24 @@ version: 1
 verified_card_revisions:
   structure.steel.beam-deflection-check-omission: 97ff81591f2c6e146db223ab9c87cdab3148ddd93f0622959d1068f59317603d
   structure.steel.beam-end-strength-section-loss-and-tube-deformation: a4ecece3a16c99a7dbdb4292d6e8c8d9d875075f7a50b9d1f815735c1dd04d8a
-  structure.steel.beam-lateral-buckling: cd84f882990445583a6dad3a1a9c2012af2b7e4d5d14bbecf29c8570ce9b85ff
+  structure.steel.beam-lateral-buckling: fbf8371b052c4bd37935239db093eca7bebd705e008437e5be6619a13933ff4c
   structure.steel.brace-ductility: 6b3ddd565a17d0137b6f9c950c18734da12a5e28001aca6745acda6def271bcc
-  structure.steel.brace-hysteresis-by-slenderness: 921f6b190896c912893b648723a84d0ce4430a47b782c83d5088c399e9af74c5
+  structure.steel.brace-hysteresis-by-slenderness: 6493641f6a2579e6b24a98f233b5f34e914e8bcc390cea5c1d4369a9fbd59f10
   structure.steel.brace-sequence: 9e6a9408fb2f23955fe1bb4e298985e6822b48f6ae2b631fa1ec476ffccf8cc7
   structure.steel.brace-side-fillet-weld-force-transfer: 25e8a37a2d24b1491996791a264b8cd29f61cceb84c4c8bec78c4ac083af75ff
   structure.steel.brace-to-hollow-column-diaphragm-reinforcement: 2005fc9e3efc86b9f6b71dc4bf107f29d7f1d512455dd35e20243f093fdf0d25
   structure.steel.buckling-restrained-brace-force-roles: 5eb2fdf5bc0114cac107f01b21bc2a1010412d6a7258e752f54aaae2cb3a55f7
-  structure.steel.butt-allowable: 8fa53733e2d3d00de5f90b9e04cce48a60e7286823e9e1294c91042df04eb381
+  structure.steel.butt-allowable: 5f01f225fb9f5ac36147e25b4b91bf9b181b1d8126a57ec8ee701cdb9c82ef46
   structure.steel.chapter-brace-bolt-count-increases-effective-area: 9240e266cd4f5c8eeeb8fbc487f1e93c0bb2fdd1f97602f8ab680e6e27fd0d5c
   structure.steel.chapter-brace-tension-yield-compression-buckling: ccde26faa292f1fcac52524467f2b3c205f096827e33366289fd09c3b3ca1059
-  structure.steel.chapter-braced-frame-column-brace-capacity-sum: 03d43fefad27af49ed36a3ac25b6c241a1a278cac77c5a6470abf414fbad3f7a
+  structure.steel.chapter-braced-frame-column-brace-capacity-sum: 7b4ab999e569e6150a384f97e2872e60e298f5bbbbc84295cf820cf088f251fd
   structure.steel.chapter-combined-bolt-weld-construction-order: b2033cb77347886667c231ceda8a97b5221cde3f6ffce41765c218b1ef7cf9c9
-  structure.steel.chapter-compare-slip-term: c65e8051ed78dc31d3a7eba9a28e3d7ee6004846a7bc26fb752800240908db54
+  structure.steel.chapter-compare-slip-term: ba7b0fc5bdc04d044d6853761210cfc543122d7de1f6bd08eceaeb3757d966c4
   structure.steel.chapter-embedded-model: c6b31372b4bf2ca48dd455a2364d03caa449dd11e6699827c008d51f606977c5
   structure.steel.chapter-reference-fatigue-strength-joint-type: 656f6e4394785e71357b8fa610e172d425f2019de55cc9abde1525ac03167b81
-  structure.steel.chapter-steel-055: a9b55f18544c552e8da4ce513a701b1155ee1ae7a95c3a979a9ef368176a47db
+  structure.steel.chapter-steel-055: 644b750ff5008cdf8691c3eb855f1c2ff129759fa3c7912701e2e69218dbd516
   structure.steel.chapter-steel-094: ba94c6df0418e6a41271714411687a89a210f79625560461bfebbba1249ee3bf
-  structure.steel.chapter-steel-153: 45c32f9ede4baa3e329183449552be951f51f4390f2fc8b67f949d9a9e551e60
+  structure.steel.chapter-steel-153: 57ec038b87a54fec62798c06472ade634910b21feae58576b40317654b5134e1
   structure.steel.chapter-steel-162: 9da81b71c9c669a5ff9f0374ec38e0fc1626e0fec35c59335df43c3207393295
   structure.steel.chapter-steel-169: f8b3de7732bd25883b7888356d24a85766b1ee2609653ea1e4ed54e647ec7d48
   structure.steel.chapter-steel-176: 693e100382c2fadbeffb815e4282a5f2b755ad7defd3ddd3af0142f7428f5403
@@ -35,7 +35,6 @@ verified_card_revisions:
   structure.steel.dissimilar-steel-weld-weaker-base-governs: aa6b23a7e060b915fd5918299b3a965cba14b35dc4e515bce6cc0e6428108ccc
   structure.steel.double-angle-brace-reduces-eccentricity: 19ff9936066e3224a202a0826af914305b316232ea2dca6b5a2126a0409686b3
   structure.steel.ductile-anchor-bolt-types-and-yield-sequence: a8b33fa9cb605109dd1eea9527a3fbff64eaea537c472ccc22d0895eda69bfd8
-  structure.steel.edge-process: b50699db2554499e1df2d7ca9f8cc513484486e1b6dbf1ad6f5f0c9dc766a792
   structure.steel.elastic-deflection-not-reduced-by-higher-steel-grade: 1b0a9c8eaf77a847b1613eef8407da1486a777577c3202967a606ebfddb9acab
   structure.steel.embedded-base-force-transfer: 5457ef8be9a9528b4ec193e944d29a831b628c261d96f4a11d19ac3b046f0728
   structure.steel.exam-sn-c-thickness: 41cd93a5a2f4a5b83103305cfb8d040af6776ac29b8b8e2bec7f9a7a7d85fdb6
@@ -43,32 +42,30 @@ verified_card_revisions:
   structure.steel.exposed-base-rc-analogy-for-axial-and-bending: c943b759edcb5a44d3f3991188daee3a80388f67d62787e50402e4c32d343037
   structure.steel.exposed-base-shear-capacity-not-additive: 7dee707f13fa37e66f32924829f4e41f37406093970cda7293a600b70e1ee3cb
   structure.steel.first-stage-bending-check-not-plastic-bracing-check: 52e702668a492e5a4562bb558aacf82ddbb504614da2acd212a7e59453053b3e
-  structure.steel.floor-horizontal-truss-secondary-beam-axial-force: 9b8f8bfb96f7cb003da624c4ba6dd3d0b44a09eb168c0ef922bee9cdab96ec89
+  structure.steel.floor-horizontal-truss-secondary-beam-axial-force: 524c4aaa142f2e919dcaf8059ea0cd7d60a4dc4cd309299607e0d21fb5c23639
   structure.steel.frame-column-buckling-length-restraint: e40ef76363c6a3a6d22501208c313c807a3c265df0d616da66926d8207ca68a0
-  structure.steel.friction-joint-post-slip-rupture-model: a85816a1362c775e0c6cfddac86dc019e7e66eca84e9085e4c008f1e63d7d04d
+  structure.steel.friction-joint-post-slip-rupture-model: ca8a2a732e9d7050bd99466a97655e962e6afb95433b244d17f06bcfdb6e1169
   structure.steel.friction-joint-pre-slip-force-transfer: 02e33e396d245d209118f24a0bd5cf02deaa5997868dbcfc32cf8b3efeae6872
   structure.steel.friction-joint-repeated-load-below-slip: 6666e0f3b7c33852dc41cb433cfb34c746895c01cf25a7f9f9a93c9cf65c9a81
   structure.steel.friction-joint-shear-tension-interaction: 07784e5216ecab8eb425c462a47dc0a411c3c9ac6e1c9d1129f719acc2f17333
-  structure.steel.friction-joint-slip-coefficient: e36f527d7c6f5a59aff20d8aea8e7dd50615758abd9c9ef16c240b52d0cd2267
-  structure.steel.full-plastic-lateral-bracing-placement-methods: 335bc7fa307a7cfa37e0e24674d10fd0ebdd2d4b12951a02baf9ffb0894d84fb
+  structure.steel.friction-joint-slip-coefficient: b331404d85b2a523a48066290efe6670d49800e981bb97bbf7890ae439cf34a6
+  structure.steel.full-plastic-lateral-bracing-placement-methods: e59202b11b3394aa1e1da8318e6d3752538de2ab09058f37f5cabd0b43d9efa8
   structure.steel.gap-filler: 24f1774a5941d442f42db1000d6cb138f6b39adb683ec9952dac696a57159192
   structure.steel.h-beam-allowable-bending-inputs: a9406e1a66916e221e2d8ca883cc4ab880a6f62bab20c21bb11116a05ee6be84
-  structure.steel.h-section-strong-axis-lateral-restraint: e9759bbdece963bb0bde8494a01c55ca4ffd861503eed662fd6fff75d0c3ab56
-  structure.steel.higher-strength-steel-reduces-depth-only-strength-governs: 91830e928289f755bac768498a933462186ea3fd7d9e60cabe7dcf7beea28d9c
-  structure.steel.lateral-brace-strength-and-stiffness: 1f3793e5c66a32db8af7ec48757ab3c316d5c0125b3e4038654dae91fd40f283
+  structure.steel.higher-strength-steel-reduces-depth-only-strength-governs: c56a70f97badf3768477ac86452ba1bdb73832fb4577d515297b93a8e0649c2a
+  structure.steel.lateral-brace-strength-and-stiffness: 5c70abc115547a0f2c3149c937bc778bd3e952ea982fc35b868227a0cd150b5b
   structure.steel.lateral-local-buckling-interaction: 59e5ebc11faaa072fa250964134496586a2e468b26e7ab6d250b3a551c7c1daa
   structure.steel.limit-slenderness-strength-relation: 88e200d13cf162c7f81da9d616ef416da62e0bd31d3698fdf0827f87e62915b1
   structure.steel.m22-hole: 689e9227c9365c3922dd4210d97993224649c92e3483af24cd07e216be11ac28
   structure.steel.multipass-heat-input-interpass-upper-control: 9efcb14c63d6e915fbe6b5618843a5e56f4520f545ed12d4c0db2818057a9b09
-  structure.steel.no-lateral-buckling-section-allowable-bending: 68a379cecde171cfd38c3124a605e9fd79c3580f8d1a8e7af1c8310d02d26811
+  structure.steel.no-lateral-buckling-section-allowable-bending: 323840a0078ab2180105a06f4151ff4af8e4f6f793cdc6e35f35939ebfacee80
   structure.steel.no-scallop-improves-beam-end-ductility: ee94837c8640327d2e8bd0180fb0c09cfddfd2bcb2d8d73926ffa0e63d8ea840
   structure.steel.plate-support: 36d06d25a214653297e78cd33130f650a630221317342bb6a90e11da47d92855
   structure.steel.radius-compression: 563a949efd3e17b4b4d8205b762e713de31a1fd82ab1ae4185bc944fca63820c
-  structure.steel.short-bead: e3897ed83e60d03724f9a71d06abed9fee2559e0c426bbdd7396d2703127e508
+  structure.steel.short-bead: 3150c1e72a8ca11d7d74e2c57ae1d5d5a999f7dfc44557c46945ada5a3bab894
   structure.steel.slip-planes: f13b7bf9d04134f94de3d8ffc8bda2e6a079c183e256cf26e099b78bd174f8d3
   structure.steel.thin-section-buckling: 3df9a74c9ffefbda47eed0bca718bbaa92fd07c690a1ec16c8a7189a2966ad33
   structure.steel.through-diaphragm-thickness-mismatch-prevention: de453dbdf8e338193bb010b3207f134d56dc4a299cc39da8d02d315ab567ff6b
-  structure.steel.uniform-bracing-slenderness-formulas: 8ad7262b728e5f69a550f3fc5f8375539974b4b9bc729d145ec41ce56948d78e
   structure.steel.weld-throat-allowable-shear-independent-of-joint-form: 7c25becc632ca552b8d90cc8c05292b196e8f5f43f629c9c72dcfb9b3c3e0a45
   structure.steel.wider-flange-reduces-bracing-demand: 94bc0994a09acbab6b5164ff6a292a50b83462b27c674901e4c52a063fa22181
   structure.steel.width-thickness-limit-decreases-with-strength: 6dd388a5ba73526b87f31e4e8cb34f155615dccfad2392cf3af2672af00b60c7
@@ -76,7 +73,7 @@ verified_card_revisions:
   structure.steel.wrapped-base-height-and-top-confinement: ec8625f1bc4f6604c52baac0bcf271f7f94617efba9df9cdac53947cbbfe47ca
   structure.steel.wrapped-base-moment-distribution: ab1bb735785b24de2b8afc580e9a89f63b8346c80fdf79b24b8546e85894c2d7
   structure.steel.wrapped-base-shear-q2-greater-than-q1: bea3a9e22ef798db01cad065194be65bbc1921d5a9d48dced333cc87afe3cfd0
-  structure.steel.x-brace-tension-compression-capacity: 7d53316a0d2cf1e0be3a0613cc0f01f456aceca2b1c2e3bc37c28527c369bd56
+  structure.steel.x-brace-tension-compression-capacity: e77c02f16ab143b363dc9d8144d8da5d94cd884317c94ecfc2bed045c825b750
 audit_date: '2026-12-30'
 audit_status: semantic_review_complete
 scope:
@@ -333,11 +330,11 @@ summary:
     steel_cross_topic: 36
   learning_objective_records: 265
   coverage_counts:
-    verified: 123
-    mapped_unverified: 63
+    verified: 118
+    mapped_unverified: 68
     gap: 79
-  fully_verified_learning_objectives: 123
-  open_objective_groups: 142
+  fully_verified_learning_objectives: 118
+  open_objective_groups: 147
   caveat: 300問の全選択肢を対象に範囲選別した。これは学習サイトの網羅完了や全図の検証完了を意味しない。
 review_method:
 - 公式PDFの学科IV全30問×10年の全4肢をテキストで確認し、関連/除外理由を記録。
@@ -346,6 +343,7 @@ review_method:
 - K6-R4では正解に同じ判断を必要とする設問のみを直接対応とする。解説内だけで触れる論点は含めない。
 - K6-R5で2022年問23肢2と2024年問29肢1・2を再照合。既存の直接対応は維持した。
 - K6-R6は章別PDFの判断を対象とし、20年分の肢別照合から該当年度を抽出。簡単な関連や解説だけの補足は直接対応に含めない。
+- K6-R7では、鋼種変更時の補剛数の増減と最小数、圧縮側の拘束と上下の選択、縁の仕上げの組合せを区別。補足や採点外の暗記チェックで扱うだけの判断は主問に加点しない。
 questions:
 - year: 2017
   question: 1
@@ -2041,17 +2039,15 @@ questions:
     objective: 鋼種と横補剛数
     modality: text
     candidate_cards:
-    - structure.steel.uniform-bracing-slenderness-formulas
+    - structure.steel.minimum-brace-count
     - structure.steel.wider-flange-reduces-bracing-demand
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.uniform-bracing-slenderness-formulas: source_checked
+      structure.steel.minimum-brace-count: source_checked
       structure.steel.wider-flange-reduces-bracing-demand: source_checked
-    verification_note: 同一断面の梁を400から490にしたときの均等横補剛数を問う。幅は変更しない
-    coverage_level: direct_question_judgment
-    verified_cards:
-    - structure.steel.uniform-bracing-slenderness-formulas
+    verification_note: 同じ断面でSN490Bに替えて補剛を減らす妥当性を判断する。細長比の指定も整数の切上げもない。
+    coverage_level: outside_or_indirect
   - choice: 4
     objective: 圧縮材中間補剛の設計力
     modality: text
@@ -2197,13 +2193,11 @@ questions:
     candidate_cards:
     - structure.steel.edge-process
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
       structure.steel.edge-process: source_checked
-    verification_note: 手動ガスはせん断縁と同区分、自動ガスは圧延縁と同区分で前者が長い。径変更は問わない
-    coverage_level: direct_question_judgment
-    verified_cards:
-    - structure.steel.edge-process
+    verification_note: 手動と自動のガス切断のどちらで距離が短くなるかを選ぶ。圧延縁とせん断切断縁だけの知識では選べない。
+    coverage_level: outside_or_indirect
 - year: 2019
   question: 18
   pdf_page: 12
@@ -3564,15 +3558,13 @@ questions:
     - structure.steel.h-section-flange-bending
     - structure.steel.beam-lateral-buckling
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
       structure.steel.h-section-strong-axis-lateral-restraint: source_checked
       structure.steel.h-section-flange-bending: source_checked
       structure.steel.beam-lateral-buckling: source_checked
-    verification_note: 横座屈防止に圧縮フランジを拘束する。正負曲げの判定や現象名の識別は不要
-    coverage_level: direct_question_judgment
-    verified_cards:
-    - structure.steel.h-section-strong-axis-lateral-restraint
+    verification_note: 横補剛材の拘束対象が圧縮側でよいかを判断する。正曲げの中央と負曲げの端部の違いは与えられていない。
+    coverage_level: outside_or_indirect
   - choice: 3
     objective: 強度鋼による梁せい変更
     modality: text
@@ -4198,7 +4190,7 @@ questions:
     modality: text
     candidate_cards:
     - structure.steel.chapter-steel-131
-    - structure.steel.chapter-steel-132
+    - structure.steel.deflection-inertia-ratio
     required_objectives:
     - floor-vibration
     coverage: mapped_unverified
@@ -4206,7 +4198,7 @@ questions:
     coverage_level: outside_or_indirect
     candidate_editorial_status_at_audit:
       structure.steel.chapter-steel-131: source_checked
-      structure.steel.chapter-steel-132: source_checked
+      structure.steel.deflection-inertia-ratio: source_checked
   - choice: 3
     objective: 断面二次半径と圧縮許容値
     modality: text
@@ -5664,13 +5656,11 @@ questions:
     candidate_cards:
     - structure.steel.edge-process
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
       structure.steel.edge-process: source_checked
-    verification_note: 圧延縁と同じ区分の自動ガス縁をせん断縁と比較
-    coverage_level: direct_question_judgment
-    verified_cards:
-    - structure.steel.edge-process
+    verification_note: せん断縁と比較する相手は自動ガス切断縁。圧延縁と同じ欄に属することを別に判断する必要がある。
+    coverage_level: outside_or_indirect
 - year: 2024
   question: 17
   pdf_page: 12
@@ -5775,13 +5765,13 @@ questions:
     modality: text
     candidate_cards:
     - structure.steel.full-plastic-lateral-bracing-placement-methods
-    - structure.steel.uniform-bracing-slenderness-formulas
+    - structure.steel.minimum-brace-count
     - structure.steel.wider-flange-reduces-bracing-demand
     required_objectives: []
     coverage: verified
     candidate_editorial_status_at_audit:
       structure.steel.full-plastic-lateral-bracing-placement-methods: source_checked
-      structure.steel.uniform-bracing-slenderness-formulas: source_checked
+      structure.steel.minimum-brace-count: source_checked
       structure.steel.wider-flange-reduces-bracing-demand: source_checked
     verification_note: 均等配置以外に端部を重視できるか
     coverage_level: direct_question_judgment
@@ -6462,17 +6452,15 @@ questions:
     objective: 鋼種と均等横補剛数
     modality: text
     candidate_cards:
-    - structure.steel.uniform-bracing-slenderness-formulas
+    - structure.steel.minimum-brace-count
     - structure.steel.wider-flange-reduces-bracing-demand
     required_objectives: []
-    coverage: verified
+    coverage: mapped_unverified
     candidate_editorial_status_at_audit:
-      structure.steel.uniform-bracing-slenderness-formulas: source_checked
+      structure.steel.minimum-brace-count: source_checked
       structure.steel.wider-flange-reduces-bracing-demand: source_checked
-    verification_note: 細長比二百で等間隔とした二鋼種の必要数の向き
-    coverage_level: direct_question_judgment
-    verified_cards:
-    - structure.steel.uniform-bracing-slenderness-formulas
+    verification_note: 同じ細長比200で増減だけを問う。3箇所と4箇所のどちらも変更前の2箇所より多く、最小数の正誤を判別できない。
+    coverage_level: outside_or_indirect
   - choice: 4
     objective: 断面二次半径と圧縮許容値
     modality: text
