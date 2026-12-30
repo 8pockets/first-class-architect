@@ -195,7 +195,8 @@ def test_study_set_is_one_column_with_readable_gaps():
     css = Path("principle_catalog/static/styles.css").read_text(encoding="utf-8")
     list_rule = re.search(r"\.study-card-list\s*\{([^}]*)\}", css)
     assert list_rule is not None
-    for declaration in ("grid-template-columns: minmax(0, 1fr)", "gap: var(--gap)", "max-width: 740px"):
+    assert "--study-measure: 740px" in css
+    for declaration in ("grid-template-columns: minmax(0, 1fr)", "gap: var(--gap)", "max-width: var(--study-measure)"):
         assert declaration in list_rule.group(1)
     assert ".study-set-position" in css
     assert ".study-set-supplement .study-set-position" in css

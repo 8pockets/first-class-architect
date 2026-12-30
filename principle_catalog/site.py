@@ -1725,6 +1725,38 @@ def _page(
     {_settings_button()}
   </header>
 
+  <header id="study-session" class="study-session" aria-labelledby="study-session-title" tabindex="-1" hidden>
+    <h2 id="study-session-title" class="visually-hidden">今日の学習</h2>
+    <div class="study-session-toolbar">
+      <div class="study-session-counts">
+        <div class="study-session-line">
+          <strong id="study-session-progress" role="status" aria-live="polite"></strong>
+          <span id="study-timer" role="timer" aria-label="学習時間" hidden>{_action_icon("clock")}<span id="study-elapsed"></span></span>
+        </div>
+        <span id="study-session-mix"></span>
+        <span id="study-session-daily" role="status"></span>
+      </div>
+      <button type="button" id="study-toggle-answers" data-toggle-visible-answers aria-label="表示中の答えをすべて開く" aria-controls="catalog" aria-pressed="false">答えを開く</button>
+      <button type="button" id="study-next-set" aria-describedby="study-session-daily" hidden>次の10問へ</button>
+      <details id="study-session-menu" class="study-session-menu">
+        <summary aria-label="その他">{_action_icon("more")}</summary>
+        <div class="sheet-shade" aria-hidden="true"></div>
+        <div class="study-session-actions sheet">
+          <div class="sheet-heading">
+            <h2>その他</h2>
+            <button type="button" data-close-panel aria-label="閉じる">{_action_icon("close")}</button>
+          </div>
+          <button type="button" id="study-finish">{_action_icon('flag')}このセットを終える</button>
+          <button type="button" id="study-open-result" hidden>{_action_icon('chart')}今回の結果を見る</button>
+          <button type="button" id="study-pause">{_action_icon('list')}一覧へ戻る</button>
+          <a class="chapter-menu-link" href="{escape(top_url)}">{_action_icon("home")}ホームに戻る</a>
+        </div>
+      </details>
+      {_settings_button()}
+    </div>
+    <progress id="study-set-progress" aria-label="セットの進捗" value="0"></progress>
+  </header>
+
   {_loading_placeholder("chapter")}
   <main>
     <section id="study-dashboard" class="study-dashboard" aria-labelledby="study-dashboard-title" hidden>
@@ -1868,37 +1900,6 @@ def _page(
     {legacy_section_routes}
     {identity_route_notices}
 
-    <section id="study-session" class="study-session" aria-labelledby="study-session-title" tabindex="-1" hidden>
-      <h2 id="study-session-title" class="visually-hidden">今日の学習</h2>
-      <div class="study-session-toolbar">
-        <div class="study-session-counts">
-          <div class="study-session-line">
-            <strong id="study-session-progress" role="status" aria-live="polite"></strong>
-            <span id="study-timer" role="timer" aria-label="学習時間" hidden>{_action_icon("clock")}<span id="study-elapsed"></span></span>
-          </div>
-          <span id="study-session-mix"></span>
-          <span id="study-session-daily" role="status"></span>
-        </div>
-        <button type="button" id="study-toggle-answers" data-toggle-visible-answers aria-label="表示中の答えをすべて開く" aria-controls="catalog" aria-pressed="false">答えを開く</button>
-        <button type="button" id="study-next-set" aria-describedby="study-session-daily" hidden>次の10問へ</button>
-        <details id="study-session-menu" class="study-session-menu">
-          <summary aria-label="その他">{_action_icon("more")}</summary>
-          <div class="sheet-shade" aria-hidden="true"></div>
-          <div class="study-session-actions sheet">
-            <div class="sheet-heading">
-              <h2>その他</h2>
-              <button type="button" data-close-panel aria-label="閉じる">{_action_icon("close")}</button>
-            </div>
-            <button type="button" id="study-finish">{_action_icon('flag')}このセットを終える</button>
-            <button type="button" id="study-open-result" hidden>{_action_icon('chart')}今回の結果を見る</button>
-            <button type="button" id="study-pause">{_action_icon('list')}一覧へ戻る</button>
-            <a class="chapter-menu-link" href="{escape(top_url)}">{_action_icon("home")}ホームに戻る</a>
-          </div>
-        </details>
-        {_settings_button()}
-      </div>
-      <progress id="study-set-progress" aria-label="セットの進捗" value="0"></progress>
-    </section>
     <div id="study-session-result" class="study-session-result" hidden>
       <h2 id="result-title">今回の結果</h2>
       <p class="visually-hidden" id="study-session-summary" role="status" aria-live="polite"></p>
