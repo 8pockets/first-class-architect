@@ -6,17 +6,26 @@ from xml.etree import ElementTree
 import pytest
 
 from principle_catalog.catalog import display_facets
+from principle_catalog.chapters import archived_edition
 from principle_catalog.lesson_diagrams import render_diagram
 
 
-@pytest.fixture(scope="module")
-def cards(extra_chapters):
+@pytest.fixture(scope="module", params=["K7-R2", "K7-R3"])
+def cards(extra_chapters, request):
     rc = next(c for c in extra_chapters if c.id == "rc")
+    if request.param == "K7-R2":
+        _, rc = archived_edition(rc)
     return {p.id.removeprefix("structure.rc."): (p.question, display_facets(rc, p).lesson)
             for p in rc.principles}
 
 
 def test_stirrup_grade_holds_ratio_fixed_and_shows_spacing_counterexample(cards):
+    if "v3-transverse-grade" in cards:
+        question, lesson = cards["v3-transverse-grade"]
+        assert "帯筋比を保ったまま" in question.prompt
+        assert question.correct == "B" and question.choice_b == "大きくなる"
+        assert "長期の許容せん断力" in lesson.mistake
+        return
     question, lesson = cards["transverse-grade"]
     assert all(condition in question.prompt for condition in ("梁の幅", "径", "脚数", "配置間隔", "降伏強度だけ"))
     assert question.correct == "B" and question.choice_b == "大きくなる"
@@ -31,9 +40,10 @@ def test_rc_diagrams_show_the_geometry_in_the_question(cards):
     def diagram(key):
         return ElementTree.fromstring(render_diagram(cards[key][1].diagram))
 
-    window = diagram("short-column-failure")
+    prefix = "v3-" if "v3-short-column-failure" in cards else ""
+    window = diagram(prefix + "short-column-failure")
     assert {"垂れ壁", "腰壁", "内法"} <= {node.text for node in window.iter("text")}
-    assert cards["short-column-force"][1].diagram != cards["short-column-failure"][1].diagram
+    assert cards[prefix + "short-column-force"][1].diagram != cards[prefix + "short-column-failure"][1].diagram
 
     # The location question compares two equal openings. The next question varies the diameter.
     holes = list(diagram("opening-location").iter("circle"))

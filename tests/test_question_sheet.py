@@ -127,13 +127,13 @@ def test_rc_sheet_exports_typed_explanation_and_source(catalog):
 
     rows = question_sheet_rows(catalog, "rc", BASE_URL, (study_id, first))
     assert [row[12] for row in rows] == [first, rule]
-    assert rows[0][:4] == ("K7-R2 Q001", "鉄筋コンクリート構造（RC造）", "梁の降伏とせん断余裕", "骨格")
-    assert rows[1][0] == "K7-R2 Q006"
+    assert rows[0][:4] == ("K7-R3 Q028", "鉄筋コンクリート構造（RC造）", "梁の壊れ方", "骨格")
+    assert rows[1][0] == "K7-R3 Q054"
     assert rows[0][8].startswith("答えの決め手：")
     assert rows[1][8].startswith("答えの決め手：")
     assert "\n鉄筋から柱へ渡す力を比べる：" in rows[1][8]
     assert "\n間違えやすい点：" in rows[1][8]
-    assert "P22（問題コード 02113・27121）" in rows[1][9]
+    assert "P22・P39・P77（問題コード 02113・27121）" in rows[1][9]
     assert rows[1][10:] == ("", f"{BASE_URL}chapters/rc/#{study_id}", rule)
 
     with pytest.raises(CatalogError, match="unknown or unpublished question IDs"):
@@ -143,14 +143,13 @@ def test_rc_sheet_exports_typed_explanation_and_source(catalog):
 @pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_rc_floor_slabs_keep_their_numbers_and_learning_links(catalog):
     rows = question_sheet_rows(catalog, "rc", BASE_URL)
-    slabs = [row for row in rows if row[2] == "床の厚さと荷重の伝達"]
+    slabs = [row for row in rows if row[2] == "床の厚さと変形"]
     expected = [
-        ("K7-R2 Q018", "slab-diaphragm-stiffness", "骨格", "A"),
-        ("K7-R2 Q019", "slab-thickness-short-span", "標準", "B"),
-        ("K7-R2 Q020", "cantilever-slab-support-thickness", "標準", "A"),
-        ("K7-R2 Q021", "cantilever-vertical-motion", "標準", "A"),
-        ("K7-R2 Q022", "slab-depth-deflection", "発展", "A"),
-        ("K7-R2 Q023", "diaphragm-wall-force", "発展", "A"),
+        ("K7-R3 Q067", "slab-thickness-short-span", "標準", "B"),
+        ("K7-R3 Q068", "cantilever-slab-support-thickness", "標準", "A"),
+        ("K7-R3 Q069", "slab-omission", "発展", "B"),
+        ("K7-R3 Q070", "slab-diaphragm-stiffness", "骨格", "A"),
+        ("K7-R3 Q071", "diaphragm-wall-force", "発展", "A"),
     ]
     for row, (number, slug, tier, answer) in zip(slabs, expected, strict=True):
         assert (row[0], row[3], row[7]) == (number, tier, answer)
@@ -161,7 +160,7 @@ def test_rc_floor_slabs_keep_their_numbers_and_learning_links(catalog):
 @pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_rc_published_numbers_sources_and_learning_keys(catalog):
     rows = question_sheet_rows(catalog, "rc", BASE_URL)
-    assert sorted(row[0] for row in rows) == [f"K7-R2 Q{n:03d}" for n in range(1, 134)]
+    assert sorted(row[0] for row in rows) == [f"K7-R3 Q{n:03d}" for n in range(1, 178)]
     assert len({row[12] for row in rows}) == len(rows)
     assert len({row[4] for row in rows}) == len(rows)
     for row in rows:
@@ -206,7 +205,7 @@ def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, e
 
 @pytest.mark.parametrize("chapter,counts,provisional", [
     ("steel", {"S": 44, "A": 50, "B": 67, "C": 10}, 0),
-    ("rc", {"S": 14, "A": 64, "B": 52, "C": 3}, 15),
+    ("rc", {"S": 34, "A": 55, "B": 72, "C": 16}, 0),
     ("timber", {"S": 5, "A": 22, "B": 31, "C": 1}, 10),
     ("loads", {"S": 17, "A": 37, "B": 46}, 10),
     ("planning", {"S": 4, "A": 34, "B": 35}, 11),
@@ -225,7 +224,7 @@ def test_priorities_are_keyed_by_sheet_id(catalog, chapter, counts, provisional)
 
 
 @pytest.mark.parametrize("chapter,links", [
-    ("rc", 71), ("steel", 137), ("timber", 12), ("loads", 66), ("planning", 30),
+    ("rc", 98), ("steel", 137), ("timber", 12), ("loads", 66), ("planning", 30),
     ("foundation", 120),
     ("construction-planning", 23), ("construction-site", 23), ("construction-filings", 28),
 ])
@@ -247,7 +246,7 @@ def test_every_prerequisite_and_available_lower_layer_is_introduced_first(catalo
     layers = ("骨格", "標準", "発展")
     for number, group, section, layer, *_, key in rows:
         assert all(positions[ref] < positions[number] for ref in deps[key])
-        if chapter == "steel":
+        if chapter in ("steel", "rc"):
             # The reviewed learning path replaces the implicit layer order.
             continue
         for lower in layers[:layers.index(layer)]:
@@ -257,9 +256,10 @@ def test_every_prerequisite_and_available_lower_layer_is_introduced_first(catalo
         from principle_catalog.learning_plan import load_plan
         assert order == {key: row["planOrder"] for key, row in load_plan(catalog)["order"].items()}
     if chapter == "rc":
+        assert [order[r[12]] for r in rows] == list(range(1, len(rows) + 1))
         key = "RC-K7-BEAM-SHEAR-RESERVE"
         subset = export_question_sheet(catalog, chapter, BASE_URL, [key])
-        assert subset["prerequisites"] == {key: ["K7-R2 Q001", "K7-R2 Q002"]}
+        assert subset["prerequisites"] == {key: ["K7-R3 Q028", "K7-R3 Q029"]}
         assert subset["introduction_order"] == {key: order[key]}
         assert order[key] > 2
 

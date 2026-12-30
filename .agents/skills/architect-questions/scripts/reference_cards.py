@@ -63,7 +63,7 @@ VIEWER = """
 .study-image img{max-width:100%;display:block;height:auto}
 #memory-viewer{padding:12px;border:0;border-radius:12px;max-width:94vw;max-height:92vh}
 #memory-viewer::backdrop{background:#0d2539ac}
-#memory-viewer button{position:sticky;top:0;display:block;min-height:44px;margin:0 0 8px auto}
+#memory-viewer button{position:sticky;top:0;left:0;display:block;min-height:44px;margin:0 0 8px auto}
 #memory-viewer img{display:block;width:620px;max-width:none;height:auto}
 </style>
 <dialog id="memory-viewer" aria-label="参考画像の拡大">

@@ -1,134 +1,708 @@
-# 学習キーごとの学習優先度。direct は構造で直接出題を確認できたかを示す。
-structure.rc.beam-flexure-shear: {rank: S, basis: 不可欠な前提, direct: false}
-structure.rc.beam-clear-span: {rank: A, basis: 理解と応用, direct: false}
-structure.rc.opening-location: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.opening-resistant-area: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.beam-shear-reserve: {rank: A, basis: 理解と応用, direct: false}
-structure.rc.beam-bar-strength-anchorage-length: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.development-concrete: {rank: S, basis: 出題と理解, direct: true}
-structure.rc.core-anchorage: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.through-bar-depth: {rank: S, basis: 出題と理解, direct: true}
-structure.rc.corner-opening-crack: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.shear-wall-opening-dimensions: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.opening-stiffness: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.opening-steel-share: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.axial-ductility: {rank: S, basis: 出題と理解, direct: true}
-structure.rc.column-crushing: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.confined-core: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.axial-shear-strength: {rank: S, basis: 出題と理解, direct: true}
-structure.rc.slab-diaphragm-stiffness: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.slab-thickness-short-span: {rank: B, basis: 理解と応用, direct: false}
-structure.rc.cantilever-slab-support-thickness: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.cantilever-vertical-motion: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.slab-depth-deflection: {rank: B, basis: 理解と応用, direct: false}
-structure.rc.diaphragm-wall-force: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.compression-tension: {rank: S, basis: 出題と理解, direct: true}
-structure.rc.tensile-flexural-strength: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.strength-modulus: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.secant-modulus: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.density-modulus: {rank: S, basis: 出題と理解, direct: true}
-structure.rc.peak-strain-strength: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.story-unit-weight: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.shear-modulus: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.lightweight-shear: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.grade-symbol: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.short-main-tension: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.long-stirrup-grade: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.steel-grade-stiffness: {rank: B, basis: 理解と応用, direct: false}
-structure.rc.long-beam-grade: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.short-beam-grade: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.short-column-force: {rank: A, basis: 理解と応用, direct: false}
-structure.rc.short-column-failure: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.slit-column: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.one-sided-flange: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.cracked-stiffness: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.short-column-rotation: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.slit-beam: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.design-modulus-ratio: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.cover-splitting: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.bar-clearance: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.transverse-splitting: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.upper-bar-bond: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.wall-bar-bond: {rank: A, basis: 理解と応用, direct: false}
-structure.rc.crowded-bars: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.corner-split: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.bond-cover-reduction: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.tension-shift: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.cracked-column-section: {rank: S, basis: 出題と理解, direct: true}
-structure.rc.allowable-beam-moment: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.allowable-column-moment: {rank: S, basis: 出題と理解, direct: true}
-structure.rc.overbalanced-beam: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.compression-creep: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.ultimate-beam-moment: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.underbalanced-beam: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.compression-ductility: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.slab-tensile-bars: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.main-bar-shear: {rank: S, basis: 出題と理解, direct: true}
-structure.rc.column-long-term-allowable-shear: {rank: S, basis: 出題と理解, direct: true}
-structure.rc.allowable-axial-shear: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.beam-shear-span-allowance: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.shear-stress-ratio: {rank: S, basis: 出題と理解, direct: true}
-structure.rc.concrete-shear-strength: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.shear-span-capacity: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.beam-strength-class: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.width-after-yield: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.transverse-grade: {rank: B, basis: 理解と応用, direct: false}
-structure.rc.shear-material-factor: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.minimum-stirrup-purpose: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.minimum-transverse-ratio: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.hoop-hook-angle: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.welded-hoop: {rank: C, basis: 出題と理解, direct: true}
-structure.rc.joint-effective-width: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.joint-concrete: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.joint-hoop-ratio: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.joint-input-shear: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.eccentric-joint: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.joint-hoop-capacity: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.joint-beam-bar-capacity: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.joint-seismic-check: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.wall-crack-control: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.wall-ratio-directions: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.wall-column-confinement: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.wall-long-shear: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.wall-boundary-steel: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.wall-short-shear: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.wall-boundary-ductility: {rank: S, basis: 出題と理解, direct: true}
-structure.rc.cover-durability: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.coupler-cover: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.splice-hinge: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.lap-position-offset: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.splice-strength: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.bottom-hook-direction: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.hook-tail: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.hook-development: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.u-shaped-bars: {rank: C, basis: 出題と理解, direct: true}
-structure.rc.hook-pullout: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.shear-crack-wall: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.column-crack-location: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.fixed-slab-crack: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.restrained-shrinkage: {rank: B, basis: 理解と応用, direct: false}
-structure.rc.bond-crack-path: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.footing-crack: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.l-beam-hook: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.foundation-lap: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.foundation-uplift: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.core-long-span: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.freeze-thaw: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.carbonation-test: {rank: C, basis: 理解と応用, direct: false}
-structure.rc.beam-tension-ratio: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.two-leg-stirrup: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.minimum-beam-steel: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.beam-moment-units: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.opening-limit: {rank: B, basis: 理解と応用, direct: false}
-structure.rc.concrete-weight: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.poisson: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.gross-section: {rank: A, basis: 理解と応用, direct: false}
-structure.rc.min-column: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.wall-thickness: {rank: B, basis: 理解と応用, direct: false}
-structure.rc.slab-omission: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.longitudinal-min: {rank: B, basis: 出題と理解, direct: true}
-structure.rc.slab-cracking: {rank: B, basis: 理解と応用, direct: false}
-structure.rc.rebar-proof: {rank: B, basis: 理解と応用, direct: false}
-structure.rc.precast-cover: {rank: A, basis: 出題と理解, direct: true}
-structure.rc.specimen-size: {rank: S, basis: 出題と理解, direct: true}
-structure.rc.loading-rate: {rank: A, basis: 出題と理解, direct: true}
+structure.rc.v3-compression-tension:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-strength-modulus:
+  rank: S
+  basis: 不可欠な前提
+  direct: true
+structure.rc.density-modulus:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-thermal-strain:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.poisson:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-shear-modulus:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-concrete-weight:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-rebar-weight:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.lightweight-shear:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.rc.grade-symbol:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.short-main-tension:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.long-stirrup-grade:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.steel-grade-stiffness:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-gross-section:
+  rank: S
+  basis: 不可欠な前提
+  direct: true
+structure.rc.cracked-stiffness:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.cracked-column-section:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-compression-bars:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.design-modulus-ratio:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-one-sided-flange:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-beam-tension-ratio:
+  rank: B
+  basis: 出題と理解
+  direct: false
+structure.rc.v3-minimum-beam-steel:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.allowable-beam-moment:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.allowable-column-moment:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-ultimate-beam-moment:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-beam-moment-units:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.slab-tensile-bars:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.compression-creep:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.beam-flexure-shear:
+  rank: S
+  basis: 不可欠な前提
+  direct: false
+structure.rc.v3-beam-clear-span:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.beam-shear-reserve:
+  rank: B
+  basis: 出題と理解
+  direct: false
+structure.rc.v3-beam-strength-class:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.width-after-yield:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.main-bar-shear:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-column-long-term-allowable-shear:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.allowable-axial-shear:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.beam-shear-span-allowance:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.shear-span-capacity:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.axial-ductility:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-confined-core:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-column-main-ductility:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.axial-shear-strength:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-short-column-force:
+  rank: S
+  basis: 不可欠な前提
+  direct: true
+structure.rc.v3-short-column-failure:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.slit-column:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.slit-beam:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.minimum-stirrup-purpose:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-minimum-transverse-ratio:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-two-leg-stirrup:
+  rank: B
+  basis: 出題と理解
+  direct: false
+structure.rc.rc-stirrup-area:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.cover-splitting:
+  rank: S
+  basis: 不可欠な前提
+  direct: true
+structure.rc.v3-crowded-bars:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.transverse-splitting:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.upper-bar-bond:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.beam-bar-strength-anchorage-length:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.development-concrete:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.core-anchorage:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.through-bar-depth:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.hook-tail:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.hook-development:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.splice-hinge:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-lap-position-offset:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.joint-effective-width:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-joint-concrete:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.joint-input-shear:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.joint-beam-bar-capacity:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.joint-hoop-ratio:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.slab-thickness-short-span:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.cantilever-slab-support-thickness:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.slab-omission:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.slab-diaphragm-stiffness:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.diaphragm-wall-force:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.min-column:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.longitudinal-min:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.wall-thickness:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-wall-ratio-directions:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.wall-crack-control:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.wall-long-shear:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-wall-short-shear:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.wall-column-confinement:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.wall-boundary-ductility:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-corner-opening-crack:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-opening-limit:
+  rank: S
+  basis: 不可欠な前提
+  direct: true
+structure.rc.v3-shear-wall-opening-dimensions:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-opening-stiffness:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.shear-crack-wall:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-panel-crack:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.hook-pullout:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.bond-crack-path:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.fixed-slab-crack:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.secant-modulus:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.peak-strain-strength:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.long-beam-grade:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.short-beam-grade:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.overbalanced-beam:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-underbalanced-beam:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.compression-ductility:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-column-shear-margin:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.column-crushing:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-short-column-rotation:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-slit-out-of-plane:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-shear-material-factor:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.hoop-hook-angle:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.corner-split:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.bottom-hook-direction:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.u-shaped-bars:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.rc.splice-strength:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.rc.joint-hoop-capacity:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.foundation-uplift:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.opening-steel-share:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.column-crack-location:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.tensile-flexural-strength:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-steel-moduli:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-aggregate-stiffness:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-slab-depth-deflection:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-secondary-beam-deflection:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-floor-diaphragm:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-slab-bar-spacing:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-rigid-zone:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-beam-face-moment:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-seismic-axial-limit:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-circular-transform:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-column-buckling:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-end-hoop-pitch:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.opening-location:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.opening-resistant-area:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-beam-design-shear:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-transverse-grade:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.concrete-shear-strength:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-joint-hoop-spacing:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.rc.eccentric-joint:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.welded-hoop:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.joint-seismic-check:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-wall-bar-bond:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.bond-cover-reduction:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-tension-shift:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.cantilever-vertical-motion:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-core-long-span:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-thick-bar-splice:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-lap-minimum:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-class-a-splice:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-splice-position:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-exterior-development:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-hook-versus-straight:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-cross-tie-tail:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.rc.l-beam-hook:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-sub-stirrup:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-cap-tie:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.rc.foundation-lap:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-rectangular-opening:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-diagonal-beam-bars:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-roof-bar-length:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-corner-head:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-slab-bottom-length:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-single-wall-spacing:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-wall-shear-stiffness:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-wall-strength:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.wall-boundary-steel:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-opening-min-bar:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-wing-wall:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-discontinuous-wall:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-coupled-walls:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-wall-boundary-effect:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-wall-post-yield:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.v3-beam-gravity-crack:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-beam-diagonal:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-corner-opening:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.footing-crack:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-two-piles:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-shrinkage-restraint:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.cover-durability:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.coupler-cover:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-cover-fire:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.rc.rc-carbonation-rate:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.freeze-thaw:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.rc.carbonation-test:
+  rank: C
+  basis: 出題と理解
+  direct: false
+structure.rc.slab-cracking:
+  rank: C
+  basis: 出題と理解
+  direct: false
+structure.rc.rebar-proof:
+  rank: C
+  basis: 出題と理解
+  direct: false
