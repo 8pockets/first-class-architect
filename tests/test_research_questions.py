@@ -41,9 +41,9 @@ def _write_yaml(path: Path, document: object) -> None:
 
 
 @pytest.fixture(scope="module")
-def tiny_catalog(catalog_source):
+def tiny_catalog(steel_r5):
     """Four fixed entries cover the publication states and display types."""
-    catalog = catalog_source
+    catalog = steel_r5
     selected = {PUBLISHED, *RESEARCH_KEYS}
     fixture_types = {PRINCIPLE: "principle", IDENTIFICATION: "identification", RULE: "rule"}
     principles = tuple(

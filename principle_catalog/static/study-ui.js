@@ -51,13 +51,17 @@
     itemId: card.dataset.studyId, revision: card.dataset.questionRevision,
     tier: Number(card.dataset.coverageTier), order: Number(card.dataset.introductionOrder),
     learningPriority: card.dataset.learningPriority,
+    planOrder: Number(card.dataset.planOrder) || undefined,
+    manualOnly: card.dataset.manualOnly === "true",
     prerequisites: card.dataset.prerequisites.split(" ").filter(Boolean),
     group: card.dataset.group, section: card.dataset.section,
   }));
   const byId = new Map(catalog.cards.map((card) => [card.dataset.studyId, card]));
   const archive = $("current-edition");
   const previous = $("previous-edition");
-  const legacy = JSON.parse(($("chapter-history") || $("steel-history"))?.textContent || "{}").legacy;
+  const { legacy, archives } = JSON.parse(($("chapter-history") || $("steel-history"))?.textContent || "{}");
+  const units = [...document.querySelectorAll("[data-study-unit]")];
+  let previousHref = previous?.href;
   let resumePrevious = false;
   let store = null;
   let state = null;
@@ -174,6 +178,8 @@
   const nextLabel = () => daily.remaining ? `次の${nextItems.length}問へ` : `追加で${nextItems.length}問解く`;
   const syncResume = () => {
     resume.hidden = !canResume() || !!activeSet;
+    for (const button of units) button.disabled = blocked || canResume();
+    if ($("unit-resume")) $("unit-resume").hidden = !canResume();
     startButton.hidden = Boolean(archive) || !resume.hidden;
     if (previous && !unsaved) resume.textContent = resumePrevious ? "旧版の続きから" : "続きから";
     plan.hidden = Boolean(archive) || resumePrevious || !daily || Boolean(cloud && (!cloud.signedIn || cloud.hasSessionConflict));
@@ -383,7 +389,7 @@
     const conflict = session && cloud?.hasSessionConflict;
     const missing = session && (!state?.items.length || engine.sessionIdentity(state) !== route.set);
     if (session && resumePrevious && !missing && !conflict && !needsLogin) {
-      location.replace(routes.routeHref(previous.href, route));
+      location.replace(routes.routeHref(previousHref, route));
       return;
     }
     let target;
@@ -604,6 +610,12 @@
     resumePrevious = Boolean(legacy && stored && stored.index < stored.items.length &&
       stored.items.some(({ itemId }) => legacy[itemId] && (!byId.has(itemId) ||
         Number(byId.get(itemId).dataset.coverageTier) > stored.tier)));
+    if (resumePrevious && archives) {
+      // Prefer the latest edition containing the entire saved set at its saved tier.
+      const match = Object.entries(archives).reverse().find(([, tiers]) =>
+        stored.items.every(({ itemId }) => tiers[itemId] <= stored.tier));
+      if (match) previousHref = new URL(match[0] + "/", location.href).href;
+    }
     const incompatible = archive && stored && stored.items.some(({ itemId }) =>
       !byId.has(itemId) || Number(byId.get(itemId).dataset.coverageTier) > stored.tier);
     // A previous set can predate the all-tier default. Only an explicit preference
@@ -640,13 +652,25 @@
   function resumeSession() {
     if (!canResume()) return;
     if (resumePrevious) {
-      location.assign(routes.routeHref(previous.href, sessionRoute("study")));
+      location.assign(routes.routeHref(previousHref, sessionRoute("study")));
       return;
     }
     state = normalizePosition(engine.reconcileSession(state, items));
     navigation.go(sessionRoute("study"));
   }
-  function requestStart() {
+  function startUnit(ids) {
+    if (blocked) throw new Error("途中セットを読み取れません。保存内容を確認してください。");
+    const statuses = engine.analyze(items, catalog.readEvents(), localDay());
+    const lookup = new Map(statuses.map(({ item, status }) => [item.itemId, {
+      itemId: item.itemId, revision: item.revision, kind: status.unanswered ? "new" : "review",
+    }]));
+    // Choosing an individual theme does not change the saved daily tier.
+    state = engine.createSession({ items: ids.map(id => lookup.get(id)), tier: 3, day: cloud?.day });
+    persist();
+    if (!unsaved) message("");
+    navigation.go(sessionRoute("study"));
+  }
+  function requestStart(unit) {
     if (archive) {
       location.assign(archive.href);
       return;
@@ -654,7 +678,8 @@
     const allowExtra = !plan.hidden && !daily.remaining;
     if (!cloud) {
       refreshDashboard();
-      return canResume() ? resumeSession() : start(allowExtra);
+      if (canResume()) return resumeSession();
+      return unit ? startUnit(unit) : start(allowExtra);
     }
     const entry = navigation.key;
     if (nextButton.disabled) return;
@@ -663,6 +688,7 @@
       if (entry !== navigation.key) return;
       loadSession();
       if (canResume()) resumeSession();
+      else if (unit) startUnit(unit);
       else start(allowExtra);
     }).catch((error) => { if (entry === navigation.key) message(error.message, true); })
       .finally(() => { nextButton.disabled = resultNext.disabled = false; });
@@ -706,7 +732,10 @@
     message(`${error.message} 保存済みデータは削除していません。一覧での閲覧は続けられます。`, true);
   }
   navigation.display({ keepFocus: !window.location.search && !window.location.hash });
-  startButton.addEventListener("click", protect(requestStart));
+  startButton.addEventListener("click", protect(() => requestStart()));
+  for (const button of units) {
+    button.addEventListener("click", protect(() => requestStart(button.dataset.studyUnit.split(" "))));
+  }
   nextButton.addEventListener("click", protect(() => {
     if (activeSet && finished() && !nextButton.hidden) requestStart();
   }));
@@ -743,7 +772,7 @@
   $("study-end-action").addEventListener("click", () => {
     $(finished() ? "study-open-result" : "study-finish").click();
   });
-  resultNext.addEventListener("click", protect(requestStart));
+  resultNext.addEventListener("click", protect(() => requestStart()));
   $("result-back").addEventListener("click", () => navigation.go(catalogRoute));
   topic.addEventListener("change", () => {
     navigation.go({ view: "list", scope: topic.value, filters: catalog.readFilters() },

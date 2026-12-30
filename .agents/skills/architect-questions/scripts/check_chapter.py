@@ -99,9 +99,11 @@ def check_peer_questions(comparison, catalog, reviews):
     subjects = catalog_subjects()
     prior = comparison["prior"]
     peers = {}
-    error = "同じ科目の比較対象が変わりました。再照合してください"
+    error = "比較対象が変わりました。再照合してください"
     for item in catalog:
         chapter = item["chapter"]
+        if comparison["subject"] == "構造" and chapter != comparison["chapter"]:
+            continue
         if (subjects.SUBJECTS[subjects.subject_for(chapter)]["title"] == comparison["subject"]
                 and item["questionId"] not in comparison["questions"]):
             peers.setdefault(chapter, []).append(item)
@@ -112,6 +114,8 @@ def check_peer_questions(comparison, catalog, reviews):
         by_id = {i["itemId"]: i for i in items}
         path = reviews.parent.parent / "chapters" / chapter / "index.html"
         cards = rendered_cards(path.read_text(encoding="utf-8"))
+        if chapter == comparison["chapter"]:
+            cards = [card for card in cards if any(f'data-study-id="{key}"' in card for key in by_id)]
         require(len(cards) == len(by_id) == len(items), error)
         for card in cards:
             identity = re.search(r'\bdata-study-id="([^"]+)"', card)
@@ -236,11 +240,17 @@ def main():
         check_trial(args.trial, args.chapter, export)
         check_priorities(args.trial, args.chapter, export)
         comparison = load(args.trial / "comparison.json")
+        require(not comparison.get("local_revision"), "再編試作を正式な新章として登録できません")
         check_peer_questions(comparison, catalog, args.reviews)
         cards = check_pages(args.reviews, args.chapter, export, rows, items)
         if args.sheet:
             data = load(args.sheet)
-            check_sheet(export, rows, data["values"] if isinstance(data, dict) else data)
+            values = data["values"] if isinstance(data, dict) else data
+            check_sheet(export, rows, values)
+            if comparison["subject"] == "構造":
+                from structure_study import verify_sheet_images
+                from priority import read_yaml
+                verify_sheet_images(comparison, read_yaml(args.trial / "selection.yaml"), values)
         if args.published:
             require(args.published.resolve().parent.parent != args.reviews.resolve().parent.parent,
                     "本番の取得先とビルドを分けてください")

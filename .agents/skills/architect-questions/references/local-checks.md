@@ -11,10 +11,10 @@ WORK="$(mktemp -d)"
 
 ```sh
 uv run --locked python "$SKILL/scripts/review.py" --repo "$PWD" --out "$WORK/blind" \
-  --blind 'K6-R4 Q073' 'K6-R4 Q102' 'K7-R2 Q001'
+  --chapter steel --blind
 ```
 
-1. 問題一覧A列の版と番号を一組ずつ指定する。対象番号が分からない場合は番号なしの `--blind` で全問を出し、`questions.md` で対象を特定して別の出力先に絞り直す。試作には[試作の一覧出力](#試作の一覧出力)の `--draft` を使う。
+1. 問題一覧A列の版と番号を一組ずつ指定する。対象番号が分からない場合は章IDを指定した `--chapter steel --blind` で章内の全問を出し、`questions.md` で対象を特定して別の出力先に絞り直す。試作には[試作の一覧出力](#試作の一覧出力)の `--draft` を使う。
 2. 解答者に渡すのは `questions.md` と、そこから参照する設問図だけ。作問者は空の `answer-checks.md` に、固定条件、A・Bそれぞれの仮判定と理由、境界・反例を記録する。判定が定まらなければ不足条件を記す。すでに答えを見た場合は「既見」、作問者本人なら「自己点検」と併記し、初見の結果と区別する。
 3. **対象全問の仮判定を記録してから**、台帳、原典、解説や見本、過去の監査記録、作問者用の `report.json`、`export.json`、`priority.yaml`、`author-preview.html` を開く。登録正答と照合し、初回の理由を残したまま、原典の位置、判断の変更点と採否を最後の欄に追記する。
 4. `--blind` と `--draft` はどちらも同じ対象の `lesson-checks.md` を空欄で生成する。再判定後に[解説の品質監査](lesson-audit.md)を行う。解答者には監査表や集計を渡さない。
@@ -24,7 +24,7 @@ uv run --locked python "$SKILL/scripts/review.py" --repo "$PWD" --out "$WORK/bli
 ## 語の偏りと重複の確認
 
 ```sh
-uv run --locked python "$SKILL/scripts/review.py" --repo "$PWD" --out "$WORK/audit" --cue のみ --cue 一律
+uv run --locked python "$SKILL/scripts/review.py" --repo "$PWD" --out "$WORK/audit" --chapter steel --cue のみ --cue 一律
 ```
 
 `report.json` の `existing` が既存問題の結果。問題番号のある章を対象に、同じ設問文（幅・空白を正規化）、片側だけに特定語を含む問題、解説の句読点を点検する。点検語は「だけ」を標準に、`--cue` で増やせる。語を含む側が誤答だった割合の分母はその語が片側にある問題数。全体の正答率とは別。重複候補は意味と条件も読む。
@@ -59,6 +59,8 @@ uv run --locked python "$SKILL/scripts/index_material.py" "$PDF" --subject 構�
 
 ## 判断と出典の対応
 
+構造は[対象章の根拠表](structure.md)と[演習区分・TACと参考画像の記録](structure-memory.md)を先に作る。再試作では `report.json` の `courses` と `tac`、`reference/`、`practice-preview.html` を確認する。構造の変更時は `uv run --locked python -m pytest tests/test_structure_study.py tests/test_question_selection.py tests/test_chapter_skill.py` を実行する。計画だけを照合する場合は `--chapter 章ID` を付ける。
+
 `plan.yaml` は公開用YAMLとは別に置く。以下は書式例で、索引が2肢だけの場合。実際のファイルでは対象範囲の全コードを収録し、`sha256` は確認したPDFの値にする。
 
 ```yaml
@@ -85,7 +87,7 @@ decisions:
 
 ## 試作の一覧出力
 
-[作問前の候補表](selection.md#作問前の候補表を固定する)を指定した試作では `priority.yaml` に採用候補を、[採否表](selection.md)の `selection.yaml` に採用とその他の全候補を出す。計画だけの実行では採点表に全判断が入る。コードのない候補も作問前の候補表に入れる。候補表を省いた試作はプレビュー専用。正式検査前に候補表を渡して試作し直す。`comparison.json` は設問・両肢と同じ科目の比較候補を含む作問者用。正答を伏せて解く人には見せない。
+[作問前の候補表](selection.md#作問前の候補表を固定する)を指定した試作では `priority.yaml` に採用候補を、[採否表](selection.md)の `selection.yaml` に採用とその他の全候補を出す。計画だけの実行では採点表に全判断が入る。コードのない候補も作問前の候補表に入れる。候補表を省いた試作はプレビュー専用。正式検査前に候補表を渡して試作し直す。`comparison.json` は設問・両肢と比較対象（構造では対象章のみ）の候補を含む作問者用。正答を伏せて解く人には見せない。
 
 `draft.yaml` は作業用に台帳の外に置く。小項目は `id`、`title`、`principles`。問題は `docs/principle-catalog.md` に従い、各問の出典位置 `locator` に使用したコードを記す。初見用コードは記さない。
 
@@ -105,7 +107,7 @@ uv run --locked python "$SKILL/scripts/review.py" --repo "$PWD" \
 - 本登録時は章全体の `export-question-sheet` を使う。P列は同じ章・版の直接の前提番号を `Q001、Q002` のように記入する。指定がない場合は空欄。Q列は `introduction_order` が示す全層・未着手の通し順を数値で入れる。復習と本人の履歴は含めない。変更した問以外の順位も照合し、保存後にM列のIDごとにP・Q列を再読する。
 - 正式登録時は `data/principles/learning-priorities/<章ID>.yaml` に学習キーごとの `rank`、`basis`、`direct` を記す。採点結果の `learning_priority`、`priority_basis`、`direct` を順に使う。全件検証後に本番用の正規出力を取り直す。O列は `priorities` をM列の問題IDで照合し、値とセルのメモを反映する。X列に同じ問題IDの学習IDを保存し、N列が同じ行のX列を参照していることを確認する。
 - `questions.md` は正答なし。`question.figure` があるときは、設問用のSVGを同じフォルダに保存し、設問と選択肢の間から参照する。確認者にはこのMarkdownと参照先のSVGを同じフォルダに入れて渡し、図が表示されることを確認する。解説図・試算・解説画像は含めない。`report.json` には監査結果・計画・試作分の件数が入る。内容の重複、原典の正しさ、出題条件の十分性は機械検査では確定しない。
-- 番号のない章は集計外として表示する。鉄骨は既存監査に対応。鉄骨の追加・既存問の改訂では差分の自動追加を使わず、別の作業コピーに必要な台帳一式をそろえ、プロジェクトの検証・出力コマンドを使う。
+- 番号のない章は集計外として表示する。鉄骨の再編試作には[章内限定の --rebuild](structure.md)が使える。鉄骨の追加・既存問の改訂では差分の自動追加を使わず、別の作業コピーに必要な台帳一式をそろえ、プロジェクトの検証・出力コマンドを使う。
 - 既存の出力先には書き込まない。試作を渡すときは必要な成果物を指定先またはGit管理外の `tmp/outputs/` にまとめ、購入資料の本文や個人の学習記録は除く。
 
 ## 個人版への反映

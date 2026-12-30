@@ -113,7 +113,7 @@
     const byId = new Map(items.map((item) => [item.itemId, item]));
     const introduced = new Set(items.filter((item) => item.attempted).map((item) => item.itemId));
     const ordered = [...items].sort((a, b) =>
-      band(a) - band(b) || a.tier - b.tier || byPriority(a, b));
+      (a.planOrder ?? 0) - (b.planOrder ?? 0) || band(a) - band(b) || a.tier - b.tier || byPriority(a, b));
     const sections = new Map();
     for (const item of ordered) {
       if (!sections.has(item.section)) sections.set(item.section, [[], [], []]);
@@ -131,7 +131,9 @@
           if (!introduce(byId.get(key))) return false;
         }
         const layers = sections.get(item.section);
-        for (let i = 0; i < item.tier - 1; i++) {
+        // A curated path already orders its explicit prerequisites. A section's
+        // generic representative may belong to an optional set much later.
+        for (let i = 0; !item.planOrder && i < item.tier - 1; i++) {
           const lower = layers[i];
           if (lower.length && !lower.some((other) => introduced.has(other.itemId)) &&
               !lower.some(introduce)) return false;
@@ -153,6 +155,7 @@
 
   function dailyPlan(statuses, tier, day, session) {
     checkSettings(tier, "mixed");
+    statuses = statuses.filter(({ item }) => !item.manualOnly);
     statuses.sort((a, b) => a.item.order - b.item.order || a.item.inputIndex - b.item.inputIndex);
     // A saved set stays answerable even if its explanations have been opened.
     const pending = new Set(session && session.index < session.items.length
@@ -302,7 +305,7 @@
         counts.review += Number(status.review);
         counts.priority += Number(status.priority);
         counts.todayAnswered += Number(status.answeredToday);
-        counts.todayReview += Number(status.due);
+        counts.todayReview += Number(!item.manualOnly && status.due);
       }
     }
     if (tier !== undefined) Object.assign(result, dailyPlan(entries, tier, day, session));

@@ -1620,6 +1620,552 @@ releases:
     S-K6-EMBEDDED-BASE-MINIMUM-DEPTH: 1
     S-K6-EMBEDDED-BASE-EFFECTIVE-FIXED-POINT: 1
   content_sha256: 971c3a35578d88905f6ea6960bab2bf4ca9d9fba80467e451a6c75721da3336d
+- id: steel-search-v5
+  revisions:
+    S-K6-FIRE-LOAD-FIXED-PLUS-LIVE-COMBUSTIBLES: 1
+    S-K6-STEEL-FIRE-STRENGTH-FIREPROOFING: 1
+    S-K6-FIREPROOFING-REQUIRED-ABOVE-250C: 1
+    S-K6-FIREPROOFING-BOARD-ATTACHMENT: 1
+    S-K6-FIREPROOFING-CAST-IN: 1
+    S-K6-FIREPROOFING-PLASTER-FINISH: 1
+    S-K6-FIREPROOFING-SPRAY-APPLIED: 1
+    S-K6-OVERHEAD-CRANE-SEISMIC-WEIGHT: 1
+    S-K6-FRAME-H-SECTION-AXIS-ROLE: 1
+    S-K6-H-SECTION-FLANGE-BENDING: 1
+    S-K6-H-SECTION-WEB-SHEAR: 1
+    S-K6-STEEL-DUCTILITY-PREVENTS-BRITTLE-FRACTURE: 1
+    S-K6-STEEL-ALLOWABLE-STRESS-DURATION: 1
+    S-K6-STEEL-MATERIAL-STRENGTH-JIS-FACTOR: 1
+    S-K6-STEEL-F-VALUE-DEFINITION: 1
+    S-K6-STEEL-YIELD-RATIO-SMALLER-PREFERRED: 1
+    S-K6-STEEL-YOUNGS-MODULUS-STRENGTH-INDEPENDENT: 1
+    S-K6-STEEL-YOUNGS-MODULUS-VS-CONCRETE: 1
+    S-K6-H-SECTION-STRONG-WEAK-AXIS-RIGIDITY: 1
+    S-K6-STEEL-CORROSION-PROTECTION: 1
+    S-K6-STEEL-STRUCTURE-DEFINITION: 1
+    S-K6-STEEL-LONG-TERM-BEARING-ALLOWABLE-STRESS: 1
+    S-K6-HIGHER-STRENGTH-STEEL-REDUCES-DEPTH-ONLY-STRENGTH-GOVERNS: 1
+    S-K6-FIRST-STAGE-BENDING-CHECK-NOT-PLASTIC-BRACING-CHECK: 1
+    S-K6-H-BEAM-ALLOWABLE-BENDING-INPUTS: 1
+    S-K6-H-SECTION-COLUMN-WEAK-AXIS-GOVERNS-BUCKLING: 1
+    S-K6-LATERAL-BRACING-ENABLES-FULL-PLASTIC-MOMENT: 1
+    S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS: 1
+    S-K6-BUILT-UP-COLUMN-NON-SOLID-AXIS-SLENDERNESS-INCREASE: 1
+    S-K6-HIGH-STRENGTH-STEEL-BEAM-DEFLECTION-CHECK: 1
+    S-K6-STEEL-DIAMETER-THICKNESS-RATIO-SMALLER-PREFERRED: 1
+    S-K6-NO-LATERAL-BUCKLING-SECTION-ALLOWABLE-BENDING: 1
+    S-K6-BEAM-LATERAL-BUCKLING-COUNTERMEASURES: 1
+    S-K6-H-SECTION-AXIS-LATERAL-BUCKLING: 1
+    S-K6-H-SECTION-STRONG-AXIS-LATERAL-RESTRAINT: 1
+    S-K6-STEEL-COMPRESSION-CAPACITY-BUCKLING: 1
+    S-K6-STEEL-BUCKLING-MODE-IDENTIFICATION: 1
+    S-K6-STEEL-THIN-SECTION-BUCKLING: 1
+    S-K6-ELASTIC-DEFLECTION-NOT-REDUCED-BY-HIGHER-STEEL-GRADE: 1
+    S-K6-STEEL-BEAM-COMMON-SECTIONS: 1
+    S-K6-STEEL-BEAM-DEFLECTION-CHECK: 1
+    S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION: 1
+    S-K6-STEEL-BEAM-DEFLECTION-LIMITS: 1
+    S-K6-STEEL-BEAM-DEPTH-SPAN-RANGE: 1
+    S-K6-STEEL-BEAM-DESIGN-ACTIONS: 1
+    S-K6-18-ELASTIC-STRENGTH: 1
+    S-K6-18-SLENDERNESS: 1
+    S-K6-EFFECTIVE-SLENDERNESS-MAXIMUMS: 1
+    S-K6-LIMIT-SLENDERNESS-STRENGTH-RELATION: 1
+    S-K6-19-LATERAL-BUCKLING: 1
+    S-K6-LATERAL-BRACE-STRENGTH-AND-STIFFNESS: 1
+    S-K6-FULL-PLASTIC-LATERAL-BRACING-PLACEMENT-METHODS: 1
+    S-K6-HIGHER-STRENGTH-REQUIRES-MORE-UNIFORM-BRACING: 1
+    S-K6-WIDER-FLANGE-REDUCES-BRACING-DEMAND: 1
+    S-K6-BEAM-SECTION-SHAPE-LATERAL-BUCKLING: 1
+    S-K6-20-LOCAL-BUCKLING: 1
+    S-K6-LATERAL-LOCAL-BUCKLING-INTERACTION: 1
+    S-K6-COLUMN-WEB-WIDTH-THICKNESS-STRICTER-THAN-BEAM: 1
+    S-K6-FA-H-BEAM-FLANGE-WEB-WIDTH-THICKNESS-LIMITS: 1
+    S-K6-WIDTH-THICKNESS-LIMIT-DECREASES-WITH-STRENGTH: 1
+    S-K6-WIDTH-THICKNESS-LIMIT-MEANING: 1
+    S-K6-BEAM-TYPES-ROLLED-BUILT-UP: 1
+    S-K6-STIFFENER-ROLE-BY-POSITION-AND-STRESS: 1
+    S-K6-FRAME-COLUMN-BUCKLING-LENGTH-RESTRAINT: 1
+    S-K6-TRUSS-MEMBER-IN-OUT-PLANE-BUCKLING-LENGTH: 1
+    S-K6-ORDINARY-BOLTS-PROHIBITED-FOR-REPEATED-LOAD: 1
+    S-K6-ALUMINUM-FRICTION-JOINT-GALVANIZED-BOLTS: 1
+    S-K6-F14T-CLAMPING-FORCE-REDUCES-BOLT-COUNT: 1
+    S-K6-FRICTION-JOINT-GAP-FILLER-RULE: 1
+    S-K6-HIGH-STRENGTH-BOLT-CONNECTION-TYPES: 1
+    S-K6-STEEL-CONNECTION-TYPE-IDENTIFICATION: 1
+    S-K6-FRICTION-JOINT-PRE-SLIP-FORCE-TRANSFER: 1
+    S-K6-FRICTION-SURFACE-PREPARATION: 1
+    S-K6-ORDINARY-BOLT-HOLE-CLEARANCE: 1
+    S-K6-HIGH-STRENGTH-BOLT-SLIP-RIGIDITY: 1
+    S-K6-ORDINARY-BOLT-CLEARANCE-LOOSENING: 1
+    S-K6-ORDINARY-BOLT-HOLE-DIAMETER-AIJ: 1
+    S-K6-ORDINARY-BOLT-SHEAR-TRANSFER: 1
+    S-K6-ORDINARY-BOLT-THREAD-PROJECTION: 1
+    S-K6-ORDINARY-BOLT-WASHER-UNDER-NUT: 1
+    S-K6-FRICTION-JOINT-SHEAR-TENSION-INTERACTION: 1
+    S-K6-FRICTION-JOINT-POST-SLIP-RUPTURE-MODEL: 1
+    S-K6-FRICTION-JOINT-REPEATED-LOAD-BELOW-SLIP: 1
+    S-K6-HIGH-STRENGTH-BOLT-CONSTRUCTION-ADVANTAGE: 1
+    S-K6-HIGH-STRENGTH-BOLT-STRESS-DISTRIBUTION: 1
+    S-K6-HIGH-STRENGTH-BOLT-TENSILE-STRENGTH-RATIO: 1
+    S-K6-FATIGUE-CHECK-CYCLE-THRESHOLD: 1
+    S-K6-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE: 1
+    S-K6-HIGH-STRENGTH-BOLT-PRODUCT-TYPES: 1
+    S-K6-TORSHEAR-BOLT-PINTAIL-SECONDARY-TIGHTENING: 1
+    S-K6-TORSHEAR-BOLT-ROTATION-MARKING-INSPECTION: 1
+    S-K6-FRICTION-JOINT-SLIP-COEFFICIENT: 1
+    S-K6-HIGH-STRENGTH-BOLT-ALLOWABLE-SHEAR-TABLE: 1
+    S-K6-BOLT-MINIMUM-EDGE-DISTANCE: 1
+    S-K6-F10T-TENSILE-STRENGTH-MEANING: 1
+    S-K6-HIGH-STRENGTH-BOLT-HOLE-CLEARANCE: 1
+    S-K6-HIGH-STRENGTH-BOLT-MINIMUM-PITCH: 1
+    S-K6-BOLT-EDGE-DISTANCE-TERM-IDENTIFICATION: 1
+    S-K6-BOLT-MAXIMUM-EDGE-DISTANCE: 1
+    S-K6-WELD-METAL-COMPOSITION: 1
+    S-K6-HEAT-AFFECTED-ZONE-IDENTIFICATION: 1
+    S-K6-WELD-CONTINUOUS-STRESS-FLOW: 1
+    S-K6-WELD-NO-SECTION-LOSS-HIGH-RIGIDITY: 1
+    S-K6-WELD-TYPE-IDENTIFICATION: 1
+    S-K6-WELD-BEAD-DEFINITION: 1
+    S-K6-WELD-FORM-FLEXIBILITY: 1
+    S-K6-WELD-NO-CONSTRUCTION-NOISE: 1
+    S-K6-WELD-THROAT-ALLOWABLE-SHEAR-INDEPENDENT-OF-JOINT-FORM: 1
+    S-K6-DISSIMILAR-STEEL-WELD-WEAKER-BASE-GOVERNS: 1
+    S-K6-WELD-ALLOWABLE-STRESS-FULL-PENETRATION: 1
+    S-K6-WELD-ALLOWABLE-STRESS-NONFULL-PENETRATION: 1
+    S-K6-END-TABS-SECURE-SOUND-WELD-ENDS: 1
+    S-K6-FULL-PENETRATION-WELD-EFFECTIVE-LENGTH: 1
+    S-K6-WELD-BACK-GOUGING-PURPOSE: 1
+    S-K6-WELD-BACKING-BAR-ROOT-GAP: 1
+    S-K6-STEEL-END-TAB-TACK-WELD-TO-BACKING: 1
+    S-K6-STEEL-END-TAB-RETENTION-CONDITIONS: 1
+    S-K6-FULL-PENETRATION-WELD-DEFINITION-REPEATED-STRESS: 1
+    S-K6-FULL-PENETRATION-WELD-ANATOMY: 1
+    S-K6-FULL-PENETRATION-WELD-EFFECTIVE-THROAT: 1
+    S-K6-FILLET-WELD-EFFECTIVE-LENGTH: 1
+    S-K6-PARTIAL-PENETRATION-EFFECTIVE-THROAT-DEDUCTION: 1
+    S-K6-PARTIAL-PENETRATION-WELD-APPLICABILITY: 1
+    S-K6-BUILT-UP-H-SECTION-FLANGE-WEB-FILLET: 1
+    S-K6-FILLET-WELD-DEFINITION-REPEATED-STRESS: 1
+    S-K6-FILLET-WELD-ANATOMY: 1
+    S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT: 1
+    S-K6-FILLET-WELD-EFFECTIVE-AREA: 1
+    S-K6-WELD-SCALLOP-DEFINITION: 1
+    S-K6-WELD-DEFECT-UNDERCUT: 1
+    S-K6-WELD-DEFECT-SLAG-INCLUSION: 1
+    S-K6-WELD-NDT-INTERNAL-VS-SURFACE-DEFECTS: 1
+    S-K6-WELD-DEFECT-BLOWHOLE: 1
+    S-K6-WELD-DEFECT-PIT: 1
+    S-K6-WELD-CONSTRUCTION-DEFECT-RISK: 1
+    S-K6-WELD-INSPECTION-DIFFICULTY: 1
+    S-K6-WELD-DEFECT-OVERLAP: 1
+    S-K6-WELD-BASIC-SYMBOL-SHAPES: 1
+    S-K6-WELD-SYMBOL-ARROW-SIDE-POSITION: 1
+    S-K6-PREHEAT-PREVENTS-LOW-TEMPERATURE-CRACKING: 1
+    S-K6-TACK-WELD-MINIMUM-BEAD: 1
+    S-K6-MULTIPASS-HEAT-INPUT-INTERPASS-UPPER-CONTROL: 1
+    S-K6-WELD-PASS-AND-MULTIPASS-IDENTIFICATION: 1
+    S-K6-PREHEAT-LOWER-BOUND-VS-INTERPASS-UPPER-BOUND: 1
+    S-K6-WELD-HEAT-DISTORTION: 1
+    S-K6-MINIMIZE-WELD-DISTORTION-AND-RESIDUAL-STRESS: 1
+    S-K6-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER: 1
+    S-K6-EXISTING-RIVET-JOINT-WELDED-EXTENSION-LOAD-SHARING: 1
+    S-K6-MIXED-BUTT-FILLET-WELD-LOAD-SHARING: 1
+    S-K6-MIXED-WELD-ORDINARY-BOLT-LOAD-SHARING: 1
+    S-K6-BRACE-HORIZONTAL-LOAD-AXIAL-FORCE: 1
+    S-K6-VERTICAL-HORIZONTAL-BRACE-ROLES: 1
+    S-K6-FLOOR-HORIZONTAL-TRUSS-SECONDARY-BEAM-AXIAL-FORCE: 1
+    S-K6-BRACE-BALANCED-DIRECTIONAL-LAYOUT: 1
+    S-K6-BRACE-SECTION-USE-IDENTIFICATION: 1
+    S-K6-GUSSET-PLATE-MEMBER-CONNECTION: 1
+    S-K6-BRACE-TO-HOLLOW-COLUMN-DIAPHRAGM-REINFORCEMENT: 1
+    S-K6-BRACE-SIDE-FILLET-WELD-FORCE-TRANSFER: 1
+    S-K6-BRACE-CAPACITY-DESIGN-JOINT-OVERSTRENGTH: 1
+    S-K6-NONSEISMIC-TRUSS-JOINT-MINIMUM-STRENGTH: 1
+    S-K6-ANGLE-CHANNEL-BRACE-EFFECTIVE-AREA: 1
+    S-K6-BRACE-ECCENTRIC-JOINT-EFFECTS: 1
+    S-K6-DOUBLE-ANGLE-BRACE-REDUCES-ECCENTRICITY: 1
+    S-K6-BRACE-BOLT-COUNT-INCREASES-EFFECTIVE-AREA: 1
+    S-K6-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING: 1
+    S-K6-BRACE-SLENDERNESS-AND-DEFORMATION-CAPACITY: 1
+    S-K6-X-BRACE-TENSION-COMPRESSION-CAPACITY: 1
+    S-K6-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM: 1
+    S-K6-BUCKLING-RESTRAINED-BRACE-FORCE-ROLES: 1
+    S-K6-MOMENT-FRAME-HYSTERESIS: 1
+    S-K6-BRACE-HYSTERESIS-BY-SLENDERNESS: 1
+    S-K6-ECCENTRIC-K-BRACE-ENERGY-DISSIPATION: 1
+    S-K6-BRACE-SHARE-SEISMIC-STRESS-AMPLIFICATION: 1
+    S-K6-HYSTERESIS-LOOP-AREA-ENERGY-ABSORPTION: 1
+    S-K6-BEAM-END-STRENGTH-SECTION-LOSS-AND-TUBE-DEFORMATION: 1
+    S-K6-NO-SCALLOP-IMPROVES-BEAM-END-DUCTILITY: 1
+    S-K6-SN490-BEAM-COLUMN-JOINT-OVERSTRENGTH: 1
+    S-K6-BEAM-FLANGE-WEB-FORCE-SHARING: 1
+    S-K6-HORIZONTAL-HAUNCH-REDUCES-BEAM-END-STRESS: 1
+    S-K6-BOX-COLUMN-H-BEAM-WELD-TYPES: 1
+    S-K6-BEAM-END-MOMENT-STRENGTH-FLANGE-PLUS-WEB: 1
+    S-K6-SQUARE-TUBE-COLUMN-DIAPHRAGM-TYPES: 1
+    S-K6-INTERNAL-DIAPHRAGM-CONSTRUCTION: 1
+    S-K6-THROUGH-DIAPHRAGM-THICKNESS-MISMATCH-PREVENTION: 1
+    S-K6-DIAPHRAGM-FLANGE-MISALIGNMENT-LIMIT: 1
+    S-K6-THROUGH-DIAPHRAGM-CONSTRUCTION-AND-WELD: 1
+    S-K6-JOINT-SPLICE-LOCATION-FABRICATION: 1
+    S-K6-BEAM-SPLICE-METHODS-FIELD-SHOP: 1
+    S-K6-COLUMN-SPLICE-NEAR-MIDSTORY: 1
+    S-K6-COLUMN-SPLICE-MINIMUM-DESIGN-STRENGTH: 1
+    S-K6-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS: 1
+    S-K6-BOX-COLUMN-FIELD-BUTT-WELD-WITH-BACKING: 1
+    S-K6-FILLER-PLATE-EQUALIZES-THICKNESS: 1
+    S-K6-SPLICE-PLATE-TRANSFERS-FORCE: 1
+    S-K6-SPLICE-FRICTION-JOINT-SELECTION: 1
+    S-K6-COLUMN-BASE-TYPES-FIXITY-ORDER: 1
+    S-K6-COLUMN-BASE-NOTIFICATION-1456: 1
+    S-K6-EXPOSED-BASE-RC-ANALOGY-FOR-AXIAL-AND-BENDING: 1
+    S-K6-ANCHOR-BOLT-RESISTANCE-TYPES: 1
+    S-K6-DUCTILE-ANCHOR-BOLT-TYPES-AND-YIELD-SEQUENCE: 1
+    S-K6-EXPOSED-BASE-MODEL-BY-DESIGN-TARGET: 1
+    S-K6-EXPOSED-BASE-ANCHOR-EMBEDMENT-LENGTH: 1
+    S-K6-EXPOSED-BASE-PLATE-MINIMUM-THICKNESS: 1
+    S-K6-EXPOSED-BASE-CAPACITY-DESIGN-DS-PENALTY: 1
+    S-K6-EXPOSED-BASE-ANCHOR-AREA-RATIO: 1
+    S-K6-EXPOSED-BASE-ANCHOR-HOLE-CLEARANCE: 1
+    S-K6-EXPOSED-BASE-SHEAR-CAPACITY-NOT-ADDITIVE: 1
+    S-K6-EXPOSED-BASE-ANCHOR-LOCKING: 1
+    S-K6-ENCASED-BASE-BOTTOM-PIN-MOMENT-TRANSFER: 1
+    S-K6-WRAPPED-BASE-DUCTILE-FAILURE-MODE: 1
+    S-K6-WRAPPED-BASE-MOMENT-DISTRIBUTION: 1
+    S-K6-WRAPPED-BASE-SHEAR-Q2-GREATER-THAN-Q1: 1
+    S-K6-WRAPPED-BASE-HEIGHT-AND-TOP-CONFINEMENT: 1
+    S-K6-EMBEDDED-BASE-FORCE-TRANSFER: 1
+    S-K6-EMBEDDED-BASE-MINIMUM-DEPTH: 1
+    S-K6-EMBEDDED-BASE-EFFECTIVE-FIXED-POINT: 1
+    S-K6-EXAM-SN-A-USE: 1
+    S-K6-EXAM-SN-C-THICKNESS: 1
+    S-K6-EXAM-SN-YIELD-RANGE: 1
+    S-K6-EXAM-SN-CHARPY-GRADE: 1
+    S-K6-EXAM-SN490-SYMBOL: 1
+    S-K6-EXAM-SN490-F40: 1
+    S-K6-EXAM-SN-THICKNESS-F: 1
+    S-K6-EXAM-SN-TOLERANCE: 1
+    S-K6-EXAM-STEEL-ANISOTROPY: 1
+    S-K6-EXAM-CHARPY-ENERGY: 1
+    S-K6-EXAM-CHARPY-TEMPERATURE: 1
+    S-K6-EXAM-CARBON-WELDABILITY: 1
+    S-K6-EXAM-SULFUR-TOUGHNESS: 1
+    S-K6-EXAM-PHOSPHORUS-TOUGHNESS: 1
+    S-K6-EXAM-COLD-FORMING: 1
+    S-K6-EXAM-BCR-BCP-PROCESS: 1
+    S-K6-EXAM-BCR295-SYMBOL: 1
+    S-K6-EXAM-BCR-YIELD-RATIO: 1
+    S-K6-EXAM-BCP325-STRENGTH: 1
+    S-K6-EXAM-TMCP-THICK-PLATE: 1
+    S-K6-EXAM-SUS-OFFSET: 1
+    S-K6-EXAM-SUS-F: 1
+    S-K6-EXAM-STEEL-HEAT-YIELD: 1
+    S-K6-EXAM-ROUTE11-SCALE: 1
+    S-K6-EXAM-ROUTE12-SCALE: 1
+    S-K6-EXAM-ROUTE12-ONE-STORY: 1
+    S-K6-EXAM-ROUTE13-HEIGHT: 1
+    S-K6-EXAM-ROUTE1-CO: 1
+    S-K6-EXAM-ROUTE2-CO: 1
+    S-K6-EXAM-ROUTE11-CHECKS: 1
+    S-K6-EXAM-ROUTE12-ECCENTRICITY: 1
+    S-K6-EXAM-ROUTE12-BRACING: 1
+    S-K6-EXAM-ROUTE13-DRIFT: 1
+    S-K6-EXAM-ROUTE2-ASPECT: 1
+    S-K6-EXAM-ROUTE2-STIFFNESS: 1
+    S-K6-EXAM-COLD-ROUTE1: 1
+    S-K6-EXAM-COLD-ROUTE2-RATIO: 1
+    S-K6-EXAM-COLD-ROUTE3-LOCAL: 1
+    S-K6-EXAM-ROUTE-BRACE-END: 1
+    S-K6-EXAM-ROUTE-CEILING: 1
+    S-K6-EXAM-DS-MEMBER: 1
+    S-K6-EXAM-PANEL-DS: 1
+    S-K6-EXAM-COMPOSITE-STUD: 1
+    S-K6-EXAM-COMPOSITE-FULL: 1
+    S-K6-EXAM-COMPOSITE-WIDTH: 1
+    S-K6-EXAM-COMPOSITE-TOP-FLANGE: 1
+    S-K6-EXAM-COMPOSITE-BOTTOM-FLANGE: 1
+    S-K6-EXAM-DECK-INPLANE: 1
+    S-K6-EXAM-CFT-BUCKLING: 1
+    S-K6-EXAM-CFT-CONFINEMENT: 1
+    S-K6-EXAM-CFT-CIRCLE: 1
+    S-K6-EXAM-CFT-WIDTH-THICKNESS: 1
+    S-K6-EXAM-CFT-FIRE: 1
+    S-K6-EXAM-CFT-TRANSFER: 1
+    S-K6-EXAM-SRC-BENDING: 1
+    S-K6-EXAM-SRC-SHEAR: 1
+    S-K6-EXAM-SRC-CRACK-STIFFNESS: 1
+    S-K6-EXAM-SRC-WEB-TYPE: 1
+    S-K6-EXAM-SRC-TENSION-BASE: 1
+    S-K6-EXAM-SRC-NONEMBEDDED-DS: 1
+    S-K6-EXAM-SRC-EMBEDDED-MIN: 1
+    S-K6-EXAM-SRC-NONEMBEDDED-SUM: 1
+    S-K6-EXAM-MIXED-RC-S-TRANSFER: 1
+    S-K6-EXAM-MIXED-CORE: 1
+    S-K6-EXAM-DAMPER-PLASTICITY: 1
+    S-K6-EXAM-DAMPER-YIELD-SEQUENCE: 1
+    S-K6-EXAM-DAMPER-LY225: 1
+    S-K6-EXAM-DAMPER-HIGH-STRENGTH-FRAME: 1
+    S-K6-EXAM-DAMPER-CONNECTION: 1
+    S-K6-EXAM-DAMPER-LAYOUT: 1
+    S-K6-EXAM-DAMPER-FATIGUE: 1
+    S-K6-EXAM-DAMPER-PANEL-ANGLE: 1
+    S-K6-EXAM-DAMPER-RESIDUAL: 1
+    S-K6-EXAM-FLOOR-FREQUENCY: 1
+    S-K6-EXAM-LIGHT-BUILDING-WIND: 1
+    S-K6-EXAM-STEEL-PERIOD: 1
+    S-K6-EXAM-STEEL-DAMPING: 1
+    S-K6-EXAM-PILE-CORROSION: 1
+    S-K6-EXAM-ROUTE-DIRECTION: 1
+    S-K6-EXAM-ROUTE-UPPER-SELECTION: 1
+    S-K6-EXAM-SRC-ALLOWABLE-SHEAR: 1
+    S-K6-EXAM-SRC-WEB-HOLE: 1
+    S-K6-EXAM-SRC-ELASTIC-STIFFNESS: 1
+    S-K6-EXAM-MIXED-VERTICAL-DS: 1
+    S-K6-EXAM-MIXED-DIRECTION-RULES: 1
+    S-K6-EXAM-STEEL-RETROFIT: 1
+    S-K6-EXAM-COMPOSITE-STUD-FORCE: 1
+    S-K6-EXAM-DECK-DEFORMATION: 1
+    S-K6-EXAM-ALUMINUM-EXPANSION: 1
+    S-K6-EXAM-CONCRETE-EXPANSION: 1
+    S-K6-EXAM-DAMPER-BRACE-STUD: 1
+    S-K6-EXAM-FATIGUE-STEEL-GRADE: 1
+    S-K6-EXAM-HEAT-TENSILE-F: 1
+    S-K6-EXAM-PANEL-EARLY-YIELD: 1
+    S-K6-EXAM-EAF-CARBON: 1
+    S-K6-RADIUS-COMPRESSION: 1
+    S-K6-PLATE-SUPPORT: 1
+    S-K6-SLIP-PLANES: 1
+    S-K6-M22-HOLE: 1
+    S-K6-EDGE-PROCESS: 1
+    S-K6-GAP-FILLER: 1
+    S-K6-BUTT-ALLOWABLE: 1
+    S-K6-SHORT-BEAD: 1
+    S-K6-BRACE-SEQUENCE: 1
+    S-K6-BRACE-DUCTILITY: 1
+    S-K6-SHARE-AMPLIFY: 1
+    S-K6-BASE-TOP-MOMENT: 1
+    S-K6-EMBEDDED-MODEL: 1
+    S-K6-SUPPORT-EFFICIENCY: 1
+    S-K6-COMPARE-SUS-GRADE: 1
+    S-K6-COMPARE-CHARPY-CLASS: 1
+    S-K6-COMPARE-PRESS-PLATE: 1
+    S-K6-COMPARE-THICK-PLATE: 1
+    S-K6-COMPARE-BLUE-BRITTLE: 1
+    S-K6-COMPARE-FIRE-STEEL: 1
+    S-K6-COMPARE-TMCP-WELD: 1
+    S-K6-COMPARE-BASE-AREA: 1
+    S-K6-COMPARE-EMBED-DEPTH: 1
+    S-K6-COMPARE-HOLE-HIGH: 1
+    S-K6-COMPARE-HOLE-NORMAL: 1
+    S-K6-COMPARE-HOLE-BASE: 1
+    S-K6-COMPARE-HOLE-GRADE: 1
+    S-K6-COMPARE-TENSILE-GRADE: 1
+    S-K6-COMPARE-SLIP-TERM: 1
+    S-K6-COMPARE-SLIP-FINISH: 1
+    S-K6-COMPARE-SRC-HOLE: 1
+    S-K6-COMPARE-SRC-AXIAL: 1
+    S-K6-COMPARE-SRC-JOINT: 1
+    S-K6-COMPARE-SRC-LONG: 1
+    S-K6-COMPARE-SRC-HOOP: 1
+    S-K6-COMPARE-TUBE-HOOP: 1
+    S-K6-COMPARE-TUBE-FORMS: 1
+    S-K6-COMPARE-SRC-COLUMN-STEEL: 1
+    S-K6-COMPARE-SRC-TRANSFER: 1
+    S-K6-COMPARE-SRC-COVER: 1
+    S-K6-COMPARE-SRC-COMPRESSION: 1
+    S-K6-CHAPTER-STEEL-131: 1
+    S-K6-CHAPTER-STEEL-132: 1
+    S-K6-CHAPTER-STEEL-013: 1
+    S-K6-CHAPTER-STEEL-017: 1
+    S-K6-CHAPTER-STEEL-010: 1
+    S-K6-CHAPTER-STEEL-014: 1
+    S-K6-CHAPTER-STEEL-015: 1
+    S-K6-CHAPTER-STEEL-019: 1
+    S-K6-CHAPTER-ALLOWABLE-STRESS-DURATION: 1
+    S-K6-CHAPTER-STEEL-021: 1
+    S-K6-CHAPTER-STEEL-005: 1
+    S-K6-CHAPTER-STEEL-145: 1
+    S-K6-CHAPTER-STEEL-139: 1
+    S-K6-CHAPTER-STEEL-147: 1
+    S-K6-CHAPTER-STEEL-141: 1
+    S-K6-CHAPTER-STEEL-150: 1
+    S-K6-CHAPTER-STEEL-144: 1
+    S-K6-CHAPTER-STEEL-162: 1
+    S-K6-CHAPTER-STEEL-155: 1
+    S-K6-CHAPTER-STEEL-157: 1
+    S-K6-CHAPTER-STEEL-159: 1
+    S-K6-CHAPTER-STEEL-137: 1
+    S-K6-CHAPTER-STEEL-153: 1
+    S-K6-CHAPTER-STEEL-169: 1
+    S-K6-CHAPTER-COMPARE-HOLE-NORMAL: 1
+    S-K6-CHAPTER-STEEL-026: 1
+    S-K6-CHAPTER-STEEL-031: 1
+    S-K6-CHAPTER-COMPARE-TENSILE-GRADE: 1
+    S-K6-CHAPTER-STEEL-064: 1
+    S-K6-CHAPTER-STEEL-058: 1
+    S-K6-CHAPTER-STEEL-071: 1
+    S-K6-CHAPTER-STEEL-190: 1
+    S-K6-CHAPTER-STEEL-192: 1
+    S-K6-CHAPTER-STEEL-045: 1
+    S-K6-CHAPTER-STEEL-290: 1
+    S-K6-CHAPTER-STEEL-040: 1
+    S-K6-CHAPTER-STEEL-046: 1
+    S-K6-CHAPTER-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE: 1
+    S-K6-CHAPTER-STEEL-047: 1
+    S-K6-CHAPTER-STEEL-054: 1
+    S-K6-CHAPTER-STEEL-049: 1
+    S-K6-CHAPTER-STEEL-055: 1
+    S-K6-CHAPTER-COMPARE-SLIP-TERM: 1
+    S-K6-CHAPTER-STEEL-121: 1
+    S-K6-CHAPTER-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER: 1
+    S-K6-CHAPTER-STEEL-100: 1
+    S-K6-CHAPTER-STEEL-072: 1
+    S-K6-CHAPTER-STEEL-087: 1
+    S-K6-CHAPTER-STEEL-074: 1
+    S-K6-CHAPTER-STEEL-082: 1
+    S-K6-CHAPTER-STEEL-078: 1
+    S-K6-CHAPTER-STEEL-094: 1
+    S-K6-CHAPTER-STEEL-095: 1
+    S-K6-CHAPTER-STEEL-083: 1
+    S-K6-CHAPTER-STEEL-092: 1
+    S-K6-CHAPTER-STEEL-079: 1
+    S-K6-CHAPTER-STEEL-108: 1
+    S-K6-CHAPTER-STEEL-107: 1
+    S-K6-CHAPTER-STEEL-186: 1
+    S-K6-CHAPTER-STEEL-073: 1
+    S-K6-CHAPTER-STEEL-284: 1
+    S-K6-CHAPTER-STEEL-118: 1
+    S-K6-CHAPTER-STEEL-201: 1
+    S-K6-CHAPTER-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS: 1
+    S-K6-CHAPTER-STEEL-177: 1
+    S-K6-CHAPTER-STEEL-176: 1
+    S-K6-CHAPTER-STEEL-208: 1
+    S-K6-CHAPTER-STEEL-211: 1
+    S-K6-CHAPTER-STEEL-212: 1
+    S-K6-CHAPTER-STEEL-214: 1
+    S-K6-CHAPTER-STEEL-215: 1
+    S-K6-CHAPTER-STEEL-218: 1
+    S-K6-CHAPTER-BRACE-BOLT-COUNT-INCREASES-EFFECTIVE-AREA: 1
+    S-K6-CHAPTER-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING: 1
+    S-K6-CHAPTER-STEEL-231: 1
+    S-K6-CHAPTER-STEEL-224: 1
+    S-K6-CHAPTER-STEEL-240: 1
+    S-K6-CHAPTER-STEEL-241: 1
+    S-K6-CHAPTER-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM: 1
+    S-K6-CHAPTER-STEEL-227: 1
+    S-K6-CHAPTER-STEEL-230: 1
+    S-K6-CHAPTER-STEEL-232: 1
+    S-K6-CHAPTER-STEEL-270: 1
+    S-K6-CHAPTER-STEEL-242: 1
+    S-K6-CHAPTER-STEEL-250: 1
+    S-K6-CHAPTER-EMBEDDED-MODEL: 1
+    S-K6-CHAPTER-STEEL-262: 1
+    S-K6-CHAPTER-STEEL-254: 1
+    S-K6-CHAPTER-STEEL-253: 1
+    S-K6-CHAPTER-STEEL-258: 1
+  route_history_lengths:
+    S-K6-FIRE-LOAD-FIXED-PLUS-LIVE-COMBUSTIBLES: 1
+    S-K6-STEEL-FIRE-STRENGTH-FIREPROOFING: 1
+    S-K6-FIREPROOFING-REQUIRED-ABOVE-250C: 1
+    S-K6-FIREPROOFING-BOARD-ATTACHMENT: 1
+    S-K6-FIREPROOFING-CAST-IN: 1
+    S-K6-FIREPROOFING-PLASTER-FINISH: 1
+    S-K6-FIREPROOFING-SPRAY-APPLIED: 1
+    S-K6-OVERHEAD-CRANE-SEISMIC-WEIGHT: 1
+    S-K6-H-SECTION-FLANGE-BENDING: 1
+    S-K6-H-SECTION-WEB-SHEAR: 1
+    S-K6-STEEL-MATERIAL-STRENGTH-JIS-FACTOR: 1
+    S-K6-STEEL-F-VALUE-DEFINITION: 1
+    S-K6-STEEL-YIELD-RATIO-SMALLER-PREFERRED: 1
+    S-K6-STEEL-YOUNGS-MODULUS-STRENGTH-INDEPENDENT: 1
+    S-K6-STEEL-YOUNGS-MODULUS-VS-CONCRETE: 1
+    S-K6-H-SECTION-STRONG-WEAK-AXIS-RIGIDITY: 1
+    S-K6-STEEL-STRUCTURE-DEFINITION: 1
+    S-K6-STEEL-LONG-TERM-BEARING-ALLOWABLE-STRESS: 1
+    S-K6-H-BEAM-ALLOWABLE-BENDING-INPUTS: 1
+    S-K6-UNIFORM-BRACING-SLENDERNESS-FORMULAS: 1
+    S-K6-STEEL-DIAMETER-THICKNESS-RATIO-SMALLER-PREFERRED: 1
+    S-K6-H-SECTION-AXIS-LATERAL-BUCKLING: 1
+    S-K6-STEEL-BUCKLING-MODE-IDENTIFICATION: 1
+    S-K6-STEEL-BEAM-COMMON-SECTIONS: 1
+    S-K6-STEEL-BEAM-DEFLECTION-CHECK: 1
+    S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION: 1
+    S-K6-STEEL-BEAM-DEFLECTION-LIMITS: 1
+    S-K6-STEEL-BEAM-DEPTH-SPAN-RANGE: 1
+    S-K6-STEEL-BEAM-DESIGN-ACTIONS: 1
+    S-K6-EFFECTIVE-SLENDERNESS-MAXIMUMS: 1
+    S-K6-19-LATERAL-BUCKLING: 1
+    S-K6-BEAM-SECTION-SHAPE-LATERAL-BUCKLING: 1
+    S-K6-FA-H-BEAM-FLANGE-WEB-WIDTH-THICKNESS-LIMITS: 1
+    S-K6-BEAM-TYPES-ROLLED-BUILT-UP: 1
+    S-K6-TRUSS-MEMBER-IN-OUT-PLANE-BUCKLING-LENGTH: 1
+    S-K6-FRICTION-JOINT-GAP-FILLER-RULE: 1
+    S-K6-HIGH-STRENGTH-BOLT-CONNECTION-TYPES: 1
+    S-K6-ORDINARY-BOLT-HOLE-CLEARANCE: 1
+    S-K6-ORDINARY-BOLT-HOLE-DIAMETER-AIJ: 1
+    S-K6-ORDINARY-BOLT-THREAD-PROJECTION: 1
+    S-K6-ORDINARY-BOLT-WASHER-UNDER-NUT: 1
+    S-K6-HIGH-STRENGTH-BOLT-CONSTRUCTION-ADVANTAGE: 1
+    S-K6-HIGH-STRENGTH-BOLT-TENSILE-STRENGTH-RATIO: 1
+    S-K6-FATIGUE-CHECK-CYCLE-THRESHOLD: 1
+    S-K6-HIGH-STRENGTH-BOLT-PRODUCT-TYPES: 1
+    S-K6-FRICTION-JOINT-SLIP-COEFFICIENT: 1
+    S-K6-BOLT-MINIMUM-EDGE-DISTANCE: 1
+    S-K6-HIGH-STRENGTH-BOLT-HOLE-CLEARANCE: 1
+    S-K6-HIGH-STRENGTH-BOLT-MINIMUM-PITCH: 1
+    S-K6-BOLT-EDGE-DISTANCE-TERM-IDENTIFICATION: 1
+    S-K6-BOLT-MAXIMUM-EDGE-DISTANCE: 1
+    S-K6-WELD-NO-SECTION-LOSS-HIGH-RIGIDITY: 1
+    S-K6-WELD-TYPE-IDENTIFICATION: 1
+    S-K6-WELD-BEAD-DEFINITION: 1
+    S-K6-WELD-FORM-FLEXIBILITY: 1
+    S-K6-WELD-NO-CONSTRUCTION-NOISE: 1
+    S-K6-DISSIMILAR-STEEL-WELD-WEAKER-BASE-GOVERNS: 1
+    S-K6-WELD-ALLOWABLE-STRESS-FULL-PENETRATION: 1
+    S-K6-WELD-ALLOWABLE-STRESS-NONFULL-PENETRATION: 1
+    S-K6-STEEL-END-TAB-RETENTION-CONDITIONS: 1
+    S-K6-FULL-PENETRATION-WELD-DEFINITION-REPEATED-STRESS: 1
+    S-K6-FULL-PENETRATION-WELD-ANATOMY: 1
+    S-K6-FULL-PENETRATION-WELD-EFFECTIVE-THROAT: 1
+    S-K6-PARTIAL-PENETRATION-WELD-APPLICABILITY: 1
+    S-K6-BUILT-UP-H-SECTION-FLANGE-WEB-FILLET: 1
+    S-K6-FILLET-WELD-DEFINITION-REPEATED-STRESS: 1
+    S-K6-FILLET-WELD-ANATOMY: 1
+    S-K6-FILLET-WELD-SIZE-EFFECTIVE-THROAT: 1
+    S-K6-FILLET-WELD-EFFECTIVE-AREA: 1
+    S-K6-WELD-CONSTRUCTION-DEFECT-RISK: 1
+    S-K6-WELD-INSPECTION-DIFFICULTY: 1
+    S-K6-WELD-DEFECT-OVERLAP: 1
+    S-K6-WELD-BASIC-SYMBOL-SHAPES: 1
+    S-K6-WELD-SYMBOL-ARROW-SIDE-POSITION: 1
+    S-K6-MINIMIZE-WELD-DISTORTION-AND-RESIDUAL-STRESS: 1
+    S-K6-EXISTING-RIVET-JOINT-WELDED-EXTENSION-LOAD-SHARING: 1
+    S-K6-MIXED-BUTT-FILLET-WELD-LOAD-SHARING: 1
+    S-K6-MIXED-WELD-ORDINARY-BOLT-LOAD-SHARING: 1
+    S-K6-BRACE-BALANCED-DIRECTIONAL-LAYOUT: 1
+    S-K6-BRACE-SECTION-USE-IDENTIFICATION: 1
+    S-K6-NONSEISMIC-TRUSS-JOINT-MINIMUM-STRENGTH: 1
+    S-K6-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM: 1
+    S-K6-HYSTERESIS-LOOP-AREA-ENERGY-ABSORPTION: 1
+    S-K6-BEAM-END-MOMENT-STRENGTH-FLANGE-PLUS-WEB: 1
+    S-K6-DIAPHRAGM-FLANGE-MISALIGNMENT-LIMIT: 1
+    S-K6-THROUGH-DIAPHRAGM-CONSTRUCTION-AND-WELD: 1
+    S-K6-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS: 1
+    S-K6-BOX-COLUMN-FIELD-BUTT-WELD-WITH-BACKING: 1
+    S-K6-FILLER-PLATE-EQUALIZES-THICKNESS: 1
+    S-K6-SPLICE-PLATE-TRANSFERS-FORCE: 1
+    S-K6-SPLICE-FRICTION-JOINT-SELECTION: 1
+    S-K6-COLUMN-BASE-TYPES-FIXITY-ORDER: 1
+    S-K6-COLUMN-BASE-NOTIFICATION-1456: 1
+    S-K6-EXPOSED-BASE-CAPACITY-DESIGN-DS-PENALTY: 1
+    S-K6-EXPOSED-BASE-ANCHOR-AREA-RATIO: 1
+    S-K6-EXPOSED-BASE-ANCHOR-HOLE-CLEARANCE: 1
+    S-K6-EXPOSED-BASE-SHEAR-CAPACITY-NOT-ADDITIVE: 1
+    S-K6-EXPOSED-BASE-ANCHOR-LOCKING: 1
+    S-K6-EMBEDDED-BASE-MINIMUM-DEPTH: 1
+    S-K6-EMBEDDED-BASE-EFFECTIVE-FIXED-POINT: 1
+  content_sha256: 939814c5d9e1c82eb764416f1eb9bb7e51c4e1fba77f7453949c45bd85d24a5f
 items:
   S-K6-FIRE-LOAD-FIXED-PLUS-LIVE-COMBUSTIBLES:
     code: structure.steel.fire-load-fixed-plus-live-combustibles
@@ -4185,3 +4731,633 @@ items:
     - revision: 1
       authoritative: 鉄骨構造 SRC柱の圧縮側鉄骨比とコンクリートの許容圧縮応力度 設計規準 指針
       explanation: 鉄骨構造 SRC柱の圧縮側鉄骨比とコンクリートの許容圧縮応力度 仕組み 図解
+  S-K6-CHAPTER-STEEL-131:
+    code: structure.steel.chapter-steel-131
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 曲げ応力度とたわみの計算 設計規準 指針
+      explanation: 建築 鉄骨構造 曲げ応力度とたわみの計算 仕組み 図解
+  S-K6-CHAPTER-STEEL-132:
+    code: structure.steel.chapter-steel-132
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 同じ荷重でたわみを減らす方法 設計規準 指針
+      explanation: 建築 鉄骨構造 同じ荷重でたわみを減らす方法 仕組み 図解
+  S-K6-CHAPTER-STEEL-013:
+    code: structure.steel.chapter-steel-013
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 鋼材の材料強度 設計規準 指針
+      explanation: 建築 鉄骨構造 鋼材の材料強度 仕組み 図解
+  S-K6-CHAPTER-STEEL-017:
+    code: structure.steel.chapter-steel-017
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 炭素鋼に関する割増しの対象 設計規準 指針
+      explanation: 建築 鉄骨構造 炭素鋼に関する割増しの対象 仕組み 図解
+  S-K6-CHAPTER-STEEL-010:
+    code: structure.steel.chapter-steel-010
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 降伏比と強度の余裕 設計規準 指針
+      explanation: 建築 鉄骨構造 降伏比と強度の余裕 仕組み 図解
+  S-K6-CHAPTER-STEEL-014:
+    code: structure.steel.chapter-steel-014
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 長期荷重に用いる鋼材の値 設計規準 指針
+      explanation: 建築 鉄骨構造 長期荷重に用いる鋼材の値 仕組み 図解
+  S-K6-CHAPTER-STEEL-015:
+    code: structure.steel.chapter-steel-015
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 鋼材のせん断と引張 設計規準 指針
+      explanation: 建築 鉄骨構造 鋼材のせん断と引張 仕組み 図解
+  S-K6-CHAPTER-STEEL-019:
+    code: structure.steel.chapter-steel-019
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 圧縮材の耐力を決める現象 設計規準 指針
+      explanation: 建築 鉄骨構造 圧縮材の耐力を決める現象 仕組み 図解
+  S-K6-CHAPTER-ALLOWABLE-STRESS-DURATION:
+    code: structure.steel.chapter-allowable-stress-duration
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 構造用鋼材の長期・短期許容応力度 設計規準 指針
+      explanation: 建築 鉄骨構造 構造用鋼材の長期・短期許容応力度 仕組み 図解
+  S-K6-CHAPTER-STEEL-021:
+    code: structure.steel.chapter-steel-021
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 すみ肉ののど断面と短期荷重 設計規準 指針
+      explanation: 建築 鉄骨構造 すみ肉ののど断面と短期荷重 仕組み 図解
+  S-K6-CHAPTER-STEEL-005:
+    code: structure.steel.chapter-steel-005
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 高強度鋼で断面を縮小した後の確認 設計規準 指針
+      explanation: 建築 鉄骨構造 高強度鋼で断面を縮小した後の確認 仕組み 図解
+  S-K6-CHAPTER-STEEL-145:
+    code: structure.steel.chapter-steel-145
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 圧縮材の細長比制限 設計規準 指針
+      explanation: 建築 鉄骨構造 圧縮材の細長比制限 仕組み 図解
+  S-K6-CHAPTER-STEEL-139:
+    code: structure.steel.chapter-steel-139
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 端部の拘束と許容圧縮応力度 設計規準 指針
+      explanation: 建築 鉄骨構造 端部の拘束と許容圧縮応力度 仕組み 図解
+  S-K6-CHAPTER-STEEL-147:
+    code: structure.steel.chapter-steel-147
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 両端固定と理論座屈長さ 設計規準 指針
+      explanation: 建築 鉄骨構造 両端固定と理論座屈長さ 仕組み 図解
+  S-K6-CHAPTER-STEEL-141:
+    code: structure.steel.chapter-steel-141
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 限界細長比の両側 設計規準 指針
+      explanation: 建築 鉄骨構造 限界細長比の両側 仕組み 図解
+  S-K6-CHAPTER-STEEL-150:
+    code: structure.steel.chapter-steel-150
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 組立圧縮材の非充腹軸 設計規準 指針
+      explanation: 建築 鉄骨構造 組立圧縮材の非充腹軸 仕組み 図解
+  S-K6-CHAPTER-STEEL-144:
+    code: structure.steel.chapter-steel-144
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 オイラー座屈と長さ 設計規準 指針
+      explanation: 建築 鉄骨構造 オイラー座屈と長さ 仕組み 図解
+  S-K6-CHAPTER-STEEL-162:
+    code: structure.steel.chapter-steel-162
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 中間横補剛の設計横力 設計規準 指針
+      explanation: 建築 鉄骨構造 中間横補剛の設計横力 仕組み 図解
+  S-K6-CHAPTER-STEEL-155:
+    code: structure.steel.chapter-steel-155
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 梁の横支点間距離 設計規準 指針
+      explanation: 建築 鉄骨構造 梁の横支点間距離 仕組み 図解
+  S-K6-CHAPTER-STEEL-157:
+    code: structure.steel.chapter-steel-157
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 横座屈を抑える断面の選択 設計規準 指針
+      explanation: 建築 鉄骨構造 横座屈を抑える断面の選択 仕組み 図解
+  S-K6-CHAPTER-STEEL-159:
+    code: structure.steel.chapter-steel-159
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 横補剛と梁端の塑性回転 設計規準 指針
+      explanation: 建築 鉄骨構造 横補剛と梁端の塑性回転 仕組み 図解
+  S-K6-CHAPTER-STEEL-137:
+    code: structure.steel.chapter-steel-137
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 曲げ座屈と局部座屈 設計規準 指針
+      explanation: 建築 鉄骨構造 曲げ座屈と局部座屈 仕組み 図解
+  S-K6-CHAPTER-STEEL-153:
+    code: structure.steel.chapter-steel-153
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 閉断面梁の許容曲げ応力度 設計規準 指針
+      explanation: 建築 鉄骨構造 閉断面梁の許容曲げ応力度 仕組み 図解
+  S-K6-CHAPTER-STEEL-169:
+    code: structure.steel.chapter-steel-169
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 塑性変形と板の寸法 設計規準 指針
+      explanation: 建築 鉄骨構造 塑性変形と板の寸法 仕組み 図解
+  S-K6-CHAPTER-COMPARE-HOLE-NORMAL:
+    code: structure.steel.chapter-compare-hole-normal
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 普通ボルトの径による孔径緩和の境界 設計規準 指針
+      explanation: 建築 鉄骨構造 普通ボルトの径による孔径緩和の境界 仕組み 図解
+  S-K6-CHAPTER-STEEL-026:
+    code: structure.steel.chapter-steel-026
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 走行桁のボルト選び 設計規準 指針
+      explanation: 建築 鉄骨構造 走行桁のボルト選び 仕組み 図解
+  S-K6-CHAPTER-STEEL-031:
+    code: structure.steel.chapter-steel-031
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 高力ボルトと力の向き 設計規準 指針
+      explanation: 建築 鉄骨構造 高力ボルトと力の向き 仕組み 図解
+  S-K6-CHAPTER-COMPARE-TENSILE-GRADE:
+    code: structure.steel.chapter-compare-tensile-grade
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 F10Tの数字が示す強さの種類 設計規準 指針
+      explanation: 建築 鉄骨構造 F10Tの数字が示す強さの種類 仕組み 図解
+  S-K6-CHAPTER-STEEL-064:
+    code: structure.steel.chapter-steel-064
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 梁継手のボルト等級 設計規準 指針
+      explanation: 建築 鉄骨構造 梁継手のボルト等級 仕組み 図解
+  S-K6-CHAPTER-STEEL-058:
+    code: structure.steel.chapter-steel-058
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 隣り合うボルトの間隔 設計規準 指針
+      explanation: 建築 鉄骨構造 隣り合うボルトの間隔 仕組み 図解
+  S-K6-CHAPTER-STEEL-071:
+    code: structure.steel.chapter-steel-071
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 接合面の密着を妨げる要因 設計規準 指針
+      explanation: 建築 鉄骨構造 接合面の密着を妨げる要因 仕組み 図解
+  S-K6-CHAPTER-STEEL-190:
+    code: structure.steel.chapter-steel-190
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 添え板とフィラー 設計規準 指針
+      explanation: 建築 鉄骨構造 添え板とフィラー 仕組み 図解
+  S-K6-CHAPTER-STEEL-192:
+    code: structure.steel.chapter-steel-192
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 フィラーの摩擦面処理 設計規準 指針
+      explanation: 建築 鉄骨構造 フィラーの摩擦面処理 仕組み 図解
+  S-K6-CHAPTER-STEEL-045:
+    code: structure.steel.chapter-steel-045
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 力の繰返しと疲労 設計規準 指針
+      explanation: 建築 鉄骨構造 力の繰返しと疲労 仕組み 図解
+  S-K6-CHAPTER-STEEL-290:
+    code: structure.steel.chapter-steel-290
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 一定荷重と疲労の検討 設計規準 指針
+      explanation: 建築 鉄骨構造 一定荷重と疲労の検討 仕組み 図解
+  S-K6-CHAPTER-STEEL-040:
+    code: structure.steel.chapter-steel-040
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 摩擦継手の疲労検討 設計規準 指針
+      explanation: 建築 鉄骨構造 摩擦継手の疲労検討 仕組み 図解
+  S-K6-CHAPTER-STEEL-046:
+    code: structure.steel.chapter-steel-046
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 小さな繰返し応力の扱い 設計規準 指針
+      explanation: 建築 鉄骨構造 小さな繰返し応力の扱い 仕組み 図解
+  S-K6-CHAPTER-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE:
+    code: structure.steel.chapter-reference-fatigue-strength-joint-type
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 接合形式別の基準疲労強さ 設計規準 指針
+      explanation: 建築 鉄骨構造 接合形式別の基準疲労強さ 仕組み 図解
+  S-K6-CHAPTER-STEEL-047:
+    code: structure.steel.chapter-steel-047
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 基準疲労強さの読み方 設計規準 指針
+      explanation: 建築 鉄骨構造 基準疲労強さの読み方 仕組み 図解
+  S-K6-CHAPTER-STEEL-054:
+    code: structure.steel.chapter-steel-054
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 アルミニウム合金梁の接合 設計規準 指針
+      explanation: 建築 鉄骨構造 アルミニウム合金梁の接合 仕組み 図解
+  S-K6-CHAPTER-STEEL-049:
+    code: structure.steel.chapter-steel-049
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 添え板と摩擦面の数 設計規準 指針
+      explanation: 建築 鉄骨構造 添え板と摩擦面の数 仕組み 図解
+  S-K6-CHAPTER-STEEL-055:
+    code: structure.steel.chapter-steel-055
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 摩擦面数と長期許容せん断応力度 設計規準 指針
+      explanation: 建築 鉄骨構造 摩擦面数と長期許容せん断応力度 仕組み 図解
+  S-K6-CHAPTER-COMPARE-SLIP-TERM:
+    code: structure.steel.chapter-compare-slip-term
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 長期と短期での一面摩擦の許容耐力 設計規準 指針
+      explanation: 建築 鉄骨構造 長期と短期での一面摩擦の許容耐力 仕組み 図解
+  S-K6-CHAPTER-STEEL-121:
+    code: structure.steel.chapter-steel-121
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 普通ボルトと溶接の併用 設計規準 指針
+      explanation: 建築 鉄骨構造 普通ボルトと溶接の併用 仕組み 図解
+  S-K6-CHAPTER-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER:
+    code: structure.steel.chapter-combined-bolt-weld-construction-order
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 高力ボルト・溶接併用継手の施工順序 設計規準 指針
+      explanation: 建築 鉄骨構造 高力ボルト・溶接併用継手の施工順序 仕組み 図解
+  S-K6-CHAPTER-STEEL-100:
+    code: structure.steel.chapter-steel-100
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 直角三角形の溶接記号 設計規準 指針
+      explanation: 建築 鉄骨構造 直角三角形の溶接記号 仕組み 図解
+  S-K6-CHAPTER-STEEL-072:
+    code: structure.steel.chapter-steel-072
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 溶着金属と溶接金属 設計規準 指針
+      explanation: 建築 鉄骨構造 溶着金属と溶接金属 仕組み 図解
+  S-K6-CHAPTER-STEEL-087:
+    code: structure.steel.chapter-steel-087
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 すみ肉の両端と有効長さ 設計規準 指針
+      explanation: 建築 鉄骨構造 すみ肉の両端と有効長さ 仕組み 図解
+  S-K6-CHAPTER-STEEL-074:
+    code: structure.steel.chapter-steel-074
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 直角に交わる板と溶込み 設計規準 指針
+      explanation: 建築 鉄骨構造 直角に交わる板と溶込み 仕組み 図解
+  S-K6-CHAPTER-STEEL-082:
+    code: structure.steel.chapter-steel-082
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 箱形断面の柱の現場継手 設計規準 指針
+      explanation: 建築 鉄骨構造 箱形断面の柱の現場継手 仕組み 図解
+  S-K6-CHAPTER-STEEL-078:
+    code: structure.steel.chapter-steel-078
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 開先の両端に付ける補助板 設計規準 指針
+      explanation: 建築 鉄骨構造 開先の両端に付ける補助板 仕組み 図解
+  S-K6-CHAPTER-STEEL-094:
+    code: structure.steel.chapter-steel-094
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 片面溶接の根元にかかる力 設計規準 指針
+      explanation: 建築 鉄骨構造 片面溶接の根元にかかる力 仕組み 図解
+  S-K6-CHAPTER-STEEL-095:
+    code: structure.steel.chapter-steel-095
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 狭い開先の有効のど厚 設計規準 指針
+      explanation: 建築 鉄骨構造 狭い開先の有効のど厚 仕組み 図解
+  S-K6-CHAPTER-STEEL-083:
+    code: structure.steel.chapter-steel-083
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 鋼製エンドタブの仮固定 設計規準 指針
+      explanation: 建築 鉄骨構造 鋼製エンドタブの仮固定 仕組み 図解
+  S-K6-CHAPTER-STEEL-092:
+    code: structure.steel.chapter-steel-092
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 繰返しに対する溶接形式 設計規準 指針
+      explanation: 建築 鉄骨構造 繰返しに対する溶接形式 仕組み 図解
+  S-K6-CHAPTER-STEEL-079:
+    code: structure.steel.chapter-steel-079
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 鋼製エンドタブの切断 設計規準 指針
+      explanation: 建築 鉄骨構造 鋼製エンドタブの切断 仕組み 図解
+  S-K6-CHAPTER-STEEL-108:
+    code: structure.steel.chapter-steel-108
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 浸透探傷で分かる範囲 設計規準 指針
+      explanation: 建築 鉄骨構造 浸透探傷で分かる範囲 仕組み 図解
+  S-K6-CHAPTER-STEEL-107:
+    code: structure.steel.chapter-steel-107
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 完全溶込み溶接の内部検査 設計規準 指針
+      explanation: 建築 鉄骨構造 完全溶込み溶接の内部検査 仕組み 図解
+  S-K6-CHAPTER-STEEL-186:
+    code: structure.steel.chapter-steel-186
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 溶接後の変形と内部に残る力 設計規準 指針
+      explanation: 建築 鉄骨構造 溶接後の変形と内部に残る力 仕組み 図解
+  S-K6-CHAPTER-STEEL-073:
+    code: structure.steel.chapter-steel-073
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 熱影響部の範囲 設計規準 指針
+      explanation: 建築 鉄骨構造 熱影響部の範囲 仕組み 図解
+  S-K6-CHAPTER-STEEL-284:
+    code: structure.steel.chapter-steel-284
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 梁端の水平ハンチ 設計規準 指針
+      explanation: 建築 鉄骨構造 梁端の水平ハンチ 仕組み 図解
+  S-K6-CHAPTER-STEEL-118:
+    code: structure.steel.chapter-steel-118
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 梁端接合部の最大曲げ耐力 設計規準 指針
+      explanation: 建築 鉄骨構造 梁端接合部の最大曲げ耐力 仕組み 図解
+  S-K6-CHAPTER-STEEL-201:
+    code: structure.steel.chapter-steel-201
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 梁端の保有耐力接合 設計規準 指針
+      explanation: 建築 鉄骨構造 梁端の保有耐力接合 仕組み 図解
+  S-K6-CHAPTER-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS:
+    code: structure.steel.chapter-metal-touch-splice-direct-transfer-fractions
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 メタルタッチ継手の直接伝達分 設計規準 指針
+      explanation: 建築 鉄骨構造 メタルタッチ継手の直接伝達分 仕組み 図解
+  S-K6-CHAPTER-STEEL-177:
+    code: structure.steel.chapter-steel-177
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 柱継手の位置 設計規準 指針
+      explanation: 建築 鉄骨構造 柱継手の位置 仕組み 図解
+  S-K6-CHAPTER-STEEL-176:
+    code: structure.steel.chapter-steel-176
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 角形鋼管柱の現場継手 設計規準 指針
+      explanation: 建築 鉄骨構造 角形鋼管柱の現場継手 仕組み 図解
+  S-K6-CHAPTER-STEEL-208:
+    code: structure.steel.chapter-steel-208
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 筋かいの取付け偏心 設計規準 指針
+      explanation: 建築 鉄骨構造 筋かいの取付け偏心 仕組み 図解
+  S-K6-CHAPTER-STEEL-211:
+    code: structure.steel.chapter-steel-211
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 筋かい接合部の破断耐力 設計規準 指針
+      explanation: 建築 鉄骨構造 筋かい接合部の破断耐力 仕組み 図解
+  S-K6-CHAPTER-STEEL-212:
+    code: structure.steel.chapter-steel-212
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 筋かいを太くした後の接合設計 設計規準 指針
+      explanation: 建築 鉄骨構造 筋かいを太くした後の接合設計 仕組み 図解
+  S-K6-CHAPTER-STEEL-214:
+    code: structure.steel.chapter-steel-214
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 片側取付けと局所的な偏心 設計規準 指針
+      explanation: 建築 鉄骨構造 片側取付けと局所的な偏心 仕組み 図解
+  S-K6-CHAPTER-STEEL-215:
+    code: structure.steel.chapter-steel-215
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 片側接合の有効断面積 設計規準 指針
+      explanation: 建築 鉄骨構造 片側接合の有効断面積 仕組み 図解
+  S-K6-CHAPTER-STEEL-218:
+    code: structure.steel.chapter-steel-218
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 対称配置と孔の控除 設計規準 指針
+      explanation: 建築 鉄骨構造 対称配置と孔の控除 仕組み 図解
+  S-K6-CHAPTER-BRACE-BOLT-COUNT-INCREASES-EFFECTIVE-AREA:
+    code: structure.steel.chapter-brace-bolt-count-increases-effective-area
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 筋かい接合のボルト本数と有効断面積 設計規準 指針
+      explanation: 建築 鉄骨構造 筋かい接合のボルト本数と有効断面積 仕組み 図解
+  S-K6-CHAPTER-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING:
+    code: structure.steel.chapter-brace-tension-yield-compression-buckling
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 ブレースの引張降伏と圧縮座屈 設計規準 指針
+      explanation: 建築 鉄骨構造 ブレースの引張降伏と圧縮座屈 仕組み 図解
+  S-K6-CHAPTER-STEEL-231:
+    code: structure.steel.chapter-steel-231
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 偏心K形の降伏順序 設計規準 指針
+      explanation: 建築 鉄骨構造 偏心K形の降伏順序 仕組み 図解
+  S-K6-CHAPTER-STEEL-224:
+    code: structure.steel.chapter-steel-224
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 圧縮側の筋かい耐力 設計規準 指針
+      explanation: 建築 鉄骨構造 圧縮側の筋かい耐力 仕組み 図解
+  S-K6-CHAPTER-STEEL-240:
+    code: structure.steel.chapter-steel-240
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 ルート2で分担率が大きい場合 設計規準 指針
+      explanation: 建築 鉄骨構造 ルート2で分担率が大きい場合 仕組み 図解
+  S-K6-CHAPTER-STEEL-241:
+    code: structure.steel.chapter-steel-241
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 ルート2で分担率が小さい場合 設計規準 指針
+      explanation: 建築 鉄骨構造 ルート2で分担率が小さい場合 仕組み 図解
+  S-K6-CHAPTER-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM:
+    code: structure.steel.chapter-braced-frame-column-brace-capacity-sum
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 筋かい付き骨組の柱・筋かい耐力の合算 設計規準 指針
+      explanation: 建築 鉄骨構造 筋かい付き骨組の柱・筋かい耐力の合算 仕組み 図解
+  S-K6-CHAPTER-STEEL-227:
+    code: structure.steel.chapter-steel-227
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 X形筋かいの水平成分 設計規準 指針
+      explanation: 建築 鉄骨構造 X形筋かいの水平成分 仕組み 図解
+  S-K6-CHAPTER-STEEL-230:
+    code: structure.steel.chapter-steel-230
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 座屈後の抵抗の変化 設計規準 指針
+      explanation: 建築 鉄骨構造 座屈後の抵抗の変化 仕組み 図解
+  S-K6-CHAPTER-STEEL-232:
+    code: structure.steel.chapter-steel-232
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 座屈拘束型のエネルギー吸収 設計規準 指針
+      explanation: 建築 鉄骨構造 座屈拘束型のエネルギー吸収 仕組み 図解
+  S-K6-CHAPTER-STEEL-270:
+    code: structure.steel.chapter-steel-270
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 耐火被覆の役割 設計規準 指針
+      explanation: 建築 鉄骨構造 耐火被覆の役割 仕組み 図解
+  S-K6-CHAPTER-STEEL-242:
+    code: structure.steel.chapter-steel-242
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 柱脚の形式の見分け方 設計規準 指針
+      explanation: 建築 鉄骨構造 柱脚の形式の見分け方 仕組み 図解
+  S-K6-CHAPTER-STEEL-250:
+    code: structure.steel.chapter-steel-250
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 露出柱脚の底板の厚さ 設計規準 指針
+      explanation: 建築 鉄骨構造 露出柱脚の底板の厚さ 仕組み 図解
+  S-K6-CHAPTER-EMBEDDED-MODEL:
+    code: structure.steel.chapter-embedded-model
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 埋込み柱脚の固定点と基礎上端 設計規準 指針
+      explanation: 建築 鉄骨構造 埋込み柱脚の固定点と基礎上端 仕組み 図解
+  S-K6-CHAPTER-STEEL-262:
+    code: structure.steel.chapter-steel-262
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 根巻き頂部の補強 設計規準 指針
+      explanation: 建築 鉄骨構造 根巻き頂部の補強 仕組み 図解
+  S-K6-CHAPTER-STEEL-254:
+    code: structure.steel.chapter-steel-254
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 柱脚自体の曲げの検討 設計規準 指針
+      explanation: 建築 鉄骨構造 柱脚自体の曲げの検討 仕組み 図解
+  S-K6-CHAPTER-STEEL-253:
+    code: structure.steel.chapter-steel-253
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 上部架構の計算モデル 設計規準 指針
+      explanation: 建築 鉄骨構造 上部架構の計算モデル 仕組み 図解
+  S-K6-CHAPTER-STEEL-258:
+    code: structure.steel.chapter-steel-258
+    research_route_history: []
+    query_history:
+    - revision: 1
+      authoritative: 建築 鉄骨構造 露出柱脚と構造特性係数 設計規準 指針
+      explanation: 建築 鉄骨構造 露出柱脚と構造特性係数 仕組み 図解

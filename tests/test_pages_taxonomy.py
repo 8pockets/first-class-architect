@@ -311,7 +311,13 @@ def test_every_central_identity_route_lands_on_a_card_or_explicit_notice(
         assert escaped_identifier in unique_ids
 
         if not resolution.principles:
-            assert f'href="k6-r3/#{escaped_identifier}"' in html
+            keys = catalog.question_editions.editions["K6-R5"].assignments
+            from_r5 = any(
+                key in keys and identifier in (key, identity.code, *identity.aliases)
+                for key, identity in catalog.identities.retired.items()
+            )
+            folder = "k6-r5" if from_r5 else "k6-r3"
+            assert f'href="{folder}/#{escaped_identifier}"' in html
             continue
         if resolution.is_split:
             opening = (
@@ -364,7 +370,7 @@ def test_every_central_identity_route_lands_on_a_card_or_explicit_notice(
     split_target = next(
         item
         for item in catalog.principles
-        if item.id == "S-K6-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM"
+        if item.id == "S-K6-BRACE-HORIZONTAL-LOAD-AXIAL-FORCE"
     )
     if split_target.editorial_status == "source_checked":
         assert f'<article class="principle-card" id="{split_target.code}"' in html

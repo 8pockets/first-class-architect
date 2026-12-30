@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
 import principle_catalog.catalog as catalog_module
+from principle_catalog.learning_plan import copy_references, load_plan, plan_html, recall_html
 from principle_catalog.subjects import SUBJECTS, home_path, subject_for
 from principle_catalog.chapters import ChapterCatalog, archived_edition, load_chapters
 from principle_catalog.figures import question_figure
@@ -469,6 +470,7 @@ def _card(
     research_queries: ResearchQueryPair | None,
     practice_html: str = "",
     priority: LearningPriority | None = None,
+    plan: dict | None = None,
 ) -> str:
     if item.question is None:
         raise ValueError(f"published principle has no confirmation question: {item.id}")
@@ -552,6 +554,18 @@ def _card(
         priority_attribute = f' data-learning-priority="{priority.rank}"'
         priority_badge = f'<span class="priority-badge" title="{description}">重要度 {priority.rank}</span>'
         priority_details = f'<p class="card-priority">{description}</p>'
+    plan_attrs = glossary = checks = ""
+    if plan:
+        entry = plan["order"][item.id]
+        plan_attrs = f' data-plan-order="{entry["planOrder"]}"'
+        if entry["manualOnly"]:
+            plan_attrs += ' data-manual-only="true"'
+        if item.id in plan["glossary"]:
+            glossary = ('<details class="study-glossary"><summary>用語を確認</summary>'
+                        f'<p>{escape(plan["glossary"][item.id])}</p></details>')
+        checks = "".join(recall_html(check) for check in plan["recalls"] if check["item"] == item.id)
+        if checks:
+            checks = f'<details class="recall-group"><summary>暗記チェック（採点外）</summary>{checks}</details>'
     chapter_label = "RC造" if chapter_title.endswith("（RC造）") else chapter_title
     return f"""
 <article class="principle-card" id="{escape(item.code)}"
@@ -569,7 +583,7 @@ def _card(
   data-progress="{escape(progress)}"
   data-source-kind="{escape(' '.join(source_kinds))}"
   data-coverage-tier="{coverage_tier.tier}"
-  data-coverage-label="{escape(coverage_tier.label)}"{priority_attribute}
+  data-coverage-label="{escape(coverage_tier.label)}"{priority_attribute}{plan_attrs}
   data-search="{escape(search_text.casefold())}">
   {legacy_anchors}
   <header class="card-header">
@@ -585,6 +599,7 @@ def _card(
   <div class="practice-question">
     <p class="print-question-number" aria-hidden="true"><span data-print-position>問{print_position}</span> [{escape(question_reference)}]</p>
     <p class="practice-question-text">{escape(item.question.prompt)}</p>
+    {glossary}
     {question_figure(item.question.figure)}
     <ul class="binary-choices">{_binary_choices(item)}</ul>
   </div>
@@ -619,6 +634,7 @@ def _card(
 
       {"" if facets.lesson else _authoritative_sources(item)}
       {_prerequisite_links(catalog, item)}
+      {checks}
       {practice_html}
     </div>
   </details>
@@ -690,6 +706,7 @@ def _taxonomy_sections(
     for item in items:
         by_subtopic.setdefault(catalog.taxonomy.assignments[item.id], []).append(item)
 
+    plan = load_plan(catalog)
     rendered_groups: list[str] = []
     for group in sorted(catalog.taxonomy.groups, key=lambda candidate: candidate.order):
         subtopic_ids = {subtopic.id for subtopic in group.subtopics}
@@ -719,6 +736,7 @@ def _taxonomy_sections(
                         for variant in (practice_variants or {}).get(item.id, ())
                     ),
                     priority=priorities.get(item.id) if priorities else None,
+                    plan=plan,
                 )
                 for item in subtopic_items
             )
@@ -827,6 +845,15 @@ def _migration_notice(
 </section>""".strip()
 
 
+def _archive_for(catalog: Catalog, identifier: str) -> str:
+    edition = catalog.question_editions.editions.get("K6-R5")
+    if edition and edition.status == "archived":
+        for key, identity in catalog.identities.retired.items():
+            if key in edition.assignments and identifier in (key, identity.code, *identity.aliases):
+                return "k6-r5"
+    return "k6-r3"
+
+
 def _identity_routes(
     catalog: Catalog,
 ) -> tuple[
@@ -854,7 +881,7 @@ def _identity_routes(
             anchor = escape(identifier)
             notices.append(
                 f'<section class="migration-notice legacy-route" id="{anchor}" data-unpublished-route>'
-                f'<h2>旧版に保存した問題です</h2><a href="k6-r3/#{anchor}">旧版の問題と記録を開く</a></section>'
+                f'<h2>旧版に保存した問題です</h2><a href="{_archive_for(catalog, identifier)}/#{anchor}">旧版の問題と記録を開く</a></section>'
             )
             continue
         if resolution.is_split:
@@ -941,7 +968,8 @@ def _legacy_section_routes(
                     f"{destination}<span>{' / '.join(status_parts)}</span></li>"
                 )
         if not destinations:
-            destinations.append(f'<li><a href="k6-r3/#section-{escape(section_id)}">旧版の項目へ</a></li>')
+            folder = "k6-r5" if "K6-R6" in catalog.question_editions.editions else "k6-r3"
+            destinations.append(f'<li><a href="{folder}/#section-{escape(section_id)}">旧版の項目へ</a></li>')
         heading = (
             "本試験知識（横断）の再分類先"
             if section_id == "K6-00"
@@ -972,7 +1000,8 @@ def _source_kind_options(catalog: Catalog | ChapterCatalog, items: tuple[Princip
         "jis",
         "aij",
         "government_spec",
-        *(_SOURCE_KIND_LABELS if isinstance(catalog, ChapterCatalog) else catalog.audit.page_kinds),
+        *_SOURCE_KIND_LABELS,
+        *(() if isinstance(catalog, ChapterCatalog) else catalog.audit.page_kinds),
     )
     return "".join(
         f'<option value="{escape(kind)}">{escape(_SOURCE_KIND_LABELS.get(kind, kind))}</option>'
@@ -1142,7 +1171,7 @@ def _research_migration_transition(
 
     if not resolution.principles:
         message = "この調査項目は旧版に保存しています。"
-        url = urljoin(base_url, f"chapters/steel/k6-r3/#{publication.code}")
+        url = urljoin(base_url, f"chapters/steel/{_archive_for(catalog, key)}/#{publication.code}")
         visible_targets.append(f'<li><a href="{escape(url)}">旧版の問題と記録</a></li>')
     elif operation == "split":
         message = "この調査項目は複数の項目へ分割されました。"
@@ -1561,9 +1590,9 @@ def _page(
         chapter_id, title = "steel", "鉄骨構造"
         published = display_principles(catalog, published_only=True)
         if archive:
-            title = "鉄骨構造（旧版 K6-R3）"
+            title = f"鉄骨構造（旧版 {catalog.question_editions.current}）"
         elif _uses_steel_archive(catalog):
-            previous_url = "k6-r3/"
+            previous_url = "k6-r5/" if "K6-R6" in catalog.question_editions.editions else "k6-r3/"
         projection = load_public_progress(archive / "public_progress.yaml") if archive else load_public_progress()
         validate_public_progress(catalog, projection)
         practice_variants = load_practice(catalog, archive / "practice.yaml") if archive else load_practice(catalog)
@@ -1576,6 +1605,8 @@ def _page(
             f"対象：教材の鉄骨構造（PDF P{catalog.manifest.first_page}-P{catalog.manifest.last_page}）"
             "＋鋼材・合成構造・耐震設計の関連論点"
         )
+        if load_plan(catalog):
+            scope_note = f"対象　{catalog.manifest.source_title}（PDF P1〜P{catalog.manifest.last_page}）"
         placeholder = "例：座屈、アンカーボルト、溶接"
     if not published:
         raise ValueError("no source-checked principles are available for publication")
@@ -1614,6 +1645,8 @@ def _page(
             f'<a id="previous-edition" href="{previous_url}">旧版の問題・お気に入り・メモ'
             f'{_action_icon("right")}</a>'
         )
+    if previous_url == "k6-r5/":
+        previous_edition_link += '<a class="earlier-edition" href="k6-r3/">さらに前の版（K6-R3）</a>'
     canonical_url = urljoin(base_url, f"chapters/{chapter_id}/")
     og_url = urljoin(base_url, "assets/og.png")
     link_base = "/" if worker else base_url
@@ -1785,6 +1818,7 @@ def _page(
         <button type="button" class="study-primary button button--primary" id="study-resume" aria-describedby="study-plan" hidden>続きから</button>
         {_favorite_link(top_url, chapter_id)}
       </div>
+      {plan_html(load_plan(catalog), catalog)}
       {previous_edition_link}
       </div>
       <div class="progress-card card card--default">
@@ -1976,7 +2010,7 @@ def _steel_history(catalog: Catalog, archived: Catalog) -> dict:
     active = {item.id: item for item in catalog.principles}
     equivalents = {}
     legacy = {}
-    issued = catalog.question_editions.editions["K6-R3"].assignments
+    issued = archived.question_editions.editions[archived.question_editions.current].assignments
     for key, item in previous.items():
         if key not in issued:
             continue
@@ -1985,6 +2019,8 @@ def _steel_history(catalog: Catalog, archived: Catalog) -> dict:
             legacy[key] = old_tier
         record = catalog.migration.retired.get(key)
         if not record or record.progress_policy != "carry_equivalent":
+            continue
+        if record.targets[0] not in active or record.targets[0] not in previous:
             continue
         target = active[record.targets[0]]
         old_target = previous[target.id]
@@ -2007,6 +2043,7 @@ def _review_items(chapters: list[tuple[str, str, Catalog | ChapterCatalog, tuple
     result = []
     for chapter_id, title, catalog, items in chapters:
         edition = None if isinstance(catalog, ChapterCatalog) else catalog.question_editions.editions[catalog.question_editions.current]
+        plan_order = load_plan(catalog).get("order", {})
         names = {sub.id: sub.title for group in catalog.taxonomy.groups for sub in group.subtopics}
         for item in items:
             section = catalog.taxonomy.assignments[item.id]
@@ -2014,6 +2051,7 @@ def _review_items(chapters: list[tuple[str, str, Catalog | ChapterCatalog, tuple
                 "chapter": chapter_id, "title": title, "section": section, "sectionTitle": names[section],
                 "itemId": item.id, "revision": _question_revision(item, display_facets(catalog, item)),
                 "number": display_question_reference(catalog, item, edition), "anchor": item.code,
+                **plan_order.get(item.id, {}),
                 "questionId": question_sheet_id(catalog, item), "prompt": item.question.prompt,
             })
     return result
@@ -2091,12 +2129,14 @@ def _chapter_home(
             </div>
           </a>
         </li>""")
+        plan_order = load_plan(catalog).get("order", {})
         index[chapter_id] = []
         for item in items:
             tier, order = _study_order(catalog, item)
             index[chapter_id].append({
                 "itemId": item.id, "revision": _question_revision(item, display_facets(catalog, item)),
                 "learningPriority": priorities[item.id].rank if priorities else None,
+                **plan_order.get(item.id, {}),
                 "tier": tier.tier, "order": order, "section": catalog.taxonomy.assignments[item.id],
                 "prerequisites": item.prerequisites,
             })
@@ -2268,12 +2308,28 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
     if worker and urlsplit(base_url).path != "/":
         raise ValueError("Workers base URL must be an HTTPS origin followed by /")
     catalog = load_catalog()
-    archive = catalog_module.MANIFEST_PATH.parent / "archive" / "k6-r3"
-    archived = None
-    transitions = {"equivalents": {}, "legacy": {}}
+    archives = {}
+    transitions = {"equivalents": {}, "legacy": {}, "archives": {}, "favorites": {}}
+    archived_rows = {}
     if _uses_steel_archive(catalog):
-        archived = catalog_module.load_catalog(archive / "manifest.yaml")
-        transitions = _steel_history(catalog, archived)
+        for edition in ("K6-R3", "K6-R5"):
+            if edition not in catalog.question_editions.editions or catalog.question_editions.current == edition:
+                continue
+            folder = edition.lower()
+            path = catalog_module.MANIFEST_PATH.parent / "archive" / folder
+            archived = catalog_module.load_catalog(path / "manifest.yaml")
+            archives[folder] = (path, archived)
+            transition = _steel_history(catalog, archived)
+            for name in ("equivalents", "legacy"):
+                transitions[name].update(transition[name])
+            transitions["archives"][folder] = {
+                p.id: _study_order(archived, p)[0].tier for p in archived.principles
+            }
+            for row in _review_items([("steel", f"鉄骨構造（旧版 {edition}）", archived, archived.principles)]):
+                key = row["itemId"]
+                if key not in catalog.identities.active:
+                    transitions["favorites"][key] = folder
+                    archived_rows[key] = {**row, "archive": folder}
     chapters = load_chapters(catalog.taxonomy.display_schema)
     exam_audit = load_exam_coverage(catalog)
     research_queries = load_research_queries(catalog)
@@ -2322,18 +2378,22 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
                 chapter_pages[f"{folder}{name}/index.html"] = _collection_page(
                     base_url, rows, worker=worker, subject=subject, mastery=name == "mastery",
                 )
-        if archived:
+        if archives:
             for name in ("chapters/steel/index.html", "index.html", "favorites/index.html", "mastery/index.html"):
                 if name not in chapter_pages:
                     continue
                 payload = transitions if name.startswith("chapters/") else {"equivalents": transitions["equivalents"]}
+                if name in {"index.html", "favorites/index.html"}:
+                    payload["favorites"] = transitions["favorites"]
                 data = json.dumps(payload, separators=(",", ":")).replace("<", "\\u003c")
                 chapter_pages[name] = chapter_pages[name].replace(
                     "</head>", f'<script type="application/json" id="steel-history">{data}</script></head>',
                 )
-            chapter_pages["chapters/steel/k6-r3/index.html"] = _page(
-                base_url, archived, archive=archive, worker=worker,
-            )
+            for folder, (path, previous) in archives.items():
+                html = _page(base_url, previous, archive=path, worker=worker)
+                chapter_pages[f"chapters/steel/{folder}/index.html"] = html.replace(
+                    'href="k6-r3/#', 'href="../k6-r3/#',
+                )
         for name, html in chapter_pages.items():
             page_path = temp / name
             page_path.parent.mkdir(parents=True, exist_ok=True)
@@ -2352,6 +2412,7 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
             encoding="utf-8",
         )
         (temp / _OUTPUT_MARKER).write_text(_OUTPUT_MARKER_CONTENT, encoding="utf-8")
+        references = copy_references(catalog, assets)
         for asset in _PUBLIC_ASSETS:
             if asset == "og.png":
                 og_source = Path(__file__).with_name("static") / asset
@@ -2376,6 +2437,9 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
                 by_key[target["itemId"]].setdefault("equivalent", []).append({
                     "itemId": old_id, "revision": target["fromRevision"],
                 })
+            (assets / "archived-items.json").write_text(
+                json.dumps(list(archived_rows.values()), ensure_ascii=False, separators=(",", ":")), encoding="utf-8",
+            )
             (assets / "review-items.json").write_text(
                 json.dumps(reviews, ensure_ascii=False, separators=(",", ":")), encoding="utf-8",
             )
@@ -2385,6 +2449,7 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
                 shutil.copy2(Path(__file__).with_name("static") / name, temp / name)
             (temp / ".assetsignore").write_text(f"/{_OUTPUT_MARKER}\n", encoding="utf-8")
             allowed = {
+                *references, "assets/archived-items.json",
                 "index.html", "404.html", "research/index.html", *chapter_pages, *_APP_FILES,
                 "history-transfer/index.html", ".assetsignore", _OUTPUT_MARKER, "assets/review-items.json",
                 *(f"assets/{asset}" for asset in (*_PUBLIC_ASSETS, *_STEEL_ASSETS, *_TRANSFER_ASSETS)),

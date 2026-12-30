@@ -52,7 +52,7 @@ def _find_section_item(
     raise AssertionError("matching catalog item not found")
 
 
-def test_display_taxonomy_assigns_every_active_card_once_to_9_by_47_tree(catalog) -> None:
+def test_display_taxonomy_assigns_every_active_card_once_to_6_by_47_tree(catalog) -> None:
     taxonomy = catalog.taxonomy
     subtopics = [
         subtopic
@@ -60,8 +60,8 @@ def test_display_taxonomy_assigns_every_active_card_once_to_9_by_47_tree(catalog
         for subtopic in group.subtopics
     ]
 
-    assert len(taxonomy.groups) == 10
-    assert len(subtopics) == 32
+    assert len(taxonomy.groups) == 6
+    assert len(subtopics) == 47
     assert set(taxonomy.assignments) == {item.id for item in catalog.principles}
     assert len(taxonomy.assignments) == len(catalog.principles)
     assert set(taxonomy.assignments.values()) == {
@@ -75,16 +75,16 @@ def test_display_taxonomy_assigns_every_active_card_once_to_9_by_47_tree(catalog
 
 
 def test_physical_source_collection_is_not_used_as_display_taxonomy(catalog) -> None:
-    formerly_cross_cutting = next(
-        item for item in catalog.principles if item.section_id == "K6-00"
+    sample = next(
+        item for item in catalog.principles if item.section_id == "K6-61"
     )
 
-    assert formerly_cross_cutting.section_title == "本試験知識（横断）"
-    assert catalog.taxonomy.assignments[formerly_cross_cutting.id].startswith(
+    assert sample.section_title == "鋼材と架構"
+    assert catalog.taxonomy.assignments[sample.id].startswith(
         "steel."
     )
-    assert catalog.taxonomy.assignments[formerly_cross_cutting.id] != (
-        formerly_cross_cutting.section_id
+    assert catalog.taxonomy.assignments[sample.id] != (
+        sample.section_id
     )
 
 
@@ -275,8 +275,8 @@ def test_physical_collection_reordering_does_not_change_semantic_audits(
 def test_source_model_exposes_pdf_and_optional_authoritative_source_kinds(catalog) -> None:
     assert all(("pdf" in item.source.kinds) == bool(item.source.pages) for item in catalog.principles)
     supplemental = [item for item in catalog.principles if not item.source.pages]
-    assert supplemental
-    assert all(item.source.authoritative_sources for item in supplemental)
+    assert not supplemental
+    assert all(item.source.authoritative_sources for item in catalog.principles)
     assert all(item.source.kinds for item in catalog.principles)
     assert all(source.kind in item.source.kinds for item in catalog.principles
                for source in item.source.authoritative_sources)

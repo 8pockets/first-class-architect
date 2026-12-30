@@ -77,8 +77,9 @@ def test_pages_default_to_all_cards_and_expose_single_and_cumulative_coverage_fi
     assert html.count(f"{catalog.question_editions.current} Q") >= len(cards)
 
 
-def test_zero_public_fire_group_shows_only_aggregate_pending_coverage(catalog) -> None:
-    queries = load_research_queries(catalog)
+def test_zero_public_fire_group_shows_only_aggregate_pending_coverage(steel_r5) -> None:
+    catalog = steel_r5
+    queries = None
     fire_subtopics = {
         subtopic.id
         for group in catalog.taxonomy.groups

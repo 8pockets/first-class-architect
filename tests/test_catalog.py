@@ -33,7 +33,7 @@ from principle_catalog.site import build_site
 from principle_catalog.study import study_brief, sync_study_items
 
 
-EXPECTED_SHA256 = "33b77550756a6994fe07ab653aaf4ab046c08765c980a62f7f555eea2cda0ec8"
+EXPECTED_SHA256 = "23096af82edda956865f8314d51ba47ef447973b2fc96fdee8bfc9b4278f1e2e"
 LOCAL_STUDY_STATE = Path(".study/state.json")
 
 
@@ -95,10 +95,10 @@ def _print_registry_digest(assignments: dict[str, int]) -> str:
 
 def test_manifest_covers_every_requested_pdf_page(catalog) -> None:
     assert catalog.manifest.source_sha256 == EXPECTED_SHA256
-    assert catalog.manifest.first_page == 158
-    assert catalog.manifest.last_page == 215
-    assert catalog.manifest.audited_pages == tuple(range(158, 216))
-    assert catalog.audit.table_pages == tuple(range(159, 176))
+    assert catalog.manifest.first_page == 1
+    assert catalog.manifest.last_page == 58
+    assert catalog.manifest.audited_pages == tuple(range(1, 59))
+    assert catalog.audit.table_pages == tuple(range(2, 19))
     assert catalog.audit.table_row_count == 167
     assert len(catalog.audit.primary_question_codes) == 167
     assert catalog.manifest.expected_total == len(catalog.principles)
@@ -217,9 +217,9 @@ def test_every_audited_content_page_and_table_row_is_cataloged(catalog) -> None:
         code for item in catalog.principles for code in item.source.question_codes
     }
 
-    assert content_pages - covered_pages == set(catalog.audit.archive_pages) == {213}
+    assert content_pages - covered_pages == set(catalog.audit.archive_pages) == set()
     assert set(catalog.audit.primary_question_codes) - question_codes == set(catalog.audit.archive_codes)
-    assert len(catalog.audit.archive_codes) == 7
+    assert len(catalog.audit.archive_codes) == 5
 
 
 def test_catalog_has_unique_ordered_ids_and_valid_prerequisites(catalog) -> None:
@@ -602,7 +602,7 @@ def test_build_is_public_read_only_and_privacy_bounded(public_site, steel_html) 
     css = (public_site / "assets/styles.css").read_text(encoding="utf-8")
 
     for label in ("答えの決め手", "間違えやすい点", "覚え方"):
-        assert html.count(f"<dt>{label}</dt>") == 177
+        assert html.count(f"<dt>{label}</dt>") == 171
     assert "Cookie・外部解析なし" in html
     assert "/Users/" not in html
     assert ".study" not in html

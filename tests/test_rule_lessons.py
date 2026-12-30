@@ -38,11 +38,11 @@ def assert_sheet_lesson(text, facets):
     assert text == "\n".join(blocks)
 
 
-def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revisions(steel, steel_r3):
+def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revisions(steel, steel_r3, steel_r5):
     from collections import Counter
 
     assert Counter(item.type for item in steel.principles) == {
-        "principle": 69, "identification": 20, "rule": 88,
+        "principle": 126, "identification": 8, "rule": 37,
     }
     rows = {row[-1]: row[8] for row in question_sheet_rows(steel, "steel", "https://test.example/")}
     demos, diagrams = set(), set()
@@ -50,7 +50,7 @@ def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revis
         facets = display_facets(steel, item)
         lesson = facets.lesson
         assert lesson and lesson.mistake and lesson.takeaway
-        if item.id in steel_r3.identities.active:
+        if item.id in steel_r5.identities.active:
             assert item.review_revision.content == _content_revision(item, facets)
             assert _question_revision(item, facets) == item.review_revision.revision
         else:
@@ -65,6 +65,13 @@ def test_all_steel_questions_have_complete_lessons_and_keep_their_approved_revis
             demos.add(lesson.demo)
         if lesson.diagram:
             diagrams.add(lesson.diagram)
+    assert demos == {"slip", "edge-min", "plate"}
+    for entry in steel_r5.principles:
+        old = display_facets(steel_r5, entry).lesson
+        if old.demo:
+            demos.add(old.demo)
+        if old.diagram:
+            diagrams.add(old.diagram)
     assert demos == {
         "slip", "bolts", "edge-min", "brace",
         "slenderness", "plate", "uplift", "damper",

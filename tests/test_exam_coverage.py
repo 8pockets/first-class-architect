@@ -21,8 +21,8 @@ def test_ten_year_audit_distinguishes_screening_and_semantic_verification(catalo
     assert audit.questions == 300
     assert audit.steel_questions == 86
     assert audit.objectives == 265
-    assert audit.verified == 197
-    assert audit.open_objectives == 68
+    assert audit.verified == 123
+    assert audit.open_objectives == 142
 
 
 @pytest.mark.fixed_catalog
@@ -59,8 +59,11 @@ def test_hysteresis_claim_requires_an_actual_figure_question(tmp_path, catalog):
 
 
 def test_original_figures_are_versioned_accessible_and_allowlisted():
-    assert FIGURE_IDS == {'hysteresis-loops-v1', 'brace-loops-v1'}
+    assert FIGURE_IDS == {'hysteresis-loops-v1', 'brace-loops-v1', 'brace-loops-v2'}
     assert question_figure(None) == ''
+    assert 'stroke-dasharray' in question_figure('brace-loops-v1')
+    for hint in ('stroke-dasharray', '破線', 'ピークが低下'):
+        assert hint not in question_figure('brace-loops-v2')
     for name in FIGURE_IDS:
         figure = question_figure(name)
         assert '<svg ' in figure and 'role="img"' in figure and 'aria-label=' in figure

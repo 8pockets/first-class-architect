@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title ｜ 章別演習・試作</title>
+<style>
+$styles
+</style>
+<style>
+[hidden] {display:none!important}
+body {margin:0;background:#f4f6f5;color:#172e35;line-height:1.7;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
+#desk {width:min(100% - 32px,740px);margin:auto;padding:36px 0 64px;overflow-wrap:anywhere}
+.mast,.line,.tools,.pager,.exercise>header {display:flex;gap:12px;align-items:center;justify-content:space-between}
+.mast h1 {margin:0;font-size:clamp(24px,5vw,31px);font-weight:750;letter-spacing:.04em}
+.edition {font-size:12px;letter-spacing:.08em;color:#206457;font-weight:700}
+.tally {font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.picker {display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin:18px 0}
+.picker label {font-size:12px;font-weight:600;color:#4b6466;min-width:0}
+#desk select,.tools button,.pager button {color:#193334;background:white;font:inherit;border-radius:10px;border:1px solid #cbd8d6;min-height:44px;padding:6px 12px;cursor:pointer}
+#desk select {display:block;width:100%;margin-top:4px;font-size:14px;text-overflow:ellipsis}
+.line,.foot {font-size:12px;color:#4c6465;margin:8px 0}
+#meter {height:4px;border-radius:4px;background:#dce4e1;margin:6px 0 16px;overflow:hidden}
+#bar {height:100%;background:#197565}
+.exercise {padding:clamp(18px,4vw,32px);border:1px solid #dde5e2;background:white;box-shadow:0 4px 18px #193e3506;border-radius:18px}
+.exercise>header {justify-content:start;font-size:13px;color:#546669;margin:0}
+.exercise>header strong {font-size:18px;letter-spacing:.055em;color:#185e52}
+.exercise .priority {margin-left:auto;font-size:12px;background:#e5f3ed;color:#175e50;border-radius:6px;padding:3px 10px;font-weight:650}
+.exercise h2 {margin:9px 0 12px;font-size:14px;font-weight:600;color:#52686b;line-height:1.5}
+.exercise .practice-question-text {font-size:clamp(17px,2.7vw,20px);line-height:1.8;margin:0 0 20px;font-weight:600;color:#192f35}
+.exercise .binary-choices li + li::before {display:none}
+.exercise .binary-choices {border:0;display:grid;grid-template-columns:1fr;gap:10px;padding:0;list-style:none;margin:0}
+.exercise .choice-button {display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:58px;padding:13px 15px;background:white;border:1px solid #c7d5d1;border-radius:12px;color:#183037;font-size:16px;line-height:1.6;opacity:1}
+.exercise .choice-button:not(:disabled):hover {border-color:#1b7869;background:#f4faf8}
+.exercise .choice-label {display:inline-grid;place-items:center;flex:none;border-radius:8px;width:29px;height:29px;color:#255951;background:#edf4f1;font-size:14px;font-weight:bold}
+.exercise .choice-button.right {background:#e9f6ef;border-color:#267866}
+.exercise .choice-button.wrong {background:#fff3ef;border-color:#c0684f}
+.exercise .right .choice-label {background:#246655;color:white}
+.exercise .wrong .choice-label {background:#ad4835;color:white}
+.tools {justify-content:center;margin-top:10px}
+.tools button {font-size:14px;border-color:transparent;color:#455e63;font-weight:600}
+.tools button:hover {background:#f3f6f5}
+.pager {margin:18px 0}
+#desk summary{cursor:pointer;color:#0c6656;line-height:1.6;padding:10px 0}
+#desk details{margin-bottom:10px}
+.recall{background:#f0f6f3;color:#193c3b;margin:12px 0 18px;padding:16px;border-radius:10px}
+.recall p{margin:10px 0 0}.recall details{margin:0!important}
+.pager button {min-width:100px;font-size:15px;font-weight:600}
+.pager #next {background:#185f54;color:#fff;border-color:transparent}
+.pager button:disabled {opacity:.42;cursor:default}
+.result {border-top:1px solid #e3e9e6;padding:18px 0 4px;font-size:18px;color:#195a4e;font-weight:bold}
+.reference {font-size:13px;color:#405d62;margin-bottom:18px}
+#desk .rule-lesson {margin:0}
+#desk .rule-lesson, #desk .rule-lesson dd {min-width:0}
+#desk .lesson-sources {overflow-wrap:anywhere}
+#desk :focus-visible {outline:3px solid #309185;outline-offset:3px}
+@media(max-width:600px){
+ #desk{width:calc(100% - 24px);padding:18px 0 28px}
+ .picker{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6px 10px;margin:12px 0}
+ #desk select{font-size:16px;margin:1px 0;padding:6px}
+ .exercise{padding:16px;border-radius:14px}
+ .exercise .choice-button{padding:10px 12px}
+ .exercise .practice-question-text{line-height:1.7;margin-bottom:14px}
+ .exercise h2{margin:6px 0 10px}
+ .tally{font-size:12px}
+ .foot{text-align:center}
+}
+</style>
+</head>
+<body>
+<main id="desk">
+  <div class="mast"><div><div class="edition">$edition ・ ローカル試作</div><h1>$title</h1></div>
+    <div class="tally" id="tally" aria-live="polite"></div></div>
+  <label>演習範囲<select id="phase">$phases<option value="">演習の全問</option></select></label>
+  <div class="picker">
+    <label>項目<select id="topic"><option value="">すべての項目</option></select></label>
+    <label>優先度<select id="rank"><option value="">すべて</option></select></label>
+    <label>並び順<select id="order"><option value="number">問題番号順</option><option value="order" selected>学習順</option></select></label>
+    <label>仮番号<select id="jump"></select></label>
+  </div>
+  <div class="line"><span id="position"></span><span>全$count問 ・ 記録は保存しません</span></div>
+  <div id="meter"><div id="bar"></div></div>
+  <noscript>解答するにはブラウザの JavaScript を有効にしてください。</noscript>
+  <p id="empty" hidden>この条件に合う問題はありません。項目か優先度を変更してください。</p>
+  $cards
+  <div class="pager"><button id="prev">← 前の問題</button><button id="next">次の問題 →</button></div>
+  $appendix
+  <p class="foot">「分からない」でその場で解説を開けます。再読み込みすると解答はリセットされます。</p>
+</main>
+$memory_viewer
+<script>$viewer</script>
+<script>$demos</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const all = Array.from(document.querySelectorAll('.exercise'));
+  const phase = byId('phase');
+  const topic = byId('topic'), rank = byId('rank'), order = byId('order'), jump = byId('jump');
+  const responses = new Map();
+  let queue, current, updateHash;
+  for (const name of new Set(all.map(q => q.dataset.topic))) topic.add(new Option(name, name));
+  for (const name of ['S','A','B','C']) {
+    if (all.some(q => q.dataset.rank === name)) rank.add(new Option(name, name));
+  }
+  rank.disabled = rank.options.length === 1;
+  function score() {
+    const good = all.filter(q => responses.get(q) === q.dataset.correct).length;
+    byId('tally').textContent = '解答 ' + responses.size + '　正解 ' + good;
+  }
+  function select(q) {
+    if (current) current.hidden = true;
+    current = q;
+    byId('empty').hidden = !!q;
+    const index = queue.indexOf(q);
+    byId('prev').disabled = index <= 0;
+    byId('next').disabled = index < 0 || index === queue.length - 1;
+    byId('position').textContent = (index+1) + ' / ' + queue.length + ' 問';
+    byId('bar').style.width = (q ? (index+1)*100/queue.length : 0) + '%';
+    if (q) {
+      q.hidden = false;
+      jump.value = q.dataset.number;
+      // Avoid excessive History API calls during rapid keyboard navigation in Safari.
+      clearTimeout(updateHash);
+      updateHash = setTimeout(() => {
+        if (q === current) history.replaceState(null, '', '#' + q.dataset.number);
+      }, 150);
+    }
+    window.scrollTo(0,0);
+  }
+  function filter(target) {
+    if (target) phase.value = target.dataset.phase;
+    queue = all.filter(q => (!phase.value || q.dataset.phase === phase.value || q.dataset.unit === phase.value
+                          || (phase.value === '通常' && q.dataset.phase !== '苦手別'))
+                          && (!topic.value || q.dataset.topic === topic.value)
+                          && (!rank.value || q.dataset.rank === rank.value));
+    if (order.value === 'order') queue.sort((a,b) =>
+      (['初回','追加','苦手別'].indexOf(a.dataset.phase) - ['初回','追加','苦手別'].indexOf(b.dataset.phase))
+      || a.dataset.order - b.dataset.order);
+    jump.replaceChildren(...queue.map(q => new Option(q.dataset.number, q.dataset.number)));
+    jump.disabled = !queue.length;
+    select(queue.includes(target) ? target : queue[0]);
+  }
+  function visit(q) {
+    if (!q) return;
+    if (!queue.includes(q)) {
+      topic.value = rank.value = '';
+      filter(q);
+    } else select(q);
+  }
+  phase.onchange = () => { topic.value = rank.value = ''; filter(); };
+  for (const field of [topic,rank,order]) field.onchange = () => filter();
+  jump.onchange = () => select(queue[jump.selectedIndex]);
+  byId('prev').onclick = () => select(queue[queue.indexOf(current)-1]);
+  byId('next').onclick = () => select(queue[queue.indexOf(current)+1]);
+  window.addEventListener('hashchange', () => visit(all.find(q => q.dataset.number === location.hash.slice(1))));
+  byId('desk').addEventListener('click', event => {
+    const control = event.target.closest('[data-answer-choice],[data-unknown],[data-retry],[data-prerequisite-link]');
+    if (!control || !current || !current.contains(control)) return;
+    if (control.dataset.prerequisiteLink) {
+      event.preventDefault();
+      visit(byId(control.dataset.prerequisiteLink));
+      return;
+    }
+    const q = current, correct = q.dataset.correct, picked = control.dataset.answerChoice;
+    const retry = control.hasAttribute('data-retry');
+    const panel = q.querySelector('[data-answer-disclosure]');
+    if (retry) {
+      responses.delete(q);
+      panel.querySelectorAll('.recall details').forEach(d => { d.open = false; });
+    } else responses.set(q, picked || '?');
+    q.querySelectorAll('[data-answer-choice]').forEach(button => {
+      const letter = button.dataset.answerChoice;
+      button.disabled = !retry;
+      button.classList.toggle('right', !retry && letter === correct);
+      button.classList.toggle('wrong', letter === picked && picked !== correct);
+      button.setAttribute('aria-expanded', String(!retry));
+    });
+    q.querySelector('[data-unknown]').hidden = !retry;
+    q.querySelector('[data-retry]').hidden = retry;
+    panel.hidden = retry;
+    panel.toggleAttribute('open', !retry);
+    const result = picked === correct ? '正解' : picked ? '不正解' : '解説';
+    panel.querySelector('.result').textContent = retry ? '' : result + '　答えは ' + correct;
+    panel.dispatchEvent(new Event('toggle'));
+    score();
+  });
+  score();
+  const start = new URLSearchParams(location.search).get('course');
+  if (start && [...phase.options].some(opt => opt.value === start)) phase.value = start;
+  filter(all.find(q => q.dataset.number === location.hash.slice(1) &&
+    (!start || phase.value === q.dataset.phase)));
+  if (start) visit(all.find(q => q.dataset.number === location.hash.slice(1)));
+})();
+</script>
+</body>
+</html>

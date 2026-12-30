@@ -34,7 +34,7 @@ def test_public_coverage_backlog_is_the_exact_unpublished_primary_code_gap(catal
     ]
 
     assert backlog["priority"] == 1
-    assert backlog["count"] == len(codes) == 7
+    assert backlog["count"] == len(codes) == 5
     assert backlog["status"] == "archive_only"
     assert codes == expected
     assert len(codes) == len(set(codes))
@@ -104,7 +104,8 @@ def test_resolved_authoritative_backlog_uses_allowed_sources_and_preserves_origi
     assert data["authoritative_source_backlog"]["status"] == "resolved"
 
 
-def test_atomicity_source_gap_is_resolved_without_deleting_its_original_audit_trail(catalog) -> None:
+def test_atomicity_source_gap_is_resolved_without_deleting_its_original_audit_trail(steel_r5) -> None:
+    catalog = steel_r5
     data = _backlog()
     backlog = data["initial_snapshot"]["source_gap_backlog"]
     assert isinstance(backlog, dict)

@@ -59,3 +59,8 @@ def steel_html(public_site) -> str:
 @pytest.fixture(scope="session")
 def steel_cards(steel_html):
     return cards_by_code(steel_html)
+
+
+@pytest.fixture(scope="session")
+def steel_r5():
+    return load_catalog(Path("data/principles/steel/archive/k6-r5/manifest.yaml"))
