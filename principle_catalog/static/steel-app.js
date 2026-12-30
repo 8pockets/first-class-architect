@@ -17,6 +17,17 @@ function sessionLabel(key) {
 }
 const login = $("steel-login");
 const logout = $("steel-logout");
+const logoutDialog = document.createElement("dialog");
+logoutDialog.className = "sheet logout-dialog";
+logoutDialog.setAttribute("aria-labelledby", "logout-title");
+logoutDialog.innerHTML = `
+  <form method="dialog">
+    <h2 id="logout-title">ログアウトしますか？</h2>
+    <p hidden>未同期の学習記録は、次にログインしたときに送信します。</p>
+    <button type="submit" autofocus>キャンセル</button>
+    <button type="submit" class="study-primary" value="logout">ログアウトする</button>
+  </form>`;
+document.body.append(logoutDialog);
 const accountStatus = $("steel-account-status");
 const syncStatus = $("steel-sync-status");
 const conflictPanel = $("steel-conflicts");
@@ -131,6 +142,7 @@ function resumePending() {
   }
 }
 function disconnect(message) {
+  logoutDialog.close();
   for (const pending of background.values()) pending.disconnect();
   background.clear();
   auth?.controller.abort();
@@ -156,6 +168,7 @@ const store = createSteelStore({
       return;
     }
     pendingCount = pending;
+    logoutDialog.querySelector("p").hidden = !pending;
     login.hidden = connected;
     logout.hidden = !connected;
     showStartupError();
@@ -249,6 +262,19 @@ function onCredential({ credential }) {
 }
 
 logout.addEventListener("click", () => {
+  const menu = logout.closest("details");
+  if (menu) {
+    menu.open = false;
+    menu.querySelector("summary").focus({ preventScroll: true });
+  }
+  logoutDialog.returnValue = "";
+  logoutDialog.showModal();
+});
+logoutDialog.addEventListener("click", (event) => {
+  if (event.target === logoutDialog) logoutDialog.close();
+});
+logoutDialog.addEventListener("close", () => {
+  if (logoutDialog.returnValue !== "logout" || !store.signedIn) return;
   // An offline logout must survive a reload until the browser can clear the cookie.
   localStorage.setItem(LOGOUT_PENDING, "true");
   disconnect(pendingCount ? "ログアウトしました。未同期の記録は再ログイン後に送信します。" : "ログアウトしました。");

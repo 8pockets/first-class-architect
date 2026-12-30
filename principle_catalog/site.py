@@ -1435,7 +1435,7 @@ def _account_controls(worker: bool, *, home: bool = False) -> tuple[str, str]:
     account = f"""
     <div class="steel-account">
       {"" if home else _LOGIN_SLOT}
-      <button type="button" id="steel-logout" aria-label="ログアウト" title="ログアウト" hidden>
+      <button type="button" id="steel-logout" aria-label="ログアウト" title="ログアウト" aria-haspopup="dialog" hidden>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M9 12h12m-5-5 5 5-5 5"/>
