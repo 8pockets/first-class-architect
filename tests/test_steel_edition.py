@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+from principle_catalog.edition_history import edition_directory
 from principle_catalog.catalog import display_facets
 from principle_catalog.site import _question_revision, _steel_history
 
@@ -63,9 +64,8 @@ def test_only_equivalent_questions_project_history(catalog_source, steel_r3):
 def test_r6_keeps_only_equivalent_ids_and_archives_the_rest(catalog_source, steel_r5, public_site):
     from principle_catalog.learning_plan import load_plan
 
-    from pathlib import Path
     from principle_catalog.catalog import load_catalog
-    catalog_source = load_catalog(Path("data/principles/steel/archive/k6-r6/manifest.yaml"))
+    catalog_source = load_catalog(edition_directory("K6-R6") / "manifest.yaml")
     assert catalog_source.question_editions.current == "K6-R6"
     old, new = _revisions(steel_r5), _revisions(catalog_source)
     retained = set(old) & set(new)
@@ -76,9 +76,8 @@ def test_r6_keeps_only_equivalent_ids_and_archives_the_rest(catalog_source, stee
     assert catalog_source.question_editions.editions["K6-R5"].assignments == previous
     assert {previous[key] for key in retained}.isdisjoint({8, 24, 58, 69, 74, 79, 82, 93, 109, 161, 164, 165})
     assert {16, 27, 39, 41, 43, 45, 85, 90, 95, 103, 104} <= {previous[key] for key in retained}
-    before = (public_site / "chapters/steel/k6-r5/index.html").read_text()
+    assert not (public_site / "chapters/steel/k6-r5/index.html").exists()
     for item in steel_r5.principles:
-        assert f'data-study-id="{item.id}"' in before
         if item.id in retained:
             continue
         record = catalog_source.migration.retired[item.id]

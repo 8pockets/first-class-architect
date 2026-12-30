@@ -81,13 +81,14 @@
    # 固定教材専用の検査は .github/workflows/regression.yml の独立ジョブで確認する。
    # 手元で再現する場合も別の一時コピーだけを固定教材に差し替える。
    uv run --locked python -m principle_catalog build --target workers --base-url "$BASE"
+   uv run --locked python "$SKILL/scripts/check_records.py" --chapter "$CHAPTER"
    uv run --locked python -m principle_catalog export-question-sheet --chapter "$CHAPTER" \
      --base-url "$BASE" > "$WORK/export.json"
    uv run --locked python "$SKILL/scripts/check_chapter.py" --chapter "$CHAPTER" --base-url "$BASE" \
      --trial "$TRIAL" --export "$WORK/export.json" --reviews _site-worker/assets/review-items.json
    ```
 
-2. 外部書き込みの直前に、依頼範囲、操作権限、反映先と対象差分が一致することを確認する。`docs/principle-catalog.md` の「Google Sheetsへの保存と照合」に従い、利用可能なSheets連携で [科目に対応する非公開ブック](../../../../docs/setup.md#本番ブックのタブ名) の「章のタイトル＋の問題一覧」に正式出力を保存する。`export-question-sheet` は出力のみ。試作のJSONは使わない。A:Xの24列、M列の問題IDとX列の学習IDを照合する。N列の理解メモの式・保護・入力規則、L列のリンク先、O列のメモ、P・Q列、R:Wの画像・出典・着目点も確認し、手入力と既存行を保つ。学習記録や他章のタブには書き込まない。
+2. 外部書き込みの直前に、依頼範囲、操作権限、反映先と対象差分が一致することを確認する。`docs/principle-catalog.md` の「Google Sheetsへの保存と照合」に従い、利用可能なSheets連携で [科目に対応する非公開ブック](../../../../docs/setup.md#本番ブックのタブ名) の「章のタイトル＋の問題一覧」に正式出力を保存する。`export-question-sheet` は出力のみ。試作のJSONは使わない。A:Xの24列、M列の問題IDとX列の学習IDを照合する。N列の理解メモの式・保護・入力規則、L列のリンク先、O列のメモ、P・Q列、R:Wの画像・出典・着目点も確認し、手入力と既存行を保つ。学習記録や他章のタブには書き込まない。改訂を含む場合は[旧問の保存と検証](records.md)を適用し、「旧問題保管」と章別タブを照合する。
 3. 構造は公開できる画像と出典・着目点の組を問題IDで照合し、該当するR〜W列に保存する。ローカル試作のSVGは自動では登録されない。保存先から見出し付きA:Xを未整形の値で読み直す。照合用のローカルコピーだけでデータ行のN列を空文字にし、二次元配列または `values` 付きJSONを一時領域の `$WORK/sheet.json` に置く。上の `check_chapter.py` に `--sheet "$WORK/sheet.json"` を加えて全行をM列で照合する。値の検査対象はA:M・O:Q・X。数式・保護・リンク先・メモ・画像は別途再読して確認する。不一致や未検証のままマージしない。
 4. 新章の変更だけをコミット・pushし、対象リポジトリのmain宛てにPRを作成する。最新のPR差分と `validate` の成功を確認してマージする。マージ先の `Validate principle catalog` で `validate` と `deploy-production` の完了、実際の配信と疎通検証を確認する。新しいmainが先行するとジョブが成功しても配信を省略するため、その場合は変更を含む後続の配信を追う。
 5. 配信された版と同じビルドを基準に、GETでTOP、新章のURL・固定リンク、既存章、`/api/v1/health` の200、未ログインの `/api/v1/steel/state` の401を確認する。章のHTMLと設問・正答・解説・出典を照合し、登録した画像はキャッシュ更新後の `/api/v1/explanation-images/<章ID>` と画面で確認する。既存学習IDと版が維持されていることを確認する。Sheetsの最新値で `$WORK/sheet.json` を作り直し、本番の公開データと突き合わせる。

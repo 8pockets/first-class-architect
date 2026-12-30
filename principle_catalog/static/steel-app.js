@@ -42,6 +42,9 @@ let auth;
 let clearingSession;
 let afterLogin;
 let pendingCount = 0;
+let records = [];
+const recordMode = $("saved-records") ? "all" : $("favorite-chapters") && !$("mastery-items") ? "stars" : "";
+
 
 // A request can fail after the browser has already reported that it is online.
 function retryLater(error, attempt, run) {
@@ -65,7 +68,8 @@ async function request(path, { method = "GET", body, signal, credential, keepali
   const headers = {};
   if (credential) headers.Authorization = `Bearer ${credential}`;
   if (body !== undefined) headers["Content-Type"] = "application/json";
-  const response = await fetch(`/api/v1/${path}`, {
+  const query = recordMode && path === route + "/state" ? "?records=" + recordMode : "";
+  const response = await fetch(`/api/v1/${path}${query}`, {
     method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store", redirect: "error", signal, keepalive,
   });
   if (!response.ok) {
@@ -76,7 +80,9 @@ async function request(path, { method = "GET", body, signal, credential, keepali
     if (retry) error.retryAfter = /^\d+$/.test(retry) ? Number(retry) * 1000 : Math.max(0, Date.parse(retry) - Date.now());
     throw error;
   }
-  return response.json();
+  const data = await response.json();
+  if (recordMode && path === route + "/state" && !signal?.aborted) records = data.records ?? [];
+  return data;
 }
 
 function describeValue(key, value) {
@@ -148,6 +154,7 @@ function disconnect(message) {
   auth?.controller.abort();
   auth = undefined;
   afterLogin = undefined;
+  records = [];
   store.disconnect();
   accountStatus.textContent = message;
 }
@@ -192,6 +199,7 @@ globalThis.ArchitectSteel = {
     return connect(undefined, 0, globalThis.ArchitectStartup.signal);
   },
   savedTier: (id) => store.storage.getItem(tierKey(id)),
+  get records() { return store.signedIn ? records : []; },
   get favoriteDates() { return store.favoriteDates; },
   get signedIn() { return store.signedIn; },
   get owner() { return store.owner; },
@@ -350,7 +358,8 @@ async function loadLogin(attempt = 0) {
 
 // Load the page code before checking the cookie so that even a connection
 // lost during the check leaves the public view and its retry controls usable.
-if ($("chapter-list")) await import("./chapter-home.js");
+if ($("saved-records")) await import("./records.js");
+else if ($("chapter-list")) await import("./chapter-home.js");
 else if ($("favorite-chapters")) await import("./favorite-page.js");
 else {
   await Promise.all([import("./catalog.js"), import("./study-navigation.js")]);

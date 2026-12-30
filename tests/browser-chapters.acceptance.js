@@ -352,10 +352,8 @@ async (page) => {
     await desktop.goto(pages + oldAnchor);
     await desktop.waitForURL(pages + "chapters/steel/" + oldAnchor);
     const oldLink = desktop.locator('[id="' + oldAnchor.slice(1) + '"] a');
-    check(await oldLink.getAttribute("href") === "k6-r3/" + oldAnchor, "Missing original steel archive");
-    await oldLink.click();
-    await desktop.waitForURL(pages + "chapters/steel/k6-r3/" + oldAnchor);
-    await desktop.locator('[id="' + oldAnchor.slice(1) + '"]').waitFor();
+    check(await oldLink.getAttribute("href") === "../../records/" + oldAnchor,
+      "Missing handoff to signed-in records");
     check(errors.length === 0, errors.join("\n"));
     return "Worker 320px and Pages 1280px: chapter counts, isolated sets, next-day review, and legacy URLs passed";
   } finally {

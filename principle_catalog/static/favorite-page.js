@@ -14,13 +14,7 @@ const index = JSON.parse($("favorite-items").textContent);
 // Both cross-chapter lists load the very same cards. Only membership and
 // order differ: favorites are live, mastery is a snapshot until refiltered.
 const mastery = $("mastery-items") ? JSON.parse($("mastery-items").textContent) : null;
-const archives = JSON.parse($("steel-history")?.textContent || "{}").favorites ?? {};
-if (!mastery) {
-  for (const id of Object.keys(archives)) {
-    const chapter = id.startsWith("structure.") ? id.split(".")[1] : "steel";
-    index[chapter]?.push(id);
-  }
-}
+const saved = $("past-favorites");
 const pageName = mastery ? "習熟度別の問題" : "お気に入り";
 const items = Object.entries(index).flatMap(([chapter, ids]) => ids.map(itemId => ({ chapter, itemId })));
 const chapters = new Map(items.map(item => [item.itemId, item.chapter]));
@@ -38,8 +32,8 @@ let dates = new Map();
 // in their original position for this visit, including across chapter changes.
 const retained = new Map();
 
-function loadChapter(chapter, archive) {
-  const key = archive ? chapter + "/" + archive : chapter;
+function loadChapter(chapter) {
+  const key = chapter;
   if (loading.has(key)) return loading.get(key);
   const url = chapterUrl(key);
   const task = (async () => {
@@ -65,9 +59,7 @@ function prepareCard(card) {
   reference.textContent = number.textContent;
   const tab = tabs.find(button => button.dataset.favoriteChapter === chapter);
   number.replaceChildren(tab.dataset.label + " ", reference);
-  const archive = archives[card.dataset.studyId];
-  const url = chapterUrl(archive ? chapter + "/" + archive : chapter);
-  if (archive) card.querySelector(".question-number").textContent = "旧版 " + reference.textContent;
+  const url = chapterUrl(chapter);
   for (const link of card.querySelectorAll("[data-principle-link], [data-prerequisite-link]")) {
     link.href = new URL(link.getAttribute("href"), url).href;
   }
@@ -85,12 +77,12 @@ function matchingLevels() {
   }).map(item => item.itemId));
 }
 
-function showCounts(matches) {
-  $("favorite-count").textContent = `（${matches.size}問）`;
+function showCounts(matches, past) {
+  $("favorite-count").textContent = `（${matches.size + past.length}問）`;
   for (const tab of tabs) {
     const chapter = tab.dataset.favoriteChapter;
     const count = chapter ? index[chapter].filter(id => matches.has(id)).length : matches.size;
-    tab.querySelector("span").textContent = String(count);
+    tab.querySelector("span").textContent = String(count + past.filter(r => !chapter || r.chapter === chapter).length);
   }
 }
 
@@ -119,6 +111,7 @@ async function render() {
   retry.hidden = true;
   status.textContent = "";
   if (!signedIn) {
+    if (saved) { saved.replaceChildren(); saved.hidden = true; }
     dates.clear();
     retained.clear();
     visible = [];
@@ -134,9 +127,29 @@ async function render() {
   try {
     if (!mastery) dates = favoriteDates(items);
     const matches = mastery ? matchingLevels() : dates;
-    showCounts(matches);
+    const past = mastery ? [] : (cloud?.records ?? []).filter(row => cloud.favoriteDates.has(row.itemId));
+    showCounts(matches, past);
     const requested = new URL(location.href).searchParams.get("chapter");
     const chapter = requested && Object.hasOwn(index, requested) ? requested : "";
+    const selectedPast = past.filter(row => !chapter || row.chapter === chapter);
+    if (saved) {
+      saved.hidden = !selectedPast.length;
+      saved.replaceChildren();
+      if (selectedPast.length) {
+        const heading = document.createElement("summary");
+        heading.textContent = `出題を終了したお気に入り（${selectedPast.length}問）`;
+        const list = document.createElement("details");
+        list.append(heading);
+        for (const row of selectedPast) {
+          const link = document.createElement("a");
+          link.href = new URL("../records/#" + row.anchor, location.href).href;
+          link.textContent = row.number + "　" + row.sectionTitle;
+          list.append(link);
+        }
+        list.open = !matches.size || Boolean(chapter && !index[chapter].some(id => matches.has(id)));
+        saved.append(list);
+      }
+    }
     const sameTab = tabs.some(tab => tab.dataset.favoriteChapter === chapter && tab.getAttribute("aria-pressed") === "true");
     for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.favoriteChapter === chapter));
     const ordered = mastery ? [...matches] : sortedFavorites(new Map([...dates, ...retained])).map(([id]) => id);
@@ -146,7 +159,7 @@ async function render() {
       visible = [];
       catalog.showCards([], { preserveAnswers: true });
       catalog.root.hidden = actions.hidden = true;
-      empty.hidden = false;
+      empty.hidden = Boolean(selectedPast.length);
       if (!mastery) $("empty-favorites-title").textContent = (chapter ? "このチャプターの" : "") + "お気に入りはまだありません。";
       return;
     }
@@ -161,7 +174,7 @@ async function render() {
     const missing = ids.filter(id => !mounted.has(id));
     if (missing.length) {
       if (!visible.length) status.textContent = "問題を読み込んでいます…";
-      const cards = await Promise.all(missing.map(async id => (await loadChapter(chapters.get(id), archives[id])).get(id)));
+      const cards = await Promise.all(missing.map(async id => (await loadChapter(chapters.get(id))).get(id)));
       if (current !== generation) return;
       if (cards.some(card => !card)) throw new Error("Missing question");
       const fragment = document.createDocumentFragment();

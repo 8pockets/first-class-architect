@@ -8,12 +8,16 @@
 
 | チャプター | 参照範囲 |
 | --- | --- |
-| 鉄骨構造 | K6-R7の171問。章別PDF「06_鉄骨構造.pdf」P1〜58。骨格47問、標準82問、発展42問。[演習順と補足](../data/principles/steel/learning-plan.yaml)は初回112問・追加36問・手動23問・採点外9問。[K6-R6](../data/principles/steel/archive/k6-r6/manifest.yaml)と同じ判断169問の学習ID・学習版を維持。Q006・039は新規ID。旧版の記録と途中セットは各版で確認できる。 [鉄骨の公式出題照合](./research/steel-official-exam-coverage.md) |
-| 荷重・外力 | [K4-R2の100問](../data/principles/chapters/loads.yaml)。骨格26問、標準54問、発展20問。比較問題12問を末尾に追加。章別PDF「04_荷重・外力.pdf」、各問の法令・告示と規準を参照。[旧版104問](../data/principles/chapters/archive/k4-r1/loads.yaml)のうち84問は学習IDと学習版を維持。判断を変えた4問は新規IDを使う。13問は関連する解説にまとめ、3問は旧版で参照する。旧版の記録と途中のセットは `chapters/loads/k4-r1/` で確認できる。 |
-| 構造計画 | [K5-R2の73問](../data/principles/chapters/planning.yaml)。骨格23問、標準36問、発展14問。比較問題9問を末尾に追加。章別PDF「05_構造計画.pdf」、本試験の図表と各問の告示を参照。[旧版81問](../data/principles/chapters/archive/k5-r1/planning.yaml)から51問の学習IDと学習版を維持。10問を別の判断に改め、3問を新設。残る20問は他問や解説にまとめた。旧版は `chapters/planning/k5-r1/` で参照できる。 |
-| RC造 | [K7-R4の177問](../data/principles/chapters/rc.yaml)。章別PDF「07_鉄筋コンクリート構造.pdf」P1〜94。骨格45問、標準89問、発展43問。[演習計画](../data/principles/chapters/learning-plans/rc/learning-plan.yaml)は初回110問・追加63問・手動4問・採点外22問・補足29項目。[K7-R3](../data/principles/chapters/archive/k7-r3/rc.yaml)と同じ判断173問は学習ID・学習版を維持。Q006・040・137・144は新規ID。 |
-| 木質構造 | [K10-R2の59問](../data/principles/chapters/timber.yaml)。骨格21問、標準25問、発展13問。比較問題13問を末尾に追加。章別PDF「10_木質構造.pdf」、公式問題の図表、改正後の施行令・告示・確認申請マニュアルを参照。[旧版58問](../data/principles/chapters/archive/k10-r1/timber.yaml)のうち35問は学習IDと学習版を維持。9問を差し替え、2問を新設。14問はほかの設問や解説に統合した。旧版は `chapters/timber/k10-r1/` で参照できる。 |
+| 鉄骨構造 | K6-R7の171問。章別PDF「06_鉄骨構造.pdf」P1〜58。骨格47問、標準82問、発展42問。[演習順と補足](../data/principles/steel/learning-plan.yaml)は初回112問・追加36問・手動23問・採点外9問。[K6-R6](https://github.com/8pockets/first-class-architect/blob/bb2c4660b230656a92da7db369929dd78fdd8d70/data/principles/steel/archive/k6-r6/manifest.yaml)と同じ判断169問の学習ID・学習版を維持。Q006・039は新規ID。 [鉄骨の公式出題照合](./research/steel-official-exam-coverage.md) |
+| 荷重・外力 | [K4-R2の100問](../data/principles/chapters/loads.yaml)。骨格26問、標準54問、発展20問。比較問題12問を末尾に追加。章別PDF「04_荷重・外力.pdf」、各問の法令・告示と規準を参照。[旧版104問](https://github.com/8pockets/first-class-architect/blob/bb2c4660b230656a92da7db369929dd78fdd8d70/data/principles/chapters/archive/k4-r1/loads.yaml)のうち84問は学習IDと学習版を維持。判断を変えた4問は新規IDを使う。13問は関連する解説にまとめ、3問は出題を終了。 |
+| 構造計画 | [K5-R2の73問](../data/principles/chapters/planning.yaml)。骨格23問、標準36問、発展14問。比較問題9問を末尾に追加。章別PDF「05_構造計画.pdf」、本試験の図表と各問の告示を参照。[旧版81問](https://github.com/8pockets/first-class-architect/blob/bb2c4660b230656a92da7db369929dd78fdd8d70/data/principles/chapters/archive/k5-r1/planning.yaml)から51問の学習IDと学習版を維持。10問を別の判断に改め、3問を新設。残る20問は他問や解説にまとめた。 |
+| RC造 | [K7-R4の177問](../data/principles/chapters/rc.yaml)。章別PDF「07_鉄筋コンクリート構造.pdf」P1〜94。骨格45問、標準89問、発展43問。[演習計画](../data/principles/chapters/learning-plans/rc/learning-plan.yaml)は初回110問・追加63問・手動4問・採点外22問・補足29項目。[K7-R3](https://github.com/8pockets/first-class-architect/blob/bb2c4660b230656a92da7db369929dd78fdd8d70/data/principles/chapters/archive/k7-r3/rc.yaml)と同じ判断173問は学習ID・学習版を維持。Q006・040・137・144は新規ID。 |
+| 木質構造 | [K10-R2の59問](../data/principles/chapters/timber.yaml)。骨格21問、標準25問、発展13問。比較問題13問を末尾に追加。章別PDF「10_木質構造.pdf」、公式問題の図表、改正後の施行令・告示・確認申請マニュアルを参照。[旧版58問](https://github.com/8pockets/first-class-architect/blob/bb2c4660b230656a92da7db369929dd78fdd8d70/data/principles/chapters/archive/k10-r1/timber.yaml)のうち35問は学習IDと学習版を維持。9問を差し替え、2問を新設。14問はほかの設問や解説に統合した。 |
 | 地盤・基礎構造 | [K11-R1の115問](../data/principles/chapters/foundation.yaml)。骨格31問、標準60問、発展24問。章別PDF「11_地盤・土質.pdf」「12_基礎構造.pdf」、各問の告示・設計指針と公式問題を参照。[参考画像用の比較表](../principle_catalog/foundation_tables.py)はビルド時にSVGとして出力する。 |
+
+## 改訂前の教材と学習記録
+
+各章の正本と学習画面は現行問だけを扱う。[旧教材の保存先](../principle_catalog/edition_history.py)には公開時点のコミットを登録する。発行済み番号・識別子・学習版と移行の根拠を維持する。学習IDと学習版を引き継ぐのは判断と正答が同じ場合に限る。[旧問の保存手順](../.agents/skills/architect-questions/references/records.md)に沿って改訂前後を照合する。
 
 ## 作問と出典確認
 
@@ -118,6 +122,10 @@
 4. O列「学習優先度」にはM列のIDで照合した `rank` を文字列として、`note` をセルのメモとして別に書き込む。優先度だけの更新ではA:Nを保つ。N列に空欄を含めた一括書き込みは避ける。
 5. P列「前提問題」は同じ章・版の番号を `Q001、Q002` の形式で記入し、指定なしは空欄とする。章別の演習順を指定した鉄骨構造では、Q列の1〜148を通常出題に使い、149〜171を苦手別として手動選択に限る。RC造は1〜173が通常出題、174〜177が苦手別。Q列「新規導入順（全層）」は全層を未着手から始めたときの順番を数値で記入する。本人の着手や復習は含まない。問題の追加、優先度や前提の変更時は章全体を再出力して差分を反映し、行の並びは保つ。
 6. 保存後に見出しと更新行を読み直す。A:Xの列順、A列の採番、M列とX列それぞれの一意性を確認し、追加行のA:Mとリンク先、既存行の更新箇所、O列とメモ、P列、Q列、X列をエクスポートと照合する。N列は同じ行のX列を参照していることと、既存の理解メモが保たれていることを確認する。計算エラーがないことと保存件数を報告し、アクセスできない場合や不一致が残る場合は未完了の範囲を示す。
+
+### 旧問を保管する
+
+章別タブには現行問だけを置く。現行から外れる学習IDの行は同じブックの「旧問題保管」へ一度だけコピーし、A:Xの値・注記・数式と保護設定を再読照合してから元の行を除く。L列は本人の学習記録へのリンクに更新する。表示用フィルターで隠れた行も含めてM・X列を照合する。学習記録タブの行は変更しない。
 
 ### 解説画像を登録・差し替えする
 

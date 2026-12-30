@@ -196,7 +196,8 @@ def archived_edition(chapter: ChapterCatalog) -> tuple[Path, ChapterCatalog] | N
     }.get((chapter.id, chapter.question_edition))
     if previous_edition is None:
         return None
-    directory = CHAPTERS_PATH / "archive" / previous_edition.lower()
+    from principle_catalog.edition_history import edition_directory
+    directory = edition_directory(previous_edition)
     previous = _load_chapter(directory / f"{chapter.id}.yaml", chapter.taxonomy.display_schema)
     if previous.question_edition != previous_edition:
         validation._fail(directory, f"expected archived {chapter.id} edition {previous_edition}")

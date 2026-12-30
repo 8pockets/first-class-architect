@@ -122,6 +122,8 @@ jobs:
         run: uv run --locked python -m principle_catalog build --output _site
       - name: Build Worker static assets
         run: uv run --locked python -m principle_catalog build --target workers --base-url "$PRODUCTION_URL"
+      - name: Check read-only record boundaries
+        run: uv run --locked python .agents/skills/architect-questions/scripts/check_records.py
       - name: Typecheck and test Worker
         env:
           WRANGLER_SEND_METRICS: "false"
@@ -136,7 +138,9 @@ jobs:
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: worker-static-assets
-          path: _site-worker/
+          path: |
+            _site-worker/
+            _site-worker-records.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
@@ -178,7 +182,7 @@ jobs:
         uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
         with:
           name: worker-static-assets
-          path: _site-worker
+          path: .
       - name: Deploy Worker and static assets
         id: publish
         env:

@@ -1,17 +1,17 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { chromium, webkit } from "playwright";
 import { googleMock } from "../worker/test/mock-google.mjs";
 import { mockLoginScript, startMockSite } from "../worker/test/mock-runtime.mjs";
 
-// The fixed CI catalog contains K6-R3 as its current edition.
-const hasArchive = existsSync("_site-worker/chapters/steel/k6-r3/index.html");
-const hasRCArchive = existsSync("_site-worker/chapters/rc/k7-r1/index.html");
-// Memo and favorite scenarios open the first card, which changes across editions.
-const firstRC = JSON.parse(readFileSync("_site-worker/assets/review-items.json", "utf8"))
-  .find(item => item.chapter === "rc").questionId;
-const edgeKey = hasArchive ? "S-K6-EDGE-PROCESS" : "S-K6-BOLT-MINIMUM-EDGE-DISTANCE";
+// Use the edition being served. Neither production nor the fixed CI fixture needs old pages.
+const reviews = JSON.parse(readFileSync("_site-worker/assets/review-items.json", "utf8"));
+const edition = reviews.find(item => item.chapter === "steel").number.split(" ")[0];
+const legacy = edition === "K6-R3";
+const rc = reviews.find(item => item.chapter === "rc");
+const firstRC = rc.questionId;
+const edgeKey = legacy ? "S-K6-BOLT-MINIMUM-EDGE-DISTANCE" : "S-K6-EDGE-PROCESS";
 const state = "/api/v1/steel/state";
 const gsi = "https://accounts.google.com/gsi/client";
 const phone = { width: 390, height: 844 };
@@ -493,7 +493,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.ok(left.height >= 44 && right.height >= 44 && left.x + left.width <= right.x);
     assert.ok(Math.abs(left.y - right.y) <= 1);
     assert.ok((await related.boundingBox()).y - left.y <= 50);
-    assert.match(await related.textContent(), hasArchive ? /M22の高力ボルト孔径の上限/ : /ボルトの最大縁端距離/);
+    assert.match(await related.textContent(), legacy ? /ボルトの最大縁端距離/ : /M22の高力ボルト孔径の上限/);
     assert.ok(await field.isHidden() && await save.isHidden() && await cancel.isHidden());
 
     await source.tap();
@@ -784,19 +784,18 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.ok(await credit.isVisible());
   });
 
-  for (const legacy of hasArchive ? [false, true] : [true]) {
-    const steelPath = legacy && hasArchive ? "/chapters/steel/k6-r3/" : "/chapters/steel/";
-    const edition = legacy ? "K6-R3" : "K6-R5";
+  {
+    const steelPath = "/chapters/steel/";
     it(edition + " keeps rule experiments separate from answers", async t => {
       const { page, login, requests } = await open(t);
       await page.goto(steelPath + "?view=list&type=rule");
       await login.waitFor();
       const cards = page.locator(".principle-card:visible");
-      assert.equal(await cards.count(), legacy ? 142 : 70);
-      assert.equal(await cards.locator(".rule-lesson").count(), legacy ? 142 : 70);
+      assert.equal(await cards.count(), legacy ? 142 : 37);
+      assert.equal(await cards.locator(".rule-lesson").count(), legacy ? 142 : 37);
       assert.equal(await cards.locator(".rule-demo svg").count(), 0);
       const demo = kind => page.locator(`[data-demo="${kind}"]`);
-      const kinds = legacy ? ["slip", "bolts", "edge-min", "edge-max", "brace"] : ["slip", "edge-min", "brace"];
+      const kinds = legacy ? ["slip", "bolts", "edge-min", "edge-max", "brace"] : ["edge-min"];
       for (const kind of kinds) {
         const card = cards.filter({ has: demo(kind) });
         await card.locator("[data-answer-disclosure]").evaluate(node => { node.open = true; });
@@ -850,19 +849,18 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
         return results;
       });
       for (const result of Object.values(checks)) assert.ok(result.reset);
-      assert.deepEqual(checks.slip.values, ["0.45"]);
+      if (legacy) assert.deepEqual(checks.slip.values, ["0.45"]);
       if (legacy) assert.deepEqual(checks.bolts.values, ["5本以上", "4本以上", "3本以上", "2本以上"]);
       assert.deepEqual(checks["edge-min"].values,
         [22, 18, 28, 22, 34, 26, 38, 28, 44, 32, 49, 36].map(n => n + "mm以上"));
       if (legacy) assert.deepEqual(checks["edge-max"].values,
         Array.from({ length: 39 }, (_, i) => Math.min(72 + 6 * i, 150) + "mm以下"));
-      assert.deepEqual(checks.brace.values, ["1.0倍", "1.1倍", "1.2倍", "1.3倍", "1.4倍", "1.5倍", "1.5倍", "1.5倍"]);
+      if (legacy) assert.deepEqual(checks.brace.values, ["1.0倍", "1.1倍", "1.2倍", "1.3倍", "1.4倍", "1.5倍", "1.5倍", "1.5倍"]);
       assert.deepEqual(await readOriginal(), initial);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), phone.width);
-      await demo("brace").locator(".demo-drawing button").last().click();
+      await demo(legacy ? "brace" : "edge-min").locator(".demo-drawing button").last().click();
       await page.locator(".image-viewer[open] svg").waitFor();
       await page.locator(".image-viewer header button").click();
-      if (legacy && hasArchive) return;
       const edge = cards.filter({ has: demo("edge-min") });
       const credit = edge.locator('.lesson-sources a[href="https://source.test/minimum"]');
       await edge.locator(".lesson-sources > summary").click();
@@ -879,35 +877,25 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       await page.goto(steelPath + "?view=list&type=principle");
       await login.waitFor();
       const cards = page.locator(".principle-card:visible");
-      assert.equal(await cards.count(), legacy ? 104 : 65);
+      assert.equal(await cards.count(), legacy ? 104 : 126);
       const experiments = cards.locator(".rule-demo");
-      assert.equal(await experiments.count(), legacy ? 6 : 5);
+      assert.equal(await experiments.count(), legacy ? 6 : 2);
       assert.equal(await experiments.locator("svg").count(), 0);
-      if (!legacy) {
-        const bolts = experiments.and(page.locator('[data-demo="bolts"]'));
-        await bolts.locator("xpath=ancestor::details[@data-answer-disclosure]").evaluate(node => { node.open = true; });
-        await bolts.locator(".demo-result").waitFor();
-        const values = await bolts.evaluate(panel => {
-          const results = [];
-          for (const faces of [1, 2]) for (const period of ["long", "short"]) {
-            panel.querySelector(`[data-param="faces"][data-value="${faces}"]`).click();
-            panel.querySelector(`[data-param="period"][data-value="${period}"]`).click();
-            results.push(panel.querySelector(".demo-result strong").textContent.replace(/\s/g, ""));
-          }
-          panel.querySelector("[data-demo-reset]").click();
-          return results;
-        });
-        assert.deepEqual(values, ["5本以上", "4本以上", "3本以上", "2本以上"]);
-      }
       const snapshot = () => page.evaluate(() => ({
         answers: [...document.querySelectorAll(".answer-key, [data-answer-result]")].map(el => el.textContent),
         stored: { ...localStorage },
       }));
       await cards.filter({ has: page.locator(".rule-demo") }).locator("[data-answer-disclosure]")
         .evaluateAll(nodes => nodes.forEach(node => { node.open = true; }));
-      await page.waitForFunction(count => document.querySelectorAll(".rule-demo .demo-result").length === count, legacy ? 6 : 5);
+      await page.waitForFunction(count => document.querySelectorAll(".rule-demo .demo-result").length === count, legacy ? 6 : 2);
       const before = await snapshot();
-      const isolated = experiments.and(page.locator(':not([data-demo="bolts"])'));
+      if (!legacy) {
+        const slip = experiments.and(page.locator('[data-demo="slip"]'));
+        await slip.locator('[data-param="faces"][data-value="1"]').click();
+        assert.equal((await slip.locator(".demo-result strong").textContent()).trim(), "0.45");
+        await slip.locator("[data-demo-reset]").click();
+      }
+      const isolated = experiments.and(page.locator(':not([data-demo="slip"])'));
       const results = await isolated.evaluateAll(panels => panels.map(panel => {
         const result = () => panel.querySelector(".demo-result strong").textContent.replace(/\s/g, "");
         const first = result(), samples = [];
@@ -930,13 +918,14 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
         return { kind: panel.dataset.demo, samples, first, compared, reset: result() === first &&
           panel.querySelector(".demo-comparison").hidden && panel.querySelector("[data-demo-reset]").disabled };
       }));
-      const expected = {
-        ...(legacy ? { "yield-ratio": ["65％", ["65％", "90％"]] } : {}),
+      const plate = ["10", ["30", "24", "20", "約17.143", "15", "約13.333", "12", "約10.909", "10", "約9.231", "約8.571", "8", "7.5"]];
+      const expected = legacy ? {
+        "yield-ratio": ["65％", ["65％", "90％"]],
         slenderness: ["100", Array.from({ length: 26 }, (_, i) => String(25 + i * 5))],
-        plate: ["10", ["30", "24", "20", "約17.143", "15", "約13.333", "12", "約10.909", "10", "約9.231", "約8.571", "8", "7.5"]],
+        plate,
         uplift: ["10kN", Array.from({ length: 31 }, (_, i) => (30 - i) + "kN")],
         damper: ["7mm", Array.from({ length: 11 }, (_, i) => (10 - i) + "mm")],
-      };
+      } : { plate };
       assert.deepEqual(results.map(row => row.kind).sort(), [...Object.keys(expected), ...(legacy ? ["plate"] : [])].sort());
       for (const row of results) {
         assert.deepEqual([row.first, row.samples], expected[row.kind], row.kind);
@@ -965,11 +954,8 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       "rc-spacing": ["100mm", { 1000: "100mm", 1001: "150mm" }],
       "rc-pitch": ["220mm", { 480: "240mm", 500: "250mm", 520: "250mm" }],
     };
-    const hasR2 = existsSync("_site-worker/chapters/rc/k7-r2/index.html");
     const latest = { ...current, "rc-spacing": original["rc-spacing"] };
-    await checkRCDemos(page, login, "/chapters/rc/", hasR2 ? latest : hasRCArchive ? current : original);
-    if (hasR2) await checkRCDemos(page, login, "/chapters/rc/k7-r2/", current);
-    if (hasRCArchive) await checkRCDemos(page, login, "/chapters/rc/k7-r1/", original);
+    await checkRCDemos(page, login, "/chapters/rc/", rc.number.startsWith("K7-R1 ") ? original : latest);
   });
 
   async function checkRCDemos(page, login, path, expected) {

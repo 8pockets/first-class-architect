@@ -3,13 +3,13 @@ import { chapterSubject, sheetId, type Subject } from "./subjects.ts";
 import { sortedFavorites } from "../../principle_catalog/static/favorites.js";
 import { REPORT_LAYOUT, SheetsError, type Report, type SheetsClient } from "./sheets.ts";
 
-type Question = {
+export type Question = {
   archive?: string; manualOnly?: boolean;
   equivalent?: { itemId: string; revision: string }[];
   chapter: string; title: string; section: string; sectionTitle: string;
   itemId: string; revision: string; number: string; anchor: string; prompt: string;
 };
-type Operation = { id: string; key: string; value: string | null; at: string; parents: string[] };
+export type Operation = { id: string; key: string; value: string | null; at: string; parents: string[] };
 const inJapan = (date: Date) => new Date(date.getTime() + 9 * 3600000).toISOString().slice(0, 19).replace("T", " ");
 type Counts = { chapter: string; section: string; tried: number; weak: number; improving: number; recovered: number };
 const PERFORMANCE = 152400001, GROUPS = 152400002, PLAN = 152400003, FAVORITES = 152400004, MASTERY = 152400005;
@@ -143,8 +143,10 @@ function favoritesReport(questions: Question[], favoriteDates: Map<string, strin
   for (const [itemId, at] of sortedFavorites(favoriteDates)) {
     const q = byId.get(itemId);
     if (!q) continue;
-    const path = q.archive ? q.chapter + "/" + q.archive : q.chapter;
-    const question = { text: q.number, uri: new URL(`/chapters/${path}/#${q.anchor}`, origin).href };
+    const subject = chapterSubject(q.chapter);
+    const home = subject === "structure" ? "/" : `/subjects/${subject}/`;
+    const path = q.archive ? home + "records/" : `/chapters/${q.chapter}/`;
+    const question = { text: q.number, uri: new URL(path + "#" + q.anchor, origin).href };
     favorites.rows.push([inJapan(new Date(at)), q.title, question, q.sectionTitle, q.prompt, values.get(NOTE + itemId) ?? ""]);
   }
   return favorites;
@@ -153,16 +155,11 @@ function favoritesReport(questions: Question[], favoriteDates: Map<string, strin
 // A slow write from another device can land after a newer one. Check the
 // append-only history after publishing and converge without retrying any answers.
 export async function refreshReports(env: Env, origin: string, sheets: SheetsClient, initial: Operation[],
-  readLatest: () => Promise<Operation[]>, subject: Subject = "structure") {
+  readLatest: () => Promise<Operation[]>, subject: Subject = "structure", retired: Question[] = []) {
   const asset = await env.ASSETS.fetch(new URL("/assets/review-items.json", origin));
   if (!asset.ok) throw new Error("Unavailable question metadata");
   const questions = (await asset.json<Question[]>()).filter(q => chapterSubject(q.chapter) === subject);
-  if (questions.some(q => (q.chapter === "steel" && Number(/^K6-R(\d+) /.exec(q.number)?.[1]) >= 6) ||
-      (q.chapter === "rc" && Number(/^K7-R(\d+) /.exec(q.number)?.[1]) >= 3))) {
-    const archive = await env.ASSETS.fetch(new URL("/assets/archived-items.json", origin));
-    if (!archive.ok) throw new Error("Unavailable question archive");
-    questions.push(...(await archive.json<Question[]>()).filter(q => chapterSubject(q.chapter) === subject));
-  }
+  questions.push(...retired.filter(q => chapterSubject(q.chapter) === subject));
   let operations = initial;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {

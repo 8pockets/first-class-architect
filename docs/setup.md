@@ -4,6 +4,8 @@
 
 ## ローカルのモック検証
 
+Gitの履歴を含むチェックアウトを使う。浅いクローンでは `git fetch --unshallow` で旧教材の保存コミットを取得する。ビルドはGitから一時フォルダへ過去の教材を復元する。Workerの標準ビルドでは、公開先の `_site-worker/` と同じ階層に `_site-worker-records.json` を作る。後者は個人情報を含まない旧問の資料で、Workerのコードだけに組み込む。公開フォルダには配置しない。
+
 Python 3.11以上、`uv`、Node.js 22.12以上を使う。リポジトリのルートで依存関係を入れ、静的ファイルとローカル検証用のWorkerバンドルを生成する。
 
 ```sh
@@ -17,6 +19,7 @@ npm run test:worker-runtime
 npm exec -- playwright install chromium webkit
 npm run test:pwa
 npm run test:subjects
+npm run test:records
 npm run dev:mock
 ```
 

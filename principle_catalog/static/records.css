@@ -1,0 +1,25 @@
+.records-page main { max-width: var(--study-measure); margin: 0 auto; padding: var(--pad) var(--gutter) 52px; }
+.records-page h2 { margin: 0 0 6px; font-size: 19px; }
+.record-help, #record-message { margin: 6px 0 12px; font-size: 14px; color: var(--ink-soft); }
+#record-filters:not([hidden]) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 14px; }
+#record-filters select { min-width: 0; min-height: 44px; padding: 8px; font-size: 15px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+#record-list { display: grid; gap: 10px; }
+.record-item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; scroll-margin-top: 76px; min-width: 0; }
+.record-item[open] { border-color: var(--blue); }
+.record-item > summary { cursor: pointer; position: relative; padding: 14px 34px 14px 15px; display: grid; gap: 7px; list-style: none; }
+.record-item > summary::-webkit-details-marker { display:none; }
+.record-item > summary::after { content:""; position: absolute; top: calc(50% - 5px); right: 17px; height: 8px; width: 8px; border-bottom: 2px solid var(--ink-soft); border-right: 2px solid var(--ink-soft); transform: rotate(45deg); }
+.record-item[open] > summary::after { transform: rotate(225deg); }
+.record-info { display: flex; align-items: center; gap: 5px 9px; flex-wrap: wrap; font-size: 12px; color: var(--ink-soft); }
+.record-info span:first-child { font-weight: 700; color: var(--blue); }
+.record-star { color: var(--gold); }
+.record-content { border-top: 1px solid var(--line); padding: 0 15px 16px; overflow-wrap: anywhere; line-height: 1.75; }
+.record-content h3 { margin: 16px 0 6px; font-size: 15px; color: var(--blue); }
+.record-content p { margin: 6px 0; }
+.record-content ol { padding-left: 1.75em; list-style: upper-alpha; }
+.record-content .answer-content { display: block; max-width: 100%; margin: 0; padding: 0; }
+.record-content svg { max-width: 100%; height: auto; }
+.saved-note { white-space: pre-wrap; padding: 12px; background: var(--wash); border-radius: 12px; }
+.record-log { margin: 0; padding: 0; font-size: 14px; }
+.record-log li { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; border-top: 1px solid var(--line); padding: 8px 0; }
+.record-log time { color: var(--ink-soft); }

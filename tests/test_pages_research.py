@@ -958,14 +958,21 @@ def test_research_page_shows_exact_provisional_content_and_keeps_root_confirmed_
         for item in display_principles(catalog, published_only=True)
     )
 
+    from principle_catalog.chapters import archived_edition
+    from principle_catalog.site import _uses_steel_archive
+    handoffs = {home_path(subject_for(c.id)) + "records/index.html"
+                for c in extra_chapters if archived_edition(c)}
+    if _uses_steel_archive(catalog):
+        handoffs.add("records/index.html")
+    for handoff in handoffs:
+        page = (public_site / handoff).read_text()
+        assert "architect-study.8pockets.workers.dev/" in page and "location.hash" in page
+        assert "principle-card" not in page
+
     assert {
         page.relative_to(public_site).as_posix() for page in public_site.rglob("*.html")
     } == {
-        "index.html", "404.html", "research/index.html", "chapters/steel/index.html", "chapters/steel/k6-r3/index.html", "chapters/steel/k6-r5/index.html", "chapters/steel/k6-r6/index.html",
-        "chapters/rc/k7-r1/index.html", "chapters/rc/k7-r2/index.html", "chapters/rc/k7-r3/index.html",
-        "chapters/loads/k4-r1/index.html",
-        "chapters/planning/k5-r1/index.html",
-        "chapters/timber/k10-r1/index.html",
+        *handoffs, "index.html", "404.html", "research/index.html", "chapters/steel/index.html",
         *(f"chapters/{chapter.id}/index.html" for chapter in extra_chapters),
         *(home_path(subject_for(c.id)) + route + "index.html"
           for c in extra_chapters for route in ("", "favorites/", "mastery/")),
