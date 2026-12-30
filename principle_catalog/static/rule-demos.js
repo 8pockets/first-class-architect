@@ -17,6 +17,8 @@
     "loads-brace-share": { share: 50 },
     "loads-site-gain": { period: 0.8 },
     "loads-depth": { depth: 24 },
+    "foundation-soil-spring": { multiplier: 1 },
+    "foundation-rigidity": { multiplier: 1 },
     "timber-quantity": { length: 13 },
     "timber-balance": { smaller: 0.8 },
     "rc-order": { limit: 0.8 },
@@ -128,6 +130,10 @@
         return track("period", "建物の固有周期", 0.16, 1.12, 0.008, [0.4, 0.64, 0.8, 0.864, 1], s, lessons[kind].format);
       case "loads-depth":
         return track("depth", "地盤面からの深さ", 0, 32, 1, [0, 10, 20, 24, 32], s, lessons[kind].format);
+      case "foundation-soil-spring":
+      case "foundation-rigidity":
+        return track("multiplier", kind === "foundation-rigidity" ? "杭の曲げ剛性" : "水平地盤反力係数",
+          0.5, 4, 0.5, [0.5, 1, 2, 4], s, lessons[kind].format);
       case "timber-quantity":
         return track("length", "存在壁量", 10, 18, 1, [11, 13, 14, 15], s, lessons[kind].format);
       case "timber-balance":
@@ -563,7 +569,37 @@
   const scaffoldFiling = days => days < 60 ? "期間で除外" : "届出が必要";
   const removalFiling = area => area > 10 ? "必要" : "不要";
   const recyclingFiling = area => area >= 80 ? "必要" : "不要";
+  function pileResponse(soil) {
+    const factor = v => Number(v.toFixed(2)) + "倍";
+    // For constant head load and width, M ∝ (EI / kh)^(1/4), y ∝ (EI kh³)^(-1/4).
+    const ratios = v => [v ** (soil ? -0.25 : 0.25), v ** (soil ? -0.75 : -0.25)];
+    const label = soil ? "地盤の係数" : "杭の曲げ剛性";
+    return {
+      lab: label + "を変えると、杭頭の曲げと移動はどう変わる？",
+      prompt: "回転を固定した長い杭で、杭幅と水平力は一定です。初めの値を1倍とします。",
+      format: factor,
+      art: ({ multiplier }) => {
+        const [moment, shift] = ratios(multiplier);
+        return wallBars("杭頭曲げ" + factor(moment) + "、水平変位" + factor(shift),
+          [["基準", 1, ink], ["曲げ", +moment.toFixed(2), blue], ["水平変位", +shift.toFixed(2), accent]], 1.8);
+      },
+      result: ({ multiplier }) => {
+        const [moment, shift] = ratios(multiplier);
+        return ["杭頭の曲げモーメント", factor(moment), "水平変位は" + factor(shift) + "です。" +
+          (multiplier === 1 ? "倍率を変えて比べましょう。" :
+            soil ? "地盤の係数を上げると曲げも変位も減ります。" : "杭を硬くすると曲げは増し、変位は減ります。")];
+      },
+      table: ({ multiplier }) => {
+        const [moment, shift] = ratios(multiplier);
+        return comparison([[label, "1倍", factor(multiplier)], ["曲げ", "1倍", factor(moment)],
+          ["水平変位", "1倍", factor(shift)]]);
+      },
+    };
+  }
+
   const lessons = {
+    "foundation-soil-spring": pileResponse(true),
+    "foundation-rigidity": pileResponse(false),
     "construction-scaffold": {
       lab: "59日の計画を1日延ばすと？",
       format: v => v + "日",
