@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { chromium, webkit } from "playwright";
@@ -8,6 +8,9 @@ import { mockLoginScript, startMockSite } from "../worker/test/mock-runtime.mjs"
 // The fixed CI catalog contains K6-R3 as its current edition.
 const hasArchive = existsSync("_site-worker/chapters/steel/k6-r3/index.html");
 const hasRCArchive = existsSync("_site-worker/chapters/rc/k7-r1/index.html");
+// Memo and favorite scenarios open the first card, which changes across editions.
+const firstRC = JSON.parse(readFileSync("_site-worker/assets/review-items.json", "utf8"))
+  .find(item => item.chapter === "rc").questionId;
 const edgeKey = hasArchive ? "S-K6-EDGE-PROCESS" : "S-K6-BOLT-MINIMUM-EDGE-DISTANCE";
 const state = "/api/v1/steel/state";
 const gsi = "https://accounts.google.com/gsi/client";
@@ -19,8 +22,9 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     google = await googleMock({ imageRows: {
       鉄骨構造の問題一覧: [[edgeKey, "https://image.test/minimum",
         "https://source.test/minimum", "孔の中心から縁までの寸法です。"]],
-      RC造の問題一覧: [["RC-K7-BEAM-FLEXURE-SHEAR", "https://image.test/beam", "https://source.test/beam",
-        "梁端のひび割れを確認。", "https://image.test/missing", "https://source.test/other", "表示できない図"]],
+      RC造の問題一覧: [...new Set([firstRC, "RC-K7-BEAM-FLEXURE-SHEAR"])].map(id =>
+        [id, "https://image.test/beam", "https://source.test/beam", "梁端のひび割れを確認。",
+          "https://image.test/missing", "https://source.test/other", "表示できない図"]),
     } });
     runtime = startMockSite(google, { https: true });
     base = (await runtime.ready).origin;
