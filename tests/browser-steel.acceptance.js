@@ -191,6 +191,9 @@ async (page) => {
     blockLogout = true;
     await pc.locator("#study-session-menu > summary").click();
     await pc.getByRole("button", { name: "ログアウト", exact: true }).click();
+    const dialog = pc.getByRole("dialog", { name: "ログアウトしますか？" });
+    await dialog.getByText(/未同期の学習記録/).waitFor();
+    await dialog.getByRole("button", { name: "ログアウトする" }).click();
     await pc.getByText(/未同期の記録は再ログイン後に送信/).waitFor();
     check(await pc.locator("#study-resume").isHidden(), "Logged-out page displayed a private set");
     check(await pc.locator(".understanding-note textarea").first().inputValue() === "", "Private note was left in the logged-out DOM");
@@ -383,6 +386,7 @@ async (page) => {
     check((await guest.locator("h1").innerText()).length > 0, "Research page didn't render");
     const loggedOut = phone.waitForResponse((res) => res.request().method() === "DELETE" && res.url().endsWith("/auth/session"));
     await phone.locator("#steel-logout").click();
+    await phone.getByRole("button", { name: "ログアウトする" }).click();
     check((await loggedOut).ok(), "Logout did not clear the browser session");
     await phone.reload();
     await phone.getByRole("button", { name: "モックでログイン" }).waitFor();

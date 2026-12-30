@@ -16,6 +16,14 @@ const state = "/api/v1/steel/state";
 const gsi = "https://accounts.google.com/gsi/client";
 const phone = { width: 390, height: 844 };
 
+function logoutDialog(page) {
+  return page.getByRole("dialog", { name: "ログアウトしますか？" });
+}
+
+async function confirmLogout(page) {
+  await logoutDialog(page).getByRole("button", { name: "ログアウトする" }).click();
+}
+
 for (const engine of [webkit, chromium]) describe(engine.name(), () => {
   let browser, runtime, base, loginScript, google;
   before(async () => {
@@ -1338,7 +1346,50 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
       assert.ok(await page.locator(".catalog-about-content").isHidden());
     }
     await logout.click();
+    await confirmLogout(page);
     await login.waitFor();
+  });
+
+  it("keeps the session until logout is confirmed from the header or study menu", async t => {
+    const { page, login, synced, requests } = await open(t);
+    await page.goto("/");
+    await login.click();
+    await synced();
+    requests.length = 0;
+    const logout = page.locator("#steel-logout");
+    const dialog = logoutDialog(page);
+    const cancel = dialog.getByRole("button", { name: "キャンセル" });
+    await logout.click();
+    assert.ok(await cancel.evaluate(button => button === document.activeElement));
+    await cancel.click();
+    await dialog.waitFor({ state: "hidden" });
+    await logout.click();
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+    await logout.click();
+    await page.touchscreen.tap(5, 5);
+    await dialog.waitFor({ state: "hidden" });
+    assert.ok(await page.locator("#overall-progress").isVisible());
+
+    await page.goto("/chapters/rc/");
+    await synced();
+    await page.locator("#study-start").click();
+    const menu = page.locator("#study-session-menu > summary");
+    await menu.click();
+    await logout.click();
+    await cancel.click();
+    assert.ok(await page.locator("#study-session").isVisible());
+    assert.ok(await logout.isHidden());
+    assert.equal(await page.evaluate(() => localStorage.getItem("architect-steel-logout-pending")), null);
+    assert.ok(!requests.includes("/api/v1/auth/session"));
+
+    await menu.click();
+    await logout.click();
+    const cleared = page.waitForResponse(res => res.request().method() === "DELETE" && res.url().endsWith("/auth/session"));
+    await confirmLogout(page);
+    assert.ok((await cleared).ok());
+    await login.waitFor();
+    assert.equal(requests.filter(path => path === "/api/v1/auth/session").length, 1);
   });
 
   it("keeps the retry button tappable at 449, 450, 451px and in landscape", async (t) => {
@@ -1656,6 +1707,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     assert.match(await fresh.locator("[data-answer-status-details]").textContent(), /要復習/);
     await synced();
     await page.locator("#steel-logout").click();
+    await confirmLogout(page);
     await login.waitFor();
     assert.equal(await page.locator("[data-rating], [data-recall-rating][data-answer-id], [data-retention] time[datetime]").count(), 0);
     assert.ok(await fresh.locator("[data-retention]").isHidden());
@@ -1855,6 +1907,7 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     await tab("").click();
     await cards.first().waitFor();
     await page.locator("#steel-logout").click();
+    await confirmLogout(page);
     await login.waitFor();
     assert.equal(await cards.count(), 0);
     assert.equal(await count.textContent(), "");
