@@ -24,11 +24,11 @@ def test_practice_has_separate_stable_identity_and_source_bounded_content(catalo
     rows = [variant for variants in grouped.values() for variant in variants]
     parents = {item.id: item for item in catalog.principles}
 
-    assert len(catalog.principles) == 177
-    assert len(rows) == 5
-    assert len({row.item_id for row in rows}) == 5
-    assert sum(row.figure is not None for row in rows) == 2
-    assert sum(row.correct == "A" for row in rows) == 2
+    assert len(catalog.principles) == 171
+    assert len(rows) == 4
+    assert len({row.item_id for row in rows}) == 4
+    assert sum(row.figure is not None for row in rows) == 1
+    assert sum(row.correct == "A" for row in rows) == 1
     for row in rows:
         assert row.item_id.startswith(f"practice:{parents[row.parent_id].code}:")
         assert re.fullmatch(r"[a-zA-Z0-9._:-]{1,200}", row.item_id)
@@ -83,10 +83,10 @@ def test_practice_revision_changes_only_changed_variant(tmp_path, catalog) -> No
 def test_practice_markup_is_optional_separate_accessible_and_escaped(catalog) -> None:
     rows = [variant for rows in load_practice(catalog).values() for variant in rows]
     markup = "".join(render_practice(row) for row in rows)
-    assert markup.count("data-practice-panel") == 5
-    assert markup.count("data-practice-choice=") == 10
-    assert markup.count("data-practice-answer") == 5
-    assert markup.count('role="img"') == 2
+    assert markup.count("data-practice-panel") == 4
+    assert markup.count("data-practice-choice=") == 8
+    assert markup.count("data-practice-answer") == 4
+    assert markup.count('role="img"') == 1
     assert "本体の成績とは別" in markup
     assert "data-study-id=" not in markup
     assert 'data-answer-choice=' not in markup

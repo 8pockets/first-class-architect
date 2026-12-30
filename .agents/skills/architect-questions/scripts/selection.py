@@ -64,6 +64,8 @@ def candidate_table(chapter, path, previous=None):
 def make_comparison(chapter, subject, rows, existing, plan=None, *, candidates=None, learning_ids=None,
                     prior_figures=None):
     """既存・章内から近い設問を抽出する。意味上の採否は自動決定しない。"""
+    if subject == "構造":
+        existing = {cid: part for cid, part in existing.items() if cid == chapter}
     prior = {r[12]: r for part in existing.values() for r in part}
     new = {r[12]: r for r in rows}
     require(new and len(new) == len(rows) and not new.keys() & prior.keys(), "照合対象の問題IDが空または重複です")
@@ -113,7 +115,7 @@ def make_comparison(chapter, subject, rows, existing, plan=None, *, candidates=N
             "duplicates": duplicates, "plan": plan}
 
 
-def write_selection(folder, comparison):
+def write_selection(folder, comparison, image_links=None):
     (folder / "comparison.json").write_text(json.dumps(comparison, ensure_ascii=False, indent=2) + "\n",
                                             encoding="utf-8")
     plan = comparison["plan"] or {}
@@ -132,6 +134,22 @@ def write_selection(folder, comparison):
     template = {"教材範囲": "", "候補総数": len(candidates) or None, "直近10年度": {}, "前10年度": "", "出題計画": plans,
                 "監査": {role: {"方法": "", "判定": "確認待ち", "所見": ""} for role in ROLES},
                 "採用": items, "その他": other}
+    if comparison.get("scope"):
+        rows = {note["候補ID"]: key for key, note in items.items()}
+        scope = comparison["scope"]
+        for label, note in other.items():
+            origin = scope["decisions"][note["候補ID"]]
+            target = origin.get("explained_by") or origin.get("also_tested_by")
+            if origin.get("existing_id"):
+                note.update(重要=True, 扱い="既出", 参照先=origin["existing_id"], 理由=origin["reason"])
+            elif target:
+                note.update(重要=origin.get("important", False), 扱い="解説" if "explained_by" in origin else "統合",
+                            参照先=rows.get(target, target), 理由=origin["reason"])
+        template["参考画像監査"] = {}
+        for slug, cards in (image_links or {}).items():
+            template["参考画像監査"][slug] = {card: {
+                "着目点": "", "条件と単位": "", "表示と拡大": "", "判定": "確認待ち", "画像URL": "", "出典URL": ""}
+                for card in sorted(cards)}
     (folder / "selection.yaml").write_text(yaml.safe_dump(template, sort_keys=False, allow_unicode=True),
                                             encoding="utf-8")
     if not candidates:
@@ -184,6 +202,8 @@ def check_scope(audit, comparison, through, target_plan=None):
             and {key: note.get("候補ID") for key, note in accepted.items()} == comparison["candidate_ids"],
             "候補ID・判断名と行き先が作問前の候補表に一致しません")
     require(not comparison["duplicates"], f"同じ設問と両肢があります {comparison['duplicates']}")
+    if comparison["subject"] == "構造":
+        require(set(comparison["prior"]) <= {comparison["chapter"]}, "構造の比較対象は対象章だけです")
     prior = {key for keys in comparison["prior"].values() for key in keys}
     plan = target_plan or comparison["plan"] or {}
     for d in plan.get("decisions", []):
@@ -197,10 +217,15 @@ def check_scope(audit, comparison, through, target_plan=None):
         require(is_text(label) and type(core) is bool and is_text(note["理由"])
                 and action in ("既出", "統合", "解説", "対象外", "保留", "初見用"), f"{label} の採否が未確定です")
         if action in ("既出", "統合", "解説"):
-            require(target in prior or (action != "既出" and target in accepted), f"{label} の参照先が不明です")
+            local_note = (comparison.get("local_revision") and action == "解説" and target == "章末")
+            require(local_note or target in prior or (action != "既出" and target in accepted), f"{label} の参照先が不明です")
         if action == "既出" and withheld.get(label, {}).get("coverage") == "直接":
             require(target in withheld[label]["existing_ids"], f"{label} の既出の参照先が計画と異なります")
         require(not core or action in ("既出", "統合"), f"重要な判断が不足しています。{label}")
+        if comparison["subject"] == "構造":
+            entry = comparison.get("scope", {}).get("decisions", {}).get(note["候補ID"], {})
+            require(action in ("既出", "統合") or action == "解説" and not core and entry.get("explained_by"),
+                    f"{label} の同じ章の直接出題先または補足根拠を確認してください")
         if action == "保留" or withheld.get(label, {}).get("coverage") == "未確認":
             require(is_text(note.get("再調査")), f"{label} の保留理由を再調査してください")
 
@@ -208,7 +233,7 @@ def check_scope(audit, comparison, through, target_plan=None):
 def check_plans(folder, audit, comparison, survey):
     paths = audit["出題計画"]
     cid = comparison["chapter"]
-    require(set(paths) == {*comparison["prior"], cid}, "同一科目の全章の出題計画を照合してください")
+    require(set(paths) == {*comparison["prior"], cid}, "照合対象の出題計画を確認してください")
     plans = {}
     for chapter, path in paths.items():
         if chapter == cid and comparison["plan"]:
@@ -224,7 +249,16 @@ def check_plans(folder, audit, comparison, survey):
         plans[chapter] = plan
     if any(row.get("reserve") for plan in plans.values() for row in plan["decisions"]):
         require(len(plans) == len(paths), "初見用がある場合は作問用のみの章も含めて全計画が必要です")
-    check_reserves(survey, plans.values(), draft_path=folder / "draft.yaml")
+    # 初見用の衝突は年度・問・肢だけで検査し、他章の本文・判断は照合しない。
+    checks = list(plans.values())
+    if comparison["subject"] == "構造":
+        for path in audit.get("初見照合用の所在表", []):
+            reference = read_yaml(folder / path)
+            require(set(reference) <= {"subject", "years", "decisions"}
+                    and all(set(d) <= {"sources", "reserve"} for d in reference["decisions"]),
+                    "初見照合にはコードと年度だけの所在表を使用してください")
+            checks.append(reference)
+    check_reserves(survey, checks, draft_path=folder / "draft.yaml")
     return plans.get(cid)
 
 
@@ -259,7 +293,7 @@ def check_items(audit, comparison, scores, survey, export):
         if not score["direct"] or score["pending_sources"]:
             follow = decision.get("additional_review")
             require(isinstance(follow, dict) and is_text(follow.get("search_pattern")) and is_text(follow.get("summary")),
-                    f"{key} の別表現・図・他章での再調査と一致しない理由が必要です")
+                    f"{key} の別表現・図・原題での再調査と一致しない理由が必要です")
 
 
 def check_selection(folder, export, survey, report):
@@ -275,6 +309,20 @@ def check_selection(folder, export, survey, report):
             "最終試作の優先度を年度別検証付きで再集計してください")
     target_plan = check_plans(folder, audit, comparison, survey)
     check_scope(audit, comparison, through, target_plan)
+    if comparison["subject"] == "構造":
+        from chapter_scope import check_mapping
+        require(comparison.get("scope"), "構造は章別教材と根拠表を --material・--scope で照合してください")
+        from structure_study import check_memory, verify_courses
+        draft = read_yaml(folder / "draft.yaml")
+        items = {p["id"]: p for s in draft["sections"] for p in s["principles"]}
+        scope = comparison["scope"]
+        check_mapping(scope, draft, comparison["candidates"], audit, rebuild=comparison.get("local_revision", False))
+        verify_courses(scope, items)
+        check_memory(scope, items, audit)
+        for decision in report["decisions"]:
+            if decision["direct"] or decision["learning_priority"] in ("S", "A"):
+                require(decision["item"] not in scope["courses"]["苦手別"],
+                        f'{decision["item"]} の直接出題・重要判断を通常演習に残してください')
     check_items(audit, comparison, report["decisions"], survey, export)
     return {"採用": len(audit["採用"]), "その他": Counter(n["扱い"] for n in audit["その他"].values())}
 

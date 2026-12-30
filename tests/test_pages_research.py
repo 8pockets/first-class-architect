@@ -961,7 +961,7 @@ def test_research_page_shows_exact_provisional_content_and_keeps_root_confirmed_
     assert {
         page.relative_to(public_site).as_posix() for page in public_site.rglob("*.html")
     } == {
-        "index.html", "404.html", "research/index.html", "chapters/steel/index.html", "chapters/steel/k6-r3/index.html",
+        "index.html", "404.html", "research/index.html", "chapters/steel/index.html", "chapters/steel/k6-r3/index.html", "chapters/steel/k6-r5/index.html",
         "chapters/rc/k7-r1/index.html",
         "chapters/loads/k4-r1/index.html",
         "chapters/planning/k5-r1/index.html",
@@ -1502,7 +1502,7 @@ def test_retired_research_split_exposes_only_previously_public_targets(catalog) 
     confirmed = next(
         candidate
         for candidate in catalog.principles
-        if candidate.editorial_status == "source_checked"
+        if candidate.editorial_status == "source_checked" and candidate.id != item.id
     )
     never_public = next(
         candidate

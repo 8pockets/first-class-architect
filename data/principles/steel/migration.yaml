@@ -1128,3 +1128,483 @@ retired:
     legacy_section: K6-39
     targets: []
     progress_policy: archive_only
+  S-K6-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS:
+    operation: archive
+    legacy_section: K6-00
+    targets: []
+    progress_policy: archive_only
+  S-K6-MINIMIZE-WELD-DISTORTION-AND-RESIDUAL-STRESS:
+    operation: archive
+    legacy_section: K6-00
+    targets: []
+    progress_policy: archive_only
+  S-K6-STEEL-ALLOWABLE-STRESS-DURATION:
+    operation: archive
+    legacy_section: K6-02
+    targets: []
+    progress_policy: archive_only
+  S-K6-STEEL-F-VALUE-DEFINITION:
+    operation: archive
+    legacy_section: K6-02
+    targets: []
+    progress_policy: archive_only
+  S-K6-STEEL-YIELD-RATIO-SMALLER-PREFERRED:
+    operation: archive
+    legacy_section: K6-02
+    targets: []
+    progress_policy: archive_only
+  S-K6-EMBEDDED-MODEL:
+    operation: archive
+    legacy_section: K6-05
+    targets: []
+    progress_policy: archive_only
+  S-K6-BASE-TOP-MOMENT:
+    operation: archive
+    legacy_section: K6-05
+    targets: []
+    progress_policy: archive_only
+  S-K6-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE:
+    operation: archive
+    legacy_section: K6-10
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER:
+    operation: archive
+    legacy_section: K6-16
+    targets: []
+    progress_policy: archive_only
+  S-K6-BRACE-BOLT-COUNT-INCREASES-EFFECTIVE-AREA:
+    operation: archive
+    legacy_section: K6-27
+    targets: []
+    progress_policy: archive_only
+  S-K6-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING:
+    operation: archive
+    legacy_section: K6-28
+    targets: []
+    progress_policy: archive_only
+  S-K6-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM:
+    operation: archive
+    legacy_section: K6-28
+    targets: []
+    progress_policy: archive_only
+  S-K6-COLUMN-SPLICE-NEAR-MIDSTORY:
+    operation: archive
+    legacy_section: K6-31
+    targets: []
+    progress_policy: archive_only
+  S-K6-SHARE-AMPLIFY:
+    operation: archive
+    legacy_section: K6-38
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-SN-A-USE:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-SN-YIELD-RANGE:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-SN490-SYMBOL:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-SN-THICKNESS-F:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-STEEL-ANISOTROPY:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-CHARPY-ENERGY:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-CHARPY-TEMPERATURE:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-CARBON-WELDABILITY:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-SULFUR-TOUGHNESS:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-COLD-FORMING:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-BCR295-SYMBOL:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-TMCP-THICK-PLATE:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-SUS-OFFSET:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-STEEL-HEAT-YIELD:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-ROUTE12-SCALE:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-ROUTE1-CO:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-ROUTE2-CO:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-ROUTE12-ECCENTRICITY:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-ROUTE12-BRACING:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-ROUTE2-ASPECT:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-ROUTE2-STIFFNESS:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-COLD-ROUTE1:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-COLD-ROUTE2-RATIO:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-COLD-ROUTE3-LOCAL:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-ROUTE-BRACE-END:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-DS-MEMBER:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-PANEL-DS:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-COMPOSITE-STUD:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-COMPOSITE-WIDTH:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-COMPOSITE-TOP-FLANGE:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-COMPOSITE-BOTTOM-FLANGE:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-CFT-BUCKLING:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-CFT-CIRCLE:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-CFT-WIDTH-THICKNESS:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-CFT-TRANSFER:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-SRC-BENDING:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-SRC-SHEAR:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-SRC-TENSION-BASE:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-SRC-NONEMBEDDED-DS:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-SRC-EMBEDDED-MIN:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-SRC-NONEMBEDDED-SUM:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-MIXED-CORE:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-DAMPER-PLASTICITY:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-DAMPER-LY225:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-SUPPORT-EFFICIENCY:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-DAMPER-FATIGUE:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-FLOOR-FREQUENCY:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-LIGHT-BUILDING-WIND:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-STEEL-PERIOD:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-PILE-CORROSION:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-ROUTE-DIRECTION:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-SRC-ALLOWABLE-SHEAR:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-SRC-ELASTIC-STIFFNESS:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-MIXED-VERTICAL-DS:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-COMPOSITE-STUD-FORCE:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-ALUMINUM-EXPANSION:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-DAMPER-BRACE-STUD:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-FATIGUE-STEEL-GRADE:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-EXAM-PANEL-EARLY-YIELD:
+    operation: archive
+    legacy_section: K6-39
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-SUS-GRADE:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-CHARPY-CLASS:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-PRESS-PLATE:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-THICK-PLATE:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-BLUE-BRITTLE:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-FIRE-STEEL:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-TMCP-WELD:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-HOLE-NORMAL:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-HOLE-GRADE:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-TENSILE-GRADE:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-SLIP-TERM:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-SLIP-FINISH:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-SRC-HOLE:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-SRC-AXIAL:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-SRC-JOINT:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-SRC-LONG:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-SRC-HOOP:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-TUBE-HOOP:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-TUBE-FORMS:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-SRC-COLUMN-STEEL:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-SRC-TRANSFER:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-SRC-COVER:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only
+  S-K6-COMPARE-SRC-COMPRESSION:
+    operation: archive
+    legacy_section: K6-40
+    targets: []
+    progress_policy: archive_only

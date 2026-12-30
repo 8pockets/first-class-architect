@@ -595,7 +595,8 @@ def test_every_active_card_has_one_unique_public_code(catalog) -> None:
     assert set(catalog.identities.active) == {item.id for item in catalog.principles}
 
 
-def test_retired_migrations_preserve_their_original_section(catalog, steel_r3) -> None:
+def test_retired_migrations_preserve_their_original_section(steel_r5, steel_r3) -> None:
+    catalog = steel_r5
     new_retirements = set(catalog.migration.retired) - set(steel_r3.migration.retired)
     assert len(new_retirements) == 175
     assert {item.id: item.section_id for item in steel_r3.principles if item.id in new_retirements} == {

@@ -2173,3 +2173,60 @@ dialog::backdrop { background: var(--backdrop); }
   align-items: center;
   min-height: 44px;
 }
+
+/* Short themed sets and optional reading in the chapter dashboard. */
+.unit-menu {
+  margin-top: 1rem;
+  padding-top: .8rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  text-align: left;
+  min-width: 0;
+}
+.unit-menu h3 { font-size: 1rem; margin: 0; }
+.unit-menu p, .study-glossary p, .recall-check p { font-size: .94rem; line-height: 1.65; margin: .45rem 0; }
+.unit-menu summary, .study-glossary summary, .recall-group summary {
+  padding: .68rem 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.unit-menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  min-height: 44px;
+  padding: .6rem .8rem;
+  margin-bottom: .35rem;
+  text-align: left;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  border-radius: .75rem;
+  border: 0;
+}
+.unit-menu button span { flex: none; font-size: .875rem; }
+.unit-menu button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.unit-menu button:disabled { opacity: .55; }
+.unit-menu details details, .recall-check { padding-inline: .7rem; }
+.unit-menu li { line-height: 1.7; }
+.unit-menu ul { padding-left: 1.2rem; }
+.earlier-edition { display: block; font-size: .875rem; text-align: center; padding: .7rem; }
+@media print { .unit-menu, .study-glossary, .recall-group, .earlier-edition { display: none; } }
+.unit-menu summary, .study-glossary summary, .recall-group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+:is(.unit-menu, .study-glossary, .recall-group) summary::after {
+  content: "";
+  width: .46rem;
+  height: .46rem;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: rotate(45deg);
+  flex: none;
+  margin: 0 .6rem .25rem 0;
+}
+:is(.unit-menu, .study-glossary, .recall-group) details[open] > summary::after,
+:is(.study-glossary, .recall-group)[open] > summary::after { transform: rotate(225deg); }

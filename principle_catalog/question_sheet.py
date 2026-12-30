@@ -16,7 +16,8 @@ from principle_catalog.catalog import (
     display_question_reference,
 )
 from principle_catalog.chapters import ChapterCatalog, load_chapters
-from principle_catalog.learning_priority import load_priorities
+from principle_catalog.learning_priority import LearningPriority, load_priorities
+from principle_catalog.learning_plan import load_plan
 from principle_catalog.models import Catalog, Principle
 
 
@@ -91,6 +92,19 @@ def export_question_sheet(
         items = chapter.principles
         edition = None
 
+    priorities = load_priorities(chapter_id, items) if include_priorities else {}
+    return _project_questions(catalog, view, chapter_id, base_url, items, edition, priorities, question_ids)
+
+
+def project_draft(catalog: Catalog, chapter: ChapterCatalog, priorities: dict[str, LearningPriority]) -> dict:
+    """Render an isolated, numbered revision without registering or publishing it."""
+    if not chapter.question_edition or (priorities and priorities.keys() != {p.id for p in chapter.principles}):
+        raise CatalogError("draft needs a numbered chapter and matching priorities")
+    return _project_questions(catalog, chapter, chapter.id, "https://preview.invalid/",
+                              chapter.principles, None, priorities, ())
+
+
+def _project_questions(catalog, view, chapter_id, base_url, items, edition, priorities, question_ids):
     sheet_ids = {item.id: question_sheet_id(view, item) for item in items}
     if len(set(sheet_ids.values())) != len(items) or None in sheet_ids.values():
         raise CatalogError(f"missing or duplicate question sheet ID in {chapter_id}")
@@ -108,11 +122,11 @@ def export_question_sheet(
         for subtopic in group.subtopics
     }
     chapter_url = urljoin(f"{base_url.rstrip('/')}/", f"chapters/{chapter_id}/")
-    priorities = load_priorities(chapter_id, items) if include_priorities else {}
     priority_cells = {}
     references = {item.id: display_question_reference(view, item, edition) for item in items}
     prerequisites = {}
     learning_ids = {}
+    plan_order = load_plan(view).get("order", {})
     pool = []
     rows = []
     for item in items:
@@ -124,6 +138,7 @@ def export_question_sheet(
             tier, order = assignment.tier, assignment.introduction_order
         if priorities:
             pool.append({
+                **plan_order.get(item.id, {}),
                 "itemId": sheet_id, "tier": tier, "order": order,
                 "section": view.taxonomy.assignments[item.id],
                 "learningPriority": priorities[item.id].rank,

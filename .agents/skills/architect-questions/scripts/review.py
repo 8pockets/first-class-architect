@@ -244,7 +244,11 @@ def trial_files(folder):
     """再判定・解説監査中に編集しない試作物。記入用の表は含めない。"""
     paths = [folder / name for name in ("draft.yaml", "export.json", "questions.md", "author-preview.html",
                                         "comparison.json")]
-    return {path.name: sha256(path.read_bytes()).hexdigest() for path in [*paths, *sorted(folder.glob("*.svg"))]}
+    if (folder / "practice-preview.html").is_file():
+        paths.append(folder / "practice-preview.html")
+    paths.extend(sorted(folder.glob("reference/*.svg")))
+    return {str(path.relative_to(folder)): sha256(path.read_bytes()).hexdigest()
+            for path in [*paths, *sorted(folder.glob("*.svg"))]}
 
 
 def verify_trial_files(folder):
@@ -332,7 +336,7 @@ def review(args):
     require(all(normalized(w) for w in args.cue), "空の点検語は使えません")
     cues = list(dict.fromkeys(["だけ", *args.cue]))
     draft = _load_yaml(args.draft) if args.draft else None
-    target = draft["id"] if draft else args.compare_chapter
+    target = draft["id"] if draft else args.compare_chapter or args.chapter
     candidates = candidate_table(target, args.candidates, args.previous_trial)
     subject = subject_for(target or "steel")
     plan, index, items = None, None, {}
@@ -349,15 +353,22 @@ def review(args):
             catalog = load_catalog()
             chapters = load_chapters(catalog.taxonomy.display_schema)
             included = ["steel", *(c.id for c in chapters if c.question_edition)]
+            scoped = target and subject == "structure"
+            if args.rebuild:
+                included = []
+            elif scoped or args.chapter:
+                included = [cid for cid in included if cid == target]
+            if args.chapter and args.blind is not None:
+                require(included, "再判定する既存章のIDを確認してください")
             sheets = {k: export_question_sheet(catalog, k, base) for k in included}
             before = {k: sheet["rows"] for k, sheet in sheets.items()}
             all_rows = [r for part in before.values() for r in part]
             report = {"chapters": {k: len(v) for k, v in before.items()},
                       "study_order": {k: audit_order(sheet) for k, sheet in sheets.items()},
-                      "excluded_unnumbered": [c.id for c in chapters if not c.question_edition],
+                      "excluded_unnumbered": [c.id for c in chapters if not c.question_edition and (not scoped or c.id == target)],
                       "existing": audit(all_rows, cues)}
             by_id = {item.id: item.question.figure for chapter in (catalog, *chapters)
-                     for item in chapter.principles if item.question}
+                     if getattr(chapter, "id", "steel") in included for item in chapter.principles if item.question}
             if args.blind is not None:
                 by_number = {r[0]: (r, sheet["learning_ids"][r[12]])
                              for sheet in sheets.values() for r in sheet["rows"]}
@@ -372,6 +383,7 @@ def review(args):
                 if draft is None:
                     subject = next((k for k, v in SUBJECTS.items() if v["title"] == plan["subject"]), None)
                 require(subject and plan["subject"] == SUBJECTS[subject]["title"], "出題計画と科目が一致しません")
+                require(subject != "structure" or target, "構造の計画照合には --chapter で対象章を指定してください")
                 existing = {r[12] for k, rows in before.items() if subject_for(k) == subject for r in rows}
                 report["plan"], proposed, reserved = check_plan(index, plan, existing)
             same_subject = {k: v for k, v in before.items() if subject_for(k) == subject}
@@ -387,17 +399,39 @@ def review(args):
                                              candidates=candidates, learning_ids=sheets[cid]["learning_ids"],
                                              prior_figures=prior_figures)
             if draft is not None:
-                if "title" in draft:
+                if "title" in draft and not args.rebuild:
                     # RC造 is the workbook tab prefix even though its displayed title is longer.
                     titles = {c.title for c in chapters if subject_for(c.id) == subject}
                     if subject == "structure":
                         titles.update({"鉄骨構造", "RC造"})
                     require(normalized(draft["title"]) not in {normalized(t) for t in titles},
                             "同名の章が既にあります。問題一覧の保存先を確認してください")
-                cid, items = stage(draft, proposed, reserved, _load_yaml)
-                # The row projection reloads and validates the staged chapter. Its
-                # new IDs still need assessment before the full publication check.
-                staged = export_question_sheet(catalog, cid, base, include_priorities=False)
+                if args.rebuild:
+                    from principle_catalog.chapters import _load_chapter
+                    from principle_catalog.learning_priority import load_priorities
+                    from principle_catalog.question_sheet import project_draft
+
+                    cid = target
+                    require(subject == "structure" and re.fullmatch(r"[a-z][a-z0-9-]*", cid) and cid != "steel",
+                            "構造の章全体を指定してください。鉄骨の試作IDは steel-preview です")
+                    path = root / f"{cid}.yaml"
+                    shutil.copyfile(args.draft, path)
+                    chapter = _load_chapter(path, catalog.taxonomy.display_schema)
+                    items = {p["id"]: p for section in draft["sections"] for p in section["principles"]}
+                    numbers = {key: p["number"] for key, p in items.items()}
+                    if sorted(numbers.values()) != list(range(1, len(items) + 1)):
+                        require(args.previous_trial, "再編試作の飛び番号は直前の試作との照合が必要です")
+                        original = _load_yaml(args.previous_trial / "draft.yaml")
+                        before_ids = {p["id"]: p["number"] for s in original["sections"] for p in s["principles"]}
+                        require(original["question_edition"] == draft["question_edition"]
+                                and all(before_ids.get(k) == v for k, v in numbers.items()),
+                                "試作の固定番号または版が変わっています")
+                    ranks = load_priorities(cid, chapter.principles, path=args.ranks) if args.ranks else {}
+                    staged = project_draft(catalog, chapter, ranks)
+                else:
+                    cid, items = stage(draft, proposed, reserved, _load_yaml)
+                    staged = export_question_sheet(catalog, cid, base, include_priorities=False)
+                    chapter = next(c for c in load_chapters(catalog.taxonomy.display_schema) if c.id == cid)
                 after = staged["rows"]
                 previous = before.get(cid, ())
                 new = [r for r in after if r not in previous]
@@ -431,13 +465,42 @@ def review(args):
                 export = {"headers": QUESTION_SHEET_HEADERS, "rows": new,
                           "learning_ids": {r[12]: staged["learning_ids"][r[12]] for r in new},
                           "prerequisites": {r[12]: staged["prerequisites"][r[12]] for r in new}}
-                chapter = next(c for c in load_chapters(catalog.taxonomy.display_schema) if c.id == cid)
+                if args.rebuild:
+                    comparison["local_revision"] = True
+                    export.update(priorities=staged["priorities"], introduction_order=staged["introduction_order"])
+                    report["study_order"][cid] = audit_order(export)
+
                 preview = author_preview(chapter, export)
+    image_links = None
+    if draft and args.scope:
+        from chapter_scope import verify_source, check_mapping
+        require(subject == "structure" and args.candidates, "構造の --scope には --candidates が必要です")
+        scope = _load_yaml(args.scope)
+        verify_source(scope, args.material)
+        previous = json.loads((args.previous_trial / "comparison.json").read_text()) if args.previous_trial else {}
+        if "scope" in previous:
+            require(previous["scope"]["sha256"] == scope["sha256"], "再試作で章別教材が変わりました")
+        comparison["scope"] = scope
+        report["coverage"] = check_mapping(scope, draft, candidates, rebuild=args.rebuild)
+        from structure_study import check_memory, verify_courses
+        report["courses"] = verify_courses(scope, items)
+        report["tac"], image_links = check_memory(scope, items)
+        from practice import practice_preview
+        practice = practice_preview(chapter, export, scope, image_links)
     args.out.mkdir(parents=True, exist_ok=False)
     if export or args.compare_chapter:
-        write_selection(args.out, comparison)
+        if comparison.get("scope"):
+            from reference_cards import comparison_svg
+            from structure_study import reference_cards
+            images = args.out / "reference"
+            images.mkdir()
+            for key, card in reference_cards(comparison["scope"]).items():
+                (images / f"{key}.svg").write_text(comparison_svg(card), encoding="utf-8")
+        write_selection(args.out, comparison, image_links)
     if export:
         (args.out / "author-preview.html").write_text(preview, encoding="utf-8")
+        if args.scope:
+            (args.out / "practice-preview.html").write_text(practice, encoding="utf-8")
         # Keep the exact input used for the preview, independent of later edits to the working draft.
         (args.out / "draft.yaml").write_text(
             yaml.safe_dump(draft, allow_unicode=True, sort_keys=False), encoding="utf-8")
@@ -484,10 +547,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--repo", type=Path, default=Path.cwd())
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--rebuild", action="store_true", help="構造の再編。既存章全体の新案を仮IDでローカル検証")
+    p.add_argument("--ranks", type=Path, help="再編試作用の学習優先度YAML")
+    p.add_argument("--chapter", help="単章の既存問題または計画を点検する章ID")
+    p.add_argument("--scope", type=Path, help="構造の章別教材・全ページ・判断の根拠表")
+    p.add_argument("--material", type=Path, help="根拠表と照合する章別PDF")
     p.add_argument("--cue", action="append", default=[], help="片側への出現を調べる追加の表現")
     questions = p.add_mutually_exclusive_group()
     questions.add_argument("--draft", type=Path, help="新章全体または既存の番号付き追加章への差分YAML")
-    questions.add_argument("--compare-chapter", help="再判定後の章を同じ科目の現行全問と比較する。作問者専用")
+    questions.add_argument("--compare-chapter", help="再判定後の章を比較する。構造は章内のみ。作問者専用")
     questions.add_argument("--blind", nargs="*", metavar="番号",
                            help="正答を伏せた既存問題。例 --blind 'K6-R3 Q073' 'K7-R1 Q001'。番号なしで全問")
     for field in ("index", "plan"):
@@ -495,18 +563,26 @@ def main():
     p.add_argument("--candidates", type=Path, help="作問前に固定した章ID・候補ID・判断名の全件表")
     p.add_argument("--previous-trial", type=Path, help="再試作時に候補IDを引き継ぐ直前の試作フォルダ")
     args = p.parse_args()
+    if args.rebuild and (not args.draft or not args.scope or args.plan):
+        p.error("--rebuild は --draft・--scope・--material・--candidates を使い、--plan は別に照合してください")
+    if args.ranks and (not args.rebuild or not args.ranks.is_file()):
+        p.error("--ranks には再編試作用の既存ファイルを指定してください")
+    if args.chapter and (args.draft or args.compare_chapter):
+        p.error("--chapter は --draft・--compare-chapter と同時に指定できません")
+    if bool(args.scope) != bool(args.material) or args.scope and not args.draft:
+        p.error("--scope と --material は --draft と一緒に指定してください")
     if args.candidates and not (args.draft or args.compare_chapter):
         p.error("--candidates は --draft または --compare-chapter で指定してください")
     if args.previous_trial and not args.draft:
         p.error("--previous-trial は --draft の再試作で指定してください")
     if args.compare_chapter and args.plan:
         p.error("--compare-chapter は既存の章全体を使います。--plan とは別に実行してください")
-    for attr in ("out", "index", "plan", "draft", "candidates", "previous_trial"):
+    for attr in ("out", "ranks", "index", "plan", "draft", "candidates", "previous_trial"):
         if getattr(args, attr) is not None:
             setattr(args, attr, getattr(args, attr).resolve())
     try:
         review(args)
-    except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError, yaml.YAMLError) as exc:
         p.error(str(exc))
 
 

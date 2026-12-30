@@ -439,3 +439,20 @@ test("review shortcut counts only eligible outstanding reviews, including reserv
   assert.equal(totals.nextItems.length, 10);
   assert.ok(totals.nextItems.every(row => row.kind === "review"));
 });
+
+test("manual themes keep mastery without consuming automatic new or review slots", () => {
+  const first = item(1, { tier: 2, planOrder: 1, learningPriority: "B" });
+  const additional = item(2, { planOrder: 2, learningPriority: "S" });
+  const manual = item(3, { planOrder: 3, manualOnly: true });
+  const pool = [manual, additional, first];
+  const events = [event(manual, { day: "2026-10-01" })];
+  const totals = sessions.summarizeProgress({ items: pool, events, day: DAY, tier: 3 });
+  assert.equal(totals.total, 3);
+  assert.equal(totals.tried, 1);
+  assert.equal(totals.daily.reviews, 0);
+  assert.equal(totals.daily.fresh, 2);
+  assert.deepEqual(ids(totals.nextItems), [1, 2]);
+  assert.deepEqual(ids(select({ items: pool, tier: 1 })), [2]);
+  const state = create({ items: [{ itemId: manual.itemId, revision: manual.revision, kind: "review" }] });
+  assert.deepEqual(ids(sessions.reconcileSession(state, pool).items), [3]);
+});

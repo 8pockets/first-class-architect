@@ -18,9 +18,6 @@ active:
   S-K6-BOX-COLUMN-H-BEAM-WELD-TYPES:
     code: structure.steel.box-column-h-beam-weld-types
     aliases: []
-  S-K6-BRACE-BOLT-COUNT-INCREASES-EFFECTIVE-AREA:
-    code: structure.steel.brace-bolt-count-increases-effective-area
-    aliases: []
   S-K6-BRACE-HORIZONTAL-LOAD-AXIAL-FORCE:
     code: structure.steel.brace-horizontal-load-axial-force
     aliases: []
@@ -30,14 +27,8 @@ active:
   S-K6-BRACE-SIDE-FILLET-WELD-FORCE-TRANSFER:
     code: structure.steel.brace-side-fillet-weld-force-transfer
     aliases: []
-  S-K6-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING:
-    code: structure.steel.brace-tension-yield-compression-buckling
-    aliases: []
   S-K6-BRACE-TO-HOLLOW-COLUMN-DIAPHRAGM-REINFORCEMENT:
     code: structure.steel.brace-to-hollow-column-diaphragm-reinforcement
-    aliases: []
-  S-K6-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM:
-    code: structure.steel.braced-frame-column-brace-capacity-sum
     aliases: []
   S-K6-BUCKLING-RESTRAINED-BRACE-FORCE-ROLES:
     code: structure.steel.buckling-restrained-brace-force-roles
@@ -48,14 +39,8 @@ active:
   S-K6-COLUMN-SPLICE-MINIMUM-DESIGN-STRENGTH:
     code: structure.steel.column-splice-minimum-design-strength
     aliases: []
-  S-K6-COLUMN-SPLICE-NEAR-MIDSTORY:
-    code: structure.steel.column-splice-near-midstory
-    aliases: []
   S-K6-COLUMN-WEB-WIDTH-THICKNESS-STRICTER-THAN-BEAM:
     code: structure.steel.column-web-width-thickness-stricter-than-beam
-    aliases: []
-  S-K6-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER:
-    code: structure.steel.combined-bolt-weld-construction-order
     aliases: []
   S-K6-DIAPHRAGM-FLANGE-MISALIGNMENT-LIMIT:
     code: structure.steel.diaphragm-flange-misalignment-limit
@@ -153,12 +138,6 @@ active:
   S-K6-LIMIT-SLENDERNESS-STRENGTH-RELATION:
     code: structure.steel.limit-slenderness-strength-relation
     aliases: []
-  S-K6-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS:
-    code: structure.steel.metal-touch-splice-direct-transfer-fractions
-    aliases: []
-  S-K6-MINIMIZE-WELD-DISTORTION-AND-RESIDUAL-STRESS:
-    code: structure.steel.minimize-weld-distortion-and-residual-stress
-    aliases: []
   S-K6-MULTIPASS-HEAT-INPUT-INTERPASS-UPPER-CONTROL:
     code: structure.steel.multipass-heat-input-interpass-upper-control
     aliases: []
@@ -177,26 +156,14 @@ active:
   S-K6-PREHEAT-LOWER-BOUND-VS-INTERPASS-UPPER-BOUND:
     code: structure.steel.preheat-lower-bound-vs-interpass-upper-bound
     aliases: []
-  S-K6-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE:
-    code: structure.steel.reference-fatigue-strength-joint-type
-    aliases: []
   S-K6-SQUARE-TUBE-COLUMN-DIAPHRAGM-TYPES:
     code: structure.steel.square-tube-column-diaphragm-types
-    aliases: []
-  S-K6-STEEL-ALLOWABLE-STRESS-DURATION:
-    code: structure.steel.allowable-stress-duration
     aliases: []
   S-K6-STEEL-BEAM-DEFLECTION-CHECK-OMISSION:
     code: structure.steel.beam-deflection-check-omission
     aliases: []
-  S-K6-STEEL-F-VALUE-DEFINITION:
-    code: structure.steel.f-value-definition
-    aliases: []
   S-K6-STEEL-THIN-SECTION-BUCKLING:
     code: structure.steel.thin-section-buckling
-    aliases: []
-  S-K6-STEEL-YIELD-RATIO-SMALLER-PREFERRED:
-    code: structure.steel.yield-ratio-smaller-preferred
     aliases: []
   S-K6-THROUGH-DIAPHRAGM-THICKNESS-MISMATCH-PREVENTION:
     code: structure.steel.through-diaphragm-thickness-mismatch-prevention
@@ -231,182 +198,8 @@ active:
   S-K6-X-BRACE-TENSION-COMPRESSION-CAPACITY:
     code: structure.steel.x-brace-tension-compression-capacity
     aliases: []
-  S-K6-EXAM-SN-A-USE:
-    code: structure.steel.exam-sn-a-use
-    aliases: []
   S-K6-EXAM-SN-C-THICKNESS:
     code: structure.steel.exam-sn-c-thickness
-    aliases: []
-  S-K6-EXAM-SN-YIELD-RANGE:
-    code: structure.steel.exam-sn-yield-range
-    aliases: []
-  S-K6-EXAM-SN490-SYMBOL:
-    code: structure.steel.exam-sn490-symbol
-    aliases: []
-  S-K6-EXAM-SN-THICKNESS-F:
-    code: structure.steel.exam-sn-thickness-f
-    aliases: []
-  S-K6-EXAM-STEEL-ANISOTROPY:
-    code: structure.steel.exam-steel-anisotropy
-    aliases: []
-  S-K6-EXAM-CHARPY-ENERGY:
-    code: structure.steel.exam-charpy-energy
-    aliases: []
-  S-K6-EXAM-CHARPY-TEMPERATURE:
-    code: structure.steel.exam-charpy-temperature
-    aliases: []
-  S-K6-EXAM-CARBON-WELDABILITY:
-    code: structure.steel.exam-carbon-weldability
-    aliases: []
-  S-K6-EXAM-SULFUR-TOUGHNESS:
-    code: structure.steel.exam-sulfur-toughness
-    aliases: []
-  S-K6-EXAM-COLD-FORMING:
-    code: structure.steel.exam-cold-forming
-    aliases: []
-  S-K6-EXAM-BCR295-SYMBOL:
-    code: structure.steel.exam-bcr295-symbol
-    aliases: []
-  S-K6-EXAM-TMCP-THICK-PLATE:
-    code: structure.steel.exam-tmcp-thick-plate
-    aliases: []
-  S-K6-EXAM-SUS-OFFSET:
-    code: structure.steel.exam-sus-offset
-    aliases: []
-  S-K6-EXAM-STEEL-HEAT-YIELD:
-    code: structure.steel.exam-steel-heat-yield
-    aliases: []
-  S-K6-EXAM-ROUTE12-SCALE:
-    code: structure.steel.exam-route12-scale
-    aliases: []
-  S-K6-EXAM-ROUTE1-CO:
-    code: structure.steel.exam-route1-co
-    aliases: []
-  S-K6-EXAM-ROUTE2-CO:
-    code: structure.steel.exam-route2-co
-    aliases: []
-  S-K6-EXAM-ROUTE12-ECCENTRICITY:
-    code: structure.steel.exam-route12-eccentricity
-    aliases: []
-  S-K6-EXAM-ROUTE12-BRACING:
-    code: structure.steel.exam-route12-bracing
-    aliases: []
-  S-K6-EXAM-ROUTE2-ASPECT:
-    code: structure.steel.exam-route2-aspect
-    aliases: []
-  S-K6-EXAM-ROUTE2-STIFFNESS:
-    code: structure.steel.exam-route2-stiffness
-    aliases: []
-  S-K6-EXAM-COLD-ROUTE1:
-    code: structure.steel.exam-cold-route1
-    aliases: []
-  S-K6-EXAM-COLD-ROUTE2-RATIO:
-    code: structure.steel.exam-cold-route2-ratio
-    aliases: []
-  S-K6-EXAM-COLD-ROUTE3-LOCAL:
-    code: structure.steel.exam-cold-route3-local
-    aliases: []
-  S-K6-EXAM-ROUTE-BRACE-END:
-    code: structure.steel.exam-route-brace-end
-    aliases: []
-  S-K6-EXAM-DS-MEMBER:
-    code: structure.steel.exam-ds-member
-    aliases: []
-  S-K6-EXAM-PANEL-DS:
-    code: structure.steel.exam-panel-ds
-    aliases: []
-  S-K6-EXAM-COMPOSITE-STUD:
-    code: structure.steel.exam-composite-stud
-    aliases: []
-  S-K6-EXAM-COMPOSITE-WIDTH:
-    code: structure.steel.exam-composite-width
-    aliases: []
-  S-K6-EXAM-COMPOSITE-TOP-FLANGE:
-    code: structure.steel.exam-composite-top-flange
-    aliases: []
-  S-K6-EXAM-COMPOSITE-BOTTOM-FLANGE:
-    code: structure.steel.exam-composite-bottom-flange
-    aliases: []
-  S-K6-EXAM-CFT-BUCKLING:
-    code: structure.steel.exam-cft-buckling
-    aliases: []
-  S-K6-EXAM-CFT-CIRCLE:
-    code: structure.steel.exam-cft-circle
-    aliases: []
-  S-K6-EXAM-CFT-WIDTH-THICKNESS:
-    code: structure.steel.exam-cft-width-thickness
-    aliases: []
-  S-K6-EXAM-CFT-TRANSFER:
-    code: structure.steel.exam-cft-transfer
-    aliases: []
-  S-K6-EXAM-SRC-BENDING:
-    code: structure.steel.exam-src-bending
-    aliases: []
-  S-K6-EXAM-SRC-SHEAR:
-    code: structure.steel.exam-src-shear
-    aliases: []
-  S-K6-EXAM-SRC-TENSION-BASE:
-    code: structure.steel.exam-src-tension-base
-    aliases: []
-  S-K6-EXAM-SRC-NONEMBEDDED-DS:
-    code: structure.steel.exam-src-nonembedded-ds
-    aliases: []
-  S-K6-EXAM-SRC-EMBEDDED-MIN:
-    code: structure.steel.exam-src-embedded-min
-    aliases: []
-  S-K6-EXAM-SRC-NONEMBEDDED-SUM:
-    code: structure.steel.exam-src-nonembedded-sum
-    aliases: []
-  S-K6-EXAM-MIXED-CORE:
-    code: structure.steel.exam-mixed-core
-    aliases: []
-  S-K6-EXAM-DAMPER-PLASTICITY:
-    code: structure.steel.exam-damper-plasticity
-    aliases: []
-  S-K6-EXAM-DAMPER-LY225:
-    code: structure.steel.exam-damper-ly225
-    aliases: []
-  S-K6-EXAM-DAMPER-FATIGUE:
-    code: structure.steel.exam-damper-fatigue
-    aliases: []
-  S-K6-EXAM-FLOOR-FREQUENCY:
-    code: structure.steel.exam-floor-frequency
-    aliases: []
-  S-K6-EXAM-LIGHT-BUILDING-WIND:
-    code: structure.steel.exam-light-building-wind
-    aliases: []
-  S-K6-EXAM-STEEL-PERIOD:
-    code: structure.steel.exam-steel-period
-    aliases: []
-  S-K6-EXAM-PILE-CORROSION:
-    code: structure.steel.exam-pile-corrosion
-    aliases: []
-  S-K6-EXAM-ROUTE-DIRECTION:
-    code: structure.steel.exam-route-direction
-    aliases: []
-  S-K6-EXAM-SRC-ALLOWABLE-SHEAR:
-    code: structure.steel.exam-src-allowable-shear
-    aliases: []
-  S-K6-EXAM-SRC-ELASTIC-STIFFNESS:
-    code: structure.steel.exam-src-elastic-stiffness
-    aliases: []
-  S-K6-EXAM-MIXED-VERTICAL-DS:
-    code: structure.steel.exam-mixed-vertical-ds
-    aliases: []
-  S-K6-EXAM-COMPOSITE-STUD-FORCE:
-    code: structure.steel.exam-composite-stud-force
-    aliases: []
-  S-K6-EXAM-ALUMINUM-EXPANSION:
-    code: structure.steel.exam-aluminum-expansion
-    aliases: []
-  S-K6-EXAM-DAMPER-BRACE-STUD:
-    code: structure.steel.exam-damper-brace-stud
-    aliases: []
-  S-K6-EXAM-FATIGUE-STEEL-GRADE:
-    code: structure.steel.exam-fatigue-steel-grade
-    aliases: []
-  S-K6-EXAM-PANEL-EARLY-YIELD:
-    code: structure.steel.exam-panel-early-yield
     aliases: []
   S-K6-RADIUS-COMPRESSION:
     code: structure.steel.radius-compression
@@ -438,39 +231,6 @@ active:
   S-K6-BRACE-DUCTILITY:
     code: structure.steel.brace-ductility
     aliases: []
-  S-K6-SHARE-AMPLIFY:
-    code: structure.steel.share-amplify
-    aliases: []
-  S-K6-BASE-TOP-MOMENT:
-    code: structure.steel.base-top-moment
-    aliases: []
-  S-K6-EMBEDDED-MODEL:
-    code: structure.steel.embedded-model
-    aliases: []
-  S-K6-SUPPORT-EFFICIENCY:
-    code: structure.steel.support-efficiency
-    aliases: []
-  S-K6-COMPARE-SUS-GRADE:
-    code: structure.steel.compare-sus-grade
-    aliases: []
-  S-K6-COMPARE-CHARPY-CLASS:
-    code: structure.steel.compare-charpy-class
-    aliases: []
-  S-K6-COMPARE-PRESS-PLATE:
-    code: structure.steel.compare-press-plate
-    aliases: []
-  S-K6-COMPARE-THICK-PLATE:
-    code: structure.steel.compare-thick-plate
-    aliases: []
-  S-K6-COMPARE-BLUE-BRITTLE:
-    code: structure.steel.compare-blue-brittle
-    aliases: []
-  S-K6-COMPARE-FIRE-STEEL:
-    code: structure.steel.compare-fire-steel
-    aliases: []
-  S-K6-COMPARE-TMCP-WELD:
-    code: structure.steel.compare-tmcp-weld
-    aliases: []
   S-K6-COMPARE-BASE-AREA:
     code: structure.steel.compare-base-area
     aliases: []
@@ -480,56 +240,278 @@ active:
   S-K6-COMPARE-HOLE-HIGH:
     code: structure.steel.compare-hole-high
     aliases: []
-  S-K6-COMPARE-HOLE-NORMAL:
-    code: structure.steel.compare-hole-normal
-    aliases: []
   S-K6-COMPARE-HOLE-BASE:
     code: structure.steel.compare-hole-base
     aliases: []
-  S-K6-COMPARE-HOLE-GRADE:
-    code: structure.steel.compare-hole-grade
+  S-K6-CHAPTER-STEEL-005:
+    code: structure.steel.chapter-steel-005
     aliases: []
-  S-K6-COMPARE-TENSILE-GRADE:
-    code: structure.steel.compare-tensile-grade
+  S-K6-CHAPTER-STEEL-010:
+    code: structure.steel.chapter-steel-010
     aliases: []
-  S-K6-COMPARE-SLIP-TERM:
-    code: structure.steel.compare-slip-term
+  S-K6-CHAPTER-STEEL-013:
+    code: structure.steel.chapter-steel-013
     aliases: []
-  S-K6-COMPARE-SLIP-FINISH:
-    code: structure.steel.compare-slip-finish
+  S-K6-CHAPTER-STEEL-014:
+    code: structure.steel.chapter-steel-014
     aliases: []
-  S-K6-COMPARE-SRC-HOLE:
-    code: structure.steel.compare-src-hole
+  S-K6-CHAPTER-STEEL-015:
+    code: structure.steel.chapter-steel-015
     aliases: []
-  S-K6-COMPARE-SRC-AXIAL:
-    code: structure.steel.compare-src-axial
+  S-K6-CHAPTER-ALLOWABLE-STRESS-DURATION:
+    code: structure.steel.chapter-allowable-stress-duration
     aliases: []
-  S-K6-COMPARE-SRC-JOINT:
-    code: structure.steel.compare-src-joint
+  S-K6-CHAPTER-STEEL-017:
+    code: structure.steel.chapter-steel-017
     aliases: []
-  S-K6-COMPARE-SRC-LONG:
-    code: structure.steel.compare-src-long
+  S-K6-CHAPTER-STEEL-019:
+    code: structure.steel.chapter-steel-019
     aliases: []
-  S-K6-COMPARE-SRC-HOOP:
-    code: structure.steel.compare-src-hoop
+  S-K6-CHAPTER-STEEL-021:
+    code: structure.steel.chapter-steel-021
     aliases: []
-  S-K6-COMPARE-TUBE-HOOP:
-    code: structure.steel.compare-tube-hoop
+  S-K6-CHAPTER-STEEL-026:
+    code: structure.steel.chapter-steel-026
     aliases: []
-  S-K6-COMPARE-TUBE-FORMS:
-    code: structure.steel.compare-tube-forms
+  S-K6-CHAPTER-COMPARE-HOLE-NORMAL:
+    code: structure.steel.chapter-compare-hole-normal
     aliases: []
-  S-K6-COMPARE-SRC-COLUMN-STEEL:
-    code: structure.steel.compare-src-column-steel
+  S-K6-CHAPTER-STEEL-031:
+    code: structure.steel.chapter-steel-031
     aliases: []
-  S-K6-COMPARE-SRC-TRANSFER:
-    code: structure.steel.compare-src-transfer
+  S-K6-CHAPTER-STEEL-040:
+    code: structure.steel.chapter-steel-040
     aliases: []
-  S-K6-COMPARE-SRC-COVER:
-    code: structure.steel.compare-src-cover
+  S-K6-CHAPTER-STEEL-045:
+    code: structure.steel.chapter-steel-045
     aliases: []
-  S-K6-COMPARE-SRC-COMPRESSION:
-    code: structure.steel.compare-src-compression
+  S-K6-CHAPTER-STEEL-290:
+    code: structure.steel.chapter-steel-290
+    aliases: []
+  S-K6-CHAPTER-STEEL-046:
+    code: structure.steel.chapter-steel-046
+    aliases: []
+  S-K6-CHAPTER-STEEL-047:
+    code: structure.steel.chapter-steel-047
+    aliases: []
+  S-K6-CHAPTER-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE:
+    code: structure.steel.chapter-reference-fatigue-strength-joint-type
+    aliases: []
+  S-K6-CHAPTER-STEEL-049:
+    code: structure.steel.chapter-steel-049
+    aliases: []
+  S-K6-CHAPTER-STEEL-054:
+    code: structure.steel.chapter-steel-054
+    aliases: []
+  S-K6-CHAPTER-STEEL-055:
+    code: structure.steel.chapter-steel-055
+    aliases: []
+  S-K6-CHAPTER-COMPARE-SLIP-TERM:
+    code: structure.steel.chapter-compare-slip-term
+    aliases: []
+  S-K6-CHAPTER-STEEL-058:
+    code: structure.steel.chapter-steel-058
+    aliases: []
+  S-K6-CHAPTER-COMPARE-TENSILE-GRADE:
+    code: structure.steel.chapter-compare-tensile-grade
+    aliases: []
+  S-K6-CHAPTER-STEEL-064:
+    code: structure.steel.chapter-steel-064
+    aliases: []
+  S-K6-CHAPTER-STEEL-071:
+    code: structure.steel.chapter-steel-071
+    aliases: []
+  S-K6-CHAPTER-STEEL-072:
+    code: structure.steel.chapter-steel-072
+    aliases: []
+  S-K6-CHAPTER-STEEL-073:
+    code: structure.steel.chapter-steel-073
+    aliases: []
+  S-K6-CHAPTER-STEEL-074:
+    code: structure.steel.chapter-steel-074
+    aliases: []
+  S-K6-CHAPTER-STEEL-078:
+    code: structure.steel.chapter-steel-078
+    aliases: []
+  S-K6-CHAPTER-STEEL-079:
+    code: structure.steel.chapter-steel-079
+    aliases: []
+  S-K6-CHAPTER-STEEL-082:
+    code: structure.steel.chapter-steel-082
+    aliases: []
+  S-K6-CHAPTER-STEEL-083:
+    code: structure.steel.chapter-steel-083
+    aliases: []
+  S-K6-CHAPTER-STEEL-087:
+    code: structure.steel.chapter-steel-087
+    aliases: []
+  S-K6-CHAPTER-STEEL-092:
+    code: structure.steel.chapter-steel-092
+    aliases: []
+  S-K6-CHAPTER-STEEL-094:
+    code: structure.steel.chapter-steel-094
+    aliases: []
+  S-K6-CHAPTER-STEEL-095:
+    code: structure.steel.chapter-steel-095
+    aliases: []
+  S-K6-CHAPTER-STEEL-100:
+    code: structure.steel.chapter-steel-100
+    aliases: []
+  S-K6-CHAPTER-STEEL-107:
+    code: structure.steel.chapter-steel-107
+    aliases: []
+  S-K6-CHAPTER-STEEL-108:
+    code: structure.steel.chapter-steel-108
+    aliases: []
+  S-K6-CHAPTER-STEEL-118:
+    code: structure.steel.chapter-steel-118
+    aliases: []
+  S-K6-CHAPTER-STEEL-121:
+    code: structure.steel.chapter-steel-121
+    aliases: []
+  S-K6-CHAPTER-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER:
+    code: structure.steel.chapter-combined-bolt-weld-construction-order
+    aliases: []
+  S-K6-CHAPTER-STEEL-131:
+    code: structure.steel.chapter-steel-131
+    aliases: []
+  S-K6-CHAPTER-STEEL-132:
+    code: structure.steel.chapter-steel-132
+    aliases: []
+  S-K6-CHAPTER-STEEL-137:
+    code: structure.steel.chapter-steel-137
+    aliases: []
+  S-K6-CHAPTER-STEEL-139:
+    code: structure.steel.chapter-steel-139
+    aliases: []
+  S-K6-CHAPTER-STEEL-141:
+    code: structure.steel.chapter-steel-141
+    aliases: []
+  S-K6-CHAPTER-STEEL-144:
+    code: structure.steel.chapter-steel-144
+    aliases: []
+  S-K6-CHAPTER-STEEL-145:
+    code: structure.steel.chapter-steel-145
+    aliases: []
+  S-K6-CHAPTER-STEEL-147:
+    code: structure.steel.chapter-steel-147
+    aliases: []
+  S-K6-CHAPTER-STEEL-150:
+    code: structure.steel.chapter-steel-150
+    aliases: []
+  S-K6-CHAPTER-STEEL-153:
+    code: structure.steel.chapter-steel-153
+    aliases: []
+  S-K6-CHAPTER-STEEL-155:
+    code: structure.steel.chapter-steel-155
+    aliases: []
+  S-K6-CHAPTER-STEEL-157:
+    code: structure.steel.chapter-steel-157
+    aliases: []
+  S-K6-CHAPTER-STEEL-159:
+    code: structure.steel.chapter-steel-159
+    aliases: []
+  S-K6-CHAPTER-STEEL-162:
+    code: structure.steel.chapter-steel-162
+    aliases: []
+  S-K6-CHAPTER-STEEL-169:
+    code: structure.steel.chapter-steel-169
+    aliases: []
+  S-K6-CHAPTER-STEEL-176:
+    code: structure.steel.chapter-steel-176
+    aliases: []
+  S-K6-CHAPTER-STEEL-177:
+    code: structure.steel.chapter-steel-177
+    aliases: []
+  S-K6-CHAPTER-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS:
+    code: structure.steel.chapter-metal-touch-splice-direct-transfer-fractions
+    aliases: []
+  S-K6-CHAPTER-STEEL-186:
+    code: structure.steel.chapter-steel-186
+    aliases: []
+  S-K6-CHAPTER-STEEL-190:
+    code: structure.steel.chapter-steel-190
+    aliases: []
+  S-K6-CHAPTER-STEEL-192:
+    code: structure.steel.chapter-steel-192
+    aliases: []
+  S-K6-CHAPTER-STEEL-201:
+    code: structure.steel.chapter-steel-201
+    aliases: []
+  S-K6-CHAPTER-STEEL-208:
+    code: structure.steel.chapter-steel-208
+    aliases: []
+  S-K6-CHAPTER-STEEL-211:
+    code: structure.steel.chapter-steel-211
+    aliases: []
+  S-K6-CHAPTER-STEEL-212:
+    code: structure.steel.chapter-steel-212
+    aliases: []
+  S-K6-CHAPTER-STEEL-214:
+    code: structure.steel.chapter-steel-214
+    aliases: []
+  S-K6-CHAPTER-STEEL-215:
+    code: structure.steel.chapter-steel-215
+    aliases: []
+  S-K6-CHAPTER-STEEL-218:
+    code: structure.steel.chapter-steel-218
+    aliases: []
+  S-K6-CHAPTER-BRACE-BOLT-COUNT-INCREASES-EFFECTIVE-AREA:
+    code: structure.steel.chapter-brace-bolt-count-increases-effective-area
+    aliases: []
+  S-K6-CHAPTER-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING:
+    code: structure.steel.chapter-brace-tension-yield-compression-buckling
+    aliases: []
+  S-K6-CHAPTER-STEEL-224:
+    code: structure.steel.chapter-steel-224
+    aliases: []
+  S-K6-CHAPTER-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM:
+    code: structure.steel.chapter-braced-frame-column-brace-capacity-sum
+    aliases: []
+  S-K6-CHAPTER-STEEL-227:
+    code: structure.steel.chapter-steel-227
+    aliases: []
+  S-K6-CHAPTER-STEEL-230:
+    code: structure.steel.chapter-steel-230
+    aliases: []
+  S-K6-CHAPTER-STEEL-231:
+    code: structure.steel.chapter-steel-231
+    aliases: []
+  S-K6-CHAPTER-STEEL-232:
+    code: structure.steel.chapter-steel-232
+    aliases: []
+  S-K6-CHAPTER-STEEL-240:
+    code: structure.steel.chapter-steel-240
+    aliases: []
+  S-K6-CHAPTER-STEEL-241:
+    code: structure.steel.chapter-steel-241
+    aliases: []
+  S-K6-CHAPTER-STEEL-242:
+    code: structure.steel.chapter-steel-242
+    aliases: []
+  S-K6-CHAPTER-STEEL-250:
+    code: structure.steel.chapter-steel-250
+    aliases: []
+  S-K6-CHAPTER-STEEL-253:
+    code: structure.steel.chapter-steel-253
+    aliases: []
+  S-K6-CHAPTER-STEEL-254:
+    code: structure.steel.chapter-steel-254
+    aliases: []
+  S-K6-CHAPTER-STEEL-258:
+    code: structure.steel.chapter-steel-258
+    aliases: []
+  S-K6-CHAPTER-STEEL-262:
+    code: structure.steel.chapter-steel-262
+    aliases: []
+  S-K6-CHAPTER-EMBEDDED-MODEL:
+    code: structure.steel.chapter-embedded-model
+    aliases: []
+  S-K6-CHAPTER-STEEL-270:
+    code: structure.steel.chapter-steel-270
+    aliases: []
+  S-K6-CHAPTER-STEEL-284:
+    code: structure.steel.chapter-steel-284
     aliases: []
 retired:
   S-K6-BOX-COLUMN-H-BEAM-RIGID-JOINT-WELD-TYPES:
@@ -1086,4 +1068,292 @@ retired:
     aliases: []
   S-K6-EXAM-STEEL-RETROFIT:
     code: structure.steel.exam-steel-retrofit
+    aliases: []
+  S-K6-METAL-TOUCH-SPLICE-DIRECT-TRANSFER-FRACTIONS:
+    code: structure.steel.metal-touch-splice-direct-transfer-fractions
+    aliases: []
+  S-K6-MINIMIZE-WELD-DISTORTION-AND-RESIDUAL-STRESS:
+    code: structure.steel.minimize-weld-distortion-and-residual-stress
+    aliases: []
+  S-K6-STEEL-ALLOWABLE-STRESS-DURATION:
+    code: structure.steel.allowable-stress-duration
+    aliases: []
+  S-K6-STEEL-F-VALUE-DEFINITION:
+    code: structure.steel.f-value-definition
+    aliases: []
+  S-K6-STEEL-YIELD-RATIO-SMALLER-PREFERRED:
+    code: structure.steel.yield-ratio-smaller-preferred
+    aliases: []
+  S-K6-EMBEDDED-MODEL:
+    code: structure.steel.embedded-model
+    aliases: []
+  S-K6-BASE-TOP-MOMENT:
+    code: structure.steel.base-top-moment
+    aliases: []
+  S-K6-REFERENCE-FATIGUE-STRENGTH-JOINT-TYPE:
+    code: structure.steel.reference-fatigue-strength-joint-type
+    aliases: []
+  S-K6-COMBINED-BOLT-WELD-CONSTRUCTION-ORDER:
+    code: structure.steel.combined-bolt-weld-construction-order
+    aliases: []
+  S-K6-BRACE-BOLT-COUNT-INCREASES-EFFECTIVE-AREA:
+    code: structure.steel.brace-bolt-count-increases-effective-area
+    aliases: []
+  S-K6-BRACE-TENSION-YIELD-COMPRESSION-BUCKLING:
+    code: structure.steel.brace-tension-yield-compression-buckling
+    aliases: []
+  S-K6-BRACED-FRAME-COLUMN-BRACE-CAPACITY-SUM:
+    code: structure.steel.braced-frame-column-brace-capacity-sum
+    aliases: []
+  S-K6-COLUMN-SPLICE-NEAR-MIDSTORY:
+    code: structure.steel.column-splice-near-midstory
+    aliases: []
+  S-K6-SHARE-AMPLIFY:
+    code: structure.steel.share-amplify
+    aliases: []
+  S-K6-EXAM-SN-A-USE:
+    code: structure.steel.exam-sn-a-use
+    aliases: []
+  S-K6-EXAM-SN-YIELD-RANGE:
+    code: structure.steel.exam-sn-yield-range
+    aliases: []
+  S-K6-EXAM-SN490-SYMBOL:
+    code: structure.steel.exam-sn490-symbol
+    aliases: []
+  S-K6-EXAM-SN-THICKNESS-F:
+    code: structure.steel.exam-sn-thickness-f
+    aliases: []
+  S-K6-EXAM-STEEL-ANISOTROPY:
+    code: structure.steel.exam-steel-anisotropy
+    aliases: []
+  S-K6-EXAM-CHARPY-ENERGY:
+    code: structure.steel.exam-charpy-energy
+    aliases: []
+  S-K6-EXAM-CHARPY-TEMPERATURE:
+    code: structure.steel.exam-charpy-temperature
+    aliases: []
+  S-K6-EXAM-CARBON-WELDABILITY:
+    code: structure.steel.exam-carbon-weldability
+    aliases: []
+  S-K6-EXAM-SULFUR-TOUGHNESS:
+    code: structure.steel.exam-sulfur-toughness
+    aliases: []
+  S-K6-EXAM-COLD-FORMING:
+    code: structure.steel.exam-cold-forming
+    aliases: []
+  S-K6-EXAM-BCR295-SYMBOL:
+    code: structure.steel.exam-bcr295-symbol
+    aliases: []
+  S-K6-EXAM-TMCP-THICK-PLATE:
+    code: structure.steel.exam-tmcp-thick-plate
+    aliases: []
+  S-K6-EXAM-SUS-OFFSET:
+    code: structure.steel.exam-sus-offset
+    aliases: []
+  S-K6-EXAM-STEEL-HEAT-YIELD:
+    code: structure.steel.exam-steel-heat-yield
+    aliases: []
+  S-K6-EXAM-ROUTE12-SCALE:
+    code: structure.steel.exam-route12-scale
+    aliases: []
+  S-K6-EXAM-ROUTE1-CO:
+    code: structure.steel.exam-route1-co
+    aliases: []
+  S-K6-EXAM-ROUTE2-CO:
+    code: structure.steel.exam-route2-co
+    aliases: []
+  S-K6-EXAM-ROUTE12-ECCENTRICITY:
+    code: structure.steel.exam-route12-eccentricity
+    aliases: []
+  S-K6-EXAM-ROUTE12-BRACING:
+    code: structure.steel.exam-route12-bracing
+    aliases: []
+  S-K6-EXAM-ROUTE2-ASPECT:
+    code: structure.steel.exam-route2-aspect
+    aliases: []
+  S-K6-EXAM-ROUTE2-STIFFNESS:
+    code: structure.steel.exam-route2-stiffness
+    aliases: []
+  S-K6-EXAM-COLD-ROUTE1:
+    code: structure.steel.exam-cold-route1
+    aliases: []
+  S-K6-EXAM-COLD-ROUTE2-RATIO:
+    code: structure.steel.exam-cold-route2-ratio
+    aliases: []
+  S-K6-EXAM-COLD-ROUTE3-LOCAL:
+    code: structure.steel.exam-cold-route3-local
+    aliases: []
+  S-K6-EXAM-ROUTE-BRACE-END:
+    code: structure.steel.exam-route-brace-end
+    aliases: []
+  S-K6-EXAM-DS-MEMBER:
+    code: structure.steel.exam-ds-member
+    aliases: []
+  S-K6-EXAM-PANEL-DS:
+    code: structure.steel.exam-panel-ds
+    aliases: []
+  S-K6-EXAM-COMPOSITE-STUD:
+    code: structure.steel.exam-composite-stud
+    aliases: []
+  S-K6-EXAM-COMPOSITE-WIDTH:
+    code: structure.steel.exam-composite-width
+    aliases: []
+  S-K6-EXAM-COMPOSITE-TOP-FLANGE:
+    code: structure.steel.exam-composite-top-flange
+    aliases: []
+  S-K6-EXAM-COMPOSITE-BOTTOM-FLANGE:
+    code: structure.steel.exam-composite-bottom-flange
+    aliases: []
+  S-K6-EXAM-CFT-BUCKLING:
+    code: structure.steel.exam-cft-buckling
+    aliases: []
+  S-K6-EXAM-CFT-CIRCLE:
+    code: structure.steel.exam-cft-circle
+    aliases: []
+  S-K6-EXAM-CFT-WIDTH-THICKNESS:
+    code: structure.steel.exam-cft-width-thickness
+    aliases: []
+  S-K6-EXAM-CFT-TRANSFER:
+    code: structure.steel.exam-cft-transfer
+    aliases: []
+  S-K6-EXAM-SRC-BENDING:
+    code: structure.steel.exam-src-bending
+    aliases: []
+  S-K6-EXAM-SRC-SHEAR:
+    code: structure.steel.exam-src-shear
+    aliases: []
+  S-K6-EXAM-SRC-TENSION-BASE:
+    code: structure.steel.exam-src-tension-base
+    aliases: []
+  S-K6-EXAM-SRC-NONEMBEDDED-DS:
+    code: structure.steel.exam-src-nonembedded-ds
+    aliases: []
+  S-K6-EXAM-SRC-EMBEDDED-MIN:
+    code: structure.steel.exam-src-embedded-min
+    aliases: []
+  S-K6-EXAM-SRC-NONEMBEDDED-SUM:
+    code: structure.steel.exam-src-nonembedded-sum
+    aliases: []
+  S-K6-EXAM-MIXED-CORE:
+    code: structure.steel.exam-mixed-core
+    aliases: []
+  S-K6-EXAM-DAMPER-PLASTICITY:
+    code: structure.steel.exam-damper-plasticity
+    aliases: []
+  S-K6-EXAM-DAMPER-LY225:
+    code: structure.steel.exam-damper-ly225
+    aliases: []
+  S-K6-SUPPORT-EFFICIENCY:
+    code: structure.steel.support-efficiency
+    aliases: []
+  S-K6-EXAM-DAMPER-FATIGUE:
+    code: structure.steel.exam-damper-fatigue
+    aliases: []
+  S-K6-EXAM-FLOOR-FREQUENCY:
+    code: structure.steel.exam-floor-frequency
+    aliases: []
+  S-K6-EXAM-LIGHT-BUILDING-WIND:
+    code: structure.steel.exam-light-building-wind
+    aliases: []
+  S-K6-EXAM-STEEL-PERIOD:
+    code: structure.steel.exam-steel-period
+    aliases: []
+  S-K6-EXAM-PILE-CORROSION:
+    code: structure.steel.exam-pile-corrosion
+    aliases: []
+  S-K6-EXAM-ROUTE-DIRECTION:
+    code: structure.steel.exam-route-direction
+    aliases: []
+  S-K6-EXAM-SRC-ALLOWABLE-SHEAR:
+    code: structure.steel.exam-src-allowable-shear
+    aliases: []
+  S-K6-EXAM-SRC-ELASTIC-STIFFNESS:
+    code: structure.steel.exam-src-elastic-stiffness
+    aliases: []
+  S-K6-EXAM-MIXED-VERTICAL-DS:
+    code: structure.steel.exam-mixed-vertical-ds
+    aliases: []
+  S-K6-EXAM-COMPOSITE-STUD-FORCE:
+    code: structure.steel.exam-composite-stud-force
+    aliases: []
+  S-K6-EXAM-ALUMINUM-EXPANSION:
+    code: structure.steel.exam-aluminum-expansion
+    aliases: []
+  S-K6-EXAM-DAMPER-BRACE-STUD:
+    code: structure.steel.exam-damper-brace-stud
+    aliases: []
+  S-K6-EXAM-FATIGUE-STEEL-GRADE:
+    code: structure.steel.exam-fatigue-steel-grade
+    aliases: []
+  S-K6-EXAM-PANEL-EARLY-YIELD:
+    code: structure.steel.exam-panel-early-yield
+    aliases: []
+  S-K6-COMPARE-SUS-GRADE:
+    code: structure.steel.compare-sus-grade
+    aliases: []
+  S-K6-COMPARE-CHARPY-CLASS:
+    code: structure.steel.compare-charpy-class
+    aliases: []
+  S-K6-COMPARE-PRESS-PLATE:
+    code: structure.steel.compare-press-plate
+    aliases: []
+  S-K6-COMPARE-THICK-PLATE:
+    code: structure.steel.compare-thick-plate
+    aliases: []
+  S-K6-COMPARE-BLUE-BRITTLE:
+    code: structure.steel.compare-blue-brittle
+    aliases: []
+  S-K6-COMPARE-FIRE-STEEL:
+    code: structure.steel.compare-fire-steel
+    aliases: []
+  S-K6-COMPARE-TMCP-WELD:
+    code: structure.steel.compare-tmcp-weld
+    aliases: []
+  S-K6-COMPARE-HOLE-NORMAL:
+    code: structure.steel.compare-hole-normal
+    aliases: []
+  S-K6-COMPARE-HOLE-GRADE:
+    code: structure.steel.compare-hole-grade
+    aliases: []
+  S-K6-COMPARE-TENSILE-GRADE:
+    code: structure.steel.compare-tensile-grade
+    aliases: []
+  S-K6-COMPARE-SLIP-TERM:
+    code: structure.steel.compare-slip-term
+    aliases: []
+  S-K6-COMPARE-SLIP-FINISH:
+    code: structure.steel.compare-slip-finish
+    aliases: []
+  S-K6-COMPARE-SRC-HOLE:
+    code: structure.steel.compare-src-hole
+    aliases: []
+  S-K6-COMPARE-SRC-AXIAL:
+    code: structure.steel.compare-src-axial
+    aliases: []
+  S-K6-COMPARE-SRC-JOINT:
+    code: structure.steel.compare-src-joint
+    aliases: []
+  S-K6-COMPARE-SRC-LONG:
+    code: structure.steel.compare-src-long
+    aliases: []
+  S-K6-COMPARE-SRC-HOOP:
+    code: structure.steel.compare-src-hoop
+    aliases: []
+  S-K6-COMPARE-TUBE-HOOP:
+    code: structure.steel.compare-tube-hoop
+    aliases: []
+  S-K6-COMPARE-TUBE-FORMS:
+    code: structure.steel.compare-tube-forms
+    aliases: []
+  S-K6-COMPARE-SRC-COLUMN-STEEL:
+    code: structure.steel.compare-src-column-steel
+    aliases: []
+  S-K6-COMPARE-SRC-TRANSFER:
+    code: structure.steel.compare-src-transfer
+    aliases: []
+  S-K6-COMPARE-SRC-COVER:
+    code: structure.steel.compare-src-cover
+    aliases: []
+  S-K6-COMPARE-SRC-COMPRESSION:
+    code: structure.steel.compare-src-compression
     aliases: []

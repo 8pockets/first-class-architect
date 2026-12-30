@@ -1,0 +1,1174 @@
+version: 1
+section:
+  id: K6-66
+  title: 柱脚と耐火被覆
+  order: 6
+principles:
+- id: S-K6-CHAPTER-STEEL-270
+  order: 1
+  type: principle
+  principle: 耐火被覆の役割
+  question:
+    prompt: 通常の構造用鋼を火災の熱から保護する。鋼材が250℃以上で長く加熱されることや、300℃を超えて強度低下が進むことを考えた耐火被覆の役割として、正しい結論はどちらか。
+    choices:
+      A: 鋼材の温度上昇を遅らせる
+      B: 高温になった鋼材の強度を回復させる
+    correct: A
+  conclusion: 鋼は燃えなくても加熱により荷重を支える力が低下します。
+  reason: 熱が伝わりにくい材料で包むと、鋼材が高温に達するまでの時間を稼げます。
+  conditions:
+  - 通常の構造用鋼を火災の熱から保護する。鋼材が250℃以上で長く加熱されることや、300℃を超えて強度低下が進むことを考えた耐火被覆の役割として
+  display_content:
+    lesson:
+      heading: 耐火被覆の役割を考える
+      mistake: 被覆で鋼自体の高温強度は変わりません。設問の温度も時間や鋼種と無関係な破壊温度ではありません。
+      takeaway: 燃えるかに加えて、熱くなっても支えられるかを考える。
+      diagram: fire-coat
+      more_title: 補足と比較
+      more: '接着剤を塗った鉄骨やラス下地に岩綿を吹き付ける方法は複雑な形状にも追従しやすい。 岩綿の吹付けでは厚さや密度のばらつきを管理する。 岩綿の吹付けでは作業中に周囲へ飛散する材料に対策する。 雨水で剥がれやすい吹付け岩綿は雨が直接当たる外部を避け、内部で用いる。
+        丸鋼で補強したメタルラスにモルタルなどを塗る工法は耐火被覆で仕上げを兼ねられる。 モルタル塗仕上げの耐火被覆は材料費を抑えやすい一方、施工に熟練が要る。 軽量コンクリートなどを打ち込む被覆は継目のない一体の被覆を作りやすい。 コンクリートの打込みによる耐火被覆は養生期間を要する。
+        コンクリートを打ち込む耐火被覆では硬化後もひび割れに注意する。 板材を現場に持ち込む張付け工法は工場で厚さをそろえやすい。 張付け工法では成形した耐火被覆板を金物や接着剤で留める。 板を張る被覆では破損や割付けによる材料の無駄を見込む。
+
+        混同しやすい条件　ここでは鋼材の昇温による強度低下を防ぐ目的を扱います。鋼種別の保証温度はこの章の範囲に含めません。'
+  prerequisites: []
+  source:
+    pages:
+    - 24
+    - 48
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P24・P48
+      supports:
+      - statement
+      - explanation
+      - conditions
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-CHAPTER-STEEL-242
+  order: 2
+  type: principle
+  principle: 柱脚の形式の見分け方
+  question:
+    prompt: 基礎の上に立つ鉄骨柱で、基礎天端より上の柱の下部が鉄筋コンクリートで囲われている。鋼柱が基礎内に入らないこの形式として、正しい結論はどちらか。
+    choices:
+      A: 埋込み形式に当たる
+      B: 根巻き形式に当たる
+    correct: B
+  conclusion: 根巻きでは基礎の上に立ち上がったコンクリートが柱の根元を囲います。
+  reason: 基礎の天端を境にして、鋼柱がどこまで延びているかを見ます。
+  conditions:
+  - 基礎の上に立つ鉄骨柱で、基礎天端より上の柱の下部が鉄筋コンクリートで囲われている。鋼柱が基礎内に入らないこの形式として
+  display_content:
+    lesson:
+      heading: 柱脚の形式の見分け方を考える
+      mistake: 埋込みでは鋼柱自体が基礎の内部へ入ります。コンクリートに囲まれている点は共通です。
+      takeaway: 包む場所が基礎の上か、基礎の中か。
+      diagram: bases
+      more_title: 根巻きの施工順序
+      more: 根巻き柱脚は鉄骨柱を据え付けてから柱の下部に根巻きコンクリートを打つ。
+  prerequisites: []
+  source:
+    pages:
+    - 19
+    - 23
+    - 47
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P19・P23・P47
+      supports:
+      - statement
+      - explanation
+      - conditions
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-EXPOSED-BASE-ANCHOR-EMBEDMENT-LENGTH
+  order: 3
+  principle: 露出柱脚アンカーボルトの定着長さ
+  type: rule
+  question:
+    prompt: 告示第1456号の仕様規定を適用する露出柱脚で、付着力を考慮した別途の安全確認は行わない。アンカーボルトのコンクリートへの定着長さについて、正しい結論はどちらか。
+    choices:
+      A: ボルト径の20倍以上とする
+      B: ボルト径の20倍未満とする
+    correct: A
+  conclusion: 所定の構造計算を行わない場合、定着長さはアンカーボルト径の20倍以上とし、先端をかぎ状に折り曲げるか定着金物を設ける。
+  conditions:
+  - 露出形式柱脚
+  - 付着力を考慮した安全確認を別途行わない場合
+  - 露出柱脚
+  - 露出形式柱脚のアンカーボルト
+  reason: 抜け出しとコンクリート破壊を防ぐため。
+  display_content:
+    rule: 露出柱脚のアンカーボルトは、設問の条件では基礎に径の20倍以上定着させます。
+    applicability:
+    - 定着長さは、引張力を基礎へ伝えるためにアンカーボルトをコンクリートの中に入れる長さです。長さを確保したうえで、先端をかぎ状に曲げるか定着金物などを設けます。
+    numbers_exceptions:
+    - 例えば径24mmなら、24mm×20＝480mm以上です。20倍ちょうどは下限を満たします。
+    lesson:
+      heading: 基礎の中でボルトが抜けないようにする
+      mistake: 20倍未満にできるかは、付着力を考慮し、ボルトの抜け出しとコンクリートの破壊に対して安全かを確かめて判断します。今回はその確認をしていません。
+      takeaway: 基礎上面をゼロにして、埋まった区間を測ります。径24mmなら20径は480mmで、先端の定着も必要です。
+      diagram: anchor-depth
+      more: 'この定着の条項は、告示冒頭の構造計算による適用除外の対象から外れています。定着の項目自身にある安全確認の条件を読みます。
+
+        表は所定の計算による除外を用いない場合です。総断面積は柱最下端の断面積の20％以上、孔径は軸径＋5mm以下、底板厚は軸径の1.3倍以上。構造計算で適用を外せる条項は告示の指定範囲に限ります。
+
+        アンカーボルトの定着の条件　露出柱脚の仕様規定ではアンカーボルトに座金を使い、二重ナットまたは同等以上の緩み止めを施す。 露出柱脚の仕様規定では定着長さを取るほか、先端をかぎ状に曲げるか定着金物を設ける。 付着力を考慮し、アンカーボルトの抜出しとコンクリート破壊が起きないことを別途確認した場合の例外がある。この設問では、その確認をしていない。
+
+        支圧と付着による抵抗　支圧抵抗型アンカーは棒表面の付着に加え先端の支圧で引抜きに抵抗する。 接着剤を使う付着抵抗型は接着剤とボルト、接着剤と穿孔面の二つの界面で引張力を伝える。'
+      more_title: 補足と比較
+      table:
+      - - 仕様の確認例
+        - 条件
+        - 必要な寸法等
+      - - アンカー総断面積
+        - 柱脚断面10,000mm²
+        - 2,000mm²以上
+      - - 底板の孔径
+        - 軸径24mm
+        - 29mm以下
+      - - 底板厚さ
+        - 軸径24mm
+        - 31.2mm以上
+  prerequisites:
+  - S-K6-CHAPTER-STEEL-242
+  source:
+    pages:
+    - 14
+    - 23
+    - 47
+    question_codes:
+    - '23161'
+    - '28163'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P14・P23・P47（問題コード 23161・28163）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成12年建設省告示第1456号（平成19年改正を含む公表本文）
+      locator: 第一号ハ・同ただし書
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+      supports:
+      - statement
+      - conditions
+    - kind: law
+      title: 建築基準法施行令（e-Gov現行本文、2026-10-06照合）
+      locator: 第66条
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+      supports:
+      - explanation
+    - kind: notification
+      title: 平成12年建設省告示第1456号（平成19年改正を含む公表本文）
+      locator: 前文ただし書・第一号～第三号（通常の柱脚。後続のコンテナ等特例は令和7年技術的助言を参照）
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+      supports:
+      - explanation
+    - kind: notification
+      title: 平成12年建設省告示第1456号（平成19年改正を含む公表本文）
+      locator: 前文ただし書・第一号・第三号（通常の柱脚。後続のコンテナ等特例は令和7年技術的助言を参照）
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+      supports:
+      - explanation
+    - kind: government_spec
+      title: 国土交通省 国住指第502号（令和7年4月1日）
+      locator: 3. コンテナ等建築物の柱の脚部の構造方法の合理化
+      url: https://www.mlit.go.jp/jutakukentiku/build/content/001881640.pdf
+      supports:
+      - explanation
+    - kind: notification
+      title: 平成12年建設省告示第1456号（平成19年改正を含む公表本文）
+      locator: 第一号ヘ
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+      supports:
+      - explanation
+    - kind: notification
+      title: 平成12年建設省告示第1456号（平成19年改正を含む公表本文）
+      locator: 第一号ホ
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+      supports:
+      - explanation
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-BASE-AREA
+  order: 4
+  principle: 露出柱脚のアンカーボルト総断面積の下限
+  type: rule
+  question:
+    prompt: 告示第1456号の露出柱脚の仕様を用い、構造計算による適用除外は使わない。柱の最下端の鋼材断面積が12,000mm²のとき、アンカーボルトの総断面積の下限について、正しい結論はどちらか。
+    choices:
+      A: 1,200mm²とする
+      B: 2,400mm²とする
+    correct: B
+  conclusion: アンカーボルト全部で、柱最下端の断面積の20％以上、ここでは2,400mm²が必要です。
+  conditions:
+  - 12,000×0.20＝2,400mm²です。
+  reason: 教材に記載なし
+  display_content:
+    rule: アンカーボルト全部で、柱最下端の断面積の20％以上、ここでは2,400mm²が必要です。
+    applicability:
+    - 柱脚に曲げが加わると、ベースプレートの片側が基礎から浮き上がろうとします。これをつなぎ止めるボルトについて、仕様では全断面積の合計を柱の断面積と比較します。
+    numbers_exceptions:
+    - 12,000×0.20＝2,400mm²です。
+    lesson:
+      heading: 20をどこに掛ける？
+      mistake: ボルト1本に必要な面積ではありません。基礎への定着長さを調べる際の原則20径は長さの規定です。
+      takeaway: 面積は柱に対して20％、定着長さは径に対して20倍。
+      table:
+      - - アンカーボルトの確認
+        - 露出柱脚の告示仕様
+      - - 総断面積
+        - 柱最下端の断面積の20％以上
+      - - ベースプレートの孔径
+        - 軸径＋5mm以下
+  prerequisites:
+  - S-K6-CHAPTER-STEEL-242
+  source:
+    pages:
+    - 14
+    - 23
+    - 47
+    question_codes:
+    - '23162'
+    - '28163'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P14・P23・P47（問題コード 23162・28163）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成12年建設省告示第1456号
+      locator: 第一号ニ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-CHAPTER-STEEL-250
+  order: 5
+  type: principle
+  principle: 露出柱脚の底板の厚さ
+  question:
+    prompt: 告示第1456号の仕様を適用する露出柱脚で、構造計算による適用除外を使わない。アンカーボルト径が20mmのときのベースプレート厚さの下限として、正しい結論はどちらか。
+    choices:
+      A: 26mmとする
+      B: 23mmとする
+    correct: A
+  conclusion: ベースプレートは柱の力を受けて基礎やアンカーへ渡す底板です。
+  reason: 仕様上の厚さはボルト径の1.3倍以上なので20×1.3＝26mmです。
+  conditions:
+  - 告示第1456号の仕様を適用する露出柱脚で、構造計算による適用除外を使わない。アンカーボルト径が20mmのときのベースプレート厚さの下限として
+  display_content:
+    lesson:
+      heading: 露出柱脚の底板の厚さを考える
+      mistake: 23mmは径に3mmを足した値です。板厚の条件は一定寸法の加算ではありません。
+      takeaway: 板厚は径に1.3を掛け、孔の径とは分ける。
+  prerequisites:
+  - S-K6-CHAPTER-STEEL-242
+  source:
+    pages:
+    - 14
+    - 23
+    - 47
+    question_codes:
+    - '28163'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P14・P23・P47（問題コード 28163）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 建設省告示第1456号
+      locator: 第一号ホ
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+      supports:
+      - explanation
+      - conditions
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-HOLE-BASE
+  order: 6
+  principle: 露出柱脚のベースプレートの孔径上限
+  type: rule
+  question:
+    prompt: 告示第1456号の仕様を用いる露出柱脚で、径22mmのアンカーボルトを通す。所定の構造計算による適用除外を使わないとき、ベースプレートの孔径の上限について、正しい結論はどちらか。
+    choices:
+      A: 24mmとする
+      B: 27mmとする
+    correct: B
+  conclusion: 露出柱脚のベースプレートの孔は、アンカーボルト径＋5mm以下です。22＋5＝27mmとなります。
+  conditions:
+  - 孔径のほかにプレート端からボルト中心までの距離も確認します。
+  reason: 教材に記載なし
+  display_content:
+    rule: 露出柱脚のベースプレートの孔は、アンカーボルト径＋5mm以下です。22＋5＝27mmとなります。
+    applicability:
+    - 基礎から立ち上がったアンカーボルトを、鉄骨柱の底にあるベースプレートに通します。この柱脚の仕様には専用の孔径上限があります。
+    numbers_exceptions:
+    - 孔径のほかにプレート端からボルト中心までの距離も確認します。
+    lesson:
+      heading: 孔をあける鋼板はどこ？
+      mistake: 24mmは径22mmの高力ボルトで鋼板同士を接合するときの上限です。柱脚のアンカーとは適用する仕様が異なります。
+      takeaway: 底板を通るアンカーか鋼板継手のボルトかを分ける。
+      table:
+      - - 孔径の上限
+        - 原則
+        - 支障がない場合の緩和
+      - - 普通ボルト
+        - d＋1 mm
+        - d≧20 mmで＋1.5 mm
+      - - 高力ボルト
+        - d＋2 mm
+        - d≧27 mmで＋3 mm
+      - - 露出柱脚のアンカー（告示仕様）
+        - d＋5 mm
+        - この緩和は使わない
+  prerequisites:
+  - S-K6-CHAPTER-STEEL-242
+  source:
+    pages:
+    - 14
+    - 23
+    - 47
+    question_codes:
+    - '24163'
+    - '28163'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P14・P23・P47（問題コード 24163・28163）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成12年建設省告示第1456号
+      locator: 第一号ヘ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-EMBEDDED-BASE-FORCE-TRANSFER
+  order: 7
+  principle: 埋込み柱脚の応力伝達
+  type: principle
+  question:
+    prompt: 埋込み型固定柱脚で、曲げモーメント・せん断力・圧縮軸力の伝達経路として、正しい結論はどちらか。
+    choices:
+      A: 曲げとせん断はコンクリート支圧、圧縮軸力はベースプレートから下部構造へ伝える。
+      B: 曲げとせん断はベースプレート、圧縮軸力は上下部のコンクリート支圧で伝える。
+    correct: A
+  conclusion: 埋込み型固定柱脚では、曲げとせん断を埋込み部の側面の支圧で、圧縮軸力を底のベースプレートから基礎へ伝えます。
+  conditions:
+  - 埋込み型固定柱脚
+  - 柱を下向きに押す圧縮軸力
+  reason: '鉄骨柱を基礎の中まで埋め込みます。柱を右へ倒そうとすると、埋め込んだ上の部分が右側のコンクリートを、下の部分が左側のコンクリートを押します。接触した面で局所的に押し合うことを支圧といいます。
+
+    高さの違う二か所で横向きに押し合うので、柱を回す作用と横にずらす作用に抵抗できます。これが曲げモーメントとせん断力の伝わる経路です。
+
+    一方、柱を真下に押す圧縮軸力は、柱の底にある鋼板（ベースプレート）から、その下のコンクリートへ伝わります。'
+  display_content:
+    lesson:
+      heading: 柱を傾ける力と、真下に押す力はどこへ？
+      mistake: 側面の横向きの押し合いと、底板下面の下向きの押し付けを入れ替えないようにします。柱を上に引き抜く力が働く場合は底面の押し付けに頼れず、引張力を基礎へ渡す定着を別に確認します。
+      takeaway: 埋め込んだ柱を横に倒すと、上と下で反対側の壁を押します。真下に押すと、力は底板の下へ伝わります。
+      diagram: embed-bearing
+      table:
+      - - 柱に働く力
+        - 主な伝達位置
+      - - 曲げ・せん断
+        - 埋込み部の上下の側面
+      - - 圧縮軸力
+        - ベースプレート下面
+      related: S-K6-COLUMN-BASE-TYPES-FIXITY-ORDER
+  prerequisites:
+  - S-K6-CHAPTER-STEEL-242
+  source:
+    pages:
+    - 17
+    question_codes:
+    - '04152'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P17（問題コード 04152）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COMPARE-EMBED-DEPTH
+  order: 8
+  principle: 埋込み柱脚に必要な埋込み深さ
+  type: rule
+  question:
+    prompt: 告示第1456号の埋込み形式柱脚で、柱の見付け幅は一方向が300mm、直交方向が400mm。構造計算による適用除外を使わないとき、埋込み深さの下限について、正しい結論はどちらか。
+    choices:
+      A: 800mmとする
+      B: 1,000mmとする
+    correct: A
+  conclusion: 大きい見付け幅400mmの2倍、800mm以上を埋め込みます。
+  conditions:
+  - 比較に使う柱幅は二方向の大きい方です。
+  reason: 教材に記載なし
+  display_content:
+    rule: 大きい見付け幅400mmの2倍、800mm以上を埋め込みます。
+    applicability:
+    - 基礎の上面から、埋まった鉄骨柱の下端までの深さを測ります。地震時には柱が傾こうとし、基礎のコンクリートが柱の上下の異なる位置で押し返します。
+    numbers_exceptions:
+    - 比較に使う柱幅は二方向の大きい方です。
+    lesson:
+      heading: 基礎のどこからどこまでを測る？
+      mistake: 400×2.5＝1,000mmは柱のまわりにコンクリートを立ち上げる根巻き形式の高さです。
+      takeaway: 根巻きは上へ2.5倍、埋込みは下へ2倍。
+      table:
+      - - 見付け幅が300・400 mm
+        - 埋込み深さ
+      - - 基準にする幅
+        - 大きい方の400 mm
+      - - 基礎上面から柱の下端
+        - 400×2＝800 mm 以上
+  prerequisites:
+  - S-K6-CHAPTER-STEEL-242
+  source:
+    pages:
+    - 14
+    - 23
+    - 47
+    question_codes:
+    - '23164'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P14・P23・P47（問題コード 23164）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成12年建設省告示第1456号
+      locator: 第三号イ
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-CHAPTER-EMBEDDED-MODEL
+  order: 9
+  principle: 埋込み柱脚の固定点と基礎上端
+  type: rule
+  question:
+    prompt: 柱せい400mmの角形鋼管柱を基礎に800mm埋め込む。特別な検討を行わず、周囲のコンクリートの変形を見込む簡略法で柱脚の剛性を求める。計算上の固定点として、正しい結論はどちらか。
+    choices:
+      A: 基礎の上端から800mm下に置く
+      B: 基礎の上端から600mm下に置く
+    correct: B
+  conclusion: このモデルでは基礎上端より下に固定点を置き、見えている部分より長い柱として計算します。
+  conditions:
+  - 建築研究資料第143号の簡略モデル
+  - 柱せい400mm・基礎梁せい1600mm・埋込み800mm
+  reason: 固定点は移動も回転もしないと仮定する位置です。埋まった柱は周囲のコンクリートを押しながら少し回ります。上端で完全に止めると、こうした変形を無視して柱を硬く見積もります。
+  display_content:
+    lesson:
+      heading: 地上に見える長さと計算に使う長さ
+      mistake: 柱の先端や基礎梁の中心を機械的に選ぶと、実際の納まりと計算の仮定が混ざります。
+      takeaway: 埋込み深さと解析の固定点を別々に決める。
+      diagram: embedment
+    rule: 柱せいの1.5倍に相当する600mmを基礎上端から下がった位置に固定点を仮定します。
+    applicability:
+    - 固定点は移動も回転もしないと仮定する位置です。埋まった柱は周囲のコンクリートを押しながら少し回ります。上端で完全に止めると、こうした変形を無視して柱を硬く見積もります。
+    numbers_exceptions:
+    - 図の例では固定点を柱せいの1.5倍、つまり上端から600mm下に置きます。埋込み深さは柱せいの2倍を確保した800mmです。固定点の仮定は採用する設計法で確認します。
+  prerequisites:
+  - S-K6-COMPARE-EMBED-DEPTH
+  source:
+    pages:
+    - 15
+    - 23
+    - 47
+    question_codes:
+    - '29164'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P15・P23・P47（問題コード 29164）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_research
+      title: 建築研究所 建築研究資料第143号
+      locator: 9章 PDF p.72 埋込み柱脚の弾性剛性と固定位置
+      url: https://www.kenken.go.jp/japanese/contents/publications/data/143/9.pdf#page=72
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成12年建設省告示第1456号（平成19年改正を含む公表本文）
+      locator: 前文ただし書・第一号・第三号（通常の柱脚。後続のコンテナ等特例は令和7年技術的助言を参照）
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+      supports:
+      - explanation
+    - kind: government_spec
+      title: 国土交通省 国住指第502号（令和7年4月1日）
+      locator: 3. コンテナ等建築物の柱の脚部の構造方法の合理化
+      url: https://www.mlit.go.jp/jutakukentiku/build/content/001881640.pdf
+      supports:
+      - explanation
+    - kind: official_exam
+      title: 建築技術教育普及センター 2017年 一級建築士 学科IV
+      locator: 問16 肢4・正答との照合
+      url: https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2017-1st-gakka4_5.pdf
+      supports:
+      - statement
+      - conditions
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-WRAPPED-BASE-MOMENT-DISTRIBUTION
+  order: 10
+  principle: 根巻き柱脚内の曲げモーメント分布
+  type: principle
+  question:
+    prompt: 根巻き形式柱脚で底板をピンとみなし、根巻き上方に反曲点がある。反曲点から底板までの鉄骨柱の曲げモーメントの大きさについて、正しい結論はどちらか。
+    choices:
+      A: 根巻きRC頂部で最大となり、ベースプレートへ向かって小さくなる。
+      B: ベースプレートで最大となり、根巻きRC頂部へ向かって小さくなる。
+    correct: A
+  conclusion: 根巻き形式で鉄骨柱だけを見ると、曲げモーメントは根巻きの頂部で最大になり、底板へ向かって小さくなります。
+  conditions:
+  - 一般的な根巻き形式柱脚
+  reason: 根巻きが始まる高さまでは、主に鉄骨柱が曲げを負担します。そこから下では、鉄骨が周りのコンクリートを押して力を渡し、根巻き部分も曲げを分担します。反曲点は曲げの符号が変わる位置で、ここでは底板もピンなので両位置の曲げは0です。上の鉄骨のせん断力をQ1、鉄骨から根巻きRCに渡る水平力をQ2とします。底板へ近づくほどRCの曲げ負担が増します。
+  display_content:
+    lesson:
+      heading: 根巻きの上から下へ力を追う
+      mistake: 柱脚全体の曲げと、鉄骨だけに残る曲げを混同すると、一番下が最大に見えます。ここで追うのは鉄骨の負担分です。
+      takeaway: 根巻きが始まる位置から下では、鉄骨の曲げが根巻きへ移る。
+      diagram: jacket-moment
+      related: S-K6-WRAPPED-BASE-SHEAR-Q2-GREATER-THAN-Q1
+  prerequisites:
+  - S-K6-CHAPTER-STEEL-242
+  source:
+    pages:
+    - 17
+    - 47
+    question_codes:
+    - '29162'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P17・P47（問題コード 29162）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: local_government
+      title: 大阪府・構造計算適合性判定 指摘事例集
+      locator: 4.1.8 式(1)・図1、底板位置での曲げと根巻きRCへの伝達力Qr
+      supports:
+      - explanation
+      url: https://www.pref.osaka.lg.jp/documents/35034/zentai_1.pdf#page=120
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-WRAPPED-BASE-SHEAR-Q2-GREATER-THAN-Q1
+  order: 11
+  principle: 根巻き柱脚の上部・根巻き部せん断力の関係
+  type: principle
+  question:
+    prompt: 根巻き柱脚で底板をピンとする。底板から鉄骨柱の反曲点まで4.5m、根巻きRCに力を渡す高さは1.5mとする。根巻きRCのせん断力Q2と上方の柱のせん断力Q1の大きさについて、正しい結論はどちらか。
+    choices:
+      A: Q2はQ1より小さい。
+      B: Q2はQ1より大きい。
+    correct: B
+  conclusion: 一般的な根巻き柱脚では、根巻きRCが負担するせん断力Q2は、上の鉄骨柱のせん断力Q1より大きくなります。
+  conditions:
+  - 一般的な根巻き形式柱脚
+  - Q1を根巻きRCより上部、Q2を根巻き部のせん断力とする
+  reason: '鉄骨柱の足元を鉄筋コンクリート（RC）で包んだ柱脚です。上の鉄骨柱のせん断力をQ1、鉄骨が根巻きRCの上端付近を押す水平力の大きさをQ2とします。
+
+    まず鉄骨だけを取り出します。上を右へ20kNで押すと、根巻きRCは鉄骨を左へ押し返します。次にRCだけを見ると、鉄骨から受ける力は右向きです。同じ接触面の両側なので、大きさは同じで向きが逆です。
+
+    底板をピンとみなし、柱の曲げがゼロになる位置（反曲点）で鉄骨柱を切り、そこにQ1が作用する例を考えます。底板から反曲点まで4.5m、RCが押し返す位置まで1.5mです。支点から力の作用線までの距離を「腕」といいます。
+
+    底板のまわりで「力×腕」をそろえると、20×4.5＝90kN·m。短い腕で押し返すには90÷1.5＝60kNが必要です。したがってRCが受けるQ2は60kNで、上部のQ1＝20kNより大きくなります。'
+  display_content:
+    lesson:
+      heading: 60kNで押すのはどちら？　鉄骨とRCを分けて見る
+      mistake: 鉄骨の下端で曲げがゼロでも、底板は横向きの力を受けられます。鉄骨に働く力だけを右向き正で足します。上端で右に20kN、底板で右に40kN、RCから左に60kNなので、20＋40−60＝0kNです。
+      takeaway: 同じ曲げを短い腕で支えるには、大きな力が要ります。矢印を描く前に、鉄骨とRCのどちらを取り出したかを決めます。
+      diagram: jacket-shear
+      more_title: 底板の反力40kNと、鉄骨のせん断力40kN
+      more: 底板の反力は、基礎が鉄骨の下端を右に押す外力です。根巻きの途中で鉄骨だけを切ると、この外力と釣り合うために切り口に40kNのせん断力が必要です。こちらは鉄骨の内部に働く力です。同じ高さでRCと鉄骨を一緒に切ると、両者のせん断力は逆向きなので、60−40＝20kNとなり、上のQ1に一致します。根巻き区間で鉄骨が受け持つ曲げは、頂部で20×（4.5−1.5）＝60kN·mと最大になり、底板でゼロになります。底板位置の曲げ90kN·mは周囲のRCが受け持ちます。
+  prerequisites:
+  - S-K6-WRAPPED-BASE-MOMENT-DISTRIBUTION
+  source:
+    pages:
+    - 17
+    question_codes:
+    - '29162'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P17（問題コード 29162）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: local_government
+      title: 大阪府・構造計算適合性判定 指摘事例集
+      locator: 4.1.8 式(1)・図1、底板位置での曲げと根巻きRCへの伝達力Qr
+      supports:
+      - explanation
+      url: https://www.pref.osaka.lg.jp/documents/35034/zentai_1.pdf#page=120
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-WRAPPED-BASE-DUCTILE-FAILURE-MODE
+  order: 12
+  principle: 根巻き柱脚の望ましい破壊モード
+  type: principle
+  question:
+    prompt: 根巻き形式柱脚で、変形能力を確保するために先行させる破壊モードとして、正しい結論はどちらか。
+    choices:
+      A: 主筋降伏による曲げ破壊を、支圧・斜め・付着ひび割れ破壊より先行させる。
+      B: 支圧・斜め・付着ひび割れ破壊を、主筋降伏による曲げ破壊より先行させる。
+    correct: A
+  conclusion: 根巻き部では、もろい破壊が先に起きないようにし、主筋が先に降伏して曲げで粘れるようにします。
+  conditions:
+  - 根巻き形式柱脚
+  reason: '柱を横に押すと、根巻きの片側は引き伸ばされます。コンクリートに細いひびが入っても、ひびをまたぐ縦の主筋は引張力を伝え続けます。
+
+    主筋が先に降伏すれば、力を保ちながら伸びるため、柱脚がさらに回転できます。比べるのは、主筋が降伏する時点と、割れや圧壊で力を伝えられなくなる時点です。'
+  display_content:
+    lesson:
+      heading: ひびが入った時点で力を失う？
+      mistake: 斜めのひびが広がってせん断力を伝えられなくなる、鉄筋とコンクリートの付着が切れる、柱が押す部分がつぶれる。こうした破壊が先だと、主筋が伸びて粘る余地を使えません。
+      takeaway: 最初のひび割れと耐力を失う破壊を分け、主筋降伏を先行させる。
+      diagram: jacket-crack
+      related: S-K6-WRAPPED-BASE-MOMENT-DISTRIBUTION
+  prerequisites:
+  - S-K6-CHAPTER-STEEL-242
+  source:
+    pages:
+    - 14
+    question_codes:
+    - '06154'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P14（問題コード 06154）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-WRAPPED-BASE-HEIGHT-AND-TOP-CONFINEMENT
+  order: 13
+  principle: 根巻き柱脚の高さと上端拘束
+  type: rule
+  question:
+    prompt: 鉄骨造の根巻き柱脚を仕様規定に従って設計する。柱の見付け幅の大きい方が400mmのとき、根巻き部分の高さの下限として、正しい結論はどちらか。
+    choices:
+      A: 800mm以上とする
+      B: 1000mm以上とする
+    correct: B
+  conclusion: 根巻き高さは柱の大きい見付け幅の2.5倍以上とし、上端部の帯筋を密に配置する。
+  conditions:
+  - 根巻き柱脚で根巻き高さの仕様規定を適用する場合
+  - 根巻き高さを大きい見付け幅の2.5倍以上とする条件を適用
+  reason: 根巻き部のせん断降伏を防いで曲げ降伏を先行させ、上端へ集中する力に対してコンクリートを拘束するため。
+  display_content:
+    rule: 柱の裾をコンクリートで覆う根巻き柱脚では、幅400mmなら根巻き高さが1,000mm以上必要です。
+    applicability:
+    - 柱を正面と側面から見た幅のうち、大きい方を使います。根巻きは、基礎から上に立ち上げた鉄筋コンクリートで柱の足元を包む形式です。測るのはその立上りの高さです。
+    numbers_exceptions:
+    - 400mm×2.5＝1,000mmです。
+    lesson:
+      heading: 基礎の上からどこまで覆う？
+      mistake: 800mmは柱幅の2倍です。柱を基礎の中に埋め込むときの深さと取り違えると、根巻きの高さが200mm不足します。
+      takeaway: 基礎の上面に線を引きます。上に巻くなら大きい方の柱幅の2.5倍、基礎内に埋める深さとは測る向きが逆です。
+      diagram: base-heights
+      more: 根巻きの上端は、鉄骨柱からコンクリートへ力が集中して伝わる場所です。上端付近では帯筋を密に配置し、コンクリートを外側から拘束します。
+      more_title: 根巻き上端に帯筋を多く入れる理由
+      related: S-K6-CHAPTER-EMBEDDED-MODEL
+  prerequisites:
+  - S-K6-CHAPTER-STEEL-242
+  source:
+    pages:
+    - 14
+    - 17
+    - 23
+    - 47
+    question_codes:
+    - '23163'
+    - '29162'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P14・P17・P23・P47（問題コード 23163・29162）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: notification
+      title: 平成12年建設省告示第1456号（平成19年改正を含む公表本文）
+      locator: 第二号イ
+      url: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006502.pdf
+      supports:
+      - statement
+      - conditions
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-CHAPTER-STEEL-262
+  order: 14
+  type: principle
+  principle: 根巻き頂部の補強
+  question:
+    prompt: 根巻き形式柱脚で、上部の鋼柱が横から押され、根巻きコンクリートの頂部に力が集中する。頂部のせん断補強筋の配置として、正しい結論はどちらか。
+    choices:
+      A: 間隔を狭め、周囲を密に拘束する
+      B: 間隔を広げ、周囲の拘束を緩める
+    correct: A
+  conclusion: 根巻きの上端では鋼柱がコンクリートを強く押します。
+  reason: 帯筋の間隔を狭めると、同じ高さの範囲により多くの帯筋が入ります。横から密に締めると、押されたコンクリートの割れや広がりを抑えられます。
+  conditions:
+  - 根巻き形式柱脚で、上部の鋼柱が横から押され、根巻きコンクリートの頂部に力が集中する。頂部のせん断補強筋の配置として
+  display_content:
+    lesson:
+      heading: 根巻き頂部の補強を考える
+      mistake: 曲げに対する主筋を増やすことだけでは、頂部の局部的な広がりを抑える役目を補えません。
+      takeaway: 鋼柱から力を受け始める頂部を巻いて支える。
+      table:
+      - - 根巻きの位置
+        - 頂部の補強
+      - - 柱が出る上端
+        - 鋼柱から力が集中する
+      - - せん断補強筋
+        - 頂部では間隔を狭くして拘束する
+  prerequisites:
+  - S-K6-CHAPTER-STEEL-242
+  source:
+    pages:
+    - 14
+    - 47
+    question_codes:
+    - '23163'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P14・P47（問題コード 23163）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-EXPOSED-BASE-RC-ANALOGY-FOR-AXIAL-AND-BENDING
+  order: 15
+  principle: 軸力・曲げを受ける露出柱脚のRC柱類似設計
+  type: principle
+  question:
+    prompt: 軸力と曲げモーメントを受ける露出柱脚をRC柱に類似させて許容応力度設計する場合、正しい結論はどちらか。
+    choices:
+      A: 鉄骨柱断面をRC柱断面、圧縮側アンカーボルトを鉄筋とみなす。
+      B: ベースプレート寸法をRC柱断面、引張側アンカーボルトを鉄筋とみなす。
+    correct: B
+  conclusion: RC柱に置き換えて考えると、断面の外形はベースプレートの寸法、引張鉄筋は浮き上がる側のアンカーボルトに対応します。
+  conditions:
+  - 軸方向力と曲げモーメントを受ける露出柱脚
+  reason: 底板が片側で基礎を押し、反対側で浮き上がろうとします。押される側はコンクリートが支圧で、浮く側はアンカーボルトが引張で抵抗します。この一組の力で曲げに抵抗します。
+  display_content:
+    lesson:
+      heading: 柱脚が傾くときの両端を見る
+      mistake: 鉄骨柱そのものの幅を使うと、基礎と接する底板の広がりを見落とします。圧縮側のボルトを引張鉄筋に見立てると、力の向きも逆です。
+      takeaway: 底板の外形を描き、浮く側に引張鉄筋を置く。
+      diagram: base-force
+      related: S-K6-CHAPTER-STEEL-253
+  prerequisites:
+  - S-K6-CHAPTER-STEEL-242
+  source:
+    pages:
+    - 16
+    question_codes:
+    - '05154'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P16（問題コード 05154）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-EXPOSED-BASE-SHEAR-CAPACITY-NOT-ADDITIVE
+  order: 16
+  principle: 露出柱脚のせん断耐力
+  type: rule
+  question:
+    prompt: 露出柱脚でベースプレート下面の摩擦耐力が80kN、アンカーボルト群のせん断耐力は降伏時に50kN、最大時に100kNである。摩擦とボルトの抵抗が同時には最大にならない場合、設計上一般に採る柱脚の降伏せん断耐力と最大せん断耐力の組合せとして、正しい結論はどちらか。
+    choices:
+      A: 降伏時80kN、最大時100kN
+      B: 降伏時130kN、最大時180kN
+    correct: A
+  conclusion: 露出柱脚のせん断耐力は、ベースプレート下面の摩擦耐力とアンカーボルトせん断耐力のうち大きい方とし、両者を加算しない。
+  conditions:
+  - 露出柱脚でベースプレート下面の摩擦耐力が80kN、アンカーボルト群のせん断耐力は降伏時に50kN、最大時に100kNである。摩擦とボルトの抵抗が同時には最大にならない場合、設計上一般に採る柱脚の降伏せん断耐力と最大せん断耐力の組合せとして
+  reason: 教材に記載なし
+  display_content:
+    rule: 降伏時は80kNと50kNの大きい方で80kN、最大時は80kNと100kNの大きい方で100kNです。
+    applicability:
+    - 柱の底の鋼板（ベースプレート）を横に押します。動き始めるまでは、まず底面と基礎の間の摩擦が抵抗します。
+    - アンカーボルトと孔の間にすき間があると、底板がずれて孔の縁がボルトに当たってから、ボルトが本格的に横力を受けます。摩擦が最大になるときと、ボルトが最大の抵抗を出すときは一致するとは限りません。
+    numbers_exceptions:
+    - 降伏時と最大時でボルトの耐力が変わるため、どちらで決まるかを別々に比べます。
+    lesson:
+      heading: 摩擦とボルトは、いつ大きな力を出す？
+      mistake: 130kNと180kNはそれぞれ摩擦とボルトの耐力を足した値です。両方の抵抗を同時に全部は使えません。
+      takeaway: この露出柱脚で設計に採る値は、摩擦とボルトの耐力を比べた大きい方です。
+      related: S-K6-EXPOSED-BASE-ANCHOR-EMBEDMENT-LENGTH
+      table:
+      - - 比較する時点
+        - 摩擦とボルト
+        - 採用値
+      - - 降伏時
+        - 80 と 50 kN
+        - 80 kN
+      - - 最大時
+        - 80 と 100 kN
+        - 100 kN
+  prerequisites:
+  - S-K6-CHAPTER-STEEL-242
+  source:
+    pages:
+    - 14
+    - 23
+    - 47
+    question_codes:
+    - '07263'
+    - '18184'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P14・P23・P47（問題コード 07263・18184）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-DUCTILE-ANCHOR-BOLT-TYPES-AND-YIELD-SEQUENCE
+  order: 17
+  principle: 伸び能力のあるアンカーボルト
+  type: identification
+  question:
+    prompt: 露出柱脚で伸び能力のあるABR・ABMを選ぶ。軸部全断面の塑性変形とねじ部の破断の関係について、正しい結論はどちらか。
+    choices:
+      B: 軸部の十分な塑性変形までねじ部の破断を防ぐ
+      A: 軸部が降伏を始めるときにねじ部を破断させる
+    correct: B
+  conclusion: ABR（転造ねじ）・ABM（切削ねじ）は、ねじ部破断に先立ち軸部全断面が降伏・塑性変形する伸び能力を持つ。
+  conditions:
+  - 露出形式柱脚の伸び能力のあるアンカーボルト
+  reason: 降伏比の上限を規定し、ねじ部より先に軸部が降伏するようにしているため。
+  display_content:
+    definition: 軸部の全断面が降伏し、十分に塑性変形できるまで、ねじ部が破断しないようにします。
+    distinguishing_conditions:
+    - 底板が浮こうとすると、ナットがかかるねじ部と、その下の長い軸部には同じ引張力が通ります。比べるのは、軸部全体が降伏して伸び始める力と、ねじ部がちぎれる力です。
+    - 軸部が降伏する力の目安は「軸部の断面積×降伏点」、ねじ部が破断する力の目安は「ねじ部の有効断面積×引張強さ」です。有効断面積は、ねじの溝の影響を見込んだ面積です。
+    - 鋼は降伏しても、すぐには切れません。ねじ部の面積と材料の強さを選んで、ねじ部の破断に必要な力を軸部の降伏に必要な力より大きくしておけば、長い軸部が伸びて柱脚の回転に追従できます。
+    lesson:
+      heading: 細いねじ部が切れる前に、なぜ軸部が伸びる？
+      mistake: ねじ部が先に破断すると引張力の通り道が切れ、長い軸部に残る伸び能力を使えません。
+      takeaway: 軸部では降伏、ねじ部では破断に注目します。ねじ部が降伏し始めることと、ちぎれて力を渡せなくなることは別です。
+      diagram: anchor-yield
+      more: '転造ねじのABRでは、軸部の断面積とねじ部の有効断面積が近く、両方がほぼ同時に降伏する場合があります。切削ねじのABMでは細目ねじを使って断面の減少を抑え、降伏点と引張強さに十分な差のある材料を組み合わせます。
+
+        ねじの作り方と呼称　伸び能力のあるアンカーボルトの例で、建築構造用の転造ねじはABR、切削ねじはABMと呼び分ける。'
+      more_title: 補足と比較
+      related: S-K6-EXPOSED-BASE-RC-ANALOGY-FOR-AXIAL-AND-BENDING
+  prerequisites:
+  - S-K6-CHAPTER-STEEL-242
+  source:
+    pages:
+    - 16
+    question_codes:
+    - '29161'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P16（問題コード 29161）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: professional_body
+      title: 建築用アンカーボルトメーカー協議会・JIS規格
+      locator: M36の比較、軸部とねじ部の面積、降伏と破断の順序
+      supports:
+      - explanation
+      url: https://jfma.com/jis/
+    - kind: professional_body
+      title: 建築用アンカーボルトメーカー協議会・Q&A
+      locator: ABMの切削細目ねじと伸び能力
+      supports:
+      - explanation
+      url: https://jfma.com/q-a/
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-COLUMN-BASE-TYPES-FIXITY-ORDER
+  order: 18
+  principle: 柱脚形式と固定度の大小
+  type: identification
+  question:
+    prompt: 柱脚形式の一般的な回転拘束の大小関係について、正しい結論はどちらか。
+    choices:
+      A: 埋込み≧根巻き＞露出
+      B: 根巻き≧露出＞埋込み
+    correct: A
+  conclusion: 通常の柱脚形式を概略比較すると、固定度は埋込み形式≧根巻き形式＞露出形式となる。実際の固定度は接合部の剛性に応じて評価する。
+  conditions:
+  - 同程度の柱・基礎を用いた通常の柱脚形式の概略比較
+  - 露出柱脚にも回転剛性があり、常に完全なピンではない
+  reason: 教材に記載なし
+  display_content:
+    definition: 一般的な回転の拘束は、埋込み形式が根巻き形式と同等以上で、露出形式が最も小さくなります。
+    distinguishing_conditions:
+    - 埋込みでは基礎の中で柱の側面を支え、根巻きでは柱の根元を鉄筋コンクリートで囲んで支えます。露出では主に底板とアンカーボルトが回転に抵抗します。
+    - 同じ角度だけ柱を傾けると、埋込みは基礎内の側面、根巻きは柱を包むRC、露出は底板とアンカーを介して抵抗します。個別の寸法や接合部の設計で剛性は変わります。
+    lesson:
+      heading: 柱の傾きを何が止める？
+      mistake: 露出型にも回転への抵抗はありますが、柱の側面を深い位置まで押さえる埋込み型より大きいとはいえません。実際の拘束は各部の寸法や剛性にもよります。
+      takeaway: 柱の側面をどの深さまで支えているかを見る。
+      diagram: bases
+      table:
+      - - 形式
+        - 回転を抑える部分
+      - - 埋込み
+        - 基礎に埋まった側面
+      - - 根巻き
+        - 柱脚を囲む鉄筋コンクリート
+      - - 露出
+        - 底板とアンカーボルト
+      related: S-K6-CHAPTER-STEEL-254
+  prerequisites:
+  - S-K6-CHAPTER-STEEL-242
+  source:
+    pages:
+    - 23
+    - 47
+    question_codes: []
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P23・P47
+      supports:
+      - statement
+      - explanation
+      - conditions
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-CHAPTER-STEEL-254
+  order: 19
+  type: principle
+  principle: 柱脚自体の曲げの検討
+  question:
+    prompt: 上部の柱梁を設計する解析では露出柱脚をピンに近似した。実際の柱脚には回転を抑える抵抗がある。アンカーボルトと底板の設計について、正しい結論はどちらか。
+    choices:
+      A: ピンに近似したので曲げをゼロとしてよい
+      B: 実際の回転剛性に応じた曲げを考慮する
+    correct: B
+  conclusion: 柱が傾こうとすると、底板の片側が基礎を押し、反対側ではアンカーボルトが引かれます。
+  reason: この一対の力が柱脚の曲げを負担します。
+  conditions:
+  - 上部の柱梁を設計する解析では露出柱脚をピンに近似した。実際の柱脚には回転を抑える抵抗がある。アンカーボルトと底板の設計について
+  display_content:
+    lesson:
+      heading: 柱脚自体の曲げの検討を考える
+      mistake: 上部用の近似が、実物の柱脚に生じる力を消すわけではありません。
+      takeaway: 部品を設計するときは実物の抵抗に戻る。
+      diagram: base-force
+      more_title: 固定度を変えたときの曲げ
+      more: 水平力を受ける門形架構で露出柱脚の固定度が上がると、反曲点が柱脚から上に移って柱脚に曲げが分配され、柱頭の曲げが小さくなる。
+  prerequisites:
+  - S-K6-COLUMN-BASE-TYPES-FIXITY-ORDER
+  source:
+    pages:
+    - 16
+    - 23
+    - 53
+    question_codes:
+    - '03171'
+    - '19162'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P16・P23・P53（問題コード 03171・19162）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-CHAPTER-STEEL-253
+  order: 20
+  type: principle
+  principle: 上部架構の計算モデル
+  question:
+    prompt: 回転を拘束する程度が小さい露出柱脚で、上部の柱と梁の設計用応力を求める。骨組解析の単純化として、正しい結論はどちらか。
+    choices:
+      A: 柱脚を完全固定として扱う必要がある
+      B: 柱脚をピンとして扱える場合がある
+    correct: B
+  conclusion: ピンは回転を許す支点です。
+  reason: 柱脚が実際にも回りやすければ、上の柱や梁に流れる曲げを計算する際にこの近似を使える場合があります。
+  conditions:
+  - 回転を拘束する程度が小さい露出柱脚で、上部の柱と梁の設計用応力を求める。骨組解析の単純化として
+  display_content:
+    lesson:
+      heading: 上部架構の計算モデルを考える
+      mistake: 完全固定では足元に曲げを多く負担させ、柱頭に生じる曲げを小さく見積もるおそれがあります。
+      takeaway: 何の設計用に支点を置き換えるかを読む。
+      diagram: base-rotation
+  prerequisites:
+  - S-K6-COLUMN-BASE-TYPES-FIXITY-ORDER
+  - S-K6-CHAPTER-STEEL-254
+  source:
+    pages:
+    - 16
+    - 23
+    - 53
+    question_codes:
+    - '03171'
+    - '19162'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P16・P23・P53（問題コード 03171・19162）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete
+- id: S-K6-CHAPTER-STEEL-258
+  order: 21
+  type: principle
+  principle: 露出柱脚と構造特性係数
+  question:
+    prompt: 伸び能力のあるアンカーボルトを使う露出柱脚で、保有水平耐力を確認する。もとの1階の構造特性係数Dsは0.30とする。柱脚が保有耐力接合の条件を満たす場合と、満たさずDsを割り増す場合の順で示すとき、正しい結論はどちらか。
+    choices:
+      A: 満たせば0.35、満たさなければ0.315
+      B: 満たせば0.30、満たさなければ0.35
+    correct: B
+  conclusion: 保有耐力接合を満たすときは0.30を使い、満たさずこの方法で割り増すときは0.35を使います。
+  reason: 0.30＋0.05＝0.35です。柱脚の保有耐力接合を満たすときはこの加算を要しません。
+  conditions:
+  - 伸び能力のあるアンカーボルトを使う露出柱脚で、保有水平耐力を確認する。もとの1階の構造特性係数Dsは0.30とする。柱脚が保有耐力接合の条件を満たす場合と、満たさずDsを割り増す場合の順で示すとき
+  display_content:
+    lesson:
+      heading: 露出柱脚と構造特性係数を考える
+      mistake: 0.315は元の値の5％を加えた結果です。ここで指定されるのは係数に足す量です。
+      takeaway: まず接合条件を見て、必要なら1階に0.05を足す。
+      diagram: base-demand
+  prerequisites:
+  - S-K6-DUCTILE-ANCHOR-BOLT-TYPES-AND-YIELD-SEQUENCE
+  source:
+    pages:
+    - 17
+    question_codes:
+    - '24184'
+    authoritative_sources:
+    - kind: study_material
+      title: 06_鉄骨構造.pdf
+      locator: PDF P17（問題コード 24184）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  editorial_status: source_checked
+  verification:
+    statement_source: verified
+    explanation_completeness: complete
+    conditions_completeness: complete

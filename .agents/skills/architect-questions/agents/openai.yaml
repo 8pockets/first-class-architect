@@ -1,4 +1,4 @@
 interface:
   display_name: "一級建築士の作問"
-  short_description: "PDF名と章名から試験に必要な判断を選び、重複と出題漏れを監査して新章を公開。既存問の改訂にも対応"
+  short_description: "構造は章別PDFごとに初回・追加・苦手別の演習と補足を選び、TACの暗記項目を設問と参考画像の両方で監査"
   default_prompt: "$architect-questions で「〈PDFファイル名〉」から「〈チャプター名〉」を新規作成し、本番反映と照合まで進めてください。"

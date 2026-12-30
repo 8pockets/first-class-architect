@@ -81,7 +81,9 @@ def test_published_questions_stand_alone_and_keep_sources_and_embedded_figures(c
     assert all("教材" not in "".join(row[4:9]) for row in rows)
     assert any("教材" in row[9] for row in rows)
     assert any("図1" in row[5] and row[10] for row in rows)
-    by_number = {row[0]: row for row in rows}
+    assert all(row[0].startswith("K6-R6 ") and "06_鉄骨構造.pdf" in row[9] for row in rows)
+    prior = catalog.question_editions.editions["K6-R5"]
+    by_number = {prior.reference(row[12]): row for row in rows if row[12] in prior.assignments}
     assert "たわみ" in by_number["K6-R5 Q023"][4]
     bracing = by_number["K6-R5 Q038"]
     assert all(value in bracing[4] for value in ("170＋20n", "130＋20n", "λ＝200"))
@@ -203,7 +205,7 @@ def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, e
 
 
 @pytest.mark.parametrize("chapter,counts,provisional", [
-    ("steel", {"S": 42, "A": 79, "B": 53, "C": 3}, 20),
+    ("steel", {"S": 44, "A": 50, "B": 67, "C": 10}, 0),
     ("rc", {"S": 14, "A": 64, "B": 52, "C": 3}, 15),
     ("timber", {"S": 5, "A": 22, "B": 31, "C": 1}, 10),
     ("loads", {"S": 17, "A": 37, "B": 46}, 10),
@@ -223,7 +225,7 @@ def test_priorities_are_keyed_by_sheet_id(catalog, chapter, counts, provisional)
 
 
 @pytest.mark.parametrize("chapter,links", [
-    ("rc", 71), ("steel", 49), ("timber", 12), ("loads", 66), ("planning", 30),
+    ("rc", 71), ("steel", 137), ("timber", 12), ("loads", 66), ("planning", 30),
     ("foundation", 120),
     ("construction-planning", 23), ("construction-site", 23), ("construction-filings", 28),
 ])
@@ -245,9 +247,15 @@ def test_every_prerequisite_and_available_lower_layer_is_introduced_first(catalo
     layers = ("骨格", "標準", "発展")
     for number, group, section, layer, *_, key in rows:
         assert all(positions[ref] < positions[number] for ref in deps[key])
+        if chapter == "steel":
+            # The reviewed learning path replaces the implicit layer order.
+            continue
         for lower in layers[:layers.index(layer)]:
             earlier = first_positions.get((group, section, lower))
             assert earlier is None or earlier < positions[number]
+    if chapter == "steel":
+        from principle_catalog.learning_plan import load_plan
+        assert order == {key: row["planOrder"] for key, row in load_plan(catalog)["order"].items()}
     if chapter == "rc":
         key = "RC-K7-BEAM-SHEAR-RESERVE"
         subset = export_question_sheet(catalog, chapter, BASE_URL, [key])
@@ -407,7 +415,8 @@ def test_unassessed_draft_can_be_reviewed_before_publication(tmp_path, rc_source
     assert report["study_order"]["rc"]["links"] == sum(
         len(item.get("prerequisites", [])) for s in rc_source["sections"] for item in s["principles"]
     )
-    assert report["study_order"]["steel"]["order_checked"]
+    assert set(report["study_order"]) == {"rc"}
+    assert report["study_order"]["rc"]["order_checked"]
     assert len(preview["rows"][0]) == 13
     assert "review-sample" in (out / "priority.yaml").read_text()
     blind = (out / "questions.md").read_text()

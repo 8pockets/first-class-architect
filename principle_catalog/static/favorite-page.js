@@ -14,6 +14,8 @@ const index = JSON.parse($("favorite-items").textContent);
 // Both cross-chapter lists load the very same cards. Only membership and
 // order differ: favorites are live, mastery is a snapshot until refiltered.
 const mastery = $("mastery-items") ? JSON.parse($("mastery-items").textContent) : null;
+const archives = JSON.parse($("steel-history")?.textContent || "{}").favorites ?? {};
+if (!mastery && index.steel) index.steel.push(...Object.keys(archives));
 const pageName = mastery ? "習熟度別の問題" : "お気に入り";
 const items = Object.entries(index).flatMap(([chapter, ids]) => ids.map(itemId => ({ chapter, itemId })));
 const chapters = new Map(items.map(item => [item.itemId, item.chapter]));
@@ -31,9 +33,10 @@ let dates = new Map();
 // in their original position for this visit, including across chapter changes.
 const retained = new Map();
 
-function loadChapter(chapter) {
-  if (loading.has(chapter)) return loading.get(chapter);
-  const url = chapterUrl(chapter);
+function loadChapter(chapter, archive) {
+  const key = archive ? chapter + "/" + archive : chapter;
+  if (loading.has(key)) return loading.get(key);
+  const url = chapterUrl(key);
   const task = (async () => {
     const response = await fetch(url, { mode: "same-origin", redirect: "error", signal: globalThis.ArchitectStartup.signal });
     if (!response.ok) throw new Error("Chapter unavailable");
@@ -44,8 +47,8 @@ function loadChapter(chapter) {
       cards.set(card.dataset.studyId, card);
     }
     return cards;
-  })().finally(() => loading.delete(chapter));
-  loading.set(chapter, task);
+  })().finally(() => loading.delete(key));
+  loading.set(key, task);
   return task;
 }
 
@@ -57,7 +60,9 @@ function prepareCard(card) {
   reference.textContent = number.textContent;
   const tab = tabs.find(button => button.dataset.favoriteChapter === chapter);
   number.replaceChildren(tab.dataset.label + " ", reference);
-  const url = chapterUrl(chapter);
+  const archive = archives[card.dataset.studyId];
+  const url = chapterUrl(archive ? chapter + "/" + archive : chapter);
+  if (archive) card.querySelector(".question-number").textContent = "旧版 " + reference.textContent;
   for (const link of card.querySelectorAll("[data-principle-link], [data-prerequisite-link]")) {
     link.href = new URL(link.getAttribute("href"), url).href;
   }
@@ -151,7 +156,7 @@ async function render() {
     const missing = ids.filter(id => !mounted.has(id));
     if (missing.length) {
       if (!visible.length) status.textContent = "問題を読み込んでいます…";
-      const cards = await Promise.all(missing.map(async id => (await loadChapter(chapters.get(id))).get(id)));
+      const cards = await Promise.all(missing.map(async id => (await loadChapter(chapters.get(id), archives[id])).get(id)));
       if (current !== generation) return;
       if (cards.some(card => !card)) throw new Error("Missing question");
       const fragment = document.createDocumentFragment();

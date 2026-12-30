@@ -4,6 +4,7 @@ import { sortedFavorites } from "../../principle_catalog/static/favorites.js";
 import { REPORT_LAYOUT, SheetsError, type Report, type SheetsClient } from "./sheets.ts";
 
 type Question = {
+  archive?: string; manualOnly?: boolean;
   equivalent?: { itemId: string; revision: string }[];
   chapter: string; title: string; section: string; sectionTitle: string;
   itemId: string; revision: string; number: string; anchor: string; prompt: string;
@@ -48,7 +49,7 @@ export async function reviewReports(questions: Question[], operations: Operation
   const stars = REPORT_LAYOUT + await fingerprint([catalog, [...favoriteDates], notes.map(note => note.id)]);
   const reports: Report[] = [];
   if ([PERFORMANCE, GROUPS, PLAN, MASTERY].some(id => current.get(id) !== study)) {
-    reports.push(...studyReports(questions, events, now, origin, study).filter(r => current.get(r.id) !== study));
+    reports.push(...studyReports(questions.filter(q => !q.archive), events, now, origin, study).filter(r => current.get(r.id) !== study));
   }
   if (current.get(FAVORITES) !== stars) reports.push(favoritesReport(questions, favoriteDates, notes, origin, stars));
   return reports;
@@ -103,7 +104,7 @@ function studyReports(questions: Question[], events: HistoryEvent[], now: Date, 
       row.recovered += Number(status.recovered);
       counts.set(id, row);
     }
-    if (status.nextReviewDay) {
+    if (!item.manualOnly && status.nextReviewDay) {
       const memory = status.memory;
       plan.rows.push([status.nextReviewDay, title, sectionTitle, question, status.statusLabel,
         memory ? Math.round(status.retrievability * 1000) / 10 : "",
@@ -142,7 +143,8 @@ function favoritesReport(questions: Question[], favoriteDates: Map<string, strin
   for (const [itemId, at] of sortedFavorites(favoriteDates)) {
     const q = byId.get(itemId);
     if (!q) continue;
-    const question = { text: q.number, uri: new URL(`/chapters/${q.chapter}/#${q.anchor}`, origin).href };
+    const path = q.archive ? q.chapter + "/" + q.archive : q.chapter;
+    const question = { text: q.number, uri: new URL(`/chapters/${path}/#${q.anchor}`, origin).href };
     favorites.rows.push([inJapan(new Date(at)), q.title, question, q.sectionTitle, q.prompt, values.get(NOTE + itemId) ?? ""]);
   }
   return favorites;
@@ -155,6 +157,11 @@ export async function refreshReports(env: Env, origin: string, sheets: SheetsCli
   const asset = await env.ASSETS.fetch(new URL("/assets/review-items.json", origin));
   if (!asset.ok) throw new Error("Unavailable question metadata");
   const questions = (await asset.json<Question[]>()).filter(q => chapterSubject(q.chapter) === subject);
+  if (questions.some(q => q.chapter === "steel" && q.number.startsWith("K6-R6 "))) {
+    const archive = await env.ASSETS.fetch(new URL("/assets/archived-items.json", origin));
+    if (!archive.ok) throw new Error("Unavailable question archive");
+    questions.push(...await archive.json<Question[]>());
+  }
   let operations = initial;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {

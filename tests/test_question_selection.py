@@ -20,7 +20,7 @@ def card(key, prompt, a="大きい", b="小さい"):
     return [key, "架空の章", "例", "標準", prompt, a, b, "A", "", "", "", "", key]
 
 
-def test_cross_chapter_and_same_chapter_neighbors_and_calculation(tools):
+def test_structure_neighbors_and_calculation_are_chapter_local(tools):
     formula = card("S", "全階が鉄骨造である建物の高さをhとし、告示の略算式で設計用一次固有周期を求める。",
                    "0.02h", "0.03h")
     numeric = card("L", "全階が鉄骨造である建物の高さは20m。告示の略算式で設計用一次固有周期を求める。",
@@ -28,7 +28,10 @@ def test_cross_chapter_and_same_chapter_neighbors_and_calculation(tools):
     snow = card("N", "多雪区域で積雪時の荷重を組み合わせる。")
     comparison = tools.make_comparison("loads", "構造", [numeric, snow, card("M", "多雪区域で地震時の荷重を組み合わせる。")],
                                        {"steel": [formula]})
-    assert "S" in comparison["neighbors"]["L"] and "M" in comparison["neighbors"]["N"]
+    assert comparison["prior"] == {} and "S" not in comparison["neighbors"]["L"]
+    assert "M" in comparison["neighbors"]["N"]
+    local = tools.make_comparison("loads", "構造", [numeric], {"loads": [formula]})
+    assert "S" in local["neighbors"]["L"]
     assert not comparison["duplicates"] and comparison["calculation_review"] == ["L"]
     assert tools.calculation_hint(card("RC", "比をn＝Es/Ecとする。Ecを増やしたときのnを比べる。"))
     assert not tools.calculation_hint(snow)
@@ -323,3 +326,63 @@ def test_duplicate_reasoning_is_detected_even_with_distinct_ids(audited):
     data["採用"]["C2"]["判断"] = "Ｃ １"
     with pytest.raises(ValueError, match="判断が空欄または重複"):
         check()
+
+
+@pytest.mark.parametrize("problem", ["通し版", "章違い", "主コード", "掲載位置", "ページ漏れ",
+                                      "ページ範囲", "根拠不足", "余計な出題", "解説のみ", "初見用"])
+def test_structure_source_and_direct_coverage(tools, problem):
+    from chapter_scope import check_mapping
+    source = dict(title="06_仮教材.pdf", locator="PDF P2（問題コード 04161）",
+                  supports=["statement"], kind="study_material")
+    item = dict(id="a", sources=[source])
+    draft = dict(id="steel-preview", question_edition="K6-R6", sections=[dict(principles=[item])])
+    entry = dict(judgment="架空の判断", pages=[2], codes=["04161"])
+    scope = dict(material=source["title"], chapter=draft["id"], sha256="a"*64, page_count=2, notes={1: "表紙"},
+                 primary=[dict(code="04161", page=2)], decisions={"a": entry})
+    candidates = {"a": "架空の判断"}
+    audit = {"採用": {"A": {"候補ID": "a"}}, "その他": {}}
+    assert check_mapping(scope, draft, candidates, audit)["questions"] == 1
+    if problem == "通し版":
+        source["title"] = scope["material"] = "2026_構造_文章問題.pdf"
+    elif problem == "章違い":
+        source["title"] = scope["material"] = "05_別章.pdf"
+    elif problem == "主コード":
+        entry["codes"] = ["04162"]
+    elif problem == "掲載位置":
+        source["locator"] = "PDF P159（問題コード 04161）"
+    elif problem == "ページ漏れ":
+        scope["notes"] = {}
+    elif problem == "ページ範囲":
+        entry["pages"] = [2, 3]
+    elif problem == "根拠不足":
+        source["supports"] = ["explanation"]
+    elif problem == "余計な出題":
+        item["id"] = "b"
+    elif problem == "解説のみ":
+        audit["その他"]["別の判断"] = {"扱い": "解説", "参照先": "A", "理由": "C"}
+    elif problem == "初見用":
+        scope["reserved"] = scope["primary"]
+    with pytest.raises(ValueError):
+        check_mapping(scope, draft, candidates, audit)
+
+def test_structure_rebuild_requires_an_actual_destination_for_every_judgment(tools):
+    from chapter_scope import check_mapping
+    source = dict(title="06_仮教材.pdf", locator="PDF P2（問題コード 04161）",
+                  supports=["statement"], kind="study_material")
+    draft = dict(id="steel-preview", question_edition="K6-R6",
+                 sections=[dict(principles=[dict(id="a", sources=[source])])])
+    rows = {"a": dict(judgment="引張", pages=[2], codes=["04161"]),
+            "b": dict(judgment="せん断", pages=[2], codes=[])}
+    scope = dict(material=source["title"], chapter=draft["id"], sha256="a"*64, page_count=2,
+                 notes={1: "表紙"}, primary=[dict(code="04161", page=2)], decisions=rows)
+    candidates = {k: v["judgment"] for k, v in rows.items()}
+    for target in (None, "b", "other-chapter"):
+        rows["b"].update(also_tested_by=target, reason="両側の負担を比較")
+        with pytest.raises(ValueError, match="同じ章"):
+            check_mapping(scope, draft, candidates, rebuild=True)
+    rows["b"]["also_tested_by"] = "a"
+    assert check_mapping(scope, draft, candidates, rebuild=True)["decisions"] == 2
+    rows["b"]["pages"] = [1, 2]
+    scope["notes"] = {}
+    with pytest.raises(ValueError, match="統合先"):
+        check_mapping(scope, draft, candidates, rebuild=True)

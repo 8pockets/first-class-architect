@@ -353,3 +353,17 @@ test("a write racing another edit of the same note or star catches up by operati
   await refreshReports(env, origin, sheets, ops, async () => saved.length === 1 ? changed : removed);
   assert.deepEqual(saved, ["メモ", "編集後", undefined]);
 });
+
+test("old favorites retain their archived link and notes outside current mastery and review", async () => {
+  const old = { ...questions[0], archive: "k6-r5", number: "K6-R5 Q024" };
+  const optional = { ...questions[1], manualOnly: true };
+  const reports = await reviewReports([optional, old], [
+    attempt("manual", "2026-10-03", "B", optional), wrong,
+    edit("star", 0, "true", "11:00:00"), edit("note", 0, "保存したメモ", "11:00:01", [], "note"),
+  ], new Date("2026-10-20T12:00:00Z"), origin);
+  const rows = id => reports.find(report => report.id === id).rows;
+  assert.equal(rows(152400001).length, 2);
+  assert.equal(rows(152400003).length, 1);
+  assert.equal(rows(favorites)[1][2].uri, origin + "/chapters/steel/k6-r5/#structure.steel.beam");
+  assert.equal(rows(favorites)[1][5], "保存したメモ");
+});

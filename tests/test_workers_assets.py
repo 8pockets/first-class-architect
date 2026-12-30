@@ -57,17 +57,19 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, cat
                 assert 'data-icon="home"' in content
                 assert f'<a class="chapter-menu-link" href="{home}"><svg' in content
                 assert '</svg>ホームに戻る</a>' in content
-    assert html.count("追加資料：") == 5
+    assert html.count("追加資料：") == 4
     assert "data-practice-choice" not in html
     assert (worker / "404.html").read_text() == top
-    assert 'href="/#structure.steel.exam-steel-heat-yield"' in (worker / "research/index.html").read_text()
+    assert 'href="/chapters/steel/k6-r5/#structure.steel.f-value-definition"' in (worker / "research/index.html").read_text()
 
     subjects = {subject_for(key) for key in chapters}
     subject_pages = {home_path(key) + name + "index.html" for key in subjects for name in ("", "favorites/", "mastery/")}
     pattern = r'data-study-id="([^"]+)"\s+data-question-revision="([^"]+)"'
     assert {file.relative_to(worker).as_posix() for file in worker.rglob("*") if file.is_file()} == {
         *subject_pages, "index.html", "404.html", "research/index.html", ".assetsignore",
-        *chapter_pages, "chapters/steel/k6-r3/index.html", "chapters/rc/k7-r1/index.html",
+        *chapter_pages, "chapters/steel/k6-r3/index.html", "chapters/steel/k6-r5/index.html",
+        "assets/archived-items.json", *(f"assets/steel-r6/{path.name}" for path in
+            Path("data/principles/steel/reference").glob("*.svg")), "chapters/rc/k7-r1/index.html",
         "chapters/loads/k4-r1/index.html",
         "chapters/planning/k5-r1/index.html",
         "chapters/timber/k10-r1/index.html",

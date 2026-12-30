@@ -1,0 +1,97 @@
+"""Optional chapter-specific practice order, reading notes and ungraded recall."""
+
+from html import escape
+from itertools import groupby
+from pathlib import Path
+
+from principle_catalog.catalog import CatalogError, _load_yaml
+from principle_catalog.models import Catalog
+
+
+def load_plan(catalog) -> dict:
+    if not isinstance(catalog, Catalog):
+        return {}
+    path = catalog.manifest.section_files[0].parent / "learning-plan.yaml"
+    if not path.exists():
+        return {}
+    plan = _load_yaml(path)
+    if plan["edition"] != catalog.question_editions.current:
+        raise CatalogError(f"{path}: wrong question edition")
+    order = {}
+    for unit in plan["units"]:
+        if unit["course"] not in ("初回", "追加", "苦手別") or not 1 <= len(unit["items"]) <= 10:
+            raise CatalogError(f"{path}: invalid practice set")
+        for key in unit["items"]:
+            if key in order:
+                raise CatalogError(f"{path}: repeated question {key}")
+            order[key] = {"planOrder": len(order) + 1, "manualOnly": unit["course"] == "苦手別"}
+    if set(order) != set(catalog.identities.active) or set(plan["glossary"]) - order.keys():
+        raise CatalogError(f"{path}: unexpected or missing questions")
+    for item in catalog.principles:
+        for key in item.prerequisites:
+            if order[key]["planOrder"] >= order[item.id]["planOrder"] or (
+                order[key]["manualOnly"] and not order[item.id]["manualOnly"]
+            ):
+                raise CatalogError(f"{path}: prerequisite must precede {item.id}")
+    for entry in plan["notes"] + plan["recalls"]:
+        if entry["item"] is not None and entry["item"] not in order:
+            raise CatalogError(f"{path}: invalid supplement target")
+    return {**plan, "order": order}
+
+
+def recall_html(row: dict) -> str:
+    return (
+        f'<div class="recall-check"><p>{escape(row["question"])}</p>'
+        f'<p>A　{escape(row["A"])}<br>B　{escape(row["B"])}</p>'
+        f'<details><summary>答えを確認</summary><p><b>{escape(row["answer"])}　'
+        f'{escape(row[row["answer"]])}</b></p><p>{escape(row["reason"])}</p></details></div>'
+    )
+
+
+def plan_html(plan: dict, catalog: Catalog) -> str:
+    if not plan:
+        return ""
+    sections = []
+    for course, group in groupby(plan["units"], key=lambda unit: unit["course"]):
+        units = list(group)
+        count = sum(len(unit["items"]) for unit in units)
+        buttons = "".join(
+            f'<button type="button" data-study-unit="{escape(" ".join(unit["items"]))}">'
+            f'{escape(unit["title"])}<span>{len(unit["items"])}問</span></button>'
+            for unit in units
+        )
+        sections.append(f'<details><summary>{course}　{count}問</summary>{buttons}</details>')
+    notes = []
+    edition = catalog.question_editions.editions[plan["edition"]]
+    for note in plan["notes"]:
+        key = note["item"]
+        location = edition.reference(key).split()[-1] if key else "章末"
+        pages = "・".join(str(page) for page in note["pages"])
+        text = "".join(f'<li>{escape(line)}</li>' for line in note["lines"])
+        notes.append(
+            f'<details><summary>{escape(note["title"])}　{location}</summary>'
+            f'<ul>{text}</ul><small>{escape(catalog.manifest.source_title)} p.{pages}</small></details>'
+        )
+    checks = "".join(map(recall_html, plan["recalls"]))
+    return f"""
+      <section class="unit-menu" aria-label="テーマ別の演習">
+        <h3>テーマを選んで解く</h3>
+        <p>今日の学習は初回と追加の計148問が対象です。苦手別は必要なときに選べます。</p>
+        <p id="unit-resume" hidden>途中のセットを終えると、次のテーマを選べます。</p>
+        {''.join(sections)}
+        <details><summary>暗記チェック　{len(plan['recalls'])}問（採点外）</summary>{checks}</details>
+        <details><summary>補足を読む　{len(notes)}項目</summary>{''.join(notes)}</details>
+      </section>"""
+
+
+def copy_references(catalog: Catalog, assets: Path) -> set[str]:
+    if not load_plan(catalog):
+        return set()
+    source = catalog.manifest.section_files[0].parent / "reference"
+    folder = assets / "steel-r6"
+    folder.mkdir()
+    files = set()
+    for image in source.glob("*.svg"):
+        (folder / image.name).write_bytes(image.read_bytes())
+        files.add(f"assets/{folder.name}/{image.name}")
+    return files

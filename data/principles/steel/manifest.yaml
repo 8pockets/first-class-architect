@@ -1,86 +1,86 @@
 version: 1
 source:
-  title: 2026 構造・文章問題 / 鉄骨構造
-  sha256: 33b77550756a6994fe07ab653aaf4ab046c08765c980a62f7f555eea2cda0ec8
+  title: 06_鉄骨構造.pdf
+  sha256: 23096af82edda956865f8314d51ba47ef447973b2fc96fdee8bfc9b4278f1e2e
   scope_pages:
-    first: 158
-    last: 215
+    first: 1
+    last: 58
 audited_pages:
-- 158
-- 159
-- 160
-- 161
-- 162
-- 163
-- 164
-- 165
-- 166
-- 167
-- 168
-- 169
-- 170
-- 171
-- 172
-- 173
-- 174
-- 175
-- 176
-- 177
-- 178
-- 179
-- 180
-- 181
-- 182
-- 183
-- 184
-- 185
-- 186
-- 187
-- 188
-- 189
-- 190
-- 191
-- 192
-- 193
-- 194
-- 195
-- 196
-- 197
-- 198
-- 199
-- 200
-- 201
-- 202
-- 203
-- 204
-- 205
-- 206
-- 207
-- 208
-- 209
-- 210
-- 211
-- 212
-- 213
-- 214
-- 215
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 36
+- 37
+- 38
+- 39
+- 40
+- 41
+- 42
+- 43
+- 44
+- 45
+- 46
+- 47
+- 48
+- 49
+- 50
+- 51
+- 52
+- 53
+- 54
+- 55
+- 56
+- 57
+- 58
 inventory:
-  total: 177
+  total: 171
   editorial_status:
     draft: 0
-    source_checked: 177
+    source_checked: 171
     source_gap: 0
 question_audit:
   answer_positions:
-    A: 89
-    B: 88
-  content_sha256: 26cc8e6bfe9ec640c278cb69cab0d9f3500a8ef5f922a07c0377ea5ad3a4dadc
-  order_sha256: 3c2506b2e8e07f700baafc2bab5750e83f09b8cbdcfe59773ea8f4c99ceb9d89
-  taxonomy_sha256: 45aff83c2950e15de92bfa43418697ee00482fcfabf33b1ef2b8086a01ba987d
-  prerequisites_sha256: 7b72d460320c41267a3853e174f15f7691bda8760815efe3ab61a91a3ef1eefb
-  identities_sha256: 46c26827969d90d9b6d57ab8af5902d8c83b1abf7dba4d9ff0c9420c2e811b67
-  migration_sha256: 384cff420482a6b29eca37ddca073971baf8e532704097922b6d589ffe6ada8a
-  coverage_tiers_sha256: 5ecb4c3b8a868f9d1a2f59c3bc37157d99a380552dc1119c45f98b69da6a67db
+    A: 85
+    B: 86
+  content_sha256: 74e3d445d42204fdbd045a2802f4614e837f2aa011ccbc229089ed94f5ad34b1
+  order_sha256: 1628e25ee38760a4c5bc85b2eac110839c3be0714ad71d46884f432aa41a0f89
+  taxonomy_sha256: e43d88792fcf0e8360f9aa65777499c11ca73843b18407a970f5742b3238f034
+  prerequisites_sha256: b2ca42b6045f555b64f0963f3813d85c4fd275b0f13b65baf15d847b2f309080
+  identities_sha256: 7ff0b8f606bc68e677232e3d63734aaa8455f8838a728bd87df932d18a7e6a92
+  migration_sha256: 492d34e30ee80843d3a855ef874c194172605f4d546bcd9d65150498b74297eb
+  coverage_tiers_sha256: 978fb8c92854026f54c8fa827f133eb182d005ec84e1e8c9fc66d1c713030ae7
 projections:
   taxonomy: taxonomy.yaml
   identities: identities.yaml
@@ -246,33 +246,9 @@ print_registry:
     S-K6-BRACE-FRAME-HYSTERESIS-BY-SLENDERNESS: 115
     S-K6-BRACE-SHARE-SEISMIC-STRESS-AMPLIFICATION: 116
 sections:
-- 00-prior-question-knowledge.yaml
-- 01-overview.yaml
-- 02-material-design.yaml
-- 03-h-section.yaml
-- 04-connections-overview.yaml
-- 05-column-base-overview.yaml
-- 06-steel-properties.yaml
-- 08-ordinary-bolts.yaml
-- 09-high-strength-bolt-friction.yaml
-- 10-high-strength-bolt-products-fatigue.yaml
-- 11-high-strength-bolt-rules.yaml
-- 12-welding-characteristics.yaml
-- 13-full-penetration-welds.yaml
-- 14-fillet-partial-welds.yaml
-- 16-mixed-connections.yaml
-- 17-beams.yaml
-- 18-slenderness.yaml
-- 19-lateral-buckling.yaml
-- 20-local-buckling.yaml
-- 24-braces.yaml
-- 26-back-to-back-braces.yaml
-- 27-brace-bolt-effective-area.yaml
-- 28-x-brace-capacity.yaml
-- 31-shop-field-joints.yaml
-- 33-buckling-lengths.yaml
-- 34-diaphragms.yaml
-- 36-multipass-welding.yaml
-- 38-hysteresis-worked-example.yaml
-- 39-exam-supplement.yaml
-- 40-comparisons.yaml
+- 61-materials.yaml
+- 62-stability.yaml
+- 63-bolts.yaml
+- 64-joints.yaml
+- 65-braces.yaml
+- 66-bases.yaml

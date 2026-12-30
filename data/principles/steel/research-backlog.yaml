@@ -17,8 +17,13 @@ policy:
 public_coverage_backlog:
   priority: 1
   status: archive_only
-  count: 7
-  primary_question_codes: ['23291', '28151', '22171', '18182', '27234', '18173', '18165']
+  count: 5
+  primary_question_codes:
+  - '18182'
+  - '18181'
+  - '27234'
+  - '18173'
+  - '18165'
 topic_backlog:
   priority: 2
   status: resolved
@@ -29,13 +34,19 @@ source_gap_backlog:
   priority: 3
   status: resolved
   count: 0
-  required_supports: [statement, explanation, conditions]
+  required_supports:
+  - statement
+  - explanation
+  - conditions
   keys: []
 authoritative_source_backlog:
   priority: 4
   status: resolved
   count: 0
-  required_supports: [statement, explanation, conditions]
+  required_supports:
+  - statement
+  - explanation
+  - conditions
   keys: []
 initial_snapshot:
   public_coverage_backlog:
