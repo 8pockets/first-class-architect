@@ -555,7 +555,9 @@
     syncBulkAnswerButton();
     if (top != null && !card.hidden) {
       const shift = card.getBoundingClientRect().top - top;
-      if (Math.abs(shift) > 0.5) window.scrollBy({ top: shift, behavior: "instant" });
+      if (Math.abs(shift) > 0.5) {
+        (card.closest(".study-scroll") || window).scrollBy({ top: shift, behavior: "instant" });
+      }
     }
   };
 

@@ -1035,6 +1035,36 @@ figcaption { font-size: .75rem; color: var(--ink-soft); }
 .study-return { position: sticky; top: 68px; z-index: 6; margin-bottom: 12px; box-shadow: var(--shadow); }
 .is-studying .study-return { top: 80px; }
 #study-return:not([hidden]) ~ .catalog .principle-card { scroll-margin-top: 138px; }
+/* On iPad the Home Screen status bar can blur the top of the web view even
+   with an opaque header. Clip scrolling cards below it and keep the first
+   44px clear of text and controls. */
+@media screen {
+  html:has(main.study-scroll) { overflow: hidden; background: var(--card); }
+  body:has(> main.study-scroll) {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .study-session:has(~ main.study-scroll) {
+    flex: none;
+    margin-bottom: 0;
+    padding-top: calc(44px + env(safe-area-inset-top));
+  }
+  .is-studying main.study-scroll {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: none;
+    padding: 17px max(var(--gutter), (100% - var(--study-measure)) / 2) 36px;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  body:has(.study-session-menu[open], dialog[open]) main.study-scroll { overflow: hidden; }
+  .study-scroll :is(.principle-card, .study-session-result, #study-review-skipped) { scroll-margin-top: 17px; }
+  .study-scroll .study-return { top: 8px; }
+  .study-scroll #study-return:not([hidden]) ~ .catalog .principle-card { scroll-margin-top: 67px; }
+}
 #study-end-action, #result-next { width: 100%; }
 #study-end-action { margin-top: 16px; }
 .study-session-result { display: grid; gap: 10px; max-width: 688px; margin: 0 auto 16px; text-align: center; }

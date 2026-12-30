@@ -69,7 +69,10 @@
   const supplements = new Set();
   let editingSearch = false;
   let catalogRoute = { view: "home" };
-  const navigation = routes.createNavigation(window, displayRoute);
+  // Keep the same scroll container across rotations in iPad Home Screen apps.
+  const studyPane = navigator.standalone && Math.min(screen.width, screen.height) >= 700
+    ? document.querySelector("main") : null;
+  const navigation = routes.createNavigation(window, displayRoute, studyPane);
   const message = (text, error = false) => {
     status.textContent = text;
     status.dataset.error = String(error);
@@ -215,6 +218,7 @@
       clearSetLabels();
     }
     document.body.classList.toggle("is-studying", enabled);
+    studyPane?.classList.toggle("study-scroll", enabled);
     bar.hidden = !enabled;
     if (!enabled) result.hidden = true;
     $("catalog-heading").hidden = enabled;
@@ -483,7 +487,7 @@
     }
     // Reveal the final layout before measuring or scrolling to the requested card.
     globalThis.ArchitectStartup?.ready();
-    if (scroll !== undefined) window.scrollTo({ top: scroll, behavior: "instant" });
+    if (scroll !== undefined) navigation.scrollTo(scroll);
     else if (!keepFocus) focusAndScroll(target);
   }
   const refreshDashboard = () => {
@@ -813,12 +817,12 @@
       if (!activeSet || !state || !previous || cloud.hasSessionConflict ||
           engine.sessionIdentity(previous) !== engine.sessionIdentity(state) ||
           wasFinished !== finished() || JSON.stringify(previous.items) !== JSON.stringify(state.items)) {
-        navigation.display({ scroll: activeSet ? window.scrollY : undefined });
+        navigation.display({ scroll: activeSet ? navigation.scrollY : undefined });
       } else updateSessionText();
     } else if (isPrivate(route) && (!cloud.signedIn || !notice.hidden)) {
       // Login can unlock a private filter. A background sync must not
       // remove the card the learner is still grading or reading.
-      navigation.display({ scroll: notice.hidden ? window.scrollY : undefined, preserve: true });
+      navigation.display({ scroll: notice.hidden ? navigation.scrollY : undefined, preserve: true });
     }
   }));
   document.addEventListener("architect:history", protect(() => { refreshDashboard(); if (activeSet) updateSessionText(); }));
