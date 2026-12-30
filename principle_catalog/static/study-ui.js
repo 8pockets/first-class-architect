@@ -57,12 +57,7 @@
     group: card.dataset.group, section: card.dataset.section,
   }));
   const byId = new Map(catalog.cards.map((card) => [card.dataset.studyId, card]));
-  const archive = $("current-edition");
-  const previous = $("previous-edition");
-  const { legacy, archives } = JSON.parse(($("chapter-history") || $("steel-history"))?.textContent || "{}");
   const units = [...document.querySelectorAll("[data-study-unit]")];
-  let previousHref = previous?.href;
-  let resumePrevious = false;
   let store = null;
   let state = null;
   let activeSet = null;
@@ -183,9 +178,8 @@
     resume.hidden = !canResume() || !!activeSet;
     for (const button of units) button.disabled = blocked || canResume();
     if ($("unit-resume")) $("unit-resume").hidden = !canResume();
-    startButton.hidden = Boolean(archive) || !resume.hidden;
-    if (previous && !unsaved) resume.textContent = resumePrevious ? "旧版の続きから" : "続きから";
-    plan.hidden = Boolean(archive) || resumePrevious || !daily || Boolean(cloud && (!cloud.signedIn || cloud.hasSessionConflict));
+    startButton.hidden = !resume.hidden;
+    plan.hidden = !daily || Boolean(cloud && (!cloud.signedIn || cloud.hasSessionConflict));
     startButton.disabled = blocked || (!plan.hidden && !nextItems.length);
     if (plan.hidden) {
       startButton.textContent = "今日の学習を始める";
@@ -318,10 +312,6 @@
       resultNext.hidden = !nextItems.length || plan.hidden || view === "skipped";
       resultNext.textContent = incomplete ? nextLabel() :
         `${daily.remaining ? "次のセットへ" : "追加で解く"}（${nextItems.length}問）`;
-      if (archive && view !== "skipped") {
-        resultNext.hidden = false;
-        resultNext.textContent = "新版の問題へ戻る";
-      }
       resultSummary.textContent = `今回の回答 ${state.done.length - skipped} / ${state.items.length}問。` +
         (skipped ? `分からない ${skipped}問。` : "") + `要復習 ${pending}問。` +
         (state.done.length < state.items.length ? "未完了の問題は、出題条件を満たせば次のセットにも出ます。" : "");
@@ -392,10 +382,6 @@
     const needsLogin = cloud && !cloud.signedIn && isPrivate(route);
     const conflict = session && cloud?.hasSessionConflict;
     const missing = session && (!state?.items.length || engine.sessionIdentity(state) !== route.set);
-    if (session && resumePrevious && !missing && !conflict && !needsLogin) {
-      location.replace(routes.routeHref(previousHref, route));
-      return;
-    }
     let target;
 
     view = route.view;
@@ -609,27 +595,14 @@
   }
   function loadSession() {
     const stored = store.read();
-    // An old set may contain a retired question or one moved above its
-    // saved scope. Never save a truncated projection over that set.
-    resumePrevious = Boolean(legacy && stored && stored.index < stored.items.length &&
-      stored.items.some(({ itemId }) => legacy[itemId] && (!byId.has(itemId) ||
-        Number(byId.get(itemId).dataset.coverageTier) > stored.tier)));
-    if (resumePrevious && archives) {
-      // Prefer the latest edition containing the entire saved set at its saved tier.
-      const match = Object.entries(archives).reverse().find(([, tiers]) =>
-        stored.items.every(({ itemId }) => tiers[itemId] <= stored.tier));
-      if (match) previousHref = new URL(match[0] + "/", location.href).href;
-    }
-    const incompatible = archive && stored && stored.items.some(({ itemId }) =>
-      !byId.has(itemId) || Number(byId.get(itemId).dataset.coverageTier) > stored.tier);
+    // A retired card can be read in records. Keep the saved set intact while
+    // projecting the remaining current questions, until the learner advances.
+    const retired = stored?.items.some(({ itemId }) => !byId.has(itemId));
     // A previous set can predate the all-tier default. Only an explicit preference
     // determines the next set on the signed-in site. Resuming uses the set's own tier.
     const savedTier = cloud ? cloud.storage.getItem(cloud.tierKey) : stored?.tier;
     tier.value = String(Math.min(maxTier, Number(savedTier ?? maxTier)));
-    if (resumePrevious) {
-      state = stored;
-    } else if (incompatible || (previous && stored && stored.index >= stored.items.length &&
-        stored.items.some(({ itemId }) => !byId.has(itemId)))) {
+    if (retired && stored.index >= stored.items.length) {
       state = null;
     } else if (stored) {
       const reconciled = engine.reconcileSession(stored, items);
@@ -644,7 +617,11 @@
         }
       }
       state = normalizePosition(state);
-      if (!cloud?.hasSessionConflict && JSON.stringify(state) !== JSON.stringify(stored)) {
+      if (retired) {
+        message(state.items.length ? "出題を終了した問題を除き、残りの問題から再開できます。" :
+          "このセットの問題は出題を終了しました。回答は学習記録に残っています。");
+        if (!state.items.length) state = null;
+      } else if (!cloud?.hasSessionConflict && JSON.stringify(state) !== JSON.stringify(stored)) {
         persist();
         if (!unsaved) message(JSON.stringify(reconciled) !== JSON.stringify(stored)
           ? "問題の更新を反映しました。過去の回答は保持し、変更された問題を再確認します。"
@@ -655,10 +632,6 @@
   }
   function resumeSession() {
     if (!canResume()) return;
-    if (resumePrevious) {
-      location.assign(routes.routeHref(previousHref, sessionRoute("study")));
-      return;
-    }
     state = normalizePosition(engine.reconcileSession(state, items));
     navigation.go(sessionRoute("study"));
   }
@@ -675,10 +648,6 @@
     navigation.go(sessionRoute("study"));
   }
   function requestStart(unit) {
-    if (archive) {
-      location.assign(archive.href);
-      return;
-    }
     const allowExtra = !plan.hidden && !daily.remaining;
     if (!cloud) {
       refreshDashboard();
@@ -696,35 +665,6 @@
       else start(allowExtra);
     }).catch((error) => { if (entry === navigation.key) message(error.message, true); })
       .finally(() => { nextButton.disabled = resultNext.disabled = false; });
-  }
-  if (archive) {
-    const records = $("archive-records");
-    const list = records.querySelector("ul");
-    const renderRecords = protect(() => {
-      list.replaceChildren();
-      if (!records.open || (cloud && !cloud.signedIn)) return;
-      const storage = cloud?.storage ?? window.localStorage;
-      const answers = history.groupByItem(catalog.readEvents().filter(event => event.type === "answer"));
-      for (const [id, card] of byId) {
-        const labels = [];
-        if (storage.getItem("architect-steel-favorites:v1:item:" + id) === "true") labels.push("★");
-        if (storage.getItem("architect-steel-notes:v1:item:" + id)) labels.push("メモ");
-        if (answers.has(id)) labels.push("回答" + answers.get(id).length + "件");
-        if (!labels.length) continue;
-        const row = document.createElement("li");
-        const link = document.createElement("a");
-        link.href = "#" + card.id;
-        link.textContent = card.querySelector(".question-number").textContent + " " + labels.join("・");
-        row.append(link);
-        list.append(row);
-      }
-      if (!list.children.length) list.textContent = "旧版の記録はありません。";
-    });
-    records.addEventListener("toggle", renderRecords);
-    document.addEventListener("architect:favorite", renderRecords);
-    document.addEventListener("architect:steel-state", renderRecords);
-    document.addEventListener("architect:history", renderRecords);
-    tier.disabled = true;
   }
   dashboard.hidden = false;
   try {

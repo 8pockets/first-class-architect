@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from principle_catalog.edition_history import edition_directory
 from principle_catalog.catalog import load_catalog
 from principle_catalog.chapters import load_chapters
 from principle_catalog.models import Catalog
@@ -19,7 +20,7 @@ def catalog_source() -> Catalog:
 
 @pytest.fixture(scope="session")
 def steel_r3():
-    return load_catalog(Path("data/principles/steel/archive/k6-r3/manifest.yaml"))
+    return load_catalog(edition_directory("K6-R3") / "manifest.yaml")
 
 
 @pytest.fixture
@@ -63,4 +64,4 @@ def steel_cards(steel_html):
 
 @pytest.fixture(scope="session")
 def steel_r5():
-    return load_catalog(Path("data/principles/steel/archive/k6-r5/manifest.yaml"))
+    return load_catalog(edition_directory("K6-R5") / "manifest.yaml")

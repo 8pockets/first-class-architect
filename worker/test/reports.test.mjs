@@ -364,6 +364,6 @@ test("old favorites retain their archived link and notes outside current mastery
   const rows = id => reports.find(report => report.id === id).rows;
   assert.equal(rows(152400001).length, 2);
   assert.equal(rows(152400003).length, 1);
-  assert.equal(rows(favorites)[1][2].uri, origin + "/chapters/steel/k6-r5/#structure.steel.beam");
+  assert.equal(rows(favorites)[1][2].uri, origin + "/records/#structure.steel.beam");
   assert.equal(rows(favorites)[1][5], "保存したメモ");
 });

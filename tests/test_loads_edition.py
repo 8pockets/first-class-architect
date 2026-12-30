@@ -43,12 +43,10 @@ def test_loads_old_links_and_archive_stay_out_of_current_progress(public_site, e
     assert {r["itemId"] for r in rows} == set(chapter.question_numbers)
     root = public_site / "chapters/loads"
     active = (root / "index.html").read_text()
-    archive = (root / "k4-r1/index.html").read_text()
-    assert 'id="previous-edition" href="k4-r1/"' in active
-    assert 'id="current-edition"' in archive
+    assert not (root / "k4-r1").exists()
+    assert 'id="previous-edition"' not in active
     for key in older.question_numbers:
-        assert archive.count(f'data-study-id="{key}"') == 1
         if key not in chapter.question_numbers:
             assert f'id="{key}" data-unpublished-route' in active
-            assert f'href="k4-r1/#{key}"' in active
+            assert f'href="../../records/#{key}"' in active
             assert f'data-study-id="{key}"' not in active

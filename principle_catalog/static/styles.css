@@ -2259,3 +2259,13 @@ dialog::backdrop { background: var(--backdrop); }
 }
 :is(.unit-menu, .study-glossary, .recall-group) details[open] > summary::after,
 :is(.study-glossary, .recall-group)[open] > summary::after { transform: rotate(225deg); }
+
+.progress-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.record-link, #past-favorites a, #past-favorites summary {
+  display: flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--blue); font-weight: 600;
+}
+#past-favorites { padding: 0 var(--pad); margin: 8px 0; background: var(--card); border: 1px solid var(--line); border-radius: 15px; }
+#past-favorites summary { cursor: pointer; justify-content: space-between; }
+#past-favorites summary::after { content: "＋"; }
+#past-favorites details[open] summary::after { content: "−"; }
+#past-favorites a { border-top: 1px solid var(--line); color: var(--ink); padding: 6px 0; }

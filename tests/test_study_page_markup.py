@@ -64,11 +64,10 @@ def test_entry_is_progressively_enhanced_and_keeps_existing_cards(page):
     assert "回答の採点・保存・絞込みにはJavaScriptが必要です" in html
 
 
-def test_previous_edition_link_stays_inside_the_daily_card(page):
-    _, _, markup = page
-    link = markup.by_id("previous-edition")
-    assert link["attrs"]["href"] == "k6-r6/"
-    assert "daily-card" in link["parents"][-1]["attrs"]["class"].split()
+def test_daily_card_only_links_current_edition(page):
+    _, html, _ = page
+    assert 'id="previous-edition"' not in html and 'class="earlier-edition"' not in html
+    assert 'href="k6-r' not in html
 
 
 def test_study_timer_is_separate_from_live_progress_and_optional_in_results(page):

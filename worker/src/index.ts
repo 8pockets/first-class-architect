@@ -1,3 +1,4 @@
+import { savedRecords, type RecordCard } from "./records.ts";
 import { explanationImages } from "./explanation-images.ts";
 import { AuthError, createOwnerVerifier } from "./google-auth.ts";
 import { InputError, PayloadTooLarge } from "./request.ts";
@@ -35,7 +36,8 @@ function failure(status: keyof typeof API_ERRORS, headers?: HeadersInit): Respon
   return json({ error: { code, message, requestId: crypto.randomUUID() } }, status, headers);
 }
 
-export function createWorker(fetcher: typeof fetch = fetch) {
+export function createWorker(fetcher: typeof fetch = fetch, cards: RecordCard[] = []) {
+  const retired = cards.map(({ figure, explanation, choices, correct, ...metadata }) => metadata);
   const verifyOwner = createOwnerVerifier(fetcher);
   const sheets = createSheetsClient(fetcher);
   const steel = createSteelService(sheets);
@@ -85,10 +87,13 @@ export function createWorker(fetcher: typeof fetch = fetch) {
         if (action === "/steel/sync" && ctx) {
           // The journal is already durable. Never turn a failed report into a failed append.
           ctx.waitUntil(refreshReports(env, origin, sheets, journal.operations,
-            async () => (await steel("/steel/state", request, env, owner, subject)).operations, subject,
+            async () => (await steel("/steel/state", request, env, owner, subject)).operations, subject, retired,
           ).catch(() => console.warn("Review reports could not be refreshed")));
         }
-        const response = json({ owner, ...journal });
+        const mode = action === "/steel/state" && new URL(request.url).searchParams.get("records");
+        const records = mode === "all" || mode === "stars"
+          ? savedRecords(cards, journal.operations, subject, mode === "stars") : undefined;
+        const response = json({ owner, ...journal, records });
         response.headers.set("Cache-Control", "private, no-store");
         if (action === "/steel/state" && session?.renewable && request.headers.get("Sec-Fetch-Site") === "same-origin") {
           response.headers.set("Set-Cookie", await sessionCookie(request, env, sub));

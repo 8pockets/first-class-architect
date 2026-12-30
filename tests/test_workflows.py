@@ -84,7 +84,9 @@ def test_ci_requires_current_catalog_fixed_scenarios_and_browser_before_deploy()
         assert 'test "${{ needs.' + job + '.result }}" = success' in gate["steps"][0]["run"]
     assert jobs["deploy-production"]["needs"] == "validate"
     upload = next(step for step in jobs["catalog"]["steps"] if "upload-artifact" in step.get("uses", ""))
-    assert upload["with"]["path"] == "_site-worker/"
+    assert upload["with"]["path"].splitlines() == ["_site-worker/", "_site-worker-records.json"]
+    download = next(step for step in jobs["deploy-production"]["steps"] if "download-artifact" in step.get("uses", ""))
+    assert download["with"]["path"] == "."
 
 
 def test_pages_deploys_only_main_and_separates_permissions() -> None:

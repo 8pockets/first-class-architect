@@ -4,6 +4,7 @@ import json
 
 import pytest
 
+from principle_catalog.edition_history import edition_directory
 from principle_catalog.catalog import _load_yaml
 from principle_catalog.learning_plan import load_plan
 
@@ -13,8 +14,14 @@ def repair_worker(tmp_path_factory):
     from principle_catalog.site import build_site
 
     output = tmp_path_factory.mktemp("repair") / "worker"
-    build_site(output, "https://example.invalid/", worker=True)
-    return output
+    records = []
+    build_site(output, "https://example.invalid/", worker=True, records=records)
+    assert not (output / "assets/archived-items.json").exists()
+    assert not list((output / "chapters").glob("*/*/index.html"))
+    assert len(records) == len({r["itemId"] for r in records}) == 457
+    active = json.loads((output / "assets/review-items.json").read_text())
+    assert not {r["itemId"] for r in active} & {r["itemId"] for r in records}
+    return records
 
 
 @pytest.mark.parametrize("chapter,edition,changed,manual,recalls", [
@@ -28,7 +35,7 @@ def test_revision_boundary(chapter, edition, changed, manual, recalls, repair_wo
 
     if chapter == "steel":
         new = catalog_source
-        old = load_catalog(Path("data/principles/steel/archive/k6-r6/manifest.yaml"))
+        old = load_catalog(edition_directory("K6-R6") / "manifest.yaml")
         numbers = new.question_editions.editions[new.question_editions.current].assignments
         previous = old.question_editions.editions[edition].assignments
     else:
@@ -39,7 +46,7 @@ def test_revision_boundary(chapter, edition, changed, manual, recalls, repair_wo
     assert {numbers[k] for k in numbers.keys() - previous.keys()} == changed
     assert {previous[k] for k in previous.keys() - numbers.keys()} == changed
     before = {p.id: p for p in old.principles}
-    archive = json.loads((repair_worker / "assets/archived-items.json").read_text())
+    archive = repair_worker
     archived = {row["itemId"]: row for row in archive}
     for p in new.principles:
         if p.id not in before:

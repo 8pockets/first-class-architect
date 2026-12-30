@@ -60,23 +60,17 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, cat
     assert html.count("追加資料：") == 4
     assert "data-practice-choice" not in html
     assert (worker / "404.html").read_text() == top
-    assert 'href="/chapters/steel/k6-r5/#structure.steel.f-value-definition"' in (worker / "research/index.html").read_text()
+    assert 'href="/records/#structure.steel.f-value-definition"' in (worker / "research/index.html").read_text()
 
     subjects = {subject_for(key) for key in chapters}
-    subject_pages = {home_path(key) + name + "index.html" for key in subjects for name in ("", "favorites/", "mastery/")}
+    subject_pages = {home_path(key) + name + "index.html" for key in subjects for name in ("", "favorites/", "mastery/", "records/")}
     pattern = r'data-study-id="([^"]+)"\s+data-question-revision="([^"]+)"'
     assert {file.relative_to(worker).as_posix() for file in worker.rglob("*") if file.is_file()} == {
         *subject_pages, "index.html", "404.html", "research/index.html", ".assetsignore",
-        *chapter_pages, "chapters/steel/k6-r3/index.html", "chapters/steel/k6-r5/index.html",
-        "chapters/steel/k6-r6/index.html",
+        "assets/steel-r6/limit.svg", "assets/rc-r3/elastic.svg", "assets/rc-r3/reserve.svg",
+        *chapter_pages, "_redirects", "assets/records.js", "assets/records.css",
         *(f"assets/steel-r7/{p.name}" for p in Path("data/principles/steel/reference").glob("*.svg")),
         *(f"assets/rc-r4/{p.name}" for p in Path("data/principles/chapters/learning-plans/rc/reference").glob("*.svg")),
-        "assets/archived-items.json", *(f"assets/steel-r6/{path.name}" for path in
-            Path("data/principles/steel/archive/k6-r6/reference").glob("*.svg")), "chapters/rc/k7-r1/index.html", "chapters/rc/k7-r2/index.html", "chapters/rc/k7-r3/index.html",
-        *(f"assets/rc-r3/{path.name}" for path in Path("data/principles/chapters/archive/k7-r3/learning-plans/rc/reference").glob("*.svg")),
-        "chapters/loads/k4-r1/index.html",
-        "chapters/planning/k5-r1/index.html",
-        "chapters/timber/k10-r1/index.html",
         "favorites/index.html", "mastery/index.html", "assets/favorites.js", "assets/favorite-page.js",
         "assets/chapter-legacy.js", "assets/chapter-home.js", "assets/review-items.json",
         ".principle-catalog-output", "assets/answer-history.js", "assets/catalog.js",

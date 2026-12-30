@@ -41,9 +41,9 @@ def test_rc_previous_edition_stays_out_of_home_progress(public_site, extra_chapt
     rows = json.loads(re.search(r'id="chapter-items">([^<]+)', home)[1])["rc"]
     current = next(chapter for chapter in extra_chapters if chapter.id == "rc")
     assert len(rows) == 177
-    assert (public_site / "chapters/rc/k7-r2/index.html").is_file()
+    assert not (public_site / "chapters/rc/k7-r2/index.html").is_file()
     assert {item["itemId"] for item in rows} == set(current.question_numbers)
-    assert (public_site / "chapters/rc/k7-r1/index.html").is_file()
+    assert not (public_site / "chapters/rc/k7-r1/index.html").is_file()
 
 
 def test_rc_r3_keeps_only_reviewed_decisions(extra_chapters, public_site):
@@ -72,11 +72,7 @@ def test_rc_r3_keeps_only_reviewed_decisions(extra_chapters, public_site):
     assert [sum(len(u["items"]) for u in plan["units"] if u["course"] == phase)
             for phase in ("初回", "追加", "苦手別")] == [110, 64, 3]
     assert len(plan["recalls"]) == 16 and len(plan["notes"]) == 29
-    assert len(list((public_site / "assets/rc-r3").glob("*.svg"))) == 39
+    assert not (public_site / "assets/rc-r3").exists()
     favorites = (public_site / "favorites/index.html").read_text()
-    archives = json.loads(re.search(r'id="steel-history">([^<]+)', favorites)[1])["favorites"]
-    expected = {key: edition.question_edition.lower() for edition in (earliest, prior)
-                for key in edition.tiers if key not in new}
-    assert len(expected) == 107
-    expected.update({k: "k7-r3" for k in current.tiers if k not in active.tiers})
-    assert {k: v for k, v in archives.items() if k.startswith("structure.rc.")} == expected
+    assert "favorites" not in json.loads(re.search(r'id="steel-history">([^<]+)', favorites)[1])
+    assert len((earliest.tiers.keys() | prior.tiers.keys() | current.tiers.keys()) - active.tiers.keys()) == 111

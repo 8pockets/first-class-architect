@@ -10,8 +10,6 @@ for (const [chapter, questions] of Object.entries(chapters)) {
   for (const item of questions) item.group = chapter;
 }
 const items = Object.values(chapters).flat();
-const archived = JSON.parse(document.getElementById("steel-history")?.textContent || "{}").favorites ?? {};
-const favoriteItems = items.concat(Object.keys(archived).map(itemId => ({ itemId })));
 const chapterOf = new Map(items.map(item => [item.itemId, item.group]));
 const storage = cloud?.storage ?? window.localStorage;
 const status = document.getElementById("chapter-progress-status");
@@ -82,7 +80,7 @@ function render() {
         for (const key of Object.keys(overall)) overall[key] += totals[key];
       }
       counts = overall;
-      favoriteCount.textContent = `（${favoriteDates(favoriteItems).size}問）`;
+      favoriteCount.textContent = `（${cloud ? cloud.favoriteDates.size : favoriteDates(items).size}問）`;
       status.textContent = "";
     } catch (error) {
       status.textContent = `学習状況を読み込めませんでした。${error.message}`;
