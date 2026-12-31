@@ -1,0 +1,401 @@
+edition: K4-R3
+source_title: 04_荷重・外力.pdf
+last_page: 60
+units:
+- course: 初回
+  title: 床に掛かる重さ
+  items:
+  - structure.loads.action-concrete
+  - structure.loads.action-unit
+  - structure.loads.action-columns
+  - structure.loads.action-rooms
+  - structure.loads.action-access
+  - structure.loads.action-terrace
+- course: 初回
+  title: 雪とほかの外力
+  items:
+  - structure.loads.action-events
+  - structure.loads.action-ordinary
+  - structure.loads.action-winter
+  - structure.loads.action-quake-snow
+  - structure.loads.action-storm-snow
+  - structure.loads.action-snow-unit
+  - structure.loads.action-zone
+  - structure.loads.action-rain
+- course: 初回
+  title: 骨組に当たる風
+  items:
+  - structure.loads.action-wind-zone
+  - structure.loads.action-speed
+  - structure.loads.action-wind-common
+  - structure.loads.action-mean
+  - structure.loads.action-gust
+  - structure.loads.action-gust-city
+  - structure.loads.action-gust-height
+- course: 初回
+  title: 外壁と屋根の風
+  items:
+  - structure.loads.action-shape
+  - structure.loads.action-inside
+  - structure.loads.action-roof-peak
+  - structure.loads.action-average
+  - structure.loads.action-edge
+  - structure.loads.action-local
+- course: 初回
+  title: 建物の揺れ
+  items:
+  - structure.loads.action-stiff
+  - structure.loads.action-spectrum
+  - structure.loads.action-resonance
+  - structure.loads.action-damping
+- course: 初回
+  title: 層に伝わる力
+  items:
+  - structure.loads.action-sum
+  - structure.loads.action-lighter
+  - structure.loads.action-force
+  - structure.loads.action-region
+  - structure.loads.action-standard
+  - structure.loads.action-wood
+- course: 初回
+  title: 周期と地盤
+  items:
+  - structure.loads.action-estimate
+  - structure.loads.action-plateau
+  - structure.loads.action-ground
+  - structure.loads.action-rt
+  - structure.loads.action-soft
+  - structure.loads.action-reuse
+- course: 初回
+  title: 階ごとの係数
+  items:
+  - structure.loads.action-distribution
+  - structure.loads.action-ai
+  - structure.loads.action-ai-period
+  - structure.loads.action-bottom
+- course: 初回
+  title: 突出部と地下
+  items:
+  - structure.loads.action-roof
+  - structure.loads.action-balcony
+  - structure.loads.action-k
+  - structure.loads.action-underground
+  - structure.loads.action-basement
+- course: 初回
+  title: 水平力に耐える仕組み
+  items:
+  - structure.loads.action-collapse
+  - structure.loads.action-brittle
+  - structure.loads.action-demand
+  - structure.loads.action-margin
+- course: 初回
+  title: 立面と平面の偏り
+  items:
+  - structure.loads.action-balance
+  - structure.loads.action-rigid
+  - structure.loads.action-eccentric
+  - structure.loads.action-floor
+- course: 初回
+  title: 粘りと必要な耐力
+  items:
+  - structure.loads.action-strength
+  - structure.loads.action-ductile
+  - structure.loads.action-damp-ds
+  - structure.loads.action-walls
+  - structure.loads.action-more-walls
+- course: 初回
+  title: 部材の変形と壊れ方
+  items:
+  - structure.loads.action-bars
+  - structure.loads.action-beam
+  - structure.loads.action-split
+  - structure.loads.action-steel-class
+  - structure.loads.action-width
+  - structure.loads.action-web
+- course: 初回
+  title: 地震の大きさと限界
+  items:
+  - structure.loads.action-limits
+  - structure.loads.action-plastic
+  - structure.loads.action-safety-period
+  - structure.loads.action-durability
+- course: 追加
+  title: 柱と屋根の荷重
+  items:
+  - structure.loads.action-building
+  - structure.loads.action-store
+  - structure.loads.action-reduce
+  - structure.loads.action-uplift
+  - structure.loads.action-slope
+  - structure.loads.action-shovel
+  - structure.loads.action-notice
+  - structure.loads.action-drift
+- course: 追加
+  title: 風速の基準と局部の風
+  items:
+  - structure.loads.action-wind-time
+  - structure.loads.action-storm
+  - structure.loads.action-pressure-height
+  - structure.loads.action-peak
+  - structure.loads.action-peak-size
+  - structure.loads.action-low
+  - structure.loads.action-eaves
+  - structure.loads.action-glass
+- course: 追加
+  title: 周期を決める条件
+  items:
+  - structure.loads.action-modes
+  - structure.loads.action-ratio
+  - structure.loads.action-material
+  - structure.loads.action-base-mass
+  - structure.loads.action-region-use
+  - structure.loads.action-steel
+  - structure.loads.action-effective
+  - structure.loads.action-crack
+  - structure.loads.action-base-fix
+- course: 追加
+  title: 地盤と周期を変えたとき
+  items:
+  - structure.loads.action-tall
+  - structure.loads.action-soft-demand
+  - structure.loads.action-long
+- course: 追加
+  title: 付属物と設備の地震力
+  items:
+  - structure.loads.action-tank
+  - structure.loads.action-short
+  - structure.loads.action-equipment
+  - structure.loads.action-escalator
+  - structure.loads.action-fence
+- course: 追加
+  title: 崩壊形と検討の順序
+  items:
+  - structure.loads.action-push
+  - structure.loads.action-mechanism
+  - structure.loads.action-tensile
+  - structure.loads.action-compatibility
+  - structure.loads.action-rocking
+  - structure.loads.action-tower
+- course: 追加
+  title: 形状と耐力の読み方
+  items:
+  - structure.loads.action-safe-side
+  - structure.loads.action-damage
+  - structure.loads.action-response
+- course: 追加
+  title: 構造の違いと分担
+  items:
+  - structure.loads.action-style
+  - structure.loads.action-flexure
+  - structure.loads.action-brace-equal
+  - structure.loads.action-frames
+  - structure.loads.action-mixed
+  - structure.loads.action-classify
+- course: 追加
+  title: 柱の変形と配筋
+  items:
+  - structure.loads.action-bond
+  - structure.loads.action-column
+  - structure.loads.action-axial
+  - structure.loads.action-height
+  - structure.loads.action-shear-column
+- course: 追加
+  title: 耐力壁の破壊と種別
+  items:
+  - structure.loads.action-wall-stress
+  - structure.loads.action-wall-type
+  - structure.loads.action-src
+  - structure.loads.action-shear-wall
+- course: 追加
+  title: 鉄骨の断面と接合部
+  items:
+  - structure.loads.action-web-use
+  - structure.loads.action-thin
+  - structure.loads.action-slender
+  - structure.loads.action-panel
+  - structure.loads.action-cold
+- course: 追加
+  title: 計算方法と安全性
+  items:
+  - structure.loads.action-extreme
+  - structure.loads.action-amplify
+  - structure.loads.action-history
+  - structure.loads.action-vehicle
+- course: 苦手別
+  title: 例外の見落とし
+  items:
+  - structure.loads.action-seats
+  - structure.loads.action-guard
+  - structure.loads.action-deep
+  - structure.loads.action-angle
+  - structure.loads.action-brace
+glossary:
+  structure.loads.action-unit: RC造は鉄筋で補強したコンクリートの構造です。
+  structure.loads.action-winter: Sは、雪の重さによって部材に生じる力を表します。
+  structure.loads.action-gust: ガストは、短い時間に風速が変わる現象です。
+  structure.loads.action-sum: 層とは、上下の床に挟まれた柱や壁のある部分です。
+  structure.loads.action-ai: Aiは建物の各階で地震の影響を見込むための分布係数です。
+  structure.loads.action-ductile: 靱性は、力を保ちながら変形できる粘り強さです。
+  structure.loads.action-collapse: 崩壊形は、建物の一部または全体が力に耐えられなくなるときの変形の形です。
+  structure.loads.action-height: 内法高さは、柱のうち壁や梁に拘束されず変形できる部分の長さです。
+  structure.loads.action-width: 幅厚比は、板の幅を厚さで割った値です。
+notes:
+- item: null
+  title: 建物に常設した仕上げの重量の扱い
+  pages:
+  - 27
+  lines:
+  - 店舗で床に塗ったモルタルは人が去っても残るため、固定荷重に含めます。運び入れる商品や人の重さは積載荷重です。
+- item: null
+  title: RC床版の厚さを面積当たりの重さに直す
+  pages:
+  - 27
+  lines:
+  - 厚さ15cm、単位体積重量24kN/m³のRC床版なら、1m²の重さは24×0.15＝3.6kNです。仕上げや天井もあればその分を足します。
+- item: null
+  title: 垂直積雪量の決定主体と地域で考慮する条件
+  pages:
+  - 4
+  - 29
+  lines:
+  - 垂直積雪量は特定行政庁の規則を確認します。標高や周囲の海の割合、地域特有の地形、観測記録などで積もり方が変わります。
+- item: null
+  title: 積雪荷重に用いる水平投影面積
+  pages:
+  - 29
+  lines:
+  - 積雪の重さを集計する基準は水平投影面積です。勾配のある屋根を真上から見た広さに、単位荷重と垂直積雪量を掛けます。
+- item: null
+  title: 風圧力と受圧面積から風荷重を求める
+  pages:
+  - 21
+  - 31
+  lines:
+  - 壁面の風圧力が一様に600N/m²で受圧面積が12m²なら、面全体に掛かる力は600×12＝7,200N、つまり7.2kNです。
+- item: null
+  title: 津波の作用と指定避難施設の耐力
+  pages:
+  - 54
+  lines:
+  - 津波災害警戒区域の指定避難施設では、津波で主要な部材に生じる力を計算し、材料強度から求めた部材の耐力以下であることを確かめます。
+- item: null
+  title: 同じ剛性で質量が増えると固有周期はどう変わるか
+  pages:
+  - 55
+  lines:
+  - ばねの硬さを変えず質量だけを4倍にすると、固有周期は√4＝2倍です。同じ力を加えたとき、質量が大きいほど加速度が小さく、静止から同じ距離を動くのに時間が掛かります。
+recalls:
+- item: structure.loads.action-ordinary
+  question: 多雪区域外で施行令第82条の短期の暴風時を検討する。雪による応力を組み合わせる必要はあるか。
+  A: 必要はない
+  B: 必要がある
+  answer: A
+  reason: 一般地域の暴風時には積雪の項はありません。
+- item: structure.loads.action-storm-snow
+  question: 多雪区域で暴風時に雪を含む側の組合せを作る。短期積雪時の雪の応力Sに掛ける係数はどちらか。
+  A: '0.7'
+  B: '0.35'
+  answer: B
+  reason: 暴風時の雪ありは0.35Sです。0.7Sは長期積雪時です。
+- item: structure.loads.action-reduce
+  question: 同じ荷重の事務室の床を支える柱で床数が2から3に増えた。各床の低減前の荷重が等しく法定の低減を使うと、柱に掛かる合計はどうなるか。
+  A: 大きくなる
+  B: 小さくなる
+  answer: A
+  reason: 各床の値を1とすると2×0.95＝1.90から3×0.90＝2.70へ増えます。
+- item: structure.loads.action-access
+  question: 劇場の固定席の客席に直接つながる玄関の床用積載荷重で参照する行はどちらか。
+  A: 固定席の客席
+  B: 固定席以外の客席
+  answer: B
+  reason: 客席が固定席でも、玄関では人の位置が定まらず、固定席以外の客席の値を使います。
+- item: structure.loads.action-access
+  question: 劇場の客席の床用積載荷重を施行令の表で比較する。どちらの方が大きいか。
+  A: 固定席
+  B: 固定席以外
+  answer: B
+  reason: 固定席では人の位置や密度が制限されます。床用は固定席が2,900N/m²、その他は3,500N/m²です。
+- item: structure.loads.action-terrace
+  question: 百貨店の屋上広場の床用積載荷重で参照する用途はどちらか。
+  A: 住宅の居室
+  B: 店舗の売場
+  answer: B
+  reason: 百貨店も学校も、多くの人が集まるため売場の行を使います。
+- item: structure.loads.action-terrace
+  question: 事務所ビルにある一般の屋上広場の床用積載荷重を施行令の表で選ぶ。どの用途を参照するか。
+  A: 住宅の居室
+  B: 事務室
+  answer: A
+  reason: 一般の事務所ビルは学校と百貨店の特例に当たらないため、住宅の居室の行を参照します。
+- item: structure.loads.action-mean
+  question: 同じ粗度区分Ⅲで、地形の割増しはない。平均高さHを12mから30mにすると、平均風速の分布係数Erはどうなるか。
+  A: 小さくなる
+  B: 大きくなる
+  answer: B
+  reason: 粗度区分Ⅲで高さ12mから30mの範囲では地面の影響から離れるほど平均風速が上がり、Erも増えます。
+- item: structure.loads.action-standard
+  question: 指定軟弱区域や特例に該当しない通常のRC造で、層間変形角の一次設計に用いるC₀の下限はどちらか。
+  A: '0.2'
+  B: '1.0'
+  answer: A
+  reason: 一次設計での層間変形角の確認には、通常の許容応力度検討と同じ0.2以上を使います。
+- item: structure.loads.action-estimate
+  question: 全階がRC造で有効高さだけが2倍になった。告示の略算式による設計用一次固有周期はどうなるか。
+  A: 変わらない
+  B: 2倍になる
+  answer: B
+  reason: 係数が同じなら、設計用一次固有周期は有効高さに比例します。
+- item: structure.loads.action-bottom
+  question: 告示の標準式で、地上最下層のAiは設計用一次固有周期を延ばすとどうなるか。
+  A: 大きくなる
+  B: 1のままである
+  answer: B
+  reason: 地上最下層でその層以上の重量比は1です。周期に関わる項が消え、Aiは1です。
+- item: structure.loads.action-bottom
+  question: 同一建物・同一方向で、最下層のCiが0.15、最下層に対する上層のAiの比が1.8なら上層のCiはいくらか。
+  A: '0.27'
+  B: 約0.083
+  answer: A
+  reason: 別の例で最下層のCiが0.15、上層のAiが最下層の1.8倍なら、Z、Rt、C₀は共通なので、上層のCi＝0.15×1.8＝0.27です。
+- item: structure.loads.action-deep
+  question: 地震地域係数が1.0のとき、地盤面の位置で地下の式を用いる水平震度の下限はどちらか。
+  A: '0.05'
+  B: '0.1'
+  answer: B
+  reason: 深さを0mとすると、0.1×(1−0/40)×1＝0.1となります。
+- item: structure.loads.action-angle
+  question: 損傷限界時の層間変形で建築物の部分に著しい損傷が生じるおそれがないとき、層間変形角の上限はどこまで緩和されるか。
+  A: 1/120
+  B: 1/150
+  answer: A
+  reason: 著しい損傷のおそれがない場合の上限は1/120です。
+- item: structure.loads.action-margin
+  question: ある方向の一つの階で、保有水平耐力が必要保有水平耐力と等しい。この階は耐力の大小の条件を満たすか。
+  A: 満たさない
+  B: 満たす
+  answer: B
+  reason: 判定はQu≧Qunなので、同じ値でもこの条件は満たします。
+- item: structure.loads.action-brace
+  question: 柱と筋かいだけで抵抗する鉄骨造で、階の保有水平耐力が800kNで、その時点の筋かいの水平耐力は200kN。分担率βuはいくらか。
+  A: '0.25'
+  B: '0.75'
+  answer: A
+  reason: 例えば階全体800kNのうち筋かいが200kNを負担すれば、βu＝200÷800＝0.25です。
+- item: structure.loads.action-thin
+  question: H形鋼の圧縮フランジが早期に局部座屈すると、大きな塑性変形まで安定して耐力を保ちやすいか。
+  A: 保ちやすい
+  B: 保ちにくい
+  answer: B
+  reason: 板の一部が大きく波打ち、断面全体で圧縮力を負担しにくくなります。
+- item: structure.loads.action-unit
+  question: Fcが42N/mm²の普通コンクリートを標準量の鉄筋で補強したRCの単位体積重量の目安はどちらか。
+  A: 24.5kN/m³
+  B: 23.5kN/m³
+  answer: A
+  reason: 別の例で、Fcが42N/mm²ならコンクリートだけの23.5に鉄筋分の1を加え、24.5kN/m³を使います。
+- item: structure.loads.action-concrete
+  question: 設計基準強度がちょうど36N/mm²の普通コンクリートで、鉄筋を含めない単位体積重量の目安はどちらか。
+  A: 23kN/m³
+  B: 23.5kN/m³
+  answer: A
+  reason: 36ちょうどは36以下の区分で23kN/m³です。
