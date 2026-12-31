@@ -21,7 +21,7 @@ def repair_worker(tmp_path_factory):
     assert not list((output / "chapters").glob("*/*/index.html"))
     assert len(records) == len({r["itemId"] for r in records})
     assert Counter(row["chapter"] for row in records) == {
-        "steel": 273, "rc": 111, "timber": 46, "planning": 30, "foundation": 115,
+        "steel": 273, "rc": 111, "timber": 46, "foundation": 115,
     }
     active = json.loads((output / "assets/review-items.json").read_text())
     assert not {r["itemId"] for r in active} & {r["itemId"] for r in records}

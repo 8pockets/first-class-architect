@@ -7,7 +7,7 @@ import unicodedata
 
 def lines(value, width):
     line, length = "", 0
-    for part in re.findall(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?(?:[a-zA-Z]+(?:/[a-zA-Z]+[²³]?)?)?|[A-Za-z0-9₀₁₂₃]+(?:[./][A-Za-z0-9]+)*[²³]?|.", value):
+    for part in re.findall(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?(?:[a-zA-Z]+(?:/[a-zA-Z]+)?[²³]?)?|[A-Za-z0-9₀₁₂₃]+(?:[./][A-Za-z0-9]+)*[²³]?|.", value):
         size = sum(2 if unicodedata.east_asian_width(c) in "WFA" else 1 for c in part)
         if length and size + length > width and part not in "、。）」":
             yield line

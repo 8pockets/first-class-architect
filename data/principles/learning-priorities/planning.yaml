@@ -1,74 +1,500 @@
-# 学科Ⅳの同じ判断を直接確認したかを direct に記す。
-structure.planning.frame: {rank: A, basis: 理解と応用, direct: false}
-structure.planning.performance: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.seismic-grade: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.strength: {rank: A, basis: 理解と応用, direct: false}
-structure.planning.load-model: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.service: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.deep: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.deck-factor: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.pc-sag: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.interaction: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.fire-end: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.scope: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.choice: {rank: A, basis: 理解と応用, direct: false}
-structure.planning.height: {rank: B, basis: 理解と応用, direct: false}
-structure.planning.switch: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.rc-unit: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.rc-shear: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.rcforce: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.span-routes: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.checks: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.tube: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.elastic-beam: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.uplift: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.angle: {rank: A, basis: 理解と応用, direct: false}
-structure.planning.limit: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.rock: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.soft: {rank: A, basis: 理解と応用, direct: false}
-structure.planning.ratio: {rank: B, basis: 理解と応用, direct: false}
-structure.planning.pilotis: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.offset: {rank: B, basis: 理解と応用, direct: false}
-structure.planning.center: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.perimeter: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.cross-walls: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.turn: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.middle: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.share: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.axial: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.gravity-drift: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.joint: {rank: S, basis: 出題と理解, direct: true}
-structure.planning.mixed: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.separation-gap: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.base: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.shared-basement: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.escalator: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.stairs: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.hybrid: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.chord-force: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.history: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.durable: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.site: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.wind: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.model: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.rc-height: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.reserve: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.older-standard: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.shape: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.diagnosis-base: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.wrap: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.retrofit: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.slit: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.buckling-factors: {rank: S, basis: 不可欠な前提, direct: true}
-structure.planning.square: {rank: S, basis: 出題と理解, direct: true}
-structure.planning.cantilever-pin: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.sway-restraint: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.isolation-period: {rank: S, basis: 出題と理解, direct: true}
-structure.planning.long-wave: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.drift-fire: {rank: B, basis: 理解と応用, direct: false}
-structure.planning.brace-yield: {rank: B, basis: 理解と応用, direct: false}
-structure.planning.thermal-metals: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.modulus-metals: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.grout-bond: {rank: B, basis: 出題と理解, direct: true}
-structure.planning.unbonded-tendon: {rank: A, basis: 出題と理解, direct: true}
-structure.planning.box-wall: {rank: B, basis: 理解と応用, direct: false}
+structure.planning.design-frame:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.planning.design-target:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-demand:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.planning.design-ratio:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-service:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-drift:
+  rank: A
+  basis: 理解と応用
+  direct: false
+structure.planning.design-relax:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-wood:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-small:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.planning.design-route:
+  rank: A
+  basis: 理解と応用
+  direct: false
+structure.planning.design-both:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-upper:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-qu:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.planning.design-wave:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-weak:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.planning.design-tough:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-box:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-rs:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-rs-calc:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.planning.design-re:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-offset:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.planning.design-center:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-radius:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-across:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-aspect:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.planning.design-pilotis:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-core:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-bound:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-axis:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-flex:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-shear:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-bending:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-span:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-size:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-base:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.planning.design-check:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-skip:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-brace:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-yield:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.planning.design-beta:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.planning.design-cap:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-tube:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-grade:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-joint:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.planning.design-thin:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-lateral:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-walls:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-strength:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-qe:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-duality:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-slab:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-floor:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-hz:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-deck:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-limit:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-separate:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-temp:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-collision:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-transfer:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-bigger:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-mixed:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-interface:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-fiber:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-retro:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-slit:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-length:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-modulus:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-square:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-durable:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-survive:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-extreme:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-site:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-wind:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-period:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-concrete:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.planning.design-tower:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-spring:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-coeff:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-jump:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-alpha:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-overturn:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-lever:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-top:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-pdelta:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-foot:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-elastic:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.planning.design-beam:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-plate:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-pc:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-walk:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-heavy:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-tension:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-peak:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-stir:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-short:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-narrow:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.planning.design-ceiling:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-factor:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-side:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-pin:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-fix:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.planning.design-free:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-sway:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.planning.design-gap:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-common:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-finish:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-escalator:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-stairs:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-fire:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-balance:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-long:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-diaphragm:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-opening:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-model:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-real:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-quality:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-cost:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.planning.design-age:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-shape:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-is:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-new:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-road:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.planning.design-stiff:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.planning.design-center-calc:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.planning.design-main:
+  rank: B
+  basis: 出題と理解
+  direct: true
