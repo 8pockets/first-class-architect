@@ -11,7 +11,12 @@ from principle_catalog.site import _question_revision
 
 
 def test_planning_history_follows_the_decision_not_the_display_number(extra_chapters):
-    current = next(c for c in extra_chapters if c.id == "planning")
+    latest = next(c for c in extra_chapters if c.id == "planning")
+    _, current = archived_edition(latest)
+    assert latest.question_edition == "K5-R3"
+    assert set(latest.question_numbers).isdisjoint(current.question_numbers)
+    assert sorted(latest.question_numbers.values()) == list(range(1, 126))
+    assert Counter(latest.tiers.values()) == {1: 68, 2: 55, 3: 2}
     directory, previous = archived_edition(current)
     assert current.question_edition == "K5-R2" and previous.question_edition == "K5-R1"
     assert sorted(previous.question_numbers.values()) == list(range(1, 82))
@@ -42,11 +47,12 @@ def test_planning_old_links_and_archive_stay_out_of_current_progress(public_site
     _, older = archived_edition(chapter)
     home = (public_site / "index.html").read_text()
     rows = json.loads(re.search(r'id="chapter-items">([^<]+)', home)[1])["planning"]
-    assert len(rows) == 73
+    assert len(rows) == 125
     assert {r["itemId"] for r in rows} == set(chapter.question_numbers)
     root = public_site / "chapters/planning"
     active = (root / "index.html").read_text()
     assert not (root / "k5-r1").exists()
+    assert not (root / "k5-r2").exists()
     assert 'id="previous-edition"' not in active
     for key in older.question_numbers:
         if key not in chapter.question_numbers:

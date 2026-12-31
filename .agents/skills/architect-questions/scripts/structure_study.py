@@ -233,6 +233,21 @@ def _explanation_texts(item, cards, images):
         yield key, " ".join([card["title"], *cells, *labels])
 
 
+def _recall_texts(scope):
+    """補足の解答と理由も、掲載先の演習を終えた時点で読める。"""
+    result = {}
+    for number, article in scope["tac"].get("articles", {}).items():
+        for i, topic in enumerate(article.get("topics", []), 1):
+            if topic.get("coverage") != "補足":
+                continue
+            slug = topic["item"]
+            target = scope["decisions"][slug].get("explained_by", slug)
+            recall = topic["recall"]
+            text = " ".join(recall[key] for key in ("question", "A", "B", "reason"))
+            result.setdefault(target, []).append((f"暗記チェック {number}-{i}", text))
+    return result
+
+
 def earlier_choice_phrases(scope, items, links):
     """片方の肢に固有の連続7文字が、それ以前の設問や解説に出ていないか。"""
     def spans(text):
@@ -241,6 +256,7 @@ def earlier_choice_phrases(scope, items, links):
                 for i in range(len(part) - 6)}
 
     cards = reference_cards(scope)
+    recalls = _recall_texts(scope)
     seen, results = {}, []
     for phase in PHASES:
         for slug in scope["courses"][phase]:
@@ -258,6 +274,8 @@ def earlier_choice_phrases(scope, items, links):
                                         choice=side, phrases=phrases))
             sources = {"設問": prompt | choices["A"] | choices["B"]}
             for source, text in _explanation_texts(item, cards, links.get(slug, ())):
+                sources[source] = spans(text)
+            for source, text in recalls.get(slug, ()):
                 sources[source] = spans(text)
             for source, phrases in sources.items():
                 for phrase in phrases:
@@ -304,6 +322,7 @@ def earlier_examples(scope, items, links):
 
     order = [key for phase in PHASES for key in scope["courses"][phase]]
     cards = reference_cards(scope)
+    recalls = _recall_texts(scope)
     examples, results = [], []
     for slug in order:
         item = items[slug]
@@ -316,6 +335,7 @@ def earlier_examples(scope, items, links):
                 results.append({"earlier": earlier, "later": slug, "source": source, "values": sorted(overlap)})
         examples.extend((slug, source, numbers(text)) for source, text in
                         _explanation_texts(item, cards, links.get(slug, ())))
+        examples.extend((slug, source, numbers(text)) for source, text in recalls.get(slug, ()))
     return results
 
 

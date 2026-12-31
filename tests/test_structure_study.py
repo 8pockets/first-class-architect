@@ -227,3 +227,31 @@ def test_reference_line_keeps_thousands_and_unit_exponents_together(study):
 
     assert list(lines("通常は2,900N/m²", 12)) == ["通常は", "2,900N/m²"]
     assert list(lines("係数V₀²", 6)) == ["係数", "V₀²"]
+
+    assert list(lines("2階500m²・平家3,000m²", 20)) == ["2階500m²・平家", "3,000m²"]
+
+
+def test_earlier_examples_and_phrases_include_recalls_at_the_host_question(study):
+    scope = {
+        "courses": {"初回": ["host"], "追加": ["next"], "苦手別": []},
+        "decisions": {"limit": {"explained_by": "host"}},
+        "tac": {"cards": {}, "articles": {"388": {"topics": [
+            {"coverage": "直接"},
+            {"coverage": "補足", "item": "limit", "recall": {
+                "question": "長期の上限は？", "A": "215", "B": "195",
+                "reason": "SD345の主筋には径の上限を当てる",
+            }},
+        ]}}},
+    }
+    items = {
+        "host": {"question": {"prompt": "鉄筋の種類", "choices": {"A": "甲", "B": "乙"}}},
+        "next": {"question": {"prompt": "SD345", "choices": {
+            "A": "主筋には径の上限を当てると215", "B": "鋼種だけで決まる"}}},
+    }
+    for check in (study.earlier_examples, study.earlier_choice_phrases):
+        finding, = check(scope, items, {})
+        assert (finding["earlier"], finding["later"], finding["source"]) == (
+            "host", "next", "暗記チェック 388-2")
+    scope["courses"].update(初回=["next"], 追加=["host"])
+    assert not study.earlier_examples(scope, items, {})
+    assert not study.earlier_choice_phrases(scope, items, {})

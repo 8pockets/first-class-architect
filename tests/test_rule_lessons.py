@@ -169,7 +169,7 @@ def test_uniform_bracing_example_crosses_a_threshold_but_the_counterexample_does
     ("loads", {"principle": 50, "rule": 96}, LOAD_DIAGRAMS, {
         "loads-speed", "loads-rt", "loads-depth", "loads-brace-share", "loads-site-gain",
     }),
-    ("planning", {"principle": 44, "rule": 22, "identification": 7}, PLANNING_DIAGRAMS, {
+    ("planning", {"principle": 71, "rule": 49, "identification": 5}, PLANNING_DIAGRAMS, {
         "planning-limit", "planning-center", "planning-pdelta", "planning-length",
     }),
     ("soil", {"principle": 67, "rule": 18}, FOUNDATION_DIAGRAMS, set()),

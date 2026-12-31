@@ -1,0 +1,353 @@
+edition: K5-R3
+source_title: 05_構造計画.pdf
+last_page: 48
+units:
+- course: 初回
+  title: 設計の出発点
+  items:
+  - structure.planning.design-frame
+  - structure.planning.design-target
+  - structure.planning.design-demand
+  - structure.planning.design-ratio
+  - structure.planning.design-service
+  - structure.planning.design-drift
+  - structure.planning.design-relax
+- course: 初回
+  title: 高さと構造計算
+  items:
+  - structure.planning.design-wood
+  - structure.planning.design-small
+  - structure.planning.design-route
+  - structure.planning.design-both
+  - structure.planning.design-upper
+  - structure.planning.design-qu
+  - structure.planning.design-wave
+- course: 初回
+  title: 強度と変形
+  items:
+  - structure.planning.design-weak
+  - structure.planning.design-tough
+  - structure.planning.design-box
+- course: 初回
+  title: 階の変形とねじれ
+  items:
+  - structure.planning.design-rs
+  - structure.planning.design-rs-calc
+  - structure.planning.design-re
+  - structure.planning.design-offset
+  - structure.planning.design-center
+  - structure.planning.design-radius
+  - structure.planning.design-across
+  - structure.planning.design-aspect
+- course: 初回
+  title: 壁と柱の働き
+  items:
+  - structure.planning.design-pilotis
+  - structure.planning.design-core
+  - structure.planning.design-bound
+  - structure.planning.design-axis
+  - structure.planning.design-flex
+  - structure.planning.design-shear
+  - structure.planning.design-bending
+- course: 初回
+  title: 鉄骨造の設計ルート
+  items:
+  - structure.planning.design-span
+  - structure.planning.design-size
+  - structure.planning.design-base
+  - structure.planning.design-check
+  - structure.planning.design-skip
+  - structure.planning.design-brace
+  - structure.planning.design-yield
+  - structure.planning.design-beta
+  - structure.planning.design-cap
+- course: 初回
+  title: 鋼管柱と梁
+  items:
+  - structure.planning.design-tube
+  - structure.planning.design-grade
+  - structure.planning.design-joint
+  - structure.planning.design-thin
+  - structure.planning.design-lateral
+- course: 初回
+  title: RC造の耐震計算
+  items:
+  - structure.planning.design-walls
+  - structure.planning.design-strength
+  - structure.planning.design-qe
+  - structure.planning.design-duality
+  - structure.planning.design-slab
+- course: 初回
+  title: 床の使い心地
+  items:
+  - structure.planning.design-floor
+  - structure.planning.design-hz
+  - structure.planning.design-deck
+  - structure.planning.design-limit
+- course: 初回
+  title: 建物の分離と接合
+  items:
+  - structure.planning.design-separate
+  - structure.planning.design-temp
+  - structure.planning.design-collision
+  - structure.planning.design-transfer
+  - structure.planning.design-bigger
+  - structure.planning.design-mixed
+  - structure.planning.design-interface
+- course: 初回
+  title: 改修と圧縮材
+  items:
+  - structure.planning.design-fiber
+  - structure.planning.design-retro
+  - structure.planning.design-slit
+  - structure.planning.design-length
+  - structure.planning.design-modulus
+  - structure.planning.design-square
+- course: 追加
+  title: 超高層と応答
+  items:
+  - structure.planning.design-durable
+  - structure.planning.design-survive
+  - structure.planning.design-extreme
+  - structure.planning.design-site
+  - structure.planning.design-wind
+  - structure.planning.design-period
+  - structure.planning.design-concrete
+  - structure.planning.design-tower
+- course: 追加
+  title: 地震時の力の流れ
+  items:
+  - structure.planning.design-spring
+  - structure.planning.design-coeff
+  - structure.planning.design-jump
+  - structure.planning.design-alpha
+  - structure.planning.design-overturn
+  - structure.planning.design-lever
+  - structure.planning.design-top
+  - structure.planning.design-pdelta
+- course: 追加
+  title: 部材の検証
+  items:
+  - structure.planning.design-foot
+  - structure.planning.design-elastic
+  - structure.planning.design-beam
+  - structure.planning.design-plate
+  - structure.planning.design-pc
+  - structure.planning.design-walk
+- course: 追加
+  title: 材料の許容値と変形
+  items:
+  - structure.planning.design-heavy
+  - structure.planning.design-tension
+  - structure.planning.design-peak
+  - structure.planning.design-main
+  - structure.planning.design-stir
+  - structure.planning.design-short
+- course: 追加
+  title: 鉄骨造の細部
+  items:
+  - structure.planning.design-narrow
+  - structure.planning.design-ceiling
+  - structure.planning.design-factor
+- course: 追加
+  title: 圧縮材の断面と支持条件
+  items:
+  - structure.planning.design-side
+  - structure.planning.design-pin
+  - structure.planning.design-fix
+  - structure.planning.design-free
+  - structure.planning.design-sway
+- course: 追加
+  title: 離隔と建築部材
+  items:
+  - structure.planning.design-gap
+  - structure.planning.design-common
+  - structure.planning.design-finish
+  - structure.planning.design-escalator
+  - structure.planning.design-stairs
+  - structure.planning.design-fire
+- course: 追加
+  title: 計画から解析へ
+  items:
+  - structure.planning.design-balance
+  - structure.planning.design-long
+  - structure.planning.design-diaphragm
+  - structure.planning.design-opening
+  - structure.planning.design-model
+  - structure.planning.design-real
+  - structure.planning.design-quality
+  - structure.planning.design-cost
+- course: 追加
+  title: 既存建物の診断
+  items:
+  - structure.planning.design-age
+  - structure.planning.design-shape
+  - structure.planning.design-is
+  - structure.planning.design-new
+  - structure.planning.design-road
+- course: 苦手別
+  title: 似た指標の使い分け
+  items:
+  - structure.planning.design-stiff
+  - structure.planning.design-center-calc
+glossary:
+  structure.planning.design-ratio: 応力度は単位面積当たりに働く力です。
+  structure.planning.design-service: スパンとは、柱などの支点の間の距離です。
+  structure.planning.design-wood: 軸組は柱や梁などで作る骨組です。
+  structure.planning.design-both: 筋かいは架構の中で柱と柱の間を斜めにつなぐ部材です。
+  structure.planning.design-weak: 層は一つの階の上下の床に挟まれた部分です。
+  structure.planning.design-center: 剛床は床の面内では変形しないと仮定した床です。
+  structure.planning.design-bound: 連層耐力壁は複数の階を縦に貫く耐力壁です。
+  structure.planning.design-flex: 軸力は柱の長さ方向に押したり引いたりする力です。
+  structure.planning.design-joint: 全塑性モーメントは断面全体が降伏したときの曲げモーメントです。
+  structure.planning.design-slab: 定着は鉄筋が抜けずに力を伝えられるようにすることです。
+  structure.planning.design-beam: 梁せいは梁の断面の上下の寸法です。
+  structure.planning.design-fix: ピン支持では端部の回転を許します。
+notes:
+- item: null
+  title: 剛性と強度の区別
+  pages:
+  - 23
+  - 24
+  lines:
+  - 同じ力で押して動きが小さいほど、剛性が大きいといえます。一方、強度はどこまで大きな力に耐えられるかを表します。硬い部材でも小さな変形で壊れる場合があります。
+- item: null
+  title: コンクリートの長期と短期の圧縮許容値
+  pages:
+  - 27
+  lines:
+  - 施行令第91条による普通コンクリートの許容圧縮応力度は、長期がFc/3、短期がその2倍の2Fc/3です。
+- item: null
+  title: ルート1-2での柱の継手の接合
+  pages:
+  - 40
+  - 41
+  lines:
+  - 鉄骨造ルート1-2では、柱同士や梁同士を途中でつなぐ継手でも、部材が耐力を発揮できるようにします。ボルトや溶接部が先に切れると、主材の強さを生かせません。
+recalls:
+- item: structure.planning.design-demand
+  question: 一般のRC造のルート3で、地上階の許容応力度を確認する地震力を求める。標準せん断力係数C0の下限はいくつか。
+  A: '1.0'
+  B: '0.2'
+  answer: B
+  reason: 許容応力度を確認するときの下限は0.2です。必要保有水平耐力の算定に使う地震力には1.0以上を使います。
+- item: structure.planning.design-period
+  question: 一般に、超高層の建物の一次固有周期は低層の建物に比べてどうなるか。
+  A: 短くなる
+  B: 長くなる
+  answer: B
+  reason: 超高層の建物はゆっくり揺れ、一往復に数秒かかることがあります。
+- item: structure.planning.design-drift
+  question: 通常のルート2で、地上階の層間変形角の緩和を使わない。一次設計用地震力による層間変形角の上限はいくつか。
+  A: 1/200
+  B: 1/120
+  answer: A
+  reason: 原則として、上下の床の水平変位の差をその階の高さの1/200以下に抑えます。
+- item: structure.planning.design-stiff
+  question: 通常のルート2で、ある地上階の剛性率が0.60、偏心率が0.15である。この階は二つの数値条件を満たすか。
+  A: 両方とも満たす
+  B: 両方とも満たさない
+  answer: A
+  reason: 剛性率は0.6以上、偏心率は0.15以下です。どちらも限度と等しい値を含みます。
+- item: structure.planning.design-qu
+  question: 水平力を増すと最初の梁端が塑性化し、その後も骨組はさらに大きな力に抵抗できた。保有水平耐力を評価するのはどの段階か。
+  A: 最初の梁端が塑性化した段階
+  B: 骨組が崩壊機構を形成した段階
+  answer: B
+  reason: 最初の梁端が降伏した後も他の部材が抵抗します。ここでは崩壊機構ができるまでに負担できる最大の水平力を使います。
+- item: structure.planning.design-coeff
+  question: ルート3で、構造特性係数Ds、形状係数Fes、設計用地震層せん断力Qudの積から得られるのはどちらか。
+  A: 必要保有水平耐力Qun
+  B: 保有水平耐力Qu
+  answer: A
+  reason: この積で各階に必要な耐力を求めます。Quは骨組が実際に負担できる側の値です。
+- item: structure.planning.design-qu
+  question: ルート3で、ある階の保有水平耐力Quが必要保有水平耐力Qunにちょうど等しい。この階の耐力の大小に関する条件を満たすか。
+  A: 満たさない
+  B: 満たす
+  answer: B
+  reason: 各階でQu≧Qunを確かめます。必要値と等しい場合も条件を満たします。
+- item: structure.planning.design-beta
+  question: 鉄骨造ルート2の地上階で、筋かいの水平力分担率βが0.40である。通常の地震時応力の割増し係数はいくつか。
+  A: '1.40'
+  B: '1.28'
+  answer: B
+  reason: βが5/7以下では1＋0.7βを使います。0.40を代入すると1＋0.28＝1.28です。
+- item: structure.planning.design-cap
+  question: 鉄骨造ルート2の地上階で、筋かいの水平力分担率βがちょうど5/7のとき、通常の地震時応力の割増し係数はいくつか。
+  A: '1.5'
+  B: '1.7'
+  answer: A
+  reason: βが5/7以下の式で1＋0.7×5/7＝1.5です。これを超えても1.5で一定です。
+- item: structure.planning.design-stir
+  question: 異形鉄筋の記号SD345の数字は、原則として何の下限を示すか。
+  A: 引張強さ
+  B: 降伏点
+  answer: B
+  reason: 降伏点は力を除いても変形が残り始める目安です。引張強さは引張試験での最大応力度です。
+- item: structure.planning.design-plate
+  question: 持出し方向が短辺の片持ちRC床版の厚さを、持出し方向の有効長さのちょうど1/10とした。告示第1459号で、厚さだけを理由に使用上の支障の確認を省けるか。
+  A: 省ける
+  B: 省けない
+  answer: B
+  reason: 片持ちの場合は厚さが有効長さの1/10を超える必要があります。ちょうど1/10なら別に確認します。
+- item: structure.planning.design-limit
+  question: 告示第1459号で鉄骨梁の使用上の支障を確かめる。最大たわみに変形増大係数を掛けた値が有効長さのちょうど1/250なら、たわみの条件を満たすか。
+  A: 満たす
+  B: 満たさない
+  answer: A
+  reason: 変形増大係数を掛けた後のたわみは有効長さの1/250以下でよく、上限と等しい場合を含みます。
+- item: structure.planning.design-limit
+  question: 鉄骨梁のせいが有効長さのちょうど1/15である。告示第1459号で、せいだけを理由に使用上の支障の確認を省けるか。
+  A: 省けない
+  B: 省ける
+  answer: A
+  reason: 鉄骨梁の省略条件はせいが有効長さの1/15を超えることです。等しい場合には確認が必要です。
+- item: structure.planning.design-length
+  question: 断面とヤング係数が同じ長柱で、細長比だけが大きくなると、弾性座屈荷重はどうなるか。
+  A: 大きくなる
+  B: 小さくなる
+  answer: B
+  reason: 同じ断面で細長比が増すのは座屈長さが増すときです。弾性座屈荷重は細長比の2乗に反比例します。
+- item: structure.planning.design-short
+  question: 降伏点が明瞭なSD345の引張試験で、降伏点が360N/mm²だった。通常の許容応力度設計で使う基準強度Fはいくつか。
+  A: 345N/mm²
+  B: 360N/mm²
+  answer: A
+  reason: 鉄筋の基準強度には規格の降伏点の下限を使います。個々の試験値で基準強度を引き上げません。
+- item: structure.planning.design-both
+  question: 鉄骨造の建物で、ある方向の筋かい架構を純ラーメン架構に変更した。材料は変えていない。変わった分類はどちらか。
+  A: 構造種別
+  B: 架構形式
+  answer: B
+  reason: 鉄骨造という材料による分類は同じです。筋かいで抵抗するか、柱と梁の剛接合で抵抗するかは架構形式の違いです。
+- item: structure.planning.design-fiber
+  question: RC柱で、主に曲げによる引張力を負担する鉄筋と、せん断を補強する鉄筋の組合せはどちらか。
+  A: 曲げは主筋、せん断は帯筋
+  B: 曲げは帯筋、せん断は主筋
+  answer: A
+  reason: 柱の長さ方向の主筋が曲げによる引張力を負担し、周囲を囲む帯筋が斜めのひび割れを横切ってせん断に抵抗します。
+- item: structure.planning.design-duality
+  question: RC柱で降伏後にも粘り強い変形を期待する。曲げ降伏とせん断破壊のどちらを先に生じさせるように設計するか。
+  A: せん断破壊
+  B: 曲げ降伏
+  answer: B
+  reason: 先にせん断破壊すると急に耐力を失うおそれがあります。せん断耐力に余裕を持たせて曲げ降伏を先行させます。
+- item: structure.planning.design-short
+  question: 通常の許容応力度設計で、SD345の主筋をD25からD29に変更した。長期許容引張応力度はどうなるか。
+  A: 215N/mm²のまま
+  B: 215N/mm²から195N/mm²に下がる
+  answer: B
+  reason: SD345では基準強度の2/3が230N/mm²です。長期の上限はD25以下で215N/mm²、D29以上で195N/mm²となり、上限で決まります。
+- item: structure.planning.design-heavy
+  question: 施行令第91条による普通コンクリートの長期許容圧縮応力度は、設計基準強度Fcのいくらか。
+  A: Fcの1/3
+  B: Fcの2/3
+  answer: A
+  reason: 長期に許容する圧縮応力度はFcの1/3です。Fcの2/3は短期の値です。
+- item: structure.planning.design-heavy
+  question: 同じ普通コンクリートで、施行令第91条による短期許容圧縮応力度は長期許容圧縮応力度の何倍か。
+  A: 1.5倍
+  B: 2倍
+  answer: B
+  reason: 圧縮の許容値は長期がFc/3で短期が2Fc/3です。長期に比べて短期は2倍になります。
