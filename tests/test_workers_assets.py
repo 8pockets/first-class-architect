@@ -23,7 +23,13 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, cat
     pages = tmp_path / "pages"
     worker = tmp_path / "worker"
     site.build_site(pages, "https://example.invalid/first-class-architect/")
-    assert site.build_site(worker, "https://worker.example.invalid/", worker=True) == (total, total)
+    records = []
+    assert site.build_site(worker, "https://worker.example.invalid/", worker=True, records=records) == (total, total)
+    assert not any(row["archive"] in {"k4-r1", "k4-r2"} for row in records)
+    assert any(row["chapter"] == "foundation" for row in records)
+    redirects = (worker / "_redirects").read_text()
+    for edition in ("k4-r1", "k4-r2"):
+        assert f"/chapters/loads/{edition}/ /records/?chapter=loads 302" in redirects
 
     top = (worker / "index.html").read_text()
     html = (worker / "chapters/steel/index.html").read_text()
@@ -70,6 +76,7 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, cat
         "assets/steel-r6/limit.svg", "assets/rc-r3/elastic.svg", "assets/rc-r3/reserve.svg",
         *chapter_pages, "_redirects", "assets/records.js", "assets/records.css",
         *(f"assets/steel-r7/{p.name}" for p in Path("data/principles/steel/reference").glob("*.svg")),
+        *(f"assets/loads-r3/{p.name}" for p in Path("data/principles/chapters/learning-plans/loads/reference").glob("*.svg")),
         *(f"assets/timber-r3/{p.name}" for p in Path("data/principles/chapters/learning-plans/timber/reference").glob("*.svg")),
         *(f"assets/soil-r2/{p.name}" for p in Path("data/principles/chapters/learning-plans/soil/reference").glob("*.svg")),
         *(f"assets/foundation-r1/{p.name}" for p in Path("data/principles/chapters/learning-plans/foundation/reference").glob("*.svg")),

@@ -190,6 +190,7 @@ def archived_edition(chapter: ChapterCatalog) -> tuple[Path, ChapterCatalog] | N
         ("rc", "K7-R4"): "K7-R3",
         ("rc", "K7-R3"): "K7-R2",
         ("rc", "K7-R2"): "K7-R1",
+        ("loads", "K4-R3"): "K4-R2",
         ("loads", "K4-R2"): "K4-R1",
         ("planning", "K5-R2"): "K5-R1",
         # The combined edition belongs to the old /foundation/ links only.

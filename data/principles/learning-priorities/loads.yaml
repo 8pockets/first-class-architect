@@ -1,101 +1,584 @@
-# 学科Ⅳの同じ判断を直接確認したかを direct に記す。
-structure.loads.permanent: {rank: A, basis: 理解と応用, direct: false}
-structure.loads.rc-unit-weight: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.live-columns: {rank: S, basis: 出題と理解, direct: true}
-structure.loads.live-use: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.passage: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.terrace: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.warehouse: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.storeys: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.ordinary: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.quake-snow: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.wind-snow: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.snow-unit: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.snow-zone: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.pitch: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.removal: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.notice: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.drift: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.rain: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.pressure: {rank: A, basis: 理解と応用, direct: false}
-structure.loads.speed: {rank: S, basis: 出題と理解, direct: true}
-structure.loads.base-wind: {rank: S, basis: 出題と理解, direct: true}
-structure.loads.shared-speed: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.profile: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.gust: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.gust-roughness: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.gust-height: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.net-pressure: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.shape: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.cladding: {rank: S, basis: 出題と理解, direct: true}
-structure.loads.local: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.roof-wind-direction: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.low-roof: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.period: {rank: S, basis: 出題と理解, direct: true}
-structure.loads.modes: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.damping: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.internal-damping: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.spectrum: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.inertia: {rank: S, basis: 出題と理解, direct: true}
-structure.loads.weight: {rank: S, basis: 出題と理解, direct: true}
-structure.loads.shear: {rank: S, basis: 出題と理解, direct: true}
-structure.loads.zone: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.standard: {rank: S, basis: 出題と理解, direct: true}
-structure.loads.weak-soil: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.same-zone: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.effective-height: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.period-by-frame: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.precision: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.ground: {rank: S, basis: 不可欠な前提, direct: true}
-structure.loads.rt: {rank: S, basis: 出題と理解, direct: true}
-structure.loads.soil-force: {rank: S, basis: 出題と理解, direct: true}
-structure.loads.distribution: {rank: S, basis: 出題と理解, direct: true}
-structure.loads.ai-period: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.common-period: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.product: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.basement: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.depth: {rank: B, basis: 理解と応用, direct: false}
-structure.loads.fence-base: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.cantilever: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.tank: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.equipment: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.capacity: {rank: A, basis: 理解と応用, direct: false}
-structure.loads.collapse: {rank: S, basis: 出題と理解, direct: true}
-structure.loads.required: {rank: S, basis: 不可欠な前提, direct: true}
-structure.loads.ductile: {rank: S, basis: 出題と理解, direct: true}
-structure.loads.irregular: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.per-floor: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.push: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.timing: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.brace-rocking: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.wall-failure: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.deformation: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.steel-class: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.brace-share: {rank: B, basis: 理解と応用, direct: false}
-structure.loads.brace-floor: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.wall-share: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.column-bars: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.column-stress: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.brittle: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.beam-fa: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.wall-stress: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.src-wall: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.limits: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.extreme: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.safe-period: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.plastic: {rank: S, basis: 出題と理解, direct: true}
-structure.loads.limit-spec: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.site-gain: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.car-stop: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.snow-duration: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.assembly-reduction: {rank: B, basis: 理解と応用, direct: false}
-structure.loads.school-stair: {rank: B, basis: 理解と応用, direct: false}
-structure.loads.store-roof: {rank: B, basis: 理解と応用, direct: false}
-structure.loads.period-rc: {rank: A, basis: 理解と応用, direct: false}
-structure.loads.projecting-seismic: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.cantilever-vertical: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.basement-shear: {rank: A, basis: 出題と理解, direct: true}
-structure.loads.period-required: {rank: B, basis: 理解と応用, direct: false}
-structure.loads.elastic-member: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.wall-demand: {rank: B, basis: 出題と理解, direct: true}
-structure.loads.rc-wall-wd: {rank: B, basis: 出題と理解, direct: true}
+structure.loads.action-concrete:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-unit:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-building:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.loads.action-columns:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-rooms:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-access:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-terrace:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-store:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-reduce:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-seats:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.loads.action-events:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.loads.action-ordinary:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-winter:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-quake-snow:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-storm-snow:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-uplift:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-snow-unit:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-zone:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-guard:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.loads.action-slope:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-shovel:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-notice:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-drift:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-rain:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-speed:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-wind-zone:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-wind-time:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-storm:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-wind-common:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-mean:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-gust:
+  rank: S
+  basis: 不可欠な前提
+  direct: true
+structure.loads.action-gust-city:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-gust-height:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-pressure-height:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-shape:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-inside:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-roof-peak:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-average:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-peak:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-peak-size:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-local:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-edge:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-low:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-eaves:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.loads.action-glass:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.loads.action-stiff:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-modes:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-spectrum:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-resonance:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-damping:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-material:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-sum:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-lighter:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-base-mass:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-region:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-region-use:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-standard:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-wood:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-steel:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-base-fix:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-estimate:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-effective:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-crack:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-reuse:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-ground:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-rt:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-soft:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-plateau:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-soft-demand:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-distribution:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-ai:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-ai-period:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-bottom:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-tall:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-force:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-roof:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-tank:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-balcony:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-short:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-equipment:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-escalator:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.loads.action-k:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-deep:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.loads.action-underground:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-basement:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-fence:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.loads.action-collapse:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-push:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-tensile:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.loads.action-mechanism:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-brittle:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-compatibility:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-rocking:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-tower:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-demand:
+  rank: S
+  basis: 不可欠な前提
+  direct: false
+structure.loads.action-margin:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.loads.action-balance:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-rigid:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-eccentric:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-floor:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-safe-side:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-damage:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-response:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-style:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-strength:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-ductile:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-damp-ds:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-flexure:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-walls:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-brace-equal:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-brace:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.loads.action-frames:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-mixed:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-classify:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-bond:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-bars:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-beam:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-column:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-axial:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-height:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-wall-type:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-wall-stress:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-shear-column:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-shear-wall:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-split:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-src:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-steel-class:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-width:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-web:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-web-use:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-thin:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-slender:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-panel:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-cold:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-limits:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-extreme:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-angle:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.loads.action-plastic:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-safety-period:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.loads.action-amplify:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-durability:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-history:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.loads.action-vehicle:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.loads.action-ratio:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.loads.action-long:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.loads.action-more-walls:
+  rank: B
+  basis: 出題と理解
+  direct: true

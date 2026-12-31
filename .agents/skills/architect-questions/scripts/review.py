@@ -512,14 +512,18 @@ def review(args):
             require(previous["scope"]["sha256"] == scope["sha256"], "再試作で章別教材が変わりました")
         comparison["scope"] = scope
         report["coverage"] = check_mapping(scope, draft, candidates, rebuild=args.rebuild)
-        from structure_study import check_memory, earlier_examples, shared_references, verify_courses
+        from structure_study import (
+            check_course_order, check_memory, comparison_rows, earlier_choice_phrases,
+            earlier_examples, shared_references, verify_courses,
+        )
         report["courses"] = verify_courses(scope, items)
-        from structure_study import check_course_order
         if export.get("introduction_order"):
             check_course_order(scope, export)
         report["tac"], image_links = check_memory(scope, items)
         report["shared_references"] = shared_references(scope, image_links)
         report["earlier_examples"] = earlier_examples(scope, items, image_links)
+        report["earlier_choice_phrases"] = earlier_choice_phrases(scope, items, image_links)
+        report["comparison_rows"] = comparison_rows(scope)
         from practice import practice_preview
         practice = practice_preview(chapter, export, scope, image_links)
     args.out.mkdir(parents=True, exist_ok=False)

@@ -584,6 +584,11 @@ def test_local_structure_rebuild_preserves_registered_edition(tmp_path, built_ch
     practice = (out / "practice-preview.html").read_text()
     assert 'data-number="Q001"' in practice and 'data-number="Q002"' in practice
     assert practice.count('class="choice-button"') == 4 and "98_仮章.pdf" in practice
+    cards = practice.split('<article class="exercise"')[1:]
+    for item, card in zip(src["sections"][0]["principles"], cards, strict=True):
+        question, answer = card.split("data-answer-disclosure hidden>", 1)
+        heading = f'<h3>{item["principle"]}</h3>'
+        assert heading not in question and heading in answer
     assert "<script src=" not in practice and "localStorage" not in practice
     report = json.loads((out / "report.json").read_text())
     assert "practice-preview.html" in report["trial"]["files"]

@@ -68,6 +68,7 @@ def practice_preview(chapter, export, scope, links):
     <button type="button" data-retry hidden>解き直す</button></div>
   <section id="answer-{escape(item.code)}" data-answer-disclosure hidden>
     <div class="result" role="status"></div>
+    <h3>{escape(item.principle)}</h3>
     <div class="reference"><b>{escape(material.title)}</b>　{escape(material.locator)}</div>
     {"".join(recall.get(slug, []))}
     {_explanation(chapter, item, display_facets(chapter, item))}

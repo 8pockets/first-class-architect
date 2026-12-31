@@ -220,6 +220,78 @@ def shared_references(scope, links):
     return {key: ids for key, ids in uses.items() if len(ids) > 1}
 
 
+def _explanation_texts(item, cards, images):
+    lesson = item.get("display_content", {}).get("lesson", {})
+    parts = [item.get("principle", ""), item.get("conclusion", ""), item.get("reason", ""), *item.get("conditions", []),
+             *(lesson.get(k, "") for k in ("heading", "takeaway", "mistake", "more", "more_title")),
+             *(v for row in lesson.get("table", []) for v in row)]
+    yield "解説", " ".join(parts)
+    for key in sorted(images):
+        card = cards[key]
+        cells = [cell for row in card["rows"] for cell in row]
+        labels = [text for _, _, text in card.get("sketch", {}).get("labels", [])]
+        yield key, " ".join([card["title"], *cells, *labels])
+
+
+def earlier_choice_phrases(scope, items, links):
+    """片方の肢に固有の連続7文字が、それ以前の設問や解説に出ていないか。"""
+    def spans(text):
+        text = unicodedata.normalize("NFKC", text)
+        return {part[i:i+7] for part in re.split(r"[、。，,！？?\s]+", text)
+                for i in range(len(part) - 6)}
+
+    cards = reference_cards(scope)
+    seen, results = {}, []
+    for phase in PHASES:
+        for slug in scope["courses"][phase]:
+            item = items[slug]
+            question = item["question"]
+            prompt = spans(question["prompt"])
+            choices = {k: spans(v) for k, v in question["choices"].items()}
+            for side, other in (("A", "B"), ("B", "A")):
+                matches = {}
+                for phrase in sorted(choices[side] - choices[other] - prompt):
+                    for origin in seen.get(phrase, ()):
+                        matches.setdefault(origin, []).append(phrase)
+                for (earlier, source), phrases in matches.items():
+                    results.append(dict(earlier=earlier, later=slug, source=source,
+                                        choice=side, phrases=phrases))
+            sources = {"設問": prompt | choices["A"] | choices["B"]}
+            for source, text in _explanation_texts(item, cards, links.get(slug, ())):
+                sources[source] = spans(text)
+            for source, phrases in sources.items():
+                for phrase in phrases:
+                    seen.setdefault(phrase, []).append((slug, source))
+    return results
+
+
+def comparison_rows(scope):
+    """暗記事項・二択・画像の該当行を並べ、条件違いと両肢に共通の値を目視できるようにする。"""
+    def numbers(text):
+        text = re.sub("[₀-₉²³]", "", text)
+        text = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", unicodedata.normalize("NFKC", text))
+        return {n.rstrip("0").rstrip(".") if "." in n else n for n in re.findall(r"\d+(?:\.\d+)?", text)}
+
+    cards = scope["tac"]["cards"]
+    results = []
+    for number, record in scope["tac"]["articles"].items():
+        for topic in record.get("topics", []):
+            if topic["coverage"] == "章外":
+                continue
+            if topic["coverage"] == "直接":
+                prompt, (a, b) = topic["prompt"], topic["choices"]
+            else:
+                recall = topic["recall"]
+                prompt, a, b = recall["question"], recall["A"], recall["B"]
+            rows = [row for row in cards[topic["image"]]["rows"]
+                    if any(topic["evidence"] in cell for cell in row)]
+            results.append(dict(article=number, point=topic["point"], item=topic["item"],
+                                coverage=topic["coverage"], prompt=prompt, A=a, B=b,
+                                common_values=sorted(numbers(a) & numbers(b)),
+                                image=topic["image"], rows=rows))
+    return results
+
+
 def earlier_examples(scope, items, links):
     """先に開く解説・図の例と、後で選ぶ数値の重なりを列挙する。正誤の判定は行わない。"""
     def numbers(value):
@@ -242,16 +314,8 @@ def earlier_examples(scope, items, links):
             overlap = values & (prompt | choices)
             if len(overlap) >= 2 and overlap & prompt and overlap & choices:
                 results.append({"earlier": earlier, "later": slug, "source": source, "values": sorted(overlap)})
-        lesson = item.get("display_content", {}).get("lesson", {})
-        parts = [item.get("conclusion", ""), item.get("reason", ""), *item.get("conditions", []),
-                 *(lesson.get(k, "") for k in ("heading", "takeaway", "mistake", "more", "more_title")),
-                 *(v for row in lesson.get("table", []) for v in row)]
-        examples.append((slug, "解説", numbers(" ".join(parts))))
-        for key in sorted(links.get(slug, [])):
-            card = cards[key]
-            cells = [cell for row in card["rows"] for cell in row]
-            labels = [text for _, _, text in card.get("sketch", {}).get("labels", [])]
-            examples.append((slug, key, numbers(" ".join([card["title"], *cells, *labels]))))
+        examples.extend((slug, source, numbers(text)) for source, text in
+                        _explanation_texts(item, cards, links.get(slug, ())))
     return results
 
 

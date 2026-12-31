@@ -16,7 +16,7 @@ import principle_catalog.catalog as catalog_module
 from principle_catalog.learning_plan import copy_references, load_plan, plan_html, recall_html
 from principle_catalog.subjects import SUBJECTS, home_path, subject_for
 from principle_catalog.chapters import ChapterCatalog, archived_edition, load_chapters
-from principle_catalog.edition_history import edition_directory, saved_editions
+from principle_catalog.edition_history import WITHDRAWN_EDITIONS, edition_directory, saved_editions
 from principle_catalog.figures import question_figure
 from principle_catalog.foundation_tables import FOUNDATION_TABLES
 from principle_catalog.lesson_diagrams import render_diagram
@@ -2380,7 +2380,7 @@ def build_site(output: Path, base_url: str, *, worker: bool = False,
                 previous.append(old)
                 version = old.question_edition.lower()
                 redirects.append((chapter.id, version))
-                if worker:
+                if worker and old.question_edition not in WITHDRAWN_EDITIONS:
                     title = f"{old.title}（旧版 {old.question_edition}）"
                     for row in _retired_rows(chapter.id, title, old, version, set(chapter.tiers)):
                         archived_rows.setdefault(row["itemId"], row)
