@@ -72,8 +72,8 @@ def ground_springs():
     )
 
 
-def base_weights(net):
-    labels = ("反力 200", "自重と土 40", "正味 160") if net else ("柱 800", "土 80", "基礎 120")
+def base_weights(net, column=800):
+    labels = ("反力 200", "自重と土 40", "正味 160") if net else (f"柱 {column}", "土 80", "基礎 120")
     return (rect(158, 35, 44, 78) + pad(180, 113, 246)
             + rect(57, 73, 101, 40, SAND) + rect(202, 73, 101, 40, SAND)
             + label(180, 22, "底版の張出し部（kN/m²）" if net else "荷重の合計（kN）")
@@ -82,7 +82,7 @@ def base_weights(net):
                label(265, 60, labels[2]) + label(93, 60, labels[1])
                + label(180, 55, labels[0], INK, 11) + load(180, 106))
             + "".join(arrow(x, 167, x, 129, BLUE) for x in range(76, 290, 42))
-            + note("反力 200 − 下向き 40 ＝ 上向き 160" if net else "地盤が支える力 ＝ 1,000 kN"))
+            + note("反力 200 − 下向き 40 ＝ 上向き 160" if net else f"地盤が支える力 ＝ {column + 200:,} kN"))
 
 
 def group_section(up):
@@ -118,6 +118,81 @@ def head(x, pinned):
 
 
 FOUNDATION_DIAGRAMS = {
+    "foundation-void-space": (
+        "粒の体積をそろえて隙間を集め直した模式図。粘土の方が間隙比が大きい例。",
+        pair("砂", "粘土") + "".join(
+            rect(x, 105, 110, 55, SAND) + rect(x, 105 - gap, 110, gap, WATER)
+            + label(x + 55, 137, "土粒子") + label(x + 55, 110 - gap / 2, "隙間", BLUE)
+            for x, gap in [(36, 32), (214, 62)]
+        ) + note("同じ量の粒で、隙間を集めて比べる"),
+    ),
+    "foundation-wet-clay": (
+        "同じ粘土で水の量が異なる例。軟らかい試料は一定の荷重で大きく変形する。",
+        pair("硬い状態", "水が多く軟らかい例") + "".join(
+            path(f"M{x-51} 158V75h102v83Z", GRAY, 1.5, dashed=True)
+            + rect(x - w, y, 2 * w, 158 - y, CLAY) + pad(x, y - 14, 102)
+            + load(x, y - 14) for x, w, y in [(91, 53, 85), (269, 68, 114)]
+        ) + note("点線は押す前の形。載せる力は同じ"),
+    ),
+    "foundation-strain-curve": (
+        "横ずれが増えると応力の伸びが鈍り、原点と応力点を結ぶ線の傾きが小さくなる。",
+        arrow(53, 160, 53, 34) + arrow(53, 160, 321, 160)
+        + label(53, 21, "せん断応力") + label(289, 181, "ひずみ")
+        + path("M53 160Q107 49 284 40", GRAY, 3)
+        + path("M53 160L86 115", GREEN, 3) + dot(86, 115, 4, GREEN)
+        + path("M53 160L254 42", ORANGE, 2) + dot(254, 42, 4, ORANGE)
+        + label(110, 59, "急な傾き", GREEN) + arrow(98, 69, 79, 116, GREEN)
+        + label(248, 107, "緩い傾き", ORANGE) + arrow(218, 95, 202, 75, ORANGE)
+        + label(126, 188, "傾きがせん断剛性の目安"),
+    ),
+    "foundation-uplift-water": (
+        "地下水位が高くなると底版に働く上向きの水圧が増す。",
+        pair("低い地下水位", "高い地下水位") + "".join(
+            rect(x - 77, y, 154, 183-y, WATER, WATER)
+            + rect(x - 49, 38, 98, 87, PAPER) + pad(x, 125, 112)
+            + path(f"M{x-77} {y}h28M{x+49} {y}h28", BLUE)
+            + "".join(arrow(x + dx, 141 + size, x + dx, 140, BLUE) for dx in (-31, 0, 31))
+            for x, y, size in [(91, 108, 18), (269, 56, 38)]
+        ) + note("青い矢印は底版を押す水圧"),
+    ),
+    "foundation-drain-path": (
+        "砕石の柱を通って地中の水を逃がす。",
+        band(56, 114, SAND) + rect(157, 56, 46, 114, WATER, GRAY)
+        + "".join(dot(x, y, 5, PLATE, GRAY) for x in (164, 195) for y in range(65, 165, 16))
+        + "".join(arrow(x, y, end, y, BLUE) for x, end in [(94, 154), (266, 206)] for y in (86, 138))
+        + arrow(180, 151, 180, 27, BLUE) + label(247, 30, "排水")
+        + label(62, 116, "緩い砂") + label(280, 114, "緩い砂") + note("砕石の隙間が水の逃げ道になる"),
+    ),
+    "foundation-cement": (
+        "地盤に固化材を混合し、土の変形を抑える。",
+        pair("砂層", "深層混合処理の例") + band(57, 116, SAND)
+        + "".join(rect(x, 57, 24, 110, SOFT, GREEN) for x in (201, 239, 277, 315))
+        + path("M180 32V178", GRAY, 1.5, dashed=True)
+        + label(90, 115, "未改良") + note("緑は固化材を混ぜて固めた部分"),
+    ),
+    "foundation-mat": (
+        "一枚の底版が柱の荷重を広い範囲に分ける。",
+        band(101, 77, SAND) + rect(167, 101, 92, 77, CLAY, CLAY) + pad(180, 87, 286)
+        + "".join(rect(x-11, 49, 22, 38) + load(x, 49) for x in (75, 211, 294))
+        + "".join(arrow(x, 155, x, 104, GREEN) for x in (57, 98, 140, 279, 310))
+        + label(213, 149, "軟らかい層") + note("一体の底版で周りにも力を伝える"),
+    ),
+    "foundation-level-sink": (
+        "一様な沈下では柱の高さの差が増えない。不同沈下では梁が傾く。",
+        pair("一様な沈下", "不同沈下") + band(122, 56, SAND)
+        + path("M26 119H335", GRAY, 1.5, dashed=True)
+        + path("M47 136V66H135V136M224 124V54L312 86V156", INK, 8)
+        + "".join(pad(x, y, 43) for x, y in [(47, 136), (135, 136), (224, 124), (312, 156)])
+        + note("沈下量と柱ごとの沈下差を分ける"),
+    ),
+    "foundation-wide-pile": (
+        "真上から見た杭と水平反力。一定の圧力で支持する幅が広がると、同じ長さ当たりの反力が増える。",
+        pair("狭い幅", "広い幅") + "".join(
+            rect(x, 42, w, 129, CONCRETE)
+            + "".join(arrow(x + i, 149, x + i, 71, BLUE) for i in range(12, w, 22))
+            for x, w in [(68, 46), (211, 116)]
+        ) + note("平面図　青は水平反力の向き"),
+    ),
     "foundation-phases": (
         "全体100cm³のうち空気10と水30が間隙をつくり、粒が60を占める。",
         label(180, 22, "全体 100 cm³")
@@ -268,6 +343,51 @@ FOUNDATION_DIAGRAMS = {
         + label(91, 175, "離れると小さい") + label(269, 175, "押すと大きい")
         + note("青は土から壁に働く圧力"),
     ),
+    "foundation-axial-modulus": (
+        "一軸圧縮試験の縦軸は圧縮応力、横軸は軸ひずみ。原点と曲線上の点を結ぶ直線の傾きが変形係数。",
+        arrow(42, 155, 42, 32) + arrow(42, 155, 323, 155)
+        + label(64, 22, "圧縮応力") + label(291, 174, "軸ひずみ")
+        + path("M42 155Q119 23 229 38Q258 40 293 71", GRAY, 3)
+        + path("M42 155L91.17 89.03", GREEN, 3) + dot(91.17, 89.03, 4, GREEN)
+        + path("M42 89.03H91.17V155", GREEN, 1, dashed=True)
+        + label(198, 104, "直線の傾き", GREEN) + label(198, 123, "＝ 変形係数", GREEN)
+        + note("応力の読み取り位置もそろえる"),
+    ),
+    "foundation-load-direction": (
+        "擁壁背面の地表に加えた下向きの荷重で、壁に働く水平方向の圧力も増す。",
+        rect(126, 78, 216, 87, SAND, SAND) + rect(107, 65, 19, 100)
+        + pad(134, 164, 163) + label(227, 27, "資材の重さ", ORANGE)
+        + "".join(load(x, 77) for x in (156, 202, 248, 294))
+        + label(242, 127, "背面の土") + label(61, 107, "土圧が", BLUE)
+        + label(61, 127, "増す", BLUE) + arrow(182, 114, 127, 114, BLUE),
+    ),
+    "foundation-adjacent-cut": (
+        "基礎のすぐ横を掘り下げると、掘削側で根入れ部分にかかる土の押さえが小さくなる。",
+        band(61, 108, SAND) + rect(224, 60, 122, 61, PAPER, PAPER)
+        + path("M224 61H344", GRAY, 1, dashed=True)
+        + rect(87, 35, 38, 100) + pad(106, 135, 112)
+        + label(105, 25, "基礎") + label(281, 49, "元の地表")
+        + label(278, 108, "掘削後") + arrow(279, 64, 279, 88, ORANGE)
+        + path("M162 149H224M195 121H224", BLUE, 1, dashed=True)
+        + arrow(202, 121, 202, 149, BLUE) + note("低い側で有効な土の厚さを確認"),
+    ),
+    "foundation-plan-eccentricity": (
+        "北を上にした平面。重心より東にある抵抗中心と重心の東西方向のずれがねじれの原因。",
+        rect(41, 38, 278, 126, CONCRETE)
+        + "".join(dot(x, y, 7, PAPER) for x in (61, 299) for y in (58, 146))
+        + label(180, 22, "北") + label(21, 108, "西") + label(339, 108, "東")
+        + dot(143, 101, 5, ORANGE) + arrow(143, 101, 143, 43, ORANGE)
+        + label(102, 83, "地震力", ORANGE) + label(113, 120, "重心")
+        + path("M149 101H209", INK, 2, dashed=True)
+        + dot(215, 101, 5, GREEN) + arrow(215, 101, 215, 157, GREEN)
+        + label(246, 85, "抵抗中心") + label(248, 134, "抵抗", GREEN)
+        + note("二つの力の作用線が東西にずれる"),
+    ),
+    "foundation-surcharge": (
+        "均質な土の自重による土圧は三角形、地表の広い一様荷重による増分は長方形。",
+        pressure(90, "土の自重", False) + pressure(270, "一様載荷の増分", True)
+        + note("同じ深さで二つの土圧を足す"),
+    ),
     "foundation-pressure": (
         "土の自重による圧力は三角形、広い一様荷重の増分は長方形、水圧は水面から三角形。",
         pressure(64, "土の自重", False) + pressure(180, "一様載荷", True)
@@ -341,6 +461,10 @@ FOUNDATION_DIAGRAMS = {
         "地盤の接地圧には柱の荷重、基礎自重、埋戻し土の重さが含まれる。",
         base_weights(False),
     ),
+    "foundation-gross-design": (
+        "柱900kNに基礎自重120kNと埋戻し土80kNを足して1,100kNを地盤が支える。",
+        base_weights(False, column=900),
+    ),
     "foundation-net": (
         "上向きの地盤反力から、下向きの底版自重と埋戻し土を差し引く。",
         base_weights(True),
@@ -379,6 +503,21 @@ FOUNDATION_DIAGRAMS = {
         + arrow(180, 68, 180, 128, INK) + label(86, 99, "杭の自重")
         + arrow(212, 68, 212, 128, GREEN) + label(275, 99, "摩擦", GREEN)
         + arrow(180, 178, 180, 146, BLUE) + label(250, 168, "浮力", BLUE),
+    ),
+    "foundation-downward-friction": (
+        "杭より粘土の沈下量が大きいため、粘土が杭の側面を下へ引く。",
+        band(90, 67, CLAY) + band(157, 22, SAND) + pile(180, 52, 174, 34)
+        + path("M16 37H344", GRAY, 1, dashed=True)
+        + label(83, 22, "粘土の沈下", ORANGE) + arrow(83, 38, 83, 88, ORANGE)
+        + label(243, 22, "杭の沈下", BLUE) + arrow(180, 38, 180, 52, BLUE)
+        + arrow(151, 100, 151, 148, RED) + arrow(209, 100, 209, 148, RED)
+        + label(79, 127, "負の摩擦", RED) + label(278, 127, "負の摩擦", RED)
+        + note("粘土に引かれて杭の圧縮力が増す"),
+    ),
+    "foundation-head-drift": (
+        "同じ水平力なら回転を固定した杭のほうが横移動は小さい。",
+        pair("回転自由", "回転固定") + head(70, True) + head(264, False)
+        + label(91, 178, "横移動が大きい") + label(269, 178, "横移動が小さい"),
     ),
     "foundation-drag": (
         "杭より土が下がる上部では負の摩擦。中立点より下では上向きの摩擦。軸力の山は中立点。",

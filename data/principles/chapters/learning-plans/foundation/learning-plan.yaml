@@ -1,0 +1,175 @@
+edition: K12-R1
+source_title: 12_基礎構造.pdf
+last_page: 22
+units:
+- course: 初回
+  title: 直接基礎と斜面
+  items:
+  - structure.foundation.f-failure
+  - structure.foundation.f-slope
+  - structure.foundation.f-extra-cut
+  - structure.foundation.f-bearing-area
+  - structure.foundation.f-net
+  - structure.foundation.f-extra-limit
+- course: 初回
+  title: 沈下の見積り
+  items:
+  - structure.foundation.f-elastic
+  - structure.foundation.f-width
+  - structure.foundation.f-drain
+  - structure.foundation.f-both
+  - structure.foundation.f-lower-clay
+  - structure.foundation.f-extra-mat
+- course: 初回
+  title: 先端と周面の抵抗
+  items:
+  - structure.foundation.f-pile-parts
+  - structure.foundation.f-mobilize
+  - structure.foundation.f-tip
+  - structure.foundation.f-shaft
+  - structure.foundation.f-pull
+- course: 初回
+  title: 杭材と沈下する地盤
+  items:
+  - structure.foundation.f-slender
+  - structure.foundation.f-extra-rust
+  - structure.foundation.f-drag
+  - structure.foundation.f-same
+  - structure.foundation.f-neutral
+  - structure.foundation.f-coat
+- course: 初回
+  title: 長い杭と地盤ばね
+  items:
+  - structure.foundation.f-beam
+  - structure.foundation.f-fix
+  - structure.foundation.f-below
+  - structure.foundation.f-extra-khdisp
+  - structure.foundation.f-soil-spring
+  - structure.foundation.f-diameter
+- course: 初回
+  title: 地震時の杭と地盤
+  items:
+  - structure.foundation.f-seismic
+  - structure.foundation.f-spring-loss
+  - structure.foundation.f-exposure
+  - structure.foundation.f-near-slope
+  - structure.foundation.f-embed
+  - structure.foundation.f-extra-guide
+  - structure.foundation.f-extra-embed
+  - structure.foundation.f-height
+- course: 初回
+  title: 近接する杭と杭長差
+  items:
+  - structure.foundation.f-group-settle
+  - structure.foundation.f-extra-group
+  - structure.foundation.f-extra-short
+  - structure.foundation.f-uneven
+- course: 初回
+  title: 併用とパイルド・ラフト
+  items:
+  - structure.foundation.f-mixed
+  - structure.foundation.f-extra-share
+  - structure.foundation.f-raft
+  - structure.foundation.f-extra-raft
+- course: 追加
+  title: 根入れと変形
+  items:
+  - structure.foundation.f-basement
+  - structure.foundation.f-extra-near
+  - structure.foundation.f-horizontal
+  - structure.foundation.f-extra-allow
+  - structure.foundation.f-differential
+- course: 追加
+  title: 杭の仕様と鉛直力
+  items:
+  - structure.foundation.f-pile-liquid
+  - structure.foundation.f-extra-weld
+  - structure.foundation.f-basement-pile
+  - structure.foundation.f-extra-basement
+  - structure.foundation.f-deep
+  - structure.foundation.f-drag-term
+- course: 追加
+  title: 曲げ剛性と径の違い
+  items:
+  - structure.foundation.f-rigidity
+  - structure.foundation.f-extra-width
+  - structure.foundation.f-size
+  - structure.foundation.f-extra-joint
+- course: 追加
+  title: 複数の杭の扱い
+  items:
+  - structure.foundation.f-group-load
+  - structure.foundation.f-group-pull
+  - structure.foundation.f-group-h
+  - structure.foundation.f-length
+  - structure.foundation.f-extra-mix
+glossary:
+  structure.foundation.f-slope: 法肩は斜面と上の平らな地面との境目です。
+  structure.foundation.f-bearing-area: 接地圧は基礎と地盤が接する面の単位面積当たりに働く圧力です。
+  structure.foundation.f-drain: 有効応力は土粒子の骨組みが受け持つ応力です。
+  structure.foundation.f-pile-parts: 先端は杭の下端、周面は土に接する側面です。
+  structure.foundation.f-beam: 弾性支承梁は、周囲の土をばねに置き換えた梁のモデルです。
+  structure.foundation.f-diameter: 水平地盤反力係数は地盤の押し返す圧力を横に動いた量で割った値です。
+  structure.foundation.f-group-settle: 群杭は近くに並んで地盤を通じて影響し合う杭です。
+notes:
+- item: null
+  title: 根入れと許容支持力
+  pages:
+  - 4
+  lines:
+  - 隣の敷地の掘削で周囲の押さえを期待できなくなった部分は、許容支持力を計算するときの根入れ深さを見直します。
+- item: null
+  title: 根入れと極限支持力
+  pages:
+  - 4
+  lines:
+  - 基礎の下の土を周りの土が押さえる効果を、根入れの起点や隣接する掘削の有無から判断します。
+- item: null
+  title: 砂と粘土の周面抵抗の合成
+  pages:
+  - 4
+  lines:
+  - 周面の抵抗は層ごとに求めます。砂層で180kN、粘土層で120kNがどちらも上向きに働くなら、合計は300kNです。
+- item: null
+  title: 杭材と地盤の許容値の比較
+  pages:
+  - 8
+  lines:
+  - 地盤側で1,200kNまで支えられても、杭材が950kNまでなら小さい側の950kNを超えて負担させられません。
+recalls:
+- item: structure.foundation.f-both
+  question: 同じ荷重を受け、通常は即時沈下が中心となる層は？
+  A: 透水性の低い粘土層
+  B: 排水のよい砂層
+  answer: B
+  reason: 砂では水が速やかに移動します。
+- item: structure.foundation.f-neutral
+  question: 杭のほうが周囲の土より深く沈む部分で、杭が受ける摩擦の向きは？
+  A: 上向き
+  B: 下向き
+  answer: A
+  reason: 摩擦は土に対する杭の下向きの動きを妨げます。
+- item: structure.foundation.f-lower-clay
+  question: 同じ接地圧の正方形基礎で、地盤に力が深く届きやすいのは？
+  A: 小さい基礎
+  B: 大きい基礎
+  answer: B
+  reason: 載荷範囲の広い基礎ほど深い位置で周囲の荷重の影響が重なります。
+- item: structure.foundation.f-below
+  question: 同じ水平力で杭頭をピンから固定にする。地中部で逆向きに生じる曲げの最大絶対値は？
+  A: 小さくなる
+  B: 大きくなる
+  answer: A
+  reason: 杭頭で回転を抑える曲げを負担し、地中部の逆向きの曲げが減ります。
+- item: structure.foundation.f-extra-short
+  question: 長さの違いにより短い杭の水平剛性が高い。横移動が同じとき負担が大きいのは？
+  A: 長い杭
+  B: 短い杭
+  answer: B
+  reason: 同じ変位を生む力は剛性に比例します。
+- item: structure.foundation.f-raft
+  question: べた基礎の鉛直支持力は十分だが、沈下が過大である。併用は検討できる？
+  A: 検討できる
+  B: 支持力が足りるので除く
+  answer: A
+  reason: 沈下を制御する目的で杭を配置できます。

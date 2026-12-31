@@ -231,7 +231,7 @@ def check_rebuild(comparison, enabled, trial, chapter, reviews, items):
     if not enabled:
         return
     from principle_catalog.catalog import display_facets, load_catalog
-    from principle_catalog.chapters import _load_chapter, archived_edition
+    from principle_catalog.chapters import _load_chapter, archived_edition, load_chapters
     from principle_catalog.learning_plan import load_plan
     from principle_catalog.site import _question_revision
 
@@ -239,6 +239,16 @@ def check_rebuild(comparison, enabled, trial, chapter, reviews, items):
             "章別の根拠表がある構造の再編試作を指定してください")
     active = _load_chapter(Path("data/principles/chapters") / f"{chapter}.yaml", load_catalog().taxonomy.display_schema)
     previous = archived_edition(active)
+    if previous is None and active.question_series:
+        # 分割後、旧リンクは片方にだけ残す。もう一方は同じ教材番号の旧版と照合する。
+        split = [pair for other in load_chapters(active.taxonomy.display_schema)
+                 if other.id != active.id and (pair := archived_edition(other))
+                 and pair[1].question_series == active.question_series
+                 and other.question_series != active.question_series
+                 and pair[1].question_edition != active.question_edition]
+        require(len(split) <= 1, "分割前の旧版を一意に特定できません")
+        if split:
+            previous = split[0]
     require(previous is not None, "直前の版の教材をGit履歴から読み出せません")
     _, earlier_chapter = previous
     earlier = earlier_chapter

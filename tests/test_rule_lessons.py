@@ -172,7 +172,8 @@ def test_uniform_bracing_example_crosses_a_threshold_but_the_counterexample_does
     ("planning", {"principle": 44, "rule": 22, "identification": 7}, PLANNING_DIAGRAMS, {
         "planning-limit", "planning-center", "planning-pdelta", "planning-length",
     }),
-    ("foundation", {"principle": 50, "rule": 52, "identification": 13}, FOUNDATION_DIAGRAMS, {
+    ("soil", {"principle": 67, "rule": 18}, FOUNDATION_DIAGRAMS, set()),
+    ("foundation", {"principle": 49, "rule": 16}, FOUNDATION_DIAGRAMS, {
         "foundation-rigidity", "foundation-soil-spring",
     }),
     ("construction-planning", {"principle": 16, "rule": 16, "identification": 8}, CONSTRUCTION_DIAGRAMS, {
@@ -236,7 +237,10 @@ def test_chapter_cards_and_sheet_keep_each_lesson_and_only_the_approved_revision
                 diagrams.add(lesson.diagram)
             if lesson.demo:
                 demos.add(lesson.demo)
-    assert diagrams == set(drawings)
+    if chapter_id in {"soil", "foundation"}:
+        assert diagrams <= set(drawings)
+    else:
+        assert diagrams == set(drawings)
     assert demos == expected_demos
 
 

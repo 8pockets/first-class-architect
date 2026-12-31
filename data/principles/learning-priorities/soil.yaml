@@ -1,0 +1,340 @@
+structure.soil.layers:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.soil.grain:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.void:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-perm:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.fines:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-water:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.saturation:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-dense:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-clay:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.angle:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.soil.strain:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-damp:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.survey:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-count:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.soil.boring:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.sample:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-sieve:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.unconfined:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-modulus:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.triaxial:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.soil.consolidation-test:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-consolidate:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.sws:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.soil.sws-limit:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.soil.lateral-test:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.test-depth:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-waves:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-dyn:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.ps:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.microtremor:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.n-soil:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-mid:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.soil.law-values:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.sand-limit:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.capacity:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-angle:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-sum:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.shape:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.depth:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.long:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-term:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.submerged:
+  rank: B
+  basis: 出題と理解
+  direct: false
+structure.soil.plate-depth:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.soil.plate-load:
+  rank: B
+  basis: 出題と理解
+  direct: false
+structure.soil.extra-safe:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.plate-term:
+  rank: B
+  basis: 出題と理解
+  direct: false
+structure.soil.tip-n:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-level:
+  rank: B
+  basis: 出題と理解
+  direct: false
+structure.soil.lower-clay:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.drawdown:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.heave:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.preload:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.trigger:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-fines:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-fl:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.screen:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-depth:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-grain:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.settle-layer:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-accel:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.soil.repeat:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-lake:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.soil.improve:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-gravel:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-solid:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-improve:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.spring-loss:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-move:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.soil.movement:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.rest:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-rest:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.phi-pressure:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-surcharge:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.surcharge:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.water-pressure:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-tri:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.extra-drain:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.overturn:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.soil.overturn-ratio:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.interface:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.passive:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.soil.slide:
+  rank: B
+  basis: 出題と理解
+  direct: false
+structure.soil.key:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.soil.joint:
+  rank: C
+  basis: 出題と理解
+  direct: true
+structure.soil.boundary:
+  rank: B
+  basis: 出題と理解
+  direct: true
