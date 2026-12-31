@@ -3370,8 +3370,8 @@ sections:
     display_content:
       lesson:
         heading: ひずみを比べる時点はどこ？
-        mistake: 同じ高さでの比較と、それぞれの頂点での比較を入れ替えると逆になります。
-        takeaway: 曲線の同じ高さか、それぞれの頂点かを先に決める。
+        mistake: 載荷初期に同じ圧縮応力で比べると、高強度側のひずみは小さくなります。この比較を各試験体の最大応力時に当てはめると、大小が逆になります。
+        takeaway: 載荷初期は同じ高さで、最大応力時はそれぞれの頂点で、横軸のひずみを読む。
     sources:
     - kind: study_material
       title: 05_構造計画.pdf
