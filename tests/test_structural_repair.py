@@ -18,7 +18,7 @@ def repair_worker(tmp_path_factory):
     build_site(output, "https://example.invalid/", worker=True, records=records)
     assert not (output / "assets/archived-items.json").exists()
     assert not list((output / "chapters").glob("*/*/index.html"))
-    assert len(records) == len({r["itemId"] for r in records}) == 480
+    assert len(records) == len({r["itemId"] for r in records}) == 595
     active = json.loads((output / "assets/review-items.json").read_text())
     assert not {r["itemId"] for r in active} & {r["itemId"] for r in records}
     return records

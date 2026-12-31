@@ -1,0 +1,167 @@
+edition: K11-R2
+source_title: 11_地盤・土質.pdf
+last_page: 24
+units:
+- course: 初回
+  title: 土と水の読み方
+  items:
+  - structure.soil.grain
+  - structure.soil.fines
+  - structure.soil.void
+  - structure.soil.extra-perm
+  - structure.soil.saturation
+  - structure.soil.extra-water
+- course: 初回
+  title: 砂の強度と地震時の性質
+  items:
+  - structure.soil.extra-dense
+  - structure.soil.angle
+  - structure.soil.strain
+  - structure.soil.extra-damp
+- course: 初回
+  title: 地層と強度を調べる
+  items:
+  - structure.soil.survey
+  - structure.soil.boring
+  - structure.soil.sample
+  - structure.soil.triaxial
+  - structure.soil.extra-consolidate
+  - structure.soil.consolidation-test
+  - structure.soil.sws
+- course: 初回
+  title: 杭の調査と波の測定
+  items:
+  - structure.soil.lateral-test
+  - structure.soil.test-depth
+  - structure.soil.extra-waves
+  - structure.soil.extra-dyn
+  - structure.soil.ps
+  - structure.soil.microtremor
+- course: 初回
+  title: 地盤の支持力
+  items:
+  - structure.soil.n-soil
+  - structure.soil.sand-limit
+  - structure.soil.capacity
+  - structure.soil.shape
+  - structure.soil.depth
+  - structure.soil.plate-depth
+  - structure.soil.tip-n
+- course: 初回
+  title: 液状化を見極める
+  items:
+  - structure.soil.trigger
+  - structure.soil.extra-fines
+  - structure.soil.extra-fl
+  - structure.soil.screen
+  - structure.soil.extra-depth
+  - structure.soil.extra-grain
+  - structure.soil.settle-layer
+- course: 初回
+  title: 地盤の沈下と改良
+  items:
+  - structure.soil.heave
+  - structure.soil.preload
+  - structure.soil.repeat
+  - structure.soil.improve
+  - structure.soil.extra-gravel
+  - structure.soil.extra-solid
+  - structure.soil.spring-loss
+- course: 初回
+  title: 壁の動きと荷重
+  items:
+  - structure.soil.extra-move
+  - structure.soil.movement
+  - structure.soil.rest
+  - structure.soil.extra-rest
+  - structure.soil.phi-pressure
+  - structure.soil.extra-surcharge
+  - structure.soil.surcharge
+  - structure.soil.water-pressure
+  - structure.soil.extra-tri
+- course: 初回
+  title: 擁壁の抵抗
+  items:
+  - structure.soil.overturn
+  - structure.soil.interface
+  - structure.soil.key
+  - structure.soil.boundary
+- course: 追加
+  title: 堆積と試料の扱い
+  items:
+  - structure.soil.layers
+  - structure.soil.extra-clay
+  - structure.soil.extra-count
+  - structure.soil.extra-sieve
+  - structure.soil.unconfined
+  - structure.soil.extra-modulus
+  - structure.soil.sws-limit
+  - structure.soil.extra-mid
+- course: 追加
+  title: 支持力の式
+  items:
+  - structure.soil.law-values
+  - structure.soil.extra-angle
+  - structure.soil.extra-sum
+  - structure.soil.long
+  - structure.soil.extra-term
+  - structure.soil.submerged
+- course: 追加
+  title: 載荷と地下水
+  items:
+  - structure.soil.plate-load
+  - structure.soil.extra-safe
+  - structure.soil.plate-term
+  - structure.soil.extra-level
+  - structure.soil.lower-clay
+  - structure.soil.drawdown
+- course: 追加
+  title: 履歴と改良範囲
+  items:
+  - structure.soil.extra-accel
+  - structure.soil.extra-lake
+  - structure.soil.extra-improve
+- course: 追加
+  title: 排水と安定の照査
+  items:
+  - structure.soil.extra-drain
+  - structure.soil.overturn-ratio
+  - structure.soil.passive
+  - structure.soil.slide
+  - structure.soil.joint
+glossary:
+  structure.soil.void: 間隙は土粒子の間にある、水や空気が入る空間です。
+  structure.soil.extra-perm: 動水勾配は水を流す水頭差を流れる距離で割った値です。
+  structure.soil.angle: Ｎ値は標準貫入試験で採取管を所定の長さだけ打ち込むのに必要な打撃回数です。
+  structure.soil.strain: せん断ひずみは上下の層の横ずれを層の厚さで割った値です。
+  structure.soil.n-soil: 許容支持力度は単位面積当たりに載せられる荷重の目安です。
+  structure.soil.sws: ＳＷＳは旧称スウェーデン式サウンディングです。
+  structure.soil.extra-fl: ＦLは液状化への抵抗と地震による作用の比です。
+  structure.soil.overturn: かかと版は壁の背面側へ張り出した底版です。
+  structure.soil.heave: 被圧水は水を通しにくい層に閉じ込められた地下水です。
+notes:
+- item: null
+  title: 極限支持力度を力に直す
+  pages:
+  - 6
+  lines:
+  - 極限支持力度が300kN/m²で底面全体の6m²が有効なら、極限支持力は300×6＝1,800kNです。面積当たりの値と、一つの基礎が支える力を区別します。
+recalls:
+- item: structure.soil.trigger
+  question: 同じ強い揺れを受けた飽和地盤で、液状化しやすいのは？
+  A: 粘りの強い粘土
+  B: 緩い砂
+  answer: B
+  reason: 緩い砂が急に詰まろうとすると水圧が上がります。
+- item: structure.soil.unconfined
+  question: 砂と、短時間で載荷する飽和粘土で主に着目する抵抗は？
+  A: 砂は摩擦、粘土は粘着
+  B: 砂は粘着、粘土は摩擦
+  answer: A
+  reason: 粒のかみ合う砂と、水が抜ける前の粘土のせん断強さを区別します。
+- item: structure.soil.extra-consolidate
+  question: 水分量を保ったまま練り返した粘土で自然状態の圧密特性を知りたい。どうする？
+  A: 乱さず採り直す
+  B: 水を足すだけで使える
+  answer: A
+  reason: 水分量だけでは粒の配列が戻りません。

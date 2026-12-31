@@ -13,7 +13,8 @@
 | 構造計画 | [K5-R2の73問](../data/principles/chapters/planning.yaml)。骨格23問、標準36問、発展14問。比較問題9問を末尾に追加。章別PDF「05_構造計画.pdf」、本試験の図表と各問の告示を参照。[旧版81問](https://github.com/8pockets/first-class-architect/blob/bb2c4660b230656a92da7db369929dd78fdd8d70/data/principles/chapters/archive/k5-r1/planning.yaml)から51問の学習IDと学習版を維持。10問を別の判断に改め、3問を新設。残る20問は他問や解説にまとめた。 |
 | RC造 | [K7-R4の177問](../data/principles/chapters/rc.yaml)。章別PDF「07_鉄筋コンクリート構造.pdf」P1〜94。骨格45問、標準89問、発展43問。[演習計画](../data/principles/chapters/learning-plans/rc/learning-plan.yaml)は初回110問・追加63問・手動4問・採点外22問・補足29項目。[K7-R3](https://github.com/8pockets/first-class-architect/blob/bb2c4660b230656a92da7db369929dd78fdd8d70/data/principles/chapters/archive/k7-r3/rc.yaml)と同じ判断173問は学習ID・学習版を維持。Q006・040・137・144は新規ID。 |
 | 木質構造 | [K10-R3の63問](../data/principles/chapters/timber.yaml)。初回45問、追加14問、苦手別4問。出題範囲は「10_木質構造.pdf」全40ページ。[学習順と補足](../data/principles/chapters/learning-plans/timber/learning-plan.yaml)には採点外の暗記チェック6問と補足9件を収録。[K10-R2の59問](https://github.com/8pockets/first-class-architect/blob/caa89d96bec02aa33c5f35ab8f4e9f39ece2f8dc/data/principles/chapters/timber.yaml)のうち、同じ判断と正答を保つ36問だけ学習IDと学習版を維持する。 |
-| 地盤・基礎構造 | [K11-R1の115問](../data/principles/chapters/foundation.yaml)。骨格31問、標準60問、発展24問。章別PDF「11_地盤・土質.pdf」「12_基礎構造.pdf」、各問の告示・設計指針と公式問題を参照。[参考画像用の比較表](../principle_catalog/foundation_tables.py)はビルド時にSVGとして出力する。 |
+| 地盤・土質 | [K11-R2の85問](../data/principles/chapters/soil.yaml)。章別PDF「11_地盤・土質.pdf」P1〜24。[演習計画](../data/principles/chapters/learning-plans/soil/learning-plan.yaml)は初回57問・追加28問。 |
+| 基礎構造 | [K12-R1の65問](../data/principles/chapters/foundation.yaml)。章別PDF「12_基礎構造.pdf」P1〜22。[演習計画](../data/principles/chapters/learning-plans/foundation/learning-plan.yaml)は初回45問・追加20問。分割前のK11-R1の115問は旧リンク用に保管。 |
 
 ## 改訂前の教材と学習記録
 

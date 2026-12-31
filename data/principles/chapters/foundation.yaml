@@ -1,2338 +1,17 @@
 version: 1
 id: foundation
-title: 地盤・基礎構造
-order: 90
-question_edition: K11-R1
+title: 基礎構造
+order: 100
+question_edition: K12-R1
 sections:
-- id: soil
-  title: 土粒子と間隙の水
+- id: footing
+  title: 直接基礎と荷重
   principles:
-  - id: layers
+  - id: f-failure
     number: 1
-    type: identification
-    tier: 2
-    principle: 沖積層と洪積層の新旧
-    question:
-      prompt: 河口の低地で沖積層と洪積層の堆積時期を比べる。正しい結論はどちらか。
-      choices:
-        A: 沖積層のほうが新しい
-        B: 洪積層のほうが新しい
-      correct: A
-    conclusion: 沖積層のほうが新しい地層です。
-    reason: 川が運ぶ砂や泥は、谷や海岸の低地に次々と積もります。最終氷期の頃から現在までに埋まった谷の堆積物が、沖積層の代表例です。
-    conditions:
-    - 古い洪積層には締まった層が多いものの、支持層に使えるかは現地で調べます。
-    display_content:
-      definition: 沖積層のほうが新しい地層です。
-      distinguishing_conditions:
-      - 川が運ぶ砂や泥は、谷や海岸の低地に次々と積もります。最終氷期の頃から現在までに埋まった谷の堆積物が、沖積層の代表例です。
-      - 古い洪積層には締まった層が多いものの、支持層に使えるかは現地で調べます。
-      lesson:
-        heading: 川の下流に新しく積もったのは？
-        mistake: 今の水辺に近いほど古いとは限りません。谷を埋めた土と、その下の古い地層を分けましょう。
-        takeaway: 堆積の順は洪積層が先、沖積層が後。
-        table:
-        - - 地層
-          - 堆積
-          - 調べる点
-        - - 沖積層
-          - 新しい
-          - 軟弱層の厚さ
-        - - 洪積層
-          - 古い
-          - 支持層の連続性
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P2・14（問題コード 24213）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: grain
-    number: 2
-    type: identification
-    tier: 1
-    principle: 粘土・シルト・砂の粒径の順
-    question:
-      prompt: 砂・シルト・粘土を粒径で区分する。細かい順に並べたとき、正しい結論はどちらか。
-      choices:
-        A: シルト、粘土、砂の順になる
-        B: 粘土、シルト、砂の順になる
-      correct: B
-    conclusion: 粘土が最も細かく、次がシルト、その次が砂です。
-    reason: 粒の直径で分けると、粘土とシルトの境は0.005mm、シルトと砂の境は0.075mmです。シルトは二つの境の間に入ります。
-    conditions:
-    - 例えば0.02mmの粒はシルトです。粘土分とシルト分を合わせて細粒分と呼びます。
-    display_content:
-      definition: 粘土が最も細かく、次がシルト、その次が砂です。
-      distinguishing_conditions:
-      - 粒の直径で分けると、粘土とシルトの境は0.005mm、シルトと砂の境は0.075mmです。シルトは二つの境の間に入ります。
-      - 例えば0.02mmの粒はシルトです。粘土分とシルト分を合わせて細粒分と呼びます。
-      lesson:
-        heading: 指の間を抜けるほど細かい粒は？
-        mistake: 泥に見える二つも、粒径で区別できます。シルトは粘土と砂の間です。
-        takeaway: 小さい順に粘土、シルト、砂、礫。
-        table:
-        - - 区分
-          - 粒径の目安
-        - - 粘土
-          - 0.005mm未満
-        - - シルト
-          - 0.005〜0.075mm
-        - - 砂
-          - 0.075〜2mm
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P2・14（問題コード 30191）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: void
-    number: 3
     type: principle
     tier: 1
-    principle: 砂と粘土の間隙比と透水性
-    question:
-      prompt: 自然に堆積した粘土と砂の代表的な性質を比べる。砂の間隙比と透水係数について、正しい結論はどちらか。
-      choices:
-        A: 間隙比は小さく、透水係数は大きい
-        B: 間隙比も透水係数も大きい
-      correct: A
-    conclusion: 一般に砂は粘土より間隙比が小さく、透水係数が大きくなります。
-    reason: 間隙比は、隙間の体積を土粒子の体積で割った値です。粘土には細い隙間がたくさんあります。砂は隙間の総量が少なくても、つながった水の通り道が太く、水が流れやすいのです。
-    conditions:
-    - 粒の間を細粒分が埋めた砂では、水の通り道も狭まります。
-    display_content:
-      lesson:
-        heading: 隙間が多いのに水が通りにくいのは？
-        mistake: 大きい穴が見えることと、全ての穴を足した体積が大きいことを混同しがちです。
-        takeaway: 間隙比は隙間の総量、透水性は通り道の太さに注目。
-        diagram: foundation-pores
-        more_title: 条件を変えるときの注意
-        more: 粒の間を細粒分が埋めた砂では、水の通り道も狭まります。
-    prerequisites:
-    - grain
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P7・15（問題コード 19092）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: water
-    number: 4
-    type: rule
-    tier: 1
-    principle: 含水比の分母と細粒分による傾向
-    question:
-      prompt: 湿った土150gを乾燥すると土粒子が100g残った。この試料の含水比について、正しい結論はどちらか。
-      choices:
-        A: 約33％になる
-        B: 50％になる
-      correct: B
-    conclusion: 含水比は50％です。
-    reason: 乾燥で減った150−100＝50gが水です。水の質量を乾いた土粒子の質量で割るので、50÷100×100＝50％です。
-    conditions:
-    - 細かい粒は同じ質量でも表面積が広く、水を保ちやすいので、自然の土では細粒分が多いほど含水比が高い傾向があります。
-    display_content:
-      rule: 含水比は50％です。
-      applicability:
-      - 乾燥で減った150−100＝50gが水です。水の質量を乾いた土粒子の質量で割るので、50÷100×100＝50％です。
-      numbers_exceptions:
-      - 細かい粒は同じ質量でも表面積が広く、水を保ちやすいので、自然の土では細粒分が多いほど含水比が高い傾向があります。
-      lesson:
-        heading: 乾燥前と乾燥後、どちらで割る？
-        mistake: 約33％は水も含む150gで割った値です。土粒子より水の質量が多いと含水比は100％も超えます。
-        takeaway: 含水比は水の重さを乾いた土の重さで割る。
-        table:
-        - - 区分
-          - 求め方
-          - 単位
-        - - 含水比
-          - 水÷乾いた土
-          - 質量比
-        - - 飽和度
-          - 水÷隙間
-          - 体積比
-        related: structure.foundation.saturation
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P5・7・19（問題コード 02192・03191）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: government_research
-      title: JOGMEC 土質試料の取扱い
-      locator: 4.4.1 含水比
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jogmec.go.jp/content/300389101.pdf#page=54
-  - id: saturation
-    number: 5
-    type: rule
-    tier: 1
-    principle: 間隙中の水の体積から求める飽和度
-    question:
-      prompt: 土100cm³の内訳が、土粒子60cm³、水30cm³、空気10cm³だった。この土の飽和度について、正しい結論はどちらか。
-      choices:
-        A: 30％になる
-        B: 75％になる
-      correct: B
-    conclusion: 飽和度は75％です。
-    reason: 粒の間の空間を間隙と呼びます。水30cm³と空気10cm³が入るので、間隙は40cm³。水の占める割合は30÷40×100＝75％です。
-    conditions:
-    - 残る10cm³を水に置き換えると、空気がなくなり飽和度は100％になります。
-    display_content:
-      rule: 飽和度は75％です。
-      applicability:
-      - 粒の間の空間を間隙と呼びます。水30cm³と空気10cm³が入るので、間隙は40cm³。水の占める割合は30÷40×100＝75％です。
-      numbers_exceptions:
-      - 残る10cm³を水に置き換えると、空気がなくなり飽和度は100％になります。
-      lesson:
-        heading: 水が満たせる場所はどこ？
-        mistake: 30％は土粒子を含む全体で割った値です。水が入れる空間に絞って考えます。
-        takeaway: 飽和度は水の体積÷間隙の体積。
-        diagram: foundation-phases
-        related: structure.foundation.effective
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P10・19（問題コード 03192）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問19 肢2
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: effective
-    number: 6
-    type: rule
-    tier: 1
-    principle: 全応力と間隙水圧から有効応力を求める
-    question:
-      prompt: 地下水面下の飽和土で、ある深さの鉛直全応力は120kN/m²、間隙水圧は45kN/m²である。鉛直有効応力について、正しい結論はどちらか。
-      choices:
-        A: 75kN/m²になる
-        B: 165kN/m²になる
-      correct: A
-    conclusion: 鉛直有効応力は75kN/m²です。
-    reason: 上からの力を単位面積当たりで表した全応力120を、水と土粒子の骨組みで分け合います。水の分45を引いた120−45＝75が粒同士を押し付ける分です。
-    conditions:
-    - 全応力が同じで水圧が60に増すと、有効応力は60kN/m²に下がります。
-    display_content:
-      rule: 鉛直有効応力は75kN/m²です。
-      applicability:
-      - 上からの力を単位面積当たりで表した全応力120を、水と土粒子の骨組みで分け合います。水の分45を引いた120−45＝75が粒同士を押し付ける分です。
-      numbers_exceptions:
-      - 全応力が同じで水圧が60に増すと、有効応力は60kN/m²に下がります。
-      lesson:
-        heading: 重さのうち粒同士で支える分は？
-        mistake: 165は全応力に水圧を足した値です。全応力は初めから水の負担も含みます。
-        takeaway: 飽和土の有効応力は全応力から間隙水圧を引く。
-        diagram: foundation-stress
-        related: structure.foundation.water
-    prerequisites:
-    - saturation
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P10・21（問題コード 03201）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問19 肢3
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-    - kind: government_research
-      title: 米国連邦道路庁 設計・施工指針 FHWA-NHI-16-009
-      locator: PDF P267 有効応力
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.fhwa.dot.gov/engineering/geotech/pubs/gec12/nhi16009_v1.pdf#page=267
-  - id: friction
-    number: 7
-    type: principle
-    tier: 1
-    principle: 砂質土の摩擦と粘性土の粘着
-    question:
-      prompt: きれいな砂の排水時と、飽和粘土を短時間に排水させずに載荷する場合を比べる。粘土の全応力表示の内部摩擦角をゼロと近似するとき、正しい結論はどちらか。
-      choices:
-        A: 砂では粘着力、粘土では摩擦がせん断抵抗を担う
-        B: 砂では摩擦、粘土では粘着力がせん断抵抗を担う
-      correct: B
-    conclusion: 砂は摩擦、設問の飽和粘土は粘着力で抵抗を表します。
-    reason: 砂粒を強く押し合わせるほど横にずらす力が要ります。一方、排水できない粘土では、すぐに加えた圧力を水が受けます。全応力に対する強さを一定と近似したときの値が非排水の粘着力です。
-    conditions:
-    - 長時間かけて水が抜ける粘土では、粒同士の摩擦による抵抗も考えます。
-    display_content:
-      lesson:
-        heading: 粒を押し付けると滑りにくいのは？
-        mistake: 押さえのない乾いた砂は崩れやすいので、粘着力だけでは砂が支えられる仕組みを説明できません。
-        takeaway: 砂は押さえる力、粘土は水が抜ける時間を確認。
-        diagram: foundation-friction
-        table:
-        - - 土と条件
-          - 着目する抵抗
-        - - 排水する砂
-          - 摩擦・かみ合い
-        - - 非排水の飽和粘土
-          - 粘着力で近似
-        more_title: 条件を変えるときの注意
-        more: 長時間かけて水が抜ける粘土では、粒同士の摩擦による抵抗も考えます。
-    prerequisites:
-    - grain
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P12・15（問題コード 02191）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: government_research
-      title: 米国連邦道路庁 設計・施工指針 FHWA-NHI-16-009
-      locator: PDF P166 式5-12・5-13 排水条件とせん断強さ
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.fhwa.dot.gov/engineering/geotech/pubs/gec12/nhi16009_v1.pdf#page=166
-  - id: angle
-    number: 8
-    type: principle
-    tier: 2
-    principle: 砂の締まり具合と内部摩擦角の関係
-    question:
-      prompt: 粒の形と粒度が同じ砂を同じ有効拘束圧の下で排水しながらせん断する。標準貫入試験のＮ値（砂の締まりの目安）とピーク時の内部摩擦角について、正しい結論はどちらか。
-      choices:
-        A: Ｎ値が小さい砂ほど角度が大きい傾向がある
-        B: Ｎ値が大きい砂ほど角度が大きい傾向がある
-      correct: B
-    conclusion: Ｎ値の大きい密な砂ほど、ピーク時の内部摩擦角が大きくなる傾向があります。
-    reason: Ｎ値は採取管を決まった長さまで打ち込む回数で、密な砂ほど一般に増えます。粒がかみ合った密な砂では、粒が隣を乗り越えて少し広がるときに押さえに逆らう仕事が要ります。同じ押さえで大きなせん断力に耐えるほど、強さを表す内部摩擦角も大きくなります。
-    conditions:
-    - 大きくずれ続けて粒の並びが変わると、初めの締まり具合による差は小さくなります。
-    display_content:
-      lesson:
-        heading: 密な砂はどうやってずれる？
-        mistake: 緩い砂には粒の移動先となる空間があります。山の表面の傾きだけで設計値を決めることはできません。
-        takeaway: 同じ砂なら、密なほどかみ合いが強くピークが高い。
-        diagram: foundation-dense
-        more_title: 条件を変えるときの注意
-        more: 大きくずれ続けて粒の並びが変わると、初めの締まり具合による差は小さくなります。
-    prerequisites:
-    - friction
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P2・15（問題コード 05191・28213）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: strain
-    number: 9
-    type: principle
-    tier: 2
-    principle: せん断ひずみの増加と剛性・減衰の変化
-    question:
-      prompt: 地震時の軟弱地盤で、液状化に至る前の繰返しせん断ひずみの振幅を大きくする。一般的な剛性と減衰の変化について、正しい結論はどちらか。
-      choices:
-        A: せん断剛性は下がり、減衰定数は上がる
-        B: せん断剛性は上がり、減衰定数は下がる
-      correct: A
-    conclusion: せん断剛性が下がり、減衰定数が上がります。
-    reason: 土の上と下が横にずれる割合がせん断ひずみです。ずれが大きいと粒の接点が滑り、同じ力の増分で大きく変形します。往復で摩擦などに費やすエネルギーの割合も増えます。
-    conditions:
-    - 微小な揺れでは粒の滑りはわずかで、剛性は初期値に近くなります。
-    display_content:
-      lesson:
-        heading: 揺れるほど軟らかくなるのに、なぜ減衰は増す？
-        mistake: 揺れを弱める能力と変形を抑える硬さは別です。滑ると変形しやすくなっても、エネルギーは失われます。
-        takeaway: ずれが増すと剛性は下がり、減衰は上がる。
-        diagram: foundation-shear
-        more_title: 条件を変えるときの注意
-        more: 微小な揺れでは粒の滑りはわずかで、剛性は初期値に近くなります。
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P3・16（問題コード 05193・19095）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問19 肢4
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-- id: tests
-  title: 調査の計画と試料の選び方
-  principles:
-  - id: survey
-    number: 10
-    type: rule
-    tier: 2
-    principle: 地層を推定できない敷地の調査順序
-    question:
-      prompt: 近隣の資料からは埋めた谷の位置が分からない。敷地内の本調査の位置と本数を決める手順について、正しい結論はどちらか。
-      choices:
-        A: 予備調査で地層の変化を探ってから決める
-        B: 一律の面積割りで決めて予備調査を省く
-      correct: A
-    conclusion: 敷地で予備調査をしてから本調査の配置を決めます。
-    reason: 埋めた谷では平らな地表の下で軟弱層の厚さが急に変わります。まず簡易な貫入試験などで変化を探り、谷底や境目にもボーリングを配置します。
-    conditions:
-    - 地層がほぼ一様と分かっている場合は、建物の面積や形から配置の目安を立てられます。
-    display_content:
-      rule: 敷地で予備調査をしてから本調査の配置を決めます。
-      applicability:
-      - 埋めた谷では平らな地表の下で軟弱層の厚さが急に変わります。まず簡易な貫入試験などで変化を探り、谷底や境目にもボーリングを配置します。
-      numbers_exceptions:
-      - 地層がほぼ一様と分かっている場合は、建物の面積や形から配置の目安を立てられます。
-      lesson:
-        heading: 谷の深い場所を調べ漏らさないためには？
-        mistake: 面積で等分すると谷の一番深い部分が調査点の間に残るおそれがあります。
-        takeaway: 事前資料で読めない地層は、予備調査から本調査へ。
-        diagram: foundation-valley
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P12（問題コード 02202・26222）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: boring
-    number: 11
-    type: principle
-    tier: 2
-    principle: 支持杭を計画するときのボーリング深さ
-    question:
-      prompt: 支持杭の予定先端で初めて硬い砂礫層に当たった。層の厚さは不明である。支持力を調べるボーリングの終了位置について、正しい結論はどちらか。
-      choices:
-        A: 硬い層の上面で掘り止める
-        B: 先端より下の必要な深さまで掘り進める
-      correct: B
-    conclusion: 杭先端より下まで調査し、硬い層の厚さを確認します。
-    reason: 杭先端に集まった荷重は先端の下にも広がります。硬い砂礫層が薄いと、その下の軟弱層が沈み、杭ごと下がるおそれがあります。
-    conditions:
-    - 必要な深さは先端の荷重や杭径で変わります。硬い層を支持層とする調査では先端下5〜10m程度が一つの目安です。
-    display_content:
-      lesson:
-        heading: 硬い層に届いたら掘り終えてよい？
-        mistake: 最初に硬くなった深さで分かるのは層の上面です。厚さや下に続く土質はまだ分かりません。
-        takeaway: 杭先端の下に荷重が届く範囲まで調べる。
-        diagram: foundation-tip-layer
-        more_title: 条件を変えるときの注意
-        more: 必要な深さは先端の荷重や杭径で変わります。硬い層を支持層とする調査では先端下5〜10m程度が一つの目安です。
-    prerequisites:
-    - survey
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P12（問題コード 04201）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: government_spec
-      title: 文部科学省 建築構造設計指針・同解説（令和6年3月）
-      locator: 杭基礎の設計
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=85
-  - id: sample
-    number: 12
-    type: identification
-    tier: 1
-    principle: 粒度試験と圧密試験で必要な試料の違い
-    question:
-      prompt: 土粒子を失わずに採取できたが、粒の並びが乱れた試料がある。粒度試験と自然堆積状態の圧密特性を求める試験について、この試料の用途として、正しい結論はどちらか。
-      choices:
-        A: 粒度試験に使える
-        B: 圧密試験に使える
-      correct: A
-    conclusion: 粒の並びが乱れた試料でも粒度試験に使えます。
-    reason: 粒度は大小の粒がどれだけ混じるかを質量で調べます。粒を失わなければ並べ直しても比率は同じです。圧密試験では、元の隙間が荷重で縮む様子を調べます。
-    conditions:
-    - 自然の地盤の強さや沈下を再現するには、採取・運搬時の乱れを抑えた試料が必要です。
-    display_content:
-      definition: 粒の並びが乱れた試料でも粒度試験に使えます。
-      distinguishing_conditions:
-      - 粒度は大小の粒がどれだけ混じるかを質量で調べます。粒を失わなければ並べ直しても比率は同じです。圧密試験では、元の隙間が荷重で縮む様子を調べます。
-      - 自然の地盤の強さや沈下を再現するには、採取・運搬時の乱れを抑えた試料が必要です。
-      lesson:
-        heading: 試料で失ってはいけないものは？
-        mistake: 押し固め直すと元の隙間が変わります。現場でどれだけ沈むかをそのまま読み取れません。
-        takeaway: 粒の内訳なら乱してもよい。地盤の変形には並びを残す。
-        table:
-        - - 調べる性質
-          - 試験例
-          - 試料の扱い
-        - - 粒の内訳
-          - 粒度
-          - 粒を失わない
-        - - 水の量
-          - 含水比
-          - 密封して保存
-        - - 自然の強さ
-          - 一軸・三軸
-          - 乱れを抑える
-        - - 現地の沈下
-          - 圧密
-          - 隙間を保つ
-        related: structure.foundation.consolidation-test
-    prerequisites:
-    - grain
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P8・19（問題コード 22222）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: government_research
-      title: JOGMEC 土質試料の取扱い
-      locator: 3.3.1 試料の乱れの確認 表3-1
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jogmec.go.jp/content/300389101.pdf#page=45
-  - id: limits
-    number: 13
-    type: identification
-    tier: 3
-    principle: 液性限界と塑性限界を区別する
-    question:
-      prompt: 練り返した細粒土が、乾燥に伴って液状から塑性状態を経て半固体になる。含水比の高い側の境界について、正しい結論はどちらか。
-      choices:
-        A: 塑性限界と呼ぶ
-        B: 液性限界と呼ぶ
-      correct: B
-    conclusion: 含水比の高い側が液性限界です。
-    reason: 水が多くて流れる土から水を減らすと、練って形を作れる塑性状態に入ります。この境の含水比が液性限界です。さらに乾くと、細く転がした土が切れるようになります。
-    conditions:
-    - 塑性状態と半固体の境が塑性限界です。両限界の含水比の差を塑性指数と呼びます。
-    display_content:
-      definition: 含水比の高い側が液性限界です。
-      distinguishing_conditions:
-      - 水が多くて流れる土から水を減らすと、練って形を作れる塑性状態に入ります。この境の含水比が液性限界です。さらに乾くと、細く転がした土が切れるようになります。
-      - 塑性状態と半固体の境が塑性限界です。両限界の含水比の差を塑性指数と呼びます。
-      lesson:
-        heading: 流れる土が形を保ち始める境は？
-        mistake: 塑性状態の両端のうち、流れる側の名は液性限界です。塑性限界は乾いた側にあります。
-        takeaway: 湿った側から液性限界、塑性限界。
-        table:
-        - - 水を減らす順
-          - 区切る値
-        - - 液状から塑性へ
-          - 液性限界
-        - - 塑性から半固体へ
-          - 塑性限界
-    prerequisites:
-    - water
-    sources:
-    - kind: study_material
-      title: 三重大学 農地系実験実習資料（2017年版）
-      locator: 液性限界試験・塑性限界試験 図4-1
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.bio.mie-u.ac.jp/kyosei/doboku/nochi/H29NOUCHI_LaboManual%28tentative%29.pdf#page=19
-  - id: unconfined
-    number: 14
-    type: rule
-    tier: 2
-    principle: 一軸圧縮強さから飽和粘土の非排水せん断強さを求める
-    question:
-      prompt: 飽和粘土の一軸圧縮強さが90kN/m²である。全応力表示の内部摩擦角をゼロとみなすとき、非排水せん断強さの推定値について、正しい結論はどちらか。
-      choices:
-        A: 45kN/m²になる
-        B: 90kN/m²になる
-      correct: A
-    conclusion: 非排水せん断強さは45kN/m²です。
-    reason: 一軸では横からの圧力がゼロです。破壊時の縦と横の応力差は90−0＝90。斜め45度の面に生じる最大せん断応力はその半分で、90÷2＝45です。
-    conditions:
-    - 飽和した粘土を排水させず、強さが押さえに左右されないと近似した場合です。
-    display_content:
-      rule: 非排水せん断強さは45kN/m²です。
-      applicability:
-      - 一軸では横からの圧力がゼロです。破壊時の縦と横の応力差は90−0＝90。斜め45度の面に生じる最大せん断応力はその半分で、90÷2＝45です。
-      numbers_exceptions:
-      - 飽和した粘土を排水させず、強さが押さえに左右されないと近似した場合です。
-      lesson:
-        heading: 縦に押す強さをそのまま使える？
-        mistake: 90は縦に押す力を面積で割った圧縮強さです。斜めの面に沿って滑らせる成分に読み替えます。
-        takeaway: 飽和粘土の非排水強さは一軸圧縮強さの半分が目安。
-        diagram: foundation-compression
-    prerequisites:
-    - friction
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P7・20（問題コード 20072・01193・18092）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: triaxial
-    number: 15
-    type: identification
-    tier: 1
-    principle: 拘束圧を変えて粘着力と内部摩擦角を求める試験
-    question:
-      prompt: 同じ土から作った複数の円柱供試体で側圧を段階別に設定し、破壊時の応力から粘着力と内部摩擦角を求めたい。選ぶ試験について、正しい結論はどちらか。
-      choices:
-        A: 三軸圧縮試験を使う
-        B: 一軸圧縮試験を使う
-      correct: A
-    conclusion: 側圧を変えられる三軸圧縮試験を使います。
-    reason: 円柱の周りから圧力をかけ、縦に押して破壊させます。側圧が違う試験の結果を比べると、せん断強さのうち押さえに応じて増す分と、切片となる粘着力を分けられます。
-    conditions:
-    - 排水条件をそろえ、摩擦による増え方から内部摩擦角を求めます。
-    display_content:
-      definition: 側圧を変えられる三軸圧縮試験を使います。
-      distinguishing_conditions:
-      - 円柱の周りから圧力をかけ、縦に押して破壊させます。側圧が違う試験の結果を比べると、せん断強さのうち押さえに応じて増す分と、切片となる粘着力を分けられます。
-      - 排水条件をそろえ、摩擦による増え方から内部摩擦角を求めます。
-      lesson:
-        heading: 横の押さえを変えて何を読む？
-        mistake: 一軸試験は横からの圧力がゼロです。一条件の破壊点から二つの未知量は決まりません。
-        takeaway: 側圧を変えて粘着力と摩擦角を分けるなら三軸。
-        diagram: foundation-compression
-    prerequisites:
-    - friction
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P7・20（問題コード 25231・06201・29194）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: consolidation-test
-    number: 16
-    type: identification
-    tier: 2
-    principle: 圧密試験で推定する沈下量と時間
-    question:
-      prompt: 建物の荷重で粘土層が長期にわたりどれだけ沈むか、何年かかるかを推定したい。室内試験の選択について、正しい結論はどちらか。
-      choices:
-        A: 圧密試験で荷重と時間ごとの変形を調べる
-        B: 粒度試験で粒径ごとの質量を調べれば足りる
-      correct: A
-    conclusion: 圧密試験では、沈下量と時間の両方を推定できます。
-    reason: 粘土を横に広がらない輪に入れ、上下に排水させながら荷重を段階的に増します。各段階で縮んだ量と、縮みが落ち着くまでの時間を測ります。
-    conditions:
-    - 現場の所要時間は、水が抜ける距離で変わります。薄い試料で測った時間を厚い地層にそのまま使えません。
-    display_content:
-      definition: 圧密試験では、沈下量と時間の両方を推定できます。
-      distinguishing_conditions:
-      - 粘土を横に広がらない輪に入れ、上下に排水させながら荷重を段階的に増します。各段階で縮んだ量と、縮みが落ち着くまでの時間を測ります。
-      - 現場の所要時間は、水が抜ける距離で変わります。薄い試料で測った時間を厚い地層にそのまま使えません。
-      lesson:
-        heading: 沈む量と速さはどう読み分ける？
-        mistake: 粒の細かさを調べても、元の隙間や水の抜ける速さは決まりません。
-        takeaway: 圧密試験は荷重ごとの縮みと、その時間を追う。
-        diagram: foundation-drain
-        related: structure.foundation.sample
-    prerequisites:
-    - sample
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P9・10・20（問題コード 02201・04202・26224）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: spt
-    number: 17
-    type: rule
-    tier: 1
-    principle: 標準貫入試験の本打ちと打撃回数
-    question:
-      prompt: 標準貫入試験で15cmの予備打ちに4回、続く30cmの本打ちに18回の打撃を要した。Ｎ値について、正しい結論はどちらか。
-      choices:
-        A: 22になる
-        B: 18になる
-      correct: B
-    conclusion: 本打ち30cmに要した18回がＮ値です。
-    reason: 標準貫入試験では、おもりを一定の高さから落として採取管を打ち込みます。最初の15cmは孔底の乱れの影響を避ける準備です。その先の30cmで硬さを比べます。
-    conditions:
-    - ハンマーの質量は63.5±0.5kg、落下高さは76±1cmです。
-    display_content:
-      rule: 本打ち30cmに要した18回がＮ値です。
-      applicability:
-      - 標準貫入試験では、おもりを一定の高さから落として採取管を打ち込みます。最初の15cmは孔底の乱れの影響を避ける準備です。その先の30cmで硬さを比べます。
-      numbers_exceptions:
-      - ハンマーの質量は63.5±0.5kg、落下高さは76±1cmです。
-      lesson:
-        heading: どこからの打撃を数える？
-        mistake: 22回には予備打ちの4回が含まれます。Ｎ値に使うのは本打ち区間の記録です。
-        takeaway: 予備15cmの後、本打ち30cmの回数を読む。
-        diagram: foundation-spt
-        related: structure.foundation.n-soil
-    sources:
-    - kind: government_research
-      title: 国土技術政策総合研究所資料 第1356号
-      locator: 2.3 標準貫入試験（実施例）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.nilim.go.jp/lab/bcg/siryou/tnn/tnn1356pdf/ks1356_02.pdf#page=15
-  - id: spt-limit
-    number: 18
-    type: rule
-    tier: 3
-    principle: 規定打撃数で貫入不足となった場合の記録
-    question:
-      prompt: 標準貫入試験で本打ちを50回までと定め、50回で30cmに達しなかった。調査記録に残す内容について、正しい結論はどちらか。
-      choices:
-        A: 30cmに比例換算した打撃回数を実測Ｎ値にする
-        B: 打撃回数と実際の累計貫入量を併記する
-      correct: B
-    conclusion: 打撃回数と実際に入った長さを併記します。
-    reason: 例えば50回で25cmなら、50回・25cmと記録します。そこから先に硬い礫や軟らかい土が現れることもあり、残り5cmに必要な回数は実測できていません。
-    conditions:
-    - 50回はこの調査の打止め条件です。50回ちょうどで30cmに達したときはＮ値50です。
-    display_content:
-      rule: 打撃回数と実際に入った長さを併記します。
-      applicability:
-      - 例えば50回で25cmなら、50回・25cmと記録します。そこから先に硬い礫や軟らかい土が現れることもあり、残り5cmに必要な回数は実測できていません。
-      numbers_exceptions:
-      - 50回はこの調査の打止め条件です。50回ちょうどで30cmに達したときはＮ値50です。
-      lesson:
-        heading: 30cmに届かなかったらどう残す？
-        mistake: 比例で求める60回は換算値です。30cm貫入に要した実測の打撃回数としては扱えません。
-        takeaway: 打止め時には回数と貫入量を対で記録。
-        diagram: foundation-spt
-    prerequisites:
-    - spt
-    sources:
-    - kind: government_research
-      title: 国土技術政策総合研究所資料 第1356号
-      locator: 2.3 標準貫入試験（実施例）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.nilim.go.jp/lab/bcg/siryou/tnn/tnn1356pdf/ks1356_02.pdf#page=15
-  - id: n-soil
-    number: 19
-    type: rule
-    tier: 2
-    principle: 同じＮ値の砂質地盤と粘性土地盤の許容支持力度
-    question:
-      prompt: 標準貫入試験のＮ値がともに10程度の砂質地盤と粘性土地盤を比べる。地盤調査計画の段階での許容支持力度の一般的な目安について、正しい結論はどちらか。
-      choices:
-        A: 砂質地盤のほうが大きい
-        B: 粘性土地盤のほうが大きい
-      correct: B
-    conclusion: Ｎ値が10程度なら、一般に粘性土地盤のほうが大きな許容支持力度を期待できます。
-    reason: Ｎ値は採取管を打ち込む抵抗です。砂で10程度なら緩い状態に近く、粘土で10程度ならかなり硬い状態に相当します。
-    conditions:
-    - これは調査計画での見当です。基礎の設計では土質や地下水、沈下も調べます。
-    display_content:
-      rule: Ｎ値が10程度なら、一般に粘性土地盤のほうが大きな許容支持力度を期待できます。
-      applicability:
-      - Ｎ値は採取管を打ち込む抵抗です。砂で10程度なら緩い状態に近く、粘土で10程度ならかなり硬い状態に相当します。
-      numbers_exceptions:
-      - これは調査計画での見当です。基礎の設計では土質や地下水、沈下も調べます。
-      lesson:
-        heading: Ｎ値10は土が違っても同じ硬さ？
-        mistake: 砂粒は打込みに抵抗しやすいので、同じ回数でも砂のほうが強いとはいえません。
-        takeaway: Ｎ値を読んだら、砂か粘土かで尺度を変える。
-        table:
-        - - Ｎ値10程度
-          - 状態の目安
-        - - 砂
-          - 緩い側に近い
-        - - 粘土
-          - 硬い
-        related: structure.foundation.gravel
-    prerequisites:
-    - spt
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P8（問題コード 07192・03194・30193・28211）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: gravel
-    number: 20
-    type: principle
-    tier: 2
-    principle: 硬さが同程度の砂と砂礫で観測するＮ値の差
-    question:
-      prompt: 地盤全体の硬さは同程度だが、一方の砂地盤には大きな礫が混じる。標準貫入試験のＮ値が大きめに出やすい地盤について、正しい結論はどちらか。
-      choices:
-        A: 礫の混じるほうである
-        B: 礫のないほうである
-      correct: A
-    conclusion: 砂礫地盤のほうがＮ値が大きめに出やすくなります。
-    reason: 採取管が大きな礫に当たると、礫を押しのけるために余分な打撃が要ります。周囲の砂が同じ硬さでも、記録される回数が増えます。
-    conditions:
-    - 一つの深さだけＮ値が跳ね上がったときは、採取試料や前後の深さの値と比べます。
-    display_content:
-      lesson:
-        heading: 採取管の先に石が当たると？
-        mistake: 礫のない砂は採取管に大粒が引っ掛かる影響が小さくなります。
-        takeaway: 局所的に高いＮ値では礫当たりも疑う。
-        diagram: foundation-spt
-        related: structure.foundation.spt
-        more_title: 条件を変えるときの注意
-        more: 一つの深さだけＮ値が跳ね上がったときは、採取試料や前後の深さの値と比べます。
-    prerequisites:
-    - spt
-    sources:
-    - kind: government_research
-      title: 国土技術政策総合研究所資料 第1356号
-      locator: 2.3 標準貫入試験（実施例）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.nilim.go.jp/lab/bcg/siryou/tnn/tnn1356pdf/ks1356_02.pdf#page=15
-    - kind: government_research
-      title: 米国連邦道路庁 設計・施工指針 FHWA-NHI-16-009
-      locator: PDF P171 粒径と貫入抵抗
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.fhwa.dot.gov/engineering/geotech/pubs/gec12/nhi16009_v1.pdf#page=171
-  - id: sws
-    number: 21
-    type: identification
-    tier: 2
-    principle: スクリューウエイト貫入試験で測る荷重と回転
-    question:
-      prompt: 小規模建物の敷地でスクリューウエイト貫入試験を行う。土の硬軟を判定する記録について、正しい結論はどちらか。
-      choices:
-        A: 予備打ち後の30cmの打撃回数を使う
-        B: 自沈時の荷重と回転貫入時の半回転数を使う
-      correct: B
-    conclusion: 自重で入るときの荷重と、回して入れるときの半回転数を記録します。
-    reason: 先がねじ状の棒に荷重を順に加えます。所定の荷重で沈まなくなったら回転させ、決まった長さを進むのに何回半回転させたかを調べます。
-    conditions:
-    - 旧称はスウェーデン式サウンディング試験です。礫が挟まると深部まで進めないこともあります。
-    display_content:
-      definition: 自重で入るときの荷重と、回して入れるときの半回転数を記録します。
-      distinguishing_conditions:
-      - 先がねじ状の棒に荷重を順に加えます。所定の荷重で沈まなくなったら回転させ、決まった長さを進むのに何回半回転させたかを調べます。
-      - 旧称はスウェーデン式サウンディング試験です。礫が挟まると深部まで進めないこともあります。
-      lesson:
-        heading: ねじの先端をどう進める？
-        mistake: 30cmの打撃回数は標準貫入試験のＮ値です。こちらは棒を回します。
-        takeaway: スクリューは荷重と回転、標準貫入は打撃。
-        table:
-        - - 試験
-          - 動かすもの
-          - 読む量
-        - - ＳＷＳ
-          - ねじ付きの棒
-          - 荷重・半回転数
-        - - 標準貫入
-          - 採取管
-          - 本打ちの回数
-    prerequisites:
-    - spt
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P5・9・20（問題コード 06202・25224）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: government_spec
-      title: 国土交通省 技術的助言（国住指第276号）
-      locator: スクリューウエイト貫入試験の名称
-      supports:
-      - explanation
-      url: https://www.mlit.go.jp/jutakukentiku/build/content/001769784.pdf#page=8
-  - id: sws-limit
-    number: 22
-    type: rule
-    tier: 3
-    principle: 告示のスクリューウエイト貫入試験式で用いる半回転数の上限
-    question:
-      prompt: 平成13年国土交通省告示第1113号のスクリューウエイト貫入試験による式を使える地盤で、対象区間の各測点の1m当たり半回転数がいずれも180回だった。長期の式30＋0.6Nswで求める許容応力度について、正しい結論はどちらか。
-      choices:
-        A: 138kN/m²になる
-        B: 120kN/m²になる
-      correct: B
-    conclusion: 長期の上限は120kN/m²です。
-    reason: 基礎底から下方2m以内で、1m当たりの半回転数は各値を150回で頭打ちにして平均します。全てが上限を超えるので、30＋0.6×150＝120です。
-    conditions:
-    - 自沈する軟弱層があるときは、告示の条件に従い有害な沈下などの有無も確認します。
-    display_content:
-      rule: 長期の上限は120kN/m²です。
-      applicability:
-      - 基礎底から下方2m以内で、1m当たりの半回転数は各値を150回で頭打ちにして平均します。全てが上限を超えるので、30＋0.6×150＝120です。
-      numbers_exceptions:
-      - 自沈する軟弱層があるときは、告示の条件に従い有害な沈下などの有無も確認します。
-      lesson:
-        heading: 180回をそのまま式に入れる？
-        mistake: 138は180回を直接代入した値です。試験で数えた回数と計算に使える回数を分けます。
-        takeaway: 半回転数は各値を150までにしてから平均。
-        table:
-        - - 各測点の半回転数
-          - 平均に使う値
-        - - 120回
-          - 120回
-        - - 180回
-          - 150回
-    prerequisites:
-    - sws
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P5・18（問題コード 25224）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 平成13年国土交通省告示第1113号
-      locator: 第2 地盤の許容応力度の算定式・記号／関東地方整備局 資料 PDF P29〜30
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.ktr.mlit.go.jp/ktr_content/content/000710706.pdf#page=29
-  - id: lateral-test
-    number: 23
-    type: identification
-    tier: 2
-    principle: 杭の水平抵抗に使う地盤の変形係数を調べる試験
-    question:
-      prompt: 軟弱層で標準貫入試験のハンマーが自重だけで沈んだ。杭の水平抵抗に使う変形係数を現地で調べる方法について、正しい結論はどちらか。
-      choices:
-        A: 孔内水平載荷試験で孔壁の変位を測る
-        B: 粒度試験で細粒分の割合を測る
-      correct: A
-    conclusion: 孔内水平載荷試験で孔壁の変位を測ります。
-    reason: ボーリング孔の中で筒を膨らませ、横に押す圧力と孔の広がりを対にして記録します。同じ圧力で大きく広がるほど、変形しやすく変形係数は小さくなります。
-    conditions:
-    - Ｎ値から推定することもありますが、自沈する層では打撃回数で硬さの差を読めません。
-    display_content:
-      definition: 孔内水平載荷試験で孔壁の変位を測ります。
-      distinguishing_conditions:
-      - ボーリング孔の中で筒を膨らませ、横に押す圧力と孔の広がりを対にして記録します。同じ圧力で大きく広がるほど、変形しやすく変形係数は小さくなります。
-      - Ｎ値から推定することもありますが、自沈する層では打撃回数で硬さの差を読めません。
-      lesson:
-        heading: 横から押したときの硬さをどう測る？
-        mistake: 粒度試験では粒の大きさが分かります。実際に横から押したときの変位は測れません。
-        takeaway: 横の硬さは孔壁を横に押して調べる。
-        diagram: foundation-bore
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P8（問題コード 20074・04203・29191）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: test-depth
-    number: 24
-    type: rule
-    tier: 3
-    principle: 杭の水平抵抗を調べる試験の深さ
-    question:
-      prompt: 長い杭の先端が基礎底の30m下にある。ほぼ一様な地盤で杭頭に加わる水平力に対する杭の変形を調べたい。孔内水平載荷試験で優先する範囲について、正しい結論はどちらか。
-      choices:
-        A: 杭先端に近い深い範囲を調べる
-        B: 杭頭から数ｍの浅い範囲を調べる
-      correct: B
-    conclusion: 杭頭に近い浅い範囲を優先します。
-    reason: 長い杭を上端から横に押すと、上部が大きく曲がって周囲の土を押します。土の押し返しで変形は下へ行くにつれて小さくなります。
-    conditions:
-    - 杭頭から5m程度や杭径の5倍程度が一つの目安です。地層の境や地盤そのものの変位が大きければ調査範囲を広げます。
-    display_content:
-      rule: 杭頭に近い浅い範囲を優先します。
-      applicability:
-      - 長い杭を上端から横に押すと、上部が大きく曲がって周囲の土を押します。土の押し返しで変形は下へ行くにつれて小さくなります。
-      numbers_exceptions:
-      - 杭頭から5m程度や杭径の5倍程度が一つの目安です。地層の境や地盤そのものの変位が大きければ調査範囲を広げます。
-      lesson:
-        heading: 杭のどの辺りの土が曲げを抑える？
-        mistake: 深い先端の硬い層は主に鉛直荷重を受けます。杭頭の横揺れを支えるのは上部の土です。
-        takeaway: 横から押す検討は杭頭付近、鉛直支持は先端下にも注目。
-        diagram: foundation-spring
-    prerequisites:
-    - lateral-test
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P8（問題コード 26223・01204）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: ps
-    number: 25
-    type: rule
-    tier: 2
-    principle: ＰＳ検層のＳ波速度と初期せん断剛性
-    question:
-      prompt: ＰＳ検層で得たＳ波速度が、同じ質量密度の層でそれぞれ150m/sと300m/sだった。後者の初期せん断剛性を前者と比べたとき、正しい結論はどちらか。
-      choices:
-        A: 半分になる
-        B: 4倍になる
-      correct: B
-    conclusion: 初期せん断剛性は4倍です。
-    reason: Ｓ波は地盤を横にずらしながら伝わる波です。小さなずれに対する硬さは、質量密度にＳ波速度の二乗を掛けた値です。密度が等しいので、速度の比300÷150＝2を二乗します。
-    conditions:
-    - ＰＳ検層では深さごとのＰ波とＳ波の速度を測ります。大きく揺れると初期の硬さから低下し得ます。
-    display_content:
-      rule: 初期せん断剛性は4倍です。
-      applicability:
-      - Ｓ波は地盤を横にずらしながら伝わる波です。小さなずれに対する硬さは、質量密度にＳ波速度の二乗を掛けた値です。密度が等しいので、速度の比300÷150＝2を二乗します。
-      numbers_exceptions:
-      - ＰＳ検層では深さごとのＰ波とＳ波の速度を測ります。大きく揺れると初期の硬さから低下し得ます。
-      lesson:
-        heading: Ｓ波の速度が倍になると硬さは？
-        mistake: 半分は一定の距離を波が進む時間の比です。速く伝わるほど、隣の土を引き戻す力が強くなります。
-        takeaway: 密度が同じなら初期剛性はＳ波速度の二乗に比例。
-        table:
-        - - Ｓ波速度比
-          - 同一密度での剛性比
-        - - 1倍
-          - 1倍
-        - - 2倍
-          - 4倍
-        - - 3倍
-          - 9倍
-    prerequisites:
-    - strain
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P9・20（問題コード 02204・28214・06204）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: microtremor
-    number: 26
-    type: identification
-    tier: 3
-    principle: 常時微動から推定する地盤の卓越周期
-    question:
-      prompt: 敷地で交通などによるごく小さな揺れを記録した。常時微動の周波数分析から推定できる地盤の性質について、正しい結論はどちらか。
-      choices:
-        A: 圧密降伏応力を直接推定できる
-        B: 卓越周期を推定できる
-      correct: B
-    conclusion: 地盤が揺れやすい周期を推定できます。
-    reason: 交通や風で生じる小さな振動を記録し、どの振動数で強く揺れるかを調べます。例えば毎秒2回の揺れが卓越すれば、1回の時間は1÷2＝0.5秒です。
-    conditions:
-    - 交通源の影響もあるので、複数地点の記録や地層と照らしてピークを読みます。
-    display_content:
-      definition: 地盤が揺れやすい周期を推定できます。
-      distinguishing_conditions:
-      - 交通や風で生じる小さな振動を記録し、どの振動数で強く揺れるかを調べます。例えば毎秒2回の揺れが卓越すれば、1回の時間は1÷2＝0.5秒です。
-      - 交通源の影響もあるので、複数地点の記録や地層と照らしてピークを読みます。
-      lesson:
-        heading: 普段の小さな揺れで何が分かる？
-        mistake: 圧密降伏応力を知るには、粘土に荷重を加えて縮み方の変化を調べます。
-        takeaway: 小さな振動の山から、揺れやすい時間間隔を読む。
-        table:
-        - - 毎秒の回数
-          - 1回の時間
-        - - 1回
-          - 1秒
-        - - 2回
-          - 0.5秒
-        - - 4回
-          - 0.25秒
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P9（問題コード 29193）
-      supports:
-      - statement
-      - explanation
-      - conditions
-- id: settlement
-  title: 即時沈下と圧密沈下
-  principles:
-  - id: drain
-    number: 27
-    type: principle
-    tier: 1
-    principle: 圧密沈下で変化する間隙と有効応力
-    question:
-      prompt: 飽和粘土に載荷し、その後は荷重を一定に保った。一次圧密が進むときの変化について、正しい結論はどちらか。
-      choices:
-        A: 間隙の体積が減り、有効応力が増す
-        B: 間隙の体積が増え、有効応力は減る
-      correct: A
-    conclusion: 圧密が進むと間隙は縮み、有効応力が増えます。
-    reason: 載荷直後は増えた荷重の多くを水圧が受けます。粘土の細い隙間から水が徐々に抜けると、土粒子同士が近づき、粒が分担する荷重が増えます。これが一次圧密です。
-    conditions:
-    - 一定荷重の下で、余分に生じた水圧が消えると一次圧密はほぼ終わります。
-    display_content:
-      lesson:
-        heading: 一定荷重なのに、なぜ後から沈む？
-        mistake: 水が抜けた跡は空洞のまま残りません。上の荷重が続いているので隙間も縮みます。
-        takeaway: 排水が進むと水の負担が減り、粒の負担が増える。
-        diagram: foundation-drain
-        related: structure.foundation.both
-        more_title: 条件を変えるときの注意
-        more: 一定荷重の下で、余分に生じた水圧が消えると一次圧密はほぼ終わります。
-    prerequisites:
-    - effective
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P3・15（問題コード 07191・03204）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: both
-    number: 28
-    type: principle
-    tier: 1
-    principle: 粘性土地盤で検討する二種類の沈下
-    question:
-      prompt: 厚い飽和粘土層に建物を直接載せる。荷重を加えた直後から長期間の沈下を見積もるとき、正しい結論はどちらか。
-      choices:
-        A: 圧密沈下を調べ、即時沈下は除く
-        B: 即時沈下と圧密沈下を検討する
-      correct: B
-    conclusion: 粘土層では即時沈下と圧密沈下の両方を見込みます。
-    reason: 載荷直後、水が抜けなくても基礎の下の土は脇へ膨らみ、形を変えて沈みます。その後、ゆっくり排水して土全体の体積が減り、さらに沈みます。
-    conditions:
-    - 水が通りやすい砂は排水が速く、通常は載荷直後までの沈下が中心です。
-    display_content:
-      lesson:
-        heading: 水が抜ける前にも沈む？
-        mistake: 粘土で長期の沈下が目立っても、最初の変形がゼロになるわけではありません。
-        takeaway: 直後は形の変化、時間をかけて排水と体積減少。
-        diagram: foundation-settlement
-        related: structure.foundation.yield
-        more_title: 条件を変えるときの注意
-        more: 水が通りやすい砂は排水が速く、通常は載荷直後までの沈下が中心です。
-    prerequisites:
-    - drain
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P2・3・15（問題コード 03203・18192）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: yield
-    number: 29
-    type: rule
-    tier: 2
-    principle: 圧密降伏応力と正規圧密・過圧密の違い
-    question:
-      prompt: 同じ種類・厚さの飽和粘土で、現在の鉛直有効応力はともに80kN/m²、圧密降伏応力は甲が80、乙が140kN/m²である。両方に30kN/m²を加えたときの一般的な圧密沈下量について、正しい結論はどちらか。
-      choices:
-        A: 正規圧密の甲のほうが大きい
-        B: 過圧密の乙のほうが大きい
-      correct: A
-    conclusion: 正規圧密の甲のほうが大きく沈みやすくなります。
-    reason: 圧密降伏応力は粘土が大きく縮み始める境です。載荷後は両方とも80＋30＝110kN/m²。甲は境の80を超えます。乙は過去に強く押されており、境の140に届きません。
-    conditions:
-    - 乙も140を超えるまで荷重を増やせば、縮み方が大きく変わります。
-    display_content:
-      rule: 正規圧密の甲のほうが大きく沈みやすくなります。
-      applicability:
-      - 圧密降伏応力は粘土が大きく縮み始める境です。載荷後は両方とも80＋30＝110kN/m²。甲は境の80を超えます。乙は過去に強く押されており、境の140に届きません。
-      numbers_exceptions:
-      - 乙も140を超えるまで荷重を増やせば、縮み方が大きく変わります。
-      lesson:
-        heading: 以前に経験した圧力を超えるのは？
-        mistake: 過圧密の「過」は過去に大きな圧力を受けたことを示します。今からの沈下が大きいという意味にはなりません。
-        takeaway: 載荷後の有効応力と圧密降伏応力を比べる。
-        diagram: foundation-yield
-        related: structure.foundation.drawdown
-    prerequisites:
-    - drain
-    - consolidation-test
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P9（問題コード 18094）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P15
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問20 肢4
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: drawdown
-    number: 30
-    type: principle
-    tier: 2
-    principle: 地下水のくみ上げと周辺地盤の沈下
-    question:
-      prompt: 工事で地下水をくみ上げ、隣地の飽和粘土層の水圧が低下した。鉛直全応力の変化を無視できるとき、正しい結論はどちらか。
-      choices:
-        A: 有効応力が減り、圧密沈下は抑えられる
-        B: 有効応力が増し、圧密沈下が進み得る
-      correct: B
-    conclusion: 水圧が下がると有効応力が増し、隣地の粘土も沈み得ます。
-    reason: 上からの重さが変わらないまま、水が支える力だけが減ります。その分を土粒子が引き受けて隙間が縮みます。例えば水圧が20kN/m²下がれば有効応力は同じだけ増します。
-    conditions:
-    - 遮水壁などで隣地の水圧が変わらなければ、この原因による増分は生じません。
-    display_content:
-      lesson:
-        heading: 隣地に荷物を置かなくても沈む理由は？
-        mistake: 水が軽くなる感覚で全応力まで減らさず、条件で一定とした上からの重さを確認しましょう。
-        takeaway: くみ上げで水圧が下がると粒の負担は増える。
-        diagram: foundation-drawdown
-        related: structure.foundation.drain
-        more_title: 条件を変えるときの注意
-        more: 遮水壁などで隣地の水圧が変わらなければ、この原因による増分は生じません。
-    prerequisites:
-    - drain
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P11・16（問題コード 21222）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: heave
-    number: 31
-    type: identification
-    tier: 2
-    principle: 被圧地下水が引き起こす掘削底の盤ぶくれ
-    question:
-      prompt: 掘削底に薄い粘土層が残り、その下の砂層には高い被圧水頭がある。盤ぶくれを起こす力について、正しい結論はどちらか。
-      choices:
-        A: 粘土層の自重で砂層を押し下げる圧力である
-        B: 下の砂層から粘土層を押し上げる水圧である
-      correct: B
-    conclusion: 下の砂層に閉じ込められた被圧水が、上の粘土層を押し上げます。
-    reason: 水を通しにくい粘土は、圧力のかかった水に対してふたのように働きます。上の土を掘り取ると、力を押さえる重さが減り、底が持ち上がりやすくなります。
-    conditions:
-    - 下の帯水層の水圧を下げると揚圧力は小さくなります。周辺の沈下には別の注意が要ります。
-    display_content:
-      definition: 下の砂層に閉じ込められた被圧水が、上の粘土層を押し上げます。
-      distinguishing_conditions:
-      - 水を通しにくい粘土は、圧力のかかった水に対してふたのように働きます。上の土を掘り取ると、力を押さえる重さが減り、底が持ち上がりやすくなります。
-      - 下の帯水層の水圧を下げると揚圧力は小さくなります。周辺の沈下には別の注意が要ります。
-      lesson:
-        heading: 掘削底を持ち上げるのはどの水？
-        mistake: 残った粘土の重さは下向きに働き、持ち上がりを防ぐ側にあります。
-        takeaway: 下の水圧と、掘った後に残る土の重さを比べる。
-        diagram: foundation-heave
-        related: structure.foundation.float
-    prerequisites:
-    - effective
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P12（問題コード 01192）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: elastic
-    number: 32
-    type: rule
-    tier: 2
-    principle: 砂と粘土の即時沈下に使う弾性近似
-    question:
-      prompt: 砂地盤と粘土地盤で、直接基礎の荷重を加えた直後の小さな沈下を概算する。地盤の弾性変形を仮定する方法について、正しい結論はどちらか。
-      choices:
-        A: 砂と粘土のそれぞれに合った定数を選んで使える
-        B: 圧密する粘土地盤の即時沈下には使えない
-      correct: A
-    conclusion: 小さな即時沈下は砂でも粘土でも弾性変形として概算できます。
-    reason: 基礎の下で土が押し縮められたり、横へ膨らんだりすると上面が沈みます。変形が小さければ、力と変形がほぼ比例する範囲の硬さを使えます。
-    conditions:
-    - 粘土では短時間の排水しにくい状態に合う定数を使い、時間のかかる圧密沈下を別に求めます。
-    display_content:
-      rule: 小さな即時沈下は砂でも粘土でも弾性変形として概算できます。
-      applicability:
-      - 基礎の下で土が押し縮められたり、横へ膨らんだりすると上面が沈みます。変形が小さければ、力と変形がほぼ比例する範囲の硬さを使えます。
-      numbers_exceptions:
-      - 粘土では短時間の排水しにくい状態に合う定数を使い、時間のかかる圧密沈下を別に求めます。
-      lesson:
-        heading: 粘土の沈下にも弾性の計算を使える？
-        mistake: 長期に圧密が続くことは、載荷直後の変形を弾性で近似できない理由にはなりません。
-        takeaway: 計算するのが直後か長期かを先に決める。
-        diagram: foundation-settlement
-    prerequisites:
-    - both
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P3・15（問題コード 07214・03202）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: width
-    number: 33
-    type: rule
-    tier: 2
-    principle: 接地圧が同じ正方形基礎の幅と即時沈下量
-    question:
-      prompt: 十分深く一様な弾性地盤に、相似な正方形基礎を別々に置く。接地圧を同じに保ち、一辺を2mから4mにするとき、正しい結論はどちらか。
-      choices:
-        A: 即時沈下量は小さくなる
-        B: 即時沈下量は大きくなる
-      correct: B
-    conclusion: 接地圧が同じなら、一辺4mの基礎のほうが大きく沈みます。
-    reason: 接地圧は単位面積当たりの荷重です。幅を2倍にした正方形には4倍の総荷重が載ります。深い土まで広く圧縮されるので、一様な弾性地盤では沈下量は幅に比例して約2倍になります。
-    conditions:
-    - 総荷重を固定して幅を2倍にすると接地圧は4分の1になり、同じモデルで沈下量は約半分です。
-    display_content:
-      rule: 接地圧が同じなら、一辺4mの基礎のほうが大きく沈みます。
-      applicability:
-      - 接地圧は単位面積当たりの荷重です。幅を2倍にした正方形には4倍の総荷重が載ります。深い土まで広く圧縮されるので、一様な弾性地盤では沈下量は幅に比例して約2倍になります。
-      numbers_exceptions:
-      - 総荷重を固定して幅を2倍にすると接地圧は4分の1になり、同じモデルで沈下量は約半分です。
-      lesson:
-        heading: 面積を広げるのに沈みやすくなる？
-        mistake: 広げると沈みにくいという直感は、載せる総荷重が同じ場合のものです。
-        takeaway: 同じ圧力なら広いほど深くまで効く。
-        diagram: foundation-equal-pressure
-        related: structure.foundation.plate-depth
-    prerequisites:
-    - elastic
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P3・15（問題コード 18191・28202）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問21 肢3
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: lower-clay
-    number: 34
-    type: rule
-    tier: 1
-    principle: 支持層直下の軟弱な粘土と沈下の検討
-    question:
-      prompt: 直接基礎が載る締まった砂層は薄く、その直下の軟らかい粘土にも建物の荷重が伝わる。沈下の検討について、正しい結論はどちらか。
-      choices:
-        A: 下の粘土層の圧密沈下も調べる
-        B: 砂層までを沈下の検討範囲にする
-      correct: A
-    conclusion: 砂の即時沈下に加え、下にある粘土の圧密沈下も調べます。
-    reason: 荷重は砂の中で広がりながら下へ届きます。薄い砂層を通って粘土に圧力が加われば、粘土から水が抜け、上の砂ごと沈みます。
-    conditions:
-    - 砂層が十分厚く、粘土の応力増加がごく小さければ、その影響は小さくなります。
-    display_content:
-      rule: 砂の即時沈下に加え、下にある粘土の圧密沈下も調べます。
-      applicability:
-      - 荷重は砂の中で広がりながら下へ届きます。薄い砂層を通って粘土に圧力が加われば、粘土から水が抜け、上の砂ごと沈みます。
-      numbers_exceptions:
-      - 砂層が十分厚く、粘土の応力増加がごく小さければ、その影響は小さくなります。
-      lesson:
-        heading: 支持層より下の土も調べるのはなぜ？
-        mistake: 砂がしっかり支えていることだけでは、土の重なり全体が動かないとはいえません。
-        takeaway: 基礎が触れる層から、荷重の届く層まで追う。
-        diagram: foundation-width
-        related: structure.foundation.width
-    prerequisites:
-    - both
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P11（問題コード 22213）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P22
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: differential
-    number: 35
-    type: principle
-    tier: 2
-    principle: 基礎梁の剛性と不同沈下による障害
-    question:
-      prompt: 粘土層の厚さが敷地内で変わり、独立基礎ごとに沈下量の差が心配される。上部架構の変形を抑える対策について、正しい結論はどちらか。
-      choices:
-        A: 基礎梁を柔らかくし、各基礎を自由に沈ませる
-        B: 基礎梁を剛強にし、基礎間で荷重を融通する
-      correct: B
-    conclusion: 基礎梁を剛強にして、基礎間の沈下差を小さくします。
-    reason: 不同沈下は場所によって沈む量が違うことです。沈み込みそうな柱を曲がりにくい梁で隣につなぐと、隣の基礎も荷重を分担し、柱同士に高低差がつきにくくなります。
-    conditions:
-    - 全ての基礎が同じだけ下がる場合、梁でつないでも全体の沈下量は抑えにくくなります。
-    display_content:
-      lesson:
-        heading: 隣の柱と沈む量が違うとき、梁は何をする？
-        mistake: 自由に沈ませると梁が負う力は減っても、柱の高低差が床の傾きや壁のひび割れにつながります。
-        takeaway: 剛な梁で抑えたいのは沈下量の差。
-        diagram: foundation-bridge
-        more_title: 条件を変えるときの注意
-        more: 全ての基礎が同じだけ下がる場合、梁でつないでも全体の沈下量は抑えにくくなります。
-    prerequisites:
-    - lower-clay
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P2・3・15（問題コード 23242・29241・18224・28204）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: preload
-    number: 36
-    type: principle
-    tier: 2
-    principle: 盛土と鉛直ドレーンを併用する目的
-    question:
-      prompt: 建設前に軟弱粘土層の上に盛土し、地中に鉛直ドレーンを設ける。盛土だけの場合と比べた主な効果について、正しい結論はどちらか。
-      choices:
-        A: 水の出口までの距離を短くし、圧密を早める
-        B: 間隙水を封じ、圧密を遅らせる
-      correct: A
-    conclusion: 鉛直ドレーンは排水距離を縮めて圧密を早めます。
-    reason: 先に盛土で重さをかけると、粘土の中に余分な水圧が生じます。縦の排水路があれば、水は厚い層の端まで行かず、近くの排水路まで横に移動して抜けます。
-    conditions:
-    - 同じ荷重が最後までかかるなら、排水路だけで最終的な圧密量を大幅に減らす効果は期待できません。
-    display_content:
-      lesson:
-        heading: 盛土と排水路はどう役割を分ける？
-        mistake: 水を閉じ込めると圧密が工事後まで残ります。建てる前に沈ませておくのが狙いです。
-        takeaway: 盛土で先に載荷し、ドレーンで排水を急ぐ。
-        diagram: foundation-preload
-        more_title: 条件を変えるときの注意
-        more: 同じ荷重が最後までかかるなら、排水路だけで最終的な圧密量を大幅に減らす効果は期待できません。
-    prerequisites:
-    - drain
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P11（問題コード 06191）
-      supports:
-      - statement
-      - explanation
-      - conditions
-- id: liquid
-  title: 液状化の判定と対策
-  principles:
-  - id: trigger
-    number: 37
-    type: principle
-    tier: 1
-    principle: 飽和した緩い砂の液状化の仕組み
-    question:
-      prompt: 緩い飽和砂が強い繰返しせん断を受け、揺れている間は水が抜けにくい。液状化に近づくときの変化について、正しい結論はどちらか。
-      choices:
-        A: 過剰間隙水圧が上がり、粒同士の押し合いが弱まる
-        B: 過剰間隙水圧が下がり、粒同士の押し合いが弱まる
-      correct: A
-    conclusion: 過剰間隙水圧が上がると粒同士が押し合う力が弱まります。
-    reason: 緩い砂は揺すられると粒の並びが詰まろうとします。水が逃げにくいと水圧が上がって荷重を引き受け、粒の接点を押さえる有効応力が減ります。摩擦が効かなくなり、液状化に近づきます。
-    conditions:
-    - 乾いた砂では、水圧上昇によるこの仕組みは働きません。
-    display_content:
-      lesson:
-        heading: 水で満たされた砂が支えを失うのは？
-        mistake: 水圧が下がれば、同じ重さの下で粒の押し合いはむしろ強くなります。
-        takeaway: 緩い飽和砂を揺すると水圧が上がり、摩擦が弱まる。
-        diagram: foundation-stress
-        more_title: 条件を変えるときの注意
-        more: 乾いた砂では、水圧上昇によるこの仕組みは働きません。
-    prerequisites:
-    - effective
-    - friction
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P10・21（問題コード 03201・01191）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: screen
-    number: 38
-    type: rule
-    tier: 2
-    principle: 液状化判定の深さと細粒分含有率の目安
-    question:
-      prompt: 建築基礎の液状化判定を計画する。沖積層の地表下16mに地下水で飽和した緩い砂があり、細粒分含有率は30％である。建築基礎構造設計指針（2019）の判定対象について、正しい結論はどちらか。
-      choices:
-        A: 細粒分が15％を超えるので対象から外す
-        B: この砂層は対象に含める
-      correct: B
-    conclusion: この緩い砂層を液状化判定に含めます。
-    reason: 一般に地表から約20m以内の飽和した沖積層で、細粒分が35％以下の土を調べます。16mは範囲内で、30％は35％以下です。砂粒の骨組みが揺れで崩れるおそれがあります。
-    conditions:
-    - 20mは調査の目安です。それより深い土で液状化が起きないという境界ではありません。
-    display_content:
-      rule: この緩い砂層を液状化判定に含めます。
-      applicability:
-      - 一般に地表から約20m以内の飽和した沖積層で、細粒分が35％以下の土を調べます。16mは範囲内で、30％は35％以下です。砂粒の骨組みが揺れで崩れるおそれがあります。
-      numbers_exceptions:
-      - 20mは調査の目安です。それより深い土で液状化が起きないという境界ではありません。
-      lesson:
-        heading: 深さと細粒分のどこを見る？
-        mistake: 15という数は埋立地などの低塑性シルトで見る塑性指数の目安です。細粒分の百分率と区別します。
-        takeaway: 深さは地表から約20m、飽和と細粒分35％以下を確認。
-        table:
-        - - 見る項目
-          - 一般的な目安
-        - - 位置
-          - 地表から約20m以内
-        - - 水の状態
-          - 地下水で飽和
-        - - 沖積層
-          - 細粒分35％以下
-        - - 埋立地など
-          - 低塑性シルトも確認
-        related: structure.foundation.silt
-    prerequisites:
-    - trigger
-    - layers
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P10・22（問題コード 22234・01191）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: government_research
-      title: 国土交通省 宅地の液状化による被害リスクの評価
-      locator: 詳細資料編2 表2.1.1・液状化安全率の算定
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/toshi/content/001410674.pdf#page=3
-  - id: silt
-    number: 39
-    type: rule
-    tier: 3
-    principle: 細粒分の多い埋立て地盤での液状化判定
-    question:
-      prompt: 埋立地の地表下6mに、飽和した低塑性のシルト層がある。細粒分含有率60％、塑性指数8のとき、建築基礎構造設計指針（2019）の液状化判定について、正しい結論はどちらか。
-      choices:
-        A: 細粒分が35％を超えるので対象から外す
-        B: 塑性が低いので判定対象に含める
-      correct: B
-    conclusion: この埋立てシルト層も判定対象です。
-    reason: 細粒分の中には粘りが弱く、揺れると砂に似た挙動をするシルトがあります。塑性指数は練って形を保てる含水比の幅です。8は低塑性の目安となる15以下です。
-    conditions:
-    - 埋立て・盛土地盤では、細粒分が多くても塑性指数15以下や粘土分10％以下などの条件を調べます。
-    display_content:
-      rule: この埋立てシルト層も判定対象です。
-      applicability:
-      - 細粒分の中には粘りが弱く、揺れると砂に似た挙動をするシルトがあります。塑性指数は練って形を保てる含水比の幅です。8は低塑性の目安となる15以下です。
-      numbers_exceptions:
-      - 埋立て・盛土地盤では、細粒分が多くても塑性指数15以下や粘土分10％以下などの条件を調べます。
-      lesson:
-        heading: 細かい土が多ければ対象から外せる？
-        mistake: 細粒分60％にはシルトも含まれます。粘土分だけで60％とは読めません。
-        takeaway: 埋立地は35％を超えても粘りの弱いシルトに注意。
-        table:
-        - - 見る項目
-          - 一般的な目安
-        - - 位置
-          - 地表から約20m以内
-        - - 水の状態
-          - 地下水で飽和
-        - - 沖積層
-          - 細粒分35％以下
-        - - 埋立地など
-          - 低塑性シルトも確認
-        related: structure.foundation.fl
-    prerequisites:
-    - screen
-    - limits
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P10・22（問題コード 02203）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: government_research
-      title: 国土交通省 宅地の液状化による被害リスクの評価
-      locator: 詳細資料編2 表2.1.1・液状化安全率の算定
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/toshi/content/001410674.pdf#page=3
-  - id: fl
-    number: 40
-    type: rule
-    tier: 2
-    principle: 液状化の安全率と判定の向き
-    question:
-      prompt: 同じ地震動で液状化に対する安全率FLが、砂層甲で0.8、砂層乙で1.3となった。液状化のおそれがあると判定する層について、正しい結論はどちらか。
-      choices:
-        A: 乙が該当する
-        B: 甲が該当する
-      correct: B
-    conclusion: FLが0.8の甲で液状化のおそれがあります。
-    reason: FLは液状化に抵抗できる強さを、地震が与えるせん断の大きさで割った比です。0.8では抵抗が要求の8割で、1.3の乙には余裕があります。
-    conditions:
-    - この判定では1以下を要注意とします。同じ砂層でも揺れが強くなると分母が増し、値は下がります。
-    display_content:
-      rule: FLが0.8の甲で液状化のおそれがあります。
-      applicability:
-      - FLは液状化に抵抗できる強さを、地震が与えるせん断の大きさで割った比です。0.8では抵抗が要求の8割で、1.3の乙には余裕があります。
-      numbers_exceptions:
-      - この判定では1以下を要注意とします。同じ砂層でも揺れが強くなると分母が増し、値は下がります。
-      lesson:
-        heading: 安全率の1は何と何が等しい？
-        mistake: 大きいほど危険と読むと逆になります。一般に細粒分の少ない緩い砂では抵抗が小さくなりやすい点にも注意します。
-        takeaway: FLは抵抗÷作用。1以下なら抵抗に余裕がない。
-        table:
-        - - 安全率
-          - 判定
-        - - 1以下
-          - 液状化のおそれあり
-        - - 1超
-          - 抵抗が作用を上回る
-        related: structure.foundation.screen
-    prerequisites:
-    - trigger
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P10（問題コード 06194・27191）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: government_research
-      title: 国土交通省 宅地の液状化による被害リスクの評価
-      locator: 詳細資料編2 表2.1.1・液状化安全率の算定
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/toshi/content/001410674.pdf#page=3
-    - kind: government_spec
-      title: 文部科学省 建築構造設計指針・同解説（令和6年3月）
-      locator: 液状化の判定と基礎の検討
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=80
-  - id: corrected-n
-    number: 41
-    type: rule
-    tier: 3
-    principle: 液状化判定のＮ値と有効上載圧の補正
-    question:
-      prompt: 補正係数の制限にかからず、細粒分が同じで実測Ｎ値がともに12の二つの砂層を比べる。建築基礎構造設計指針（2019）の液状化判定で有効上載圧を同じ基準圧に換算するとき、正しい結論はどちらか。
-      choices:
-        A: 有効上載圧が大きい層ほど補正後のＮ値は小さい
-        B: 有効上載圧が大きい層ほど補正後のＮ値は大きい
-      correct: A
-    conclusion: 有効上載圧が大きい側ほど補正後のＮ値は小さくなります。
-    reason: 上の土に強く押さえられた砂は、同じ締まりでも打ち込みにくく、測定Ｎ値が大きく出ます。両方で12回なら、押さえの助けを多く受けた側の値を相対的に小さく直します。
-    conditions:
-    - 同じ基準圧に換算し、細粒分の影響をそろえた比較です。係数に限度があれば差がつかない場合もあります。
-    display_content:
-      rule: 有効上載圧が大きい側ほど補正後のＮ値は小さくなります。
-      applicability:
-      - 上の土に強く押さえられた砂は、同じ締まりでも打ち込みにくく、測定Ｎ値が大きく出ます。両方で12回なら、押さえの助けを多く受けた側の値を相対的に小さく直します。
-      numbers_exceptions:
-      - 同じ基準圧に換算し、細粒分の影響をそろえた比較です。係数に限度があれば差がつかない場合もあります。
-      lesson:
-        heading: 深い所で同じＮ値が出たら？
-        mistake: 測定値を大きくする要因をもう一度掛けると、押さえの効果を二重に見込みます。
-        takeaway: 強い押さえで増えた分を取り除いて比べる。
-        table:
-        - - 測定Ｎ値が同じ
-          - 補正後の比較
-        - - 上載圧が小さい
-          - 大きい
-        - - 上載圧が大きい
-          - 小さい
-    prerequisites:
-    - spt
-    - fl
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P10（問題コード 20193）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: government_research
-      title: 国土交通省 宅地の液状化による被害リスクの評価
-      locator: 詳細資料編2 表2.1.1・液状化安全率の算定
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mlit.go.jp/toshi/content/001410674.pdf#page=3
-  - id: repeat
-    number: 42
-    type: principle
-    tier: 2
-    principle: 古い埋立地と液状化履歴のある敷地
-    question:
-      prompt: 埋立てから長い年月がたった土地で過去に液状化が発生した。未改良で緩い飽和砂が残る場合、次の地震への備えについて、正しい結論はどちらか。
-      choices:
-        A: 埋立て年代と発生履歴を理由に判定を省く
-        B: 再液状化の可能性を調べる
-      correct: B
-    conclusion: 緩い飽和砂が残るなら再液状化を調べます。
-    reason: 一度揺れて砂が締まる場所があっても、深さや場所により締まり方は違います。地下水で満たされた緩い部分が残れば、再び水圧が上がる条件がそろいます。
-    conditions:
-    - 改良後なら改良の範囲と効果を調べて、残る層の危険性を評価します。
-    display_content:
-      lesson:
-        heading: 古い埋立地で一度起きた後は？
-        mistake: 埋立てからの年数や前回の被害だけでは、現在の粒の締まりや地下水位は分かりません。
-        takeaway: 履歴は調査の手掛かり。今の地盤を確かめる。
-        more_title: 条件を変えるときの注意
-        more: 改良後なら改良の範囲と効果を調べて、残る層の危険性を評価します。
-    prerequisites:
-    - trigger
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P11・22（問題コード 24304・27193）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: settle-layer
-    number: 43
-    type: principle
-    tier: 2
-    principle: 直接基礎より深い液状化層の沈下
-    question:
-      prompt: 直接基礎の直下は液状化しないが、荷重の影響が及ぶ深さに液状化のおそれがある砂層がある。地震後の沈下について、正しい結論はどちらか。
-      choices:
-        A: 深い砂層の体積減少も見込んで検討する
-        B: 基礎直下の層で沈下の検討を打ち切る
-      correct: A
-    conclusion: 液状化する下の砂層の体積減少も検討します。
-    reason: 揺れで粒の並びが変わった砂から、地震後に余分な水が抜けます。隙間が詰まると上の地層も下がり、基礎直下に液状化がなくても沈下します。
-    conditions:
-    - 沈む層の厚さが敷地内で違うと建物が傾くおそれもあります。
-    display_content:
-      lesson:
-        heading: 地表が固くても建物が沈むのは？
-        mistake: 基礎直下の土だけを見れば、下の層ごと動く沈下を見落とします。
-        takeaway: 揺れた後、水が抜ける層まで地層を追う。
-        diagram: foundation-deep-sand
-        more_title: 条件を変えるときの注意
-        more: 沈む層の厚さが敷地内で違うと建物が傾くおそれもあります。
-    prerequisites:
-    - trigger
-    - lower-clay
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P10・22（問題コード 05194）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P2（問題コード 05201）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: improve
-    number: 44
-    type: principle
-    tier: 1
-    principle: 砂の液状化を抑える締固めと排水
-    question:
-      prompt: 飽和した緩い砂地盤で、締固めとグラベルドレーンによる液状化対策を比べる。主な働きについて、正しい結論はどちらか。
-      choices:
-        A: 締固めは密度を高め、ドレーンは過剰水圧を逃がす
-        B: 締固めは排水距離を縮め、ドレーンは砂粒の粘着力を増す
-      correct: A
-    conclusion: 締固めは砂を密にし、ドレーンは過剰水圧を逃がします。
-    reason: 粒が詰まった砂は揺れでさらに縮みにくく、水圧が上がりにくくなります。グラベルドレーンは水の通る砂利の柱で、近くの水を逃がします。
-    conditions:
-    - 排水対策の効き方は、揺れている間に水が排水路まで移動できるかで変わります。
-    display_content:
-      lesson:
-        heading: 締固めと排水はどこで水圧上昇を抑える？
-        mistake: 排水距離を短くするのはドレーンの役目です。砂に粘りを与える働きとは異なります。
-        takeaway: 粒の並びを締める方法と水の出口を作る方法。
-        diagram: foundation-improve
-        more_title: 条件を変えるときの注意
-        more: 排水対策の効き方は、揺れている間に水が排水路まで移動できるかで変わります。
-    prerequisites:
-    - trigger
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P11・22（問題コード 27194・01201・06192・02193・24214）
-      supports:
-      - statement
-      - explanation
-      - conditions
-- id: pressure
-  title: 地下外壁と擁壁の土圧
-  principles:
-  - id: movement
-    number: 45
-    type: identification
-    tier: 1
-    principle: 壁の変位と主働・静止・受働土圧の大小
-    question:
-      prompt: 同じ砂と深さで、壁が土から十分に離れる方向に動く場合と、土を十分に押し込む場合を比べる。各側で働く土圧と静止土圧の関係について、正しい結論はどちらか。
-      choices:
-        A: 離れる側では主働で静止より小さく、押す側では受働で大きい
-        B: 離れる側では受働で静止より大きく、押す側では主働で小さい
-      correct: A
-    conclusion: 土圧は主働、静止、受働の順に大きくなります。
-    reason: 壁が土から離れる側では、土が広がって横からの圧力が下がり、主働土圧に達します。逆に壁が土を押し込むと、土の押し返しが増えて受働土圧に達します。
-    conditions:
-    - 壁が動かないときは静止土圧です。少し動いただけでは両極限の値まで達しないことがあります。
-    display_content:
-      definition: 土圧は主働、静止、受働の順に大きくなります。
-      distinguishing_conditions:
-      - 壁が土から離れる側では、土が広がって横からの圧力が下がり、主働土圧に達します。逆に壁が土を押し込むと、土の押し返しが増えて受働土圧に達します。
-      - 壁が動かないときは静止土圧です。少し動いただけでは両極限の値まで達しないことがあります。
-      lesson:
-        heading: 壁と土のどちらが押し込まれる？
-        mistake: 主働と呼ぶ側で大きくなるのは土の動く余地です。壁を押す圧力は小さくなります。
-        takeaway: 壁が離れると主働、動かなければ静止、押すと受働。
-        diagram: foundation-movement
-        related: structure.foundation.phi-pressure
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P3・4・16（問題コード 07194・26212・27212）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: rest
-    number: 46
-    type: identification
-    tier: 1
-    principle: 変形が拘束された地下外壁と動ける擁壁
-    question:
-      prompt: 地下階の床と梁で横移動が拘束された地下外壁と、背面土から離れる方向に十分変位できる擁壁を比べる。常時の背面土圧について、正しい結論はどちらか。
-      choices:
-        A: 地下外壁には静止土圧、擁壁には主働土圧を使う
-        B: 地下外壁には主働土圧、擁壁には静止土圧を使う
-      correct: A
-    conclusion: 拘束された地下外壁には静止土圧、十分動ける擁壁には主働土圧を使います。
-    reason: 地下外壁は上下の床などに支えられ、土が横へ広がれません。擁壁が前に動くと背後の土に広がる余地ができ、圧力が主働の値まで下がります。
-    conditions:
-    - 擁壁でも控えや支えで変位を拘束すれば、主働土圧まで下がるとは限りません。
-    display_content:
-      definition: 拘束された地下外壁には静止土圧、十分動ける擁壁には主働土圧を使います。
-      distinguishing_conditions:
-      - 地下外壁は上下の床などに支えられ、土が横へ広がれません。擁壁が前に動くと背後の土に広がる余地ができ、圧力が主働の値まで下がります。
-      - 擁壁でも控えや支えで変位を拘束すれば、主働土圧まで下がるとは限りません。
-      lesson:
-        heading: 地下室の壁が動けないと何が違う？
-        mistake: 壁の名前だけで土圧を選ぶと、動けない地下外壁の荷重を小さく見積もります。
-        takeaway: 壁の支えを見て、背面土から離れられるかを確認。
-        diagram: foundation-rest
-        related: structure.foundation.movement
-    prerequisites:
-    - movement
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P4・16（問題コード 24234・03214）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: phi-pressure
-    number: 47
-    type: principle
-    tier: 2
-    principle: 内部摩擦角と主働土圧の関係
-    question:
-      prompt: 鉛直で滑らかな擁壁の背面が水平な乾燥砂である。単位体積重量と深さは同じで、砂の内部摩擦角が大きくなるとき、正しい結論はどちらか。
-      choices:
-        A: 主働土圧は大きくなる
-        B: 主働土圧は小さくなる
-      correct: B
-    conclusion: 内部摩擦角が大きいほど主働土圧は小さくなります。
-    reason: 背面の砂が斜めに滑り下りようとすると、砂粒の間に摩擦が働きます。摩擦が大きいほど砂自身で踏みとどまり、壁に支えてもらう分が減ります。
-    conditions:
-    - 逆に壁が砂を押し込む受働側では、摩擦が強いほど大きく押し返します。
-    display_content:
-      lesson:
-        heading: 砂が滑りにくいほど壁を押す？
-        mistake: 地盤の支持力が大きいことと、砂から壁を押す主働土圧が大きいことを分けます。
-        takeaway: 主働側は土が自分で支えられるほど壁の負担が減る。
-        diagram: foundation-phi
-        related: structure.foundation.rest
-        more_title: 条件を変えるときの注意
-        more: 逆に壁が砂を押し込む受働側では、摩擦が強いほど大きく押し返します。
-    prerequisites:
-    - movement
-    - friction
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P5・17（問題コード 05213）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: surcharge
-    number: 48
-    type: rule
-    tier: 2
-    principle: 地表面の等分布荷重による側圧の増分
-    question:
-      prompt: 地下外壁の背面地表を十分広く一様に20kN/m²で載荷する。静止土圧係数は深さによらず0.5とする。載荷による水平土圧の増分について、正しい結論はどちらか。
-      choices:
-        A: 地表でゼロ、深さとともに直線的に増す
-        B: どの深さでも10kN/m²になる
-      correct: B
-    conclusion: 載荷による側圧の増分は一様に10kN/m²です。
-    reason: 十分広く載せた荷重で、各深さの鉛直応力がほぼ同じ20だけ増します。横向きに伝わる割合が0.5なので、20×0.5＝10。増分の分布は長方形です。
-    conditions:
-    - 主働状態の擁壁なら対応する主働土圧係数を使います。狭い範囲への載荷では深さによって影響が変わります。
-    display_content:
-      rule: 載荷による側圧の増分は一様に10kN/m²です。
-      applicability:
-      - 十分広く載せた荷重で、各深さの鉛直応力がほぼ同じ20だけ増します。横向きに伝わる割合が0.5なので、20×0.5＝10。増分の分布は長方形です。
-      numbers_exceptions:
-      - 主働状態の擁壁なら対応する主働土圧係数を使います。狭い範囲への載荷では深さによって影響が変わります。
-      lesson:
-        heading: 地表に置いた荷重は三角形になる？
-        mistake: 深いほど上の土が厚くなるため三角形になるのは、均質な土自体の重さによる分です。
-        takeaway: 土の自重は三角形、広い一様載荷の増分は長方形。
-        diagram: foundation-pressure
-        related: structure.foundation.water-pressure
-    prerequisites:
-    - rest
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P4（問題コード 03212・21211）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問20 肢2
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: water-pressure
-    number: 49
-    type: rule
-    tier: 1
-    principle: 地下水位以下の土圧と水圧の合算
-    question:
-      prompt: 地下外壁の外側で鉛直有効応力が60kN/m²、静水圧が40kN/m²である。静止土圧係数0.5、内側に水がないとき、外壁にかかる合計側圧について、正しい結論はどちらか。
-      choices:
-        A: 50kN/m²になる
-        B: 70kN/m²になる
-      correct: B
-    conclusion: 外壁に働く合計側圧は70kN/m²です。
-    reason: 土粒子による横の圧力は有効応力60×0.5＝30です。水はどの向きにも同じ圧力を及ぼすので、40をそのまま加えて30＋40＝70になります。
-    conditions:
-    - 静水圧は地下水面でゼロ、その下で深さに比例します。内側にも水があれば水圧差を調べます。
-    display_content:
-      rule: 外壁に働く合計側圧は70kN/m²です。
-      applicability:
-      - 土粒子による横の圧力は有効応力60×0.5＝30です。水はどの向きにも同じ圧力を及ぼすので、40をそのまま加えて30＋40＝70になります。
-      numbers_exceptions:
-      - 静水圧は地下水面でゼロ、その下で深さに比例します。内側にも水があれば水圧差を調べます。
-      lesson:
-        heading: 水にも土圧係数を掛ける？
-        mistake: 50は水圧にも0.5を掛けた値です。土からの分と水からの分を別々に計算します。
-        takeaway: 土の分に係数を掛け、水圧はそのまま足す。
-        diagram: foundation-pressure
-        related: structure.foundation.surcharge
-    prerequisites:
-    - effective
-    - rest
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P4・5・17（問題コード 27214・19194・20195・03213）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問20 肢1
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: overturn
-    number: 50
-    type: principle
-    tier: 1
-    principle: 擁壁底版上の土の重さと転倒の支点
-    question:
-      prompt: 背面側に底版が張り出すＬ型擁壁が、土圧で前方へ転倒しようとしている。底版に載る背面土の重さについて、正しい結論はどちらか。
-      choices:
-        A: 底版前端を支点に転倒を抑える
-        B: 底版後端を支点に転倒を促す
-      correct: A
-    conclusion: 背面の底版に載る土の重さは転倒を抑えます。
-    reason: 壁が前へ倒れると底版前端が支点となり、背面側の端が持ち上がろうとします。そこに載る土は下向きに押すので、転倒と反対向きの回転作用を生みます。
-    conditions:
-    - 土が撤去される条件では、その重さに頼れません。抵抗は重さと支点からの水平距離の積で決まります。
-    display_content:
-      lesson:
-        heading: 擁壁が倒れかけたとき、どこが浮く？
-        mistake: 浮こうとする後端を支点にすると向きが逆になります。地面に残る前端に注目します。
-        takeaway: 前端を支点に、かかと側の土の重さで押さえる。
-        diagram: foundation-wall
-        related: structure.foundation.slide
-        more_title: 条件を変えるときの注意
-        more: 土が撤去される条件では、その重さに頼れません。抵抗は重さと支点からの水平距離の積で決まります。
-    prerequisites:
-    - movement
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P5・17（問題コード 19195・05211）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: overturn-ratio
-    number: 51
-    type: rule
-    tier: 2
-    principle: 擁壁が常時に受ける転倒モーメントと安定モーメント
-    question:
-      prompt: 建築基礎構造設計指針による常時の擁壁の転倒照査で、壁長1m当たり安定モーメントが132kN・m、転倒モーメントが90kN・mである。使用限界状態の安定の目安について、正しい結論はどちらか。
-      choices:
-        A: 1.0倍を上回るので、満たす
-        B: 1.5倍を上回らず、満たさない
-      correct: B
-    conclusion: 132kN・mでは目安の135kN・mを上回らず、不足します。
-    reason: 常時の使用限界状態では、壁を戻す安定モーメントが、倒そうとするモーメントの1.5倍を上回るか確認します。90×1.5＝135に対し、132は3小さい値です。
-    conditions:
-    - この比較は底版前端回りの常時の転倒についてです。地震時や別の設計基準では荷重と要求値を確認し直します。
-    display_content:
-      rule: 132kN・mでは目安の135kN・mを上回らず、不足します。
-      applicability:
-      - 常時の使用限界状態では、壁を戻す安定モーメントが、倒そうとするモーメントの1.5倍を上回るか確認します。90×1.5＝135に対し、132は3小さい値です。
-      numbers_exceptions:
-      - この比較は底版前端回りの常時の転倒についてです。地震時や別の設計基準では荷重と要求値を確認し直します。
-      lesson:
-        heading: 倒す力と戻す力が釣り合えば十分？
-        mistake: 1.0倍は二つの回転作用が釣り合う境です。132÷90は約1.47で、求める余裕に届きません。
-        takeaway: 常時の転倒は安定側を転倒側の1.5倍と比べる。
-        diagram: foundation-wall
-    prerequisites:
-    - overturn
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P4・23（問題コード 27211）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: slide
-    number: 52
-    type: rule
-    tier: 2
-    principle: 滑動安全率の計算と転倒の照査の区別
-    question:
-      prompt: 擁壁の壁長1m当たり、水平力が80kN、底面の滑動抵抗力が128kNである。底版前端回りの安定と転倒のモーメントの比は1.8である。滑動安全率について、正しい結論はどちらか。
-      choices:
-        A: 1.6になる
-        B: 1.8になる
-      correct: A
-    conclusion: 滑動安全率は128÷80＝1.6です。
-    reason: 横に滑らせる力80kNに対して底面が128kNまで抵抗します。抵抗力を作用する水平力で割ると、力同士の比でどれだけ余裕があるかが分かります。
-    conditions:
-    - 常時の使用限界状態で1.5を上回ることを目安にする場合、今回は満たします。転倒や支持力も別に確認します。
-    display_content:
-      rule: 滑動安全率は128÷80＝1.6です。
-      applicability:
-      - 横に滑らせる力80kNに対して底面が128kNまで抵抗します。抵抗力を作用する水平力で割ると、力同士の比でどれだけ余裕があるかが分かります。
-      numbers_exceptions:
-      - 常時の使用限界状態で1.5を上回ることを目安にする場合、今回は満たします。転倒や支持力も別に確認します。
-      lesson:
-        heading: 横滑りを比べる単位は何？
-        mistake: 1.8は回す働きの比です。滑りを調べるときは支点までの距離を掛けません。
-        takeaway: 滑動は力の比、転倒はモーメントの比。
-        diagram: foundation-slip
-        related: structure.foundation.circle
-    prerequisites:
-    - overturn
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P12・23（問題コード 24233）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: passive
-    number: 53
-    type: principle
-    tier: 2
-    principle: 擁壁前面の土を滑動抵抗に見込める条件
-    question:
-      prompt: 根入れが浅い擁壁で、前面の土は将来の配管工事で撤去される可能性がある。常時の滑動抵抗の評価について、正しい結論はどちらか。
-      choices:
-        A: 前面の受働土圧は見込まずに検討する
-        B: 前面の受働土圧を全量加えて検討する
-      correct: A
-    conclusion: この擁壁では前面の受働土圧を抵抗に含めません。
-    reason: 受働抵抗は、壁が前へ動いて土を押し込むことで発揮されます。配管のため前面が掘られると、その押し返しを受けられなくなります。
-    conditions:
-    - 深い根入れがあり、前面の土が将来も残る場合でも、抵抗を発揮するまでの変位を確かめて扱います。
-    display_content:
-      lesson:
-        heading: 工事でなくなる前面の土に頼れる？
-        mistake: 受働土圧が大きいことと、その全量を安全に期待できることは別です。
-        takeaway: 将来残る土と、必要な変位を確認する。
-        diagram: foundation-cut
-        more_title: 条件を変えるときの注意
-        more: 深い根入れがあり、前面の土が将来も残る場合でも、抵抗を発揮するまでの変位を確かめて扱います。
-    prerequisites:
-    - slide
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P4・12（問題コード 23214・03211）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: key
-    number: 54
-    type: principle
-    tier: 2
-    principle: 擁壁底版の突起で増やす抵抗
-    question:
-      prompt: 擁壁の底版下面に、十分な強さの地盤に食い込む突起を設ける。主に増やそうとする抵抗について、正しい結論はどちらか。
-      choices:
-        A: 底版の水平移動に対する抵抗である
-        B: 壁の鉛直方向の引抜きに対する抵抗である
-      correct: A
-    conclusion: 底版下面の突起は水平の滑動抵抗を増します。
-    reason: 壁が前へ動こうとすると、下へ出た突起の側面が地中の土を横に押します。押された土の反力が底面の摩擦とともに滑りを妨げます。
-    conditions:
-    - 軟らかい土では期待する押し返しが得られないことがあります。突起自体の曲げやせん断も確認します。
-    display_content:
-      lesson:
-        heading: 底の突起が横滑りを止める仕組みは？
-        mistake: 縦に出た部材でも、効くのはその側面です。鉛直の引抜きを止める目的とは区別します。
-        takeaway: 突起は横に土を押して、横の反力を受ける。
-        diagram: foundation-slip
-        more_title: 条件を変えるときの注意
-        more: 軟らかい土では期待する押し返しが得られないことがあります。突起自体の曲げやせん断も確認します。
-    prerequisites:
-    - slide
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P5・23（問題コード 05214）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: circle
-    number: 55
-    type: identification
-    tier: 3
-    principle: 擁壁と地盤を一体で調べる円弧すべり
-    question:
-      prompt: 擁壁単体の滑動と転倒には余裕があるが、背面の盛土から底版下の軟弱層まで連続するすべり面が想定される。追加する照査について、正しい結論はどちらか。
-      choices:
-        A: 底版前端を支点に壁単体の転倒を再計算する
-        B: 擁壁と土を含む全体の円弧すべりを調べる
-      correct: B
-    conclusion: 擁壁を含む地盤全体の円弧すべりを調べます。
-    reason: 盛土から底版下へ曲がるすべり面を仮定します。その円の中心回りに、土の重さなどで回そうとする作用と、面に沿うせん断抵抗による作用を比べます。
-    conditions:
-    - すべり面の候補を動かし、抵抗の余裕が最も小さい円を探します。地盤が変われば危険な円も変わります。
-    display_content:
-      definition: 擁壁を含む地盤全体の円弧すべりを調べます。
-      distinguishing_conditions:
-      - 盛土から底版下へ曲がるすべり面を仮定します。その円の中心回りに、土の重さなどで回そうとする作用と、面に沿うせん断抵抗による作用を比べます。
-      - すべり面の候補を動かし、抵抗の余裕が最も小さい円を探します。地盤が変われば危険な円も変わります。
-      lesson:
-        heading: 壁が立ったまま斜面全体が動くときは？
-        mistake: 底版前端の回りだけを再計算しても、前端の土ごと動く破壊を調べたことにはなりません。
-        takeaway: 転倒の支点は前端。円弧すべりの中心は地盤のすべり円の中心。
-        diagram: foundation-circle
-        related: structure.foundation.overturn
-    prerequisites:
-    - slide
-    sources:
-    - kind: local_government
-      title: 千葉県 盛土規制法に係る手引（令和7年4月）
-      locator: 7.2.4 盛土全体の安定性の検討（円弧の中心とすべり面）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.pref.chiba.lg.jp/takuchi/morido/documents/moridotebiki.pdf#page=110
-    - kind: study_material
-      title: TAC 一級建築士講座 構造の要点
-      locator: 第397回 擁壁の転倒と円弧すべり
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: joint
-    number: 56
-    type: principle
-    tier: 3
-    principle: 長い擁壁の不同沈下に備える継手
-    question:
-      prompt: 沈下量に差が生じやすい敷地で、非常に長い鉄筋コンクリート擁壁を築く。不同沈下によるひび割れ対策について、正しい結論はどちらか。
-      choices:
-        A: 適切な位置に伸縮継手を設けて区切る
-        B: 全長を一体化して変位差を継手なしで拘束する
-      correct: A
-    conclusion: 必要な位置に伸縮継手を設け、壁を区切ります。
-    reason: 長い壁が連続していると、沈む部分を隣が引き止め、境に曲げや引張りが生じます。継手で変位差を受けられるようにすると、ひび割れを抑えられます。
-    conditions:
-    - 地盤が急に変わる所や壁高の変化部などを見て位置を決めます。継手で地盤の沈下自体は止まりません。
-    display_content:
-      lesson:
-        heading: 長い壁の下で片側だけ沈むと？
-        mistake: 全長をつないでも地盤の動きは残り、無理に拘束すると壁に力が集まります。
-        takeaway: 地盤の変化に合わせて長い壁を区切る。
-        diagram: foundation-joint
-        more_title: 条件を変えるときの注意
-        more: 地盤が急に変わる所や壁高の変化部などを見て位置を決めます。継手で地盤の沈下自体は止まりません。
-    prerequisites:
-    - differential
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P12（問題コード 19193）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: boundary
-    number: 57
-    type: rule
-    tier: 3
-    principle: 隣地境界の擁壁と終局時の滑動
-    question:
-      prompt: 隣地境界線上に設ける擁壁が、大地震時に滑動すれば隣地に入り込む。終局限界状態での原則について、正しい結論はどちらか。
-      choices:
-        A: 転倒しなければ隣地に及ぶ滑動を許容する
-        B: 隣地に及ぶ滑動を許容しない
-      correct: B
-    conclusion: 隣地へ入り込む滑動は終局限界状態でも原則として許容しません。
-    reason: 転倒せず立ったままでも、底版が横にずれれば境界を越えます。隣の土地や構造物に影響するため、最後まで倒れないことと横ずれを分けて確認します。
-    conditions:
-    - 境界から離れた敷地でも、許せる変位は周囲への影響や要求性能に照らして定めます。
-    display_content:
-      rule: 隣地へ入り込む滑動は終局限界状態でも原則として許容しません。
-      applicability:
-      - 転倒せず立ったままでも、底版が横にずれれば境界を越えます。隣の土地や構造物に影響するため、最後まで倒れないことと横ずれを分けて確認します。
-      numbers_exceptions:
-      - 境界から離れた敷地でも、許せる変位は周囲への影響や要求性能に照らして定めます。
-      lesson:
-        heading: 壁が倒れなければ隣地へ滑ってよい？
-        mistake: 転倒の照査では壁の回転を調べます。横方向の移動が止まる保証にはなりません。
-        takeaway: 境界では倒れ方に加え、滑った先を見る。
-        diagram: foundation-boundary
-    prerequisites:
-    - slide
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P12（問題コード 27213）
-      supports:
-      - statement
-      - explanation
-      - conditions
-- id: bearing
-  title: 地盤の許容応力度と支持力
-  principles:
-  - id: failure
-    number: 58
-    type: principle
-    tier: 1
-    principle: 地盤の極限支持力を決める破壊
+    principle: 地盤が極限支持力に達する現象
     question:
       prompt: 水平な地盤上の直接基礎に鉛直荷重を徐々に増し、地盤内にすべり面が生じて荷重を支えきれなくなった。極限支持力を決めた現象について、正しい結論はどちらか。
       choices:
@@ -2353,411 +32,17 @@ sections:
         more: 破壊に至る前でも、沈下が大きく建物に障害が生じれば使えません。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P2（問題コード 07193）
+      title: 12_基礎構造.pdf
+      locator: PDF P2・P12（問題コード 07193）
       supports:
       - statement
       - explanation
       - conditions
-  - id: capacity
-    number: 59
-    type: rule
-    tier: 2
-    principle: 地盤の内部摩擦角・粘着力と許容支持力度
-    question:
-      prompt: 水平な砂地盤に鉛直荷重を載せる。支持力係数を用いる式で内部摩擦角だけを25度から32度に増やし、他の条件は一定とする。地盤の許容支持力度について、正しい結論はどちらか。
-      choices:
-        A: 大きくなる
-        B: 小さくなる
-      correct: A
-    conclusion: 内部摩擦角が大きくなると許容支持力度は増します。
-    reason: 基礎の下の土が横へ逃げるには、周囲との境で滑る必要があります。粒のかみ合いが強いと滑らせる力が多く必要で、式でも内部摩擦角に応じた支持力係数が大きくなります。
-    conditions:
-    - 告示第1113号では摩擦角25度から32度で支持力係数Nqは10.7から23.2へ増え、40度以上は表の上限です。粘着力の項も粘着力の増加で大きくなります。
-    display_content:
-      rule: 内部摩擦角が大きくなると許容支持力度は増します。
-      applicability:
-      - 基礎の下の土が横へ逃げるには、周囲との境で滑る必要があります。粒のかみ合いが強いと滑らせる力が多く必要で、式でも内部摩擦角に応じた支持力係数が大きくなります。
-      numbers_exceptions:
-      - 告示第1113号では摩擦角25度から32度で支持力係数Nqは10.7から23.2へ増え、40度以上は表の上限です。粘着力の項も粘着力の増加で大きくなります。
-      lesson:
-        heading: 摩擦が大きいと地盤はなぜ強い？
-        mistake: 主働土圧は砂が自力で踏みとどまるほど小さくなります。ここで比べるのは上から載せられる圧力です。
-        takeaway: 滑りにくいほど、より大きな荷重を支えられる。
-        diagram: foundation-bearing
-    prerequisites:
-    - failure
-    - friction
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P2・5・15（問題コード 30194・01194・24212）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 平成13年国土交通省告示第1113号
-      locator: 第2 地盤の許容応力度の算定式・記号／関東地方整備局 資料 PDF P29〜30
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.ktr.mlit.go.jp/ktr_content/content/000710706.pdf#page=29
-  - id: law-values
-    number: 60
-    type: rule
+  - id: f-slope
+    number: 2
+    type: principle
     tier: 1
-    principle: 令第93条の地盤区分と長期・短期の値
-    question:
-      prompt: 建築基準法施行令第93条の表を使う。液状化のおそれのない一般の砂質地盤と、一般の粘土質地盤の短期許容応力度について、正しい結論はどちらか。
-      choices:
-        A: 砂質は100kN/m²、粘土質は40kN/m²である
-        B: 砂質は50kN/m²、粘土質は20kN/m²である
-      correct: A
-    conclusion: 短期は砂質地盤100、粘土質地盤40kN/m²です。
-    reason: 令第93条の一般の砂質地盤は長期50、粘土質地盤は長期20です。表の短期欄では各長期値を2倍にするので、50×2＝100、20×2＝40です。
-    conditions:
-    - 表の単位はkN/m²です。密実な砂質地盤と堅い粘土質地盤は別の行です。調査結果から式で求める場合はその式の条件を使います。
-    display_content:
-      rule: 短期は砂質地盤100、粘土質地盤40kN/m²です。
-      applicability:
-      - 令第93条の一般の砂質地盤は長期50、粘土質地盤は長期20です。表の短期欄では各長期値を2倍にするので、50×2＝100、20×2＝40です。
-      numbers_exceptions:
-      - 表の単位はkN/m²です。密実な砂質地盤と堅い粘土質地盤は別の行です。調査結果から式で求める場合はその式の条件を使います。
-      lesson:
-        heading: この表の数値は長期か短期か？
-        mistake: 50と20をそのまま選ぶと荷重の期間を読み落とします。先に地盤の区分、次に長期・短期の欄を見ます。
-        takeaway: 令93条の表は地盤の行を決めてから短期を2倍。
-        table:
-        - - 地盤
-          - 長期
-          - 短期
-        - - 岩盤
-          - 1,000
-          - 2,000
-        - - 固結した砂
-          - '500'
-          - 1,000
-        - - 土丹盤・密実な礫層
-          - '300'
-          - '600'
-        - - 密実な砂質地盤
-          - '200'
-          - '400'
-        - - 砂質・液状化の懸念なし
-          - '50'
-          - '100'
-        - - 堅い粘土質・堅いローム
-          - '100'
-          - '200'
-        - - 粘土質地盤
-          - '20'
-          - '40'
-        - - ローム層
-          - '50'
-          - '100'
-        related: structure.foundation.sand-limit
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P2（問題コード 19094）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第93条 ただし書の表
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_93
-  - id: sand-limit
-    number: 61
-    type: rule
-    tier: 2
-    principle: 液状化するおそれのある砂質地盤と令第93条の表
-    question:
-      prompt: 砂質地盤に地震時の液状化のおそれがある。施行令第93条の表の「砂質地盤」の長期許容応力度50kN/m²の扱いについて、正しい結論はどちらか。
-      choices:
-        A: この欄を適用できない
-        B: 長期だけはこの欄を適用できる
-      correct: A
-    conclusion: 液状化のおそれがあると、一般の砂質地盤の欄は適用できません。
-    reason: 令第93条で50kN/m²を使える砂質地盤には、地震時に液状化のおそれがないという条件が付いています。土の区分を選ぶ段階で条件を満たしません。
-    conditions:
-    - 地盤を調査し、液状化の影響や対策を含めて設計に使える値を確認します。
-    display_content:
-      rule: 液状化のおそれがあると、一般の砂質地盤の欄は適用できません。
-      applicability:
-      - 令第93条で50kN/m²を使える砂質地盤には、地震時に液状化のおそれがないという条件が付いています。土の区分を選ぶ段階で条件を満たしません。
-      numbers_exceptions:
-      - 地盤を調査し、液状化の影響や対策を含めて設計に使える値を確認します。
-      lesson:
-        heading: 地震を含まない長期だけなら使える？
-        mistake: 短期の欄だけに付いた条件と読むと、長期50を使えるように見えます。条件は地盤名に付いています。
-        takeaway: 液状化のおそれは期間を選ぶ前に確認。
-        table:
-        - - 地盤
-          - 長期
-          - 短期
-        - - 岩盤
-          - 1,000
-          - 2,000
-        - - 固結した砂
-          - '500'
-          - 1,000
-        - - 土丹盤・密実な礫層
-          - '300'
-          - '600'
-        - - 密実な砂質地盤
-          - '200'
-          - '400'
-        - - 砂質・液状化の懸念なし
-          - '50'
-          - '100'
-        - - 堅い粘土質・堅いローム
-          - '100'
-          - '200'
-        - - 粘土質地盤
-          - '20'
-          - '40'
-        - - ローム層
-          - '50'
-          - '100'
-        related: structure.foundation.law-values
-    prerequisites:
-    - law-values
-    - trigger
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P2（問題コード 04193）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: law
-      title: 建築基準法施行令
-      locator: 第93条 ただし書の表
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_93
-  - id: long
-    number: 62
-    type: rule
-    tier: 2
-    principle: 支持力式で求めた極限支持力度と長期許容値
-    question:
-      prompt: 平成13年国土交通省告示第1113号の支持力係数を使う式で、鉛直中心荷重時の極限支持力度に相当する括弧内が450kN/m²となった。長期許容応力度について、正しい結論はどちらか。
-      choices:
-        A: 225kN/m²になる
-        B: 150kN/m²になる
-      correct: B
-    conclusion: 長期許容応力度は150kN/m²です。
-    reason: 告示の支持力係数を用いる式では、粘着力や地盤の重さ、根入れによる抵抗の合計に長期の係数3分の1を掛けます。450÷3＝150です。
-    conditions:
-    - 長期と短期で荷重の傾きが変わると抵抗の項にも補正が入るため、長期値の単純な2倍とは限りません。
-    display_content:
-      rule: 長期許容応力度は150kN/m²です。
-      applicability:
-      - 告示の支持力係数を用いる式では、粘着力や地盤の重さ、根入れによる抵抗の合計に長期の係数3分の1を掛けます。450÷3＝150です。
-      numbers_exceptions:
-      - 長期と短期で荷重の傾きが変わると抵抗の項にも補正が入るため、長期値の単純な2倍とは限りません。
-      lesson:
-        heading: 地盤が壊れる圧力をどこまで下げる？
-        mistake: 225は450を2で割った値です。平板載荷試験の降伏荷重度に掛ける係数と混同しないようにします。
-        takeaway: 支持力式の長期は極限に相当する値の3分の1。
-        table:
-        - - 長期の算定
-          - 係数
-        - - 支持力式
-          - 極限相当の1／3
-        - - 平板載荷の降伏側
-          - 降伏の1／2
-        - - 平板載荷の極限側
-          - 極限の1／3
-        related: structure.foundation.plate-load
-    prerequisites:
-    - failure
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P5・18（問題コード 21234・25221）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 平成13年国土交通省告示第1113号
-      locator: 第2 地盤の許容応力度の算定式・記号／関東地方整備局 資料 PDF P29〜30
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.ktr.mlit.go.jp/ktr_content/content/000710706.pdf#page=29
-  - id: submerged
-    number: 63
-    type: rule
-    tier: 2
-    principle: 支持力式に用いる地下水位下の単位体積重量
-    question:
-      prompt: 直接基礎の支持力式で、基礎底面下の砂は地下水で飽和している。飽和単位体積重量20kN/m³、水の単位体積重量10kN/m³のとき、この砂の自重の項に用いる値について、正しい結論はどちらか。
-      choices:
-        A: 10kN/m³を使う
-        B: 20kN/m³を使う
-      correct: A
-    conclusion: 水中単位体積重量10kN/m³を使います。
-    reason: 地下水の中では上向きの浮力が働きます。土粒子同士を押さえる働きに使うのは、飽和状態の重さから水の重さを引いた20−10＝10です。
-    conditions:
-    - 地下水位より上と下にまたがる場合は範囲を分けます。水位が上がるほど水中で評価する部分が増えます。
-    display_content:
-      rule: 水中単位体積重量10kN/m³を使います。
-      applicability:
-      - 地下水の中では上向きの浮力が働きます。土粒子同士を押さえる働きに使うのは、飽和状態の重さから水の重さを引いた20−10＝10です。
-      numbers_exceptions:
-      - 地下水位より上と下にまたがる場合は範囲を分けます。水位が上がるほど水中で評価する部分が増えます。
-      lesson:
-        heading: 水の中の砂はどれだけ押さえる？
-        mistake: 20には水の重さも含みます。これをそのまま使うと摩擦に役立つ押さえを過大に評価します。
-        takeaway: 飽和単位体積重量から水の単位体積重量を引く。
-        table:
-        - - 水面下の砂
-          - 単位体積重量
-        - - 水を含む全体
-          - 20kN／m³
-        - - 浮力を差し引く
-          - 10kN／m³
-    prerequisites:
-    - effective
-    - failure
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P6・18（問題コード 22212・18194）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 平成13年国土交通省告示第1113号
-      locator: 第2 地盤の許容応力度の算定式・記号／関東地方整備局 資料 PDF P29〜30
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.ktr.mlit.go.jp/ktr_content/content/000710706.pdf#page=29
-  - id: shape
-    number: 64
-    type: rule
-    tier: 2
-    principle: 底面積が同じ基礎の形状と極限支持力
-    question:
-      prompt: 同じ砂地盤に正方形と細長い長方形の直接基礎を設ける。面積と根入れ深さは同じで鉛直中心荷重が作用する。一般の支持力式による極限鉛直支持力について、正しい結論はどちらか。
-      choices:
-        A: 底面積が等しければ等しい
-        B: 幅や形状の影響で違いが生じ得る
-      correct: B
-    conclusion: 面積が等しくても形状によって極限鉛直支持力は変わり得ます。
-    reason: 2m角と1m×4mはともに4m²ですが、短辺は2mと1mです。土が逃げる範囲や周囲からの押さえが違うため、支持力式には基礎幅や縦横の比を反映する係数が入ります。
-    conditions:
-    - 単位面積当たりの極限支持力度が等しいと分かっていれば、その値に面積を掛けて支持力を比べられます。
-    display_content:
-      rule: 面積が等しくても形状によって極限鉛直支持力は変わり得ます。
-      applicability:
-      - 2m角と1m×4mはともに4m²ですが、短辺は2mと1mです。土が逃げる範囲や周囲からの押さえが違うため、支持力式には基礎幅や縦横の比を反映する係数が入ります。
-      numbers_exceptions:
-      - 単位面積当たりの極限支持力度が等しいと分かっていれば、その値に面積を掛けて支持力を比べられます。
-      lesson:
-        heading: 同じ面積なら同じ量を載せられる？
-        mistake: 面積だけで比べると、掛け合わせる支持力度まで同じと仮定してしまいます。
-        takeaway: 底面積の前に短辺と縦横比を見る。
-        diagram: foundation-shape
-    prerequisites:
-    - failure
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P6（問題コード 20191）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問21 肢2
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-    - kind: notification
-      title: 平成13年国土交通省告示第1113号
-      locator: 第2 地盤の許容応力度の算定式・記号／関東地方整備局 資料 PDF P29〜30
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.ktr.mlit.go.jp/ktr_content/content/000710706.pdf#page=29
-  - id: depth
-    number: 65
-    type: principle
-    tier: 2
-    principle: 根入れが地盤の支持力に与える影響
-    question:
-      prompt: 水平で一様な砂地盤で、基礎周囲の土が残り押さえとして有効である。形状と底面積を同じにし、根入れを深くするとき、極限鉛直支持力について、正しい結論はどちらか。
-      choices:
-        A: 小さくなる
-        B: 大きくなる
-      correct: B
-    conclusion: 周囲の押さえが有効なら、深いほど極限鉛直支持力は増します。
-    reason: 基礎の下の土が横へ滑り出るには、脇の土を押し上げる必要があります。根入れが深いほど脇に載る土が重く、この動きを止める力が増します。
-    conditions:
-    - 隣地の掘削などで土が取り除かれると、その深さ分の押さえは期待できません。
-    display_content:
-      lesson:
-        heading: 基礎を深くするとどの土が効く？
-        mistake: 深くした分の土を基礎上の荷重だけと考えると、周囲に残る土の働きを見落とします。
-        takeaway: 根入れ効果は脇に残る土の押さえ。
-        diagram: foundation-bearing
-        related: structure.foundation.basement
-        more_title: 条件を変えるときの注意
-        more: 隣地の掘削などで土が取り除かれると、その深さ分の押さえは期待できません。
-    prerequisites:
-    - failure
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P6・18（問題コード 18194）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問20 肢3
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-    - kind: notification
-      title: 平成13年国土交通省告示第1113号
-      locator: 第2 地盤の許容応力度の算定式・記号／関東地方整備局 資料 PDF P29〜30
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.ktr.mlit.go.jp/ktr_content/content/000710706.pdf#page=29
-  - id: slope
-    number: 66
-    type: principle
-    tier: 3
-    principle: 斜面を切土した部分での支持力評価
+    principle: 法肩と極限支持力
     question:
       prompt: 斜面の一部を切って水平な敷地を作り、斜面の肩のすぐ近くに直接基礎を置く。広い水平地盤での評価と比べるとき、正しい結論はどちらか。
       choices:
@@ -2776,208 +61,84 @@ sections:
         diagram: foundation-slope
         more_title: 条件を変えるときの注意
         more: 斜面から十分に離れると影響は小さくなります。距離、勾配、地層を確認します。
-    prerequisites:
-    - failure
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P2（問題コード 21214・06193）
+      title: 12_基礎構造.pdf
+      locator: PDF P2・P12（問題コード 21214・06193）
       supports:
       - statement
       - explanation
       - conditions
-  - id: plate-depth
-    number: 67
-    type: rule
-    tier: 2
-    principle: 平板載荷試験で把握できる深さ
+  - id: f-extra-cut
+    number: 3
+    type: principle
+    tier: 1
+    principle: 切土と建物の重さ
     question:
-      prompt: 幅30cmの載荷板で平板載荷試験を行った。試験結果が主に反映する地盤の深さの目安について、正しい結論はどちらか。
+      prompt: 斜面の上部を切り取って平らにし、その場所に取り除いた土より重い建物を建てる。すべり面の上部に荷重が増えるとき、元の斜面に比べて安定性の一般的な変化について、正しい結論はどちらか。
       choices:
-        A: 載荷面から4.5〜6m程度である
-        B: 載荷面から45〜60cm程度である
+        A: 高くなる
+        B: 低くなる
       correct: B
-    conclusion: 主に載荷面下45〜60cm程度の地盤を調べます。
-    reason: 荷重は板の下で横にも広がり、深いほど影響が薄れます。地盤の性質を捉えやすい深さの目安は板幅の1.5〜2倍なので、30×1.5〜30×2＝45〜60cmです。
+    conclusion: 斜面の安定性は一般に低下します。
+    reason: 切土で取り除いた重さより建物のほうが重いので、すべり面より上の斜面を下る方向に働く力が増えます。平らな床ができても、その下に斜面全体を動かす力が残ります。
     conditions:
-    - 実際の基礎の幅が3mなら、もっと深い層まで影響します。下に軟弱層がないか別に調べます。
+    - 斜面上部に荷重が増え、他の条件が同じ場合です。
     display_content:
-      rule: 主に載荷面下45〜60cm程度の地盤を調べます。
-      applicability:
-      - 荷重は板の下で横にも広がり、深いほど影響が薄れます。地盤の性質を捉えやすい深さの目安は板幅の1.5〜2倍なので、30×1.5〜30×2＝45〜60cmです。
-      numbers_exceptions:
-      - 実際の基礎の幅が3mなら、もっと深い層まで影響します。下に軟弱層がないか別に調べます。
       lesson:
-        heading: 小さな板でどこまで分かる？
-        mistake: 4.5〜6mは幅3mに対する目安です。まず試験に使った板の寸法に戻ります。
-        takeaway: 試験の深さは載荷板の幅で読む。
-        diagram: foundation-width
-        related: structure.foundation.lower-clay
-    prerequisites:
-    - failure
+        heading: 切り取った土より建物が重いと？
+        mistake: 切土で軽くなる分と新しく載る分を差し引きます。
+        takeaway: 切土後の荷重の増減は建物重量から除去土の重量を引く。
+        diagram: foundation-slope
+        more_title: 条件を変えるときの注意
+        more: 斜面上部に荷重が増え、他の条件が同じ場合です。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P6・7・18（問題コード 06203・22211）
+      title: 12_基礎構造.pdf
+      locator: PDF P2・P12（問題コード 06193）
       supports:
       - statement
       - explanation
       - conditions
-  - id: plate-load
-    number: 68
-    type: rule
-    tier: 3
-    principle: 平板載荷試験で長期の基準値を決める二つの上限
-    question:
-      prompt: 告示第1113号の平板載荷試験による式を使う。降伏荷重度240kN/m²、極限荷重度300kN/m²で、根入れ効果を見込まない。長期許容応力度について、正しい結論はどちらか。
-      choices:
-        A: 100kN/m²になる
-        B: 120kN/m²になる
-      correct: A
-    conclusion: 長期許容応力度は100kN/m²です。
-    reason: 沈下の増え方が急になる降伏からは240÷2＝120、支えられる限界からは300÷3＝100です。両方の制限を守れる小さいほうを採ります。
-    conditions:
-    - 降伏荷重度が180なら、その半分の90が今回の極限からの100を下回り、降伏側で決まります。
-    display_content:
-      rule: 長期許容応力度は100kN/m²です。
-      applicability:
-      - 沈下の増え方が急になる降伏からは240÷2＝120、支えられる限界からは300÷3＝100です。両方の制限を守れる小さいほうを採ります。
-      numbers_exceptions:
-      - 降伏荷重度が180なら、その半分の90が今回の極限からの100を下回り、降伏側で決まります。
-      lesson:
-        heading: 降伏と極限、どちらが先に制限する？
-        mistake: 120を選べば降伏側は満たしても、極限荷重度から設けた上限を超えます。
-        takeaway: 降伏の半分と極限の3分の1を比べ、小さい値。
-        table:
-        - - 対象
-          - 計算
-          - 上限
-        - - 降伏
-          - 240÷2
-          - 120kN／m²
-        - - 極限
-          - 300÷3
-          - 100kN／m²
-        related: structure.foundation.plate-term
-    prerequisites:
-    - plate-depth
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P6・18（問題コード 25223）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 平成13年国土交通省告示第1113号
-      locator: 第2 地盤の許容応力度の算定式・記号／関東地方整備局 資料 PDF P29〜30
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.ktr.mlit.go.jp/ktr_content/content/000710706.pdf#page=29
-  - id: plate-term
-    number: 69
-    type: rule
-    tier: 3
-    principle: 平板載荷試験で根入れを加算したときの短期許容値
-    question:
-      prompt: 告示第1113号の平板載荷試験による式で、試験から決めた基準値が80kN/m²、長期の根入れ加算分が20kN/m²である。同じ地盤条件での短期許容応力度について、正しい結論はどちらか。
-      choices:
-        A: 200kN/m²になる
-        B: 180kN/m²になる
-      correct: B
-    conclusion: 短期は80×2＋20＝180kN/m²です。
-    reason: 平板載荷試験による式では、短期に2倍するのは試験から求めた基準値です。根入れによる周囲の土の押さえは、長期と同じ20を一度加えます。
-    conditions:
-    - 表の単位はkN/m²です。根入れ分を見込まないときは、長期80に対して短期160とちょうど2倍になります。
-    display_content:
-      rule: 短期は80×2＋20＝180kN/m²です。
-      applicability:
-      - 平板載荷試験による式では、短期に2倍するのは試験から求めた基準値です。根入れによる周囲の土の押さえは、長期と同じ20を一度加えます。
-      numbers_exceptions:
-      - 表の単位はkN/m²です。根入れ分を見込まないときは、長期80に対して短期160とちょうど2倍になります。
-      lesson:
-        heading: 短期に2倍する部分はどこまで？
-        mistake: 200は長期合計100を丸ごと2倍にした値です。土の押さえまで2回分入っています。
-        takeaway: 平板では試験分を2倍してから根入れ分を足す。
-        table:
-        - - 期間
-          - 試験分
-          - 根入れ分
-          - 合計
-        - - 長期
-          - '80'
-          - '20'
-          - '100'
-        - - 短期
-          - '160'
-          - '20'
-          - '180'
-        related: structure.foundation.long
-    prerequisites:
-    - plate-load
-    - depth
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P6・18（問題コード 25223）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 平成13年国土交通省告示第1113号
-      locator: 第2 地盤の許容応力度の算定式・記号／関東地方整備局 資料 PDF P29〜30
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.ktr.mlit.go.jp/ktr_content/content/000710706.pdf#page=29
-- id: footing
-  title: 直接基礎の荷重と寸法
-  principles:
-  - id: bearing-area
-    number: 70
+  - id: f-bearing-area
+    number: 4
     type: rule
     tier: 1
-    principle: 接地圧の計算に含める基礎自重と埋戻し土
+    principle: 支持力用の接地圧と基礎自重
     question:
-      prompt: 独立基礎に鉛直中心荷重800kNが作用する。基礎の自重120kN、底版上の埋戻し土80kN、底面積5m²で浮力はない。地盤に伝わる平均接地圧について、正しい結論はどちらか。
+      prompt: 独立基礎に鉛直中心荷重900kNが作用する。基礎の自重120kN、底版上の埋戻し土80kN、底面積5m²で浮力はない。地盤に伝わる平均接地圧について、正しい結論はどちらか。
       choices:
-        A: 200kN/m²になる
-        B: 160kN/m²になる
+        A: 220kN/m²になる
+        B: 180kN/m²になる
       correct: A
-    conclusion: 平均接地圧は200kN/m²です。
-    reason: 地盤のすぐ上で切って見ると、柱からの800に加え、基礎120とその上の土80も地盤が支えます。合計1,000kNを接する面積5m²で割ります。
+    conclusion: 地盤に伝わる平均接地圧は220kN/m²です。
+    reason: 柱の荷重に基礎自重と埋戻し土の重さを足すと900＋120＋80＝1,100kNです。地盤に接する面積5m²で割ると、1m²当たり220kNになります。
     conditions:
     - 荷重が中心から外れると、端部の圧力はこの平均より大きくなることがあります。
     display_content:
-      rule: 平均接地圧は200kN/m²です。
-      applicability:
-      - 地盤のすぐ上で切って見ると、柱からの800に加え、基礎120とその上の土80も地盤が支えます。合計1,000kNを接する面積5m²で割ります。
-      numbers_exceptions:
-      - 荷重が中心から外れると、端部の圧力はこの平均より大きくなることがあります。
       lesson:
         heading: 地面は何の重さを受ける？
-        mistake: 160は柱の荷重だけを割った値です。基礎に載る土も基礎自身も地盤を押します。
+        mistake: 180は柱の荷重だけを面積で割った値です。土も基礎も地盤を押します。
         takeaway: 地盤には上から載る重さを合計して面積で割る。
-        diagram: foundation-gross
-        related: structure.foundation.net
+        diagram: foundation-gross-design
+      rule: 地盤に伝わる平均接地圧は220kN/m²です。
+      applicability:
+      - 柱の荷重に基礎自重と埋戻し土の重さを足すと900＋120＋80＝1,100kNです。地盤に接する面積5m²で割ると、1m²当たり220kNになります。
+      numbers_exceptions:
+      - 荷重が中心から外れると、端部の圧力はこの平均より大きくなることがあります。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P2・13（問題コード 23211）
+      title: 12_基礎構造.pdf
+      locator: PDF P13
       supports:
       - statement
       - explanation
       - conditions
-  - id: net
-    number: 71
-    type: principle
+  - id: f-net
+    number: 5
+    type: rule
     tier: 1
-    principle: 基礎スラブの曲げに使う正味の反力
+    principle: スラブ応力用の接地圧
     question:
       prompt: 独立基礎に一様な上向きの地盤反力200kN/m²が作用する。底版自重と埋戻し土が合わせて一様に40kN/m²ある。底版の張出し部の曲げに用いる正味の上向き荷重について、正しい結論はどちらか。
       choices:
@@ -2994,24 +155,29 @@ sections:
         mistake: 200は地盤からの全反力です。これだけで底版を曲げると、反対に働く分まで含めてしまいます。
         takeaway: 地盤には総荷重、底版の曲げには上下の差。
         diagram: foundation-net
-        related: structure.foundation.bearing-area
-        more_title: 条件を変えるときの注意
-        more: 土の厚さや接地圧が場所で違えば、各位置の荷重を対応させて曲げを求めます。
-    prerequisites:
-    - bearing-area
+      rule: 正味の上向き荷重は160kN/m²です。
+      applicability:
+      - 柱の外に張り出す底版を切り出すと、地盤が下から200で押し、底版と土は上から40で押します。両方を合わせた200−40が底版を上向きに曲げます。
+      numbers_exceptions:
+      - 土の厚さや接地圧が場所で違えば、各位置の荷重を対応させて曲げを求めます。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P2・14（問題コード 04191）
+      title: 12_基礎構造.pdf
+      locator: PDF P2・P14（問題コード 23211・04191）
       supports:
       - statement
       - explanation
       - conditions
-  - id: basement
-    number: 72
+    prerequisites:
+    - f-bearing-area
+- id: embed
+  title: 根入れと地震時の検討
+  principles:
+  - id: f-basement
+    number: 6
     type: rule
-    tier: 3
-    principle: 地下室がある独立基礎とべた基礎の根入れ起点
+    tier: 2
+    principle: 根入れ深さの起点
     question:
       prompt: 地下室の床スラブ下に独立基礎がある場合と、地下室底部全体がべた基礎の場合を比べる。周囲の土の押さえが有効な標準的な断面で、支持力計算の根入れ深さの起点について、正しい結論はどちらか。
       choices:
@@ -3021,34 +187,62 @@ sections:
     conclusion: 独立基礎は地下床スラブ下面、べた基礎は外の地表面が起点です。
     reason: 独立基礎では、建物の内側の土が地下床まで掘り取られています。底部全体で支えるべた基礎では、外周に残る土が押さえとなります。どちらも終点は荷重を伝える基礎底面です。
     conditions:
-    - 隣の敷地が深く掘られていれば、外部の地表面まで押さえが効くか確かめます。
+    - どちらの基礎も、終点は地盤に接する基礎底面です。起点から底面までの鉛直距離を測ります。
     display_content:
-      rule: 独立基礎は地下床スラブ下面、べた基礎は外の地表面が起点です。
-      applicability:
-      - 独立基礎では、建物の内側の土が地下床まで掘り取られています。底部全体で支えるべた基礎では、外周に残る土が押さえとなります。どちらも終点は荷重を伝える基礎底面です。
-      numbers_exceptions:
-      - 隣の敷地が深く掘られていれば、外部の地表面まで押さえが効くか確かめます。
       lesson:
         heading: 地下室で土の押さえをどこから測る？
         mistake: 両方とも地表から測ると、独立基礎の周りで地下室の空間に置き換わった土まで数えます。
         takeaway: 独立は地下床下、べたは外周の有効な地表から。
         diagram: foundation-basement
-        related: structure.foundation.depth
-    prerequisites:
-    - depth
+      rule: 独立基礎は地下床スラブ下面、べた基礎は外の地表面が起点です。
+      applicability:
+      - 独立基礎では、建物の内側の土が地下床まで掘り取られています。底部全体で支えるべた基礎では、外周に残る土が押さえとなります。どちらも終点は荷重を伝える基礎底面です。
+      numbers_exceptions:
+      - どちらの基礎も、終点は地盤に接する基礎底面です。起点から底面までの鉛直距離を測ります。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P4・16（問題コード 29211）
+      title: 12_基礎構造.pdf
+      locator: PDF P16
       supports:
       - statement
       - explanation
       - conditions
-  - id: horizontal
-    number: 73
+  - id: f-extra-near
+    number: 7
     type: principle
     tier: 2
-    principle: 直接基礎が地震時の水平力を伝える仕組み
+    principle: 隣接掘削が根入れに与える影響
+    question:
+      prompt: 直接基礎のすぐ横で、隣の建物の地下工事により地盤が深く掘り下げられる。支持力計算で根入れ深さを評価する際、周囲の地盤の扱いについて、正しい結論はどちらか。
+      choices:
+        A: 隣の掘削後も押さえとして残る土を確かめる
+        B: 敷地境界の内側の地表面だけで決める
+      correct: A
+    conclusion: 掘削後にも周囲に残る土の押さえを確かめます。
+    reason: 基礎下の土が外に広がるとき、周囲にある土の重さがすべりに抵抗します。境界近くの土が掘られると低い側へ逃げやすくなり、見込める押さえが減ります。
+    conditions:
+    - 隣接する工事の位置、深さや山留めの状況を調べます。
+    display_content:
+      lesson:
+        heading: 隣の掘削で何が減る？
+        mistake: 敷地境界線そのものに土を押さえる力はありません。
+        takeaway: 根入れは周囲の低い地盤面にも注意する。
+        diagram: foundation-adjacent-cut
+        more_title: 条件を変えるときの注意
+        more: 隣接する工事の位置、深さや山留めの状況を調べます。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P4・P16（問題コード 29211）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-horizontal
+    number: 8
+    type: principle
+    tier: 2
+    principle: 直接基礎の水平抵抗
     question:
       prompt: 地盤の破壊や偏土圧がなく、直接基礎の底面が地盤に十分密着している。地震時の水平力に対して底面に期待できる働きについて、正しい結論はどちらか。
       choices:
@@ -3073,61 +267,307 @@ sections:
           - 摩擦力
         more_title: 条件を変えるときの注意
         more: 浮上がりで接触が失われたり、液状化で押さえが弱まったりすると、同じ摩擦は期待できません。
-    prerequisites:
-    - friction
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
+      title: 12_基礎構造.pdf
       locator: PDF P2（問題コード 24202）
       supports:
       - statement
       - explanation
       - conditions
-  - id: float
-    number: 74
-    type: rule
-    tier: 2
-    principle: 地下水位の高い地下室と浮上がり
+  - id: f-extra-limit
+    number: 9
+    type: principle
+    tier: 1
+    principle: 大地震後の継続使用
     question:
-      prompt: 地下室の底面積は50m²、底面の外水圧は一様に30kN/m²である。下向きの全重量が1,200kNでほかに抵抗がないとき、浮上がりに対する力の釣合いについて、正しい結論はどちらか。
+      prompt: 大地震後も使い続ける必要がある病院で、地盤の液状化が想定される。法令上の要求は満たした。継続使用の目標に対して、基礎の検討について、正しい結論はどちらか。
       choices:
-        A: 上向きの力が300kN大きい
-        B: 下向きの力が300kN大きい
-      correct: A
-    conclusion: 水の押上げが建物の重さを300kN上回ります。
-    reason: 水圧は面積1m²ごとに30kNです。50m²に働く上向きの力は30×50＝1,500kNで、下向きの1,200を引くと上向きに300kN残ります。
+        A: 常時の接地圧の検討で終える
+        B: 地盤の変動を含めて大地震時の状態も調べる
+      correct: B
+    conclusion: 液状化などを含め、大地震時の状態も検討します。
+    reason: 地盤の支えが弱まると、建物が倒れずに残っても沈下や傾斜で出入口や設備が使えなくなることがあります。病院を使い続ける目標にはその影響の確認が必要です。
     conditions:
-    - 外の水位が高いほど底の水圧は増加します。浮き上がりには高い側の水位を想定します。
+    - 重要な施設で継続使用を求める例です。設計目標に応じて検討内容を決めます。
     display_content:
-      rule: 水の押上げが建物の重さを300kN上回ります。
-      applicability:
-      - 水圧は面積1m²ごとに30kNです。50m²に働く上向きの力は30×50＝1,500kNで、下向きの1,200を引くと上向きに300kN残ります。
-      numbers_exceptions:
-      - 外の水位が高いほど底の水圧は増加します。浮き上がりには高い側の水位を想定します。
       lesson:
-        heading: 地下室を持ち上げる力は何kN？
-        mistake: 引き算の順で向きが逆になります。重さと比べる前に、水圧の単位を力に直しましょう。
-        takeaway: 底面の水圧×面積を上向きの力にする。
-        diagram: foundation-float
-        related: structure.foundation.heave
-    prerequisites:
-    - bearing-area
+        heading: 大地震の後も使える？
+        mistake: 常時の接地圧だけでは揺れた後の傾きは分かりません。
+        takeaway: 継続使用には地震後の沈下や傾斜も見る。
+        more_title: 条件を変えるときの注意
+        more: 重要な施設で継続使用を求める例です。設計目標に応じて検討内容を決めます。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P15
+      title: 12_基礎構造.pdf
+      locator: PDF P2（問題コード 05201）
       supports:
       - statement
       - explanation
       - conditions
-- id: pile
-  title: 杭の鉛直抵抗と負の摩擦力
+- id: settlement
+  title: 沈下の計算と対策
   principles:
-  - id: pile-parts
-    number: 75
-    type: rule
+  - id: f-extra-allow
+    number: 10
+    type: principle
+    tier: 2
+    principle: 沈下を許容する条件
+    question:
+      prompt: 直接基礎の建物に小さな一様沈下が見込まれる。上部構造や設備の機能、周囲との取合いに支障がなく、設計上の許容値も満たす。この沈下の扱いについて、正しい結論はどちらか。
+      choices:
+        A: 沈下量がゼロになるまで基礎を変える
+        B: この範囲の沈下は許容できる
+      correct: B
+    conclusion: 支障がなく許容範囲に収まる沈下は認められます。
+    reason: 地盤に荷重が伝われば土は少し変形します。建物が一様にわずかに下がれば、柱どうしの高低差は生じず、架構をゆがめる作用も小さくなります。
+    conditions:
+    - 一様でも配管や周囲との段差に影響があれば対策が必要です。
+    display_content:
+      lesson:
+        heading: 沈下はわずかでも許されない？
+        mistake: 小さい沈下でも、隣り合う柱で差があれば損傷を生むことがあります。
+        takeaway: 沈下量と沈下差を両方確かめる。
+        diagram: foundation-level-sink
+        more_title: 条件を変えるときの注意
+        more: 一様でも配管や周囲との段差に影響があれば対策が必要です。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P2・P15（問題コード 28204）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-elastic
+    number: 11
+    type: principle
     tier: 1
-    principle: 杭の鉛直支持力を構成する先端と周面
+    principle: 即時沈下の弾性近似
+    question:
+      prompt: 砂地盤と粘土地盤で、直接基礎の荷重を加えた直後の小さな沈下を概算する。地盤の弾性変形を仮定する方法について、正しい結論はどちらか。
+      choices:
+        A: 砂と粘土のそれぞれに合った定数を選んで使える
+        B: 圧密する粘土地盤の即時沈下には使えない
+      correct: A
+    conclusion: 小さな即時沈下は砂でも粘土でも弾性変形として概算できます。
+    reason: 基礎の下で土が押し縮められたり、横へ膨らんだりすると上面が沈みます。変形が小さければ、力と変形がほぼ比例する範囲の硬さを使えます。
+    conditions:
+    - 粘土では短時間の排水しにくい状態に合う定数を使い、時間のかかる圧密沈下を別に求めます。
+    display_content:
+      lesson:
+        heading: 粘土の沈下にも弾性の計算を使える？
+        mistake: 長期に圧密が続くことは、載荷直後の変形を弾性で近似できない理由にはなりません。
+        takeaway: 計算するのが直後か長期かを先に決める。
+        diagram: foundation-settlement
+        more_title: 条件を変えるときの注意
+        more: 粘土では短時間の排水しにくい状態に合う定数を使い、時間のかかる圧密沈下を別に求めます。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P3・P15（問題コード 07214・03202）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-width
+    number: 12
+    type: principle
+    tier: 1
+    principle: 接地圧一定での幅と即時沈下
+    question:
+      prompt: 十分深く一様な弾性地盤に、相似な正方形基礎を別々に置く。接地圧を同じに保ち、一辺を2mから4mにするとき、正しい結論はどちらか。
+      choices:
+        A: 即時沈下量は小さくなる
+        B: 即時沈下量は大きくなる
+      correct: B
+    conclusion: 接地圧が同じなら、一辺4mの基礎のほうが大きく沈みます。
+    reason: 接地圧は単位面積当たりの荷重です。幅を2倍にした正方形には4倍の総荷重が載ります。深い土まで広く圧縮されるので、一様な弾性地盤では沈下量は幅に比例して約2倍になります。
+    conditions:
+    - 総荷重を固定して幅を2倍にすると接地圧は4分の1になり、同じモデルで沈下量は約半分です。
+    display_content:
+      lesson:
+        heading: 面積を広げるのに沈みやすくなる？
+        mistake: 広げると沈みにくいという直感は、載せる総荷重が同じ場合のものです。
+        takeaway: 同じ圧力なら広いほど深くまで効く。
+        diagram: foundation-equal-pressure
+        more_title: 条件を変えるときの注意
+        more: 総荷重を固定して幅を2倍にすると接地圧は4分の1になり、同じモデルで沈下量は約半分です。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P3・P15（問題コード 18191・28202）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    prerequisites:
+    - f-elastic
+  - id: f-drain
+    number: 13
+    type: principle
+    tier: 1
+    principle: 圧密で減るもの
+    question:
+      prompt: 飽和粘土に載荷し、その後は荷重を一定に保った。一次圧密が進むときの変化について、正しい結論はどちらか。
+      choices:
+        A: 間隙の体積が減り、有効応力が増す
+        B: 間隙の体積が増え、有効応力は減る
+      correct: A
+    conclusion: 圧密が進むと間隙は縮み、有効応力が増えます。
+    reason: 載荷直後は増えた荷重の多くを水圧が受けます。粘土の細い隙間から水が徐々に抜けると、土粒子同士が近づき、粒が分担する荷重が増えます。これが一次圧密です。
+    conditions:
+    - 一定荷重の下で、余分に生じた水圧が消えると一次圧密はほぼ終わります。
+    display_content:
+      lesson:
+        heading: 一定荷重なのに、なぜ後から沈む？
+        mistake: 水が抜けた跡は空洞のまま残りません。上の荷重が続いているので隙間も縮みます。
+        takeaway: 排水が進むと水の負担が減り、粒の負担が増える。
+        diagram: foundation-drain
+        more_title: 条件を変えるときの注意
+        more: 一定荷重の下で、余分に生じた水圧が消えると一次圧密はほぼ終わります。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P3・P15（問題コード 07191・03204）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-both
+    number: 14
+    type: principle
+    tier: 1
+    principle: 粘土の長期沈下
+    question:
+      prompt: 厚い飽和粘土層に建物を直接載せる。荷重を加えた直後から長期間の沈下を見積もるとき、正しい結論はどちらか。
+      choices:
+        A: 圧密沈下を調べ、即時沈下は除く
+        B: 即時沈下と圧密沈下を検討する
+      correct: B
+    conclusion: 粘土層では即時沈下と圧密沈下の両方を見込みます。
+    reason: 載荷直後、水が抜けなくても基礎の下の土は脇へ膨らみ、形を変えて沈みます。その後、ゆっくり排水して土全体の体積が減り、さらに沈みます。
+    conditions:
+    - 水が通りやすい砂は排水が速く、通常は載荷直後までの沈下が中心です。
+    display_content:
+      lesson:
+        heading: 水が抜ける前にも沈む？
+        mistake: 粘土で長期の沈下が目立っても、最初の変形がゼロになるわけではありません。
+        takeaway: 直後は形の変化、時間をかけて排水と体積減少。
+        diagram: foundation-settlement
+        more_title: もう一つの見分け方
+        more: 排水の速い砂は即時沈下が中心です。粘土では即時沈下と長く続く圧密沈下を考えます。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P2・P3・P15（問題コード 18192・03203）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-lower-clay
+    number: 15
+    type: principle
+    tier: 1
+    principle: 支持砂層直下の粘土層の照査
+    question:
+      prompt: 直接基礎が載る締まった砂層は薄く、その直下の軟らかい粘土にも建物の荷重が伝わる。沈下の検討について、正しい結論はどちらか。
+      choices:
+        A: 下の粘土層の圧密沈下も調べる
+        B: 砂層までを沈下の検討範囲にする
+      correct: A
+    conclusion: 砂の即時沈下に加え、下にある粘土の圧密沈下も調べます。
+    reason: 荷重は砂の中で広がりながら下へ届きます。薄い砂層を通って粘土に圧力が加われば、粘土から水が抜け、上の砂ごと沈みます。
+    conditions:
+    - 砂層が十分厚く、粘土の応力増加がごく小さければ、その影響は小さくなります。
+    display_content:
+      lesson:
+        heading: 支持層より下で起こる沈下は？
+        mistake: 砂がしっかり支えていることだけでは、土の重なり全体が動かないとはいえません。
+        takeaway: 基礎が触れる層から、荷重の届く層まで追う。
+        diagram: foundation-width
+        more_title: もう一つの見分け方
+        more: 基礎が広がると荷重の影響が深くまで届き、下の粘土の支持力と圧密を確かめる必要があります。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P21・P22
+      supports:
+      - statement
+      - explanation
+      - conditions
+    prerequisites:
+    - f-both
+  - id: f-differential
+    number: 16
+    type: principle
+    tier: 2
+    principle: 基礎梁と不同沈下
+    question:
+      prompt: 粘土層の厚さが敷地内で変わり、独立基礎ごとに沈下量の差が心配される。上部架構の変形を抑える対策について、正しい結論はどちらか。
+      choices:
+        A: 基礎梁を柔らかくし、各基礎を自由に沈ませる
+        B: 基礎梁を剛強にし、基礎間で荷重を融通する
+      correct: B
+    conclusion: 基礎梁を剛強にして、基礎間の沈下差を小さくします。
+    reason: 不同沈下は場所によって沈む量が違うことです。沈み込みそうな柱を曲がりにくい梁で隣につなぐと、隣の基礎も荷重を分担し、柱同士に高低差がつきにくくなります。
+    conditions:
+    - 全ての基礎が同じだけ下がる場合、梁でつないでも全体の沈下量は抑えにくくなります。
+    display_content:
+      lesson:
+        heading: 隣の柱と沈む量が違うとき、梁は何をする？
+        mistake: 自由に沈ませると梁が負う力は減っても、柱の高低差が床の傾きや壁のひび割れにつながります。
+        takeaway: 剛な梁で抑えたいのは沈下量の差。
+        diagram: foundation-bridge
+        more_title: 条件を変えるときの注意
+        more: 全ての基礎が同じだけ下がる場合、梁でつないでも全体の沈下量は抑えにくくなります。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P3・P15（問題コード 23242・18224）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-extra-mat
+    number: 17
+    type: principle
+    tier: 1
+    principle: べた基礎への変更
+    question:
+      prompt: 圧密する層の厚さが場所によって違い、柱ごとの沈下差が心配される。独立基礎から十分な剛性のあるべた基礎に替えると、不同沈下による損傷の一般的な傾向について、正しい結論はどちらか。
+      choices:
+        A: 生じにくくなる
+        B: 生じやすくなる
+      correct: A
+    conclusion: べた基礎で不同沈下による損傷を抑えられます。
+    reason: 別々の底版では軟らかい場所の柱が局所的に沈みやすくなります。十分硬い一枚の底版なら、他の部分にも力を分けて局所的な沈み込みを抑えます。
+    conditions:
+    - 底版の剛性と地層構成に応じて効果を確認します。
+    display_content:
+      lesson:
+        heading: 一枚の底版でつなぐと？
+        mistake: 建物全体の沈下量がゼロになるわけではありません。
+        takeaway: 底版を一体にして沈下差を抑える。
+        diagram: foundation-mat
+        more_title: 条件を変えるときの注意
+        more: 底版の剛性と地層構成に応じて効果を確認します。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P3・P15（問題コード 29241）
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: capacity
+  title: 杭の鉛直支持と引抜き
+  principles:
+  - id: f-pile-parts
+    number: 18
+    type: principle
+    tier: 1
+    principle: 単杭の先端と周面の合成
     question:
       prompt: 単杭の鉛直押込みの極限時に、先端で600kN、周面で合計300kNの上向き抵抗を同時に発揮する。杭の自重を除いた地盤の極限支持力について、正しい結論はどちらか。
       choices:
@@ -3137,83 +577,110 @@ sections:
     conclusion: 極限支持力は600＋300＝900kNです。
     reason: 押し込まれる杭を、先端の土は下から押し返し、周囲の土は杭の側面との摩擦で引き止めます。どちらもこのときは上向きで、同時に発揮する抵抗を足します。
     conditions:
-    - 杭より周囲の地盤が沈むと、その部分の摩擦は下向きに変わります。
+    - 抵抗力はkN、単位面積当たりの抵抗はkN/m²です。足し合わせる前に、それぞれの抵抗を力に直します。
     display_content:
-      rule: 極限支持力は600＋300＝900kNです。
-      applicability:
-      - 押し込まれる杭を、先端の土は下から押し返し、周囲の土は杭の側面との摩擦で引き止めます。どちらもこのときは上向きで、同時に発揮する抵抗を足します。
-      numbers_exceptions:
-      - 杭より周囲の地盤が沈むと、その部分の摩擦は下向きに変わります。
       lesson:
         heading: 杭はどこで荷重を地盤に渡す？
         mistake: 600は先端の分です。支持杭でも、軸の周りの土が受け持つ荷重があります。
         takeaway: 押込み時は先端の押し返しと側面の抵抗を足す。
         diagram: foundation-pile
-        related: structure.foundation.mobilize
+        more_title: 条件を変えるときの注意
+        more: 抵抗力はkN、単位面積当たりの抵抗はkN/m²です。足し合わせる前に、それぞれの抵抗を力に直します。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P4・17（問題コード 18202・06212・18203）
+      title: 12_基礎構造.pdf
+      locator: PDF P4・P17（問題コード 18202・06212）
       supports:
       - statement
       - explanation
       - conditions
-  - id: tip
-    number: 76
-    type: rule
-    tier: 2
-    principle: 砂質地盤で杭の施工法によって変わる先端支持力度
+  - id: f-mobilize
+    number: 19
+    type: principle
+    tier: 1
+    principle: 早く発揮される抵抗
     question:
-      prompt: 杭先端付近の平均Ｎ値がいずれも20の砂質地盤で、打込み杭、先端を根固めするセメントミルク工法の埋込み杭、アースドリル工法の場所打ち杭を比べる。Ｎ値の上限補正がない範囲で、一般的な極限先端支持力度が大きい順について、正しい結論はどちらか。
+      prompt: 鉛直荷重を徐々に増やし、先端と周面で支える杭を押し込む。一般に、小さな沈下の段階で先に極限に近い抵抗を発揮する部分について、正しい結論はどちらか。
       choices:
-        A: 場所打ち、埋込み、打込みの順になる
-        B: 打込み、埋込み、場所打ちの順になる
+        A: 杭の先端である
+        B: 杭の周面である
       correct: B
-    conclusion: 先端では打込み、埋込み、場所打ちの順に大きくなります。
-    reason: 打込みは砂を押し分けて先端周りを締めます。掘って入れる埋込みは先端を固めます。場所打ちは掘削で底が緩みやすく、底の処理も先端抵抗に影響します。
+    conclusion: 一般に周面抵抗のほうが小さな沈下で極限に近づきます。
+    reason: 周面では杭とすぐ隣の土がわずかにずれると摩擦が働きます。先端の抵抗を十分に引き出すには、先端下の広い範囲の土を押し込む必要があります。
+    conditions:
+    - 先端抵抗も初めから生じ得ます。ここでの順序は抵抗が十分な大きさになるまでの沈下量を比べています。
+    display_content:
+      lesson:
+        heading: 杭が少し動いた段階で効くのは？
+        mistake: 最後に先端の負担が大きくても、それが先に極限に達するとは限りません。
+        takeaway: 少しのずれで周面、さらに押して先端の抵抗が育つ。
+        diagram: foundation-mobilize
+        more_title: 条件を変えるときの注意
+        more: 先端抵抗も初めから生じ得ます。ここでの順序は抵抗が十分な大きさになるまでの沈下量を比べています。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P6（問題コード 29201）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_research
+      title: 米国連邦道路庁 設計・施工指針 FHWA-NHI-16-009
+      locator: PDF P265 周面と先端の抵抗の発揮
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.fhwa.dot.gov/engineering/geotech/pubs/gec12/nhi16009_v1.pdf#page=265
+  - id: f-tip
+    number: 20
+    type: rule
+    tier: 1
+    principle: 工法別の先端支持力度
+    question:
+      prompt: 先端付近の平均Ｎ値がいずれも20の砂で在来工法を比べる。埋込みはセメントミルク工法、場所打ちはアースドリル工法とする。極限先端支持力度と、それを同じ安全率で割った先端の許容応力度の大きい順について、正しい結論はどちらか。
+      choices:
+        A: ともに場所打ち、埋込み、打込み
+        B: ともに打込み、埋込み、場所打ち
+      correct: B
+    conclusion: 極限値も許容値も打込み、埋込み、場所打ちの順です。
+    reason: 打込みは砂を押し分けて先端周りを締めます。掘って入れる埋込みは先端を固めます。場所打ちは掘削で底が緩みやすく、底の処理も先端抵抗に影響します。同じ正の安全率で割っても、三つの大小関係は変わりません。
     conditions:
     - 同じ平均Ｎ値の砂で、設問の在来工法の単位面積当たりの比較です。個別に認定された高支持力工法にはその評価を使います。
     display_content:
-      rule: 先端では打込み、埋込み、場所打ちの順に大きくなります。
-      applicability:
-      - 打込みは砂を押し分けて先端周りを締めます。掘って入れる埋込みは先端を固めます。場所打ちは掘削で底が緩みやすく、底の処理も先端抵抗に影響します。
-      numbers_exceptions:
-      - 同じ平均Ｎ値の砂で、設問の在来工法の単位面積当たりの比較です。個別に認定された高支持力工法にはその評価を使います。
       lesson:
         heading: 杭の下の砂が締まる工法は？
-        mistake: 逆順は杭の側面の摩擦で見る関係です。先端では周面の粗さに注目しても決まりません。
+        mistake: 先端の下の砂を強く締める工法を選びます。杭の側面の粗さだけでは先端の強さは決まりません。
         takeaway: 先端は下の砂を締める打込みが大きい。
         diagram: foundation-pile
         table:
         - - 砂での比較
           - 先端
-          - 周面
         - - 打込み
           - 大
-          - 小
         - - 埋込み・固定液あり
-          - 中
           - 中
         - - 場所打ち
           - 小
-          - 大
-        related: structure.foundation.shaft
-    prerequisites:
-    - pile-parts
-    - spt
+      rule: 極限値も許容値も打込み、埋込み、場所打ちの順です。
+      applicability:
+      - 打込みは砂を押し分けて先端周りを締めます。掘って入れる埋込みは先端を固めます。場所打ちは掘削で底が緩みやすく、底の処理も先端抵抗に影響します。同じ正の安全率で割っても、三つの大小関係は変わりません。
+      numbers_exceptions:
+      - 同じ平均Ｎ値の砂で、設問の在来工法の単位面積当たりの比較です。個別に認定された高支持力工法にはその評価を使います。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
+      title: 12_基礎構造.pdf
       locator: PDF P5（問題コード 22232・05203）
       supports:
       - statement
       - explanation
       - conditions
-  - id: shaft
-    number: 77
+  - id: f-shaft
+    number: 21
     type: rule
-    tier: 2
-    principle: 杭周固定液を使う埋込み杭と周面摩擦力度の順序
+    tier: 1
+    principle: 工法別の周面抵抗力度
     question:
       prompt: 周囲の砂の平均Ｎ値がいずれも20の打込み杭、杭周固定液を使うセメントミルク工法の埋込み杭、アースドリル工法の場所打ち杭を比べる。Ｎ値の上限補正がない範囲で、一般的な極限周面摩擦力度が大きい順について、正しい結論はどちらか。
       choices:
@@ -3225,11 +692,6 @@ sections:
     conditions:
     - 周囲が同じＮ値の砂で、設問の工法の周面積当たりの比較です。杭周固定液の有無や個別の工法評価も確認します。
     display_content:
-      rule: 周面では場所打ち、埋込み、打込みの順に大きくなります。
-      applicability:
-      - 掘った孔にコンクリートを打つと地盤の凹凸になじみ、粗い面が土とよくかみ合います。埋込みでは杭周固定液が周囲との隙間を埋めます。打込みの既製杭は表面が比較的滑らかです。
-      numbers_exceptions:
-      - 周囲が同じＮ値の砂で、設問の工法の周面積当たりの比較です。杭周固定液の有無や個別の工法評価も確認します。
       lesson:
         heading: 杭の側面で土が引っ掛かるのは？
         mistake: 打込みを最初にするのは先端での順序です。側面では杭と土の境を見ます。
@@ -3248,125 +710,26 @@ sections:
         - - 場所打ち
           - 小
           - 大
-        related: structure.foundation.tip
-    prerequisites:
-    - pile-parts
-    - spt
+      rule: 周面では場所打ち、埋込み、打込みの順に大きくなります。
+      applicability:
+      - 掘った孔にコンクリートを打つと地盤の凹凸になじみ、粗い面が土とよくかみ合います。埋込みでは杭周固定液が周囲との隙間を埋めます。打込みの既製杭は表面が比較的滑らかです。
+      numbers_exceptions:
+      - 周囲が同じＮ値の砂で、設問の工法の周面積当たりの比較です。杭周固定液の有無や個別の工法評価も確認します。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
+      title: 12_基礎構造.pdf
       locator: PDF P6（問題コード 05204・26233）
       supports:
       - statement
       - explanation
       - conditions
-  - id: tip-n
-    number: 78
-    type: rule
-    tier: 3
-    principle: 告示式に用いる杭先端付近の平均Ｎ値の上限
-    question:
-      prompt: 告示第1113号の打込み杭の先端支持力の式に入れる杭先端付近の平均Ｎ値が、上限を適用する前で68となった。式に使う値について、正しい結論はどちらか。
-      choices:
-        A: 60とする
-        B: 50とする
-      correct: A
-    conclusion: 式には平均Ｎ値の上限60を用います。
-    reason: 先端付近の複数の値から求めた平均を使い、告示に定める範囲に収めます。今回の平均68は60を超えるので、超過分8を先端の強さに上乗せしません。
-    conditions:
-    - 平均が55なら55を使います。個別の認定工法では認定条件を確認します。
-    display_content:
-      rule: 式には平均Ｎ値の上限60を用います。
-      applicability:
-      - 先端付近の複数の値から求めた平均を使い、告示に定める範囲に収めます。今回の平均68は60を超えるので、超過分8を先端の強さに上乗せしません。
-      numbers_exceptions:
-      - 平均が55なら55を使います。個別の認定工法では認定条件を確認します。
-      lesson:
-        heading: 杭先端の平均値はどこで頭打ち？
-        mistake: 50は標準貫入試験の打止め例にも出る数です。試験を止める条件と杭の算定で平均に設ける上限を分けます。
-        takeaway: 先端の告示式では平均後の60が上限。
-        table:
-        - - 平均Ｎ値
-          - 先端の算定値
-        - - '55'
-          - '55'
-        - - '60'
-          - '60'
-        - - '68'
-          - '60'
     prerequisites:
-    - tip
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P7・18（問題コード 29204）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 平成13年国土交通省告示第1113号
-      locator: 支持ぐいの許容支持力・杭先端付近の平均打撃回数
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: pile-limit
-    number: 79
-    type: rule
+    - f-tip
+  - id: f-pile-liquid
+    number: 22
+    type: principle
     tier: 2
-    principle: 杭材と地盤の両方から許容支持力を選ぶ
-    question:
-      prompt: 支持杭1本について、長期の地盤側の許容支持力が1,200kN、杭材側の許容圧縮力が950kNである。両方の制限を満たす鉛直荷重の上限について、正しい結論はどちらか。
-      choices:
-        A: 1,200kNになる
-        B: 950kNになる
-      correct: B
-    conclusion: 地盤と杭材の小さい側、950kNが上限です。
-    reason: 荷重は柱から杭の軸を通り、地盤へ伝わります。地盤が1,200まで受けても、途中の杭が許容できる力は950までです。
-    conditions:
-    - 逆に杭材が1,400まで耐えれば、今度は地盤側の1,200kNで決まります。
-    display_content:
-      rule: 地盤と杭材の小さい側、950kNが上限です。
-      applicability:
-      - 荷重は柱から杭の軸を通り、地盤へ伝わります。地盤が1,200まで受けても、途中の杭が許容できる力は950までです。
-      numbers_exceptions:
-      - 逆に杭材が1,400まで耐えれば、今度は地盤側の1,200kNで決まります。
-      lesson:
-        heading: 土が強ければ杭にも同じだけ載せられる？
-        mistake: 大きい側を選ぶと、荷重が通る途中で先に限界を超えます。二つを足せる並列の抵抗とも異なります。
-        takeaway: 杭体と地盤を順に通る力は弱い側で決める。
-        diagram: foundation-pile-limit
-    prerequisites:
-    - pile-parts
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P8（問題コード 20203）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: notification
-      title: 平成13年国土交通省告示第1113号
-      locator: 支持ぐいの許容支持力・杭先端付近の平均打撃回数
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: government_spec
-      title: 文部科学省 建築構造設計指針・同解説（令和6年3月）
-      locator: 杭基礎の設計
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=85
-  - id: pile-liquid
-    number: 80
-    type: rule
-    tier: 3
-    principle: 液状化層を含む地盤の載荷試験結果と支持杭の安全性
+    principle: 液状化層の鉛直支持力
     question:
       prompt: 支持杭の途中に液状化のおそれのある砂層がある。地震時の鉛直支持力を検討するとき、平常時の鉛直載荷試験の扱いについて、正しい結論はどちらか。
       choices:
@@ -3378,22 +741,16 @@ sections:
     conditions:
     - 液状化しない先端の抵抗や残る層の摩擦、杭材の耐力も照合します。
     display_content:
-      rule: 液状化で周面抵抗が低下する影響を別に調べます。
-      applicability:
-      - 平常時の押込み試験では杭の側面を砂粒が締め付けます。地震で水圧が上がればその押さえが弱まり、同じ摩擦で杭を支えられなくなるおそれがあります。
-      numbers_exceptions:
-      - 液状化しない先端の抵抗や残る層の摩擦、杭材の耐力も照合します。
       lesson:
         heading: 地震前の載荷試験で測れなかったものは？
-        mistake: 通常の安全率を掛けても試験時の土の状態は変わりません。地震で失われる抵抗がどこかを考えます。
+        mistake: 極限支持力を通常の安全率で割っても、試験時の土の状態は変わりません。地震で失われる抵抗がどこかを考えます。
         takeaway: 試験時と地震時で、杭を押さえる土の状態を比べる。
         diagram: foundation-pile
-    prerequisites:
-    - trigger
-    - pile-limit
+        more_title: 条件を変えるときの注意
+        more: 液状化しない先端の抵抗や残る層の摩擦、杭材の耐力も照合します。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
+      title: 12_基礎構造.pdf
       locator: PDF P8（問題コード 28192）
       supports:
       - statement
@@ -3406,11 +763,11 @@ sections:
       - statement
       - explanation
       - conditions
-  - id: pull
-    number: 81
+  - id: f-pull
+    number: 23
     type: rule
-    tier: 2
-    principle: 引抜き抵抗に加算する杭の有効自重
+    tier: 1
+    principle: 引抜きと有効自重
     question:
       prompt: 地下水中の杭の自重が160kN、浮力が60kNである。長期・短期の引抜き抵抗の算定で、周面による抵抗に加算できる杭の自重分について、正しい結論はどちらか。
       choices:
@@ -3422,66 +779,278 @@ sections:
     conditions:
     - 浮力がなければ160kNです。周面抵抗に掛ける係数は荷重の期間に応じて扱います。
     display_content:
-      rule: 長期も短期も有効自重は100kNです。
-      applicability:
-      - 持ち上がろうとする杭を、自重160kNが下へ引き戻します。水も上向きに60kN押すため、差し引き160−60＝100kNだけが抵抗に加わります。
-      numbers_exceptions:
-      - 浮力がなければ160kNです。周面抵抗に掛ける係数は荷重の期間に応じて扱います。
       lesson:
         heading: 水中の杭はどれだけ引抜きに抵抗する？
         mistake: 短期に荷重が作用している間も水圧は消えません。短期だけ全自重を足すと抵抗を過大に見積もります。
         takeaway: 引抜きに効く重さは長期も短期も自重から浮力を引く。
         diagram: foundation-pull
-    prerequisites:
-    - pile-parts
+      rule: 長期も短期も有効自重は100kNです。
+      applicability:
+      - 持ち上がろうとする杭を、自重160kNが下へ引き戻します。水も上向きに60kN押すため、差し引き160−60＝100kNだけが抵抗に加わります。
+      numbers_exceptions:
+      - 浮力がなければ160kNです。周面抵抗に掛ける係数は荷重の期間に応じて扱います。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
+      title: 12_基礎構造.pdf
       locator: PDF P8（問題コード 04212）
       supports:
       - statement
       - explanation
       - conditions
-  - id: drag
-    number: 82
-    type: principle
+- id: steel
+  title: 杭の仕様と選択
+  principles:
+  - id: f-slender
+    number: 24
+    type: rule
     tier: 1
-    principle: 杭に対して沈む地盤と負の摩擦力の向き
+    principle: 長さ径比による低減
     question:
-      prompt: 硬い層まで届く支持杭の上部で、周囲の粘土が杭より大きく沈んだ。粘土から杭に働く摩擦力の向きについて、正しい結論はどちらか。
+      prompt: 周囲の地盤で横移動を拘束された場所打ちコンクリート杭で、地盤・径・工法から確実に施工できる長さを選んだ。通常の設計で杭長を径で割った値の扱いについて、正しい結論はどちらか。
       choices:
-        A: 下向きに杭を引き込む
-        B: 上向きに杭を支える
+        A: この比だけを理由とする杭体の許容圧縮力の低減は要しない
+        B: この比に反比例させて杭体の許容圧縮力を低減する
       correct: A
-    conclusion: 土は杭を下向きに引き込みます。これが負の摩擦力です。
-    reason: 硬い層に先端を置くと、杭の沈下は小さく抑えられます。周囲の粘土が杭に沿って下へずれると、接する側面を同じ向きに引きずります。
+    conclusion: 設問の施工条件では長さ径比だけによる許容圧縮力の低減は通常不要です。
+    reason: 長さ径比は杭長を径で割った細長さの目安です。土に横から支えられ、所定の断面を確実に造れる場所打ち杭では、長さ全体が自由に横へ曲がる柱とは条件が違います。
     conditions:
-    - 逆に杭のほうが土より下へ動く部分では、土は杭を上向きに支えます。
+    - 極めて軟らかい地層や地上への突出があれば、座屈などを別に検討します。
     display_content:
       lesson:
-        heading: 土が杭を追い越して沈むと？
-        mistake: 摩擦が常に荷重を支えてくれると考えず、土と杭のどちらが先に下がるかを比べます。
-        takeaway: 土のほうが沈む場所で杭に下向きの摩擦。
-        diagram: foundation-drag
-        related: structure.foundation.neutral
-        more_title: 条件を変えるときの注意
-        more: 逆に杭のほうが土より下へ動く部分では、土は杭を上向きに支えます。
-    prerequisites:
-    - drain
-    - pile-parts
+        heading: 長さ径比だけで圧縮力を減らす？
+        mistake: 長さ径比の逆数を機械的に掛けても、地盤の横支えや施工の確かさは表せません。
+        takeaway: 細長さに加えて、横支えと確実に施工できる長さを見る。
+        table:
+        - - 杭長
+          - 径
+          - 長さ径比
+        - - 20m
+          - 1m
+          - '20'
+        - - 30m
+          - 1m
+          - '30'
+      rule: 設問の施工条件では長さ径比だけによる許容圧縮力の低減は通常不要です。
+      applicability:
+      - 長さ径比は杭長を径で割った細長さの目安です。土に横から支えられ、所定の断面を確実に造れる場所打ち杭では、長さ全体が自由に横へ曲がる柱とは条件が違います。
+      numbers_exceptions:
+      - 極めて軟らかい地層や地上への突出があれば、座屈などを別に検討します。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P5・18（問題コード 29214・23212）
+      title: 12_基礎構造.pdf
+      locator: PDF P4（問題コード 06211）
       supports:
       - statement
       - explanation
       - conditions
-  - id: same
-    number: 83
+  - id: f-extra-weld
+    number: 25
+    type: rule
+    tier: 2
+    principle: 鋼管杭の溶接継手
+    question:
+      prompt: JIS A 5525に適合する鋼管杭に、必要な性能を満たす溶接継手を一つ設ける。この継手を理由とした杭材の許容応力度の扱いについて、正しい結論はどちらか。
+      choices:
+        A: 継手による低減をしなくてよい
+        B: 継手の数に応じて低減する
+      correct: A
+    conclusion: 規格と性能を満たす溶接継手なら、継いだことによる低減は不要です。
+    reason: 杭の軸力は上下の鋼管をつなぐ溶接部を通ります。指定された鋼管と必要な性能を備えた継手では、継手の数を理由に杭材の許容応力度を下げない扱いが認められます。
+    conditions:
+    - JIS A 5525に適合する鋼管杭の溶接継手です。施工と検査の条件も確認します。
+    display_content:
+      lesson:
+        heading: 鋼管を継ぐと必ず弱く扱う？
+        mistake: 異なる材種や接合方法にも同じ扱いを広げないようにします。
+        takeaway: 杭の規格と継手の種類を組にして判断する。
+      rule: 規格と性能を満たす溶接継手なら、継いだことによる低減は不要です。
+      applicability:
+      - 杭の軸力は上下の鋼管をつなぐ溶接部を通ります。指定された鋼管と必要な性能を備えた継手では、継手の数を理由に杭材の許容応力度を下げない扱いが認められます。
+      numbers_exceptions:
+      - JIS A 5525に適合する鋼管杭の溶接継手です。施工と検査の条件も確認します。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P8（問題コード 20203）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-extra-rust
+    number: 26
+    type: rule
+    tier: 1
+    principle: 鋼管杭の腐食しろ
+    question:
+      prompt: 一般的な鋼管杭を強い酸性でない通常の地盤に設ける。海水や腐食性の排水の影響はなく、防食による省略はしない。外面の腐食を見込む厚さの目安について、正しい結論はどちらか。
+      choices:
+        A: 0.1mm
+        B: 1mm
+      correct: B
+    conclusion: 通常の地盤では外面に1mmの腐食しろを見込みます。
+    reason: 土に触れる鋼は腐食で薄くなるおそれがあります。設計では将来残る板厚で力を受けられるように、元の厚さから見込む減少分を引いて断面を評価します。
+    conditions:
+    - 強い酸性や海水などの影響があるときは別に防食や腐食量を検討します。
+    display_content:
+      lesson:
+        heading: 地中で失う鋼の厚さは？
+        mistake: 1mmは外面の板厚の減少分です。外径の変化量と混同しないようにします。
+        takeaway: 通常の鋼管杭の外面は板厚で1mm。
+      rule: 通常の地盤では外面に1mmの腐食しろを見込みます。
+      applicability:
+      - 土に触れる鋼は腐食で薄くなるおそれがあります。設計では将来残る板厚で力を受けられるように、元の厚さから見込む減少分を引いて断面を評価します。
+      numbers_exceptions:
+      - 強い酸性や海水などの影響があるときは別に防食や腐食量を検討します。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P8（問題コード 07304）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-basement-pile
+    number: 27
+    type: rule
+    tier: 2
+    principle: スラブ底面と杭の支持力加算
+    question:
+      prompt: 地下室付きの支持杭基礎で、地盤沈下により底版との間に隙間が生じ得る。共同支持の解析はしていない。鉛直支持力について、正しい結論はどちらか。
+      choices:
+        A: 底版直下の地盤の支持力を杭の支持力に加える
+        B: 底版直下の地盤の支持力は杭の支持力に加えない
+      correct: B
+    conclusion: 通常の支持杭基礎では底版直下の支持力を加算しません。
+    reason: 硬い層に届く杭が建物を支えたまま、浅い地盤だけが沈むことがあります。底版が地盤から離れれば、底から押し返す力は伝わりません。
+    conditions:
+    - 杭と底版が一緒に抵抗することを、沈下や接触まで含めて評価した基礎は区別します。
+    display_content:
+      lesson:
+        heading: 底版と地盤の間に隙間ができたら？
+        mistake: 建てた時点で接していても、将来も両方が同時に全ての支持力を出せる保証はありません。
+        takeaway: 底版の支持力を足す前に接触が続くか確かめる。
+        diagram: foundation-raft
+      rule: 通常の支持杭基礎では底版直下の支持力を加算しません。
+      applicability:
+      - 硬い層に届く杭が建物を支えたまま、浅い地盤だけが沈むことがあります。底版が地盤から離れれば、底から押し返す力は伝わりません。
+      numbers_exceptions:
+      - 杭と底版が一緒に抵抗することを、沈下や接触まで含めて評価した基礎は区別します。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P4・P17（問題コード 23222）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-extra-basement
+    number: 28
     type: principle
     tier: 2
-    principle: 周囲の粘土と同じだけ沈む摩擦杭と負の摩擦力
+    principle: 地下室と長い杭の荷重
+    question:
+      prompt: 長い支持杭のある建物に地下室を計画する。支持層や杭先端の条件は変わらない。地下室を設けること自体で、杭の鉛直支持に対する安全性が低下すると判断できるかについて、正しい結論はどちらか。
+      choices:
+        A: 地下室があるだけでは判断できない
+        B: 地下室があると一律に低下する
+      correct: A
+    conclusion: 地下室があるだけで鉛直支持の安全性が低下するとは決まりません。
+    reason: 鉛直方向では杭に加わる荷重と、先端や周面で支える力を比べます。地下室の施工で掘り取る土の重さや周面の長さも変わり得るので、地下室の有無だけで余裕の増減は決まりません。
+    conditions:
+    - 杭の支持力と実際の荷重を計画ごとに比べます。
+    display_content:
+      lesson:
+        heading: 地下室だけで安全性が決まる？
+        mistake: 地下外壁が地震時に受ける横向きの抵抗とは別に考えます。
+        takeaway: 地下室の有無だけで鉛直の安全性を決めない。
+        more_title: 条件を変えるときの注意
+        more: 杭の支持力と実際の荷重を計画ごとに比べます。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P5（問題コード 21261）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-deep
+    number: 29
+    type: principle
+    tier: 2
+    principle: 支持層が深い場合の摩擦杭
+    question:
+      prompt: 軟弱層が厚く、硬い支持層まで杭を延ばす工事が極めて高額になる。所要の支持力と沈下の制限を満たす基礎を選ぶとき、正しい結論はどちらか。
+      choices:
+        A: 摩擦杭を候補から除き、支持杭を比較する
+        B: 地盤改良や摩擦杭も比較する
+      correct: B
+    conclusion: 摩擦杭や地盤改良を含めて比較できます。
+    reason: 摩擦杭は長い側面から周囲の土へ荷重を渡します。地盤改良は土を固めるなどして浅い範囲の支持力を高めます。どちらも深い層まで全荷重を運ぶ必要を減らします。
+    conditions:
+    - 地盤や建物に応じた法令の条件を満たし、支持力と沈下を確認できる工法を施工性や費用で比較します。
+    display_content:
+      lesson:
+        heading: 硬い層まで届かない杭で支えられる？
+        mistake: 先端だけで支えると考えると、広い側面で受けられる力や土を改善する方法を見落とします。
+        takeaway: 硬い層が深いときは側面で支える案と地盤を強くする案も調べる。
+        table:
+        - - 方法
+          - 荷重を伝える部分
+        - - 支持杭
+          - 深い層と周面
+        - - 摩擦杭
+          - 主に杭の周面
+        - - 地盤改良
+          - 強くした地盤
+        more_title: 条件を変えるときの注意
+        more: 地盤や建物に応じた法令の条件を満たし、支持力と沈下を確認できる工法を施工性や費用で比較します。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P8（問題コード 21233）
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: drag
+  title: 地盤沈下と杭の軸力
+  principles:
+  - id: f-drag
+    number: 30
+    type: principle
+    tier: 1
+    principle: 支持杭の負の摩擦の要否
+    question:
+      prompt: 硬い砂礫層まで届く支持杭が、今後も圧密沈下する軟弱な粘土層を貫く。杭に比べて粘土が大きく沈むとき、支持力や沈下の検討について、正しい結論はどちらか。
+      choices:
+        A: 粘土が杭を引き下げる負の摩擦力を考慮する
+        B: 杭先端が硬い層に届くので負の摩擦力を省く
+      correct: A
+    conclusion: 沈む粘土が杭を引き下げる負の摩擦力を考慮します。
+    reason: 先端が硬い層に届くと杭は沈みにくくなります。粘土だけが先に下がると、杭の表面を下にこするため、建物の重さに加えて杭に圧縮力が加わります。
+    conditions:
+    - 粘土の圧密が続く期間や範囲を調査し、杭の軸力に加わる下向きの力を見積もります。
+    display_content:
+      lesson:
+        diagram: foundation-downward-friction
+        heading: 硬い層で支えても働く下向きの力は？
+        mistake: 先端が強くても、杭の途中で引き下げる力は残ります。
+        takeaway: 土の沈下が杭を上回ると下向きの摩擦を考える。
+        more_title: 条件を変えるときの注意
+        more: 粘土の圧密が続く期間や範囲を調査し、杭の軸力に加わる下向きの力を見積もります。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P5・P18・P21・P22（問題コード 29214）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-same
+    number: 31
+    type: principle
+    tier: 1
+    principle: 摩擦杭と相対沈下
     question:
       prompt: 軟弱な粘土中の摩擦杭で、圧密による周囲の土と杭の沈下量が各深さで等しい。圧密に伴う負の摩擦力について、正しい結論はどちらか。
       choices:
@@ -3498,24 +1067,21 @@ sections:
         mistake: 圧密が起きたというだけで全長に加えると、両者が一緒に下がる部分まで数えます。
         takeaway: 杭の種類より各深さの沈下量の差を見る。
         diagram: foundation-same
-        related: structure.foundation.drag
         more_title: 条件を変えるときの注意
         more: 摩擦杭でも、ある深さだけ土がさらに沈めば、その部分には負の摩擦力が生じ得ます。
-    prerequisites:
-    - drag
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P5・18（問題コード 29214・23212）
+      title: 12_基礎構造.pdf
+      locator: PDF P5・P18（問題コード 23212）
       supports:
       - statement
       - explanation
       - conditions
-  - id: neutral
-    number: 84
+  - id: f-neutral
+    number: 32
     type: principle
-    tier: 2
-    principle: 負の摩擦力と杭の軸力が最大になる深さ
+    tier: 1
+    principle: 杭軸力が最大になる位置
     question:
       prompt: 支持杭の中立点より上で周面摩擦が下向き、下で上向きに働く。杭自重を無視したとき、圧縮軸力が最大となる位置について、正しい結論はどちらか。
       choices:
@@ -3532,24 +1098,23 @@ sections:
         mistake: 中立点でゼロになるのは相対的なずれです。上から積み上がった軸力はそこで最大になります。
         takeaway: 軸力は下向き摩擦で増え、上向き摩擦で減る。
         diagram: foundation-drag
-        related: structure.foundation.same
-        more_title: 条件を変えるときの注意
-        more: 全長で上向きの抵抗が働き、杭自重が無視できるなら、杭頭の軸力が最大です。
-    prerequisites:
-    - drag
+        more_title: もう一つの見分け方
+        more: 中立点より下で杭の方が土より沈むと、土は杭を上向きに支えます。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P6・18（問題コード 20202）
+      title: 12_基礎構造.pdf
+      locator: PDF P6・P18（問題コード 20202）
       supports:
       - statement
       - explanation
       - conditions
-  - id: drag-term
-    number: 85
+    prerequisites:
+    - f-drag
+  - id: f-drag-term
+    number: 33
     type: rule
-    tier: 3
-    principle: 負の摩擦力を組み合わせる荷重の期間
+    tier: 2
+    principle: 負の摩擦力と短期荷重
     question:
       prompt: 圧密沈下に伴う負の摩擦力について、支持杭の先端地盤と杭材の強度を通常の方法で調べる。主に組み合わせる荷重について、正しい結論はどちらか。
       choices:
@@ -3561,11 +1126,6 @@ sections:
     conditions:
     - この圧密による摩擦の一般的な検討では、一時的な地震時の鉛直荷重まで同時に加えません。
     display_content:
-      rule: 通常、負の摩擦力は長期の鉛直荷重と組み合わせます。
-      applicability:
-      - 軟弱な粘土から水が抜けるにつれて、周囲の土が杭を引き下げます。長くかかる建物の重さにこの力が加わるため、杭材や先端地盤の負担を確かめます。
-      numbers_exceptions:
-      - この圧密による摩擦の一般的な検討では、一時的な地震時の鉛直荷重まで同時に加えません。
       lesson:
         heading: 長い時間をかけて加わる力は？
         mistake: 大きな荷重が出る瞬間だけを追うと、日常的に続く押込みを見逃します。
@@ -3577,21 +1137,26 @@ sections:
           - 負の摩擦力を合算
         - - 短期の増分
           - 同時に加えない
-    prerequisites:
-    - drag
+      rule: 通常、負の摩擦力は長期の鉛直荷重と組み合わせます。
+      applicability:
+      - 軟弱な粘土から水が抜けるにつれて、周囲の土が杭を引き下げます。長くかかる建物の重さにこの力が加わるため、杭材や先端地盤の負担を確かめます。
+      numbers_exceptions:
+      - この圧密による摩擦の一般的な検討では、一時的な地震時の鉛直荷重まで同時に加えません。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P5・18（問題コード 23213）
+      title: 12_基礎構造.pdf
+      locator: PDF P5・P18（問題コード 23213）
       supports:
       - statement
       - explanation
       - conditions
-  - id: coat
-    number: 86
+    prerequisites:
+    - f-drag
+  - id: f-coat
+    number: 34
     type: principle
-    tier: 2
-    principle: 負の摩擦力を低減する杭表面の処理
+    tier: 1
+    principle: 周面の潤滑処理
     question:
       prompt: 圧密沈下する土が支持杭を引き下げる力を減らしたい。杭の上部の周面処理について、正しい結論はどちらか。
       choices:
@@ -3610,24 +1175,22 @@ sections:
         diagram: foundation-coat
         more_title: 条件を変えるときの注意
         more: 下部の上向きの摩擦に支持を期待する場所では、低減処理で必要な抵抗まで失わないようにします。
-    prerequisites:
-    - drag
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P5・18（問題コード 07211）
+      title: 12_基礎構造.pdf
+      locator: PDF P5・P18（問題コード 07211）
       supports:
       - statement
       - explanation
       - conditions
-- id: lateral
-  title: 杭の水平抵抗と曲げ
+- id: fix
+  title: 杭頭の回転と地盤ばね
   principles:
-  - id: beam
-    number: 87
+  - id: f-beam
+    number: 35
     type: principle
-    tier: 2
-    principle: 杭を支える地盤を一様なばねとみなせる条件
+    tier: 1
+    principle: 弾性支承梁の適用条件
     question:
       prompt: 水平力を受ける杭を、深さ方向に一定の地盤ばねで支えた梁とする簡易な弾性支承梁モデルを使いたい。適する地盤条件について、正しい結論はどちらか。
       choices:
@@ -3648,7 +1211,7 @@ sections:
         more: 層ごとの硬さの差が大きければばねを分け、地盤が大きく動くときはばねの地盤側の動きも与えます。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
+      title: 12_基礎構造.pdf
       locator: PDF P6（問題コード 07201）
       supports:
       - statement
@@ -3662,34 +1225,33 @@ sections:
       - explanation
       - conditions
       url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=88
-  - id: fix
-    number: 88
+  - id: f-fix
+    number: 36
     type: principle
     tier: 1
-    principle: 杭頭の回転拘束と杭頭モーメント・水平変位
+    principle: 杭頭固定度と変位
     question:
-      prompt: 一様な弾性地盤の長い杭に同じ杭頭水平力を加える。杭径と材質は変えず、杭頭の回転を自由から固定に変える。杭頭の曲げモーメントの絶対値と水平変位について、正しい結論はどちらか。
+      prompt: 一様な弾性地盤の長い杭に同じ杭頭水平力を加える。杭径と曲げ剛性はそのままに、杭頭の回転を自由から固定に変えた。杭頭の水平変位について、正しい結論はどちらか。
       choices:
-        A: 曲げモーメントは大きく、変位は小さくなる
-        B: 曲げモーメントは小さく、変位は大きくなる
-      correct: A
-    conclusion: 固定すると杭頭の曲げモーメントは増し、水平変位は減ります。
-    reason: ピンなら杭頭は傾くことができ、端部の曲げはゼロです。固定すると傾きを止める回転作用が必要になります。その分、同じ力で横へ押しても杭頭は動きにくくなります。
+        A: 大きくなる
+        B: 小さくなる
+      correct: B
+    conclusion: 杭頭の水平変位は小さくなります。
+    reason: 回転が自由なら杭頭は傾きながら横に動けます。回転を止めると傾きで逃げる動きが抑えられ、同じ力で押しても水平移動が減ります。
     conditions:
-    - 回転を固定しても水平移動はできます。ここでは杭頭に加える水平力をそろえて比較しています。
+    - 杭頭水平力をそろえた比較です。回転だけを固定しても水平移動は残ります。
     display_content:
       lesson:
-        heading: 回転を止めるには何が必要？
-        mistake: 動きが小さいから曲げも小さいと考えがちです。傾きを抑えるために接合部が大きな曲げを受けます。
-        takeaway: 同じ力で回転を止めると杭頭曲げは増し、ずれは減る。
-        diagram: foundation-fix
-        related: structure.foundation.below
+        diagram: foundation-head-drift
+        heading: 回転を止めると横に動ける？
+        mistake: 回転の固定を水平位置の固定と混同しないようにします。
+        takeaway: 同じ力なら回転を止めるほど変位が小さい。
         more_title: 条件を変えるときの注意
-        more: 回転を固定しても水平移動はできます。ここでは杭頭に加える水平力をそろえて比較しています。
+        more: 杭頭水平力をそろえた比較です。回転だけを固定しても水平移動は残ります。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P6・7・19（問題コード 20201・24223・04214）
+      title: 12_基礎構造.pdf
+      locator: PDF P7・P19（問題コード 24223）
       supports:
       - statement
       - explanation
@@ -3702,78 +1264,64 @@ sections:
       - explanation
       - conditions
       url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=90
-  - id: below
-    number: 89
+  - id: f-below
+    number: 37
     type: principle
-    tier: 2
-    principle: 杭頭の固定度と地中部の最大曲げモーメント
+    tier: 1
+    principle: 杭頭固定度と曲げ
     question:
-      prompt: 一様な弾性地盤中の長い杭で、同じ杭頭水平力の下、杭頭固定をピンに変える。杭頭より下で杭頭固定時の端部と逆向きに生じる曲げの最大絶対値について、正しい結論はどちらか。
+      prompt: 同じ地盤の長い杭に同じ水平力を加え、杭頭の回転を拘束する度合いを高める。杭頭そのものに生じる曲げモーメントの絶対値について、正しい結論はどちらか。
       choices:
         A: 大きくなる
         B: 小さくなる
       correct: A
-    conclusion: ピンにすると、地中部で生じる逆向きの曲げの最大値は増えます。
-    reason: 固定では杭頭で回転を抑え、その下で逆向きに曲がります。ピンでは上端が自由に傾くので、同じ水平力による曲げを地中の部分でより多く受け持ちます。
+    conclusion: 固定度を高めるほど杭頭曲げの絶対値が大きくなります。
+    reason: 杭頭が自由に回れば、端部で傾きを止める必要がなく曲げモーメントはゼロです。回転を拘束すると、基礎梁との接合部に傾きを戻す作用が生じます。
     conditions:
-    - ピンにした杭頭そのものの曲げはゼロです。地中で生じる山の大きさとは区別します。
+    - 同じ水平力を受ける長い杭で、杭頭位置の曲げを比べます。
     display_content:
       lesson:
-        heading: 杭頭で曲げを負担しなくなると？
-        mistake: 杭頭で減った曲げが全ての深さで減ると考えると、地中の最大値を見落とします。
-        takeaway: 固定を緩めると端部の曲げは減り、地中の山は高くなる。
-        diagram: foundation-moment
-        related: structure.foundation.soil-spring
-        more_title: 条件を変えるときの注意
-        more: ピンにした杭頭そのものの曲げはゼロです。地中で生じる山の大きさとは区別します。
-    prerequisites:
-    - fix
+        heading: 傾きを止める力はどこに生じる？
+        mistake: 水平変位が小さくても、回転を止めるための曲げは大きくなります。
+        takeaway: 杭頭の固定度が高いと端部の曲げは大きい。
+        diagram: foundation-fix
+        more_title: もう一つの見分け方
+        more: 長い杭で杭頭の固定度を高めると、杭頭の曲げは増えますが、地中部で逆向きに生じる最大曲げの絶対値は小さくなります。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P19
+      title: 12_基礎構造.pdf
+      locator: PDF P6・P7・P19（問題コード 20201・04214）
       supports:
       - statement
       - explanation
       - conditions
-    - kind: government_spec
-      title: 文部科学省 建築構造設計指針・同解説（令和6年3月）
-      locator: 長い杭の式（13.8）〜（13.11）
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=90
-  - id: soil-spring
-    number: 90
+  - id: f-extra-khdisp
+    number: 38
     type: principle
     tier: 1
-    principle: 水平地盤反力係数と杭頭モーメント・水平変位
+    principle: 水平地盤反力係数と変位
     question:
-      prompt: 杭頭の回転を固定した長い杭を弾性支承梁として扱う。同じ杭径、曲げ剛性、杭頭水平力で、一様な水平地盤反力係数だけを大きくする。杭頭の曲げモーメントの絶対値と水平変位について、正しい結論はどちらか。
+      prompt: 杭頭の回転を固定した長い杭で、曲げ剛性、杭径、杭頭水平力を同じにする。水平方向の地盤ばねが硬くなり、水平地盤反力係数が増すと、杭頭水平変位について、正しい結論はどちらか。
       choices:
-        A: 曲げも変位も大きくなる
-        B: 曲げも変位も小さくなる
+        A: 大きくなる
+        B: 小さくなる
       correct: B
-    conclusion: 水平地盤反力係数が大きいと、杭頭の曲げも水平変位も小さくなります。
-    reason: この係数は杭を横に動かした量に対して、地盤がどれだけの圧力で押し返すかを表します。硬い地盤では小さな変位で力が釣り合い、浅い所で支えるので曲げの腕も短くなります。
+    conclusion: 同じ水平力なら杭頭水平変位は小さくなります。
+    reason: 水平地盤反力係数は、杭が横に動いた量に対して土がどれだけの圧力で押し返すかを表します。係数が大きいと少し動くだけで必要な反力が得られます。
     conditions:
-    - 杭頭に同じ水平力を加えた場合です。同じ変位を強制すれば、硬い地盤のほうが大きな力を要します。
+    - 杭の曲げ剛性と幅、杭頭での回転条件をそろえます。
     display_content:
       lesson:
-        heading: 地盤が硬くなるとどこで押し返す？
-        mistake: 押し返しが強いほど曲げも増えると考える前に、力を受け渡す深さが浅くなることに注目します。
-        takeaway: 同じ力なら硬い地盤ほど浅く支え、曲げも変位も減る。
-        related: structure.foundation.fix
-        demo: foundation-soil-spring
+        heading: 地盤が硬いと変位は？
+        mistake: 同じ変位まで押す場合は、逆に硬い地盤ほど大きな力が必要です。
+        takeaway: 同じ力なら硬い地盤ほど変位が小さい。
+        diagram: foundation-spring
         more_title: 条件を変えるときの注意
-        more: 杭頭に同じ水平力を加えた場合です。同じ変位を強制すれば、硬い地盤のほうが大きな力を要します。
-    prerequisites:
-    - fix
+        more: 杭の曲げ剛性と幅、杭頭での回転条件をそろえます。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P6・7（問題コード 07202・07203・19181）
+      title: 12_基礎構造.pdf
+      locator: PDF P6・P7・P20（問題コード 19181・07203）
       supports:
       - statement
       - explanation
@@ -3786,11 +1334,55 @@ sections:
       - explanation
       - conditions
       url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=88
-  - id: diameter
-    number: 91
+  - id: f-soil-spring
+    number: 39
     type: principle
-    tier: 2
-    principle: 杭径と水平地盤反力係数の関係
+    tier: 1
+    principle: 水平地盤反力係数と曲げ
+    question:
+      prompt: 一様な弾性地盤中の長い杭で、杭頭の回転は固定とする。杭径、曲げ剛性、杭頭水平力は一定で、水平地盤反力係数だけを大きくする。杭頭曲げモーメントの絶対値について、正しい結論はどちらか。
+      choices:
+        A: 大きくなる
+        B: 小さくなる
+      correct: B
+    conclusion: 水平地盤反力係数が大きいほど杭頭曲げの絶対値は小さくなります。
+    reason: この係数は杭を横に動かした量に対して、地盤がどれだけの圧力で押し返すかを表します。硬い地盤では小さな変位で力が釣り合い、浅い所で支えるので曲げの腕も短くなります。
+    conditions:
+    - 杭頭に同じ水平力を加えた場合です。同じ変位を強制すれば、硬い地盤のほうが大きな力を要します。
+    display_content:
+      lesson:
+        heading: 地盤が硬くなるとどこで押し返す？
+        mistake: 押し返しが強いほど曲げも増えると考える前に、力を受け渡す深さが浅くなることに注目します。
+        takeaway: 同じ力なら硬い地盤ほど浅く支え、曲げも変位も減る。
+        demo: foundation-soil-spring
+        more_title: 条件を変えるときの注意
+        more: 杭頭に同じ水平力を加えた場合です。同じ変位を強制すれば、硬い地盤のほうが大きな力を要します。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P7・P20（問題コード 07202）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: government_spec
+      title: 文部科学省 建築構造設計指針・同解説（令和6年3月）
+      locator: 杭の特性値（13.6）と長い杭の式（13.8）〜（13.11） PDF P88〜90
+      supports:
+      - statement
+      - explanation
+      - conditions
+      url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=88
+    prerequisites:
+    - f-extra-khdisp
+- id: width
+  title: 杭の径と剛性
+  principles:
+  - id: f-diameter
+    number: 40
+    type: principle
+    tier: 1
+    principle: 杭径と水平地盤反力係数
     question:
       prompt: 一様な地盤に同じ工法で設けた単杭を比較する。地盤の変形係数と基準変位をそろえ、杭幅による補正を行う場合、杭径が大きいほど、正しい結論はどちらか。
       choices:
@@ -3817,24 +1409,14 @@ sections:
           - 約0.35倍
         more_title: 条件を変えるときの注意
         more: 基準係数は杭径の4分の3乗に反比例します。群杭の影響や変位の補正は同じとした比較です。
-    prerequisites:
-    - soil-spring
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P7（問題コード 01214）
+      title: 12_基礎構造.pdf
+      locator: PDF P7・P20（問題コード 01214）
       supports:
       - statement
       - explanation
       - conditions
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問21 肢1
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
     - kind: government_research
       title: 国土技術政策総合研究所 研究報告第76号
       locator: 式（6.1.9）基準水平地盤反力係数
@@ -3843,36 +1425,33 @@ sections:
       - explanation
       - conditions
       url: https://www.nilim.go.jp/lab/bcg/siryou/rpn/rpn0076pdf/kh0076_11.pdf#page=23
-  - id: rigidity
-    number: 92
+  - id: f-rigidity
+    number: 41
     type: principle
     tier: 2
-    principle: 杭の曲げ剛性と杭頭モーメント・水平変位
+    principle: 曲げ剛性と水平変位
     question:
-      prompt: 一様な地盤ばねで支えた長い杭で、杭頭の回転を固定する。杭径と水平地盤反力係数、杭頭水平力を同じにして杭の曲げ剛性だけを大きくするとき、正しい結論はどちらか。
+      prompt: 一様な地盤ばねで支えた長い杭で、杭頭の回転を固定する。杭径、水平地盤反力係数、杭頭水平力をそろえて、杭の曲げ剛性だけを大きくした。杭頭の水平変位について、正しい結論はどちらか。
       choices:
-        A: 杭頭曲げの大きさは増し、水平変位は減る
-        B: 杭頭曲げの大きさも水平変位も減る
+        A: 小さくなる
+        B: 大きくなる
       correct: A
-    conclusion: 杭の曲げ剛性が増すと、杭頭曲げは増し、変位は減ります。
-    reason: 曲げ剛性は同じ曲げに対する曲がりにくさです。硬い杭は浅い所で折れ曲がらず、深い所の土まで使って水平力を受け渡します。力の腕が長くなり、杭頭の回転を抑える曲げは増します。
+    conclusion: 曲げ剛性が大きい杭ほど水平変位は小さくなります。
+    reason: 曲げ剛性は同じ曲げに対する曲がりにくさです。硬い杭は浅い所で折れ曲がらず、深い所の土まで使って水平力を受け渡します。力の腕が長くなり、杭頭の回転を抑える曲げは増します。杭が曲がりにくく、土の抵抗も広く使えるので横移動は減ります。
     conditions:
     - 地盤のばねを硬くした場合は浅い所で支えられ、同じ水平力に対する曲げは逆に小さくなります。
     display_content:
       lesson:
-        heading: 曲がりにくい杭に大きな曲げが生じるのは？
-        mistake: 曲がった形が緩やかでも、硬い材料をその形にするために必要な曲げは大きくなります。
-        takeaway: 同じ力で杭を硬くすると、深くまで効いて曲げが増す。
-        related: structure.foundation.size
+        heading: 杭を硬くすると横に動きにくいのは？
+        mistake: 回転を止めるための曲げが大きくても、杭が硬ければ水平変位は小さくなります。
+        takeaway: 同じ水平力で杭を硬くすると、変位は減り、固定端の曲げは増す。
         demo: foundation-rigidity
         more_title: 条件を変えるときの注意
         more: 地盤のばねを硬くした場合は浅い所で支えられ、同じ水平力に対する曲げは逆に小さくなります。
-    prerequisites:
-    - soil-spring
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P7（問題コード 23224）
+      title: 12_基礎構造.pdf
+      locator: PDF P20
       supports:
       - statement
       - explanation
@@ -3885,11 +1464,42 @@ sections:
       - explanation
       - conditions
       url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=88
-  - id: size
-    number: 93
+  - id: f-extra-width
+    number: 42
     type: principle
     tier: 2
-    principle: 同じ水平力を受ける中実杭の径と杭頭曲げモーメント
+    principle: 杭幅と水平変位
+    question:
+      prompt: 一様な弾性地盤で、長い杭の杭頭の回転を固定する。曲げ剛性、水平地盤反力係数、杭頭水平力を同じとし、地盤を押す杭幅だけを大きくする。杭頭水平変位について、正しい結論はどちらか。
+      choices:
+        A: 大きくなる
+        B: 小さくなる
+      correct: B
+    conclusion: 杭幅を広げると水平変位は小さくなります。
+    reason: 同じだけ杭が動いたとき、水平地盤反力係数が共通なら土の圧力は同じです。幅の広い杭はその圧力を受ける面積が広く、小さな変位で水平力を支えられます。
+    conditions:
+    - 係数と曲げ剛性を固定して幅の影響だけを調べる比較です。
+    display_content:
+      lesson:
+        heading: 同じ圧力でも幅が違うと？
+        mistake: 実際に杭径を変えると、曲げ剛性や係数まで変わる場合があります。
+        takeaway: 圧力が同じなら広い面ほど大きな力を受ける。
+        diagram: foundation-wide-pile
+        more_title: 条件を変えるときの注意
+        more: 係数と曲げ剛性を固定して幅の影響だけを調べる比較です。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P6・P20（問題コード 19181）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-size
+    number: 43
+    type: principle
+    tier: 2
+    principle: 杭径と固定曲げ
     question:
       prompt: 同じ材質の中実円形の長い杭で、径を2倍にする。弾性支承梁モデルで杭頭の回転を固定し、水平地盤反力係数と杭頭水平力をそろえる。杭頭曲げモーメントの絶対値について、正しい結論はどちらか。
       choices:
@@ -3897,7 +1507,7 @@ sections:
         B: 小径のほうが大きい
       correct: A
     conclusion: 同じ水平力なら、条件をそろえた大径杭のほうが杭頭の曲げは大きくなります。
-    reason: 中実円の曲げ剛性は径の4乗に比例するので、径が2倍なら16倍です。係数を一定とした地盤ばねは幅の分だけ2倍。杭の硬さの増加が勝ち、深くまで力が届いて曲げの腕が延びます。
+    reason: 同じ力を受ける中実の円形杭では、径が大きいと曲げにくさが増し、深い所の地盤まで使って抵抗します。杭頭から地盤反力までの距離が長くなり、傾きを抑える曲げも大きくなります。
     conditions:
     - 杭の曲げ剛性を固定して幅だけを変える計算や、中空で厚さの違う杭では同じ倍率を使えません。
     display_content:
@@ -3915,51 +1525,12 @@ sections:
           - 2倍
         - - 曲げの腕
           - 約1.68倍
-        related: structure.foundation.share
         more_title: 条件を変えるときの注意
         more: 杭の曲げ剛性を固定して幅だけを変える計算や、中空で厚さの違う杭では同じ倍率を使えません。
-    prerequisites:
-    - rigidity
-    - diameter
-    sources:
-    - kind: government_spec
-      title: 文部科学省 建築構造設計指針・同解説（令和6年3月）
-      locator: 杭の特性値（13.6）と長い杭の式（13.8）〜（13.11） PDF P88〜90
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=88
-  - id: share
-    number: 94
-    type: principle
-    tier: 2
-    principle: 異径杭が同じ水平変位を受けるときの分担
-    question:
-      prompt: 同じ地盤・工法・材質・長さで径だけが異なる中実円形の長い杭を、剛な基礎梁で結ぶ。杭頭の回転を固定し、両杭が同じ距離だけ水平に移動するとき、正しい結論はどちらか。
-      choices:
-        A: 細い杭が多くの水平力を負担する
-        B: 太い杭が多くの水平力を負担する
-      correct: B
-    conclusion: 太い杭がより大きな水平力を負担します。
-    reason: 剛な梁につながる杭頭は一緒に動きます。曲がりにくい太い杭を同じ距離だけ動かすには、より大きな力が必要です。杭頭の回転を止める曲げも大きくなります。
-    conditions:
-    - 各杭を別々に同じ力で押す試験なら、細い杭のほうが大きく動きます。
-    display_content:
-      lesson:
-        heading: 同じ距離を動かすのに力が要るのは？
-        mistake: 細い杭のほうが動きやすいことと、多くの力を引き受けることは別です。分担を決める条件は変位が等しいことです。
-        takeaway: 同じ変位なら硬い杭ほど力を引き受ける。
-        diagram: foundation-share
-        related: structure.foundation.rigidity
-        more_title: 条件を変えるときの注意
-        more: 各杭を別々に同じ力で押す試験なら、細い杭のほうが大きく動きます。
-    prerequisites:
-    - fix
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P7（問題コード 21224）
+      title: 12_基礎構造.pdf
+      locator: PDF P7・P20（問題コード 23224）
       supports:
       - statement
       - explanation
@@ -3972,11 +1543,49 @@ sections:
       - explanation
       - conditions
       url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=88
-  - id: seismic
-    number: 95
-    type: rule
+    prerequisites:
+    - f-diameter
+  - id: f-extra-joint
+    number: 44
+    type: principle
+    tier: 2
+    principle: 同じ建物で径が異なる杭の固定曲げ
+    question:
+      prompt: 同じ材質と工法で径が異なる中実円形の長い杭を、剛な基礎で一体にした。地盤と杭長は同じで、杭頭の回転を固定して同じだけ水平移動させる。杭頭固定曲げモーメントの絶対値が大きい側について、正しい結論はどちらか。
+      choices:
+        A: 小径の杭
+        B: 大径の杭
+      correct: B
+    conclusion: 大径杭のほうが杭頭固定曲げの絶対値が大きくなります。
+    reason: 径が大きいほど曲げにくく、同じだけ横に動かすために大きな力が必要です。剛な基礎ではその杭がより大きな力を引き受け、杭頭の回転を止める曲げも大きくなります。
+    conditions:
+    - 同じ地盤の中実円形杭で材質と杭長をそろえています。
+    display_content:
+      lesson:
+        heading: 一体の基礎では何が同じになる？
+        mistake: 基礎でつながれた杭の水平変位が同じでも、水平力まで等しいとは限りません。
+        takeaway: 同じ変位なら硬い杭ほど力を多く負担する。
+        diagram: foundation-share
+        more_title: 条件を変えるときの注意
+        more: 同じ地盤の中実円形杭で材質と杭長をそろえています。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P7・P20（問題コード 21224）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    prerequisites:
+    - f-size
+- id: quake
+  title: 地震時の地盤と杭
+  principles:
+  - id: f-seismic
+    number: 45
+    type: principle
     tier: 1
-    principle: 応答変位法で杭頭の力とともに与えるもの
+    principle: 応答変位法の二つの作用
     question:
       prompt: 地震で軟弱な地盤が横に動く。応答変位法で杭の曲げを求めるために与える作用について、正しい結論はどちらか。
       choices:
@@ -3988,20 +1597,17 @@ sections:
     conditions:
     - 地層の硬さが急に変わる境では、杭頭から離れていても曲げが大きくなることがあります。
     display_content:
-      rule: 応答変位法では杭頭の慣性力と地盤の変位をともに考えます。
-      applicability:
-      - 上の建物が揺れると杭頭が横から押されます。同時に、杭の途中では地層ごとに違う動きが杭を横から押します。地盤と杭のずれに応じて生じる力を計算します。
-      numbers_exceptions:
-      - 地層の硬さが急に変わる境では、杭頭から離れていても曲げが大きくなることがあります。
       lesson:
         heading: 地震で杭を曲げる二つの動きは？
         mistake: 建物からの力だけでは、地盤に引きずられて曲がる分を拾えません。
         takeaway: 上からの力と、横からの地盤の動きを重ねて考える。
         diagram: foundation-quake
+        more_title: 条件を変えるときの注意
+        more: 地層の硬さが急に変わる境では、杭頭から離れていても曲げが大きくなることがあります。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P4・5・17（問題コード 07204・04213・20204・21261）
+      title: 12_基礎構造.pdf
+      locator: PDF P4・P5・P17・P20（問題コード 20204・07204・04213）
       supports:
       - statement
       - explanation
@@ -4014,11 +1620,11 @@ sections:
       - explanation
       - conditions
       url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=88
-  - id: spring-loss
-    number: 96
+  - id: f-spring-loss
+    number: 46
     type: principle
-    tier: 2
-    principle: 液状化する層での杭の水平抵抗
+    tier: 1
+    principle: 液状化層の地盤ばね
     question:
       prompt: 杭の中間に液状化のおそれのある層がある。地震時の水平抵抗を地盤ばねで評価するとき、この層について、正しい結論はどちらか。
       choices:
@@ -4037,20 +1643,10 @@ sections:
         diagram: foundation-loss
         more_title: 条件を変えるときの注意
         more: 程度に応じて低減し、地盤自体が動く影響も調べます。隣の非液状化層まで一律に弱めるわけではありません。
-    prerequisites:
-    - trigger
-    - soil-spring
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P7（問題コード 02212）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P22
+      title: 12_基礎構造.pdf
+      locator: PDF P7・P20・P21・P22（問題コード 02212）
       supports:
       - statement
       - explanation
@@ -4063,11 +1659,11 @@ sections:
       - explanation
       - conditions
       url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=80
-  - id: exposure
-    number: 97
+  - id: f-exposure
+    number: 47
     type: principle
-    tier: 3
-    principle: 地盤沈下で杭が突出する場合の水平抵抗
+    tier: 1
+    principle: 地盤沈下で生じる杭の突出
     question:
       prompt: 周辺の地盤が将来沈み、支持杭の上部1mが地表から突出すると予想される。杭の水平抵抗の検討について、正しい結論はどちらか。
       choices:
@@ -4086,22 +1682,19 @@ sections:
         diagram: foundation-exposure
         more_title: 条件を変えるときの注意
         more: 地表と杭が同じだけ下がるなら、この原因で突出長は増えません。
-    prerequisites:
-    - soil-spring
-    - drag
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
+      title: 12_基礎構造.pdf
       locator: PDF P6（問題コード 01202）
       supports:
       - statement
       - explanation
       - conditions
-  - id: near-slope
-    number: 98
+  - id: f-near-slope
+    number: 48
     type: principle
-    tier: 3
-    principle: 斜面近くの杭が負担する水平せん断力
+    tier: 1
+    principle: 斜面側の水平抵抗
     question:
       prompt: 斜面上部で同じ杭を剛な基礎梁で結び、斜面に向かって同じだけ水平移動させる。斜面に近い杭だけ前面の地盤抵抗が小さい場合、負担せん断力について、正しい結論はどちらか。
       choices:
@@ -4120,21 +1713,22 @@ sections:
         diagram: foundation-slope-pile
         more_title: 条件を変えるときの注意
         more: 杭ごとに同じ力を加えるなら、今度は斜面に近い側の変位が大きくなります。
-    prerequisites:
-    - share
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
+      title: 12_基礎構造.pdf
       locator: PDF P8（問題コード 07212）
       supports:
       - statement
       - explanation
       - conditions
-  - id: embed
-    number: 99
-    type: rule
-    tier: 2
-    principle: 地下外壁による地震時水平力の分担と低減条件
+- id: basement
+  title: 地下室と水平力
+  principles:
+  - id: f-embed
+    number: 49
+    type: principle
+    tier: 1
+    principle: 地下室と杭の水平分担
     question:
       prompt: 地下室をもつ杭基礎で、地下外壁は周辺地盤に密着している。地震時の水平力の伝わり方について、正しい結論はどちらか。
       choices:
@@ -4144,25 +1738,19 @@ sections:
     conclusion: 外壁から周囲の地盤に伝わる分と、杭の分担を検討できます。
     reason: 地下室が横へ動くと、進む側の外壁が地盤を押し、側面では摩擦も働きます。この抵抗を評価できれば、建物の水平力の一部は杭を経ずに地盤へ伝わります。
     conditions:
-    - 2019年の建築基礎構造設計指針では慣性力の一律の低減を行いません。根入れ効果を見込む場合は、用いる設計法の適用条件と接触を確認します。
+    - 地下外壁が土に接し、地盤の抵抗を期待できる場合です。隙間が予想される場合は分担を見直します。
     display_content:
-      rule: 外壁から周囲の地盤に伝わる分と、杭の分担を検討できます。
-      applicability:
-      - 地下室が横へ動くと、進む側の外壁が地盤を押し、側面では摩擦も働きます。この抵抗を評価できれば、建物の水平力の一部は杭を経ずに地盤へ伝わります。
-      numbers_exceptions:
-      - 2019年の建築基礎構造設計指針では慣性力の一律の低減を行いません。根入れ効果を見込む場合は、用いる設計法の適用条件と接触を確認します。
       lesson:
         heading: 地下外壁からも地震力が伝わる？
-        mistake: 底版の鉛直支持力を加算しない扱いを、そのまま横向きの伝達にも当てはめると外壁の働きを見落とします。
-        takeaway: 鉛直は底の接触、水平は側面の抵抗を調べる。
+        mistake: 地下外壁が接する周囲の地盤にも水平力を渡せます。外壁と土に隙間があるとこの効果は弱まります。
+        takeaway: 横向きの力を杭と地下外壁の二つの経路に分ける。
         diagram: foundation-embed
-        related: structure.foundation.height
-    prerequisites:
-    - movement
+        more_title: 条件を変えるときの注意
+        more: 地下外壁が土に接し、地盤の抵抗を期待できる場合です。隙間が予想される場合は分担を見直します。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P6・19（問題コード 01213・23223）
+      title: 12_基礎構造.pdf
+      locator: PDF P6・P19（問題コード 23223）
       supports:
       - statement
       - explanation
@@ -4175,13 +1763,79 @@ sections:
       - explanation
       - conditions
       url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=89
-  - id: height
-    number: 100
+  - id: f-extra-guide
+    number: 50
     type: rule
-    tier: 3
-    principle: 地下の根入れが同じときの建物高さと低減効果
+    tier: 1
+    principle: 基礎指針での慣性力の低減
     question:
-      prompt: 2025年版建築物の構造関係技術基準解説書に示される根入れ効果を考慮し、低減率が限度に達していない。根入れ深さと地盤を同じにして地上高さを大きくするとき、杭頭水平力を低減できる割合について、正しい結論はどちらか。
+      prompt: 日本建築学会『建築基礎構造設計指針』2019年版の方法で杭応力を評価する。地下部分の周囲の土の抵抗を期待して、杭頭に与える建物慣性力をあらかじめ低減するかについて、正しい結論はどちらか。
+      choices:
+        A: この方法では低減しない
+        B: 根入れ深さに応じて簡易式で低減する
+      correct: A
+    conclusion: 2019年版の建築基礎構造設計指針では、建物慣性力を先に低減しません。
+    reason: 地震で建物が動くと、地下外壁と周囲の地盤もそれぞれ動きます。土が常に期待した抵抗を出すとは限らないため、この指針の方法では最初に決まった割合を差し引きません。
+    conditions:
+    - 日本建築学会の2019年版の方法に限定しています。
+    display_content:
+      lesson:
+        heading: どの指針で慣性力を扱う？
+        mistake: 別の設計法で根入れ効果を評価できる場合とは分けて読みます。
+        takeaway: 基礎指針2019の杭応力評価は慣性力をそのまま用いる。
+      rule: 2019年版の建築基礎構造設計指針では、建物慣性力を先に低減しません。
+      applicability:
+      - 地震で建物が動くと、地下外壁と周囲の地盤もそれぞれ動きます。土が常に期待した抵抗を出すとは限らないため、この指針の方法では最初に決まった割合を差し引きません。
+      numbers_exceptions:
+      - 日本建築学会の2019年版の方法に限定しています。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P6・P19（問題コード 01213）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-extra-embed
+    number: 51
+    type: rule
+    tier: 1
+    principle: 技術基準解説書の根入れ効果
+    question:
+      prompt: 2025年版『建築物の構造関係技術基準解説書』で、地下外壁と地盤の接触など根入れ効果を評価できる条件を満たす。地震時の杭頭水平力の扱いについて、正しい結論はどちらか。
+      choices:
+        A: 根入れによる低減は認められない
+        B: 周囲の抵抗に応じた低減を見込める
+      correct: B
+    conclusion: 解説書の条件を満たせば杭頭水平力の低減を見込めます。
+    reason: 建物が横に動くと地下外壁が周囲の地盤を押し、その反力が水平力の一部を受け持ちます。この分担を適切に評価できれば杭頭に伝わる力は減ります。
+    conditions:
+    - 2025年版の技術基準解説書で、周囲の抵抗を期待できる条件に限ります。
+    display_content:
+      lesson:
+        heading: 地下外壁で受け持てる分は？
+        mistake: 地下室があるというだけで一律に力を差し引くことはできません。
+        takeaway: 適用する資料を読み、根入れと地盤の条件を確認する。
+      rule: 解説書の条件を満たせば杭頭水平力の低減を見込めます。
+      applicability:
+      - 建物が横に動くと地下外壁が周囲の地盤を押し、その反力が水平力の一部を受け持ちます。この分担を適切に評価できれば杭頭に伝わる力は減ります。
+      numbers_exceptions:
+      - 2025年版の技術基準解説書で、周囲の抵抗を期待できる条件に限ります。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P6・P19（問題コード 01213）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-height
+    number: 52
+    type: rule
+    tier: 1
+    principle: 高さによる低減割合の違い
+    question:
+      prompt: 2025年版建築物の構造関係技術基準解説書に示される根入れ効果を考慮し、変更前後とも低減率はゼロを超え、上限未満である。根入れ深さと地盤を同じにして地上高さを大きくするとき、杭頭水平力を低減できる割合について、正しい結論はどちらか。
       choices:
         A: 割合は小さくなる
         B: 割合は大きくなる
@@ -4189,25 +1843,22 @@ sections:
     conclusion: 地上高さが大きいほど、根入れによる低減の割合は小さくなります。
     reason: 根入れが同じなら、地上の高さに対して地中に入った部分は相対的に浅くなります。設問の方法では周囲の土に任せられる割合が下がり、杭側に残す割合が増します。
     conditions:
-    - 適用範囲内での比較です。文部科学省の式（13.7）では分担率の上限は0.7、根入れ深さは原則2m以上です。埋戻し土の強度・変形特性を原地盤より良好に施工する場合は2m未満にも適用できます。
+    - 解説書で周囲の抵抗を見込める場合で、変更前後とも低減率の限度に達しない範囲です。
     display_content:
-      rule: 地上高さが大きいほど、根入れによる低減の割合は小さくなります。
-      applicability:
-      - 根入れが同じなら、地上の高さに対して地中に入った部分は相対的に浅くなります。設問の方法では周囲の土に任せられる割合が下がり、杭側に残す割合が増します。
-      numbers_exceptions:
-      - 適用範囲内での比較です。文部科学省の式（13.7）では分担率の上限は0.7、根入れ深さは原則2m以上です。埋戻し土の強度・変形特性を原地盤より良好に施工する場合は2m未満にも適用できます。
       lesson:
         heading: 同じ地下室でも地上が高くなると？
         mistake: 建物が高いほど地震力そのものが変わっても、地下外壁の深さは増えていません。比べるのは割合です。
         takeaway: 根入れ一定で地上が高いほど低減の割合は小さい。
         diagram: foundation-building-height
-        related: structure.foundation.embed
-    prerequisites:
-    - embed
+      rule: 地上高さが大きいほど、根入れによる低減の割合は小さくなります。
+      applicability:
+      - 根入れが同じなら、地上の高さに対して地中に入った部分は相対的に浅くなります。設問の方法では周囲の土に任せられる割合が下がり、杭側に残す割合が増します。
+      numbers_exceptions:
+      - 解説書で周囲の抵抗を見込める場合で、変更前後とも低減率の限度に達しない範囲です。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P6・19（問題コード 07213）
+      title: 12_基礎構造.pdf
+      locator: PDF P6・P19（問題コード 07213）
       supports:
       - statement
       - explanation
@@ -4220,14 +1871,16 @@ sections:
       - explanation
       - conditions
       url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=89
+    prerequisites:
+    - f-extra-embed
 - id: group
-  title: 群杭と基礎形式の選択
+  title: 群杭と杭長の違い
   principles:
-  - id: group-load
-    number: 101
+  - id: f-group-load
+    number: 53
     type: principle
     tier: 2
-    principle: 近接する摩擦杭の群杭効果と鉛直支持力
+    principle: 近接する摩擦杭の鉛直支持
     question:
       prompt: 粘土中の摩擦杭を近い間隔で多数並べる。杭同士の影響が無視できない場合、鉛直押込み支持力について、正しい結論はどちらか。
       choices:
@@ -4244,14 +1897,11 @@ sections:
         mistake: 単杭の抵抗をそのまま足すと、一緒に動く内側の土にも独立した抵抗を期待してしまいます。
         takeaway: 群杭は一本の周りと杭群の外周の両方で調べる。
         diagram: foundation-block
-        related: structure.foundation.group-pull
         more_title: 条件を変えるときの注意
         more: 十分に離れ、互いの影響が小さければ、単杭の支持力を基に合計しやすくなります。
-    prerequisites:
-    - pile-parts
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
+      title: 12_基礎構造.pdf
       locator: PDF P9（問題コード 28194）
       supports:
       - statement
@@ -4265,11 +1915,11 @@ sections:
       - explanation
       - conditions
       url: https://www.fhwa.dot.gov/engineering/geotech/pubs/gec12/nhi16009_v1.pdf#page=332
-  - id: group-settle
-    number: 102
+  - id: f-group-settle
+    number: 54
     type: principle
-    tier: 2
-    principle: １本当たりの荷重が同じ単杭と群杭の沈下量
+    tier: 1
+    principle: 杭間隔と沈下量
     question:
       prompt: 同じ圧縮性地盤に同じ杭を設け、1本当たりの鉛直荷重を等しくする。応力の及ぶ範囲が重なる群杭の沈下量について、正しい結論はどちらか。
       choices:
@@ -4288,21 +1938,19 @@ sections:
         diagram: foundation-group
         more_title: 条件を変えるときの注意
         more: 間隔が広く影響範囲が重ならなければ差は小さくなります。総荷重をそろえた比較でも条件が変わります。
-    prerequisites:
-    - group-load
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
+      title: 12_基礎構造.pdf
       locator: PDF P9（問題コード 05202）
       supports:
       - statement
       - explanation
       - conditions
-  - id: group-pull
-    number: 103
+  - id: f-group-pull
+    number: 55
     type: rule
-    tier: 3
-    principle: 群杭の引抜きで比較する二つの抵抗力
+    tier: 2
+    principle: 群杭の引抜き抵抗
     question:
       prompt: 近接する杭の引抜き抵抗力が各単杭の合計で1,500kN、杭群とその間の土を一体としたブロックで1,100kNと評価された。同じ安全率を適用する前の群杭の引抜き抵抗力について、正しい結論はどちらか。
       choices:
@@ -4314,39 +1962,67 @@ sections:
     conditions:
     - 一塊の抵抗が1,800kNなら先に各杭が抜けるので、合計1,500kNが上限です。
     display_content:
-      rule: 小さい側の1,100kNを採ります。
-      applicability:
-      - 1本ずつなら合計1,500kNまで抵抗しても、その前に杭と間の土がまとめて持ち上がります。先に動ける仕組みのほうで限界が決まります。
-      numbers_exceptions:
-      - 一塊の抵抗が1,800kNなら先に各杭が抜けるので、合計1,500kNが上限です。
       lesson:
         heading: 一塊で先に抜けるならどちらを使う？
         mistake: 二つは競い合う破壊の仕方です。大きいほうに達する前に小さい側で抜けてしまいます。
         takeaway: 引抜きは単杭の合計とブロックの小さい側。
         diagram: foundation-pull-block
-        related: structure.foundation.group-load
-    prerequisites:
-    - pull
-    - group-load
+      rule: 小さい側の1,100kNを採ります。
+      applicability:
+      - 1本ずつなら合計1,500kNまで抵抗しても、その前に杭と間の土がまとめて持ち上がります。先に動ける仕組みのほうで限界が決まります。
+      numbers_exceptions:
+      - 一塊の抵抗が1,800kNなら先に各杭が抜けるので、合計1,500kNが上限です。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
+      title: 12_基礎構造.pdf
       locator: PDF P9（問題コード 19185）
       supports:
       - statement
       - explanation
       - conditions
-  - id: group-h
-    number: 104
+  - id: f-group-h
+    number: 56
+    type: principle
+    tier: 2
+    principle: 群杭と水平地盤反力係数
+    question:
+      prompt: 同じ杭を近接配置し、水平力で変形する地盤の範囲が重なる。群杭全体の水平地盤反力係数は、各杭を独立した単杭と仮定したときの係数の総和に比べて、正しい結論はどちらか。
+      choices:
+        A: 小さくなる
+        B: 大きくなる
+      correct: A
+    conclusion: 群杭の水平地盤反力係数は一般に単杭の係数の総和を下回ります。
+    reason: 隣り合う杭は同じ土の一部を一緒に動かします。一本ずつ独立に地盤の抵抗を足すと、その重なる部分に二重に支えを期待することになります。
+    conditions:
+    - 間隔が広くなると互いの影響は小さくなります。
+    display_content:
+      lesson:
+        heading: 単杭の係数をそのまま足せる？
+        mistake: 群全体を単杭一本と比べるのではなく、単杭の係数を本数分足した値と比べます。
+        takeaway: 影響範囲が重なると係数の単純な加算は過大になる。
+        more_title: 条件を変えるときの注意
+        more: 間隔が広くなると互いの影響は小さくなります。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P9（問題コード 25244・06213）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    prerequisites:
+    - f-extra-group
+  - id: f-extra-group
+    number: 57
     type: principle
     tier: 1
-    principle: 群杭１本当たりの水平抵抗と単杭の違い
+    principle: 群杭の一本当たり水平抵抗
     question:
-      prompt: 同じ杭を水平力の方向に近接して並べ、各杭が変形させる地盤の範囲が重なる。独立した単杭との比較で、群杭1本当たりの同じ杭頭変位での平均水平抵抗について、正しい結論はどちらか。
+      prompt: 近い間隔の群杭と離れた同じ単杭を比べる。地盤に影響する範囲が重なり合う群杭を単杭と同じだけ水平に動かした。群杭の1本当たりの水平抵抗の一般的な傾向について、正しい結論はどちらか。
       choices:
-        A: 単杭より大きくなりやすい
-        B: 単杭より小さくなりやすい
-      correct: B
+        A: 単杭より小さくなる
+        B: 単杭より大きくなる
+      correct: A
     conclusion: 群杭1本当たりの平均水平抵抗は単杭より小さくなりやすいです。
     reason: 杭を横に押すと前方の土が動きます。杭が近いと隣の杭が押そうとする土もすでに動くので、杭と土の相対的なずれが減り、押し返しも小さくなります。
     conditions:
@@ -4359,29 +2035,19 @@ sections:
         diagram: foundation-group-h
         more_title: 条件を変えるときの注意
         more: 間隔や加力方向によって影響は変わります。前列と後列で負担が同じとも限りません。
-    prerequisites:
-    - soil-spring
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P9（問題コード 06213・25244）
+      title: 12_基礎構造.pdf
+      locator: PDF P9（問題コード 06213）
       supports:
       - statement
       - explanation
       - conditions
-    - kind: government_spec
-      title: 文部科学省 建築構造設計指針・同解説（令和6年3月）
-      locator: 13.6 杭基礎の耐震設計
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.mext.go.jp/content/20210409-mxt_bousai-100001899_3.pdf#page=88
-  - id: length
-    number: 105
+  - id: f-length
+    number: 58
     type: principle
     tier: 2
-    principle: 支持層の傾斜による杭長差と不同沈下
+    principle: 杭長差と不同沈下
     question:
       prompt: 傾斜した支持層に達する同一断面・同一材質の杭に大きな長さの差がある。全ての杭に同じ圧縮軸力が全長にわたって作用し、先端の沈下が等しいとき、正しい結論はどちらか。
       choices:
@@ -4398,182 +2064,142 @@ sections:
         mistake: 同径で等しいのは単位長さ当たりの縮みです。先端が同じだけ動いても全長の縮みは異なります。
         takeaway: 杭頭の沈下は先端の沈下に杭の縮みを足す。
         diagram: foundation-length
-        related: structure.foundation.uneven
         more_title: 条件を変えるときの注意
         more: 実際に周面で荷重を伝える杭では軸力が深さで変わるので、各区間の縮みを合計します。
-    prerequisites:
-    - differential
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
+      title: 12_基礎構造.pdf
       locator: PDF P8（問題コード 20224）
       supports:
       - statement
       - explanation
       - conditions
-  - id: slender
-    number: 106
-    type: rule
-    tier: 3
-    principle: 施工が確実な範囲の杭長径比と許容圧縮力
-    question:
-      prompt: 周囲の地盤で横移動を拘束された場所打ちコンクリート杭で、地盤・径・工法から確実に施工できる長さを選んだ。通常の設計で杭長を径で割った値の扱いについて、正しい結論はどちらか。
-      choices:
-        A: この比だけを理由とする杭体の許容圧縮力の低減は要しない
-        B: この比に反比例させて杭体の許容圧縮力を低減する
-      correct: A
-    conclusion: 設問の施工条件では長さ径比だけによる許容圧縮力の低減は通常不要です。
-    reason: 長さ径比は杭長を径で割った細長さの目安です。土に横から支えられ、所定の断面を確実に造れる場所打ち杭では、長さ全体が自由に横へ曲がる柱とは条件が違います。
-    conditions:
-    - 極めて軟らかい地層や地上への突出があれば、座屈などを別に検討します。
-    display_content:
-      rule: 設問の施工条件では長さ径比だけによる許容圧縮力の低減は通常不要です。
-      applicability:
-      - 長さ径比は杭長を径で割った細長さの目安です。土に横から支えられ、所定の断面を確実に造れる場所打ち杭では、長さ全体が自由に横へ曲がる柱とは条件が違います。
-      numbers_exceptions:
-      - 極めて軟らかい地層や地上への突出があれば、座屈などを別に検討します。
-      lesson:
-        heading: 長さ径比だけで圧縮力を減らす？
-        mistake: 長さ径比の逆数を機械的に掛けても、地盤の横支えや施工の確かさは表せません。
-        takeaway: 細長さに加えて、横支えと確実に施工できる長さを見る。
-        table:
-        - - 杭長
-          - 径
-          - 長さ径比
-        - - 20m
-          - 1m
-          - '20'
-        - - 30m
-          - 1m
-          - '30'
-    prerequisites:
-    - pile-limit
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P4（問題コード 06211）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: basement-pile
-    number: 107
+  - id: f-extra-short
+    number: 59
     type: principle
     tier: 1
-    principle: 支持杭基礎のスラブ底面と鉛直支持力
+    principle: 杭長差と水平力の分担
     question:
-      prompt: 地下室付きの支持杭基礎で、地盤沈下により底版との間に隙間が生じ得る。共同支持の解析はしていない。鉛直支持力について、正しい結論はどちらか。
+      prompt: 支持層が傾くため、同径の支持杭の長さに差があり、水平剛性も異なる。剛な基礎で杭頭をつなぎ、同じだけ水平に動かすとき、各杭の水平力の分担について、正しい結論はどちらか。
       choices:
-        A: 底版直下の地盤の支持力を杭の支持力に加える
-        B: 底版直下の地盤の支持力は杭の支持力に加えない
+        A: 杭径が同じなので均等に分ける
+        B: 各杭の水平剛性に応じて分ける
       correct: B
-    conclusion: 通常の支持杭基礎では底版直下の支持力を加算しません。
-    reason: 硬い層に届く杭が建物を支えたまま、浅い地盤だけが沈むことがあります。底版が地盤から離れれば、底から押し返す力は伝わりません。
+    conclusion: 各杭の水平剛性に応じて力を分けます。
+    reason: 水平剛性は杭頭を同じだけ横に動かすのに必要な力を表します。基礎が一体であれば、動きにくい杭ほど大きな力を受け持ちます。
     conditions:
-    - 杭と底版が一緒に抵抗することを、沈下や接触まで含めて評価した基礎は区別します。
+    - 長さの違いが水平剛性に影響する場合です。どちらも十分長い杭なら差が小さいこともあります。
     display_content:
       lesson:
-        heading: 底版と地盤の間に隙間ができたら？
-        mistake: 建てた時点で接していても、将来も両方が同時に全ての支持力を出せる保証はありません。
-        takeaway: 底版の支持力を足す前に接触が続くか確かめる。
-        diagram: foundation-raft
-        related: structure.foundation.raft
-        more_title: 条件を変えるときの注意
-        more: 杭と底版が一緒に抵抗することを、沈下や接触まで含めて評価した基礎は区別します。
-    prerequisites:
-    - pile-parts
+        diagram: foundation-uneven
+        heading: 同じだけ動く杭の分担は？
+        mistake: 杭径をそろえても、杭の長さや地層が違えば剛性まで同じとは限りません。
+        takeaway: 同じ変位に必要な力は水平剛性で変わる。
+        more_title: もう一つの見分け方
+        more: 短い杭の水平剛性が高ければ、同じ横移動で短い杭の方が大きな力を負担します。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P4・17（問題コード 23222）
+      title: 12_基礎構造.pdf
+      locator: PDF P8（問題コード 01203）
       supports:
       - statement
       - explanation
       - conditions
-  - id: deep
-    number: 108
-    type: rule
-    tier: 3
-    principle: 良好な支持層が極めて深い敷地で比較する基礎形式
+  - id: f-uneven
+    number: 60
+    type: principle
+    tier: 1
+    principle: 傾斜支持層でのねじれ
     question:
-      prompt: 軟弱層が厚く、硬い支持層まで杭を延ばす工事が極めて高額になる。所要の支持力と沈下の制限を満たす基礎を選ぶとき、正しい結論はどちらか。
+      prompt: 傾斜した支持層に届く短い杭が平面の東側、長い杭が西側に集まる。水平抵抗の中心が建物の重心より東に偏るとき、南北方向の地震力に対して追加で注意する点について、正しい結論はどちらか。
       choices:
-        A: 摩擦杭を候補から除き、支持杭を比較する
-        B: 地盤改良や摩擦杭も比較する
-      correct: B
-    conclusion: 摩擦杭や地盤改良を含めて比較できます。
-    reason: 摩擦杭は長い側面から周囲の土へ荷重を渡します。地盤改良は土を固めるなどして浅い範囲の支持力を高めます。どちらも深い層まで全荷重を運ぶ必要を減らします。
-    conditions:
-    - 地盤や建物に応じた法令の条件を満たし、支持力と沈下を確認できる工法を施工性や費用で比較します。
-    display_content:
-      rule: 摩擦杭や地盤改良を含めて比較できます。
-      applicability:
-      - 摩擦杭は長い側面から周囲の土へ荷重を渡します。地盤改良は土を固めるなどして浅い範囲の支持力を高めます。どちらも深い層まで全荷重を運ぶ必要を減らします。
-      numbers_exceptions:
-      - 地盤や建物に応じた法令の条件を満たし、支持力と沈下を確認できる工法を施工性や費用で比較します。
-      lesson:
-        heading: 硬い層まで届かない杭で支えられる？
-        mistake: 先端だけで支えると考えると、広い側面で受けられる力や土を改善する方法を見落とします。
-        takeaway: 硬い層が深いときは側面で支える案と地盤を強くする案も調べる。
-        table:
-        - - 方法
-          - 荷重を伝える部分
-        - - 支持杭
-          - 深い層と周面
-        - - 摩擦杭
-          - 主に杭の周面
-        - - 地盤改良
-          - 強くした地盤
-    prerequisites:
-    - pile-parts
-    - both
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P8（問題コード 21233）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: mixed
-    number: 109
-    type: rule
-    tier: 2
-    principle: 異種基礎の併用と安全性を確認する範囲
-    question:
-      prompt: 一つの建物で直接基礎と杭基礎を併用したい。施行令第38条第2項の原則に対する第4項の扱いについて、正しい結論はどちらか。
-      choices:
-        A: 大臣が定めた基準に従う構造計算で安全を確かめる
-        B: 鉛直支持力の合計で安全を判定し、変形は除く
+        A: 基礎が平面内でねじれること
+        B: 杭径が共通なら平面内のねじれは生じないこと
       correct: A
-    conclusion: 大臣の定めた基準に従う構造計算で、構造耐力上の安全を確認します。
-    reason: 令第38条第2項は異なる構造方法の基礎の併用を原則禁止とし、第4項に例外があります。片側が沈むと、反対側の基礎や上の梁に予想以上の力が移り得ます。
+    conclusion: 基礎を平面内で回す力が生じるため、ねじれを検討します。
+    reason: 建物を南北に揺らす力と、地盤が押し返す力の作用線が東西にずれています。その距離を腕として基礎を回転させるモーメントが生じます。
     conditions:
-    - 鉛直と水平の両方向で、支持力に加えて変形と荷重の分担を確認します。同じ支持層でも工法が違えば変形特性に注意します。
+    - 全ての杭が十分に長く、深部の長さが水平剛性にほぼ影響しない場合には、杭長の差だけで負担を決められません。
     display_content:
-      rule: 大臣の定めた基準に従う構造計算で、構造耐力上の安全を確認します。
-      applicability:
-      - 令第38条第2項は異なる構造方法の基礎の併用を原則禁止とし、第4項に例外があります。片側が沈むと、反対側の基礎や上の梁に予想以上の力が移り得ます。
-      numbers_exceptions:
-      - 鉛直と水平の両方向で、支持力に加えて変形と荷重の分担を確認します。同じ支持層でも工法が違えば変形特性に注意します。
       lesson:
-        heading: 違う基礎を一つの建物に使う条件は？
-        mistake: 鉛直支持力の合計が足りても、沈む量の差で建物が傾く危険は残ります。
-        takeaway: 原則は併用禁止。例外の計算では力と変形を一緒に確かめる。
-        table:
-        - - 令第38条
-          - 異種の基礎
-        - - 第2項
-          - 併用は原則禁止
-        - - 第4項
-          - 所定の計算で安全を確認
-        related: structure.foundation.basement-pile
-    prerequisites:
-    - basement-pile
+        heading: 長短の杭が混ざると、どこに力が寄る？
+        mistake: 杭径が同じでも長さや地層で剛性が変わり、抵抗の中心が偏ることがあります。
+        takeaway: 同じ変位で力の偏りを調べ、平面で重心とのずれを見る。
+        diagram: foundation-plan-eccentricity
+        more_title: 条件を変えるときの注意
+        more: 全ての杭が十分に長く、深部の長さが水平剛性にほぼ影響しない場合には、杭長の差だけで負担を決められません。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P9・10（問題コード 21231・02213・27201・28201）
+      title: 12_基礎構造.pdf
+      locator: PDF P8（問題コード 29213）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    prerequisites:
+    - f-extra-short
+- id: raft
+  title: 併用基礎とパイルド・ラフト
+  principles:
+  - id: f-extra-mix
+    number: 61
+    type: principle
+    tier: 2
+    principle: 杭の施工法と異種基礎
+    question:
+      prompt: 同じ支持層に届く打込み杭と場所打ち杭を一棟の中で使う。工法の違いで支持力や変形の性質に大きな差がある場合、基礎計画について、正しい結論はどちらか。
+      choices:
+        A: 異種基礎の併用として避けることを優先する
+        B: 支持層が同じなら同一の基礎形式とみなす
+      correct: A
+    conclusion: 支持特性が大きく異なる杭の併用は避けることを優先します。
+    reason: 打ち込む工法と掘って造る工法では、先端や周面の土の状態が変わります。同じ地層に届いても同じ荷重での沈み方が違えば、柱の間に沈下差が生じます。
+    conditions:
+    - 工法名だけで決めず、実際の支持力と変形特性の差を評価します。
+    display_content:
+      lesson:
+        heading: 支持する地層さえ同じならよい？
+        mistake: 杭という名称が共通でも、地盤に力を渡す仕組みは異なります。
+        takeaway: 支持層と併せて荷重に対する変形の違いを見る。
+        more_title: 条件を変えるときの注意
+        more: 工法名だけで決めず、実際の支持力と変形特性の差を評価します。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P9（問題コード 28201）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-mixed
+    number: 62
+    type: rule
+    tier: 1
+    principle: 併用基礎の検討方向
+    question:
+      prompt: 同じ一棟の高層部に杭基礎、低層部に直接基礎をやむを得ず併用する。基礎と上部構造に支障がないことを構造計算で確かめるとき、荷重の組合せについて、正しい結論はどちらか。
+      choices:
+        A: 鉛直荷重時と水平荷重時の二つ
+        B: 鉛直荷重による不同沈下だけ
+      correct: A
+    conclusion: 鉛直荷重時と水平荷重時の両方を検討します。
+    reason: 直接基礎と杭基礎では、沈み方だけでなく地震で横に動く量も変わります。変位の差が一体の架構に力を生むので、基礎と上部構造の両方を確かめます。
+    conditions:
+    - 異種基礎の併用は原則避け、やむを得ない場合は令第38条の適用条件を満たす構造計算で安全性を確認します。
+    display_content:
+      lesson:
+        heading: 上下の沈み方だけ調べれば十分？
+        mistake: 鉛直支持力に余裕があっても、水平力の分担までは分かりません。
+        takeaway: 併用基礎は上下と横の両方で調べる。
+      rule: 鉛直荷重時と水平荷重時の両方を検討します。
+      applicability:
+      - 直接基礎と杭基礎では、沈み方だけでなく地震で横に動く量も変わります。変位の差が一体の架構に力を生むので、基礎と上部構造の両方を確かめます。
+      numbers_exceptions:
+      - 異種基礎の併用は原則避け、やむを得ない場合は令第38条の適用条件を満たす構造計算で安全性を確認します。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P9・P10（問題コード 21231・02213・27201）
       supports:
       - statement
       - explanation
@@ -4586,234 +2212,100 @@ sections:
       - explanation
       - conditions
       url: https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_38
-  - id: raft
-    number: 110
+  - id: f-extra-share
+    number: 63
     type: principle
     tier: 1
-    principle: パイルド・ラフト基礎の荷重分担と沈下
+    principle: パイルド・ラフトの鉛直分担
     question:
-      prompt: べた基礎だけでも支持力は足りるが、沈下が大きい敷地にパイルド・ラフト基礎を計画する。荷重の支え方と狙いについて、正しい結論はどちらか。
+      prompt: パイルド・ラフト基礎の鉛直荷重の分担を考える。ラフトは地盤に接する底版である。支持の仕組みについて、正しい結論はどちらか。
       choices:
-        A: 杭で全荷重を支え、底版には地盤反力を期待しない
-        B: 底版と杭が一緒に支え、平均沈下と不同沈下を抑える
+        A: 杭だけで支え、ラフト底面の反力を見込まない
+        B: ラフト底面の地盤反力と杭で共同して支える
+      correct: B
+    conclusion: ラフトの底面と杭の両方で荷重を支えます。
+    reason: 地盤に接した底版が沈むと、その下面の土が押し返します。同時に杭の周囲や先端からも反力が生じ、二つの経路で建物を支えます。
+    conditions:
+    - 底版と杭の変形がつり合うように分担を評価します。
+    display_content:
+      lesson:
+        heading: 地盤へ荷重を渡す経路はいくつ？
+        mistake: 通常の杭基礎で底版下の反力を無条件に加えてよいという意味ではありません。
+        takeaway: パイルド・ラフトは底版と杭が共同で支える。
+        diagram: foundation-raft
+        more_title: 条件を変えるときの注意
+        more: 底版と杭の変形がつり合うように分担を評価します。
+    sources:
+    - kind: study_material
+      title: 12_基礎構造.pdf
+      locator: PDF P9（問題コード 19182）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: f-raft
+    number: 64
+    type: principle
+    tier: 1
+    principle: パイルド・ラフトの沈下低減
+    question:
+      prompt: べた基礎だけでも地盤の支持力は足りるが沈下が大きい。沈下の大きい位置に摩擦杭を適切に加えたパイルド・ラフト基礎では、期待できる効果について、正しい結論はどちらか。
+      choices:
+        A: 平均沈下量は減るが、不同沈下は抑えられない
+        B: 平均沈下量と不同沈下をともに抑えられる
       correct: B
     conclusion: 底版と杭で一緒に荷重を支え、平均沈下と不同沈下を抑えます。
     reason: べた基礎は広い面で浅い地盤を押します。杭を加えるとその一部が深い地盤にも伝わり、沈みやすい部分の負担を減らせます。この組合せがパイルド・ラフト基礎です。
     conditions:
-    - 底版と杭が同じだけ沈んだときにそれぞれどれだけ支えるかを調べます。沈下の検討は必要です。
+    - 底版と杭が同じだけ沈んだときに、それぞれどれだけ支えるかを調べます。
     display_content:
       lesson:
         heading: 支持力が足りているのに杭を加える理由は？
-        mistake: 杭だけに全荷重を渡すと、底版の接地を利用して共同で支える特徴がなくなります。
+        mistake: 沈下の大きい側に適切に杭を配置すれば、全体の沈み込みだけでなく場所による沈下差も小さくできます。
         takeaway: ラフトは底版。面と杭の分担で沈下を抑える。
         diagram: foundation-raft
-        related: structure.foundation.mixed
-        more_title: 条件を変えるときの注意
-        more: 底版と杭が同じだけ沈んだときにそれぞれどれだけ支えるかを調べます。沈下の検討は必要です。
-    prerequisites:
-    - basement-pile
+        more_title: もう一つの見分け方
+        more: 地盤の支持力が足りていても、ラフトだけの沈下が大きい場合は杭の併用を検討します。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P9・10（問題コード 19182・06214）
+      title: 12_基礎構造.pdf
+      locator: PDF P10（問題コード 06214）
       supports:
       - statement
       - explanation
       - conditions
-  - id: collapse
-    number: 111
-    type: principle
-    tier: 3
-    principle: １スパンの塔状建物で圧縮側杭の破壊が及ぼす影響
-    question:
-      prompt: 幅が狭く背の高い1スパンの建物で、両端の柱下に各1本の杭があり、代わりに荷重を受ける部材がない。転倒を抑える圧縮側の杭が破壊したとき、正しい結論はどちらか。
-      choices:
-        A: 引張側の杭1本で従来の転倒抵抗を維持しやすい
-        B: 杭基礎全体が限界に達しやすい
-      correct: B
-    conclusion: 設問の1スパンでは杭基礎全体が限界に達しやすくなります。
-    reason: 高い位置で水平力を受けると大きな転倒モーメントが生じます。両端の杭が押す側と引く側に分かれて抵抗し、間隔が狭いほど各杭に大きな力が必要です。
-    conditions:
-    - 別の杭や基礎に力を移せる場合は、再配分後の抵抗を調べます。
-    display_content:
-      lesson:
-        heading: 圧縮側の杭を失うと何で踏ん張る？
-        mistake: 引張側の杭1本だけでは、離れた位置の圧縮力と組になって生じていた回転抵抗を保てません。
-        takeaway: 高くて幅が狭い1スパンでは、押す杭と引く杭が一組。
-        diagram: foundation-tower
-        more_title: 条件を変えるときの注意
-        more: 別の杭や基礎に力を移せる場合は、再配分後の抵抗を調べます。
     prerequisites:
-    - pile-limit
-    - pull
-    sources:
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問21 肢4
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-- id: contrast
-  title: 土質や杭の条件を変えて比べる
-  principles:
-  - id: fines
-    number: 112
+    - f-extra-share
+  - id: f-extra-raft
+    number: 65
     type: principle
     tier: 1
-    principle: 自然の土の細粒分と含水比の大小
+    principle: パイルド・ラフトの沈下照査
     question:
-      prompt: 一般的な自然堆積の砂質土と粘性土を比べる。粘土やシルトの含有率が高い土の含水比について、正しい結論はどちらか。
+      prompt: パイルド・ラフト基礎で杭を配置し、鉛直支持力には十分な余裕がある。使用時の沈下について、正しい結論はどちらか。
       choices:
-        A: 細粒分の少ない砂質土のほうが高い傾向がある
-        B: 細粒分の多い粘性土のほうが高い傾向がある
-      correct: B
-    conclusion: 一般に細粒分の多い粘性土ほど含水比が高くなります。
-    reason: 細かい粒に分かれるほど、同じ乾燥質量でも粒の表面積が大きくなります。表面や細い隙間に水を保ちやすいため、水の質量を乾いた土の質量で割った値も大きくなりがちです。
-    conditions:
-    - 乾燥させた粘土と水に浸した砂など、採取や乾燥の条件が異なると逆転し得ます。
-    display_content:
-      lesson:
-        heading: 同じ重さの粒を細かくすると水はどこに残る？
-        mistake: 砂の粒の間は広くても水が通り抜けやすく、保たれる水の量とは一致しません。
-        takeaway: 粘土やシルトが多いほど水を保ちやすい。
-        diagram: foundation-particle-water
-        more_title: 条件を変えるときの注意
-        more: 乾燥させた粘土と水に浸した砂など、採取や乾燥の条件が異なると逆転し得ます。
-    prerequisites:
-    - water
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P7・19（問題コード 03191・05192・30192）
-      supports:
-      - statement
-      - explanation
-      - conditions
-    - kind: official_exam
-      title: 2026年度 一級建築士試験
-      locator: 学科Ⅳ（構造）問19 肢1
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.jaeic.or.jp/shiken/1k/1k-mondai.html
-  - id: interface
-    number: 113
-    type: rule
-    tier: 2
-    principle: 擁壁底面の滑動摩擦係数と地盤の土質
-    question:
-      prompt: 擁壁の底面仕上げと鉛直力を同じとする。滑動抵抗の算定で底面摩擦係数の一般的な標準値を用いる場合、砂質地盤と粘土質地盤の比較について、正しい結論はどちらか。
-      choices:
-        A: 砂質地盤のほうが大きい値を見込む
-        B: 砂質と粘土質で同じ値を見込む
+        A: 沈下量と場所ごとの沈下差を確認する
+        B: 杭を併用したので沈下の照査を省く
       correct: A
-    conclusion: 代表的な底面摩擦係数は砂質地盤のほうが大きくなります。
-    reason: 底面が滑ろうとすると、接する土の粒がかみ合って抵抗します。粒の摩擦が効きやすい砂では、一般に粘土より大きな摩擦を期待できます。底面摩擦力は鉛直力に摩擦係数を掛けた値です。
+    conclusion: 沈下量と場所ごとの沈下差の検討が必要です。
+    reason: 底版と杭は沈みながら力を分けます。支持力に余裕があっても柱の荷重や地層が場所で異なれば、沈む量の違いが架構をゆがめることがあります。
     conditions:
-    - 実際には地盤の強さ、底面の仕上げや水の状態を調べて値を選びます。
-    display_content:
-      rule: 代表的な底面摩擦係数は砂質地盤のほうが大きくなります。
-      applicability:
-      - 底面が滑ろうとすると、接する土の粒がかみ合って抵抗します。粒の摩擦が効きやすい砂では、一般に粘土より大きな摩擦を期待できます。底面摩擦力は鉛直力に摩擦係数を掛けた値です。
-      numbers_exceptions:
-      - 実際には地盤の強さ、底面の仕上げや水の状態を調べて値を選びます。
-      lesson:
-        heading: 同じ重さで押さえれば滑りにくさも同じ？
-        mistake: 鉛直力が同じでも、掛ける係数は接する土によって変わります。
-        takeaway: 擁壁の滑動は押さえる重さと、底の土の組合せで決まる。
-        table:
-        - - 底面の土
-          - 摩擦係数の傾向
-        - - 砂質
-          - 大きめ
-        - - 粘土質
-          - 小さめ
-    prerequisites:
-    - slide
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 地盤・土質（章別版）
-      locator: PDF P12（問題コード 26211）
-      supports:
-      - statement
-      - explanation
-      - conditions
-  - id: mobilize
-    number: 114
-    type: principle
-    tier: 2
-    principle: 杭の沈下に伴い先に十分な抵抗を発揮する部位
-    question:
-      prompt: 鉛直荷重を徐々に増やし、先端と周面で支える杭を押し込む。一般に、小さな沈下の段階で先に極限に近い抵抗を発揮する部分について、正しい結論はどちらか。
-      choices:
-        A: 杭の先端である
-        B: 杭の周面である
-      correct: B
-    conclusion: 一般に周面抵抗のほうが小さな沈下で極限に近づきます。
-    reason: 周面では杭とすぐ隣の土がわずかにずれると摩擦が働きます。先端の抵抗を十分に引き出すには、先端下の広い範囲の土を押し込む必要があります。
-    conditions:
-    - 先端抵抗も初めから生じ得ます。ここでの順序は抵抗が十分な大きさになるまでの沈下量を比べています。
+    - 杭の位置や長さを変えたときは荷重の分担と沈下量を再確認します。
     display_content:
       lesson:
-        heading: 杭が少し動いた段階で効くのは？
-        mistake: 最後に先端の負担が大きくても、それが先に極限に達するとは限りません。
-        takeaway: 少しのずれで周面、さらに押して先端の抵抗が育つ。
-        diagram: foundation-mobilize
-        related: structure.foundation.pile-parts
+        heading: 沈下を減らせれば照査は省ける？
+        mistake: 沈下を抑える効果と、沈下を調べる必要性は別の判断です。
+        takeaway: 支持力を確認した後も変形を調べる。
+        diagram: foundation-raft
         more_title: 条件を変えるときの注意
-        more: 先端抵抗も初めから生じ得ます。ここでの順序は抵抗が十分な大きさになるまでの沈下量を比べています。
-    prerequisites:
-    - pile-parts
+        more: 杭の位置や長さを変えたときは荷重の分担と沈下量を再確認します。
     sources:
     - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P6（問題コード 29201）
+      title: 12_基礎構造.pdf
+      locator: PDF P21・P22
       supports:
       - statement
       - explanation
       - conditions
-    - kind: government_research
-      title: 米国連邦道路庁 設計・施工指針 FHWA-NHI-16-009
-      locator: PDF P265 周面と先端の抵抗の発揮
-      supports:
-      - statement
-      - explanation
-      - conditions
-      url: https://www.fhwa.dot.gov/engineering/geotech/pubs/gec12/nhi16009_v1.pdf#page=265
-  - id: uneven
-    number: 115
-    type: principle
-    tier: 2
-    principle: 支持層が傾く敷地での長短杭の水平力分担とねじれ
-    question:
-      prompt: 傾斜した支持層に届く同径の杭を剛な基礎で結んだ。杭長差のため短い側の水平剛性が高い。同じだけ水平移動させたときの分担と、建物の重心から抵抗の中心が地震力と直交する方向にずれる場合の検討について、正しい結論はどちらか。
-      choices:
-        A: 短い側の分担が大きく、ねじれも調べる
-        B: 杭径が等しいので均等に分担し、ねじれは生じない
-      correct: A
-    conclusion: 短い側の分担が大きくなり、実際の加力時にはねじれにも注意します。
-    reason: 同じ変位で比べると、水平剛性が高い杭ほど大きな力を受けます。抵抗の中心が短い杭の側へ寄り、地震力の作用線から外れると、平面内で建物を回す作用が生じます。
-    conditions:
-    - 全ての杭が十分に長く、深部の長さが水平剛性にほぼ影響しない場合には、杭長の差だけで負担を決められません。
-    display_content:
-      lesson:
-        heading: 長短の杭が混ざると、どこに力が寄る？
-        mistake: 同径でも支え方が違えば硬さは変わります。分担を比べる仮定と、実際にねじれる可能性は分けて考えます。
-        takeaway: 同じ変位で力の偏りを調べ、平面で重心とのずれを見る。
-        diagram: foundation-uneven
-        related: structure.foundation.length
-        more_title: 条件を変えるときの注意
-        more: 全ての杭が十分に長く、深部の長さが水平剛性にほぼ影響しない場合には、杭長の差だけで負担を決められません。
     prerequisites:
-    - share
-    sources:
-    - kind: study_material
-      title: 2026 構造・文章問題 / 基礎構造（章別版）
-      locator: PDF P6・8（問題コード 01203・29213）
-      supports:
-      - statement
-      - explanation
-      - conditions
+    - f-raft

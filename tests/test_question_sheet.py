@@ -189,7 +189,7 @@ def test_export_question_sheet_cli(catalog, monkeypatch, capsys):
     assert "直接出題は未確認" in export["priorities"][question_id]["note"]
 
 
-@pytest.mark.parametrize("chapter", ["steel", "rc", "timber", "loads", "planning", "foundation", "construction-planning", "construction-site", "construction-filings"])
+@pytest.mark.parametrize("chapter", ["steel", "rc", "timber", "loads", "planning", "soil", "foundation", "construction-planning", "construction-site", "construction-filings"])
 @pytest.mark.usefixtures("loaded_sheet_chapters")
 def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, extra_chapters):
     sheet = export_question_sheet(catalog, chapter, BASE_URL)
@@ -209,7 +209,8 @@ def test_learning_ids_match_journal_keys_even_when_rows_move(catalog, chapter, e
     ("timber", {"S": 6, "A": 20, "B": 36, "C": 1}, 0),
     ("loads", {"S": 17, "A": 37, "B": 46}, 10),
     ("planning", {"S": 4, "A": 34, "B": 35}, 11),
-    ("foundation", {"S": 18, "A": 32, "B": 56, "C": 9}, 25),
+    ("soil", {"S": 10, "A": 24, "B": 44, "C": 7}, 0),
+    ("foundation", {"S": 13, "A": 19, "B": 29, "C": 4}, 0),
     ("construction-planning", {"S": 3, "A": 16, "B": 19, "C": 2}, 15),
     ("construction-site", {"S": 5, "A": 28, "B": 34, "C": 7}, 11),
     ("construction-filings", {"S": 9, "A": 18, "B": 24, "C": 10}, 28),
@@ -225,7 +226,7 @@ def test_priorities_are_keyed_by_sheet_id(catalog, chapter, counts, provisional)
 
 @pytest.mark.parametrize("chapter,links", [
     ("rc", 97), ("steel", 137), ("timber", 16), ("loads", 66), ("planning", 30),
-    ("foundation", 120),
+    ("soil", 13), ("foundation", 14),
     ("construction-planning", 23), ("construction-site", 23), ("construction-filings", 28),
 ])
 @pytest.mark.usefixtures("loaded_sheet_chapters")

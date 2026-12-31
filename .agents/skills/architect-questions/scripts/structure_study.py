@@ -210,6 +210,16 @@ def reference_cards(scope):
     return {**scope["tac"]["cards"], **scope.get("illustrations", {})}
 
 
+def shared_references(scope, links):
+    """複数問に表示する画像を、暗記チェックを含む実際の演習順で点検する。"""
+    uses = {}
+    for phase in PHASES:
+        for slug in scope["courses"][phase]:
+            for picture in sorted(links.get(slug, ())):
+                uses.setdefault(picture, []).append(slug)
+    return {key: ids for key, ids in uses.items() if len(ids) > 1}
+
+
 def earlier_examples(scope, items, links):
     """先に開く解説・図の例と、後で選ぶ数値の重なりを列挙する。正誤の判定は行わない。"""
     def numbers(value):

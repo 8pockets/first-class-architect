@@ -182,3 +182,9 @@ def test_chapter_revision_requires_an_explicit_check_and_matching_assets(study, 
     items["structure.timber.embed"]["revision"] = "unknown"
     with pytest.raises(ValueError, match="学習版"):
         check_chapter.check_rebuild(revision, True, trial, "timber", review, items)
+
+
+def test_shared_references_follow_the_course_not_the_mapping_order(study):
+    scope = {"courses": {"追加": ["a"], "苦手別": ["c"], "初回": ["b", "d"]}}
+    links = {"a": {"chart"}, "b": {"solo", "chart"}, "c": {"chart"}}
+    assert study.shared_references(scope, links) == {"chart": ["b", "a", "c"]}
