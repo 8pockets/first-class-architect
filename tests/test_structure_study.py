@@ -145,6 +145,9 @@ def test_earlier_examples_keep_the_values_in_separate_questions(study):
     items = {"one": {**source, "reason": "厚さ24mm"}, "two": {**source, "reason": "6mm不足"},
              "next": {"question": {"prompt": "24mm厚", "choices": {"A": "6mm不足", "B": "9mm余る"}}}}
     assert not study.earlier_examples(scope, items, {})
+    items["one"]["principle"] = "24mm厚の部材に6mm足りない"
+    assert study.earlier_examples(scope, items, links={})[0]["source"] == "解説"
+    items["one"].pop("principle")
     items["one"]["display_content"] = {"lesson": {"table": [["24mm", "6mm不足"]]}}
     findings = study.earlier_examples(scope, items, {})
     assert len(findings) == 1 and findings[0]["source"] == "解説"
@@ -188,3 +191,39 @@ def test_shared_references_follow_the_course_not_the_mapping_order(study):
     scope = {"courses": {"追加": ["a"], "苦手別": ["c"], "初回": ["b", "d"]}}
     links = {"a": {"chart"}, "b": {"solo", "chart"}, "c": {"chart"}}
     assert study.shared_references(scope, links) == {"chart": ["b", "a", "c"]}
+
+
+def test_earlier_choice_phrases_distinguish_the_two_options_and_follow_the_course(study):
+    scope = {"courses": {"初回": ["first"], "追加": ["later"], "苦手別": []},
+             "tac": {"cards": {"table": {"title": "例", "rows": [["条件", "ピーク風力係数を使う"]]}}}}
+    items = {
+        "first": {"question": {"prompt": "ひび割れ前の初期剛性、屋根の風圧力を求める。",
+                               "choices": {"A": "東", "B": "西"}}},
+        "later": {"question": {"prompt": "屋根の風圧力を求める。", "choices": {
+            "A": "ひび割れ前の初期剛性、ピーク風力係数を使う", "B": "ひび割れ前の初期剛性、屋根の風圧力を求める"}}},
+    }
+    links = {"first": {"table"}}
+    findings = study.earlier_choice_phrases(scope, items, links)
+    assert [(r["earlier"], r["source"], r["later"], r["choice"]) for r in findings] == [
+        ("first", "table", "later", "A")]
+    items["later"]["question"]["choices"]["B"] = "屋根の風圧力を求める"
+    assert any(r["source"] == "設問" for r in study.earlier_choice_phrases(scope, items, links))
+    scope["courses"].update(初回=["later"], 追加=["first"])
+    assert not study.earlier_choice_phrases(scope, items, links)
+
+
+def test_comparison_rows_show_actual_evidence_and_shared_values_for_each_exercise(study, example):
+    scope, _, record, extra = example
+    record["choices"] = ["積雪0.35Sと0を比べる", "積雪０．３５０Ｓで代表"]
+    extra["recall"].update(A="1,800N/m²", B="1800.0N/m²")
+    direct, recall = study.comparison_rows(scope)
+    assert direct["rows"] == [["正", "長くなる"]] and direct["common_values"] == ["0.35"]
+    assert recall["rows"] == [["ゼロ", "同じ"]] and recall["common_values"] == ["1800"]
+    assert recall["prompt"] == extra["recall"]["question"]
+
+
+def test_reference_line_keeps_thousands_and_unit_exponents_together(study):
+    from reference_cards import lines
+
+    assert list(lines("通常は2,900N/m²", 12)) == ["通常は", "2,900N/m²"]
+    assert list(lines("係数V₀²", 6)) == ["係数", "V₀²"]
