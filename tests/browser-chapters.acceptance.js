@@ -73,14 +73,15 @@ async (page) => {
     await phone.locator("#chapter-list").waitFor();
     const chapterOrder = await phone.locator("[data-chapter-link]").evaluateAll(links =>
       links.map(link => link.querySelector(".chapter-number").textContent + "-" + link.dataset.chapterLink));
-    check(chapterOrder.join() === "04-loads,05-planning,06-steel,07-rc,10-timber,11-soil,12-foundation", "Unexpected textbook order");
-    await expectText(chapter(phone, "steel"), "全171問");
-    await expectText(chapter(phone, "rc"), "全177問");
-    await expectText(chapter(phone, "timber"), "全63問");
-    await expectText(chapter(phone, "loads"), "全146問");
-    await expectText(chapter(phone, "planning"), "全125問");
-    await expectText(chapter(phone, "soil"), "全85問");
-    await expectText(chapter(phone, "foundation"), "全65問");
+    const chapters = [
+      ["04-loads", 146, 74], ["05-planning", 125, 47], ["06-steel", 171, 90], ["07-rc", 177, 87],
+      ["08-src", 43, 17], ["10-timber", 63, 26], ["11-soil", 85, 34], ["12-foundation", 65, 32],
+    ];
+    check(chapterOrder.join() === chapters.map(([key]) => key).join(), "Unexpected textbook order");
+    const counts = chapters.map(([key, total, important]) => [key.slice(3), total, important]);
+    const overall = counts.reduce((sum, [, total]) => sum + total, 0);
+    const priorityTotal = counts.reduce((sum, [, , important]) => sum + important, 0);
+    for (const [id, total] of counts) await expectText(chapter(phone, id), `全${total}問`);
     check(await noOverflow(phone), "Chapter TOP overflowed on a 320 px viewport");
     check(await phone.locator("[data-chapter-progress]:visible").count() === 0, "Private progress is visible to a guest");
     check(await phone.locator("#overall-progress").isHidden(), "Guest saw overall progress");
@@ -89,14 +90,10 @@ async (page) => {
     await synced(phone);
     check(await phone.locator("#steel-transfer").count() === 0, "Home still has transfer controls");
     await expectText(chapter(phone, "steel").locator("[data-chapter-started]"), "0");
-    await expectProgress(phone.locator("#overall-progress"), [0, 832], [0, 390]);
-    await expectProgress(chapter(phone, "steel"), [0, 171], [0, 90]);
-    await expectProgress(chapter(phone, "rc"), [0, 177], [0, 87]);
-    await expectProgress(chapter(phone, "timber"), [0, 63], [0, 26]);
-    await expectProgress(chapter(phone, "loads"), [0, 146], [0, 74]);
-    await expectProgress(chapter(phone, "planning"), [0, 125], [0, 47]);
-    await expectProgress(chapter(phone, "soil"), [0, 85], [0, 34]);
-    await expectProgress(chapter(phone, "foundation"), [0, 65], [0, 32]);
+    await expectProgress(phone.locator("#overall-progress"), [0, overall], [0, priorityTotal]);
+    for (const [id, total, important] of counts) {
+      await expectProgress(chapter(phone, id), [0, total], [0, important]);
+    }
     check(await noOverflow(phone), "Signed-in progress overflowed at 320px");
     await chapter(phone, "steel").click();
     await synced(phone);
@@ -122,7 +119,7 @@ async (page) => {
     await synced(phone);
     await returnToChapters(phone);
     await expectText(chapter(phone, "steel").locator("[data-chapter-started]"), "1");
-    await expectProgress(phone.locator("#overall-progress"), [1, 832], [0, 390]);
+    await expectProgress(phone.locator("#overall-progress"), [1, overall], [0, priorityTotal]);
 
     await chapter(phone, "rc").click();
     await synced(phone);
@@ -191,7 +188,7 @@ async (page) => {
     await returnToChapters(phone);
     await expectText(chapter(phone, "rc").locator("[data-chapter-started]"), "1");
     const answeredImportant = [...steelPriorities, rcFirstImportant].filter(level => ["S", "A"].includes(level)).length;
-    await expectProgress(phone.locator("#overall-progress"), [11, 832], [answeredImportant, 390]);
+    await expectProgress(phone.locator("#overall-progress"), [11, overall], [answeredImportant, priorityTotal]);
     await expectText(chapter(phone, "rc").locator("[data-chapter-plan]"), "残り9問 / 全10問");
     async function checkDemos(id, cases) {
       await phone.goto(worker + "chapters/" + id + "/?view=list");
@@ -253,7 +250,8 @@ async (page) => {
     await returnToChapters(phone);
     const chapterSets = new Map();
     const usedSets = new Set([firstSet, rcSet, timberSet]);
-    for (const [id, total, important] of [["loads", 146, 74], ["planning", 125, 47], ["soil", 85, 34], ["foundation", 65, 32]]) {
+    for (const [id, total, important] of counts) {
+      if (["steel", "rc", "timber"].includes(id)) continue;
       await chapter(phone, id).click();
       await synced(phone);
       check(await phone.locator(`.principle-card[data-study-id^='structure.${id}.']`).count() === total,
@@ -336,7 +334,7 @@ async (page) => {
     await expectProgress(desktop.locator("#study-progress"), [2, 177], [1, 87]);
     await desktop.getByRole("link", { name: "ホームに戻る", exact: true }).click();
     await expectProgress(chapter(desktop, "rc"), [2, 177], [1, 87]);
-    await expectProgress(desktop.locator("#overall-progress"), [2, 832], [1, 390]);
+    await expectProgress(desktop.locator("#overall-progress"), [2, overall], [1, priorityTotal]);
     await expectText(chapter(desktop, "steel").locator("[data-chapter-started]"), "0");
     // Device-only favorites work under a subdirectory, including pre-timestamp entries.
     await desktop.goto(pages + "chapters/rc/");

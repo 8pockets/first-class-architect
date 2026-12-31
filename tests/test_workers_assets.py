@@ -73,17 +73,20 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, cat
     subjects = {subject_for(key) for key in chapters}
     subject_pages = {home_path(key) + name + "index.html" for key in subjects for name in ("", "favorites/", "mastery/", "records/")}
     pattern = r'data-study-id="([^"]+)"\s+data-question-revision="([^"]+)"'
+    plans = Path("data/principles/chapters/learning-plans")
+    chapter_images = {
+        f"assets/{chapter.id}-{chapter.question_edition.split('-')[-1].lower()}/{svg.name}": svg
+        for chapter in extra_chapters if chapter.question_edition
+        for svg in (plans / chapter.id / "reference").glob("*.svg")
+    }
+    for path, source in chapter_images.items():
+        assert (worker / path).read_bytes() == source.read_bytes()
     assert {file.relative_to(worker).as_posix() for file in worker.rglob("*") if file.is_file()} == {
         *subject_pages, "index.html", "404.html", "research/index.html", ".assetsignore",
         "assets/steel-r6/limit.svg", "assets/rc-r3/elastic.svg", "assets/rc-r3/reserve.svg",
         *chapter_pages, "_redirects", "assets/records.js", "assets/records.css",
         *(f"assets/steel-r7/{p.name}" for p in Path("data/principles/steel/reference").glob("*.svg")),
-        *(f"assets/planning-r3/{p.name}" for p in Path("data/principles/chapters/learning-plans/planning/reference").glob("*.svg")),
-        *(f"assets/loads-r3/{p.name}" for p in Path("data/principles/chapters/learning-plans/loads/reference").glob("*.svg")),
-        *(f"assets/timber-r3/{p.name}" for p in Path("data/principles/chapters/learning-plans/timber/reference").glob("*.svg")),
-        *(f"assets/soil-r2/{p.name}" for p in Path("data/principles/chapters/learning-plans/soil/reference").glob("*.svg")),
-        *(f"assets/foundation-r1/{p.name}" for p in Path("data/principles/chapters/learning-plans/foundation/reference").glob("*.svg")),
-        *(f"assets/rc-r4/{p.name}" for p in Path("data/principles/chapters/learning-plans/rc/reference").glob("*.svg")),
+        *chapter_images,
         "favorites/index.html", "mastery/index.html", "assets/favorites.js", "assets/favorite-page.js",
         "assets/chapter-legacy.js", "assets/chapter-home.js", "assets/review-items.json",
         ".principle-catalog-output", "assets/answer-history.js", "assets/catalog.js",

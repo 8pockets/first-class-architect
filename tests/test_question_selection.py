@@ -388,6 +388,29 @@ def test_structure_rebuild_requires_an_actual_destination_for_every_judgment(too
         check_mapping(scope, draft, candidates, rebuild=True)
 
 
+@pytest.mark.parametrize("rebuild", [False, True])
+def test_supplement_pages_must_be_in_the_displayed_source(tools, rebuild):
+    from chapter_scope import check_mapping, locator
+
+    host = dict(judgment="梁のせん断", pages=[2], codes=["04161"])
+    extra = dict(judgment="補強筋比の上限", pages=[3], codes=[], explained_by="beam",
+                 important=False, direct_years=[], excerpt="上限の例", reason="計算の補足")
+    source = dict(title="08_仮教材.pdf", locator=locator(host), supports=["statement"], kind="study_material")
+    item = dict(id="beam", sources=[source], display_content={"lesson": {"more": extra["excerpt"]}})
+    draft = dict(id="src", question_edition="K8-R1", sections=[dict(principles=[item])])
+    scope = dict(material=source["title"], chapter="src", sha256="a"*64, page_count=3,
+                 notes={1: "章扉"}, primary=[dict(code="04161", page=2)],
+                 decisions={"beam": host, "limit": extra}, courses={"初回": ["beam"]})
+    candidates = {k: v["judgment"] for k, v in scope["decisions"].items()}
+    with pytest.raises(ValueError, match="補足.*P3"):
+        check_mapping(scope, draft, candidates, rebuild=rebuild)
+    host["pages"].append(3)
+    with pytest.raises(ValueError, match="出題根拠"):
+        check_mapping(scope, draft, candidates, rebuild=rebuild)
+    source["locator"] = locator(host)
+    assert check_mapping(scope, draft, candidates, rebuild=rebuild)["questions"] == 1
+
+
 def test_structure_needs_a_counterexample_and_choice_specific_evidence(tools):
     notes = dict(zip(tools.STRUCTURE_CHECKS, ("荷重一定", "前問の例を変更", "引張に直交"), strict=True))
     why = "二面の短期倍率を区別"
