@@ -255,3 +255,63 @@ def test_earlier_examples_and_phrases_include_recalls_at_the_host_question(study
     scope["courses"].update(初回=["next"], 追加=["host"])
     assert not study.earlier_examples(scope, items, {})
     assert not study.earlier_choice_phrases(scope, items, {})
+
+
+def test_lesson_base_compares_issued_version_and_both_choices(study, tmp_path, monkeypatch):
+    import json
+    import check_chapter
+
+    base = tmp_path / "review-items.json"
+    row = {"chapter": "planning", "number": "K5-R3 Q001", "questionId": "q", "itemId": "item", "revision": "current"}
+    base.write_text(json.dumps([row]))
+    question = '<p class="practice-question-text">いつ</p><figure>図1</figure><ul class="binary-choices">初期・最大時</ul>'
+    monkeypatch.setattr(check_chapter, "check_pages", lambda *args: {"q": question + "以前の解説"})
+
+    def check(card, **changes):
+        return check_chapter.check_lesson_base(base, "planning", {}, {}, {"q": {**row, **changes}}, {"q": card})
+
+    assert check(question + "新しい解説") == {"item": "current"}
+    for changed in ({"revision": "previous"}, {"number": "K5-R2 Q001"}, {"itemId": "other"}):
+        with pytest.raises(ValueError, match="学習版"):
+            check(question, **changed)
+    for field in ("いつ", "図1", "初期", "最大時"):
+        with pytest.raises(ValueError, match="設問図"):
+            check(question.replace(field, "変更"))
+
+
+def test_lesson_mapping_requires_same_edition_and_exact_content(study, tmp_path, extra_chapters, monkeypatch):
+    from dataclasses import replace
+
+    import check_chapter
+    from principle_catalog import chapters
+    from principle_catalog.catalog import display_facets
+    from principle_catalog.models import ReviewRevision
+    from principle_catalog.site import _content_revision
+
+    chapter = next(c for c in extra_chapters if c.id == "planning")
+    first = chapter.principles[0]
+    content = _content_revision(first, display_facets(chapter, first))
+    prior = "1" * 64
+    change = replace(first, review_revision=ReviewRevision(content=content, revision=prior))
+    active = replace(chapter, principles=(change, *chapter.principles[1:]))
+    underlying = chapters._load_chapter
+
+    def load(path, schema):
+        if path == Path("data/principles/chapters/planning.yaml"):
+            return active
+        return underlying(path, schema)
+
+    monkeypatch.setattr(chapters, "_load_chapter", load)
+    items = {p.id: {"itemId": p.id, "revision": p.review_revision.revision if p.review_revision else
+                    _content_revision(p, display_facets(active, p))} for p in active.principles}
+    baseline = {k: p["revision"] for k, p in items.items()}
+    comparison = {"local_revision": True, "subject": "構造", "scope": {"chapter": "planning"}}
+    args = (comparison, True, tmp_path, chapter.id, tmp_path / "review-items.json", items)
+    check_chapter.check_rebuild(*args, baseline)
+    for old in (None, {**baseline, first.id: "unrelated"}):
+        with pytest.raises(ValueError, match="学習版"):
+            check_chapter.check_rebuild(*args, old)
+    changed = replace(change, review_revision=ReviewRevision(content="2" * 64, revision=prior))
+    active = replace(active, principles=(changed, *active.principles[1:]))
+    with pytest.raises(ValueError, match="学習版"):
+        check_chapter.check_rebuild(*args, baseline)
