@@ -224,7 +224,20 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def check_rebuild(comparison, enabled, trial, chapter, reviews, items):
+def check_lesson_base(base, chapter, export, rows, items, cards):
+    """同じ問題版の公開後に解説を直す場合だけ、直前の公開物から判定する。"""
+    original = chapter_items(load(base), chapter)
+    require(original == items, "解説修正前の問題番号・ID・学習版と一致しません")
+    # check_pages checks data-correct-choice, the revision and the study order on every card.
+    prior = check_pages(base, chapter, export, rows, original)
+    for key, card in cards.items():
+        pattern = r'<p class="practice-question-text">.*?<ul class="binary-choices">.*?</ul>'
+        old, new = (re.search(pattern, html, re.S) for html in (prior[key], card))
+        require(old and new and old[0] == new[0], f"{key} の設問・設問図・両肢が解説修正前と異なります")
+    return {item["itemId"]: item["revision"] for item in original.values()}
+
+
+def check_rebuild(comparison, enabled, trial, chapter, reviews, items, lesson_base=None):
     """Keep the new-chapter path separate. A rebuild must have a readable predecessor."""
     require(bool(comparison.get("local_revision")) == enabled,
             "再編試作は --rebuild を指定し、新章の試作と区別してください")
@@ -233,7 +246,7 @@ def check_rebuild(comparison, enabled, trial, chapter, reviews, items):
     from principle_catalog.catalog import display_facets, load_catalog
     from principle_catalog.chapters import _load_chapter, archived_edition, load_chapters
     from principle_catalog.learning_plan import load_plan
-    from principle_catalog.site import _question_revision
+    from principle_catalog.site import _content_revision, _question_revision
 
     require(comparison.get("subject") == "構造" and comparison.get("scope", {}).get("chapter") == chapter,
             "章別の根拠表がある構造の再編試作を指定してください")
@@ -263,7 +276,12 @@ def check_rebuild(comparison, enabled, trial, chapter, reviews, items):
     by_id = {p["itemId"]: p["revision"] for p in items.values()}
     for item in active.principles:
         if item.id not in prior:
-            require(item.id not in before and item.review_revision is None, f"{item.id} に旧版のIDや学習版を転用しています")
+            require(item.id not in before, f"{item.id} に旧版のIDを転用しています")
+            if item.review_revision is not None:
+                mapping = item.review_revision
+                require(lesson_base and mapping.revision == lesson_base.get(item.id) == by_id.get(item.id)
+                        and mapping.content == _content_revision(item, display_facets(active, item)),
+                        f"{item.id} の学習版は同じ問題版の修正前の公開物と照合してください")
             continue
         old = prior[item.id]
         require(old.question.correct == item.question.correct and
@@ -282,6 +300,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--chapter", required=True)
     p.add_argument("--rebuild", action="store_true", help="既存の構造章の再編として履歴・版・参考画像も検査する")
+    p.add_argument("--lesson-base", type=Path, help="同じ問題版の解説だけを修正する場合の直前の本番 assets/review-items.json")
     p.add_argument("--trial", type=Path, required=True, help="新章の試作と記入済み再判定表・解説監査表のフォルダ")
     p.add_argument("--base-url", required=True, help="配信先のサイトURL。L列のリンクを完全一致で照合する")
     p.add_argument("--export", type=Path, required=True, help="正式な章全体の export-question-sheet 出力")
@@ -300,12 +319,18 @@ def main():
         check_trial(args.trial, args.chapter, export)
         check_priorities(args.trial, args.chapter, export)
         comparison = load(args.trial / "comparison.json")
-        check_rebuild(comparison, args.rebuild, args.trial, args.chapter, args.reviews, items)
+        cards = check_pages(args.reviews, args.chapter, export, rows, items)
+        lesson_base = None
+        if args.lesson_base:
+            require(args.rebuild and all(args.lesson_base.resolve().parent.parent != path.resolve().parent.parent
+                                         for path in (args.reviews, args.published) if path),
+                    "--lesson-base は --rebuild で修正前の本番を別に取得して指定してください")
+            lesson_base = check_lesson_base(args.lesson_base, args.chapter, export, rows, items, cards)
+        check_rebuild(comparison, args.rebuild, args.trial, args.chapter, args.reviews, items, lesson_base)
         if comparison.get("scope"):
             from structure_study import check_course_order
             check_course_order(comparison["scope"], export, items)
         check_peer_questions(comparison, catalog, args.reviews)
-        cards = check_pages(args.reviews, args.chapter, export, rows, items)
         if args.sheet:
             data = load(args.sheet)
             values = data["values"] if isinstance(data, dict) else data
@@ -319,7 +344,7 @@ def main():
                     "本番の取得先とビルドを分けてください")
             public_catalog = load(args.published)
             published = chapter_items(public_catalog, args.chapter)
-            check_rebuild(comparison, args.rebuild, args.trial, args.chapter, args.published, published)
+            check_rebuild(comparison, args.rebuild, args.trial, args.chapter, args.published, published, lesson_base)
             require(items == published, "配信された章の問題・学習版がビルドと一致しません")
             check_peer_questions(comparison, public_catalog, args.published)
             live = check_pages(args.published, args.chapter, export, rows, published)
