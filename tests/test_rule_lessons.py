@@ -204,7 +204,15 @@ def test_chapter_cards_and_sheet_keep_each_lesson_and_only_the_approved_revision
         lesson = facets.lesson
         assert lesson and lesson.mistake and lesson.takeaway
         revision = _question_revision(item, facets)
-        if previous and item.id in previous.question_numbers and (
+        if chapter.question_edition == "K5-R3" and item.id == "structure.planning.design-peak":
+            # Q093 was clarified after K5-R3 shipped. No K5-R2 progress is carried.
+            assert previous and item.id not in previous.question_numbers
+            assert item.review_revision.content == _content_revision(item, facets)
+            assert revision == "917c3cd893fef76aeafe8f94e8473464d6cc601ec441f522b70a18059c065904"
+            assert revision == item.review_revision.revision
+            for output in (text[item.id], _explanation(chapter, item, facets)):
+                assert "載荷初期に同じ圧縮応力" in output and "最大応力時はそれぞれの頂点" in output
+        elif previous and item.id in previous.question_numbers and (
             chapter_id == "rc" or item.review_revision is not None
         ):
             assert item.review_revision.content == _content_revision(item, facets)
