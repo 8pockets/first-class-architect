@@ -23,7 +23,13 @@ def test_worker_build_uses_same_origin_and_keeps_catalog_revisions(tmp_path, cat
     pages = tmp_path / "pages"
     worker = tmp_path / "worker"
     site.build_site(pages, "https://example.invalid/first-class-architect/")
-    assert site.build_site(worker, "https://worker.example.invalid/", worker=True) == (total, total)
+    records = []
+    assert site.build_site(worker, "https://worker.example.invalid/", worker=True, records=records) == (total, total)
+    assert not any(row["archive"] in {"k4-r1", "k4-r2"} for row in records)
+    assert any(row["chapter"] == "foundation" for row in records)
+    redirects = (worker / "_redirects").read_text()
+    for edition in ("k4-r1", "k4-r2"):
+        assert f"/chapters/loads/{edition}/ /records/?chapter=loads 302" in redirects
 
     top = (worker / "index.html").read_text()
     html = (worker / "chapters/steel/index.html").read_text()

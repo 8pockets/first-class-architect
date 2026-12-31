@@ -19,6 +19,11 @@ _RELEASES: dict[str, str] = {
 }
 
 
+# Retain link redirects and the source history for audits, but never include
+# these withdrawn editions in the private record viewer or its sheet.
+WITHDRAWN_EDITIONS = frozenset({"K4-R1", "K4-R2"})
+
+
 @cache
 def _snapshot(commit: str) -> TemporaryDirectory:
     repo = Path(__file__).resolve().parents[1]
