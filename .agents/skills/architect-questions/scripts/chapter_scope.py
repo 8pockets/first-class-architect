@@ -74,6 +74,12 @@ def check_mapping(scope, draft, candidates, audit=None, *, rebuild=False):
                 continue
             if "explained_by" in entry:
                 verify_supplement(scope, slug, by_id, rebuild)
+                target = entry["explained_by"]
+                if target in active:
+                    missing = sorted(set(entry["pages"]) - set(rows[target]["pages"]))
+                    require(not missing,
+                            f"{slug} の補足の出典を掲載先 {target} に含めてください " +
+                            "・".join(f"P{p}" for p in missing))
                 continue
             target = entry.get("also_tested_by")
             require(target in active and is_text(entry.get("reason")),

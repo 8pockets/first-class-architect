@@ -1,0 +1,324 @@
+edition: K8-R1
+source_title: 08_鉄骨鉄筋コンクリート構造.pdf
+last_page: 16
+units:
+- course: 初回
+  title: 架構と部材の性質
+  items:
+  - structure.src.direction
+  - structure.src.web
+  - structure.src.stiff
+- course: 初回
+  title: 配筋と納まり
+  items:
+  - structure.src.passage
+  - structure.src.plain
+  - structure.src.hoop
+  - structure.src.cover
+- course: 初回
+  title: 柱の軸力と曲げ
+  items:
+  - structure.src.flexure
+  - structure.src.axial
+  - structure.src.load-ratio
+- course: 初回
+  title: せん断と柱梁接合部
+  items:
+  - structure.src.short
+  - structure.src.sustained
+  - structure.src.panel
+  - structure.src.ultimate
+  - structure.src.govern
+- course: 初回
+  title: 柱脚と基礎
+  items:
+  - structure.src.uplift
+  - structure.src.surface-m
+  - structure.src.embed-m
+- course: 初回
+  title: 鋼管と充填コンクリート
+  items:
+  - structure.src.buckle
+  - structure.src.plastic
+  - structure.src.relax
+  - structure.src.fire
+  - structure.src.confine
+  - structure.src.shape
+  - structure.src.bond
+- course: 追加
+  title: 架構と部材の性質
+  items:
+  - structure.src.wall
+  - structure.src.gravity
+  - structure.src.crack
+- course: 追加
+  title: 配筋と納まり
+  items:
+  - structure.src.duct
+  - structure.src.jacket
+  - structure.src.steel-area
+  - structure.src.area-value
+  - structure.src.fit
+- course: 追加
+  title: 柱の軸力と曲げ
+  items:
+  - structure.src.general
+  - structure.src.compression
+- course: 追加
+  title: せん断と柱梁接合部
+  items:
+  - structure.src.beam
+  - structure.src.transfer
+- course: 追加
+  title: 柱脚と基礎
+  items:
+  - structure.src.yield-base
+- course: 追加
+  title: 鋼管と充填コンクリート
+  items:
+  - structure.src.after-buckle
+- course: 苦手別
+  title: 架構と部材の性質
+  items:
+  - structure.src.erection
+- course: 苦手別
+  title: 配筋と納まり
+  items:
+  - structure.src.limits
+- course: 苦手別
+  title: 柱の軸力と曲げ
+  items:
+  - structure.src.slender
+- course: 苦手別
+  title: 鋼管と充填コンクリート
+  items:
+  - structure.src.length
+glossary:
+  structure.src.direction: 桁行と張り間は、建物の平面で互いに直交する二方向です。SRCは鉄骨鉄筋コンクリート、RCは鉄筋コンクリートの略です。
+  structure.src.stiff: ヤング係数は材料の伸び縮みにくさ、断面二次モーメントは断面の形から決まる曲げにくさの指標です。
+  structure.src.load-ratio: 軸力は柱の長さに沿って押したり引いたりする力です。
+  structure.src.buckle: CFT柱は鋼管の内側にコンクリートを詰めた柱です。
+  structure.src.slender: 座屈長さは、端部の支え方を考慮した、柱のたわみやすさを表すための長さです。
+  structure.src.short: 短期は地震時など一時的な荷重、長期は常に作用する重さなどを想定します。
+  structure.src.uplift: 柱脚は柱が基礎などにつながる根元です。
+notes:
+- item: structure.src.direction
+  title: SRCの断面と架構を支える基礎
+  pages:
+  - 7
+  lines:
+  - SRC造では、鉄骨のまわりに鉄筋を組み、コンクリートで包みます。基礎には独立基礎のほか、布基礎、べた基礎、杭基礎などを使えます。
+- item: structure.src.gravity
+  title: 鉛直荷重時の節点の横移動
+  pages:
+  - 3
+  - 11
+  lines:
+  - 架構と鉛直荷重がほぼ対称な場合や、適切に耐震壁を配置した場合は、柱と梁が交わる節点の水平変位を無視できることがあります。
+- item: structure.src.erection
+  title: 拘束された鉄骨の幅厚比の限度
+  pages:
+  - 11
+  lines:
+  - 鋼板の幅を厚さで割った値が幅厚比です。コンクリートで拘束される完成時について、鋼構造設計規準の制限値に対する倍率は原則1.5倍、H形鋼のウェブは2.0倍が上限です。
+- item: structure.src.passage
+  title: フランジに当たる主筋の位置
+  pages:
+  - 2
+  - 8
+  lines:
+  - 梁の主筋が柱の鉄骨フランジに当たれば、主筋の位置を調整してフランジを避けます。
+- item: structure.src.hoop
+  title: 格子形やラチス形のせん断補強筋比
+  pages:
+  - 9
+  lines:
+  - 格子や斜材を組む非充腹形では帯筋比・あばら筋比を0.2％以上とします。
+- item: structure.src.hoop
+  title: 開断面充腹形の梁のあばら筋比
+  pages:
+  - 9
+  lines:
+  - 開断面充腹形の梁に巻くあばら筋も下限は0.1％です。
+- item: structure.src.jacket
+  title: 鋼管の内外のコンクリートの有無
+  pages:
+  - 9
+  - 15
+  lines:
+  - 内外にコンクリートのある充填被覆形でも、外側の帯筋比は0.2％以上です。
+- item: structure.src.jacket
+  title: 外側を被覆しない充填形の帯筋の扱い
+  pages:
+  - 9
+  - 15
+  lines:
+  - 鋼管の内側だけをコンクリートで満たす一般のCFT柱には、外側に巻く帯筋がないため、この下限は適用しません。
+- item: structure.src.fit
+  title: 鉄筋と鉄骨のかぶりの区別
+  pages:
+  - 10
+  lines:
+  - 鉄筋のかぶりはRC造と同じ考え方で、鉄筋の外面から別に測ります。
+- item: structure.src.general
+  title: 単純累加と一般化累加で得た耐力の大小
+  pages:
+  - 5
+  - 16
+  lines:
+  - 単純累加では軸力または曲げを一方の部分で全て負担するなど、分担を限定します。一般化累加ではその分担も候補に含めるので、同じ軸力で比べた単純累加の値は一般化累加の値以下です。
+- item: structure.src.general
+  title: 軸力を無視できる梁の曲げ
+  pages:
+  - 5
+  - 16
+  lines:
+  - 軸力を無視できる梁の曲げ強度には通常、単純累加強度式を用います。
+- item: structure.src.flexure
+  title: 許容曲げ耐力の累加
+  pages:
+  - 6
+  - 16
+  lines:
+  - 長期・短期の許容曲げ耐力も、それぞれの荷重条件で許せる鉄骨分とRC分を足し合わせます。
+- item: structure.src.axial
+  title: 柱の終局軸耐力の累加
+  pages:
+  - 6
+  - 16
+  lines:
+  - 中心圧縮を受ける短柱の終局軸耐力には、鉄骨とRCがそれぞれ負担できる終局軸耐力を加えます。
+- item: structure.src.load-ratio
+  title: 地震時に軸力を制限する二つの項
+  pages:
+  - 3
+  lines:
+  - 柱の靱性を確保するための軸力制限の一例では、柱の全断面積とコンクリートの設計基準強度の積の1/3に、鉄骨断面積と鉄骨の許容圧縮応力度の積の2/3を加えた値を上限とします。
+- item: structure.src.short
+  title: 短期せん断力の割り振り
+  pages:
+  - 5
+  lines:
+  - 鉄骨とRCそれぞれが負担する曲げモーメントの比に応じ、設計用せん断力を割り振ります。
+- item: structure.src.short
+  title: 短期のRC部分の二つの破壊
+  pages:
+  - 5
+  lines:
+  - RC側の短期許容せん断力には、せん断破壊に対する値と、鉄筋とコンクリートの付着が失われるせん断付着破壊に対する値のうち、小さい方を使います。
+- item: structure.src.beam
+  title: 短期荷重を受ける梁のせん断
+  pages:
+  - 5
+  - 6
+  - 16
+  lines:
+  - 梁は短期のせん断でも、鉄骨とRCを分けて各部分の負担を確かめます。
+- item: structure.src.beam
+  title: 梁のRC部分で算入する補強筋比
+  pages:
+  - 11
+  lines:
+  - 梁のRC部分の許容せん断力の算定では、せん断補強筋比が0.6％を超えても0.6％として扱います。これは計算に見込む上限で、配筋量の上限とは異なります。
+- item: structure.src.panel
+  title: 接合部パネルの長期照査
+  pages:
+  - 6
+  - 12
+  - 16
+  lines:
+  - 長期にRCとして簡略に照査する場合は、鉄骨ウェブのせん断耐力を直接加えず、接合部パネルに斜めのせん断ひび割れを生じさせないようにします。
+- item: structure.src.transfer
+  title: 鉄骨の曲げ耐力比の上限と等号
+  pages:
+  - 3
+  - 12
+  lines:
+  - 柱側の和を梁側の和で割った比が0.4以上2.5以下なら、両端の値を含めてこの検討を省略できます。
+- item: structure.src.uplift
+  title: 基礎への埋込みと柱脚の配筋
+  pages:
+  - 7
+  - 13
+  lines:
+  - 柱脚には鉄筋が集まるので、鉄筋と鉄骨底部の板であるベースプレートがぶつからないように納まりを確かめます。
+- item: structure.src.surface-m
+  title: 非埋込み形の終局せん断耐力
+  pages:
+  - 14
+  lines:
+  - 非埋込み形で圧縮軸力を受ける場合、終局せん断耐力もベースプレート下面と周辺RCの負担を合わせます。引張軸力が生じる場合は下面の摩擦をそのまま当てにせず、アンカーボルトや縦筋を介した伝達を確かめます。
+- item: structure.src.embed-m
+  title: 埋込み部の曲げ耐力の内訳
+  pages:
+  - 4
+  - 14
+  lines:
+  - 埋込み部の耐力には、ベースプレート下面で伝わる分と、埋め込んだ鉄骨の側面がコンクリートを押す支圧による分を含めます。
+- item: structure.src.bond
+  title: 内ダイアフラムの周囲の充填
+  pages:
+  - 15
+  lines:
+  - 鋼管内部に横板がある場合、その下面にも隙間なくコンクリートを詰め、必要な強度が出て初めて、設計で見込んだ一体の働きが得られます。
+recalls:
+- item: structure.src.passage
+  question: SRC造で梁主筋が柱の鉄骨フランジに当たる。一般の配筋ではどうする？
+  A: 柱フランジに孔を設ける
+  B: 主筋の位置を調整する
+  answer: B
+  reason: 柱でも曲げを担うフランジを避けて通します。
+- item: structure.src.flexure
+  question: 軸力を無視できるSRC梁で、長期の許容曲げ耐力はどちらで求められる？
+  A: 鉄骨とRCの許容曲げ耐力の和
+  B: 鉄骨とRCの許容曲げ耐力の小さい方
+  answer: A
+  reason: 長期に許せる曲げへの抵抗も二つの部分が並んで負担します。
+- item: structure.src.axial
+  question: 中心圧縮を受けるSRC短柱で、鉄骨とRCの終局軸耐力をどう使う？
+  A: 大きい方を選ぶ
+  B: 両者を足す
+  answer: B
+  reason: 鉄骨とRCが同時に軸力を支え、二つの負担を合わせられます。
+- item: structure.src.beam
+  question: SRC梁の短期の設計用せん断力に対する照査方法は？
+  A: 各部分の負担を各部分の許容値と比べる
+  B: 全体の負担を許容値の合計だけと比べる
+  answer: A
+  reason: 梁は長期も短期も、それぞれの分担分が許容値を超えないようにします。
+- item: structure.src.panel
+  question: SRCの柱梁接合部で、長期のひび割れ防止をRCとして簡略に照査するとき、鉄骨ウェブのせん断耐力を直接加える？
+  A: 加えない
+  B: 加える
+  answer: A
+  reason: コンクリートに斜めひび割れが入ることを防ぐ段階です。
+- item: structure.src.hoop
+  question: 格子形の非充腹形鉄骨を用いたSRC柱の帯筋比の下限は？
+  A: 0.2％
+  B: 0.1％
+  answer: A
+  reason: 連続した鋼板のない格子形には、開断面充腹形の下限を使いません。
+- item: structure.src.hoop
+  question: H形鋼を内蔵する開断面充腹形のSRC梁で、あばら筋比の下限は？
+  A: 0.2％
+  B: 0.1％
+  answer: B
+  reason: 梁のあばら筋も同じ形式の柱の帯筋と同じ下限です。
+- item: structure.src.jacket
+  question: 鋼管の内側を充填し、外側をRCで被覆する柱の外側の帯筋比の下限は？
+  A: 0.2％
+  B: 0.1％
+  answer: A
+  reason: 充填被覆形でも、外側には被覆形と同じRCの部分が残ります。
+- item: structure.src.jacket
+  question: 鋼管の内側だけにコンクリートを入れ、外側に被覆のない通常のCFT柱では、被覆形の帯筋比の下限を使う？
+  A: 使う
+  B: 使わない
+  answer: B
+  reason: この形式には外側のRC部分や帯筋がありません。
+- item: structure.src.transfer
+  question: SRC接合部で柱側の鉄骨曲げ耐力の和が梁側の2.5倍ちょうどのとき、鉄骨間の応力伝達の特別な検討は？
+  A: 省略できない
+  B: 省略できる
+  answer: B
+  reason: 柱側を梁側で割った比の許容範囲には0.4と2.5を含みます。

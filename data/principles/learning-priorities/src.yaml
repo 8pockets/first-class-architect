@@ -1,0 +1,172 @@
+structure.src.direction:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.src.web:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.src.wall:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.gravity:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.stiff:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.src.crack:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.erection:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.src.passage:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.src.duct:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.limits:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.src.plain:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.src.hoop:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.src.jacket:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.steel-area:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.area-value:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.cover:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.src.fit:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.flexure:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.src.axial:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.general:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.load-ratio:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.compression:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.slender:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.src.short:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.src.beam:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.src.sustained:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.src.panel:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.src.ultimate:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.src.govern:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.src.transfer:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.uplift:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.src.yield-base:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.surface-m:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.src.embed-m:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.src.buckle:
+  rank: S
+  basis: 不可欠な前提
+  direct: true
+structure.src.plastic:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.src.relax:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.src.fire:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.confine:
+  rank: S
+  basis: 出題と理解
+  direct: true
+structure.src.shape:
+  rank: B
+  basis: 出題と理解
+  direct: true
+structure.src.length:
+  rank: B
+  basis: 理解と応用
+  direct: false
+structure.src.bond:
+  rank: A
+  basis: 出題と理解
+  direct: true
+structure.src.after-buckle:
+  rank: B
+  basis: 出題と理解
+  direct: true

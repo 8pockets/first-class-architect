@@ -1,0 +1,1427 @@
+version: 1
+id: src
+title: 鉄骨鉄筋コンクリート構造（SRC造）
+order: 110
+question_edition: K8-R1
+sections:
+- id: unit-direction
+  title: 架構と部材の性質
+  principles:
+  - id: direction
+    number: 1
+    type: rule
+    tier: 1
+    principle: 方向で構造形式が異なる架構の計算規定
+    question:
+      prompt: ある建物の骨組は、桁行方向ではSRC造、張り間方向ではRC造として扱える。両方向に共通する部材の安全も確認する。構造計算の規定について、正しい結論はどちらか。
+      choices:
+        A: 方向ごとに該当する構造の規定を使える
+        B: 二方向とも同一の規定にそろえる必要がある
+      correct: A
+    conclusion: 桁行にはSRC造、張り間にはRC造の計算規定を適用できます。
+    reason: 床を水平方向に押すと、押した向きに並ぶ柱と梁の組が力を受けます。向きによって抵抗に使える鉄骨の配置が違えば、力を受ける仕組みも変わります。
+    conditions:
+    - 各方向をそれぞれの構造とみなせて、両方向に共通する柱などの安全も確認できる場合です。
+    display_content:
+      lesson:
+        heading: 横から押す向きを変えてみる
+        mistake: 柱を共有していることから、二方向とも同じ構造と決めつけないようにします。
+        takeaway: 押す向きごとに、力を受ける骨組を見る。
+        more_title: 断面と基礎の組合せ
+        more: SRC造では、鉄骨のまわりに鉄筋を組み、コンクリートで包みます。基礎には独立基礎のほか、布基礎、べた基礎、杭基礎などを使えます。
+      rule: 桁行にはSRC造、張り間にはRC造の計算規定を適用できます。
+      applicability:
+      - 床を水平方向に押すと、押した向きに並ぶ柱と梁の組が力を受けます。向きによって抵抗に使える鉄骨の配置が違えば、力を受ける仕組みも変わります。
+      numbers_exceptions:
+      - 各方向をそれぞれの構造とみなせて、両方向に共通する柱などの安全も確認できる場合です。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P2・P7（問題コード 07233）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: web
+    number: 2
+    type: principle
+    tier: 1
+    principle: 柱のウェブ形式と地震時の粘り
+    question:
+      prompt: SRC柱に入れる鉄骨を、鋼板が連続する充腹形と、鋼材を格子に組んだ非充腹形から選ぶ。柱の寸法や軸力比など他の条件が同程度のとき、地震時の靱性について、正しい結論はどちらか。
+      choices:
+        A: 格子形の方が粘りを確保しやすい
+        B: 充腹形の方が粘りを確保しやすい
+      correct: B
+    conclusion: 同程度の条件なら、格子形より充腹形の方が靱性を確保しやすくなります。
+    reason: 靱性は、力を保ちながら大きく変形できる性質です。地震で柱の上下が横にずれようとすると、充腹形では間をつなぐ連続した鋼板が広い範囲でせん断力を受けます。格子形では力を渡せる場所が限られます。
+    conditions:
+    - 帯筋や断面、軸力比なども変形能力に影響します。
+    display_content:
+      lesson:
+        heading: 柱が横にずれるとき、何が踏ん張る？
+        mistake: 鉄骨でコンクリートが二つに分かれることだけに注目すると、鋼板自体が横ずれに抵抗する働きを見落とします。
+        takeaway: 柱の上下を横にずらし、抵抗する鋼板を見る。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P3・P9・P11（問題コード 03234・26192）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: wall
+    number: 3
+    type: principle
+    tier: 2
+    principle: RC耐力壁を囲む架構と変形能力
+    question:
+      prompt: 同じRC耐力壁の周囲をRC架構で囲む案と、十分なせん断耐力と靱性のある鉄骨を内蔵するSRC架構で囲む案を比べる。その他の条件が同程度のとき、壁を含む架構の一般的な変形能力について、正しい結論はどちらか。
+      choices:
+        A: RC架構で囲む方が高い
+        B: SRC架構で囲む方が高い
+      correct: B
+    conclusion: 周囲に十分なせん断耐力と靱性のある鉄骨を入れたSRC架構の方が、一般に大きな変形に耐えられます。
+    reason: 壁が横から押されると、斜めにひびが入り、壁の縁に力が集まります。周囲の柱や梁が先に壊れず、壁の縁を押さえ続ければ、壁にひびが入った後も力を伝えられます。
+    conditions:
+    - 周囲の鉄骨が粘りを失う前に、せん断で壊れないことが条件です。
+    display_content:
+      lesson:
+        heading: 壁の縁が持ちこたえると？
+        mistake: RC同士で囲む方が一体に変形できそうでも、SRCの縁にもRCがあります。さらに内側の鉄骨がひび割れ後も力を渡します。
+        takeaway: 壁の粘りは縁を支える架構まで見る。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P2（問題コード 19142）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: gravity
+    number: 4
+    type: rule
+    tier: 2
+    principle: 鉛直荷重を受ける架構の解析方法
+    question:
+      prompt: 形と鉛直荷重が左右対称で、各架構を独立した平面架構とみなせるSRC造の建物がある。鉛直荷重による架構の応力と変形の解析について、正しい結論はどちらか。
+      choices:
+        A: RC造と同様の方法で計算できる
+        B: 鉄骨とRCを別の架構として計算する必要がある
+      correct: A
+    conclusion: この条件では、鉛直荷重で生じる力や変形をRC造と同様の方法で求められます。
+    reason: 鉄骨と周囲のRCが一緒にたわむ梁では、設計上の剛性を一つの部材にまとめられます。床から受けた荷重を、その梁と柱が並ぶ平面内で追えます。
+    conditions:
+    - 各架構を独立した平面で扱える場合です。
+    display_content:
+      lesson:
+        heading: 上下の荷重をどの骨組に載せる？
+        mistake: 鉄骨とRCに分けて断面の強さを調べることから、建物全体も二つの独立した骨組に分けてしまいがちです。
+        takeaway: 部材は一緒に変形する。架構と断面の計算を分ける。
+        more_title: 条件を変えて確かめる
+        more: 架構と鉛直荷重がほぼ対称な場合や、適切に耐震壁を配置した場合は、柱と梁が交わる節点の水平変位を無視できることがあります。
+      rule: この条件では、鉛直荷重で生じる力や変形をRC造と同様の方法で求められます。
+      applicability:
+      - 鉄骨と周囲のRCが一緒にたわむ梁では、設計上の剛性を一つの部材にまとめられます。床から受けた荷重を、その梁と柱が並ぶ平面内で追えます。
+      numbers_exceptions:
+      - 各架構を独立した平面で扱える場合です。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P3・P11（問題コード 21191）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: stiff
+    number: 5
+    type: rule
+    tier: 1
+    principle: 鋼材の影響が小さいときの架構応力用の剛性
+    question:
+      prompt: SRC造の柱と梁に使う鋼材の割合はほぼ一様で、鋼材が剛比に及ぼす影響は小さい。ひび割れ前の架構応力を求めるときの曲げ剛性について、正しい結論はどちらか。
+      choices:
+        A: 全断面をコンクリートとして評価できる
+        B: 鋼材分の剛性を別に加える必要がある
+      correct: A
+    conclusion: ひび割れ前で鋼材の影響が小さければ、全断面をコンクリートとして曲げ剛性を求められます。
+    reason: 部材同士の曲げにくさの比を剛比といいます。例えば二つの部材の剛性がともに1割増すと、2対1は2.2対1.1となり、比は変わりません。鋼材の割合がほぼ一様なら、力の配分を決める比も変わりにくくなります。
+    conditions:
+    - 全断面の断面二次モーメントIとコンクリートのヤング係数Eを掛けて曲げ剛性EIを求めます。
+    display_content:
+      lesson:
+        heading: 同じ割合で硬くなると力の配分は？
+        mistake: 特定の柱だけに多くの鉄骨が入っている場合まで、同じように省略はできません。
+        takeaway: 架構の力の配分には、硬さの比が効く。
+      rule: ひび割れ前で鋼材の影響が小さければ、全断面をコンクリートとして曲げ剛性を求められます。
+      applicability:
+      - 部材同士の曲げにくさの比を剛比といいます。例えば二つの部材の剛性がともに1割増すと、2対1は2.2対1.1となり、比は変わりません。鋼材の割合がほぼ一様なら、力の配分を決める比も変わりにくくなります。
+      numbers_exceptions:
+      - 全断面の断面二次モーメントIとコンクリートのヤング係数Eを掛けて曲げ剛性EIを求めます。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P2・P11（問題コード 02233）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: crack
+    number: 6
+    type: principle
+    tier: 2
+    principle: 充腹形部材のひび割れ直後の剛性変化
+    question:
+      prompt: 十分な量の充腹形鉄骨を内蔵するSRC梁の引張側に初めて曲げひび割れが入った。鉄骨は弾性範囲でRC部分と一緒に変形する。この瞬間の梁全体の曲げ剛性の一般的な変化について、正しい結論はどちらか。
+      choices:
+        A: 急激な低下は生じにくい
+        B: 急激な低下が生じやすい
+      correct: A
+    conclusion: 最初のひび割れが入っても、この梁では曲げ剛性の急激な低下は生じにくいと考えます。
+    reason: 梁の引張側にひびが入ると、割れ目ではコンクリートが引張力を伝えにくくなります。そこをまたぐH形鋼は連続しています。鉄骨が降伏していなければ、割れ目ができても鉄骨自身の曲げにくさは保たれます。ひび割れで低下したRCの剛性に、弾性範囲の鉄骨の剛性を加えて評価できます。
+    conditions:
+    - ひび割れで低下したRCの剛性に、弾性範囲の鉄骨の剛性を加えて評価できます。
+    display_content:
+      lesson:
+        heading: ひび割れをまたぐ鉄骨はどうなる？
+        mistake: 同じだけたわんでも、鉄骨までコンクリートと同じ割合で剛性を失うわけではありません。
+        takeaway: ひび割れた部分と、連続する部分を分ける。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P11
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: erection
+    number: 7
+    type: rule
+    tier: 3
+    principle: 鉄骨建方時の局部座屈の検討
+    question:
+      prompt: SRC造の建方中に、まだコンクリートで包まれていない柱鉄骨が施工荷重で圧縮される。完成時の幅厚比の条件を満たす場合、鉄骨の局部座屈について、正しい結論はどちらか。
+      choices:
+        A: 完成時の拘束を見込んで検討を省ける
+        B: 建方中の状態を別に検討する
+      correct: B
+    conclusion: コンクリートを打つ前の建方中は、鉄骨の局部座屈を別に検討します。
+    reason: 薄い鋼板を端から押すと、一部が面の外にはらみ出すことがあります。これが局部座屈です。完成後は周囲のコンクリートがはらみ出しを押さえますが、鉄骨だけの段階にはその支えがありません。
+    conditions:
+    - 完成後に周囲の拘束を見込む場合にも幅厚比の制限があります。
+    display_content:
+      lesson:
+        heading: 鉄骨の横には何がある？
+        mistake: 完成時に使える幅厚比の緩和を、打設前の施工荷重にもそのまま使うと危険です。
+        takeaway: 荷重が載る時点で、板の横に支えがあるかを見る。
+        more_title: 条件を変えて確かめる
+        more: 鋼板の幅を厚さで割った値が幅厚比です。コンクリートで拘束される完成時について、鋼構造設計規準の制限値に対する倍率は原則1.5倍、H形鋼のウェブは2.0倍が上限です。
+      rule: コンクリートを打つ前の建方中は、鉄骨の局部座屈を別に検討します。
+      applicability:
+      - 薄い鋼板を端から押すと、一部が面の外にはらみ出すことがあります。これが局部座屈です。完成後は周囲のコンクリートがはらみ出しを押さえますが、鉄骨だけの段階にはその支えがありません。
+      numbers_exceptions:
+      - 完成後に周囲の拘束を見込む場合にも幅厚比の制限があります。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P11
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: unit-passage
+  title: 配筋と納まり
+  principles:
+  - id: passage
+    number: 8
+    type: rule
+    tier: 1
+    principle: 柱梁接合部で帯筋を通すための孔の位置
+    question:
+      prompt: SRC造の柱梁接合部で柱の帯筋を通すため、梁のH形鋼に鉄筋貫通孔を設けたい。孔による断面欠損を考慮しても必要な性能を確保できる。一般の配筋で孔を設けられる部位について、正しい結論はどちらか。
+      choices:
+        A: 梁鉄骨のウェブに設ける
+        B: 梁鉄骨のフランジに設ける
+      correct: A
+    conclusion: 必要な断面性能を保てることを確認し、帯筋を梁鉄骨のウェブに通します。
+    reason: 梁が曲がると、断面の上端と下端ほど大きく伸び縮みします。そこにある上下の板がフランジです。ここを切り欠くと曲げへの抵抗が下がります。中央をつなぐ板であるウェブには、せん断への抵抗や変形能力を確認した位置に孔を設けられます。
+    conditions:
+    - 柱梁接合部での鉄筋用の孔を扱います。
+    display_content:
+      lesson:
+        heading: H形鋼のどこに鉄筋を通す？
+        mistake: ウェブも横ずれに抵抗します。好きな位置に好きな大きさで孔を設けてよいわけではありません。
+        takeaway: 鉄筋の通り道は、上下の板を避けて中央の板で検討。
+        more_title: 条件を変えて確かめる
+        more: 梁の主筋が柱の鉄骨フランジに当たれば、主筋の位置を調整してフランジを避けます。
+      rule: 必要な断面性能を保てることを確認し、帯筋を梁鉄骨のウェブに通します。
+      applicability:
+      - 梁が曲がると、断面の上端と下端ほど大きく伸び縮みします。そこにある上下の板がフランジです。ここを切り欠くと曲げへの抵抗が下がります。中央をつなぐ板であるウェブには、せん断への抵抗や変形能力を確認した位置に孔を設けられます。
+      numbers_exceptions:
+      - 柱梁接合部での鉄筋用の孔を扱います。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P2・P8（問題コード 18142・04232）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: duct
+    number: 9
+    type: rule
+    tier: 2
+    principle: 補強した梁の設備孔とRC梁の径の比較
+    question:
+      prompt: 全せい750mmの一般のRC梁と、全せい750mmで内蔵鉄骨せい550mmのSRC梁を比べる。ともに設備用の孔を適切に補強する。せいから決まる一般的な孔径の上限について、正しい結論はどちらか。
+      choices:
+        A: SRC梁ではRC梁より小さくなる
+        B: SRC梁ではRC梁より大きくできる
+      correct: B
+    conclusion: この場合、SRC梁は最大300mm、一般のRC梁は最大250mmで、SRC梁の方が大きくできます。
+    reason: 孔を設けると、せん断力を受ける部分が欠けます。周囲を補強した鉄骨にも力を回せるため、SRC梁ではRC梁の一般的な上限である梁せいの3分の1を超えられる場合があります。
+    conditions:
+    - 梁せいは梁の上面から下面までの寸法です。RC梁は750÷3＝250mm。SRC梁は750×0.4＝300mmと550×0.7＝385mmの小さい方です。
+    display_content:
+      lesson:
+        heading: 設備の管を通す余地は広がる？
+        mistake: 鉄骨が小さければ孔を通せる範囲も狭くなります。鉄骨があるだけで常に大きくできるとは限りません。
+        takeaway: 設備孔は全せい、内蔵鉄骨、補強の三つを見る。
+        more_title: 条件を変えて確かめる
+        more: 鉄骨側の制限が厳しくなると、RC梁より大きな孔を取れない場合もあります。
+      rule: この場合、SRC梁は最大300mm、一般のRC梁は最大250mmで、SRC梁の方が大きくできます。
+      applicability:
+      - 孔を設けると、せん断力を受ける部分が欠けます。周囲を補強した鉄骨にも力を回せるため、SRC梁ではRC梁の一般的な上限である梁せいの3分の1を超えられる場合があります。
+      numbers_exceptions:
+      - 梁せいは梁の上面から下面までの寸法です。RC梁は750÷3＝250mm。SRC梁は750×0.4＝300mmと550×0.7＝385mmの小さい方です。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P2・P10（問題コード 21194）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: limits
+    number: 10
+    type: rule
+    tier: 3
+    principle: 設備孔径を制限する二つのせい
+    question:
+      prompt: 全せい900mm、鉄骨せい480mmのSRC梁に設備孔を設ける。孔径は全せいの0.4倍以下、かつ鉄骨せいの0.7倍以下とする。補強など他の条件を満たす場合の最大径について、正しい結論はどちらか。
+      choices:
+        A: 最大径は336mmとなる
+        B: 最大径は360mmとなる
+      correct: A
+    conclusion: 最大径は336mmです。
+    reason: 全せいからは900×0.4＝360mm、鉄骨せいからは480×0.7＝336mmです。孔はコンクリートの断面と内蔵鉄骨の両方を欠きます。両方に必要な部分を残すには、小さい方までに抑えます。
+    conditions:
+    - 孔径は全せいの0.4倍以下、かつ鉄骨せいの0.7倍以下です。
+    display_content:
+      lesson:
+        heading: 設備孔の上限はどちらで決まる？
+        mistake: 360mmでは内蔵鉄骨側の上限を24mm超えます。鉄骨せいが600mmなら鉄骨側は420mmとなり、全せい側の360mmで決まります。
+        takeaway: 二つのせいにそれぞれの係数を掛け、小さい方まで。
+      rule: 最大径は336mmです。
+      applicability:
+      - 全せいからは900×0.4＝360mm、鉄骨せいからは480×0.7＝336mmです。孔はコンクリートの断面と内蔵鉄骨の両方を欠きます。両方に必要な部分を残すには、小さい方までに抑えます。
+      numbers_exceptions:
+      - 孔径は全せいの0.4倍以下、かつ鉄骨せいの0.7倍以下です。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P2・P10（問題コード 21194）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: plain
+    number: 11
+    type: rule
+    tier: 1
+    principle: 鉄骨を入れない一般のRC柱とRC梁のせん断補強筋比
+    question:
+      prompt: SRC造と比較するため、鉄骨を内蔵しない一般のRC造の柱と梁を考える。通常のRC規準で、柱の帯筋比と梁のあばら筋比に共通する下限について、正しい結論はどちらか。
+      choices:
+        A: 下限は0.1％である
+        B: 下限は0.2％である
+      correct: B
+    conclusion: 一般のRC造では、柱の帯筋比も梁のあばら筋比も下限は0.2％です。
+    reason: 主筋を囲む横向きの鉄筋は、柱では帯筋、梁ではあばら筋と呼びます。斜めのひび割れをまたいで力を伝えるため、両方に最低限の量を確保します。
+    conditions:
+    - 通常のRC柱とRC梁に対する規準値です。
+    display_content:
+      lesson:
+        heading: 鉄骨を入れない場合の基準は？
+        mistake: 鉄骨を含む形式の下限を、鉄骨を入れないRCにそのまま当てはめないようにします。
+        takeaway: 一般のRCは柱の帯筋も梁のあばら筋も0.2％以上。
+      rule: 一般のRC造では、柱の帯筋比も梁のあばら筋比も下限は0.2％です。
+      applicability:
+      - 主筋を囲む横向きの鉄筋は、柱では帯筋、梁ではあばら筋と呼びます。斜めのひび割れをまたいで力を伝えるため、両方に最低限の量を確保します。
+      numbers_exceptions:
+      - 通常のRC柱とRC梁に対する規準値です。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P9
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: hoop
+    number: 12
+    type: rule
+    tier: 2
+    principle: 開断面充腹形の柱の最小帯筋比
+    question:
+      prompt: 開断面充腹形のH形鋼を用いたSRC柱を設計する。計算上さらに多くの補強を必要としない場合、SRC規準で定める帯筋比の下限について、正しい結論はどちらか。
+      choices:
+        A: 下限は0.2％である
+        B: 下限は0.1％である
+      correct: B
+    conclusion: 開断面充腹形のH形鋼を使うSRC柱では、帯筋比は0.1％以上です。
+    reason: H形鋼は鋼管と違って外周が閉じていない開断面で、中央の板が連続する充腹形です。この板もせん断力を受けるため、SRC規準では格子形などと区別して下限を定めています。
+    conditions:
+    - これは最低限の量です。計算でさらに多く必要なら、その量を確保します。
+    display_content:
+      lesson:
+        heading: H形鋼を内蔵した柱の下限は？
+        mistake: 0.2％は格子形などの下限です。SRCという名称だけでは選べません。
+        takeaway: 連続した板のある開断面かを先に確かめる。
+        more_title: 別の部材では？
+        more: 格子や斜材を組む非充腹形では帯筋比・あばら筋比を0.2％以上とします。開断面充腹形の梁に巻くあばら筋も下限は0.1％です。
+      rule: 開断面充腹形のH形鋼を使うSRC柱では、帯筋比は0.1％以上です。
+      applicability:
+      - H形鋼は鋼管と違って外周が閉じていない開断面で、中央の板が連続する充腹形です。この板もせん断力を受けるため、SRC規準では格子形などと区別して下限を定めています。
+      numbers_exceptions:
+      - これは最低限の量です。計算でさらに多く必要なら、その量を確保します。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P2・P9（問題コード 20154）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: jacket
+    number: 13
+    type: rule
+    tier: 2
+    principle: 被覆形鋼管の外側に巻く帯筋の下限
+    question:
+      prompt: 鋼管の中を空洞のままにして、外側だけをRCで包む被覆形鋼管コンクリート柱がある。SRC規準による外側の帯筋比の下限について、正しい結論はどちらか。
+      choices:
+        A: 下限は0.2％である
+        B: 下限は0.1％である
+      correct: A
+    conclusion: 被覆形鋼管コンクリート柱では、外側の帯筋比は0.2％以上です。
+    reason: 鋼管の外側にあるコンクリートは、鋼管の壁で取り囲まれていません。この部分を外から囲む帯筋が必要です。規準では、鋼管の内側を充填した場合も、外側の被覆に同じ下限を定めています。
+    conditions:
+    - 外側にRCがある被覆形と充填被覆形に対する値です。
+    display_content:
+      lesson:
+        heading: 帯筋は鋼管のどちら側にある？
+        mistake: 閉じた鋼管の存在を、外側の帯筋が減らせる理由にはできません。開断面のH形鋼に使った値とも区別します。
+        takeaway: 鋼管の外にRCがあれば、外側の帯筋を確認。
+        more_title: 内側の充填と外側の被覆
+        more: 内外にコンクリートのある充填被覆形でも、外側の帯筋比は0.2％以上です。鋼管の内側だけをコンクリートで満たす一般のCFT柱には、外側に巻く帯筋がないため、この下限は適用しません。
+      rule: 被覆形鋼管コンクリート柱では、外側の帯筋比は0.2％以上です。
+      applicability:
+      - 鋼管の外側にあるコンクリートは、鋼管の壁で取り囲まれていません。この部分を外から囲む帯筋が必要です。規準では、鋼管の内側を充填した場合も、外側の被覆に同じ下限を定めています。
+      numbers_exceptions:
+      - 外側にRCがある被覆形と充填被覆形に対する値です。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P2・P9・P15（問題コード 20154）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: steel-area
+    number: 14
+    type: rule
+    tier: 2
+    principle: 柱の軸方向に必要な鋼材量
+    question:
+      prompt: SRC規準で、柱の材軸方向に必要な最小断面積をコンクリート全断面積に対する比で確かめる。比の分子に算入するものについて、正しい結論はどちらか。
+      choices:
+        A: 軸方向の鉄筋と鉄骨の合計断面積
+        B: 軸方向の鉄筋だけの合計断面積
+      correct: A
+    conclusion: 軸方向の鉄筋と鉄骨の断面積を足します。
+    reason: 柱を輪切りにすると、長さ方向に連続して圧縮力を受ける鋼材として、主筋と鉄骨の両方が見えます。この両方を鋼材量に算入します。
+    conditions:
+    - 分母にはコンクリート全断面積を使います。
+    display_content:
+      lesson:
+        heading: 柱を縦に走る鋼材はどれ？
+        mistake: 鉄筋だけで算定すると、軸力を受ける鉄骨が抜けます。横に巻いた帯筋はこの合計に入れません。
+        takeaway: 輪切りにして、縦につながる鋼材を拾う。
+      rule: 軸方向の鉄筋と鉄骨の断面積を足します。
+      applicability:
+      - 柱を輪切りにすると、長さ方向に連続して圧縮力を受ける鋼材として、主筋と鉄骨の両方が見えます。この両方を鋼材量に算入します。
+      numbers_exceptions:
+      - 分母にはコンクリート全断面積を使います。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P2・P10（問題コード 20155）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: area-value
+    number: 15
+    type: rule
+    tier: 2
+    principle: 材軸方向の鋼材比の下限
+    question:
+      prompt: SRC柱で、材軸方向の鋼材断面積をコンクリート全断面積で割った比を確かめる。SRC規準で定めるこの比の下限について、正しい結論はどちらか。
+      choices:
+        A: 下限は0.8％である
+        B: 下限は0.4％である
+      correct: A
+    conclusion: 柱の材軸方向の鋼材比は、0.8％以上が必要です。
+    reason: 柱の長さ方向に連続する鋼材の量を、コンクリート全断面積に対する割合で確かめます。例えば全断面積が250,000mm²なら、鉄骨と軸方向の鉄筋の合計で250,000×0.008＝2,000mm²以上です。
+    conditions:
+    - SRC規準における柱と圧縮材の下限です。
+    display_content:
+      lesson:
+        heading: 軸に沿う鋼材をどれだけ確保する？
+        mistake: 0.4％では、この例で1,000mm²となり、柱に必要な下限の半分です。帯筋の量を足して補うこともできません。
+        takeaway: 柱は縦の鉄筋と鉄骨を合わせて0.8％以上。
+      rule: 柱の材軸方向の鋼材比は、0.8％以上が必要です。
+      applicability:
+      - 柱の長さ方向に連続する鋼材の量を、コンクリート全断面積に対する割合で確かめます。例えば全断面積が250,000mm²なら、鉄骨と軸方向の鉄筋の合計で250,000×0.008＝2,000mm²以上です。
+      numbers_exceptions:
+      - SRC規準における柱と圧縮材の下限です。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P2・P10（問題コード 20155）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: cover
+    number: 16
+    type: rule
+    tier: 1
+    principle: 鉄骨に対するかぶり厚さの法定下限
+    question:
+      prompt: 土に接しない一般のSRC梁で、建築基準法施行令第79条の3第1項を適用する。特例を使わないとき、梁鉄骨に対するコンクリートのかぶり厚さの最低値について、正しい結論はどちらか。
+      choices:
+        A: 最低値は100mmである
+        B: 最低値は50mmである
+      correct: B
+    conclusion: 特例のない場合、鉄骨の表面からコンクリート表面まで最低50mm必要です。
+    reason: かぶりは表面側のコンクリートの厚さです。鉄骨の腐食を防ぎ、コンクリートとの付着を確保するために、令第79条の3第1項では鉄骨について5cm以上と定めています。
+    conditions:
+    - 5cm＝50mmです。第2項に該当する構造方法や認定部材は除きます。
+    display_content:
+      lesson:
+        heading: 法令の最低値はどこから測る？
+        mistake: 100mm以上を採る設計もあります。鉄筋を組む余裕まで考えた設計寸法と、法令の最低値を分けます。
+        takeaway: 鉄骨表面から測る法令の下限は5cm。
+      rule: 特例のない場合、鉄骨の表面からコンクリート表面まで最低50mm必要です。
+      applicability:
+      - かぶりは表面側のコンクリートの厚さです。鉄骨の腐食を防ぎ、コンクリートとの付着を確保するために、令第79条の3第1項では鉄骨について5cm以上と定めています。
+      numbers_exceptions:
+      - 5cm＝50mmです。第2項に該当する構造方法や認定部材は除きます。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P10
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第79条の3第1項・第2項
+      supports:
+      - statement
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+  - id: fit
+    number: 17
+    type: rule
+    tier: 2
+    principle: 主筋の納まりを考慮した梁鉄骨のかぶり
+    question:
+      prompt: SRC梁で、鉄骨の外側に主筋とあばら筋を納め、コンクリートを密実に打てるように、梁鉄骨のかぶりを150mm確保した。部材の耐力と鉄筋のかぶりは別途満たす。この納まりについて、正しい結論はどちらか。
+      choices:
+        A: 鉄骨のかぶりとして厚すぎて採用できない
+        B: 鉄骨のかぶりとして採用できる
+      correct: B
+    conclusion: この梁で、鉄骨のかぶりを150mmとする納まりは採用できます。
+    reason: 鉄骨と梁表面との間には、主筋、あばら筋、鉄筋自身のかぶりが必要です。さらにコンクリートが隙間に行き渡るようにします。通常は鉄骨のかぶりを100mm以上とすることが多く、150mmはその一例です。
+    conditions:
+    - 鉄骨に対する法定最小値50mmは、特例を使わない場合の下限です。
+    display_content:
+      lesson:
+        heading: 最低値を確保すれば鉄筋も入る？
+        mistake: 法令の下限に近づけるほどよいわけではありません。150mmが全ての梁で必須という意味でもありません。
+        takeaway: 下限と、鉄筋が納まる設計寸法を分ける。
+        more_title: 条件を変えて確かめる
+        more: 鉄筋のかぶりはRC造と同じ考え方で、鉄筋の外面から別に測ります。
+      rule: この梁で、鉄骨のかぶりを150mmとする納まりは採用できます。
+      applicability:
+      - 鉄骨と梁表面との間には、主筋、あばら筋、鉄筋自身のかぶりが必要です。さらにコンクリートが隙間に行き渡るようにします。通常は鉄骨のかぶりを100mm以上とすることが多く、150mmはその一例です。
+      numbers_exceptions:
+      - 鉄骨に対する法定最小値50mmは、特例を使わない場合の下限です。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P2・P10（問題コード 19141）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    - kind: law
+      title: 建築基準法施行令
+      locator: 第79条の3第1項・第2項
+      supports:
+      - conditions
+      url: https://laws.e-gov.go.jp/law/325CO0000000338
+- id: unit-flexure
+  title: 柱の軸力と曲げ
+  principles:
+  - id: flexure
+    number: 18
+    type: principle
+    tier: 1
+    principle: 柱の曲げ終局耐力の合成
+    question:
+      prompt: SRC柱が負担する軸力を鉄骨部分とRC部分に適切に配分した。その軸力の下で、両部分が同じ向きの曲げに抵抗する。この分担での柱の曲げ終局耐力について、正しい結論はどちらか。
+      choices:
+        A: 両部分の曲げ終局耐力の和をとる
+        B: 両部分の曲げ終局耐力の大きい方をとる
+      correct: A
+    conclusion: 分担した軸力の下での鉄骨部分とRC部分の曲げ終局耐力を足します。
+    reason: 柱を横から押すと、中の鉄骨と周囲のRCは一緒に曲がります。片方が曲げ戻そうとする働きに、もう片方の働きも同じ向きに加わります。各部分が負担できる量の和で全体の耐力を表すのが累加強度式です。
+    conditions:
+    - 両部分の軸力の和が、柱に作用する軸力と一致していることが前提です。
+    display_content:
+      lesson:
+        heading: 二つの部分が同じ曲げに抵抗すると？
+        mistake: 大きい方だけを選ぶと、同時に抵抗するもう一方の分を捨ててしまいます。
+        takeaway: 同じ柱で並んで抵抗する曲げは、軸力の分担をそろえて足す。
+        more_title: 条件を変えて確かめる
+        more: 長期・短期の許容曲げ耐力も、それぞれの荷重条件で許せる鉄骨分とRC分を足し合わせます。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P5・P6・P8・P16（問題コード 06232）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: axial
+    number: 19
+    type: rule
+    tier: 1
+    principle: 許容軸力内での柱の軸力分担
+    question:
+      prompt: SRC柱で、圧縮軸力がRC部分の許容軸力にちょうど等しい。曲げなど他の条件も満たすとき、単純累加強度式による断面算定上の軸力分担について、正しい結論はどちらか。
+      choices:
+        A: 鉄骨にも軸力を分担させる必要がある
+        B: 全軸力をRC部分に負担させてよい
+      correct: B
+    conclusion: RC部分の許容軸力以下なら、ちょうど等しい場合も全軸力をRC部分に負担させて算定できます。
+    reason: 許容軸力は設計でその部分に持たせてよい力の上限です。例えば上限が600kNで全軸力も600kNなら、RCに600kN、鉄骨に0kNと割り振っても足りています。鉄骨には曲げを負担させられます。
+    conditions:
+    - 単純累加強度式での断面算定上の仮定です。実際の鉄骨に圧縮力が一切生じないという意味ではありません。
+    display_content:
+      lesson:
+        heading: 鉄骨があれば軸力も分ける？
+        mistake: 全軸力が601kNになれば、同じRC部分だけでは1kN不足します。
+        takeaway: RCに全て任せるなら、等号を含めて許容値まで。
+        more_title: 条件を変えて確かめる
+        more: 中心圧縮を受ける短柱の終局軸耐力には、鉄骨とRCがそれぞれ負担できる終局軸耐力を加えます。
+      rule: RC部分の許容軸力以下なら、ちょうど等しい場合も全軸力をRC部分に負担させて算定できます。
+      applicability:
+      - 許容軸力は設計でその部分に持たせてよい力の上限です。例えば上限が600kNで全軸力も600kNなら、RCに600kN、鉄骨に0kNと割り振っても足りています。鉄骨には曲げを負担させられます。
+      numbers_exceptions:
+      - 単純累加強度式での断面算定上の仮定です。実際の鉄骨に圧縮力が一切生じないという意味ではありません。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P3・P6・P12・P16（問題コード 26191）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: general
+    number: 20
+    type: principle
+    tier: 2
+    principle: 軸力一定の柱の一般化累加強度
+    question:
+      prompt: SRC柱の全軸力を一定にし、鉄骨とRCへの軸力の配分を変えると、それぞれが負担できる曲げモーメントが変わる。一般化累加強度式で柱の曲げ終局耐力を求めるとき、正しい結論はどちらか。
+      choices:
+        A: 両部分の軸力が等しくなる配分を選ぶ
+        B: 曲げ耐力の和が最大になる配分を選ぶ
+      correct: B
+    conclusion: 全軸力を保ったまま、両部分の曲げ耐力の和が最大になる組合せを選びます。
+    reason: 軸力をどれだけ負担するかで、断面がさらに曲げに抵抗できる量も変わります。例えば同じ全軸力で鉄骨分とRC分の和が、ある配分で70＋90＝160kN・m、別の配分で60＋110＝170kN・mなら、後者の方が大きくなります。
+    conditions:
+    - 一般化累加では、成立する全ての配分を比べます。
+    display_content:
+      lesson:
+        heading: 同じ軸力でも曲げに残せる余力が違う
+        mistake: 半分ずつに分けても、両部分の断面や材料が異なるので、曲げ耐力の和が最大になる保証はありません。
+        takeaway: 全軸力を固定し、曲げ耐力の和を最大にする。
+        more_title: 配分を限定したら？
+        more: 単純累加では軸力または曲げを一方の部分で全て負担するなど、分担を限定します。一般化累加ではその分担も候補に含めるので、同じ軸力で比べた単純累加の値は一般化累加の値以下です。軸力を無視できる梁の曲げ強度には通常、単純累加強度式を用います。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P5・P16（問題コード 22194）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    prerequisites:
+    - flexure
+  - id: load-ratio
+    number: 21
+    type: principle
+    tier: 1
+    principle: 軸力比と柱の靱性
+    question:
+      prompt: 断面と材料が同じSRC柱に異なる圧縮軸力が作用している。曲げ降伏後に粘りを持たせたい。軸圧縮耐力に対する圧縮軸力の比と靱性の一般的な関係について、正しい結論はどちらか。
+      choices:
+        A: 軸力比が大きい方が粘りやすい
+        B: 軸力比が小さい方が粘りやすい
+      correct: B
+    conclusion: 同じ柱では、圧縮軸力の比が小さい方が、一般に曲げ降伏後も粘りやすくなります。
+    reason: 軸力比は圧縮軸力を軸圧縮耐力で割った値です。柱を曲げると片側が縮みます。上から既に強く押されていると、曲げによる圧縮が重なる側は、少し曲がっただけでもコンクリートがつぶれる限界に近づきます。軸力が小さければ、さらに変形する余地が残ります。
+    conditions:
+    - 軸力比は、圧縮軸力を柱の軸圧縮耐力で割った値です。
+    display_content:
+      lesson:
+        heading: 圧縮されている柱をさらに曲げると？
+        mistake: 押さえつける力が増すと強そうに見えますが、ここで比べるのは荷重を保ったまま変形できる大きさです。
+        takeaway: 先に強く押すほど、曲げで縮める余地は小さくなる。
+        more_title: 条件を変えて確かめる
+        more: 柱の靱性を確保するための軸力制限の一例では、柱の全断面積とコンクリートの設計基準強度の積の1/3に、鉄骨断面積と鉄骨の許容圧縮応力度の積の2/3を加えた値を上限とします。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P3・P12（問題コード 20151）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: compression
+    number: 22
+    type: rule
+    tier: 2
+    principle: 圧縮側鉄骨比とコンクリートの許容圧縮応力度
+    question:
+      prompt: 外形とコンクリートの設計基準強度が同じSRC柱を比べる。圧縮側鉄骨比が大きい柱で、SRC規準の断面算定に使うコンクリートの許容圧縮応力度について、正しい結論はどちらか。
+      choices:
+        A: 小さく見込む
+        B: 大きく見込む
+      correct: A
+    conclusion: 圧縮側鉄骨比が大きいほど、コンクリートの許容圧縮応力度を低く見込みます。
+    reason: 圧縮側の断面で鉄骨の占める割合が増すと、その場所にはコンクリートが入りません。鋼材の周りにコンクリートを隙間なく詰めるのも難しくなります。そこで計算では、コンクリートに許せる単位面積当たりの圧縮力を引き下げます。
+    conditions:
+    - 同じ外形、同じコンクリート強度での比較です。
+    display_content:
+      lesson:
+        heading: 鉄骨が増えた場所に何を打ち込む？
+        mistake: 柱全体の鉄骨が増すことと、コンクリートだけに負担させてよい値が増すことを混同しがちです。
+        takeaway: 鉄骨が混み合うほど、コンクリート側は控えめに。
+      rule: 圧縮側鉄骨比が大きいほど、コンクリートの許容圧縮応力度を低く見込みます。
+      applicability:
+      - 圧縮側の断面で鉄骨の占める割合が増すと、その場所にはコンクリートが入りません。鋼材の周りにコンクリートを隙間なく詰めるのも難しくなります。そこで計算では、コンクリートに許せる単位面積当たりの圧縮力を引き下げます。
+      numbers_exceptions:
+      - 同じ外形、同じコンクリート強度での比較です。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P3・P12（問題コード 22193）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: slender
+    number: 23
+    type: rule
+    tier: 3
+    principle: 細長い柱でたわみが生む曲げ
+    question:
+      prompt: SRC柱の座屈長さが断面の最小径の14倍で、圧縮軸力が作用したまま柱が横にたわむ。SRC規準による設計で、この柱に作用する曲げモーメントについて、正しい結論はどちらか。
+      choices:
+        A: 初めの曲げだけで足りる
+        B: たわみに伴う付加曲げを考慮する
+      correct: B
+    conclusion: この柱では、たわみと圧縮軸力によって加わる曲げを考慮します。
+    reason: 柱が横にたわむと、上から押す力の作用線から柱の途中の断面がずれます。この距離に圧縮力を掛けた分だけ、さらに曲げる作用が加わります。細長い柱ではこの影響が大きくなります。
+    conditions:
+    - 座屈長さが断面の最小径の12倍を超える場合を扱います。14倍はこの範囲です。
+    display_content:
+      lesson:
+        heading: ずれた柱を上から押すと？
+        mistake: 最初の荷重だけで曲げを計算すると、たわんだ後の力の作用線と断面中心のずれが抜けます。
+        takeaway: 押す力と横ずれの積が、追加の曲げ。
+      rule: この柱では、たわみと圧縮軸力によって加わる曲げを考慮します。
+      applicability:
+      - 柱が横にたわむと、上から押す力の作用線から柱の途中の断面がずれます。この距離に圧縮力を掛けた分だけ、さらに曲げる作用が加わります。細長い柱ではこの影響が大きくなります。
+      numbers_exceptions:
+      - 座屈長さが断面の最小径の12倍を超える場合を扱います。14倍はこの範囲です。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P12
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: unit-short
+  title: せん断と柱梁接合部
+  principles:
+  - id: short
+    number: 24
+    type: rule
+    tier: 1
+    principle: 柱の短期許容せん断力の照査
+    question:
+      prompt: SRC柱の短期の設計用せん断力を鉄骨部分に80kN、RC部分に60kNと割り振った。短期許容せん断力は順に90kN、55kNである。この分担のまま行う照査について、正しい結論はどちらか。
+      choices:
+        A: この分担では短期の照査を満たさない
+        B: この分担で短期の照査を満たす
+      correct: A
+    conclusion: RC部分が5kN不足するため、この分担では短期の照査を満たしません。
+    reason: 許容せん断力は、その部分が横ずれに対して負担してよい力の上限です。鉄骨は80kNに対し90kNで足ります。RCは60kNを受けるのに55kNまでしか許せません。決めた分担ごとに限界を守ります。
+    conditions:
+    - SRC柱の短期荷重時で、分担を変えずに照査します。
+    display_content:
+      lesson:
+        heading: 合計では足りても、どこが限界？
+        mistake: 許容値の合計は145kNで、作用の合計140kNを超えます。鉄骨に残る余裕をRCの不足に振り替えたことにはできません。
+        takeaway: 柱の短期せん断は鉄骨とRCで別々に合否を出す。
+        more_title: 分担の決め方とRCの限界
+        more: 鉄骨とRCそれぞれが負担する曲げモーメントの比に応じ、設計用せん断力を割り振ります。RC側の短期許容せん断力には、せん断破壊に対する値と、鉄筋とコンクリートの付着が失われるせん断付着破壊に対する値のうち、小さい方を使います。
+      rule: RC部分が5kN不足するため、この分担では短期の照査を満たしません。
+      applicability:
+      - 許容せん断力は、その部分が横ずれに対して負担してよい力の上限です。鉄骨は80kNに対し90kNで足ります。RCは60kNを受けるのに55kNまでしか許せません。決めた分担ごとに限界を守ります。
+      numbers_exceptions:
+      - SRC柱の短期荷重時で、分担を変えずに照査します。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P5・P6・P16（問題コード 23192・04231）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: beam
+    number: 25
+    type: rule
+    tier: 2
+    principle: 梁の長期荷重時におけるせん断の照査
+    question:
+      prompt: SRC梁に固定荷重と積載荷重による長期のせん断力が作用する。SRC規準による、長期許容せん断力を使った照査方法について、正しい結論はどちらか。
+      choices:
+        A: 鉄骨とRCをそれぞれの分担分と比べる
+        B: 鉄骨とRCの許容値の和を全体の作用と比べる
+      correct: A
+    conclusion: 梁の長期せん断では、鉄骨とRCの分担分を、それぞれの長期許容せん断力と比べます。
+    reason: 床の重さで梁が曲がると、支点の近くでは断面が上下にずれようとします。これを受ける鉄骨とRCのうち、一方が許せる範囲を超えても、合計だけを比べていると気付けません。
+    conditions:
+    - 梁では長期も短期も部分ごとに照査します。
+    display_content:
+      lesson:
+        heading: 梁に載り続ける荷重はどう照査する？
+        mistake: 柱の長期せん断で用いるひび割れ防止の扱いを、梁の長期にも移さないようにします。
+        takeaway: 梁の許容せん断は、長期も短期も分けて照査。
+        more_title: 条件を変えて確かめる
+        more: 梁は短期のせん断でも、鉄骨とRCを分けて各部分の負担を確かめます。梁のRC部分の許容せん断力の算定では、せん断補強筋比が0.6％を超えても0.6％として扱います。これは計算に見込む上限で、配筋量の上限とは異なります。
+      rule: 梁の長期せん断では、鉄骨とRCの分担分を、それぞれの長期許容せん断力と比べます。
+      applicability:
+      - 床の重さで梁が曲がると、支点の近くでは断面が上下にずれようとします。これを受ける鉄骨とRCのうち、一方が許せる範囲を超えても、合計だけを比べていると気付けません。
+      numbers_exceptions:
+      - 梁では長期も短期も部分ごとに照査します。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P5・P6・P11・P16
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: sustained
+    number: 26
+    type: rule
+    tier: 2
+    principle: 柱の長期許容せん断力の算定
+    question:
+      prompt: SRC柱の長期荷重によるせん断ひび割れを防ぐため、SRC規準で認められる簡略な算定方法を使う。柱の長期許容せん断力について、正しい結論はどちらか。
+      choices:
+        A: RC部分の許容値だけを用いてよい
+        B: 鉄骨部分の許容値も加える必要がある
+      correct: A
+    conclusion: 簡略な算定では、柱の長期許容せん断力にRC部分の値だけを用いることができます。
+    reason: せん断で柱が平行四辺形のようにゆがむと、一方の対角線が伸びます。コンクリートは引張りに弱いため、伸びる方向を横切るひびが入りやすくなります。長期には、この段階に至らないように抑えます。
+    conditions:
+    - 鉄骨による効果を別に評価する場合と、鉄骨の許容値をそのまま足すこととは区別します。
+    display_content:
+      lesson:
+        heading: 長期荷重で防ぎたいひびは？
+        mistake: ひびが入った後も鉄骨は抵抗できますが、その余力を加えても、ひびが入らないことの確認にはなりません。
+        takeaway: 柱の長期せん断は、ひびの手前で抑える。
+      rule: 簡略な算定では、柱の長期許容せん断力にRC部分の値だけを用いることができます。
+      applicability:
+      - せん断で柱が平行四辺形のようにゆがむと、一方の対角線が伸びます。コンクリートは引張りに弱いため、伸びる方向を横切るひびが入りやすくなります。長期には、この段階に至らないように抑えます。
+      numbers_exceptions:
+      - 鉄骨による効果を別に評価する場合と、鉄骨の許容値をそのまま足すこととは区別します。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P6・P12・P16
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: panel
+    number: 27
+    type: rule
+    tier: 2
+    principle: 接合部パネルの短期せん断抵抗
+    question:
+      prompt: SRC造の柱と梁が交差する接合部パネルを対象に、短期荷重に対するせん断抵抗を評価する。コンクリートパネルと鉄骨ウェブパネルの抵抗について、正しい結論はどちらか。
+      choices:
+        A: 各パネルの負担分を別々に照査する
+        B: 両パネルのせん断抵抗を加える
+      correct: B
+    conclusion: 短期の接合部パネルでは、コンクリートと鉄骨ウェブのせん断抵抗を足せます。
+    reason: パネルは柱と梁が交わる範囲です。周囲を柱や梁に囲まれ、中央の鋼板とコンクリートが一緒にずれに抵抗します。この範囲の短期のせん断には、両者の抵抗の和を使います。
+    conditions:
+    - 接合部パネルの短期荷重に対する算定です。
+    display_content:
+      lesson:
+        heading: 柱と梁が交わる範囲の抵抗は？
+        mistake: 接合部のすぐ外の柱とは照査の対象が違います。また同じパネルでも、長期には斜めひび割れの発生を防ぎます。
+        takeaway: まず交差部かを見て、次に長期か短期かを読む。
+        more_title: 条件を変えて確かめる
+        more: 長期にRCとして簡略に照査する場合は、鉄骨ウェブのせん断耐力を直接加えず、接合部パネルに斜めのせん断ひび割れを生じさせないようにします。
+      rule: 短期の接合部パネルでは、コンクリートと鉄骨ウェブのせん断抵抗を足せます。
+      applicability:
+      - パネルは柱と梁が交わる範囲です。周囲を柱や梁に囲まれ、中央の鋼板とコンクリートが一緒にずれに抵抗します。この範囲の短期のせん断には、両者の抵抗の和を使います。
+      numbers_exceptions:
+      - 接合部パネルの短期荷重に対する算定です。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P6・P12・P16
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: ultimate
+    number: 28
+    type: principle
+    tier: 1
+    principle: 大梁の終局せん断強度の合成
+    question:
+      prompt: SRC大梁で、鉄骨部分とRC部分のそれぞれについて曲げとせん断の限界を考慮した終局せん断強度が求まった。大梁全体の終局せん断強度について、正しい結論はどちらか。
+      choices:
+        A: 両部分の強度の小さい方を用いる
+        B: 両部分の強度の和を用いる
+      correct: B
+    conclusion: 大梁の終局せん断強度は、鉄骨部分とRC部分の終局せん断強度の和で表せます。
+    reason: それぞれがどこまでせん断力を負担できるかは、既に部分ごとに調べています。梁全体にかかるせん断力を二つの部分が並んで受けるので、全体の限界は両者の寄与を合わせて求めます。
+    conditions:
+    - 終局は、耐えられる力の限界を調べる段階です。
+    display_content:
+      lesson:
+        heading: 大梁の限界で足し合わせるものは？
+        mistake: 二つのうち小さい値だけを取ると、もう一方も力を支えていることが抜け落ちます。
+        takeaway: 部分ごとの限界が出たら、大梁全体では和。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P5・P6・P12・P16（問題コード 24192）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: govern
+    number: 29
+    type: principle
+    tier: 2
+    principle: 柱の終局せん断耐力を決める曲げとせん断の比較
+    question:
+      prompt: SRC柱で、曲げ崩壊時のせん断力と、せん断破壊で決まる耐力は、鉄骨部分で順に120kNと180kN、RC部分で順に160kNと100kNである。この二つの限界から算定する柱の終局せん断耐力について、正しい結論はどちらか。
+      choices:
+        A: 柱の耐力は220kNとなる
+        B: 柱の耐力は280kNとなる
+      correct: A
+    conclusion: 柱の終局せん断耐力は120＋100＝220kNです。
+    reason: 鉄骨はせん断で壊れる180kNより先に、120kNで曲げの限界に達します。RCは曲げの限界160kNより先に、100kNでせん断の限界に達します。先に達する限界は部分ごとに異なるので、各部分で小さい値を選んでから足します。
+    conditions:
+    - 曲げで決まる値も、曲げ崩壊時に作用するせん断力に換算したkNで比べます。
+    display_content:
+      lesson:
+        heading: どの部分で何が先に限界になる？
+        mistake: 曲げ同士は280kN、せん断同士も280kNです。先に合計すると、各部分が自分の限界を超えられることになってしまいます。
+        takeaway: 鉄骨で小さい方、RCで小さい方。最後に足す。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P5・P6・P12・P16（問題コード 01234）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    prerequisites:
+    - ultimate
+  - id: transfer
+    number: 30
+    type: rule
+    tier: 2
+    principle: 柱梁の鉄骨間の応力伝達に対する検討の省略
+    question:
+      prompt: SRC造の柱梁接合部で、柱の鉄骨部分の曲げ耐力の和は、梁の鉄骨部分の曲げ耐力の和の65％である。SRC規準の耐力比による、両部材の鉄骨間の応力伝達に対する特別な安全性の検討について、正しい結論はどちらか。
+      choices:
+        A: この比では別途検討が必要になる
+        B: この比なら検討を省略できる
+      correct: B
+    conclusion: 比は0.65なので、鉄骨間の応力伝達について特別な検討を省略できます。
+    reason: 梁の鉄骨から伝わる曲げを柱の鉄骨が受け取ります。片側の耐力だけが極端に大きいと、鉄骨同士で力を渡しきれないおそれがあります。柱側の和を梁側の和で割った比が0.4以上2.5以下なら、この点を別途検討する必要はありません。
+    conditions:
+    - 65％＝0.65です。省略の対象は鉄骨間の応力伝達に限ります。
+    display_content:
+      lesson:
+        heading: 柱側と梁側のどちらに偏っている？
+        mistake: 柱側が梁側を下回ることだけでは決まりません。例えば0.39なら下限を外れ、2.51なら上限を外れます。
+        takeaway: 柱側の和÷梁側の和。0.4と2.5を含む範囲を確認する。
+        more_title: 条件を変えて確かめる
+        more: 柱側の和を梁側の和で割った比が0.4以上2.5以下なら、両端の値を含めてこの検討を省略できます。
+      rule: 比は0.65なので、鉄骨間の応力伝達について特別な検討を省略できます。
+      applicability:
+      - 梁の鉄骨から伝わる曲げを柱の鉄骨が受け取ります。片側の耐力だけが極端に大きいと、鉄骨同士で力を渡しきれないおそれがあります。柱側の和を梁側の和で割った比が0.4以上2.5以下なら、この点を別途検討する必要はありません。
+      numbers_exceptions:
+      - 65％＝0.65です。省略の対象は鉄骨間の応力伝達に限ります。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P3・P12（問題コード 19143）
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: unit-uplift
+  title: 柱脚と基礎
+  principles:
+  - id: uplift
+    number: 31
+    type: rule
+    tier: 1
+    principle: 地震で引張軸力が生じる柱脚の形式
+    question:
+      prompt: SRC造の1階柱脚に、地震時の軸力変動で引張軸力が生じる。特別な検討による例外を用いない場合、柱鉄骨の柱脚形式の選択について、正しい結論はどちらか。
+      choices:
+        A: 埋込み形を原則とする
+        B: 非埋込み形を原則とする
+      correct: A
+    conclusion: 地震時に引張軸力が生じる1階の鉄骨柱脚は、原則として埋込み形にします。
+    reason: 引張力で柱脚が浮こうとすると、ベースプレートで基礎を押さえる力が弱まります。非埋込み形はその状態で曲げ降伏すると粘りが乏しくなりやすいため、柱鉄骨を基礎梁の中まで延ばす形式を原則とします。
+    conditions:
+    - 埋込み形では、曲げに対して埋め込んだ鉄骨の側面が周囲を押す働きも使えます。
+    display_content:
+      lesson:
+        heading: 柱が基礎から浮こうとするとき
+        mistake: アンカーボルトで引張力を伝えられても、大きく変形したときの粘りまで保証されるわけではありません。
+        takeaway: 地震で柱を引き上げる向きの力が出るかを見る。
+        more_title: 条件を変えて確かめる
+        more: 柱脚には鉄筋が集まるので、鉄筋と鉄骨底部の板であるベースプレートがぶつからないように納まりを確かめます。
+      rule: 地震時に引張軸力が生じる1階の鉄骨柱脚は、原則として埋込み形にします。
+      applicability:
+      - 引張力で柱脚が浮こうとすると、ベースプレートで基礎を押さえる力が弱まります。非埋込み形はその状態で曲げ降伏すると粘りが乏しくなりやすいため、柱鉄骨を基礎梁の中まで延ばす形式を原則とします。
+      numbers_exceptions:
+      - 埋込み形では、曲げに対して埋め込んだ鉄骨の側面が周囲を押す働きも使えます。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P3・P7・P13（問題コード 05232）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: yield-base
+    number: 32
+    type: rule
+    tier: 2
+    principle: 非埋込み形の柱脚が曲げ降伏する柱の耐震計算
+    question:
+      prompt: SRC造の1階で柱鉄骨を基礎梁に埋め込まない形式とし、大地震時にその柱脚に曲げ降伏が生じる。耐震計算で柱の変形能力を評価するときの、この柱の構造種別について、正しい結論はどちらか。
+      choices:
+        A: SRC造の柱とみなす
+        B: RC造の柱とみなす
+      correct: B
+    conclusion: 非埋込み形の柱脚で曲げ降伏が起こるこの柱は、耐震計算ではRC造の柱とみなします。
+    reason: 鉄骨は基礎梁の上で止まります。柱脚に曲げによる回転が集中すると、柱の途中で鉄骨とRCが一緒に粘れる分まで、脚部で発揮できるとは限りません。そこで変形能力を見込むときにRC柱として扱います。
+    conditions:
+    - 非埋込み形で、その柱脚に曲げ降伏が発生する場合です。
+    display_content:
+      lesson:
+        heading: 柱の変形能力を決める場所は？
+        mistake: 柱の断面に鉄骨があることだけで判断すると、変形が集中する位置を見落とします。
+        takeaway: 鉄骨の止まる位置と、降伏する位置を見る。
+      rule: 非埋込み形の柱脚で曲げ降伏が起こるこの柱は、耐震計算ではRC造の柱とみなします。
+      applicability:
+      - 鉄骨は基礎梁の上で止まります。柱脚に曲げによる回転が集中すると、柱の途中で鉄骨とRCが一緒に粘れる分まで、脚部で発揮できるとは限りません。そこで変形能力を見込むときにRC柱として扱います。
+      numbers_exceptions:
+      - 非埋込み形で、その柱脚に曲げ降伏が発生する場合です。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P3・P13（問題コード 26193）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: surface-m
+    number: 33
+    type: principle
+    tier: 2
+    principle: 非埋込み形柱脚で曲げに抵抗する範囲
+    question:
+      prompt: 非埋込み形のSRC柱脚で、アンカーボルトとベースプレート直下のコンクリートが負担する曲げ終局耐力を求めた。柱脚全体の評価で、プレート周囲のRC部分の曲げ終局耐力について、正しい結論はどちらか。
+      choices:
+        A: 下面の耐力だけを使い周囲のRC分を除く
+        B: 下面の耐力に周囲のRC分を加える
+      correct: B
+    conclusion: 非埋込み形では、ベースプレート下面の耐力に周囲のRC部分の曲げ終局耐力を加えます。
+    reason: 曲がると、底板の一方ではアンカーボルトが引かれ、反対側では直下のコンクリートが押されます。さらに、底板の外側を通って基礎に定着した鉄筋とコンクリートも曲げに抵抗します。
+    conditions:
+    - 下面のコンクリートと周囲のRCは重複させず、軸力の分担を考慮して足します。
+    display_content:
+      lesson:
+        heading: 底板の外側にも力の通り道がある
+        mistake: 底板だけを取り出して考えると、外側で基礎に力を渡す鉄筋が抜け落ちます。
+        takeaway: 底板の下と、底板の周りに分けて足す。
+        more_title: せん断の場合は？
+        more: 非埋込み形で圧縮軸力を受ける場合、終局せん断耐力もベースプレート下面と周辺RCの負担を合わせます。引張軸力が生じる場合は下面の摩擦をそのまま当てにせず、アンカーボルトや縦筋を介した伝達を確かめます。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P3・P6・P13・P14（問題コード 29253）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: embed-m
+    number: 34
+    type: principle
+    tier: 1
+    principle: 埋込み形柱脚の鉄骨部分の曲げ終局耐力
+    question:
+      prompt: 埋込み形のSRC柱脚で、柱鉄骨の断面が曲げに耐える限界をX、鉄骨から基礎に支圧などで曲げを伝えられる限界をYとする。周囲のRC分を加える前の鉄骨部分の曲げ終局耐力について、正しい結論はどちらか。
+      choices:
+        A: XとYのうち小さい方を使う
+        B: XとYの和を使う
+      correct: A
+    conclusion: 鉄骨部分には、断面の限界Xと埋込み部の伝達限界Yの小さい方を使います。
+    reason: 鉄骨が受けた曲げは、埋込み部を通じて基礎へ渡ります。断面で300kN・mを受けられても、基礎へ220kN・mしか渡せなければ、鉄骨部分が負担できるのは220kN・mまでです。柱脚全体では、この鉄骨分に周囲のRC分を加えます。
+    conditions:
+    - 柱脚全体の曲げ終局耐力は、この鉄骨分に周囲のRC分を加えて求めます。
+    display_content:
+      lesson:
+        heading: 鉄骨が耐えても基礎に伝わる？
+        mistake: XとYは同じ曲げが通る途中の二つの限界です。足すと、同じ力の通り道を二度数えてしまいます。
+        takeaway: 同じ経路は小さい方。別の経路のRC分は最後に足す。
+        more_title: 埋込み部では何を足す？
+        more: 埋込み部の耐力には、ベースプレート下面で伝わる分と、埋め込んだ鉄骨の側面がコンクリートを押す支圧による分を含めます。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P4・P6・P13・P14（問題コード 03233）
+      supports:
+      - statement
+      - explanation
+      - conditions
+- id: unit-buckle
+  title: 鋼管と充填コンクリート
+  principles:
+  - id: buckle
+    number: 35
+    type: principle
+    tier: 1
+    principle: 充填による鋼管の局部座屈の変化
+    question:
+      prompt: 外径・板厚・鋼種が同じ円形鋼管を、内部が空の柱と、コンクリートを密実に充填したCFT柱に使う。圧縮を受ける鋼管壁の局部座屈について、正しい結論はどちらか。
+      choices:
+        A: CFT柱の方が生じにくい
+        B: 中空鋼管柱の方が生じにくい
+      correct: A
+    conclusion: 同じ径・板厚の円形鋼管なら、中空柱よりCFT柱の方が局部座屈しにくくなります。
+    reason: 局部座屈は、圧縮された管の壁の一部が波打つ現象です。中空なら内側にへこむ空間があります。コンクリートを密実に充填したCFT柱では、内側から鋼管壁が支えられ、へこむ動きが抑えられます。
+    conditions:
+    - 同じ鋼材と管の寸法で、充填の有無を比べます。
+    display_content:
+      lesson:
+        heading: 鋼管の壁が内側に折れようとすると？
+        mistake: 外側にはらむ変形は起こり得ます。充填しても局部座屈が完全になくなるわけではありません。
+        takeaway: 鋼管の内側へ逃げる変形を、充填材が支える。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P4・P15（問題コード 27232）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: plastic
+    number: 36
+    type: principle
+    tier: 1
+    principle: CFT柱の水平力に対する塑性変形能力
+    question:
+      prompt: 同じ断面・鋼種の鋼管を使うCFT柱と中空鋼管柱を比べる。細長さや軸力比などは同程度で、接合部は先に壊れない。水平力を受けて降伏した後の一般的な塑性変形能力について、正しい結論はどちらか。
+      choices:
+        A: CFT柱の方が高い
+        B: 中空鋼管柱の方が高い
+      correct: A
+    conclusion: 同じ鋼管を使った中空柱と比べ、CFT柱は一般に水平力に対する塑性変形能力が高くなります。
+    reason: 塑性変形能力とは、降伏後も力を保って変形できる能力です。CFT柱では、曲げで圧縮される側の鋼管を中からコンクリートが支えます。管の壁の変形が一か所に集中しにくくなり、さらに曲がっても力を支えられます。
+    conditions:
+    - 軸力比や細長さが同程度で、接合部などが先に壊れない場合です。
+    display_content:
+      lesson:
+        heading: 横から押して降伏した後は？
+        mistake: 初めにたわみにくいことが剛性です。硬くなれば降伏後に粘れなくなるとは限りません。
+        takeaway: 最初の硬さと、降伏後に粘る長さを分ける。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P4・P15（問題コード 02262）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: relax
+    number: 37
+    type: rule
+    tier: 2
+    principle: CFT柱の軸力比と幅厚比の制限
+    question:
+      prompt: 角形鋼管にコンクリートを密実に充填し、一体で力を受けるCFT柱を設計する。SRC規準で軸力比や鋼管の幅厚比に設ける制限を、中空の鉄骨造柱に対する制限と比べたとき、正しい結論はどちらか。
+      choices:
+        A: 中空柱と同じ制限を使うのが必須である
+        B: 中空柱より緩和できる場合がある
+      correct: B
+    conclusion: 中空の鉄骨造柱に比べ、CFT柱では軸力比や鋼管の幅厚比の制限を緩和できる場合があります。
+    reason: 軸力比は耐力に対する軸力の割合、幅厚比は鋼板の幅を厚さで割った値です。どちらも大きいと一般に粘りを失いやすくなります。CFTでは中身も圧縮力を負担し、鋼板の局部座屈も抑えるため、設計上の制限にこの違いを反映できます。
+    conditions:
+    - 鋼管と充填コンクリートが一体で働き、規準の適用条件を満たす範囲です。
+    display_content:
+      lesson:
+        heading: 鋼板を内側から支えると？
+        mistake: 鋼板の寸法が同じでも、裏側に支えのある板とない板で、はらみ出しやすさは異なります。制限自体は残ります。
+        takeaway: 中身の支えを見込める範囲で制限を見直す。
+      rule: 中空の鉄骨造柱に比べ、CFT柱では軸力比や鋼管の幅厚比の制限を緩和できる場合があります。
+      applicability:
+      - 軸力比は耐力に対する軸力の割合、幅厚比は鋼板の幅を厚さで割った値です。どちらも大きいと一般に粘りを失いやすくなります。CFTでは中身も圧縮力を負担し、鋼板の局部座屈も抑えるため、設計上の制限にこの違いを反映できます。
+      numbers_exceptions:
+      - 鋼管と充填コンクリートが一体で働き、規準の適用条件を満たす範囲です。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P4・P15（問題コード 30264）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: fire
+    number: 38
+    type: principle
+    tier: 2
+    principle: 火災時の充填コンクリートの働き
+    question:
+      prompt: 外径・板厚が同じ中空鋼管柱とCFT柱を、同じ軸力比・外部耐火被覆の条件で比較する。外側から火災で加熱され、鋼管の強度が下がったときの一般的な耐火性能について、正しい結論はどちらか。
+      choices:
+        A: 両者は同程度である
+        B: CFT柱の方が優れる
+      correct: B
+    conclusion: 同じ条件で外から加熱すると、一般にCFT柱は中空鋼管柱より耐火性能に優れます。
+    reason: 外側の鋼管が熱くなって強度を失い始めても、内部のコンクリートは熱を多く蓄えられ、中心まで温まるのに時間がかかります。比較的低温の芯が残る間は、その部分も荷重を支えます。
+    conditions:
+    - 同じ鋼管寸法、同じ外部被覆と軸力比での比較です。
+    display_content:
+      lesson:
+        heading: 火が当たる外周と柱の芯を分ける
+        mistake: 外側の鋼管が同じ温度になったとしても、残っている荷重の支え手が違います。耐火被覆を常に省けるという意味ではありません。
+        takeaway: 火災では外周の温度と、芯の支える力を見る。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P4・P15（問題コード 29233）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: confine
+    number: 39
+    type: rule
+    tier: 1
+    principle: 鋼管による拘束と圧縮強度の評価
+    question:
+      prompt: 同じ強度のコンクリートを、通常のRC柱と円形鋼管のCFT短柱に使う。CFTでは鋼管による拘束が有効で、必要な強度試験も済んでいる。短期許容圧縮応力度を求める際の充填コンクリートの圧縮強度について、正しい結論はどちらか。
+      choices:
+        A: 通常のRC造の場合と同じ値が上限となる
+        B: 通常のRC造の場合より高く評価できる
+      correct: B
+    conclusion: 要件を満たす円形CFT短柱では、短期許容圧縮応力度の算定で、充填コンクリートの圧縮強度を通常のRC造より高く評価できます。
+    reason: コンクリートを上から圧縮すると横に膨らみます。それを鋼管が周囲から押さえると、横に広がって壊れるのが遅れます。この拘束による強度の上昇がコンファインド効果です。
+    conditions:
+    - 実際の条件に応じた強度試験などで確認し、拘束が有効な場合を扱います。
+    display_content:
+      lesson:
+        heading: 鋼管が外から押さえるのはどの動き？
+        mistake: 使ったコンクリートの品質自体が変わるのではありません。同じ材料が周囲から押さえられた状態で発揮する強さを評価します。
+        takeaway: 中身が膨らむ。鋼管が押さえる。圧縮に耐えやすくなる。
+      rule: 要件を満たす円形CFT短柱では、短期許容圧縮応力度の算定で、充填コンクリートの圧縮強度を通常のRC造より高く評価できます。
+      applicability:
+      - コンクリートを上から圧縮すると横に膨らみます。それを鋼管が周囲から押さえると、横に広がって壊れるのが遅れます。この拘束による強度の上昇がコンファインド効果です。
+      numbers_exceptions:
+      - 実際の条件に応じた強度試験などで確認し、拘束が有効な場合を扱います。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P4・P15（問題コード 06231）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: shape
+    number: 40
+    type: principle
+    tier: 2
+    principle: 短柱で鋼管の断面形状が拘束に及ぼす影響
+    question:
+      prompt: 同じ強度のコンクリートを用い、円形鋼管の外径と正方形鋼管の一辺を等しくしたCFT短柱を中心圧縮する。鋼種と板厚が同じとき、鋼管がコンクリートの横への膨らみを抑える効果について、正しい結論はどちらか。
+      choices:
+        A: 円形の方が大きい
+        B: 正方形の方が大きい
+      correct: A
+    conclusion: 同程度の寸法の短柱なら、円形鋼管の方が角形鋼管より拘束効果が大きくなります。
+    reason: 円形では鋼管が輪のように全周で引っ張られ、コンクリートをほぼ一様に押し返します。正方形では、角に比べて平らな辺の中央が外へたわみやすく、その部分で押さえる働きが弱くなります。
+    conditions:
+    - 同じ鋼種・板厚で、円の外径と正方形の一辺をそろえた短柱の比較です。
+    display_content:
+      lesson:
+        heading: 円と四角で押さえ方が違うのはなぜ？
+        mistake: 角が硬いことだけで判断すると、四つの辺の中央が外へ逃げる様子を見落とします。
+        takeaway: 円は全周で押さえ、角形は辺の中央がたわむ。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P4・P15（問題コード 07302）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: length
+    number: 41
+    type: rule
+    tier: 3
+    principle: 長い円形CFT柱の拘束効果
+    question:
+      prompt: 円形CFT柱で、座屈長さが断面せいの13倍となる。SRC規準の長柱の扱いで、短期許容圧縮応力度を求める際のコンクリートの圧縮強度について、正しい結論はどちらか。
+      choices:
+        A: 短柱と同様に拘束による割増しを見込む
+        B: 拘束による強度の割増しを見込まない
+      correct: B
+    conclusion: 座屈長さが断面せいの13倍なので、拘束によるコンクリートの強度の割増しは見込みません。
+    reason: 短い柱では断面がつぶれるまでに鋼管の拘束が効きます。長い柱では、断面がその強さを出す前に柱全体が横にたわむ影響が大きくなります。このため長さの条件を確認します。
+    conditions:
+    - 座屈長さを断面せいで割った値が12を超えると対象外です。12ちょうどならこの条件だけでは除外されず、他の要件も調べます。
+    display_content:
+      lesson:
+        heading: 同じ円形でも細長くなると？
+        mistake: 円形という断面の特徴だけでは決まりません。管の板厚で割る径厚比とも区別します。
+        takeaway: 座屈長さ÷断面せいが12を超えたら割増しを外す。
+      rule: 座屈長さが断面せいの13倍なので、拘束によるコンクリートの強度の割増しは見込みません。
+      applicability:
+      - 短い柱では断面がつぶれるまでに鋼管の拘束が効きます。長い柱では、断面がその強さを出す前に柱全体が横にたわむ影響が大きくなります。このため長さの条件を確認します。
+      numbers_exceptions:
+      - 座屈長さを断面せいで割った値が12を超えると対象外です。12ちょうどならこの条件だけでは除外されず、他の要件も調べます。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P4・P15（問題コード 06231）
+      supports:
+      - statement
+      - explanation
+      - conditions
+    prerequisites:
+    - confine
+  - id: bond
+    number: 42
+    type: rule
+    tier: 2
+    principle: 梁から充填コンクリートへのせん断力の伝達
+    question:
+      prompt: CFT柱に取り付く梁のせん断力の一部を充填コンクリートに負担させる。鋼管とコンクリートの間の応力伝達について、正しい結論はどちらか。
+      choices:
+        A: 負担分を伝える経路の確保が必要である
+        B: 鋼管の耐力を確保すれば伝達の確認を省ける
+      correct: A
+    conclusion: 充填コンクリートに受け持たせる分は、鋼管から中身まで力を渡せるようにします。
+    reason: 梁からのせん断力はまず接合された鋼管に入ります。鋼管の内面と中身が自由にずれてしまうと、コンクリートは予定した分を受け取れません。内側の横板やずれ止めを使わない場合は、境目の付着で伝えられることを確かめます。
+    conditions:
+    - ダイアフラムは力を伝える板、シアコネクターは境目のずれを抑える部材です。
+    display_content:
+      lesson:
+        heading: 梁から来た力はどこを通る？
+        mistake: 鋼管自体が十分強くても、鋼管から中身へ力を受け渡す仕組みが十分とは限りません。
+        takeaway: 梁、鋼管、充填材の順に力をたどる。
+        more_title: 条件を変えて確かめる
+        more: 鋼管内部に横板がある場合、その下面にも隙間なくコンクリートを詰め、必要な強度が出て初めて、設計で見込んだ一体の働きが得られます。
+      rule: 充填コンクリートに受け持たせる分は、鋼管から中身まで力を渡せるようにします。
+      applicability:
+      - 梁からのせん断力はまず接合された鋼管に入ります。鋼管の内面と中身が自由にずれてしまうと、コンクリートは予定した分を受け取れません。内側の横板やずれ止めを使わない場合は、境目の付着で伝えられることを確かめます。
+      numbers_exceptions:
+      - ダイアフラムは力を伝える板、シアコネクターは境目のずれを抑える部材です。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P4・P15（問題コード 07234）
+      supports:
+      - statement
+      - explanation
+      - conditions
+  - id: after-buckle
+    number: 43
+    type: principle
+    tier: 2
+    principle: 局部座屈後の耐力の落ち方
+    question:
+      prompt: 同じ径・板厚・鋼種の円形CFT柱と中空鋼管柱を、同程度の軸力比の下で比べる。水平変形が進んで鋼管に局部座屈が生じた後の、一般的な耐力の落ち込みについて、正しい結論はどちらか。
+      choices:
+        A: 中空鋼管柱の方が小さい
+        B: CFT柱の方が小さい
+      correct: B
+    conclusion: 同じ鋼管を使った中空柱と比べて、CFT柱では一般に局部座屈後の耐力の落ち込みが小さくなります。
+    reason: 鋼管の壁の一部が波打っても、CFT柱には圧縮を受け持つコンクリートが残っています。内側から鋼管壁を支えて変形が集中するのを抑える働きも続くため、柱全体が急に力を支えられなくなるのを抑えます。
+    conditions:
+    - 比較するのは局部座屈を生じた後の耐力低下です。
+    display_content:
+      lesson:
+        heading: 鋼管の一部が波打った後は？
+        mistake: 座屈が起こりにくいことと、起きた後に力をどれだけ保てるかは別の性質です。
+        takeaway: 座屈後も残る支え手を探す。
+    sources:
+    - kind: study_material
+      title: 08_鉄骨鉄筋コンクリート構造.pdf
+      locator: PDF P4・P15（問題コード 27232）
+      supports:
+      - statement
+      - explanation
+      - conditions
