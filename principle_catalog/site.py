@@ -283,9 +283,16 @@ def _lesson_table(table: tuple[tuple[str, ...], ...]) -> str:
     )
 
 
-def _explanation(catalog: Catalog | ChapterCatalog, item: Principle, facets: CardDisplayFacets, *, readonly: bool = False) -> str:
+def _explanation(
+    catalog: Catalog | ChapterCatalog, item: Principle, facets: CardDisplayFacets,
+    *, glossary: str = "", readonly: bool = False,
+) -> str:
     lesson = facets.lesson
     sections = []
+    if glossary:
+        sections.append(
+            f'<div class="study-glossary"><dt>用語を確認</dt><dd><p>{escape(glossary)}</p></dd></div>'
+        )
     extra = ""
     for facet in facets.sections:
         label = escape(facet.label)
@@ -561,9 +568,7 @@ def _card(
         plan_attrs = f' data-plan-order="{entry["planOrder"]}"'
         if entry["manualOnly"]:
             plan_attrs += ' data-manual-only="true"'
-        if item.id in plan["glossary"]:
-            glossary = ('<details class="study-glossary"><summary>用語を確認</summary>'
-                        f'<p>{escape(plan["glossary"][item.id])}</p></details>')
+        glossary = plan["glossary"].get(item.id, "")
         checks = "".join(recall_html(check) for check in plan["recalls"] if check["item"] == item.id)
         if checks:
             checks = f'<details class="recall-group"><summary>暗記チェック（採点外）</summary>{checks}</details>'
@@ -601,7 +606,6 @@ def _card(
   <div class="practice-question">
     <p class="print-question-number" aria-hidden="true"><span data-print-position>問{print_position}</span> [{escape(question_reference)}]</p>
     <p class="practice-question-text">{escape(item.question.prompt)}</p>
-    {glossary}
     {question_figure(item.question.figure)}
     <ul class="binary-choices">{_binary_choices(item)}</ul>
   </div>
@@ -632,7 +636,7 @@ def _card(
         {_explanation_search_action(explanation_query, question_reference)}
       </div>
       <div class="recall-rating" data-recall-rating hidden></div>
-      {_explanation(catalog, item, facets)}
+      {_explanation(catalog, item, facets, glossary=glossary)}
 
       {"" if facets.lesson else _authoritative_sources(item)}
       {_prerequisite_links(catalog, item)}

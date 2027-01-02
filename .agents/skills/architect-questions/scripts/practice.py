@@ -53,15 +53,14 @@ def practice_preview(chapter, export, scope, links):
         slug = item.id.rsplit(".", 1)[-1]
         phase, index = route[slug]
         images = "".join(image_block(k, figures[k]) for k in sorted(links.get(slug, [])))
-        term = (f'<details><summary>用語を確認</summary>{escape(glossary[slug])}</details>'
-                if slug in glossary else "")
+        explanation = _explanation(chapter, item, display_facets(chapter, item), glossary=glossary.get(slug, ""))
         cards.append(f"""
 <article class="exercise" id="{escape(item.id)}" data-number="{escape(number)}"
          data-topic="{escape(row[2])}" data-rank="{rank}" data-correct="{row[7]}"
          data-order="{index}" data-phase="{phase}" data-unit="{units.get(slug, "")}" hidden>
   <header><strong>{escape(number)}</strong><span>{escape(row[3])}</span>{rank_label}</header>
   <h2>{escape(row[2])}</h2>
-  {term}<p class="practice-question-text">{escape(row[4])}</p>
+  <p class="practice-question-text">{escape(row[4])}</p>
   {question_figure(item.question.figure)}
   <ul class="binary-choices">{_binary_choices(item)}</ul>
   <div class="tools"><button type="button" data-unknown>分からない</button>
@@ -71,7 +70,7 @@ def practice_preview(chapter, export, scope, links):
     <h3>{escape(item.principle)}</h3>
     <div class="reference"><b>{escape(material.title)}</b>　{escape(material.locator)}</div>
     {"".join(recall.get(slug, []))}
-    {_explanation(chapter, item, display_facets(chapter, item))}
+    {explanation}
     {images}
   </section>
 </article>""")

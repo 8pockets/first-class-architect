@@ -2201,8 +2201,8 @@ dialog::backdrop { background: var(--backdrop); }
   min-width: 0;
 }
 .unit-menu h3 { font-size: 1rem; margin: 0; }
-.unit-menu p, .study-glossary p, .recall-check p { font-size: .94rem; line-height: 1.65; margin: .45rem 0; }
-.unit-menu summary, .study-glossary summary, .recall-group summary {
+.unit-menu p, .recall-check p { font-size: .94rem; line-height: 1.65; margin: .45rem 0; }
+.unit-menu summary, .recall-group summary {
   padding: .68rem 0;
   cursor: pointer;
   font-weight: 600;
@@ -2228,14 +2228,14 @@ dialog::backdrop { background: var(--backdrop); }
 .unit-menu details details, .recall-check { padding-inline: .7rem; }
 .unit-menu li { line-height: 1.7; }
 .unit-menu ul { padding-left: 1.2rem; }
-@media print { .unit-menu, .study-glossary, .recall-group { display: none; } }
-.unit-menu summary, .study-glossary summary, .recall-group summary {
+@media print { .unit-menu, .recall-group { display: none; } }
+.unit-menu summary, .recall-group summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: .75rem;
 }
-:is(.unit-menu, .study-glossary, .recall-group) summary::after {
+:is(.unit-menu, .recall-group) summary::after {
   content: "";
   width: .46rem;
   height: .46rem;
@@ -2245,8 +2245,8 @@ dialog::backdrop { background: var(--backdrop); }
   flex: none;
   margin: 0 .6rem .25rem 0;
 }
-:is(.unit-menu, .study-glossary, .recall-group) details[open] > summary::after,
-:is(.study-glossary, .recall-group)[open] > summary::after { transform: rotate(225deg); }
+:is(.unit-menu, .recall-group) details[open] > summary::after,
+.recall-group[open] > summary::after { transform: rotate(225deg); }
 
 .progress-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .record-link, #past-favorites a, #past-favorites summary {

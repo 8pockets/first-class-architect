@@ -176,10 +176,11 @@ def stage_plan(chapter, scope):
         slugs = scope["courses"][phase]
         for start in range(0, len(slugs), 10):
             units.append(dict(course=phase, items=[keys[k] for k in slugs[start:start + 10]]))
+    glossary = {keys[k]: text for k, text in scope.get("glossary", {}).items()}
     path = chapter.plan_path
     path.parent.mkdir(exist_ok=True, parents=True)
     path.write_text(yaml.safe_dump(dict(edition=chapter.question_edition, units=units,
-                                        glossary={}, notes=[], recalls=[])), encoding="utf-8")
+                                        glossary=glossary, notes=[], recalls=[])), encoding="utf-8")
     return load_plan(chapter)["order"]
 
 
@@ -280,8 +281,10 @@ def author_preview(chapter, export):
     """試作した問だけを、学習記録に接続しない単独のHTMLにする。"""
     from principle_catalog.catalog import display_facets
     from principle_catalog.figures import question_figure
+    from principle_catalog.learning_plan import load_plan
     from principle_catalog.site import _asset_text, _authoritative_sources, _explanation
 
+    glossary = load_plan(chapter).get("glossary", {})
     # Limit related links to cards that actually exist in this file.
     ids = set(export["learning_ids"].values())
     items = {item.id: item for item in chapter.principles if item.id in ids}
@@ -290,7 +293,7 @@ def author_preview(chapter, export):
     for row in export["rows"]:
         item = items[export["learning_ids"][row[12]]]
         facets = display_facets(chapter, item)
-        explanation = _explanation(chapter, item, facets)
+        explanation = _explanation(chapter, item, facets, glossary=glossary.get(item.id, ""))
         if not facets.lesson:
             explanation += _authoritative_sources(item)
         choices = "".join(

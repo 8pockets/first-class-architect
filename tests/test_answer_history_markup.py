@@ -17,11 +17,11 @@ from principle_catalog.research import ResearchQueryPair
 from principle_catalog.site import _card, _content_revision, _question_revision
 
 
-def _render(catalog, item, *, facets=None, number=1, reference="K6-R99 Q001"):
+def _render(catalog, item, *, facets=None, number=1, reference="K6-R99 Q001", plan=None):
     return _card(
         catalog, item, "unstarted", number, reference, (), (),
         facets or display_facets(catalog, item), ("鉄骨構造", "中立の分類名"),
-        ResearchQueryPair("鉄骨構造 一次資料", "鉄骨構造 解説"),
+        ResearchQueryPair("鉄骨構造 一次資料", "鉄骨構造 解説"), plan=plan,
     )
 
 
@@ -130,6 +130,24 @@ def test_answer_title_and_semantic_code_do_not_leak_via_initial_text_or_accessib
     assert "ANSWER_SOURCE_TITLE_SENTINEL" in answer
     assert "ANSWER_SOURCE_LOCATION_SENTINEL" in answer
     assert 'data-answer-choice="A"' in html and 'data-answer-choice="B"' in html
+
+
+def test_glossary_is_an_expanded_answer_section_without_changing_revision(catalog):
+    item = display_principles(catalog, published_only=True)[0]
+    plan = {"order": {item.id: {"planOrder": 1, "manualOnly": False}}, "recalls": [], "glossary": {}}
+    original = _render(catalog, item, plan=plan)
+    assert "用語を確認" not in original
+
+    plan["glossary"][item.id] = "用語の補足 <A&B>"
+    html = _render(catalog, item, plan=plan)
+    reader = _InitialAccessibleText()
+    reader.feed(html)
+    assert "用語を確認" not in html.split('data-answer-disclosure', 1)[0]
+    assert "用語の補足" not in "".join(reader.values)
+    assert html.count("用語を確認") == 1
+    assert ('<dl class="three-point"><div class="study-glossary"><dt>用語を確認</dt>'
+            '<dd><p>用語の補足 &lt;A&amp;B&gt;</p></dd></div><div><dt>答えの決め手</dt>') in html
+    assert _revision(html) == _revision(original)
 
 
 def test_browser_history_keeps_local_records_without_manual_controls_or_outbound_requests(

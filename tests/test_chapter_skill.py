@@ -202,6 +202,7 @@ def built_chapter(tmp_path_factory):
         entry.setdefault("reason", "この条件の違いを単独で確認する")
     inventory = json.loads((SCRIPTS.parent / "assets/tac-structure.json").read_text())
     scope.update(courses={"初回": list(reversed(list(candidates)[:-1])), "追加": [], "苦手別": []},
+                 glossary={"beam-flexure-shear": "試作用の説明 <補足>"},
                  tac={"index": "http://kentikushi-blog.tac-school.co.jp/archives/49269464.html",
                       "checked": "2026-12-30", "cards": {},
                       "articles": {n: {"article": a, "outside": "架空のテスト教材につき対象外"}
@@ -218,7 +219,8 @@ def built_chapter(tmp_path_factory):
     shutil.copy("data/public_progress.yaml", root / "data")
     shutil.copy(source, root / "data/principles/chapters/test-topic.yaml")
     ids = json.loads((trial / "export.json").read_text())["learning_ids"]
-    plan = dict(edition="K98-R1", source_title=pdf.name, last_page=2, glossary={}, notes=[], recalls=[],
+    plan = dict(edition="K98-R1", source_title=pdf.name, last_page=2, notes=[], recalls=[],
+                glossary={f"structure.test-topic.{k}": v for k, v in scope["glossary"].items()},
                 units=[dict(course="初回", title="架構", items=list(reversed(ids.values())))])
     dest = root / "data/principles/chapters/learning-plans/test-topic/learning-plan.yaml"
     dest.parent.mkdir(parents=True)
@@ -589,6 +591,14 @@ def test_local_structure_rebuild_preserves_registered_edition(tmp_path, built_ch
         question, answer = card.split("data-answer-disclosure hidden>", 1)
         heading = f'<h3>{item["principle"]}</h3>'
         assert heading not in question and heading in answer
+        if item["id"] == "beam-flexure-shear":
+            assert "用語を確認" not in question
+            term = "<dt>用語を確認</dt><dd><p>試作用の説明 &lt;補足&gt;</p></dd>"
+            assert answer.index(term) < answer.index("<dt>答えの決め手</dt>")
+        else:
+            assert "用語を確認" not in card
+    assert "試作用の説明" not in (out / "questions.md").read_text()
+    assert (out / "author-preview.html").read_text().count("試作用の説明 &lt;補足&gt;") == 1
     assert "<script src=" not in practice and "localStorage" not in practice
     report = json.loads((out / "report.json").read_text())
     assert "practice-preview.html" in report["trial"]["files"]
