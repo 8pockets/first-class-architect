@@ -644,8 +644,9 @@ a.mastery-row { color: var(--ink); }
   position: relative;
   padding: 0;
   overflow-wrap: anywhere;
-  container: question / inline-size;
 }
+/* Keep size queries off the grid item to avoid repeated layout in WebKit on long lists. */
+.question-content { container: question / inline-size; }
 [data-legacy-anchor] { position: absolute; top: 0; }
 .card-header { position: relative; padding: 17px 53px 0 var(--inset); }
 .card-topic { font-size: .75rem; color: var(--ink-soft); line-height: 1.5; }
