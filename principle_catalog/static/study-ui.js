@@ -476,6 +476,10 @@
       const anchored = fragment && document.getElementById(fragment);
       if (anchored) target = anchored;
       if (prerequisite) target = prerequisite;
+      // Groups and subtopics have no scrollable box in the two-column layout.
+      if (target?.matches("[data-catalog-group], [data-catalog-section]")) {
+        target = target.querySelector(".principle-card:not([hidden])") ?? target;
+      }
     }
     // Reveal the final layout before measuring or scrolling to the requested card.
     globalThis.ArchitectStartup?.ready();

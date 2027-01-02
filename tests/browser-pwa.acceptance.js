@@ -203,6 +203,37 @@ for (const engine of [webkit, chromium]) describe(engine.name(), () => {
     }
   });
 
+  it("fills both columns across chapter groups and subtopics from 740px", async t => {
+    const { page, login } = await open(t, { isMobile: false });
+    await page.goto("/chapters/steel/");
+    await login.waitFor();
+    const cards = page.locator(".principle-card:visible");
+    const checkGrid = async width => {
+      await page.setViewportSize({ width, height: 900 });
+      const positions = await cards.evaluateAll(nodes => nodes.map(node => {
+        const { left, top } = node.getBoundingClientRect();
+        return { left, top };
+      }));
+      assert.ok(positions.length > 2);
+      for (const [i, card] of positions.entries()) {
+        if (width >= 740 && i % 2) {
+          assert.equal(card.top, positions[i - 1].top, `Card ${i + 1} starts a new row at ${width}px`);
+          assert.ok(card.left > positions[i - 1].left);
+        } else {
+          assert.equal(card.left, positions[0].left);
+          if (i) assert.ok(card.top > positions[i - 1].top);
+        }
+      }
+    };
+    for (const width of [739, 740, 1200]) await checkGrid(width);
+
+    const group = await cards.first().getAttribute("data-group");
+    await page.goto("/chapters/steel/?view=list&scope=group-" + group);
+    await login.waitFor();
+    await checkGrid(1200);
+    assert.ok(await cards.first().evaluate(card => document.activeElement === card));
+  });
+
   it("keeps the header aligned when a long chapter introduces a scrollbar", async t => {
     const { page, login, synced } = await open(t, { isMobile: false });
     await page.goto("/");
