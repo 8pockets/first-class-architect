@@ -587,6 +587,7 @@ def _card(
   data-coverage-label="{escape(coverage_tier.label)}"{priority_attribute}{plan_attrs}
   data-search="{escape(search_text.casefold())}">
   {legacy_anchors}
+  <div class="question-content">
   <header class="card-header">
     <div class="badge-row">
       <strong class="question-number" aria-hidden="true">{escape(question_reference.split()[-1])}</strong>
@@ -665,6 +666,7 @@ def _card(
   <div class="prompt-copy-fallback" data-prompt-copy-fallback hidden>
     <p>自動コピーできませんでした。下の依頼文を選択してコピーし、ChatGPTに貼り付けて送信してください。</p>
     <textarea data-prompt-copy-text readonly rows="8" aria-label="解説依頼文：{escape(question_reference)}"></textarea>
+  </div>
   </div>
   </div>
 </article>""".strip()
